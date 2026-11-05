@@ -1,0 +1,108 @@
+"""인터넷 없이 수집기 논리를 확인하는 테스트.  실행: python -m unittest test_collect.py"""
+
+import unittest
+from datetime import datetime, timezone
+
+import collect
+
+NOW = datetime(2026, 11, 5, 13, 0, tzinfo=timezone.utc)   # 한국 시각 11월 5일 22시
+
+SAMPLE = """<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>"HBM" - Google 뉴스</title>
+<item><title>SK하이닉스, HBM4 엔비디아 공급 확대 - 한국경제</title>
+<link>https://news.google.com/rss/articles/AAA</link><pubDate>Wed, 05 Nov 2026 09:10:00 GMT</pubDate>
+<source url="https://www.hankyung.com">한국경제</source></item>
+<item><title>SK하이닉스 HBM4, 엔비디아 공급 확대한다 - 매일경제</title>
+<link>https://news.google.com/rss/articles/BBB</link><pubDate>Wed, 05 Nov 2026 09:40:00 GMT</pubDate>
+<source url="https://www.mk.co.kr">매일경제</source></item>
+<item><title>[포토] HBM 웨이퍼 들어보이는 직원 - 연합뉴스</title>
+<link>https://news.google.com/rss/articles/CCC</link><pubDate>Wed, 05 Nov 2026 08:00:00 GMT</pubDate>
+<source url="https://www.yna.co.kr">연합뉴스</source></item>
+<item><title>마이크론, 메모리 가격 인상 통보 &amp; 공급 부족 - 전자신문</title>
+<link>https://news.google.com/rss/articles/DDD</link><pubDate>Wed, 05 Nov 2026 07:00:00 GMT</pubDate>
+<source url="https://www.etnews.com">전자신문</source></item>
+<item><title>지난주 HBM 시장 정리 - 오래된신문</title>
+<link>https://news.google.com/rss/articles/EEE</link><pubDate>Fri, 31 Oct 2026 07:00:00 GMT</pubDate>
+<source url="https://old.example.com">오래된신문</source></item>
+<item><title>가을 단풍 명소 추천 - 여행신문</title>
+<link>https://news.google.com/rss/articles/FFF</link><pubDate>Wed, 05 Nov 2026 10:00:00 GMT</pubDate>
+<source url="https://travel.example.com">여행신문</source></item>
+</channel></rss>""".encode("utf-8")
+
+
+class TestParse(unittest.TestCase):
+    def test_rss(self):
+        items = collect.parse_rss(SAMPLE)
+        self.assertEqual(len(items), 6)
+        self.assertEqual(items[0]["title"], "SK하이닉스, HBM4 엔비디아 공급 확대")
+        self.assertEqual(items[0]["source"], "한국경제")
+        self.assertEqual(items[0]["published"], datetime(2026, 11, 5, 9, 10, tzinfo=timezone.utc))
+        self.assertIn("&", items[3]["title"])
+
+    def test_query(self):
+        self.assertEqual(collect.build_query(["AI 설비투자", "HBM"]), '"AI 설비투자" OR HBM')
+        self.assertIn("when%3A1d", collect.rss_url("HBM"))
+
+
+class TestTagger(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        _, companies, _ = collect.load_config()
+        cls.t = collect.Tagger(companies)
+
+    def tags(self, s):
+        return self.t.tag(s)
+
+    def test_longest_first(self):
+        self.assertEqual(self.tags("LG에너지솔루션, ESS 수주"), ["lgensol"])
+
+    def test_both(self):
+        self.assertEqual(sorted(self.tags("현대차·기아 10월 판매 증가")), ["hmc", "kia"])
+
+    def test_english_boundary(self):
+        self.assertEqual(self.tags("KTX 운행 재개"), [])
+        self.assertEqual(self.tags("KT, AI 데이터센터 착공"), ["kt"])
+
+    def test_short_korean(self):
+        self.assertNotIn("dell", self.tags("새 모델 출시"))
+
+    def test_block_after(self):
+        self.assertEqual(self.tags("메타버스 플랫폼 재편"), [])
+        self.assertEqual(self.tags("LG트윈스 우승"), [])
+        self.assertEqual(self.tags("메타, AI 투자 확대"), ["meta"])
+        self.assertEqual(self.tags("일론 머스크 발언"), [])
+
+    def test_alias(self):
+        self.assertEqual(self.tags("하이닉스 HBM4 양산"), ["skh"])
+        self.assertEqual(self.tags("엔비디아·AMD 신제품"), ["nvda", "amd"])
+
+
+class TestCollect(unittest.TestCase):
+    def test_collect_and_merge(self):
+        chains, companies, filters = collect.load_config()
+        hbm = [c for c in chains if c["id"] == "hbm"]
+        results, errors = collect.collect(hbm, companies, filters,
+                                          fetcher=lambda url: SAMPLE, now=NOW, sleep=0, log=lambda *a: None)
+        self.assertEqual(errors, [])
+        titles = [e["title"] for e in results["hbm"]]
+        self.assertNotIn("[포토] HBM 웨이퍼 들어보이는 직원", titles)     # 꼬리표로 제외
+        self.assertNotIn("지난주 HBM 시장 정리", titles)                  # 36시간 넘음
+        self.assertNotIn("가을 단풍 명소 추천", titles)                   # 제목에 산업 관련어 없음
+        self.assertIn("마이크론, 메모리 가격 인상 통보 & 공급 부족", titles)  # 산업 종목(마이크론)이 제목에 있음
+
+        store = {}
+        added = collect.merge(store, "hbm", results["hbm"], NOW, 7, 60)
+        self.assertEqual(added, 2)                       # 하이닉스 두 기사는 하나로 묶임
+        top = [it for it in store["hbm"] if "SK하이닉스" in it["title"]][0]
+        self.assertEqual(top["count"], 2)
+        self.assertEqual(top["source"], "한국경제")        # 먼저 나온 기사가 대표
+        self.assertEqual(top["also"], ["매일경제"])
+        self.assertEqual(sorted(top["companies"]), ["nvda", "skh"])
+
+        again = collect.merge(store, "hbm", results["hbm"], NOW, 7, 60)
+        self.assertEqual(again, 0)                       # 다시 돌려도 중복으로 쌓이지 않음
+        self.assertEqual(top["count"], 2)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,69 @@
+# 공급망 뉴스 수집기
+
+매시간 혼자 돌면서 공급망 지도의 21개 산업 뉴스를 모으고, 기사에 나온 종목을 태그하고, 같은 사건을 다룬 기사를 하나로 묶어 `data/news.json`에 쌓습니다. Claude도, 유료 API도, 서버도 필요 없습니다. GitHub가 무료로 대신 돌려줍니다.
+
+## 어떻게 돌아가나
+
+```
+매시 17분 (GitHub Actions가 자동 실행)
+  └─ collect.py
+       1. 산업마다 검색어 2묶음으로 구글 뉴스 RSS 검색 (최근 하루치)
+       2. 버리기: 36시간 넘은 기사, [포토]·[인사] 같은 꼬리표, 제목에 산업 관련어가 없는 기사
+       3. 종목 태그: 제목에서 377개 종목 이름을 찾음 (예: "LG엔솔" → LG에너지솔루션)
+       4. 묶기: 제목이 비슷한 기사는 한 건으로 합치고, 몇 개 언론이 썼는지 셈
+       5. 저장: 산업별 최근 7일, 최대 60건 → data/news.json
+  └─ 결과를 저장소에 커밋
+```
+
+## 파일
+
+| 파일 | 내용 |
+|---|---|
+| `collect.py` | 수집기 본체 |
+| `test_collect.py` | 인터넷 없이 돌아가는 테스트. 매번 수집 전에 먼저 돈다 |
+| `config/chains.json` | 21개 산업, 산업별 검색어, 산업에 속한 종목 |
+| `config/companies.json` | 377개 종목과 별칭 |
+| `config/overrides.json` | 별칭 손보기 (예: '머스크'는 해운사 머스크로 보지 않음) |
+| `config/filters.json` | 버릴 제목 패턴, 보관 기간, 산업별 최대 건수 |
+| `.github/workflows/collect.yml` | 매시간 자동 실행 설정 |
+| `data/news.json` | 수집 결과 (자동 생성) |
+| `data/status.json` | 마지막 실행 시각, 새 기사 수, 실패한 검색 (자동 생성) |
+
+## 설치 (한 번만, 10분)
+
+1. **GitHub 가입** (github.com). 이미 있으면 건너뜁니다.
+2. **새 저장소 만들기**: 오른쪽 위 `+` → `New repository` → 이름 `supply-news` → **Private** 선택 → `Create repository`.
+3. **파일 올리기**: 저장소 화면에서 `uploading an existing file` → 이 폴더 안의 파일과 폴더를 전부 끌어다 놓기 → `Commit changes`.
+   - `.github` 폴더는 이름이 점으로 시작해서 숨겨져 보일 수 있습니다. 맥은 Finder에서 `Cmd + Shift + .` 을 누르면 보입니다.
+   - 끌어다 놓기가 안 되면: `Add file` → `Create new file` → 파일 이름 칸에 `.github/workflows/collect.yml` 입력 → 내용 붙여넣기.
+4. **첫 실행**: 저장소 위쪽 `Actions` 탭 → 왼쪽 `뉴스 수집` → 오른쪽 `Run workflow` → 초록 버튼.
+5. 1~2분 뒤 초록 체크가 뜨면 `data/news.json` 이 생겨 있습니다. 이후로는 매시 17분쯤 알아서 돕니다.
+
+### 잘 안 될 때
+
+- **빨간 X, 마지막 줄에 `Permission denied` / `403`**: `Settings` → `Actions` → `General` → 맨 아래 `Workflow permissions` 를 `Read and write permissions` 로 바꾸고 저장.
+- **초록 체크인데 기사가 0건**: `data/status.json` 의 `errors` 를 보세요. 구글이 잠깐 막았으면 다음 시간에 대개 풀립니다.
+- **매시간 딱 맞춰 안 돎**: GitHub 예약 실행은 붐비면 몇 분~수십 분 늦습니다. 정상입니다.
+
+## 비용
+
+- Private 저장소: 매달 2,000분 무료. 한 번에 1분 남짓이라 매시간 돌려도 한 달 약 720~1,000분입니다.
+- Public 저장소: 무제한 무료. 대신 모은 뉴스 목록이 누구에게나 보입니다.
+
+## 손보기
+
+- **검색어 바꾸기**: `config/chains.json` 의 `queries`. 한 묶음은 OR 로 이어집니다. 띄어쓰기가 있는 말은 한 덩어리로 검색됩니다.
+- **종목이 엉뚱하게 잡힐 때**: `config/overrides.json` 에 `block_after` 나 `replace` 를 추가.
+- **고친 뒤 확인**: 컴퓨터에 파이썬이 있으면 `python -m unittest test_collect.py` 로 테스트, `python collect.py --dry-run` 으로 저장 없이 실제 검색 결과 확인.
+
+## 알아둘 점
+
+- 구글 뉴스 RSS는 공식 API가 아니라서 개인적·비상업적으로 쓰는 게 맞습니다. 앱을 공개하거나 돈을 받으려면 정식 데이터 계약이 필요합니다.
+- 네이버 검색 API는 쓰지 않았습니다. 2026년 9월 7일부터 바뀐 약관이 검색 결과를 저장·캐싱하거나 AI에 넣는 것을 금지하고, 새 키는 신용카드를 등록해야 하는 NAVER API HUB에서만 발급됩니다.
+- 저장하는 것은 제목, 링크, 언론사, 시각, 종목 태그뿐입니다. 기사 본문은 저장하지 않습니다.
+
+## 다음 단계
+
+1. ~~매시간 검색·분류~~ ← 지금 여기
+2. 핵심 문장 요약 (AI 없이: 기사 첫 문장 뽑기)
+3. 화면 (산업 탭, 종목 필터, 폰 홈 화면 앱)

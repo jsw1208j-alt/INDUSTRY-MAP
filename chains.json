@@ -1,0 +1,1013 @@
+{
+ "chains": [
+  {
+   "id": "money",
+   "title": "AI 돈의 순환",
+   "group": "AI 인프라",
+   "queries": [
+    [
+     "AI 설비투자",
+     "하이퍼스케일러",
+     "AI 데이터센터 투자",
+     "빅테크 capex"
+    ],
+    [
+     "오픈AI",
+     "앤트로픽",
+     "코어위브",
+     "스타게이트"
+    ]
+   ],
+   "companies": [
+    "googl",
+    "meta",
+    "msft",
+    "amzn",
+    "openai",
+    "anthropic",
+    "jpm",
+    "gs",
+    "owl",
+    "softbank",
+    "nvda",
+    "amd",
+    "orcl",
+    "crwv",
+    "skh",
+    "sec",
+    "tsmc",
+    "hde",
+    "doosan",
+    "vrt"
+   ]
+  },
+  {
+   "id": "ai-chip",
+   "title": "AI 가속기·서버",
+   "group": "AI 인프라",
+   "queries": [
+    [
+     "엔비디아",
+     "AI 가속기",
+     "AI 반도체"
+    ],
+    [
+     "AMD",
+     "브로드컴",
+     "TSMC",
+     "AI 서버"
+    ]
+   ],
+   "companies": [
+    "arm",
+    "nvda",
+    "amd",
+    "avgo",
+    "mrvl",
+    "googl",
+    "intc",
+    "tsmc",
+    "sec",
+    "skh",
+    "mu",
+    "ajinomoto",
+    "ibiden",
+    "unimicron",
+    "semco",
+    "daeduck",
+    "isu",
+    "doosancorp",
+    "foxconn",
+    "quanta",
+    "wiwynn",
+    "dell",
+    "smci",
+    "hpe",
+    "msft",
+    "amzn",
+    "meta",
+    "orcl",
+    "crwv",
+    "sktel",
+    "kt",
+    "naver",
+    "sds",
+    "lgcns",
+    "openai",
+    "anthropic",
+    "spacex",
+    "softbank",
+    "pltr",
+    "kakao",
+    "hmc",
+    "tsla"
+   ]
+  },
+  {
+   "id": "hbm",
+   "title": "HBM·메모리",
+   "group": "AI 인프라",
+   "queries": [
+    [
+     "HBM",
+     "HBM4"
+    ],
+    [
+     "SK하이닉스",
+     "마이크론",
+     "D램 가격",
+     "낸드 가격"
+    ]
+   ],
+   "companies": [
+    "skh",
+    "sec",
+    "mu",
+    "cxmt",
+    "asml",
+    "lam",
+    "tel",
+    "tsmc",
+    "disco",
+    "hanmi",
+    "hwsemi",
+    "asmpt",
+    "besi",
+    "advantest",
+    "techwing",
+    "leeno",
+    "simtech",
+    "nvda",
+    "amd",
+    "avgo",
+    "googl",
+    "openai",
+    "solidigm",
+    "kioxia",
+    "sndk"
+   ]
+  },
+  {
+   "id": "semi",
+   "title": "반도체 장비·소재",
+   "group": "AI 인프라",
+   "queries": [
+    [
+     "반도체 장비",
+     "반도체 소재"
+    ],
+    [
+     "한미반도체",
+     "ASML",
+     "원익IPS",
+     "HPSP",
+     "테크윙",
+     "리노공업"
+    ]
+   ],
+   "companies": [
+    "shinetsu",
+    "sumco",
+    "sksiltron",
+    "tok",
+    "dongjin",
+    "soulbrain",
+    "hansolchem",
+    "ajinomoto",
+    "asml",
+    "amat",
+    "lam",
+    "tel",
+    "kla",
+    "semes",
+    "wonik",
+    "jusung",
+    "psk",
+    "eugene",
+    "hpsp",
+    "park",
+    "hanamat",
+    "disco",
+    "besi",
+    "hanmi",
+    "hwsemi",
+    "asmpt",
+    "eotech",
+    "advantest",
+    "teradyne",
+    "isc",
+    "leeno",
+    "techwing",
+    "skc",
+    "tsmc",
+    "sec",
+    "skh",
+    "mu",
+    "intc",
+    "nvda",
+    "qcom"
+   ]
+  },
+  {
+   "id": "network",
+   "title": "네트워크·통신",
+   "group": "AI 인프라",
+   "queries": [
+    [
+     "광통신",
+     "광트랜시버",
+     "광모듈"
+    ],
+    [
+     "데이터센터 네트워크",
+     "SK텔레콤",
+     "LG유플러스",
+     "이수페타시스"
+    ]
+   ],
+   "companies": [
+    "lite",
+    "cohr",
+    "innolight",
+    "avgo",
+    "mrvl",
+    "aph",
+    "glw",
+    "isu",
+    "rfhic",
+    "anet",
+    "csco",
+    "nvda",
+    "hpe",
+    "nok",
+    "eric",
+    "sec",
+    "sktel",
+    "kt",
+    "lguplus",
+    "vz",
+    "meta",
+    "msft",
+    "googl",
+    "amzn",
+    "anthropic"
+   ]
+  },
+  {
+   "id": "power",
+   "title": "데이터센터 전력",
+   "group": "AI 인프라",
+   "queries": [
+    [
+     "변압기",
+     "전력기기",
+     "가스터빈"
+    ],
+    [
+     "HD현대일렉트릭",
+     "효성중공업",
+     "LS일렉트릭",
+     "LS전선",
+     "데이터센터 전력"
+    ]
+   ],
+   "companies": [
+    "ceg",
+    "tln",
+    "vst",
+    "gev",
+    "siemense",
+    "mhi",
+    "doosan",
+    "hhi",
+    "cat",
+    "be",
+    "hde",
+    "hyosung",
+    "iljin",
+    "sanil",
+    "jeryong",
+    "hitachi",
+    "ls",
+    "lscable",
+    "taihan",
+    "prysmian",
+    "posco",
+    "lselec",
+    "eaton",
+    "schneider",
+    "vrt",
+    "lgensol",
+    "sdi",
+    "skon",
+    "hqcells",
+    "hsol",
+    "trane",
+    "lge",
+    "sec",
+    "dom",
+    "dte",
+    "spacex",
+    "orcl",
+    "tsla"
+   ]
+  },
+  {
+   "id": "nuclear",
+   "title": "원전·SMR",
+   "group": "AI 인프라",
+   "queries": [
+    [
+     "원전",
+     "SMR",
+     "소형모듈원자로"
+    ],
+    [
+     "한수원",
+     "두산에너빌리티",
+     "한전기술",
+     "웨스팅하우스"
+    ]
+   ],
+   "companies": [
+    "ccj",
+    "leu",
+    "khnp",
+    "kepcoec",
+    "westinghouse",
+    "smr",
+    "oklo",
+    "terrapower",
+    "xenergy",
+    "doosan",
+    "bwxt",
+    "hdec",
+    "daewoo",
+    "samsungcnt",
+    "gsenc",
+    "kps",
+    "kepco",
+    "skinno",
+    "ksoe",
+    "amzn",
+    "cez",
+    "fermi",
+    "ceg",
+    "vst",
+    "tln",
+    "meta",
+    "msft"
+   ]
+  },
+  {
+   "id": "refining",
+   "title": "정유·화학·가스",
+   "group": "에너지·중후장대",
+   "queries": [
+    [
+     "정유",
+     "석유화학",
+     "정제마진"
+    ],
+    [
+     "국제유가",
+     "SK이노베이션",
+     "S-Oil",
+     "LG화학"
+    ]
+   ],
+   "companies": [
+    "aramco",
+    "xom",
+    "cvx",
+    "shel",
+    "cheniere",
+    "skinno",
+    "soil",
+    "gscaltex",
+    "hdo",
+    "gsh",
+    "hdhd",
+    "lgchem",
+    "lotte",
+    "hsol",
+    "kumho",
+    "sinopec",
+    "dow",
+    "samsungea",
+    "gsenc",
+    "kogas",
+    "poscoint",
+    "kepco"
+   ]
+  },
+  {
+   "id": "ship",
+   "title": "조선·해운",
+   "group": "에너지·중후장대",
+   "queries": [
+    [
+     "조선업",
+     "조선사",
+     "LNG운반선",
+     "신조선가"
+    ],
+    [
+     "HD한국조선해양",
+     "한화오션",
+     "삼성중공업",
+     "HMM"
+    ]
+   ],
+   "companies": [
+    "posco",
+    "hsteel",
+    "hhme",
+    "hwengine",
+    "gtt",
+    "kcarbon",
+    "dongsung",
+    "hdhd",
+    "ksoe",
+    "hhi",
+    "samho",
+    "shi",
+    "hanwha",
+    "hanwhaaero",
+    "hanwhaocean",
+    "cssc",
+    "hmm",
+    "panocean",
+    "glovis",
+    "maersk",
+    "cheniere",
+    "shel",
+    "hmc",
+    "hdms",
+    "hii",
+    "austal"
+   ]
+  },
+  {
+   "id": "steel",
+   "title": "철강·비철·건설기계",
+   "group": "에너지·중후장대",
+   "queries": [
+    [
+     "철강",
+     "후판",
+     "열연"
+    ],
+    [
+     "포스코",
+     "현대제철",
+     "고려아연",
+     "구리 가격"
+    ]
+   ],
+   "companies": [
+    "bhp",
+    "rio",
+    "vale",
+    "fcx",
+    "glencore",
+    "posco",
+    "hsteel",
+    "dongkuk",
+    "seah",
+    "krzinc",
+    "youngpoong",
+    "poongsan",
+    "nucor",
+    "nippon",
+    "baosteel",
+    "hhi",
+    "shi",
+    "hmc",
+    "hde",
+    "hyosung",
+    "hdec",
+    "lmt",
+    "poscofm",
+    "bobcat",
+    "cat",
+    "doosan"
+   ]
+  },
+  {
+   "id": "defense",
+   "title": "방산",
+   "group": "에너지·중후장대",
+   "queries": [
+    [
+     "방산",
+     "K방산",
+     "방위사업청"
+    ],
+    [
+     "한화에어로스페이스",
+     "현대로템",
+     "LIG넥스원",
+     "KAI",
+     "풍산"
+    ]
+   ],
+   "companies": [
+    "ge",
+    "hanwhaaero",
+    "hanwhasys",
+    "snt",
+    "rfhic",
+    "poongsan",
+    "krzinc",
+    "wia",
+    "rotem",
+    "kai",
+    "lignex1",
+    "hanwhaocean",
+    "hhi",
+    "lmt",
+    "rtx",
+    "noc",
+    "gd",
+    "bae",
+    "rhm",
+    "hanwha"
+   ]
+  },
+  {
+   "id": "aero",
+   "title": "항공·우주",
+   "group": "에너지·중후장대",
+   "queries": [
+    [
+     "항공우주",
+     "위성 발사",
+     "항공기 수주"
+    ],
+    [
+     "보잉",
+     "에어버스",
+     "스페이스X",
+     "대한항공",
+     "쎄트렉아이"
+    ]
+   ],
+   "companies": [
+    "ge",
+    "rtx",
+    "hanwhaaero",
+    "kai",
+    "kal",
+    "boeing",
+    "airbus",
+    "spacex",
+    "satrec",
+    "hanwhasys"
+   ]
+  },
+  {
+   "id": "auto",
+   "title": "자동차",
+   "group": "모빌리티·로봇",
+   "queries": [
+    [
+     "자동차 판매",
+     "자동차 관세",
+     "완성차"
+    ],
+    [
+     "현대차",
+     "기아",
+     "현대모비스",
+     "테슬라"
+    ]
+   ],
+   "companies": [
+    "hsteel",
+    "seah",
+    "posco",
+    "kumho",
+    "hankook",
+    "michelin",
+    "bridgestone",
+    "mobis",
+    "hlmando",
+    "hanon",
+    "wia",
+    "denso",
+    "lge",
+    "lginnotek",
+    "semco",
+    "sec",
+    "nvda",
+    "lgensol",
+    "sdi",
+    "skon",
+    "hmc",
+    "kia",
+    "toyota",
+    "vw",
+    "gm",
+    "ford",
+    "tsla",
+    "byd",
+    "stla",
+    "bmw",
+    "honda",
+    "mbg",
+    "glovis",
+    "waymo"
+   ]
+  },
+  {
+   "id": "battery",
+   "title": "배터리·ESS",
+   "group": "모빌리티·로봇",
+   "queries": [
+    [
+     "배터리",
+     "ESS",
+     "2차전지"
+    ],
+    [
+     "LG에너지솔루션",
+     "삼성SDI",
+     "SK온",
+     "에코프로",
+     "양극재"
+    ]
+   ],
+   "companies": [
+    "alb",
+    "posco",
+    "rio",
+    "ecopro",
+    "ecoprobm",
+    "poscofm",
+    "lgchem",
+    "lnf",
+    "skiet",
+    "skc",
+    "enchem",
+    "umicore",
+    "lgensol",
+    "sdi",
+    "skon",
+    "catl",
+    "byd",
+    "pana",
+    "hmc",
+    "kia",
+    "gm",
+    "tsla",
+    "ford",
+    "stla",
+    "bmw",
+    "honda",
+    "rivian",
+    "dte",
+    "hqcells",
+    "skinno",
+    "lg"
+   ]
+  },
+  {
+   "id": "robot",
+   "title": "로봇",
+   "group": "모빌리티·로봇",
+   "queries": [
+    [
+     "휴머노이드",
+     "로봇 산업"
+    ],
+    [
+     "레인보우로보틱스",
+     "두산로보틱스",
+     "보스턴다이내믹스",
+     "감속기"
+    ]
+   ],
+   "companies": [
+    "hds",
+    "spg",
+    "robotis",
+    "nvda",
+    "bd",
+    "rainbow",
+    "doosanrobo",
+    "fanuc",
+    "abb",
+    "teradyne",
+    "figure",
+    "tsla",
+    "hmc",
+    "sec",
+    "toyota",
+    "softbank",
+    "bmw",
+    "amzn"
+   ]
+  },
+  {
+   "id": "devices",
+   "title": "스마트폰·PC·가전",
+   "group": "소비·플랫폼",
+   "queries": [
+    [
+     "스마트폰 출하",
+     "PC 출하",
+     "가전 수요"
+    ],
+    [
+     "애플",
+     "샤오미",
+     "LG전자",
+     "삼성디스플레이",
+     "OLED"
+    ]
+   ],
+   "companies": [
+    "tsmc",
+    "arm",
+    "qcom",
+    "intc",
+    "amd",
+    "sec",
+    "skh",
+    "mu",
+    "cxmt",
+    "sdc",
+    "lgd",
+    "boe",
+    "lginnotek",
+    "bh",
+    "dsneo",
+    "semco",
+    "sony",
+    "glw",
+    "foxconn",
+    "quanta",
+    "aapl",
+    "xiaomi",
+    "lenovo",
+    "hp",
+    "dell",
+    "nintendo",
+    "lge",
+    "lg",
+    "whirlpool",
+    "haier",
+    "coway",
+    "netmarble"
+   ]
+  },
+  {
+   "id": "internet",
+   "title": "인터넷·게임",
+   "group": "소비·플랫폼",
+   "queries": [
+    [
+     "네이버",
+     "카카오"
+    ],
+    [
+     "게임 신작",
+     "크래프톤",
+     "엔씨소프트",
+     "넷마블",
+     "쿠팡"
+    ]
+   ],
+   "companies": [
+    "nvda",
+    "openai",
+    "softbank",
+    "naver",
+    "kakao",
+    "lyh",
+    "wbtn",
+    "googl",
+    "meta",
+    "cpng",
+    "emart",
+    "baba",
+    "krafton",
+    "ncsoft",
+    "netmarble",
+    "shiftup",
+    "tcehy",
+    "sony",
+    "nintendo",
+    "kakaobank",
+    "kakaopay",
+    "dunamu"
+   ]
+  },
+  {
+   "id": "content",
+   "title": "엔터·콘텐츠",
+   "group": "소비·플랫폼",
+   "queries": [
+    [
+     "K팝",
+     "엔터주",
+     "드라마 판권"
+    ],
+    [
+     "하이브",
+     "JYP",
+     "에스엠",
+     "CJ ENM",
+     "넷플릭스"
+    ]
+   ],
+   "companies": [
+    "hybe",
+    "sm",
+    "jyp",
+    "yg",
+    "cjenm",
+    "dragon",
+    "wbtn",
+    "kakao",
+    "netmarble",
+    "cj",
+    "tme",
+    "naver",
+    "umg",
+    "spot",
+    "nflx",
+    "dis",
+    "lyv",
+    "googl"
+   ]
+  },
+  {
+   "id": "consumer",
+   "title": "뷰티·식품·소비재",
+   "group": "소비·플랫폼",
+   "queries": [
+    [
+     "K뷰티",
+     "화장품 수출",
+     "K푸드"
+    ],
+    [
+     "아모레퍼시픽",
+     "에이피알",
+     "삼양식품",
+     "농심",
+     "코스맥스",
+     "올리브영"
+    ]
+   ],
+   "companies": [
+    "cosmax",
+    "kolmar",
+    "amore",
+    "lghh",
+    "apr",
+    "loreal",
+    "el",
+    "shiseido",
+    "pg",
+    "samyang",
+    "nongshim",
+    "cjcj",
+    "orion",
+    "nissin",
+    "ktg",
+    "pm",
+    "ko",
+    "oliveyoung",
+    "silicon2",
+    "amzn",
+    "ulta",
+    "cost",
+    "wmt",
+    "cj"
+   ]
+  },
+  {
+   "id": "finance",
+   "title": "금융·지배구조",
+   "group": "금융·헬스케어",
+   "queries": [
+    [
+     "금융지주",
+     "밸류업",
+     "은행 실적"
+    ],
+    [
+     "증권사",
+     "KB금융",
+     "신한지주",
+     "기준금리",
+     "보험사"
+    ]
+   ],
+   "companies": [
+    "samsungcnt",
+    "samlife",
+    "samfire",
+    "sk",
+    "sktsq",
+    "lg",
+    "hanwha",
+    "sec",
+    "skh",
+    "sbl",
+    "skinno",
+    "sktel",
+    "lgchem",
+    "lge",
+    "hanwhaaero",
+    "kbfg",
+    "shinhan",
+    "hana",
+    "woori",
+    "ibk",
+    "jpm",
+    "mirae",
+    "kiwoom",
+    "kih",
+    "samsec",
+    "nhsec",
+    "meritz",
+    "dbins",
+    "hanwhalife",
+    "hyundaimarine",
+    "gs",
+    "met",
+    "kakao",
+    "naver",
+    "kakaobank",
+    "kakaopay",
+    "dunamu",
+    "ant",
+    "v",
+    "ma",
+    "coin",
+    "crcl",
+    "msci"
+   ]
+  },
+  {
+   "id": "pharma",
+   "title": "제약·바이오",
+   "group": "금융·헬스케어",
+   "queries": [
+    [
+     "신약",
+     "기술수출",
+     "바이오시밀러"
+    ],
+    [
+     "삼성바이오로직스",
+     "셀트리온",
+     "알테오젠",
+     "FDA 승인",
+     "유한양행"
+    ]
+   ],
+   "companies": [
+    "alteogen",
+    "halo",
+    "ligachem",
+    "abl",
+    "yuhan",
+    "hanmipharm",
+    "hlb",
+    "skbp",
+    "hengrui",
+    "orion",
+    "mrk",
+    "lly",
+    "nvo",
+    "pfe",
+    "jnj",
+    "azn",
+    "nvs",
+    "gsk",
+    "sny",
+    "sbl",
+    "skbs",
+    "lonza",
+    "wuxi",
+    "catalent",
+    "samsungcnt",
+    "celltrion",
+    "epis",
+    "sandoz",
+    "daewoong",
+    "hugel",
+    "classys",
+    "pharmaresearch",
+    "evolus",
+    "abbv",
+    "galderma"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+  "_설명": "언론사 등급. 비슷한 기사를 묶을 때 등급이 가장 높은(숫자가 작은) 언론사 제목을 대표로 쓴다. 이름이나 사이트 주소(도메인) 중 하나만 맞으면 된다. 목록에 없으면 default_tier.",
+  "default_tier": 3,
+  "tier_names": { "1": "주요 언론", "2": "전문·온라인", "3": "기타" },
+  "tiers": {
+    "1": {
+      "names": ["연합뉴스", "연합인포맥스", "한국경제", "매일경제", "서울경제", "머니투데이", "이데일리", "파이낸셜뉴스", "조선일보", "중앙일보", "동아일보", "조선비즈", "한국일보", "한겨레", "경향신문", "뉴스1", "뉴시스", "KBS", "MBC", "SBS", "YTN", "연합뉴스TV", "SBS Biz", "한국경제TV", "MBN", "JTBC", "로이터", "Reuters", "블룸버그", "Bloomberg", "월스트리트저널", "WSJ", "파이낸셜타임스", "Financial Times", "CNBC"],
+      "domains": ["yna.co.kr", "news.einfomax.co.kr", "hankyung.com", "mk.co.kr", "sedaily.com", "mt.co.kr", "edaily.co.kr", "fnnews.com", "chosun.com", "joongang.co.kr", "donga.com", "biz.chosun.com", "hankookilbo.com", "hani.co.kr", "khan.co.kr", "news1.kr", "newsis.com", "kbs.co.kr", "imbc.com", "sbs.co.kr", "ytn.co.kr", "yonhapnewstv.co.kr", "biz.sbs.co.kr", "wowtv.co.kr", "mbn.co.kr", "jtbc.co.kr", "reuters.com", "bloomberg.com", "wsj.com", "ft.com", "cnbc.com"]
+    },
+    "2": {
+      "names": ["전자신문", "디일렉", "더벨", "딜사이트", "비즈워치", "아시아경제", "헤럴드경제", "아주경제", "뉴스핌", "지디넷코리아", "ZDNet Korea", "블로터", "이투데이", "데일리안", "뉴데일리", "노컷뉴스", "세계일보", "국민일보", "문화일보", "서울신문", "내일신문", "디지털타임스", "에너지경제", "비즈니스포스트", "한국금융신문", "철강금속신문", "쉬핑뉴스넷", "약업신문", "히트뉴스", "메디칼타임즈", "인베스트조선", "이코노미스트", "매경이코노미", "한경비즈니스", "시사저널", "시사저널e", "조세일보", "ZDNet", "TheElec", "Nikkei", "닛케이", "TechCrunch", "The Verge"],
+      "domains": ["etnews.com", "thelec.kr", "thebell.co.kr", "dealsite.co.kr", "bizwatch.co.kr", "asiae.co.kr", "heraldcorp.com", "heraldk.com", "ajunews.com", "newspim.com", "zdnet.co.kr", "bloter.net", "etoday.co.kr", "dailian.co.kr", "newdaily.co.kr", "nocutnews.co.kr", "segye.com", "kmib.co.kr", "munhwa.com", "seoul.co.kr", "naeil.com", "dt.co.kr", "ekn.kr", "businesspost.co.kr", "fntimes.com", "snmnews.com", "shippingnewsnet.com", "yakup.com", "hitnews.co.kr", "medicaltimes.com", "investchosun.com", "economist.co.kr","magazine.hankyung.com", "sisajournal.com", "sisajournal-e.com", "joseilbo.com", "nikkei.com", "asia.nikkei.com", "techcrunch.com", "theverge.com"]
+    }
+  }
+}

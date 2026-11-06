@@ -43,6 +43,7 @@ def load_config():
     chains = load_json(CONFIG / "chains.json")["chains"]
     companies = load_json(CONFIG / "companies.json")
     filters = load_json(CONFIG / "filters.json", {})
+    filters["_sources"] = load_json(CONFIG / "sources.json", {})
     return chains, companies, filters
 
 
@@ -153,6 +154,36 @@ class Tagger:
         return found
 
 
+# ───────────────────────── 언론사 등급
+
+class Tiers:
+    """언론사 이름이나 사이트 주소로 등급(1이 가장 높음)을 정한다."""
+
+    def __init__(self, cfg):
+        cfg = cfg or {}
+        self.default = int(cfg.get("default_tier", 3))
+        self.names, self.domains = {}, []
+        for tier, spec in (cfg.get("tiers") or {}).items():
+            for n in spec.get("names", []):
+                self.names[self.key(n)] = int(tier)
+            for d in spec.get("domains", []):
+                self.domains.append((d.lower().lstrip("."), int(tier)))
+        self.domains.sort(key=lambda x: -len(x[0]))   # biz.chosun.com 이 chosun.com 보다 먼저
+
+    @staticmethod
+    def key(name):
+        return re.sub(r"\s+", "", name or "").lower()
+
+    def __call__(self, source, source_url=""):
+        host = urllib.parse.urlparse(source_url or "").netloc.lower()
+        if host.startswith("www."):
+            host = host[4:]
+        for d, t in self.domains:
+            if host == d or host.endswith("." + d):
+                return t
+        return self.names.get(self.key(source), self.default)
+
+
 # ───────────────────────── 같은 사건 묶기
 
 def norm(s):
@@ -194,13 +225,47 @@ def title_matches_chain(title, terms, tags, chain_companies):
     return any(c in chain_companies for c in tags)
 
 
+MAX_ARTICLES = 12   # 한 묶음에 보관할 기사 수
+
+
+def article_of(n):
+    return {"title": n["title"], "link": n["link"], "source": n["source"],
+            "tier": n.get("tier", 3), "published": iso(n["published"])}
+
+
+def best_first(arts):
+    """등급 높은 순, 같은 등급이면 먼저 나온 순."""
+    return sorted(arts, key=lambda a: (a.get("tier", 3), a["published"]))
+
+
+def refresh_cluster(it):
+    """묶음 안 기사 중 가장 높은 등급 기사를 대표 제목으로 삼는다."""
+    arts = best_first(it["articles"])
+    it["articles"] = arts[:MAX_ARTICLES]
+    top = arts[0]
+    it["title"], it["link"], it["source"], it["tier"] = top["title"], top["link"], top["source"], top.get("tier", 3)
+    it["published"] = min(a["published"] for a in arts)          # 이 일이 처음 보도된 시각
+    it["count"] = max(it.get("count", 1), len(arts))
+    it["also"] = [a["source"] for a in arts[1:] if a["source"] != top["source"]][:6]
+
+
+def upgrade(it):
+    """예전 형식(articles 없음)으로 저장된 항목을 새 형식으로 바꾼다."""
+    if "articles" not in it:
+        it["articles"] = [{"title": it["title"], "link": it["link"], "source": it["source"],
+                           "tier": it.get("tier", 3), "published": it["published"]}]
+    return it
+
+
 def merge(store, chain_id, new_items, now, keep_days, max_per_chain):
     """new_items 를 store[chain_id] 에 합친다. 같은 링크는 건너뛰고, 비슷한 제목은 한 묶음으로."""
-    lst = store.setdefault(chain_id, [])
+    lst = [upgrade(it) for it in store.setdefault(chain_id, [])]
+    store[chain_id] = lst
     known = set()                      # 이미 본 기사(묶음에 들어간 것 포함)의 id
     for it in lst:
         known.add(it["id"])
         known.update(it.get("dups", []))
+        known.update(item_id(a["link"]) for a in it["articles"])
     added = 0
     for n in new_items:
         nid = item_id(n["link"])
@@ -208,28 +273,21 @@ def merge(store, chain_id, new_items, now, keep_days, max_per_chain):
             continue
         twin = next((it for it in lst
                      if abs((parse_iso(it["published"]) - n["published"]).total_seconds()) < 48 * 3600
-                     and similar(it["title"], n["title"])), None)
+                     and any(similar(a["title"], n["title"]) for a in it["articles"])), None)
         if twin:
+            twin["articles"].append(article_of(n))
             twin["count"] = twin.get("count", 1) + 1
-            also = twin.setdefault("also", [])
-            if n["source"] and n["source"] != twin["source"] and n["source"] not in also and len(also) < 6:
-                also.append(n["source"])
+            twin.setdefault("dups", []).append(nid)
             for c in n["companies"]:
                 if c not in twin["companies"]:
                     twin["companies"].append(c)
-            twin.setdefault("dups", []).append(nid)
+            refresh_cluster(twin)
             known.add(nid)
             continue
-        lst.append({
-            "id": nid,
-            "title": n["title"],
-            "link": n["link"],
-            "source": n["source"],
-            "published": iso(n["published"]),
-            "first_seen": iso(now),
-            "companies": n["companies"],
-            "count": 1,
-        })
+        it = {"id": nid, "first_seen": iso(now), "companies": list(n["companies"]),
+              "count": 1, "articles": [article_of(n)]}
+        refresh_cluster(it)
+        lst.append(it)
         known.add(nid)
         added += 1
     cutoff = now - timedelta(days=keep_days)
@@ -244,6 +302,7 @@ def merge(store, chain_id, new_items, now, keep_days, max_per_chain):
 def collect(chains, companies, filters, fetcher=fetch, now=None, sleep=1.0, log=print):
     now = now or datetime.now(timezone.utc)
     tagger = Tagger(companies)
+    tiers = Tiers(filters.get("_sources"))
     exclude = [re.compile(p) for p in filters.get("exclude_title", [])]
     max_age = timedelta(hours=filters.get("max_age_hours", 36))
     results, errors = {}, []
@@ -272,6 +331,7 @@ def collect(chains, companies, filters, fetcher=fetch, now=None, sleep=1.0, log=
                 if not title_matches_chain(e["title"], terms, tags, chain_cos):
                     continue
                 e["companies"] = tags
+                e["tier"] = tiers(e["source"], e.get("source_url", ""))
                 picked.append(e)
                 seen.add(e["link"])
             if sleep:

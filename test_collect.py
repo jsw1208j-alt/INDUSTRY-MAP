@@ -9,12 +9,12 @@ NOW = datetime(2026, 11, 5, 13, 0, tzinfo=timezone.utc)   # 한국 시각 11월 
 
 SAMPLE = """<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel><title>"HBM" - Google 뉴스</title>
-<item><title>SK하이닉스, HBM4 엔비디아 공급 확대 - 한국경제</title>
+<item><title>SK하이닉스, HBM4 엔비디아 공급 확대 - 글로벌이코노믹</title>
 <link>https://news.google.com/rss/articles/AAA</link><pubDate>Wed, 05 Nov 2026 09:10:00 GMT</pubDate>
-<source url="https://www.hankyung.com">한국경제</source></item>
-<item><title>SK하이닉스 HBM4, 엔비디아 공급 확대한다 - 매일경제</title>
+<source url="https://www.g-enews.com">글로벌이코노믹</source></item>
+<item><title>SK하이닉스 HBM4, 엔비디아 공급 확대한다 - 한국경제</title>
 <link>https://news.google.com/rss/articles/BBB</link><pubDate>Wed, 05 Nov 2026 09:40:00 GMT</pubDate>
-<source url="https://www.mk.co.kr">매일경제</source></item>
+<source url="https://www.hankyung.com">한국경제</source></item>
 <item><title>[포토] HBM 웨이퍼 들어보이는 직원 - 연합뉴스</title>
 <link>https://news.google.com/rss/articles/CCC</link><pubDate>Wed, 05 Nov 2026 08:00:00 GMT</pubDate>
 <source url="https://www.yna.co.kr">연합뉴스</source></item>
@@ -35,7 +35,7 @@ class TestParse(unittest.TestCase):
         items = collect.parse_rss(SAMPLE)
         self.assertEqual(len(items), 6)
         self.assertEqual(items[0]["title"], "SK하이닉스, HBM4 엔비디아 공급 확대")
-        self.assertEqual(items[0]["source"], "한국경제")
+        self.assertEqual(items[0]["source"], "글로벌이코노믹")
         self.assertEqual(items[0]["published"], datetime(2026, 11, 5, 9, 10, tzinfo=timezone.utc))
         self.assertIn("&", items[3]["title"])
 
@@ -95,13 +95,38 @@ class TestCollect(unittest.TestCase):
         self.assertEqual(added, 2)                       # 하이닉스 두 기사는 하나로 묶임
         top = [it for it in store["hbm"] if "SK하이닉스" in it["title"]][0]
         self.assertEqual(top["count"], 2)
-        self.assertEqual(top["source"], "한국경제")        # 먼저 나온 기사가 대표
-        self.assertEqual(top["also"], ["매일경제"])
+        self.assertEqual(top["source"], "한국경제")        # 늦게 나왔어도 1등급 언론 제목이 대표
+        self.assertEqual(top["title"], "SK하이닉스 HBM4, 엔비디아 공급 확대한다")
+        self.assertEqual(top["tier"], 1)
+        self.assertEqual(top["published"], "2026-11-05T09:10:00Z")   # 시각은 첫 보도 기준
+        self.assertEqual([a["source"] for a in top["articles"]], ["한국경제", "글로벌이코노믹"])
+        self.assertEqual(top["also"], ["글로벌이코노믹"])
         self.assertEqual(sorted(top["companies"]), ["nvda", "skh"])
 
         again = collect.merge(store, "hbm", results["hbm"], NOW, 7, 60)
         self.assertEqual(again, 0)                       # 다시 돌려도 중복으로 쌓이지 않음
         self.assertEqual(top["count"], 2)
+
+
+class TestTiers(unittest.TestCase):
+    def test_lookup(self):
+        _, _, filters = collect.load_config()
+        t = collect.Tiers(filters["_sources"])
+        self.assertEqual(t("한국경제", "https://www.hankyung.com"), 1)
+        self.assertEqual(t("조선비즈", "https://biz.chosun.com"), 1)
+        self.assertEqual(t("전자신문", ""), 2)                        # 주소 없이 이름만으로도
+        self.assertEqual(t("처음보는신문", "https://unknown.example"), 3)
+
+    def test_old_format_upgrade(self):
+        old = {"hbm": [{"id": "x1", "title": "HBM 가격 상승", "link": "https://a/1", "source": "어딘가",
+                        "published": "2026-11-05T08:00:00Z", "first_seen": "2026-11-05T08:00:00Z",
+                        "companies": [], "count": 1}]}
+        new = [{"title": "HBM 가격 상승 지속", "link": "https://b/2", "source": "연합뉴스", "tier": 1,
+                "published": datetime(2026, 11, 5, 9, 0, tzinfo=timezone.utc), "companies": ["skh"]}]
+        collect.merge(old, "hbm", new, NOW, 7, 60)
+        self.assertEqual(len(old["hbm"]), 1)
+        self.assertEqual(old["hbm"][0]["source"], "연합뉴스")
+        self.assertEqual(old["hbm"][0]["count"], 2)
 
 
 if __name__ == "__main__":

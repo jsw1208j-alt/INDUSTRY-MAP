@@ -1,0 +1,249 @@
+# 공급망 뉴스 안드로이드 앱(APK) 빌드
+# 이 파일 하나만 .github/workflows/ 에 넣으면, 웹사이트를 여는 안드로이드 앱을 GitHub 서버가 만들어
+# 저장소의 Releases 에 올려 줍니다. 사이트 내용이 바뀌어도 앱은 다시 만들 필요가 없습니다.
+name: Android APK
+
+on:
+  workflow_dispatch:            # Actions 탭에서 'Run workflow' 로 언제든 다시 빌드
+  push:
+    paths:
+      - .github/workflows/android-apk.yml   # 이 파일을 올리거나 고칠 때만 빌드 (매시간 뉴스 커밋에는 안 돎)
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      APP_URL: https://industry-map-drab.vercel.app/#overview
+      APP_HOST: industry-map-drab.vercel.app
+    steps:
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: 안드로이드 프로젝트 만들기
+        run: |
+          mkdir -p apk && cd apk
+          mkdir -p app/src/main/java/kr/jsw/industrymap
+          mkdir -p app/src/main/res/values app/src/main/res/values-night
+          mkdir -p app/src/main/res/drawable app/src/main/res/mipmap-anydpi-v26
+
+          cat > settings.gradle <<'EOF'
+          pluginManagement {
+              repositories { google(); mavenCentral(); gradlePluginPortal() }
+          }
+          dependencyResolutionManagement {
+              repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+              repositories { google(); mavenCentral() }
+          }
+          rootProject.name = "IndustryMap"
+          include ':app'
+          EOF
+
+          cat > build.gradle <<'EOF'
+          plugins {
+              id 'com.android.application' version '8.5.2' apply false
+          }
+          EOF
+
+          cat > gradle.properties <<'EOF'
+          org.gradle.jvmargs=-Xmx2g
+          android.useAndroidX=true
+          EOF
+
+          cat > app/build.gradle <<'EOF'
+          plugins {
+              id 'com.android.application'
+          }
+          android {
+              namespace 'kr.jsw.industrymap'
+              compileSdk 34
+              defaultConfig {
+                  applicationId 'kr.jsw.industrymap'
+                  minSdk 26
+                  targetSdk 34
+                  versionCode 1
+                  versionName '1.0'
+              }
+              compileOptions {
+                  sourceCompatibility JavaVersion.VERSION_17
+                  targetCompatibility JavaVersion.VERSION_17
+              }
+          }
+          EOF
+
+          cat > app/src/main/AndroidManifest.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+              <uses-permission android:name="android.permission.INTERNET" />
+              <application
+                  android:label="@string/app_name"
+                  android:icon="@mipmap/ic_launcher"
+                  android:roundIcon="@mipmap/ic_launcher"
+                  android:theme="@style/AppTheme"
+                  android:allowBackup="true">
+                  <activity
+                      android:name=".MainActivity"
+                      android:exported="true"
+                      android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|smallestScreenSize">
+                      <intent-filter>
+                          <action android:name="android.intent.action.MAIN" />
+                          <category android:name="android.intent.category.LAUNCHER" />
+                      </intent-filter>
+                  </activity>
+              </application>
+          </manifest>
+          EOF
+
+          cat > app/src/main/res/values/strings.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <string name="app_name">공급망 뉴스</string>
+          </resources>
+          EOF
+
+          cat > app/src/main/res/values/colors.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <color name="icon_bg">#0A6A56</color>
+          </resources>
+          EOF
+
+          cat > app/src/main/res/values/themes.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <style name="AppTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
+                  <item name="android:windowBackground">#F3F5F1</item>
+                  <item name="android:statusBarColor">#F3F5F1</item>
+                  <item name="android:navigationBarColor">#F3F5F1</item>
+                  <item name="android:windowLightStatusBar">true</item>
+                  <item name="android:windowLightNavigationBar">true</item>
+              </style>
+          </resources>
+          EOF
+
+          cat > app/src/main/res/values-night/themes.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <style name="AppTheme" parent="@android:style/Theme.Material.NoActionBar">
+                  <item name="android:windowBackground">#0E1311</item>
+                  <item name="android:statusBarColor">#0E1311</item>
+                  <item name="android:navigationBarColor">#0E1311</item>
+                  <item name="android:windowLightStatusBar">false</item>
+                  <item name="android:windowLightNavigationBar">false</item>
+              </style>
+          </resources>
+          EOF
+
+          cat > app/src/main/res/drawable/ic_launcher_fg.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="108dp" android:height="108dp"
+              android:viewportWidth="108" android:viewportHeight="108">
+              <path
+                  android:pathData="M34.8,39.6H73.2M34.8,54H61.2M34.8,68.4H68.4"
+                  android:strokeColor="#FFFFFF"
+                  android:strokeWidth="7.2"
+                  android:strokeLineCap="round" />
+          </vector>
+          EOF
+
+          cat > app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+              <background android:drawable="@color/icon_bg" />
+              <foreground android:drawable="@drawable/ic_launcher_fg" />
+          </adaptive-icon>
+          EOF
+
+          cat > app/src/main/java/kr/jsw/industrymap/MainActivity.java <<'EOF'
+          package kr.jsw.industrymap;
+
+          import android.app.Activity;
+          import android.content.Intent;
+          import android.net.Uri;
+          import android.os.Bundle;
+          import android.webkit.WebChromeClient;
+          import android.webkit.WebResourceRequest;
+          import android.webkit.WebSettings;
+          import android.webkit.WebView;
+          import android.webkit.WebViewClient;
+
+          public class MainActivity extends Activity {
+              private static final String HOME = BuildConfigUrl.HOME;
+              private static final String HOST = BuildConfigUrl.HOST;
+              private WebView web;
+
+              @Override
+              protected void onCreate(Bundle saved) {
+                  super.onCreate(saved);
+                  web = new WebView(this);
+                  WebSettings s = web.getSettings();
+                  s.setJavaScriptEnabled(true);
+                  s.setDomStorageEnabled(true);
+                  s.setUseWideViewPort(true);
+                  s.setLoadWithOverviewMode(true);
+                  web.setWebChromeClient(new WebChromeClient());
+                  web.setWebViewClient(new WebViewClient() {
+                      @Override
+                      public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest req) {
+                          Uri u = req.getUrl();
+                          if (HOST.equals(u.getHost())) return false;   // 앱 안의 페이지(뉴스·지도)는 그대로
+                          try { startActivity(new Intent(Intent.ACTION_VIEW, u)); } catch (Exception ignored) { }
+                          return true;                                   // 기사 링크는 브라우저로
+                      }
+                  });
+                  setContentView(web);
+                  if (saved == null || web.restoreState(saved) == null) web.loadUrl(HOME);
+              }
+
+              @Override
+              protected void onSaveInstanceState(Bundle out) {
+                  super.onSaveInstanceState(out);
+                  web.saveState(out);
+              }
+
+              @Override
+              public void onBackPressed() {
+                  if (web.canGoBack()) web.goBack();
+                  else super.onBackPressed();
+              }
+          }
+          EOF
+
+          # 주소는 위 env(APP_URL, APP_HOST)에서 가져옵니다
+          cat > app/src/main/java/kr/jsw/industrymap/BuildConfigUrl.java <<EOF
+          package kr.jsw.industrymap;
+
+          final class BuildConfigUrl {
+              static final String HOME = "${APP_URL}";
+              static final String HOST = "${APP_HOST}";
+          }
+          EOF
+
+      - name: APK 빌드
+        working-directory: apk
+        run: |
+          gradle assembleDebug --no-daemon --stacktrace
+          cp app/build/outputs/apk/debug/app-debug.apk ../industry-map.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: industry-map-apk
+          path: industry-map.apk
+
+      - name: Releases 에 올리기
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "apk-${{ github.run_number }}" industry-map.apk \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "공급망 뉴스 앱 #${{ github.run_number }}" \
+            --notes "폰에서 industry-map.apk 를 내려받아 설치하세요."

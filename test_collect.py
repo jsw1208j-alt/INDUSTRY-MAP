@@ -113,9 +113,24 @@ class TestTiers(unittest.TestCase):
         _, _, filters = collect.load_config()
         t = collect.Tiers(filters["_sources"])
         self.assertEqual(t("한국경제", "https://www.hankyung.com"), 1)
-        self.assertEqual(t("조선비즈", "https://biz.chosun.com"), 1)
-        self.assertEqual(t("전자신문", ""), 2)                        # 주소 없이 이름만으로도
-        self.assertEqual(t("처음보는신문", "https://unknown.example"), 3)
+        self.assertEqual(t("연합인포맥스", "https://news.einfomax.co.kr"), 1)
+        self.assertEqual(t("조선비즈", "https://biz.chosun.com"), 2)
+        self.assertEqual(t("전자신문", ""), 3)                        # 주소 없이 이름만으로도
+        self.assertEqual(t("아시아경제", "https://www.asiae.co.kr"), 4)
+        self.assertEqual(t("글로벌이코노믹", "https://www.g-enews.com"), 5)
+        self.assertEqual(t("처음보는신문", "https://unknown.example"), 5)
+
+    def test_retier(self):
+        _, _, filters = collect.load_config()
+        t = collect.Tiers(filters["_sources"])
+        store = {"hbm": [{"id": "x1", "title": "A", "link": "https://a/1", "source": "글로벌이코노믹", "tier": 1,
+                          "published": "2026-11-05T08:00:00Z", "first_seen": "2026-11-05T08:00:00Z", "companies": [], "count": 2,
+                          "articles": [
+                              {"title": "A", "link": "https://a/1", "source": "글로벌이코노믹", "site": "", "tier": 1, "published": "2026-11-05T08:00:00Z"},
+                              {"title": "B", "link": "https://b/2", "source": "전자신문", "site": "", "tier": 2, "published": "2026-11-05T09:00:00Z"}]}]}
+        collect.retier(store, t)                                       # 예전 등급(1·2)이 잘못 붙어 있어도
+        self.assertEqual(store["hbm"][0]["source"], "전자신문")        # 새 등급표로 다시 매겨 대표가 바뀜
+        self.assertEqual([a["tier"] for a in store["hbm"][0]["articles"]], [3, 5])
 
     def test_old_format_upgrade(self):
         old = {"hbm": [{"id": "x1", "title": "HBM 가격 상승", "link": "https://a/1", "source": "어딘가",

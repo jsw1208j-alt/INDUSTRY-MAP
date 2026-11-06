@@ -161,7 +161,7 @@ class Tiers:
 
     def __init__(self, cfg):
         cfg = cfg or {}
-        self.default = int(cfg.get("default_tier", 3))
+        self.default = int(cfg.get("default_tier", 5))
         self.names, self.domains = {}, []
         for tier, spec in (cfg.get("tiers") or {}).items():
             for n in spec.get("names", []):
@@ -229,13 +229,13 @@ MAX_ARTICLES = 12   # 한 묶음에 보관할 기사 수
 
 
 def article_of(n):
-    return {"title": n["title"], "link": n["link"], "source": n["source"],
-            "tier": n.get("tier", 3), "published": iso(n["published"])}
+    return {"title": n["title"], "link": n["link"], "source": n["source"], "site": n.get("source_url", ""),
+            "tier": n.get("tier", 5), "published": iso(n["published"])}
 
 
 def best_first(arts):
     """등급 높은 순, 같은 등급이면 먼저 나온 순."""
-    return sorted(arts, key=lambda a: (a.get("tier", 3), a["published"]))
+    return sorted(arts, key=lambda a: (a.get("tier", 5), a["published"]))
 
 
 def refresh_cluster(it):
@@ -243,7 +243,7 @@ def refresh_cluster(it):
     arts = best_first(it["articles"])
     it["articles"] = arts[:MAX_ARTICLES]
     top = arts[0]
-    it["title"], it["link"], it["source"], it["tier"] = top["title"], top["link"], top["source"], top.get("tier", 3)
+    it["title"], it["link"], it["source"], it["tier"] = top["title"], top["link"], top["source"], top.get("tier", 5)
     it["published"] = min(a["published"] for a in arts)          # 이 일이 처음 보도된 시각
     it["count"] = max(it.get("count", 1), len(arts))
     it["also"] = [a["source"] for a in arts[1:] if a["source"] != top["source"]][:6]
@@ -252,9 +252,19 @@ def refresh_cluster(it):
 def upgrade(it):
     """예전 형식(articles 없음)으로 저장된 항목을 새 형식으로 바꾼다."""
     if "articles" not in it:
-        it["articles"] = [{"title": it["title"], "link": it["link"], "source": it["source"],
-                           "tier": it.get("tier", 3), "published": it["published"]}]
+        it["articles"] = [{"title": it["title"], "link": it["link"], "source": it["source"], "site": "",
+                           "tier": it.get("tier", 5), "published": it["published"]}]
     return it
+
+
+def retier(store_chains, tiers):
+    """등급표(config/sources.json)가 바뀌었을 수 있으니 이미 모인 기사의 등급을 다시 매기고 대표 제목을 고른다."""
+    for lst in store_chains.values():
+        for it in lst:
+            upgrade(it)
+            for a in it["articles"]:
+                a["tier"] = tiers(a.get("source", ""), a.get("site", ""))
+            refresh_cluster(it)
 
 
 def merge(store, chain_id, new_items, now, keep_days, max_per_chain):
@@ -353,6 +363,7 @@ def main():
 
     store_path = DATA / "news.json"
     store = load_json(store_path, {"chains": {}})
+    retier(store["chains"], Tiers(filters.get("_sources")))
     added_total = 0
     for ch in chains:
         added_total += merge(store["chains"], ch["id"], results.get(ch["id"], []), now,

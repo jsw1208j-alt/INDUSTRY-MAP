@@ -197,6 +197,8 @@ a.wh:hover { color: var(--accent); text-decoration: underline; text-underline-of
 .apptabs a[aria-current="page"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.10); }
 @media (max-width: 430px) { .navbtn svg { display: none; } .apptabs a { padding: 4px 10px; font-size: 13.5px; } .bar .wrap { gap: 5px; } }
 .badge.t1 { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.hero .nf-bar, .ch-head .nf-bar { padding-top: 4px; }
+.lnk { border: 0; background: none; padding: 0; font: inherit; color: var(--accent); font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 button.badge { border: 0; cursor: pointer; font-family: inherit; }
 button.badge.cross:hover { outline: 1px solid var(--cross-ink); }
 .focusbar a { flex: none; color: inherit; font-size: 13px; }
@@ -234,6 +236,7 @@ footer p { max-width: 70ch; }
 <button class="scrim" id="scrim" type="button" aria-label="닫기" hidden></button>
 <aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden></aside>
 
+<script src="newsfilter.js"></script>
 <script>
 (function () {
   "use strict";
@@ -251,8 +254,8 @@ footer p { max-width: 70ch; }
     "pharma": "특허가 이익을 만들고, 만료가 이익을 옮긴다"
   };
   var view = document.getElementById("view"), sheet = document.getElementById("sheet"), scrim = document.getElementById("scrim");
-  var CHAINS = [], CH = {}, ORDER = [], CO = {}, NEWS = {}, UPDATED = null, STATE = "loading";
-  var TIER_NAMES = { 1: "주요 언론", 2: "전문·온라인", 3: "기타" };
+  var CHAINS = [], CH = {}, ORDER = [], CO = {}, NEWS = {}, NEWS_RAW = {}, UPDATED = null, STATE = "loading";
+  function tierName(t) { return (NF.names() || {})[t] || t + "등급"; }
   var filterCo = null, query = "", shown = 40, sortBy = "time", sheetMode = null, lastFocus = null; var keepFilter = false;
 
   // ── 도우미
@@ -286,7 +289,7 @@ footer p { max-width: 70ch; }
   }
   function findItem(chain, id) { return (NEWS[chain] || []).filter(function (it) { return it.id === id; })[0]; }
   function arts(it) { return it.articles && it.articles.length ? it.articles : [{ title: it.title, link: it.link, source: it.source, tier: it.tier || 3, published: it.published }]; }
-  function srcBadge(it) { return '<span class="badge gen' + (it.tier === 1 ? " t1" : "") + '" title="' + esc(TIER_NAMES[it.tier || 3] || "") + '">' + esc(it.source || "출처 미상") + "</span>"; }
+  function srcBadge(it) { return '<span class="badge gen' + (it.tier === 1 ? " t1" : "") + '" title="' + esc(it.tier + "등급 · " + tierName(it.tier)) + '">' + esc(it.source || "출처 미상") + "</span>"; }
   function titleLink(it, cls) {
     var u = safeUrl(it.link), many = arts(it).length > 1;
     if (many) return '<a class="' + cls + '" href="' + esc(u || "#") + '" data-choose="' + esc(it.chain) + "|" + esc(it.id) + '">' + esc(it.title) + "</a>";
@@ -330,6 +333,7 @@ footer p { max-width: 70ch; }
     return out;
   }
   function emptyBox() {
+    if (STATE === "ready" && NF.active() && !filterCo && !query) return '<div class="empty"><b>언론 필터(' + esc(NF.summary()) + ')에 맞는 뉴스가 없습니다.</b><span>등급을 더 켜거나 위의 ‘모두 보기’를 누르세요.</span></div>';
     if (STATE === "failed") return '<div class="empty"><b>뉴스 파일을 불러오지 못했습니다.</b><span>수집기가 아직 한 번도 안 돌았거나 data/news.json 이 없을 수 있습니다.</span></div>';
     if (filterCo || query) return '<div class="empty"><b>조건에 맞는 뉴스가 없습니다.</b><span>필터를 풀면 전체 뉴스가 보입니다.</span></div>';
     return '<div class="empty"><b>아직 모인 뉴스가 없습니다.</b><span>다음 수집 때 채워집니다.</span></div>';
@@ -355,7 +359,7 @@ footer p { max-width: 70ch; }
     var cos = {}; today.forEach(function (it) { (it.companies || []).forEach(function (c) { cos[c] = (cos[c] || 0) + 1; }); });
     var h = '<header class="hero"><p class="eyebrow">공급망 뉴스 · ' + esc(UPDATED ? dateLong(UPDATED) + " 수집" : "수집 대기") + "</p><h1>공급망 뉴스</h1>";
     h += '<p class="lead">공급망 지도의 21개 산업을 매시간 훑어, 그 산업 사슬에서 무슨 일이 일어났는지 모았습니다. 여러 언론이 같은 일을 다루면 하나로 묶어 몇 곳이 썼는지 셉니다. 종목 이름을 누르면 그 회사 뉴스만 봅니다.</p>';
-    h += '<p class="stats"><span><b>' + CHAINS.length + "</b>개 산업</span><span>오늘 <b>" + today.length + "</b>건</span><span>오늘 언급 종목 <b>" + Object.keys(cos).length + "</b>곳</span><span>" + statusLine() + "</span></p></header>";
+    h += '<p class="stats"><span><b>' + CHAINS.length + "</b>개 산업</span><span>오늘 <b>" + today.length + "</b>건</span><span>오늘 언급 종목 <b>" + Object.keys(cos).length + "</b>곳</span><span>" + statusLine() + "</span></p>" + NF.barHtml() + "</header>";
 
     if (filterCo || query) {
       var list = all.filter(matches).sort(sortBy === "count" ? byCount : byTime);
@@ -402,7 +406,7 @@ footer p { max-width: 70ch; }
     var h = '<div class="crumbs"><p class="eyebrow">' + esc(c.group || "") + " · " + (i + 1) + " / " + ORDER.length + "</p>" + pager + "</div>";
     h += '<header class="ch-head"><h1>' + esc(c.title) + '</h1><p class="sub">' + esc(SUB[id] || "") + "</p>";
     h += '<p class="qline">검색어 <b>' + esc(c.queries.map(function (q) { return q.join(", "); }).join(" / ")) + "</b></p>";
-    h += '<div class="pager"><a href="map.html#' + esc(id) + '">지도에서 이 사슬 보기 →</a></div></header>';
+    h += '<div class="pager"><a href="map.html#' + esc(id) + '">지도에서 이 사슬 보기 →</a></div>' + NF.barHtml() + "</header>";
     if (ranked.length) h += '<section class="sec"><h2>뉴스에 나온 종목</h2><p class="sec-sub">많이 나온 순. 누르면 그 회사 뉴스만 봅니다.</p><div class="chips">' + ranked.slice(0, 24).map(chip).join("") + "</div></section>";
     h += focusBar();
     h += '<section class="sec"><h2>뉴스</h2>' + segHtml(list.length) + feed(list, false) + "</section>";
@@ -435,21 +439,35 @@ footer p { max-width: 70ch; }
   function openChooser(chain, id) {
     var it = findItem(chain, id); if (!it) return;
     lastFocus = document.activeElement; sheetMode = "choose";
-    var list = arts(it).slice().sort(function (a, b) { return (a.tier || 3) - (b.tier || 3) || new Date(a.published) - new Date(b.published); });
+    var list = arts(it).slice().sort(function (a, b) { return (a.tier || 5) - (b.tier || 5) || new Date(a.published) - new Date(b.published); });
     var groups = {};
-    list.forEach(function (a) { var t = a.tier || 3; (groups[t] = groups[t] || []).push(a); });
+    list.forEach(function (a) { var t = a.tier || 5; (groups[t] = groups[t] || []).push(a); });
     var h = '<div class="sheet-top"><div class="ttl"><p class="eyebrow">같은 일을 다룬 기사 ' + (it.count || list.length) + '건</p><h2 id="sheet-title">어느 기사를 볼까요?</h2><p class="meta">위에서부터 등급이 높은 언론입니다. 누르면 새 탭에서 열립니다.</p></div><button class="x" type="button" data-close aria-label="닫기">×</button></div><div class="sheet-body">';
     Object.keys(groups).sort().forEach(function (t) {
-      h += "<div><h3>" + esc(TIER_NAMES[t] || t + "등급") + '</h3><div class="results">' + groups[t].map(function (a) {
+      h += "<div><h3>" + esc(t + "등급 · " + tierName(t)) + '</h3><div class="results">' + groups[t].map(function (a) {
         var u = safeUrl(a.link);
         return '<a href="' + esc(u || "#") + '" target="_blank" rel="noopener"><span class="src">' + esc(a.source || "출처 미상") + '</span><span class="r-code">' + esc(dayKey(a.published) === dayKey(Date.now()) ? hm(a.published) : dayLabel(dayKey(a.published)).replace("어제 · ", "어제 ") + " " + hm(a.published)) + '</span><span class="r-sub">' + esc(a.title) + "</span></a>";
       }).join("") + "</div></div>";
     });
-    if ((it.count || 0) > list.length) h += '<p class="sec-sub" style="margin:0">묶음이 커서 등급 높은 순으로 ' + list.length + "건만 보관했습니다.</p>";
+    if (it.hidden) h += '<p class="sec-sub" style="margin:0">언론 필터(' + esc(NF.summary()) + ")로 숨긴 기사 " + it.hidden + '건 · <button type="button" class="lnk" data-nf-open>필터 바꾸기</button></p>';
+    else if ((it.count || 0) > list.length) h += '<p class="sec-sub" style="margin:0">묶음이 커서 등급 높은 순으로 ' + list.length + "건만 보관했습니다.</p>";
     h += "</div>";
     sheet.innerHTML = h; sheet.hidden = false; scrim.hidden = false; document.body.style.overflow = "hidden";
     var x = sheet.querySelector("[data-close]"); if (x) x.focus();
   }
+  function openFilterSheet() {
+    if (sheet.hidden) lastFocus = document.activeElement;
+    sheetMode = "filter";
+    sheet.innerHTML = '<div class="sheet-top"><div class="ttl"><p class="eyebrow">언론 필터</p><h2 id="sheet-title">볼 언론 고르기</h2><p class="meta" id="nf-sum">' + esc(NF.summary()) + '</p></div><button class="x" type="button" data-close aria-label="닫기">×</button></div><div class="sheet-body">' + NF.panelHtml(NEWS_RAW) + "</div>";
+    sheet.hidden = false; scrim.hidden = false; document.body.style.overflow = "hidden";
+    var x = sheet.querySelector("[data-close]"); if (x) x.focus();
+  }
+  NF.onChange(function () {
+    NEWS = NF.apply(NEWS_RAW); shown = 40;
+    var y = window.pageYOffset; render(); window.scrollTo(0, y);
+    if (sheetMode === "filter") { var sm = document.getElementById("nf-sum"); if (sm) sm.textContent = NF.summary(); NF.rerender(sheet.querySelector(".sheet-body"), NF.panelHtml(NEWS_RAW)); }
+    else if (sheetMode === "choose") closeSheet();
+  });
   function closeSheet() {
     if (sheet.hidden) return;
     sheet.hidden = true; scrim.hidden = true; sheet.innerHTML = ""; sheetMode = null; document.body.style.overflow = "";
@@ -489,6 +507,7 @@ footer p { max-width: 70ch; }
   document.addEventListener("click", function (e) {
     var t;
     if ((t = e.target.closest("[data-open]"))) { openSheet(t.getAttribute("data-open")); return; }
+    if (e.target.closest("[data-nf-open]")) { openFilterSheet(); return; }
     if ((t = e.target.closest("[data-choose]"))) { e.preventDefault(); var pc = t.getAttribute("data-choose").split("|"); openChooser(pc[0], pc[1]); return; }
     if (e.target.closest("[data-close]") || e.target === scrim) { closeSheet(); return; }
     if ((t = e.target.closest("[data-pick]"))) { filterCo = t.getAttribute("data-pick"); query = ""; shown = 40; closeSheet(); if (currentId()) { keepFilter = true; location.hash = "overview"; } render(); window.scrollTo(0, 0); return; }
@@ -508,9 +527,9 @@ footer p { max-width: 70ch; }
       .then(function (res) {
         CHAINS = res[0].chains; CH = {}; ORDER = []; CHAINS.forEach(function (c) { CH[c.id] = c; ORDER.push(c.id); });
         CO = res[1];
-        if (res[3] && res[3].tier_names) TIER_NAMES = res[3].tier_names;
+        if (res[3]) NF.setConfig(res[3]);
         if (STATE === "loading") applyCoHash();
-        if (res[2]) { NEWS = res[2].chains || {}; UPDATED = res[2].updated || null; STATE = "ready"; } else { STATE = "failed"; }
+        if (res[2]) { NEWS_RAW = res[2].chains || {}; NEWS = NF.apply(NEWS_RAW); UPDATED = res[2].updated || null; STATE = "ready"; } else { STATE = "failed"; }
         if (sheet.hidden) render();
       })
       .catch(function () { STATE = "failed"; view.innerHTML = emptyBox(); });

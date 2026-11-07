@@ -4,6 +4,7 @@
    "id": "money",
    "title": "AI 돈의 순환",
    "group": "AI 인프라",
+   "sub": "AI 투자 자금이 어디서 들어와 어디로 나가는가",
    "queries": [
     [
      "AI 설비투자",
@@ -45,6 +46,7 @@
    "id": "ai-chip",
    "title": "AI 가속기·서버",
    "group": "AI 인프라",
+   "sub": "칩 한 개가 클라우드 데이터센터에 꽂히기까지",
    "queries": [
     [
      "엔비디아",
@@ -66,10 +68,14 @@
     "mrvl",
     "googl",
     "intc",
+    "rebellions",
+    "furiosa",
+    "mediatek",
     "tsmc",
     "sec",
     "skh",
     "mu",
+    "gaonchips",
     "ajinomoto",
     "ibiden",
     "unimicron",
@@ -83,6 +89,7 @@
     "dell",
     "smci",
     "hpe",
+    "celestica",
     "msft",
     "amzn",
     "meta",
@@ -100,13 +107,15 @@
     "pltr",
     "kakao",
     "hmc",
-    "tsla"
+    "tsla",
+    "lg"
    ]
   },
   {
    "id": "hbm",
    "title": "HBM·메모리",
    "group": "AI 인프라",
+   "sub": "메모리 한 스택이 GPU 옆에 붙기까지",
    "queries": [
     [
      "HBM",
@@ -133,10 +142,12 @@
     "hwsemi",
     "asmpt",
     "besi",
+    "pskh",
     "advantest",
     "techwing",
     "leeno",
     "simtech",
+    "hanamicron",
     "nvda",
     "amd",
     "avgo",
@@ -151,6 +162,7 @@
    "id": "semi",
    "title": "반도체 장비·소재",
    "group": "AI 인프라",
+   "sub": "칩 공장에 들어가는 기계와 재료",
    "queries": [
     [
      "반도체 장비",
@@ -174,6 +186,10 @@
     "soulbrain",
     "hansolchem",
     "ajinomoto",
+    "wonikqnc",
+    "tck",
+    "snstech",
+    "entegris",
     "asml",
     "amat",
     "lam",
@@ -187,6 +203,12 @@
     "hpsp",
     "park",
     "hanamat",
+    "kctech",
+    "nextin",
+    "lasertec",
+    "asmi",
+    "naura",
+    "amec",
     "disco",
     "besi",
     "hanmi",
@@ -199,19 +221,28 @@
     "leeno",
     "techwing",
     "skc",
+    "dbhitek",
+    "infineon",
+    "txn",
+    "onsemi",
+    "nxp",
+    "renesas",
     "tsmc",
     "sec",
     "skh",
     "mu",
     "intc",
     "nvda",
-    "qcom"
+    "qcom",
+    "ymtc",
+    "cxmt"
    ]
   },
   {
    "id": "network",
    "title": "네트워크·통신",
    "group": "AI 인프라",
+   "sub": "GPU끼리, 데이터센터끼리, 사람끼리 잇는 선",
    "queries": [
     [
      "광통신",
@@ -235,6 +266,11 @@
     "glw",
     "isu",
     "rfhic",
+    "credo",
+    "astera",
+    "fabrinet",
+    "eoptolink",
+    "dhlight",
     "anet",
     "csco",
     "nvda",
@@ -242,6 +278,9 @@
     "nok",
     "eric",
     "sec",
+    "ciena",
+    "kmw",
+    "solid",
     "sktel",
     "kt",
     "lguplus",
@@ -257,6 +296,7 @@
    "id": "power",
    "title": "데이터센터 전력",
    "group": "AI 인프라",
+   "sub": "전기가 발전소에서 GPU까지 가는 길",
    "queries": [
     [
      "변압기",
@@ -282,6 +322,7 @@
     "hhi",
     "cat",
     "be",
+    "bhi",
     "hde",
     "hyosung",
     "iljin",
@@ -293,6 +334,7 @@
     "taihan",
     "prysmian",
     "posco",
+    "gaon",
     "lselec",
     "eaton",
     "schneider",
@@ -302,6 +344,7 @@
     "skon",
     "hqcells",
     "hsol",
+    "gnc",
     "trane",
     "lge",
     "sec",
@@ -309,13 +352,16 @@
     "dte",
     "spacex",
     "orcl",
-    "tsla"
+    "tsla",
+    "eqix",
+    "dlr"
    ]
   },
   {
    "id": "nuclear",
    "title": "원전·SMR",
    "group": "AI 인프라",
+   "sub": "우라늄이 20년짜리 전력 계약이 되기까지",
    "queries": [
     [
      "원전",
@@ -332,6 +378,7 @@
    "companies": [
     "ccj",
     "leu",
+    "kap",
     "khnp",
     "kepcoec",
     "westinghouse",
@@ -339,13 +386,18 @@
     "oklo",
     "terrapower",
     "xenergy",
+    "rolls",
     "doosan",
     "bwxt",
+    "wooritech",
+    "woojin",
+    "bhi",
     "hdec",
     "daewoo",
     "samsungcnt",
     "gsenc",
     "kps",
+    "dlenc",
     "kepco",
     "skinno",
     "ksoe",
@@ -360,9 +412,52 @@
    ]
   },
   {
+   "id": "software",
+   "title": "소프트웨어·보안",
+   "group": "AI 인프라",
+   "sub": "AI 모델이 기업 업무 소프트웨어 안으로 들어가기까지",
+   "queries": [
+    [
+     "AI 소프트웨어",
+     "SaaS",
+     "사이버보안"
+    ],
+    [
+     "세일즈포스",
+     "서비스나우",
+     "팔란티어",
+     "더존비즈온",
+     "안랩"
+    ]
+   ],
+   "companies": [
+    "openai",
+    "anthropic",
+    "msft",
+    "googl",
+    "amzn",
+    "crm",
+    "now",
+    "sap",
+    "snow",
+    "pltr",
+    "douzone",
+    "hancom",
+    "crwd",
+    "panw",
+    "ahnlab",
+    "sds",
+    "lgcns",
+    "naver",
+    "sktel",
+    "lg"
+   ]
+  },
+  {
    "id": "refining",
    "title": "정유·화학·가스",
    "group": "에너지·중후장대",
+   "sub": "원유가 휘발유와 플라스틱이 되기까지",
    "queries": [
     [
      "정유",
@@ -402,9 +497,47 @@
    ]
   },
   {
+   "id": "renew",
+   "title": "신재생·수소",
+   "group": "에너지·중후장대",
+   "sub": "햇빛과 바람이 데이터센터 전기가 되기까지",
+   "queries": [
+    [
+     "태양광",
+     "풍력",
+     "해상풍력",
+     "수소 발전"
+    ],
+    [
+     "한화솔루션",
+     "씨에스윈드",
+     "OCI홀딩스",
+     "두산퓨얼셀"
+    ]
+   ],
+   "companies": [
+    "oci",
+    "cswind",
+    "skoceanplant",
+    "hqcells",
+    "fslr",
+    "vestas",
+    "siemense",
+    "gev",
+    "doosanfc",
+    "be",
+    "orsted",
+    "nee",
+    "hsol",
+    "msft",
+    "kepco"
+   ]
+  },
+  {
    "id": "ship",
    "title": "조선·해운",
    "group": "에너지·중후장대",
+   "sub": "가스전 하나가 배 수십 척이 되는 과정",
    "queries": [
     [
      "조선업",
@@ -427,6 +560,9 @@
     "gtt",
     "kcarbon",
     "dongsung",
+    "sejin",
+    "skbend",
+    "taekwang",
     "hdhd",
     "ksoe",
     "hhi",
@@ -436,13 +572,17 @@
     "hanwhaaero",
     "hanwhaocean",
     "cssc",
+    "daehan",
+    "hj",
     "hmm",
     "panocean",
     "glovis",
     "maersk",
+    "kln",
     "cheniere",
     "shel",
     "hmc",
+    "kogas",
     "hdms",
     "hii",
     "austal"
@@ -452,6 +592,7 @@
    "id": "steel",
    "title": "철강·비철·건설기계",
    "group": "에너지·중후장대",
+   "sub": "광석이 배·차·변압기·포탄이 되기까지",
    "queries": [
     [
      "철강",
@@ -481,6 +622,8 @@
     "nucor",
     "nippon",
     "baosteel",
+    "seahsteel",
+    "husteel",
     "hhi",
     "shi",
     "hmc",
@@ -498,6 +641,7 @@
    "id": "defense",
    "title": "방산",
    "group": "에너지·중후장대",
+   "sub": "정부 예산이 무기 한 대가 되는 과정",
    "queries": [
     [
      "방산",
@@ -521,6 +665,10 @@
     "poongsan",
     "krzinc",
     "wia",
+    "mnc",
+    "firstec",
+    "i3",
+    "stxengine",
     "rotem",
     "kai",
     "lignex1",
@@ -532,6 +680,11 @@
     "gd",
     "bae",
     "rhm",
+    "thales",
+    "saab",
+    "leonardo",
+    "anduril",
+    "hj",
     "hanwha"
    ]
   },
@@ -539,6 +692,7 @@
    "id": "aero",
    "title": "항공·우주",
    "group": "에너지·중후장대",
+   "sub": "엔진 부품이 여객기가 되고, 위성이 궤도에 오르기까지",
    "queries": [
     [
      "항공우주",
@@ -559,17 +713,211 @@
     "hanwhaaero",
     "kai",
     "kal",
+    "safran",
+    "aste",
+    "kencoa",
     "boeing",
     "airbus",
+    "jeju",
+    "jinair",
     "spacex",
     "satrec",
-    "hanwhasys"
+    "hanwhasys",
+    "rklb",
+    "intellian",
+    "eutelsat",
+    "innospace"
+   ]
+  },
+  {
+   "id": "minerals",
+   "title": "핵심광물·희토류",
+   "group": "소재·산업재",
+   "sub": "땅속 광물이 자석·배터리·반도체가 되기까지",
+   "queries": [
+    [
+     "희토류",
+     "핵심광물",
+     "리튬 가격"
+    ],
+    [
+     "MP머티리얼즈",
+     "고려아연",
+     "희토류 수출 통제"
+    ]
+   ],
+   "companies": [
+    "mp",
+    "lynas",
+    "northrare",
+    "alb",
+    "sqm",
+    "glencore",
+    "fcx",
+    "krzinc",
+    "posco",
+    "youngpoong",
+    "sungrim",
+    "ecoprobm",
+    "lgchem",
+    "hmc",
+    "mobis",
+    "gm",
+    "aapl",
+    "lmt",
+    "lgensol"
+   ]
+  },
+  {
+   "id": "chem",
+   "title": "특수화학·소재",
+   "group": "소재·산업재",
+   "sub": "기초 화학이 반도체 가스·탄소섬유·타이어코드가 되기까지",
+   "queries": [
+    [
+     "탄소섬유",
+     "타이어코드",
+     "특수가스",
+     "스판덱스"
+    ],
+    [
+     "HS효성첨단소재",
+     "코오롱인더스트리",
+     "롯데정밀화학",
+     "효성티앤씨"
+    ]
+   ],
+   "companies": [
+    "lotte",
+    "kumho",
+    "lgchem",
+    "hysadv",
+    "kolon",
+    "hystnc",
+    "toray",
+    "pi",
+    "linde",
+    "airliquide",
+    "skspecialty",
+    "lottefc",
+    "hankook",
+    "michelin",
+    "bridgestone",
+    "boeing",
+    "sec",
+    "skh",
+    "tsmc",
+    "bh"
+   ]
+  },
+  {
+   "id": "build",
+   "title": "건설·건자재",
+   "group": "소재·산업재",
+   "sub": "땅 한 필지가 아파트·공장·플랜트가 되기까지",
+   "queries": [
+    [
+     "건설수주",
+     "아파트 분양",
+     "미분양",
+     "시멘트"
+    ],
+    [
+     "현대건설",
+     "대우건설",
+     "DL이앤씨",
+     "GS건설",
+     "HDC현대산업개발"
+    ]
+   ],
+   "companies": [
+    "sscne",
+    "hanilcem",
+    "kcc",
+    "lxhaus",
+    "hansaem",
+    "nucor",
+    "hdec",
+    "samsungcnt",
+    "daewoo",
+    "gsenc",
+    "dlenc",
+    "hdcd",
+    "samsungea",
+    "sec",
+    "aramco"
+   ]
+  },
+  {
+   "id": "machine",
+   "title": "기계·철도·농기계",
+   "group": "소재·산업재",
+   "sub": "엔진과 유압이 굴착기·열차·트랙터가 되기까지",
+   "queries": [
+    [
+     "건설기계",
+     "굴착기",
+     "철도차량",
+     "농기계"
+    ],
+    [
+     "HD건설기계",
+     "두산밥캣",
+     "현대로템",
+     "현대엘리베이터"
+    ]
+   ],
+   "companies": [
+    "hdce",
+    "bobcat",
+    "cat",
+    "komatsu",
+    "rotem",
+    "alstom",
+    "otis",
+    "hdelev",
+    "deere",
+    "daedong",
+    "tym",
+    "bhp",
+    "hdhd",
+    "doosan"
+   ]
+  },
+  {
+   "id": "recycle",
+   "title": "환경·재활용",
+   "group": "소재·산업재",
+   "sub": "다 쓴 배터리가 다시 광물이 되기까지",
+   "queries": [
+    [
+     "배터리 재활용",
+     "폐배터리",
+     "블랙매스"
+    ],
+    [
+     "성일하이텍",
+     "재활용 니켈",
+     "EU 배터리법"
+    ]
+   ],
+   "companies": [
+    "lgensol",
+    "sdi",
+    "pana",
+    "sungeel",
+    "redwood",
+    "ecopro",
+    "wm",
+    "ecoprobm",
+    "ecopromat"
    ]
   },
   {
    "id": "auto",
    "title": "자동차",
    "group": "모빌리티·로봇",
+   "sub": "강판과 칩이 완성차가 되어 도로에 나가기까지",
    "queries": [
     [
      "자동차 판매",
@@ -591,6 +939,9 @@
     "hankook",
     "michelin",
     "bridgestone",
+    "nexen",
+    "kumhotire",
+    "nippon",
     "mobis",
     "hlmando",
     "hanon",
@@ -604,6 +955,14 @@
     "lgensol",
     "sdi",
     "skon",
+    "autoever",
+    "seoyon",
+    "magna",
+    "infineon",
+    "onsemi",
+    "nxp",
+    "renesas",
+    "mobileye",
     "hmc",
     "kia",
     "toyota",
@@ -616,6 +975,7 @@
     "bmw",
     "honda",
     "mbg",
+    "geely",
     "glovis",
     "waymo"
    ]
@@ -624,6 +984,7 @@
    "id": "battery",
    "title": "배터리·ESS",
    "group": "모빌리티·로봇",
+   "sub": "광물이 전기차와 ESS가 되기까지",
    "queries": [
     [
      "배터리",
@@ -642,6 +1003,7 @@
     "alb",
     "posco",
     "rio",
+    "sqm",
     "ecopro",
     "ecoprobm",
     "poscofm",
@@ -651,6 +1013,9 @@
     "skc",
     "enchem",
     "umicore",
+    "ecopromat",
+    "lotteem",
+    "solus",
     "lgensol",
     "sdi",
     "skon",
@@ -676,6 +1041,7 @@
    "id": "robot",
    "title": "로봇",
    "group": "모빌리티·로봇",
+   "sub": "감속기와 칩이 공장에서 일하는 휴머노이드가 되기까지",
    "queries": [
     [
      "휴머노이드",
@@ -693,6 +1059,8 @@
     "spg",
     "robotis",
     "nvda",
+    "nabtesco",
+    "hyzen",
     "bd",
     "rainbow",
     "doosanrobo",
@@ -701,18 +1069,59 @@
     "teradyne",
     "figure",
     "tsla",
+    "unitree",
+    "bear",
+    "angel",
     "hmc",
     "sec",
     "toyota",
     "softbank",
+    "lge",
     "bmw",
     "amzn"
+   ]
+  },
+  {
+   "id": "display",
+   "title": "디스플레이",
+   "group": "소비·플랫폼",
+   "sub": "유기물 한 방울이 아이폰·노트북 화면이 되기까지",
+   "queries": [
+    [
+     "OLED",
+     "8.6세대",
+     "디스플레이 패널"
+    ],
+    [
+     "삼성디스플레이",
+     "LG디스플레이",
+     "BOE",
+     "LX세미콘"
+    ]
+   ],
+   "companies": [
+    "dsneo",
+    "glw",
+    "lxsemi",
+    "dbhitek",
+    "canontokki",
+    "sunic",
+    "apsys",
+    "sdc",
+    "lgd",
+    "boe",
+    "tcl",
+    "aapl",
+    "sec",
+    "lge",
+    "xiaomi"
    ]
   },
   {
    "id": "devices",
    "title": "스마트폰·PC·가전",
    "group": "소비·플랫폼",
+   "sub": "AI 붐의 반대편, 메모리 원가에 눌리는 사슬",
    "queries": [
     [
      "스마트폰 출하",
@@ -737,6 +1146,7 @@
     "skh",
     "mu",
     "cxmt",
+    "txn",
     "sdc",
     "lgd",
     "boe",
@@ -746,8 +1156,11 @@
     "semco",
     "sony",
     "glw",
+    "partron",
+    "mcnex",
     "foxconn",
     "quanta",
+    "lux",
     "aapl",
     "xiaomi",
     "lenovo",
@@ -755,10 +1168,10 @@
     "dell",
     "nintendo",
     "lge",
-    "lg",
     "whirlpool",
     "haier",
     "coway",
+    "lg",
     "netmarble"
    ]
   },
@@ -766,6 +1179,7 @@
    "id": "internet",
    "title": "인터넷·게임",
    "group": "소비·플랫폼",
+   "sub": "트래픽이 광고·수수료·아이템 매출이 되기까지",
    "queries": [
     [
      "네이버",
@@ -792,6 +1206,7 @@
     "cpng",
     "emart",
     "baba",
+    "pdd",
     "krafton",
     "ncsoft",
     "netmarble",
@@ -799,6 +1214,10 @@
     "tcehy",
     "sony",
     "nintendo",
+    "nexon",
+    "kakaogames",
+    "pearl",
+    "wemade",
     "kakaobank",
     "kakaopay",
     "dunamu"
@@ -808,6 +1227,7 @@
    "id": "content",
    "title": "엔터·콘텐츠",
    "group": "소비·플랫폼",
+   "sub": "아이돌·드라마 IP가 전 세계 매출이 되기까지",
    "queries": [
     [
      "K팝",
@@ -830,6 +1250,7 @@
     "cjenm",
     "dragon",
     "wbtn",
+    "sbs",
     "kakao",
     "netmarble",
     "cj",
@@ -840,13 +1261,15 @@
     "nflx",
     "dis",
     "lyv",
-    "googl"
+    "googl",
+    "dearu"
    ]
   },
   {
    "id": "consumer",
    "title": "뷰티·식품·소비재",
    "group": "소비·플랫폼",
+   "sub": "공장 한 곳에서 만든 화장품·라면이 미국 매대에 오르기까지",
    "queries": [
     [
      "K뷰티",
@@ -865,6 +1288,7 @@
    "companies": [
     "cosmax",
     "kolmar",
+    "cosmecca",
     "amore",
     "lghh",
     "apr",
@@ -880,6 +1304,10 @@
     "ktg",
     "pm",
     "ko",
+    "dalba",
+    "vt",
+    "ottogi",
+    "lottewf",
     "oliveyoung",
     "silicon2",
     "amzn",
@@ -890,9 +1318,145 @@
    ]
   },
   {
+   "id": "fashion",
+   "title": "패션·의류 OEM",
+   "group": "소비·플랫폼",
+   "sub": "원사 한 가닥이 미국 매장의 옷이 되기까지",
+   "queries": [
+    [
+     "의류 OEM",
+     "섬유 관세",
+     "패션 수출"
+    ],
+    [
+     "영원무역",
+     "한세실업",
+     "화승엔터프라이즈",
+     "F&F"
+    ]
+   ],
+   "companies": [
+    "hystnc",
+    "youngone",
+    "hwaseung",
+    "hansae",
+    "nke",
+    "adidas",
+    "vfc",
+    "lulu",
+    "fnf",
+    "wmt",
+    "tgt"
+   ]
+  },
+  {
+   "id": "retail",
+   "title": "유통·물류",
+   "group": "소비·플랫폼",
+   "sub": "공장에서 나온 상품이 문 앞까지 오기까지",
+   "queries": [
+    [
+     "유통업",
+     "편의점",
+     "백화점",
+     "이커머스"
+    ],
+    [
+     "쿠팡",
+     "BGF리테일",
+     "이마트",
+     "롯데쇼핑",
+     "CJ대한통운"
+    ]
+   ],
+   "companies": [
+    "cpng",
+    "naver",
+    "emart",
+    "baba",
+    "pdd",
+    "lotteshop",
+    "shinsegae",
+    "hyundaidept",
+    "bgf",
+    "gsr",
+    "cjlog",
+    "lottehold"
+   ]
+  },
+  {
+   "id": "travel",
+   "title": "여행·면세·카지노",
+   "group": "소비·플랫폼",
+   "sub": "비자 한 장이 면세점·호텔·카지노 매출이 되기까지",
+   "queries": [
+    [
+     "면세점",
+     "방한 관광객",
+     "카지노",
+     "무비자"
+    ],
+    [
+     "호텔신라",
+     "파라다이스",
+     "하나투어",
+     "제주항공"
+    ]
+   ],
+   "companies": [
+    "kal",
+    "jeju",
+    "jinair",
+    "hotelshilla",
+    "shinsegae",
+    "lottetour",
+    "paradise",
+    "gkl",
+    "kangwon",
+    "oliveyoung",
+    "hanatour"
+   ]
+  },
+  {
+   "id": "food",
+   "title": "식량·농업·식품",
+   "group": "소비·플랫폼",
+   "sub": "곡물과 비료가 라면·닭고기·참치캔이 되기까지",
+   "queries": [
+    [
+     "음식료",
+     "곡물 가격",
+     "K푸드 수출"
+    ],
+    [
+     "CJ제일제당",
+     "오뚜기",
+     "하림",
+     "대상",
+     "동원산업"
+    ]
+   ],
+   "companies": [
+    "ntr",
+    "adm",
+    "cjcj",
+    "samyang",
+    "nongshim",
+    "ottogi",
+    "orion",
+    "lottewf",
+    "harim",
+    "dongwon",
+    "daesang",
+    "wmt",
+    "cost"
+   ]
+  },
+  {
    "id": "finance",
    "title": "금융·지배구조",
-   "group": "금융·헬스케어",
+   "group": "금융·부동산·헬스케어",
+   "sub": "금리·정책·지분이 금융사 이익과 그룹 지배가 되는 길",
    "queries": [
     [
      "금융지주",
@@ -915,6 +1479,11 @@
     "sktsq",
     "lg",
     "hanwha",
+    "hmc",
+    "kia",
+    "mobis",
+    "lottehold",
+    "doosancorp",
     "sec",
     "skh",
     "sbl",
@@ -923,12 +1492,19 @@
     "lgchem",
     "lge",
     "hanwhaaero",
+    "doosan",
+    "lotte",
+    "lottewf",
+    "bobcat",
     "kbfg",
     "shinhan",
     "hana",
     "woori",
     "ibk",
     "jpm",
+    "bnk",
+    "jb",
+    "im",
     "mirae",
     "kiwoom",
     "kih",
@@ -954,9 +1530,39 @@
    ]
   },
   {
+   "id": "reit",
+   "title": "리츠·부동산",
+   "group": "금융·부동산·헬스케어",
+   "sub": "임대료가 배당이 되기까지",
+   "queries": [
+    [
+     "리츠",
+     "상장리츠",
+     "리츠 배당"
+    ],
+    [
+     "SK리츠",
+     "롯데리츠",
+     "ESR켄달스퀘어리츠",
+     "분리과세 리츠"
+    ]
+   ],
+   "companies": [
+    "sk",
+    "lotteshop",
+    "cpng",
+    "skreit",
+    "lottereit",
+    "esrks",
+    "eqix",
+    "dlr"
+   ]
+  },
+  {
    "id": "pharma",
    "title": "제약·바이오",
-   "group": "금융·헬스케어",
+   "group": "금융·부동산·헬스케어",
+   "sub": "특허가 이익을 만들고, 만료가 이익을 옮긴다",
    "queries": [
     [
      "신약",
@@ -982,6 +1588,9 @@
     "skbp",
     "hengrui",
     "orion",
+    "ckd",
+    "peptron",
+    "voronoi",
     "mrk",
     "lly",
     "nvo",
@@ -991,12 +1600,17 @@
     "nvs",
     "gsk",
     "sny",
+    "amgn",
+    "roche",
+    "regn",
+    "gccorp",
     "sbl",
     "skbs",
     "lonza",
     "wuxi",
     "catalent",
     "samsungcnt",
+    "stpharm",
     "celltrion",
     "epis",
     "sandoz",
@@ -1007,6 +1621,37 @@
     "evolus",
     "abbv",
     "galderma"
+   ]
+  },
+  {
+   "id": "medtech",
+   "title": "의료기기·의료AI",
+   "group": "금융·부동산·헬스케어",
+   "sub": "장비 한 대가 병원과 피부과의 매출이 되기까지",
+   "queries": [
+    [
+     "의료기기",
+     "미용 의료기기",
+     "의료 AI"
+    ],
+    [
+     "클래시스",
+     "루닛",
+     "뷰노",
+     "덴티움",
+     "인바디"
+    ]
+   ],
+   "companies": [
+    "isrg",
+    "mdt",
+    "gehc",
+    "shl",
+    "classys",
+    "dentium",
+    "inbody",
+    "lunit",
+    "vuno"
    ]
   }
  ]

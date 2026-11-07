@@ -1,0 +1,19 @@
+공급망 지도 확장판 (2026-11-07) — 올리는 방법
+
+GitHub 저장소 jsw1208j-alt/INDUSTRY-MAP 에 아래 5개 파일을 같은 경로로 덮어쓰기:
+
+  map.html                 (지도 본체, 35개 산업)
+  index.html               (뉴스 첫 화면, 산업 수 자동 표시)
+  data/outlook.json        (2027 전망, 35개 산업)
+  config/chains.json       (뉴스 수집 검색어·종목, 35개 산업)
+  config/companies.json    (뉴스 종목 이름표, 576개)
+
+휴대폰에서:
+1) github.com 에서 저장소 열기 → Add file → Upload files
+2) 루트에 map.html, index.html 올리기 → Commit
+3) data 폴더로 들어가 outlook.json 올리기 → Commit
+4) config 폴더로 들어가 chains.json, companies.json 올리기 → Commit
+   (같은 이름 파일은 자동으로 덮어씀)
+5) Vercel 이 1~2분 뒤 자동 배포. 새 산업 뉴스는 다음 수집(매시간) 때부터 채워짐.
+
+collect.py, newsfilter.js, 워크플로 파일은 그대로 둔다.

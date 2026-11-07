@@ -240,6 +240,7 @@ footer p { max-width: 70ch; }
 <script>
 (function () {
   "use strict";
+  // 산업 부제. 여기 없는 산업은 config/chains.json 의 sub 를 쓴다.
   var SUB = {
     "money": "AI 투자 자금이 어디서 들어와 어디로 나가는가", "ai-chip": "칩 한 개가 클라우드 데이터센터에 꽂히기까지",
     "hbm": "메모리 한 스택이 GPU 옆에 붙기까지", "semi": "칩 공장에 들어가는 기계와 재료",
@@ -253,6 +254,7 @@ footer p { max-width: 70ch; }
     "consumer": "공장 한 곳에서 만든 화장품·라면이 미국 매대에 오르기까지", "finance": "금리·정책·지분이 금융사 이익과 그룹 지배가 되는 길",
     "pharma": "특허가 이익을 만들고, 만료가 이익을 옮긴다"
   };
+  function subOf(id) { return SUB[id] || (CH[id] && CH[id].sub) || ""; }
   var view = document.getElementById("view"), sheet = document.getElementById("sheet"), scrim = document.getElementById("scrim");
   var CHAINS = [], CH = {}, ORDER = [], CO = {}, NEWS = {}, NEWS_RAW = {}, UPDATED = null, STATE = "loading";
   function tierName(t) { return (NF.names() || {})[t] || t + "등급"; }
@@ -358,7 +360,7 @@ footer p { max-width: 70ch; }
     var today = all.filter(function (it) { return dayKey(it.published) === t; });
     var cos = {}; today.forEach(function (it) { (it.companies || []).forEach(function (c) { cos[c] = (cos[c] || 0) + 1; }); });
     var h = '<header class="hero"><p class="eyebrow">공급망 뉴스 · ' + esc(UPDATED ? dateLong(UPDATED) + " 수집" : "수집 대기") + "</p><h1>공급망 뉴스</h1>";
-    h += '<p class="lead">공급망 지도의 21개 산업을 매시간 훑어, 그 산업 사슬에서 무슨 일이 일어났는지 모았습니다. 여러 언론이 같은 일을 다루면 하나로 묶어 몇 곳이 썼는지 셉니다. 종목 이름을 누르면 그 회사 뉴스만 봅니다.</p>';
+    h += '<p class="lead">공급망 지도의 ' + CHAINS.length + '개 산업을 매시간 훑어, 그 산업 사슬에서 무슨 일이 일어났는지 모았습니다. 여러 언론이 같은 일을 다루면 하나로 묶어 몇 곳이 썼는지 셉니다. 종목 이름을 누르면 그 회사 뉴스만 봅니다.</p>';
     h += '<p class="stats"><span><b>' + CHAINS.length + "</b>개 산업</span><span>오늘 <b>" + today.length + "</b>건</span><span>오늘 언급 종목 <b>" + Object.keys(cos).length + "</b>곳</span><span>" + statusLine() + "</span></p>" + NF.barHtml() + "</header>";
 
     if (filterCo || query) {
@@ -385,7 +387,7 @@ footer p { max-width: 70ch; }
     h += '<section class="sec"><h2>산업별 최신</h2><div class="groups">' + groups.map(function (g) {
       return '<div class="group"><h3>' + esc(g.name || "") + '</h3><div class="cards">' + g.ids.map(function (id) {
         var l = items(id).sort(byTime), n = todayCount(id);
-        return '<a class="card" href="#' + esc(id) + '"><b>' + esc(CH[id].title) + "</b><span>" + esc(SUB[id] || "") + "</span>" +
+        return '<a class="card" href="#' + esc(id) + '"><b>' + esc(CH[id].title) + "</b><span>" + esc(subOf(id)) + "</span>" +
           (l.length ? l.slice(0, 2).map(function (it) { return '<span class="ln"><i>' + esc(hm(it.published)) + "</i>" + esc(it.title) + "</span>"; }).join("") : "<span>모인 뉴스 없음</span>") +
           '<span class="cnt">오늘 ' + n + "건" + (l.length ? " · 최근 " + esc(ago(l[0].published)) : "") + "</span></a>";
       }).join("") + "</div></div>";
@@ -404,7 +406,7 @@ footer p { max-width: 70ch; }
     var ranked = Object.keys(cos).sort(function (a, b) { return cos[b] - cos[a]; });
     var pager = '<div class="pager">' + (prev ? '<a href="#' + esc(prev) + '">← ' + esc(CH[prev].title) + "</a>" : "") + (next ? '<a href="#' + esc(next) + '">' + esc(CH[next].title) + " →</a>" : "") + "</div>";
     var h = '<div class="crumbs"><p class="eyebrow">' + esc(c.group || "") + " · " + (i + 1) + " / " + ORDER.length + "</p>" + pager + "</div>";
-    h += '<header class="ch-head"><h1>' + esc(c.title) + '</h1><p class="sub">' + esc(SUB[id] || "") + "</p>";
+    h += '<header class="ch-head"><h1>' + esc(c.title) + '</h1><p class="sub">' + esc(subOf(id)) + "</p>";
     h += '<p class="qline">검색어 <b>' + esc(c.queries.map(function (q) { return q.join(", "); }).join(" / ")) + "</b></p>";
     h += '<div class="pager"><a href="map.html#' + esc(id) + '">지도에서 이 사슬 보기 →</a></div>' + NF.barHtml() + "</header>";
     if (ranked.length) h += '<section class="sec"><h2>뉴스에 나온 종목</h2><p class="sec-sub">많이 나온 순. 누르면 그 회사 뉴스만 봅니다.</p><div class="chips">' + ranked.slice(0, 24).map(chip).join("") + "</div></section>";

@@ -15,6 +15,8 @@ CHAINS = [
     {"id": "hbm", "title": "HBM·메모리", "queries": [["HBM"]], "companies": ["skh", "sec", "mu"]},
     {"id": "auto", "title": "자동차", "queries": [["자동차"]], "companies": ["hmc", "sec"]},
     {"id": "ship", "title": "조선", "queries": [["조선"]], "companies": ["hhi"]},
+    {"id": "content", "title": "엔터·콘텐츠", "queries": [["K팝"]], "companies": []},
+    {"id": "robot", "title": "로봇", "queries": [["휴머노이드"]], "companies": []},
 ]
 COMPANIES = {
     "skh": {"name": "SK하이닉스", "code": "000660", "country": "KR", "aliases": ["SK하이닉스"]},
@@ -33,6 +35,8 @@ PCFG = {
               "queries": {"hbm": ["high bandwidth memory", "HBM4", "Micron"], "ship": ["shipbuilding", "LNG carrier"]},
               "domains": {"reuters.com": "Reuters", "nikkei.com": "Nikkei", "asia.nikkei.com": "Nikkei Asia"}},
     "en_aliases": {"skh": ["SK Hynix", "Hynix"], "sec": ["Samsung"]},
+    "press_terms": {"hbm": ["메모리", "HBM"], "auto": ["자동차"], "ship": ["조선", "LNG 운반선"], "robot": ["로봇"],
+                    "content": ["콘텐츠"]},
     "en_skip": [],
 }
 FILTERS = {"_sources": {"default_tier": 5, "tiers": {"1": {"names": [], "domains": ["reuters.com", "nikkei.com"]}}}}
@@ -251,16 +255,23 @@ class TestPress(unittest.TestCase):
         rows = [{"id": "1", "title": "HBM 등 첨단 메모리 수출 역대 최대", "date": "2026-11-08", "link": "https://x/1", "dept": "반도체과"},
                 {"id": "2", "title": "여성공학인의 도전과 성장을 지원한다", "date": "2026-11-08", "link": "https://x/2", "dept": ""},
                 {"id": "3", "title": "HBM 수출 지원 대책", "date": "2026-10-20", "link": "https://x/3", "dept": ""}]   # 너무 오래됨
-        out = P.press_items(rows, PRESS_SRC, CHAINS, C.Tagger(COMPANIES), NOW)
+        out = P.press_items(rows, PRESS_SRC, CHAINS, C.Tagger(COMPANIES), NOW, PCFG["press_terms"])
         self.assertEqual(list(out), ["hbm"])
         self.assertEqual(out["hbm"][0]["source"], "산업통상부")
         self.assertEqual(out["hbm"][0]["license"], "공공누리 제1유형")
         self.assertEqual(out["hbm"][0]["kind"], P.KIND_PRESS)
         self.assertEqual(out["hbm"][0]["published"], NOW)
 
+    def test_press_terms_not_news_queries(self):
+        """'K팝'은 콘텐츠 뉴스 검색어지만 보도자료 분류에는 쓰지 않는다 (실제 사례)."""
+        rows = [{"id": "1", "title": "K팝 추고 태권도 품새까지…킨텍스 달군 K-로봇", "date": "2026-11-08", "link": "https://x/1"}]
+        out = P.press_items(rows, PRESS_SRC, CHAINS, C.Tagger(COMPANIES), NOW, PCFG["press_terms"])
+        self.assertEqual(list(out), ["robot"])
+
     def test_layout_change_is_reported(self):
         f = FakeFetcher(press=b"<html><body>\xec\xa0\x90\xea\xb2\x80</body></html>")
-        res, errors, used = P.collect_press([PRESS_SRC], CHAINS, C.Tagger(COMPANIES), NOW, f, lambda *a: None)
+        res, errors, used = P.collect_press([PRESS_SRC], CHAINS, C.Tagger(COMPANIES), NOW, f, lambda *a: None,
+                                            PCFG["press_terms"])
         self.assertEqual(used, [])
         self.assertIn("모양", errors[0]["error"])
 
@@ -358,6 +369,7 @@ class TestConfig(unittest.TestCase):
         ids = {c["id"] for c in chains}
         self.assertTrue(set(cfg["gdelt"]["queries"]) <= ids, set(cfg["gdelt"]["queries"]) - ids)
         self.assertTrue(set(cfg["en_aliases"]) <= set(companies), set(cfg["en_aliases"]) - set(companies))
+        self.assertTrue(set(cfg["press_terms"]) <= ids, set(cfg["press_terms"]) - ids)
         re.compile(cfg["dart"]["include"])
         re.compile(cfg["dart"]["exclude"])
         for terms in cfg["gdelt"]["queries"].values():

@@ -242,8 +242,8 @@ def press_published(date, now):
     return d.replace(hour=12, tzinfo=C.KST).astimezone(timezone.utc)
 
 
-def press_items(rows, src, chains, tagger, now, keep_days=7):
-    """보도자료 -> 산업별 기사. 제목에 그 산업 검색어나 종목 이름이 있는 산업에만 넣는다."""
+def press_items(rows, src, chains, tagger, now, terms_by_chain, keep_days=7):
+    """보도자료 -> 산업별 기사. 제목에 그 산업의 보도자료용 말(press_terms)이나 종목 이름이 있는 산업에만 넣는다."""
     out = {}
     for r in rows:
         pub = press_published(r["date"], now)
@@ -251,7 +251,7 @@ def press_items(rows, src, chains, tagger, now, keep_days=7):
             continue
         tags = tagger.tag(r["title"])
         for ch in chains:
-            terms = [t for q in ch.get("queries", []) for t in q]
+            terms = terms_by_chain.get(ch["id"], [])
             if not C.title_matches_chain(r["title"], terms, tags, set(ch.get("companies", []))):
                 continue
             out.setdefault(ch["id"], []).append({
@@ -263,7 +263,7 @@ def press_items(rows, src, chains, tagger, now, keep_days=7):
     return out
 
 
-def collect_press(sources, chains, tagger, now, fetcher, log):
+def collect_press(sources, chains, tagger, now, fetcher, log, terms_by_chain=None):
     results, errors, used = {}, [], []
     for src in sources:
         try:
@@ -276,7 +276,7 @@ def collect_press(sources, chains, tagger, now, fetcher, log):
             errors.append({"source": "press", "name": src.get("name"), "error": "목록에서 보도자료를 못 찾음 (화면 모양이 바뀌었을 수 있음)"})
             log("  ! 보도자료 %s: 목록에서 0건" % src.get("name"))
             continue
-        items = press_items(rows, src, chains, tagger, now)
+        items = press_items(rows, src, chains, tagger, now, terms_by_chain or {})
         for cid, lst in items.items():
             results.setdefault(cid, []).extend(lst)
         used.append(src)
@@ -492,7 +492,8 @@ def run(chains, companies, filters, pcfg, now, fetcher=None, log=functools.parti
 
     press_src = [p for p in pcfg.get("press", []) if p.get("enabled", True)]
     if press_src:
-        pr, errs, used = collect_press(press_src, chains, C.Tagger(companies), now, fetcher or dart_fetch, log)
+        pr, errs, used = collect_press(press_src, chains, C.Tagger(companies), now, fetcher or dart_fetch, log,
+                                       pcfg.get("press_terms", {}))
         errors += errs
         for cid, items in pr.items():
             for n in items:

@@ -230,16 +230,20 @@ footer p { max-width: 70ch; }
 
 <footer class="wrap">
   <h2>읽을 때 주의할 점</h2>
-  <p>매시간 구글 뉴스에서 산업별 검색어로 모은 기사 제목입니다. 같은 사건을 다룬 기사는 하나로 묶었고, '외 n곳'은 같은 내용을 쓴 다른 언론 수입니다. 종목 칩은 제목에 그 회사 이름이 나온 경우에만 붙습니다. 개인용이며 투자 권유가 아닙니다.</p>
+  <p id="news-note">매시간 구글 뉴스에서 산업별 검색어로 모은 기사 제목입니다. 같은 사건을 다룬 기사는 하나로 묶었고, '외 n곳'은 같은 내용을 쓴 다른 언론 수입니다. 종목 칩은 제목에 그 회사 이름이 나온 경우에만 붙습니다. 개인용이며 투자 권유가 아닙니다.</p>
 </footer>
 
 <button class="scrim" id="scrim" type="button" aria-label="닫기" hidden></button>
 <aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden></aside>
 
+<script src="edition.js"></script>
 <script src="newsfilter.js"></script>
 <script>
 (function () {
   "use strict";
+  // 판 설정 (edition.js). 파일을 못 읽으면 개인판으로 본다.
+  var ED = window.EDITION || { id: "personal", news: "data/news.json" };
+  if (ED.note) { var noteEl = document.getElementById("news-note"); if (noteEl) noteEl.textContent = ED.note; }
   // 산업 부제. 여기 없는 산업은 config/chains.json 의 sub 를 쓴다.
   var SUB = {
     "money": "AI 투자 자금이 어디서 들어와 어디로 나가는가", "ai-chip": "칩 한 개가 클라우드 데이터센터에 꽂히기까지",
@@ -336,6 +340,7 @@ footer p { max-width: 70ch; }
   }
   function emptyBox() {
     if (STATE === "ready" && NF.active() && !filterCo && !query) return '<div class="empty"><b>언론 필터(' + esc(NF.summary()) + ')에 맞는 뉴스가 없습니다.</b><span>등급을 더 켜거나 위의 ‘모두 보기’를 누르세요.</span></div>';
+    if (STATE === "failed" && ED.id === "public") return '<div class="empty"><b>공개용 뉴스를 준비하고 있습니다.</b><span>공시·정부 보도자료처럼 이용이 허락된 자료를 모으는 수집기가 붙으면 여기에 나옵니다. 공급망 지도와 기업 카드는 지금도 볼 수 있습니다.</span></div>';
     if (STATE === "failed") return '<div class="empty"><b>뉴스 파일을 불러오지 못했습니다.</b><span>수집기가 아직 한 번도 안 돌았거나 data/news.json 이 없을 수 있습니다.</span></div>';
     if (filterCo || query) return '<div class="empty"><b>조건에 맞는 뉴스가 없습니다.</b><span>필터를 풀면 전체 뉴스가 보입니다.</span></div>';
     return '<div class="empty"><b>아직 모인 뉴스가 없습니다.</b><span>다음 수집 때 채워집니다.</span></div>';
@@ -525,7 +530,7 @@ footer p { max-width: 70ch; }
   // ── 불러오기
   function getJSON(path) { return fetch(path + "?t=" + Date.now(), { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(path + " " + r.status); return r.json(); }); }
   function load() {
-    return Promise.all([getJSON("config/chains.json"), getJSON("config/companies.json"), getJSON("data/news.json").catch(function () { return null; }), getJSON("config/sources.json").catch(function () { return null; })])
+    return Promise.all([getJSON("config/chains.json"), getJSON("config/companies.json"), getJSON(ED.news).catch(function () { return null; }), getJSON("config/sources.json").catch(function () { return null; })])
       .then(function (res) {
         CHAINS = res[0].chains; CH = {}; ORDER = []; CHAINS.forEach(function (c) { CH[c.id] = c; ORDER.push(c.id); });
         CO = res[1];

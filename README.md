@@ -98,6 +98,22 @@
 
 **사람이 쓴 카드 고치기**: `config/cards/<id>.json` 을 고쳐 저장하면 몇 분 안에 카드가 다시 만들어집니다. 숫자는 출처(`src`) 원문 그대로 쓰고, 다 확인했으면 `"reviewed": true` 로 바꿉니다. 금지어가 들어가면 그 카드는 저장되지 않고 Actions 기록에 이유가 남습니다.
 
+## 개인판과 출시판
+
+같은 저장소에서 사이트 두 개가 나갑니다.
+
+| | 개인판 | 출시판 |
+|---|---|---|
+| 주소 | industry-map-drab.vercel.app | 출시판 Vercel 프로젝트 |
+| 올리는 것 | 저장소 전체 그대로 | `node build_public.mjs` 가 만든 `public/` 폴더만 |
+| 뉴스 | `data/news.json` (구글 뉴스, 개인용) | `data/public_news.json` (이용이 허락된 자료만, 수집기 준비 중) |
+| 판 설정 | 저장소의 `edition.js` | `public/edition.js` (빌드가 바꿔 씀) |
+
+- `build_public.mjs` 는 **넣는 목록**에 적힌 파일만 담습니다. 새 파일을 출시판에 넣으려면 이 목록에 추가해야 합니다.
+- 담은 뒤에 `data/news.json`, `.py` 파일, 구글 뉴스 링크(`news.google.com`)가 섞였는지 한 번 더 검사하고, 섞였으면 빌드를 멈춥니다. 그러면 출시판은 지난 배포가 그대로 유지됩니다.
+- 정식 공개 전에는 `robots.txt` 로 검색 수집을 막습니다. 공개할 때 `build_public.mjs` 의 `LAUNCHED` 를 `true` 로 바꿉니다.
+- 출시판 Vercel 설정: Build Command `node build_public.mjs`, Output Directory `public`, Install Command 비움.
+
 ## 다음 단계
 
 1. ~~매시간 검색·분류~~ ← 지금 여기

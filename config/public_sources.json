@@ -7,54 +7,269 @@
     "gdelt.domains": "실을 해외 언론. 여기 없는 사이트 기사는 버린다. 값은 화면에 보일 이름.",
     "gdelt.per_run": "한 번 돌 때 검색하는 산업 수. GDELT 는 5초에 한 번만 받아 주므로 산업을 돌아가며 검색한다.",
     "en_aliases": "영어 제목에서 종목을 알아보는 추가 이름. 기본 영어 이름은 지도(map.html)의 PROF 에서 읽는다.",
-    "en_skip": "흔한 영어 단어와 겹쳐서 영어 제목 태그에 쓰지 않을 종목 id."
+    "en_skip": "흔한 영어 단어와 겹쳐서 영어 제목 태그에 쓰지 않을 종목 id.",
+    "gdelt.enabled": "false 면 해외 기사를 받지 않는다. 2026-11-08 시험에서 GitHub Actions 서버에서 보낸 요청 대부분이 429(요청 너무 많음)로 막혀 꺼 둠."
   },
   "dart": {
-    "types": {"B": 3, "I": 10},
+    "types": {
+      "B": 3,
+      "I": 10
+    },
     "include": "잠정|실적|공급계약|배당|자기주식|유상증자|무상증자|전환사채|신주인수권|교환사채|합병|분할|최대주주|타법인주식|영업정지|소송|상장폐지|감자|투자판단|조회공시|풍문|기업설명회|시설투자|신규시설|영업양수|영업양도|자산양수|자산양도|채무보증|횡령|배임|회생|부도",
     "exclude": "특정증권등소유상황보고서|특정증권등거래계획보고서|주식등의대량보유상황보고서|자기주식취득결과보고서$|증권발행실적보고서|투자설명서|일괄신고추가서류|기업지배구조보고서"
   },
   "gdelt": {
+    "enabled": false,
     "per_run": 10,
     "timespan": "6h",
     "maxrecords": 75,
     "budget_seconds": 60,
     "queries": {
-      "money": ["AI capex", "hyperscaler", "AI data center", "OpenAI", "Anthropic", "CoreWeave", "Stargate"],
-      "ai-chip": ["Nvidia", "AI accelerator", "AI chip", "Broadcom", "TSMC", "AI server"],
-      "hbm": ["high bandwidth memory", "HBM4", "SK hynix", "Micron", "DRAM prices", "NAND prices"],
-      "semi": ["chip equipment", "semiconductor equipment", "ASML", "Applied Materials", "Lam Research", "Tokyo Electron"],
-      "network": ["optical transceiver", "optical module", "Lumentum", "Arista Networks", "co-packaged optics"],
-      "power": ["transformer shortage", "gas turbine", "GE Vernova", "Siemens Energy", "data center power", "power grid equipment"],
-      "nuclear": ["nuclear power", "small modular reactor", "Westinghouse", "uranium", "NuScale", "Cameco"],
-      "software": ["Salesforce", "ServiceNow", "Palantir", "enterprise AI", "cybersecurity"],
-      "refining": ["oil refining", "refining margins", "petrochemical", "crude oil prices", "OPEC"],
-      "renew": ["solar power", "offshore wind", "green hydrogen", "wind turbine"],
-      "ship": ["shipbuilding", "LNG carrier", "container shipping", "Hanwha Ocean", "HD Hyundai"],
-      "steel": ["steel prices", "steel tariffs", "POSCO", "copper prices", "aluminum prices"],
-      "defense": ["defense contract", "Hanwha Aerospace", "Hyundai Rotem", "LIG Nex1", "K2 tank", "K9 howitzer"],
-      "aero": ["Boeing", "Airbus", "SpaceX", "satellite launch", "aircraft orders"],
-      "minerals": ["rare earth", "critical minerals", "lithium prices", "MP Materials", "Korea Zinc"],
-      "chem": ["carbon fiber", "specialty chemicals", "spandex", "tire cord"],
-      "build": ["overseas construction", "construction orders", "plant contract", "Samsung C&T"],
-      "machine": ["excavator", "construction machinery", "Doosan Bobcat", "Caterpillar", "rolling stock"],
-      "recycle": ["battery recycling", "black mass", "recycled nickel"],
-      "auto": ["Hyundai Motor", "Kia Corp", "auto tariffs", "Tesla", "vehicle sales"],
-      "battery": ["LG Energy Solution", "Samsung SDI", "CATL", "energy storage system", "EV battery"],
-      "robot": ["humanoid robot", "Boston Dynamics", "Figure AI", "industrial robot", "Optimus"],
-      "display": ["OLED", "display panel", "Samsung Display", "LG Display"],
-      "devices": ["smartphone shipments", "PC shipments", "iPhone", "Xiaomi", "home appliances"],
-      "internet": ["Naver", "Kakao", "Krafton", "NCSoft", "Netmarble", "Coupang"],
-      "content": ["K-pop", "HYBE", "JYP Entertainment", "SM Entertainment", "Netflix", "K-drama"],
-      "consumer": ["K-beauty", "Korean cosmetics", "Amorepacific", "Samyang Foods", "Korean food exports"],
-      "fashion": ["apparel maker", "textile tariffs", "Youngone", "garment exports"],
-      "retail": ["Coupang", "e-commerce", "convenience store", "department store sales", "Lotte Shopping"],
-      "travel": ["duty free", "casino", "inbound tourists", "visa-free", "Hotel Shilla"],
-      "food": ["grain prices", "wheat prices", "corn prices", "fertilizer", "CJ CheilJedang"],
-      "finance": ["KB Financial", "Shinhan Financial", "Bank of Korea", "Korean banks", "value-up"],
-      "reit": ["REIT", "real estate investment trust", "Korean REITs"],
-      "pharma": ["FDA approval", "biosimilar", "Samsung Biologics", "Celltrion", "licensing deal"],
-      "medtech": ["medical device", "medical AI", "Lunit", "aesthetic device"]
+      "money": [
+        "AI capex",
+        "hyperscaler",
+        "AI data center",
+        "OpenAI",
+        "Anthropic",
+        "CoreWeave",
+        "Stargate"
+      ],
+      "ai-chip": [
+        "Nvidia",
+        "AI accelerator",
+        "AI chip",
+        "Broadcom",
+        "TSMC",
+        "AI server"
+      ],
+      "hbm": [
+        "high bandwidth memory",
+        "HBM4",
+        "SK hynix",
+        "Micron",
+        "DRAM prices",
+        "NAND prices"
+      ],
+      "semi": [
+        "chip equipment",
+        "semiconductor equipment",
+        "ASML",
+        "Applied Materials",
+        "Lam Research",
+        "Tokyo Electron"
+      ],
+      "network": [
+        "optical transceiver",
+        "optical module",
+        "Lumentum",
+        "Arista Networks",
+        "co-packaged optics"
+      ],
+      "power": [
+        "transformer shortage",
+        "gas turbine",
+        "GE Vernova",
+        "Siemens Energy",
+        "data center power",
+        "power grid equipment"
+      ],
+      "nuclear": [
+        "nuclear power",
+        "small modular reactor",
+        "Westinghouse",
+        "uranium",
+        "NuScale",
+        "Cameco"
+      ],
+      "software": [
+        "Salesforce",
+        "ServiceNow",
+        "Palantir",
+        "enterprise AI",
+        "cybersecurity"
+      ],
+      "refining": [
+        "oil refining",
+        "refining margins",
+        "petrochemical",
+        "crude oil prices",
+        "OPEC"
+      ],
+      "renew": [
+        "solar power",
+        "offshore wind",
+        "green hydrogen",
+        "wind turbine"
+      ],
+      "ship": [
+        "shipbuilding",
+        "LNG carrier",
+        "container shipping",
+        "Hanwha Ocean",
+        "HD Hyundai"
+      ],
+      "steel": [
+        "steel prices",
+        "steel tariffs",
+        "POSCO",
+        "copper prices",
+        "aluminum prices"
+      ],
+      "defense": [
+        "defense contract",
+        "Hanwha Aerospace",
+        "Hyundai Rotem",
+        "LIG Nex1",
+        "K2 tank",
+        "K9 howitzer"
+      ],
+      "aero": [
+        "Boeing",
+        "Airbus",
+        "SpaceX",
+        "satellite launch",
+        "aircraft orders"
+      ],
+      "minerals": [
+        "rare earth",
+        "critical minerals",
+        "lithium prices",
+        "MP Materials",
+        "Korea Zinc"
+      ],
+      "chem": [
+        "carbon fiber",
+        "specialty chemicals",
+        "spandex",
+        "tire cord"
+      ],
+      "build": [
+        "overseas construction",
+        "construction orders",
+        "plant contract",
+        "Samsung C&T"
+      ],
+      "machine": [
+        "excavator",
+        "construction machinery",
+        "Doosan Bobcat",
+        "Caterpillar",
+        "rolling stock"
+      ],
+      "recycle": [
+        "battery recycling",
+        "black mass",
+        "recycled nickel"
+      ],
+      "auto": [
+        "Hyundai Motor",
+        "Kia Corp",
+        "auto tariffs",
+        "Tesla",
+        "vehicle sales"
+      ],
+      "battery": [
+        "LG Energy Solution",
+        "Samsung SDI",
+        "CATL",
+        "energy storage system",
+        "EV battery"
+      ],
+      "robot": [
+        "humanoid robot",
+        "Boston Dynamics",
+        "Figure AI",
+        "industrial robot",
+        "Optimus"
+      ],
+      "display": [
+        "OLED",
+        "display panel",
+        "Samsung Display",
+        "LG Display"
+      ],
+      "devices": [
+        "smartphone shipments",
+        "PC shipments",
+        "iPhone",
+        "Xiaomi",
+        "home appliances"
+      ],
+      "internet": [
+        "Naver",
+        "Kakao",
+        "Krafton",
+        "NCSoft",
+        "Netmarble",
+        "Coupang"
+      ],
+      "content": [
+        "K-pop",
+        "HYBE",
+        "JYP Entertainment",
+        "SM Entertainment",
+        "Netflix",
+        "K-drama"
+      ],
+      "consumer": [
+        "K-beauty",
+        "Korean cosmetics",
+        "Amorepacific",
+        "Samyang Foods",
+        "Korean food exports"
+      ],
+      "fashion": [
+        "apparel maker",
+        "textile tariffs",
+        "Youngone",
+        "garment exports"
+      ],
+      "retail": [
+        "Coupang",
+        "e-commerce",
+        "convenience store",
+        "department store sales",
+        "Lotte Shopping"
+      ],
+      "travel": [
+        "duty free",
+        "casino",
+        "inbound tourists",
+        "visa-free",
+        "Hotel Shilla"
+      ],
+      "food": [
+        "grain prices",
+        "wheat prices",
+        "corn prices",
+        "fertilizer",
+        "CJ CheilJedang"
+      ],
+      "finance": [
+        "KB Financial",
+        "Shinhan Financial",
+        "Bank of Korea",
+        "Korean banks",
+        "value-up"
+      ],
+      "reit": [
+        "REIT",
+        "real estate investment trust",
+        "Korean REITs"
+      ],
+      "pharma": [
+        "FDA approval",
+        "biosimilar",
+        "Samsung Biologics",
+        "Celltrion",
+        "licensing deal"
+      ],
+      "medtech": [
+        "medical device",
+        "medical AI",
+        "Lunit",
+        "aesthetic device"
+      ]
     },
     "domains": {
       "reuters.com": "Reuters",
@@ -110,18 +325,59 @@
     }
   },
   "en_aliases": {
-    "googl": ["Google", "Alphabet"],
-    "meta": ["Meta"],
-    "msft": ["Microsoft"],
-    "amzn": ["Amazon", "AWS"],
-    "sec": ["Samsung Electronics", "Samsung"],
-    "skh": ["SK Hynix", "Hynix"],
-    "nvda": ["Nvidia"],
-    "tsmc": ["TSMC"],
-    "openai": ["OpenAI"],
-    "anthropic": ["Anthropic"],
-    "hmc": ["Hyundai Motor"],
-    "kia": ["Kia"]
+    "googl": [
+      "Google",
+      "Alphabet"
+    ],
+    "meta": [
+      "Meta"
+    ],
+    "msft": [
+      "Microsoft"
+    ],
+    "amzn": [
+      "Amazon",
+      "AWS"
+    ],
+    "sec": [
+      "Samsung Electronics",
+      "Samsung"
+    ],
+    "skh": [
+      "SK Hynix",
+      "Hynix"
+    ],
+    "nvda": [
+      "Nvidia"
+    ],
+    "tsmc": [
+      "TSMC"
+    ],
+    "openai": [
+      "OpenAI"
+    ],
+    "anthropic": [
+      "Anthropic"
+    ],
+    "hmc": [
+      "Hyundai Motor"
+    ],
+    "kia": [
+      "Kia"
+    ]
   },
-  "en_skip": ["cohr", "hyperscalers", "consumers", "advertisers", "enterprises", "bondmkt", "usutil", "usgas", "mideastoil", "hormuz", "retailkr", "nps"]
+  "en_skip": [
+    "cohr",
+    "hyperscalers",
+    "consumers",
+    "advertisers",
+    "enterprises",
+    "bondmkt",
+    "usutil",
+    "usgas",
+    "mideastoil",
+    "hormuz",
+    "retailkr",
+    "nps"
+  ]
 }

@@ -11,7 +11,7 @@ permissions:
 jobs:
   trial:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 6
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -19,12 +19,15 @@ jobs:
           python-version: "3.12"
       - name: 테스트
         run: python -m unittest -q test_collect_public.py test_collect.py
-      - name: 시험 수집 (저장 안 함, 모든 산업 검색)
+      - name: 시험 수집 (저장 안 함, 지난 금요일 공시)
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
-        run: time python -u collect_public.py --dry-run --gdelt-all
-      - name: 산업통상부 보도자료 사이트 확인 (다음 단계용)
+        run: time python -u collect_public.py --dry-run --dart-date 20261106
+      - name: 산업통상부 보도자료 목록 모양 확인 (다음 단계용)
         run: |
           UA="Mozilla/5.0 (compatible; supply-news-collector/1.0)"
-          echo "── robots.txt"; curl -sS -m 20 -A "$UA" https://www.motir.go.kr/robots.txt | head -40 || true
-          echo "── 목록 링크"; curl -sS -m 20 -A "$UA" "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c" | grep -o 'ATCL3f49a5a8c/[0-9]*/view[^"]*' | head -8 || true
+          curl -sS -m 20 -A "$UA" "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c" -o motir.html || true
+          wc -c motir.html || true
+          L=$(grep -n -m1 'ATCL3f49a5a8c/[0-9]*/view' motir.html | cut -d: -f1)
+          echo "첫 기사 줄: $L"
+          [ -n "$L" ] && sed -n "$((L-12)),$((L+30))p" motir.html | cut -c1-300 || true

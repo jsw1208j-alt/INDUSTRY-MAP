@@ -150,6 +150,7 @@ details summary { cursor: pointer; color: var(--accent); font-weight: 500; font-
   <a class="pill" href="map.html#index">종목 색인</a>
 </div></nav>
 <main id="app"><p class="state">불러오는 중…</p></main>
+<script src="edition.js"></script>
 <script src="newsfilter.js"></script>
 <script>
 (function () {
@@ -442,11 +443,11 @@ details summary { cursor: pointer; color: var(--accent); font-weight: 500; font-
     return '<nav class="toc" aria-label="이 페이지 목차">' + t.filter(function (x) { return x[2]; }).map(function (x) { return '<a href="#' + x[0] + '">' + esc(x[1]) + "</a>"; }).join("") + "</nav>";
   }
 
-  // ── 관련 뉴스 (data/news.json 에서 이 회사가 태그된 기사)
+  // ── 관련 뉴스 (판 설정의 뉴스 파일에서 이 회사가 태그된 기사. 파일이 없으면 칸을 숨긴다)
   function loadNews(c) {
     var slot = document.getElementById("news-slot"); if (!slot) return;
     Promise.all([
-      fetch("data/news.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }),
+      fetch(((window.EDITION || {}).news || "data/news.json") + "?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }),
       fetch("config/sources.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
     ]).then(function (res) {
       var d = res[0]; if (!d || !d.chains) return;

@@ -66,3 +66,24 @@ for cid, v in sorted(hits.items(), key=lambda x: -len(x[1])):
     print("\n[%s] %d건" % (cid, len(v)))
     for s, t in v[:4]:
         print("  %s | %s" % (s, t[:110]))
+
+# 어떤 언론이 많이 잡히는지 (허용 목록 보정용) — 최근 2시간
+import collections
+cnt = collections.Counter(); ex = {}
+for k in range(8):
+    ts = (base - timedelta(minutes=15 * k)).strftime("%Y%m%d%H%M%S")
+    try:
+        b, _ = get("http://data.gdeltproject.org/gdeltv2/%s.gkg.csv.zip" % ts)
+    except Exception:
+        continue
+    with zipfile.ZipFile(io.BytesIO(b)) as z:
+        data = z.read(z.namelist()[0]).decode("utf-8", "replace")
+    for line in data.split("\n"):
+        f = line.split("\t")
+        if len(f) < 27: continue
+        h = P.host_of(f[4]); cnt[h] += 1
+        m = TITLE.search(f[26])
+        if m and h not in ex: ex[h] = P.html_text(m.group(1))[:70]
+print("\n2시간 동안 기사 %d건, 사이트 %d곳. 많은 순:" % (sum(cnt.values()), len(cnt)))
+for h, n in cnt.most_common(70):
+    print("%4d %-32s %s" % (n, h, ex.get(h, "")))

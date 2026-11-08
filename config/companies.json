@@ -1759,10 +1759,12 @@
   ]
  },
  "lignex1": {
-  "name": "LIG넥스원",
+  "name": "LIG D&A",
   "code": "079550",
   "country": "KR",
   "aliases": [
+   "LIG디펜스앤에어로스페이스",
+   "LIG D&A",
    "LIG넥스원"
   ]
  },
@@ -2336,11 +2338,17 @@
   ]
  },
  "ncsoft": {
-  "name": "엔씨소프트",
+  "name": "엔씨(NC)",
   "code": "036570",
   "country": "KR",
   "aliases": [
-   "엔씨소프트"
+   "엔씨소프트",
+   "NC소프트",
+   "엔씨"
+  ],
+  "block_after": [
+   "다이노스",
+   "백화점"
   ]
  },
  "shiftup": {
@@ -3751,7 +3759,7 @@
  },
  "sqm": {
   "name": "SQM",
-  "code": "SQM",
+  "code": "SQM-B · SQM",
   "country": "CL",
   "aliases": [
    "SQM"
@@ -4271,17 +4279,20 @@
   ]
  },
  "hdcd": {
-  "name": "HDC현대산업개발",
+  "name": "IPARK현대산업개발",
   "code": "294870",
   "country": "KR",
   "aliases": [
+   "IPARK현대산업개발",
    "HDC현대산업개발",
+   "현대산업개발",
+   "IPARK현산",
    "HDC현산"
   ]
  },
  "sscne": {
   "name": "쌍용C&E",
-  "code": "003410",
+  "code": "비상장 (한앤컴퍼니, 2024년 상장폐지)",
   "country": "KR",
   "aliases": [
    "쌍용C&E"
@@ -4474,19 +4485,19 @@
  },
  "douzone": {
   "name": "더존비즈온",
-  "code": "012510",
+  "code": "비상장 (EQT, 2026년 상장폐지)",
   "country": "KR",
   "aliases": [
    "더존비즈온"
   ]
  },
  "hancom": {
-  "name": "한글과컴퓨터",
+  "name": "한컴",
   "code": "030520",
   "country": "KR",
   "aliases": [
-   "한글과컴퓨터",
-   "한컴"
+   "한컴",
+   "한글과컴퓨터"
   ]
  },
  "hotelshilla": {
@@ -4804,6 +4815,4361 @@
   "aliases": [
    "ESR켄달스퀘어리츠",
    "ESR켄달스퀘어"
+  ]
+ },
+ "tes": {
+  "name": "테스",
+  "code": "095610",
+  "country": "KR",
+  "aliases": [
+   "테스"
+  ],
+  "block_after": [
+   "트",
+   "트로",
+   "라",
+   "토",
+   "코"
+  ]
+ },
+ "wonikmat": {
+  "name": "원익머트리얼즈",
+  "code": "104830",
+  "country": "KR",
+  "aliases": [
+   "원익머트리얼즈"
+  ]
+ },
+ "foosung": {
+  "name": "후성",
+  "code": "093370",
+  "country": "KR",
+  "aliases": [
+   "후성",
+   "후성그룹"
+  ]
+ },
+ "fst": {
+  "name": "에프에스티",
+  "code": "036810",
+  "country": "KR",
+  "aliases": [
+   "에프에스티"
+  ]
+ },
+ "enf": {
+  "name": "이엔에프테크놀로지",
+  "code": "102710",
+  "country": "KR",
+  "aliases": [
+   "이엔에프테크놀로지"
+  ]
+ },
+ "dnf": {
+  "name": "디엔에프",
+  "code": "092070",
+  "country": "KR",
+  "aliases": [
+   "디엔에프"
+  ]
+ },
+ "lake": {
+  "name": "레이크머티리얼즈",
+  "code": "281740",
+  "country": "KR",
+  "aliases": [
+   "레이크머티리얼즈"
+  ]
+ },
+ "hyeng": {
+  "name": "한양이엔지",
+  "code": "045100",
+  "country": "KR",
+  "aliases": [
+   "한양이엔지"
+  ]
+ },
+ "wdx": {
+  "name": "월덱스",
+  "code": "101160",
+  "country": "KR",
+  "aliases": [
+   "월덱스"
+  ]
+ },
+ "bcnc": {
+  "name": "비씨엔씨",
+  "code": "146320",
+  "country": "KR",
+  "aliases": [
+   "비씨엔씨"
+  ]
+ },
+ "mico": {
+  "name": "미코",
+  "code": "059090",
+  "country": "KR",
+  "aliases": [
+   "미코세라믹스",
+   "미코(MiCo)"
+  ]
+ },
+ "komico": {
+  "name": "코미코",
+  "code": "183300",
+  "country": "KR",
+  "aliases": [
+   "코미코"
+  ]
+ },
+ "sti": {
+  "name": "에스티아이",
+  "code": "039440",
+  "country": "KR",
+  "aliases": [
+   "에스티아이"
+  ]
+ },
+ "zeus": {
+  "name": "제우스",
+  "code": "079370",
+  "country": "KR",
+  "aliases": [
+   "제우스"
+  ]
+ },
+ "lotvac": {
+  "name": "엘오티베큠",
+  "code": "083310",
+  "country": "KR",
+  "aliases": [
+   "엘오티베큠"
+  ]
+ },
+ "auros": {
+  "name": "오로스테크놀로지",
+  "code": "322310",
+  "country": "KR",
+  "aliases": [
+   "오로스테크놀로지"
+  ]
+ },
+ "intekplus": {
+  "name": "인텍플러스",
+  "code": "064290",
+  "country": "KR",
+  "aliases": [
+   "인텍플러스"
+  ]
+ },
+ "aptc": {
+  "name": "브이엠",
+  "code": "089970",
+  "country": "KR",
+  "aliases": [
+   "브이엠(VM)",
+   "에이피티씨"
+  ]
+ },
+ "gst": {
+  "name": "GST",
+  "code": "083450",
+  "country": "KR",
+  "aliases": [
+   "지에스티"
+  ]
+ },
+ "knj": {
+  "name": "케이엔제이",
+  "code": "272110",
+  "country": "KR",
+  "aliases": [
+   "케이엔제이"
+  ]
+ },
+ "screen": {
+  "name": "스크린홀딩스",
+  "code": "7735",
+  "country": "JP",
+  "aliases": [
+   "스크린홀딩스"
+  ]
+ },
+ "kokusai": {
+  "name": "고쿠사이일렉트릭",
+  "code": "6525",
+  "country": "JP",
+  "aliases": [
+   "고쿠사이일렉트릭"
+  ]
+ },
+ "resonac": {
+  "name": "레조낙",
+  "code": "4004",
+  "country": "JP",
+  "aliases": [
+   "레조낙"
+  ]
+ },
+ "onto": {
+  "name": "온투이노베이션",
+  "code": "ONTO",
+  "country": "US",
+  "aliases": [
+   "온투이노베이션"
+  ]
+ },
+ "nova": {
+  "name": "노바",
+  "code": "NVMI",
+  "country": "IL",
+  "aliases": [
+   "노바(Nova)",
+   "노바 메저링"
+  ]
+ },
+ "form": {
+  "name": "폼팩터",
+  "code": "FORM",
+  "country": "US",
+  "aliases": [
+   "폼팩터"
+  ]
+ },
+ "siltronic": {
+  "name": "실트로닉",
+  "code": "WAF",
+  "country": "DE",
+  "aliases": [
+   "실트로닉"
+  ]
+ },
+ "gwafers": {
+  "name": "글로벌웨이퍼스",
+  "code": "6488",
+  "country": "TW",
+  "aliases": [
+   "글로벌웨이퍼스"
+  ]
+ },
+ "merckkgaa": {
+  "name": "머크(독일)",
+  "code": "MRK",
+  "country": "DE",
+  "aliases": [
+   "머크KGaA",
+   "독일 머크",
+   "머크(독일)"
+  ]
+ },
+ "umc": {
+  "name": "UMC",
+  "code": "2303",
+  "country": "TW",
+  "aliases": [
+   "UMC"
+  ]
+ },
+ "gfs": {
+  "name": "글로벌파운드리즈",
+  "code": "GFS",
+  "country": "US",
+  "aliases": [
+   "글로벌파운드리즈"
+  ]
+ },
+ "smic": {
+  "name": "SMIC",
+  "code": "0981",
+  "country": "CN",
+  "aliases": [
+   "SMIC"
+  ]
+ },
+ "adi": {
+  "name": "아날로그디바이스",
+  "code": "ADI",
+  "country": "US",
+  "aliases": [
+   "아날로그디바이스"
+  ]
+ },
+ "mchp": {
+  "name": "마이크로칩",
+  "code": "MCHP",
+  "country": "US",
+  "aliases": [
+   "마이크로칩"
+  ]
+ },
+ "stm": {
+  "name": "ST마이크로",
+  "code": "STM",
+  "country": "CH",
+  "aliases": [
+   "ST마이크로"
+  ]
+ },
+ "protec": {
+  "name": "프로텍",
+  "code": "053610",
+  "country": "KR",
+  "aliases": [
+   "프로텍"
+  ]
+ },
+ "yc": {
+  "name": "와이씨",
+  "code": "232140",
+  "country": "KR",
+  "aliases": [
+   "와이씨(YC)",
+   "와이아이케이"
+  ]
+ },
+ "di": {
+  "name": "디아이",
+  "code": "003160",
+  "country": "KR",
+  "aliases": [
+   "디아이(DI)"
+  ]
+ },
+ "exicon": {
+  "name": "엑시콘",
+  "code": "092870",
+  "country": "KR",
+  "aliases": [
+   "엑시콘"
+  ]
+ },
+ "tse": {
+  "name": "티에스이",
+  "code": "131290",
+  "country": "KR",
+  "aliases": [
+   "티에스이"
+  ]
+ },
+ "tesna": {
+  "name": "두산테스나",
+  "code": "131970",
+  "country": "KR",
+  "aliases": [
+   "두산테스나"
+  ]
+ },
+ "lbsemi": {
+  "name": "LB세미콘",
+  "code": "061970",
+  "country": "KR",
+  "aliases": [
+   "LB세미콘",
+   "엘비세미콘"
+  ]
+ },
+ "nepes": {
+  "name": "네패스",
+  "code": "033640",
+  "country": "KR",
+  "aliases": [
+   "네패스"
+  ]
+ },
+ "duksanhm": {
+  "name": "덕산하이메탈",
+  "code": "077360",
+  "country": "KR",
+  "aliases": [
+   "덕산하이메탈"
+  ]
+ },
+ "haesung": {
+  "name": "해성디에스",
+  "code": "195870",
+  "country": "KR",
+  "aliases": [
+   "해성디에스"
+  ]
+ },
+ "fadu": {
+  "name": "파두",
+  "code": "440110",
+  "country": "KR",
+  "aliases": [
+   "파두"
+  ]
+ },
+ "jejusemi": {
+  "name": "제주반도체",
+  "code": "080220",
+  "country": "KR",
+  "aliases": [
+   "제주반도체"
+  ]
+ },
+ "amkor": {
+  "name": "앰코",
+  "code": "AMKR",
+  "country": "US",
+  "aliases": [
+   "앰코",
+   "앰코테크놀로지"
+  ]
+ },
+ "ase": {
+  "name": "ASE",
+  "code": "3711",
+  "country": "TW",
+  "aliases": [
+   "ASE"
+  ]
+ },
+ "wdc": {
+  "name": "웨스턴디지털",
+  "code": "WDC",
+  "country": "US",
+  "aliases": [
+   "웨스턴디지털"
+  ]
+ },
+ "stx": {
+  "name": "씨게이트",
+  "code": "STX",
+  "country": "US",
+  "aliases": [
+   "씨게이트"
+  ]
+ },
+ "nanya": {
+  "name": "난야",
+  "code": "2408",
+  "country": "TW",
+  "aliases": [
+   "난야"
+  ]
+ },
+ "kcircuit": {
+  "name": "코리아써키트",
+  "code": "007810",
+  "country": "KR",
+  "aliases": [
+   "코리아써키트"
+  ]
+ },
+ "tlb": {
+  "name": "티엘비",
+  "code": "356860",
+  "country": "KR",
+  "aliases": [
+   "티엘비"
+  ]
+ },
+ "adtech": {
+  "name": "에이디테크놀로지",
+  "code": "200710",
+  "country": "KR",
+  "aliases": [
+   "에이디테크놀로지"
+  ]
+ },
+ "openedges": {
+  "name": "오픈엣지테크놀로지",
+  "code": "394280",
+  "country": "KR",
+  "aliases": [
+   "오픈엣지테크놀로지"
+  ]
+ },
+ "chipsmedia": {
+  "name": "칩스앤미디어",
+  "code": "094360",
+  "country": "KR",
+  "aliases": [
+   "칩스앤미디어"
+  ]
+ },
+ "deepx": {
+  "name": "딥엑스",
+  "code": "비상장",
+  "country": "KR",
+  "aliases": [
+   "딥엑스"
+  ]
+ },
+ "hanwhavision": {
+  "name": "한화비전",
+  "code": "489790",
+  "country": "KR",
+  "aliases": [
+   "한화비전"
+  ]
+ },
+ "wistron": {
+  "name": "위스트론",
+  "code": "3231",
+  "country": "TW",
+  "aliases": [
+   "위스트론"
+  ]
+ },
+ "gigabyte": {
+  "name": "기가바이트",
+  "code": "2376",
+  "country": "TW",
+  "aliases": [
+   "기가바이트"
+  ]
+ },
+ "alchip": {
+  "name": "알칩",
+  "code": "3661",
+  "country": "TW",
+  "aliases": [
+   "알칩"
+  ]
+ },
+ "guc": {
+  "name": "GUC",
+  "code": "3443",
+  "country": "TW",
+  "aliases": [
+   "GUC"
+  ]
+ },
+ "snps": {
+  "name": "시놉시스",
+  "code": "SNPS",
+  "country": "US",
+  "aliases": [
+   "시놉시스"
+  ]
+ },
+ "cdns": {
+  "name": "케이던스",
+  "code": "CDNS",
+  "country": "US",
+  "aliases": [
+   "케이던스"
+  ]
+ },
+ "nbis": {
+  "name": "네비우스",
+  "code": "NBIS",
+  "country": "NL",
+  "aliases": [
+   "네비우스"
+  ]
+ },
+ "oe": {
+  "name": "오이솔루션",
+  "code": "138080",
+  "country": "KR",
+  "aliases": [
+   "오이솔루션"
+  ]
+ },
+ "hfr": {
+  "name": "에치에프알",
+  "code": "230240",
+  "country": "KR",
+  "aliases": [
+   "에치에프알"
+  ]
+ },
+ "dasan": {
+  "name": "다산네트웍스",
+  "code": "039560",
+  "country": "KR",
+  "aliases": [
+   "다산네트웍스"
+  ]
+ },
+ "ubiquoss": {
+  "name": "유비쿼스",
+  "code": "264450",
+  "country": "KR",
+  "aliases": [
+   "유비쿼스"
+  ]
+ },
+ "seojin": {
+  "name": "서진시스템",
+  "code": "178320",
+  "country": "KR",
+  "aliases": [
+   "서진시스템"
+  ]
+ },
+ "acetech": {
+  "name": "에이스테크",
+  "code": "088800",
+  "country": "KR",
+  "aliases": [
+   "에이스테크"
+  ]
+ },
+ "innowireless": {
+  "name": "LIG아큐버",
+  "code": "073490",
+  "country": "KR",
+  "aliases": [
+   "LIG아큐버",
+   "이노와이어리스"
+  ]
+ },
+ "tecon": {
+  "name": "TE커넥티비티",
+  "code": "TEL",
+  "country": "CH",
+  "aliases": [
+   "TE커넥티비티"
+  ]
+ },
+ "accton": {
+  "name": "어크톤",
+  "code": "2345",
+  "country": "TW",
+  "aliases": [
+   "어크톤"
+  ]
+ },
+ "fujikura": {
+  "name": "후지쿠라",
+  "code": "5803",
+  "country": "JP",
+  "aliases": [
+   "후지쿠라"
+  ]
+ },
+ "sumielec": {
+  "name": "스미토모전기",
+  "code": "5802",
+  "country": "JP",
+  "aliases": [
+   "스미토모전기",
+   "스미토모전공"
+  ]
+ },
+ "aaoi": {
+  "name": "AAOI",
+  "code": "AAOI",
+  "country": "US",
+  "aliases": [
+   "AAOI",
+   "어플라이드옵토"
+  ]
+ },
+ "tmus": {
+  "name": "T모바일 US",
+  "code": "TMUS",
+  "country": "US",
+  "aliases": [
+   "T모바일"
+  ]
+ },
+ "att": {
+  "name": "AT&T",
+  "code": "T",
+  "country": "US",
+  "aliases": [
+   "AT&T"
+  ]
+ },
+ "lsecoe": {
+  "name": "LS에코에너지",
+  "code": "229640",
+  "country": "KR",
+  "aliases": [
+   "LS에코에너지"
+  ]
+ },
+ "daewonwire": {
+  "name": "대원전선",
+  "code": "006340",
+  "country": "KR",
+  "aliases": [
+   "대원전선"
+  ]
+ },
+ "seojeon": {
+  "name": "서전기전",
+  "code": "189860",
+  "country": "KR",
+  "aliases": [
+   "서전기전"
+  ]
+ },
+ "kmelec": {
+  "name": "광명전기",
+  "code": "017040",
+  "country": "KR",
+  "aliases": [
+   "광명전기"
+  ]
+ },
+ "vitzrotech": {
+  "name": "비츠로테크",
+  "code": "042370",
+  "country": "KR",
+  "aliases": [
+   "비츠로테크"
+  ]
+ },
+ "pnctech": {
+  "name": "피앤씨테크",
+  "code": "237750",
+  "country": "KR",
+  "aliases": [
+   "피앤씨테크"
+  ]
+ },
+ "hyosungcorp": {
+  "name": "효성",
+  "code": "004800",
+  "country": "KR",
+  "aliases": [
+   "㈜효성",
+   "효성그룹"
+  ]
+ },
+ "lsmat": {
+  "name": "LS머트리얼즈",
+  "code": "417200",
+  "country": "KR",
+  "aliases": [
+   "LS머트리얼즈"
+  ]
+ },
+ "samwhacap": {
+  "name": "삼화콘덴서",
+  "code": "001820",
+  "country": "KR",
+  "aliases": [
+   "삼화콘덴서"
+  ]
+ },
+ "kenersol": {
+  "name": "케이엔솔",
+  "code": "053080",
+  "country": "KR",
+  "aliases": [
+   "케이엔솔"
+  ]
+ },
+ "pwr": {
+  "name": "퀀타 서비스",
+  "code": "PWR",
+  "country": "US",
+  "aliases": [
+   "퀀타서비스",
+   "콴타서비스"
+  ]
+ },
+ "nvt": {
+  "name": "엔벤트",
+  "code": "NVT",
+  "country": "GB",
+  "aliases": [
+   "엔벤트"
+  ]
+ },
+ "hubb": {
+  "name": "허벨",
+  "code": "HUBB",
+  "country": "US",
+  "aliases": [
+   "허벨"
+  ]
+ },
+ "cmi": {
+  "name": "커민스",
+  "code": "CMI",
+  "country": "US",
+  "aliases": [
+   "커민스"
+  ]
+ },
+ "gnrc": {
+  "name": "제너락",
+  "code": "GNRC",
+  "country": "US",
+  "aliases": [
+   "제너락"
+  ]
+ },
+ "melco": {
+  "name": "미쓰비시전기",
+  "code": "6503",
+  "country": "JP",
+  "aliases": [
+   "미쓰비시전기"
+  ]
+ },
+ "siemens": {
+  "name": "지멘스",
+  "code": "SIE",
+  "country": "DE",
+  "aliases": [
+   "지멘스"
+  ]
+ },
+ "legrand": {
+  "name": "르그랑",
+  "code": "LR",
+  "country": "FR",
+  "aliases": [
+   "르그랑"
+  ]
+ },
+ "nexans": {
+  "name": "넥상스",
+  "code": "NEX",
+  "country": "FR",
+  "aliases": [
+   "넥상스"
+  ]
+ },
+ "so": {
+  "name": "서던컴퍼니",
+  "code": "SO",
+  "country": "US",
+  "aliases": [
+   "서던컴퍼니"
+  ]
+ },
+ "wartsila": {
+  "name": "바르질라",
+  "code": "WRT1V",
+  "country": "FI",
+  "aliases": [
+   "바르질라"
+  ]
+ },
+ "enertork": {
+  "name": "에너토크",
+  "code": "019990",
+  "country": "KR",
+  "aliases": [
+   "에너토크"
+  ]
+ },
+ "iljinpower": {
+  "name": "일진파워",
+  "code": "094820",
+  "country": "KR",
+  "aliases": [
+   "일진파워"
+  ]
+ },
+ "orbitech": {
+  "name": "오르비텍",
+  "code": "046120",
+  "country": "KR",
+  "aliases": [
+   "오르비텍"
+  ]
+ },
+ "soosan": {
+  "name": "수산인더스트리",
+  "code": "126720",
+  "country": "KR",
+  "aliases": [
+   "수산인더스트리"
+  ]
+ },
+ "bosung": {
+  "name": "보성파워텍",
+  "code": "006910",
+  "country": "KR",
+  "aliases": [
+   "보성파워텍"
+  ]
+ },
+ "hylok": {
+  "name": "하이록코리아",
+  "code": "013030",
+  "country": "KR",
+  "aliases": [
+   "하이록코리아"
+  ]
+ },
+ "cw": {
+  "name": "커티스라이트",
+  "code": "CW",
+  "country": "US",
+  "aliases": [
+   "커티스라이트"
+  ]
+ },
+ "nxe": {
+  "name": "넥스젠",
+  "code": "NXE",
+  "country": "CA",
+  "aliases": [
+   "넥스젠에너지",
+   "넥스젠"
+  ]
+ },
+ "uec": {
+  "name": "우라늄 에너지",
+  "code": "UEC",
+  "country": "US",
+  "aliases": [
+   "우라늄에너지"
+  ]
+ },
+ "lotteinno": {
+  "name": "롯데이노베이트",
+  "code": "286940",
+  "country": "KR",
+  "aliases": [
+   "롯데이노베이트"
+  ]
+ },
+ "ssgic": {
+  "name": "신세계I&C",
+  "code": "035510",
+  "country": "KR",
+  "aliases": [
+   "신세계I&C"
+  ]
+ },
+ "poscodx": {
+  "name": "포스코DX",
+  "code": "022100",
+  "country": "KR",
+  "aliases": [
+   "포스코DX"
+  ]
+ },
+ "saltlux": {
+  "name": "솔트룩스",
+  "code": "304100",
+  "country": "KR",
+  "aliases": [
+   "솔트룩스"
+  ]
+ },
+ "konan": {
+  "name": "코난테크놀로지",
+  "code": "402030",
+  "country": "KR",
+  "aliases": [
+   "코난테크놀로지"
+  ]
+ },
+ "estsoft": {
+  "name": "이스트소프트",
+  "code": "047560",
+  "country": "KR",
+  "aliases": [
+   "이스트소프트"
+  ]
+ },
+ "polaris": {
+  "name": "폴라리스오피스",
+  "code": "041020",
+  "country": "KR",
+  "aliases": [
+   "폴라리스오피스"
+  ]
+ },
+ "wins": {
+  "name": "윈스테크넷",
+  "code": "136540",
+  "country": "KR",
+  "aliases": [
+   "윈스테크넷",
+   "윈스"
+  ],
+  "block_after": [
+   "턴",
+   "톤"
+  ]
+ },
+ "fasoo": {
+  "name": "파수AI",
+  "code": "150900",
+  "country": "KR",
+  "aliases": [
+   "파수AI",
+   "파수"
+  ],
+  "block_after": [
+   "꾼"
+  ]
+ },
+ "genians": {
+  "name": "지니언스",
+  "code": "263860",
+  "country": "KR",
+  "aliases": [
+   "지니언스"
+  ]
+ },
+ "raon": {
+  "name": "라온시큐어",
+  "code": "042510",
+  "country": "KR",
+  "aliases": [
+   "라온시큐어"
+  ]
+ },
+ "gabia": {
+  "name": "가비아",
+  "code": "079940",
+  "country": "KR",
+  "aliases": [
+   "가비아"
+  ]
+ },
+ "kinx": {
+  "name": "케이아이엔엑스",
+  "code": "093320",
+  "country": "KR",
+  "aliases": [
+   "케이아이엔엑스"
+  ]
+ },
+ "nhn": {
+  "name": "NHN",
+  "code": "181710",
+  "country": "KR",
+  "aliases": [
+   "NHN"
+  ]
+ },
+ "webcash": {
+  "name": "웹케시",
+  "code": "053580",
+  "country": "KR",
+  "aliases": [
+   "웹케시"
+  ]
+ },
+ "adbe": {
+  "name": "어도비",
+  "code": "ADBE",
+  "country": "US",
+  "aliases": [
+   "어도비"
+  ]
+ },
+ "ddog": {
+  "name": "데이터독",
+  "code": "DDOG",
+  "country": "US",
+  "aliases": [
+   "데이터독"
+  ]
+ },
+ "net": {
+  "name": "클라우드플레어",
+  "code": "NET",
+  "country": "US",
+  "aliases": [
+   "클라우드플레어"
+  ]
+ },
+ "zs": {
+  "name": "지스케일러",
+  "code": "ZS",
+  "country": "US",
+  "aliases": [
+   "지스케일러"
+  ]
+ },
+ "ftnt": {
+  "name": "포티넷",
+  "code": "FTNT",
+  "country": "US",
+  "aliases": [
+   "포티넷"
+  ]
+ },
+ "ibm": {
+  "name": "IBM",
+  "code": "IBM",
+  "country": "US",
+  "aliases": [
+   "IBM"
+  ]
+ },
+ "acn": {
+  "name": "액센츄어",
+  "code": "ACN",
+  "country": "IE",
+  "aliases": [
+   "액센츄어"
+  ]
+ },
+ "khc": {
+  "name": "대한유화",
+  "code": "006650",
+  "country": "KR",
+  "aliases": [
+   "대한유화"
+  ]
+ },
+ "hschem": {
+  "name": "효성화학",
+  "code": "298000",
+  "country": "KR",
+  "aliases": [
+   "효성화학"
+  ]
+ },
+ "taekwangind": {
+  "name": "태광산업",
+  "code": "003240",
+  "country": "KR",
+  "aliases": [
+   "태광산업"
+  ]
+ },
+ "skgas": {
+  "name": "SK가스",
+  "code": "018670",
+  "country": "KR",
+  "aliases": [
+   "SK가스"
+  ]
+ },
+ "e1": {
+  "name": "E1",
+  "code": "017940",
+  "country": "KR",
+  "aliases": [
+   "E1"
+  ]
+ },
+ "kdyuhwa": {
+  "name": "극동유화",
+  "code": "014530",
+  "country": "KR",
+  "aliases": [
+   "극동유화"
+  ]
+ },
+ "songwon": {
+  "name": "송원산업",
+  "code": "004430",
+  "country": "KR",
+  "aliases": [
+   "송원산업"
+  ]
+ },
+ "aekyungchem": {
+  "name": "애경케미칼",
+  "code": "161000",
+  "country": "KR",
+  "aliases": [
+   "애경케미칼"
+  ]
+ },
+ "huchems": {
+  "name": "TKG휴켐스",
+  "code": "069260",
+  "country": "KR",
+  "aliases": [
+   "TKG휴켐스",
+   "휴켐스"
+  ]
+ },
+ "tte": {
+  "name": "토탈에너지스",
+  "code": "TTE",
+  "country": "FR",
+  "aliases": [
+   "토탈에너지스"
+  ]
+ },
+ "bp": {
+  "name": "BP",
+  "code": "BP.",
+  "country": "GB",
+  "aliases": [
+   "브리티시페트롤리엄",
+   "BP(브리티시페트롤리엄)"
+  ]
+ },
+ "basf": {
+  "name": "BASF",
+  "code": "BAS",
+  "country": "DE",
+  "aliases": [
+   "BASF",
+   "바스프"
+  ]
+ },
+ "lyb": {
+  "name": "라이온델바셀",
+  "code": "LYB",
+  "country": "NL",
+  "aliases": [
+   "라이온델바셀"
+  ]
+ },
+ "formosa": {
+  "name": "포모사플라스틱",
+  "code": "1301",
+  "country": "TW",
+  "aliases": [
+   "포모사플라스틱"
+  ]
+ },
+ "wds": {
+  "name": "우드사이드",
+  "code": "WDS",
+  "country": "AU",
+  "aliases": [
+   "우드사이드"
+  ]
+ },
+ "vg": {
+  "name": "벤처글로벌",
+  "code": "VG",
+  "country": "US",
+  "aliases": [
+   "벤처글로벌"
+  ]
+ },
+ "cop": {
+  "name": "코노코필립스",
+  "code": "COP",
+  "country": "US",
+  "aliases": [
+   "코노코필립스"
+  ]
+ },
+ "csbearing": {
+  "name": "씨에스베어링",
+  "code": "297090",
+  "country": "KR",
+  "aliases": [
+   "씨에스베어링"
+  ]
+ },
+ "unison": {
+  "name": "유니슨",
+  "code": "018000",
+  "country": "KR",
+  "aliases": [
+   "유니슨"
+  ]
+ },
+ "daemyung": {
+  "name": "대명에너지",
+  "code": "389260",
+  "country": "KR",
+  "aliases": [
+   "대명에너지"
+  ]
+ },
+ "sketernix": {
+  "name": "SK이터닉스",
+  "code": "475150",
+  "country": "KR",
+  "aliases": [
+   "SK이터닉스"
+  ]
+ },
+ "hdes": {
+  "name": "HD현대에너지솔루션",
+  "code": "322000",
+  "country": "KR",
+  "aliases": [
+   "HD현대에너지솔루션"
+  ]
+ },
+ "shinsung": {
+  "name": "신성이엔지",
+  "code": "011930",
+  "country": "KR",
+  "aliases": [
+   "신성이엔지"
+  ]
+ },
+ "bhfc": {
+  "name": "범한퓨얼셀",
+  "code": "382900",
+  "country": "KR",
+  "aliases": [
+   "범한퓨얼셀"
+  ]
+ },
+ "iljinhy": {
+  "name": "일진하이솔루스",
+  "code": "271940",
+  "country": "KR",
+  "aliases": [
+   "일진하이솔루스"
+  ]
+ },
+ "vinatech": {
+  "name": "비나텍",
+  "code": "126340",
+  "country": "KR",
+  "aliases": [
+   "비나텍"
+  ]
+ },
+ "enph": {
+  "name": "인페이즈",
+  "code": "ENPH",
+  "country": "US",
+  "aliases": [
+   "인페이즈"
+  ]
+ },
+ "nxt": {
+  "name": "넥스트파워",
+  "code": "NXT",
+  "country": "US",
+  "aliases": [
+   "넥스트파워",
+   "넥스트래커"
+  ]
+ },
+ "longi": {
+  "name": "론지",
+  "code": "601012",
+  "country": "CN",
+  "aliases": [
+   "론지"
+  ]
+ },
+ "rwe": {
+  "name": "RWE",
+  "code": "RWE",
+  "country": "DE",
+  "aliases": [
+   "RWE"
+  ]
+ },
+ "ibe": {
+  "name": "이베르드롤라",
+  "code": "IBE",
+  "country": "ES",
+  "aliases": [
+   "이베르드롤라"
+  ]
+ },
+ "nordex": {
+  "name": "노르덱스",
+  "code": "NDX1",
+  "country": "DE",
+  "aliases": [
+   "노르덱스"
+  ]
+ },
+ "inhwa": {
+  "name": "인화정공",
+  "code": "101930",
+  "country": "KR",
+  "aliases": [
+   "인화정공"
+  ]
+ },
+ "oriental": {
+  "name": "오리엔탈정공",
+  "code": "014940",
+  "country": "KR",
+  "aliases": [
+   "오리엔탈정공"
+  ]
+ },
+ "daeyang": {
+  "name": "대양전기공업",
+  "code": "108380",
+  "country": "KR",
+  "aliases": [
+   "대양전기공업"
+  ]
+ },
+ "kss": {
+  "name": "KSS해운",
+  "code": "044450",
+  "country": "KR",
+  "aliases": [
+   "KSS해운"
+  ]
+ },
+ "evergreen": {
+  "name": "에버그린",
+  "code": "2603",
+  "country": "TW",
+  "aliases": [
+   "에버그린해운",
+   "에버그린마린"
+  ]
+ },
+ "coscoship": {
+  "name": "코스코해운",
+  "code": "1919",
+  "country": "HK",
+  "aliases": [
+   "코스코해운",
+   "COSCO"
+  ]
+ },
+ "hlag": {
+  "name": "하팍로이드",
+  "code": "HLAG",
+  "country": "DE",
+  "aliases": [
+   "하팍로이드"
+  ]
+ },
+ "zim": {
+  "name": "ZIM",
+  "code": "ZIM",
+  "country": "IL",
+  "aliases": [
+   "ZIM",
+   "짐라인"
+  ]
+ },
+ "yzj": {
+  "name": "양쯔장조선",
+  "code": "BS6",
+  "country": "SG",
+  "aliases": [
+   "양쯔장조선"
+  ]
+ },
+ "fro": {
+  "name": "프론트라인",
+  "code": "FRO",
+  "country": "CY",
+  "aliases": [
+   "프론트라인(Frontline)"
+  ]
+ },
+ "kgsteel": {
+  "name": "KG스틸",
+  "code": "016380",
+  "country": "KR",
+  "aliases": [
+   "KG스틸"
+  ]
+ },
+ "dkcm": {
+  "name": "동국씨엠",
+  "code": "460850",
+  "country": "KR",
+  "aliases": [
+   "동국씨엠"
+  ]
+ },
+ "poscosteelion": {
+  "name": "포스코스틸리온",
+  "code": "058430",
+  "country": "KR",
+  "aliases": [
+   "포스코스틸리온"
+  ]
+ },
+ "dsr": {
+  "name": "대한제강",
+  "code": "084010",
+  "country": "KR",
+  "aliases": [
+   "대한제강"
+  ]
+ },
+ "kisco": {
+  "name": "한국철강",
+  "code": "104700",
+  "country": "KR",
+  "aliases": [
+   "한국철강"
+  ]
+ },
+ "seahspecial": {
+  "name": "세아특수강",
+  "code": "비상장 (세아베스틸지주 계열)",
+  "country": "KR",
+  "aliases": [
+   "세아특수강"
+  ]
+ },
+ "seahsteelh": {
+  "name": "세아제강지주",
+  "code": "003030",
+  "country": "KR",
+  "aliases": [
+   "세아제강지주"
+  ]
+ },
+ "nexteel": {
+  "name": "넥스틸",
+  "code": "092790",
+  "country": "KR",
+  "aliases": [
+   "넥스틸"
+  ]
+ },
+ "kiswire": {
+  "name": "고려제강",
+  "code": "002240",
+  "country": "KR",
+  "aliases": [
+   "고려제강"
+  ]
+ },
+ "leegu": {
+  "name": "이구산업",
+  "code": "025820",
+  "country": "KR",
+  "aliases": [
+   "이구산업"
+  ]
+ },
+ "daechang": {
+  "name": "대창",
+  "code": "012800",
+  "country": "KR",
+  "aliases": [
+   "㈜대창"
+  ]
+ },
+ "mt": {
+  "name": "아르셀로미탈",
+  "code": "MT",
+  "country": "LU",
+  "aliases": [
+   "아르셀로미탈"
+  ]
+ },
+ "stld": {
+  "name": "스틸다이내믹스",
+  "code": "STLD",
+  "country": "US",
+  "aliases": [
+   "스틸다이내믹스"
+  ]
+ },
+ "jfe": {
+  "name": "JFE홀딩스",
+  "code": "5411",
+  "country": "JP",
+  "aliases": [
+   "JFE"
+  ]
+ },
+ "clf": {
+  "name": "클리블랜드클리프스",
+  "code": "CLF",
+  "country": "US",
+  "aliases": [
+   "클리블랜드클리프스"
+  ]
+ },
+ "aa": {
+  "name": "알코아",
+  "code": "AA",
+  "country": "US",
+  "aliases": [
+   "알코아"
+  ]
+ },
+ "poscomtech": {
+  "name": "포스코엠텍",
+  "code": "009520",
+  "country": "KR",
+  "aliases": [
+   "포스코엠텍"
+  ]
+ },
+ "pls": {
+  "name": "필바라미네랄스",
+  "code": "PLS",
+  "country": "AU",
+  "aliases": [
+   "필바라미네랄스"
+  ]
+ },
+ "ganfeng": {
+  "name": "간펑리튬",
+  "code": "002460",
+  "country": "CN",
+  "aliases": [
+   "간펑리튬"
+  ]
+ },
+ "tianqi": {
+  "name": "톈치리튬",
+  "code": "002466",
+  "country": "CN",
+  "aliases": [
+   "톈치리튬"
+  ]
+ },
+ "uuuu": {
+  "name": "에너지퓨얼스",
+  "code": "UUUU",
+  "country": "US",
+  "aliases": [
+   "에너지퓨얼스"
+  ]
+ },
+ "jlmag": {
+  "name": "JL맥",
+  "code": "300748",
+  "country": "CN",
+  "aliases": [
+   "JL맥",
+   "진리자석"
+  ]
+ },
+ "huayou": {
+  "name": "화유코발트",
+  "code": "603799",
+  "country": "CN",
+  "aliases": [
+   "화유코발트"
+  ]
+ },
+ "cmoc": {
+  "name": "CMOC",
+  "code": "603993",
+  "country": "CN",
+  "aliases": [
+   "CMOC",
+   "뤄양몰리브덴"
+  ]
+ },
+ "teck": {
+  "name": "테크리소시스",
+  "code": "TECK",
+  "country": "CA",
+  "aliases": [
+   "테크리소시스",
+   "테크 리소시스"
+  ]
+ },
+ "scco": {
+  "name": "서던코퍼",
+  "code": "SCCO",
+  "country": "US",
+  "aliases": [
+   "서던코퍼"
+  ]
+ },
+ "victek": {
+  "name": "빅텍",
+  "code": "065450",
+  "country": "KR",
+  "aliases": [
+   "빅텍"
+  ]
+ },
+ "speco": {
+  "name": "스페코",
+  "code": "013810",
+  "country": "KR",
+  "aliases": [
+   "스페코"
+  ]
+ },
+ "huneed": {
+  "name": "휴니드",
+  "code": "005870",
+  "country": "KR",
+  "aliases": [
+   "휴니드"
+  ]
+ },
+ "kotz": {
+  "name": "코츠테크놀로지",
+  "code": "448710",
+  "country": "KR",
+  "aliases": [
+   "코츠테크놀로지"
+  ]
+ },
+ "hanilforg": {
+  "name": "한일단조",
+  "code": "024740",
+  "country": "KR",
+  "aliases": [
+   "한일단조"
+  ]
+ },
+ "genohco": {
+  "name": "제노코",
+  "code": "361390",
+  "country": "KR",
+  "aliases": [
+   "제노코"
+  ]
+ },
+ "vitzrocell": {
+  "name": "비츠로셀",
+  "code": "082920",
+  "country": "KR",
+  "aliases": [
+   "비츠로셀"
+  ]
+ },
+ "lhx": {
+  "name": "L3해리스",
+  "code": "LHX",
+  "country": "US",
+  "aliases": [
+   "L3해리스"
+  ]
+ },
+ "hensoldt": {
+  "name": "헨솔트",
+  "code": "HAG",
+  "country": "DE",
+  "aliases": [
+   "헨솔트"
+  ]
+ },
+ "kog": {
+  "name": "콩스베르그",
+  "code": "KOG",
+  "country": "NO",
+  "aliases": [
+   "콩스베르그"
+  ]
+ },
+ "eslt": {
+  "name": "엘빗시스템즈",
+  "code": "ESLT",
+  "country": "IL",
+  "aliases": [
+   "엘빗시스템즈"
+  ]
+ },
+ "ktos": {
+  "name": "크라토스",
+  "code": "KTOS",
+  "country": "US",
+  "aliases": [
+   "크라토스"
+  ]
+ },
+ "avav": {
+  "name": "에어로바이런먼트",
+  "code": "AVAV",
+  "country": "US",
+  "aliases": [
+   "에어로바이런먼트"
+  ]
+ },
+ "tway": {
+  "name": "트리니티항공",
+  "code": "091810",
+  "country": "KR",
+  "aliases": [
+   "트리니티항공",
+   "티웨이항공",
+   "티웨이"
+  ]
+ },
+ "asiana": {
+  "name": "아시아나항공",
+  "code": "020560",
+  "country": "KR",
+  "aliases": [
+   "아시아나항공"
+  ]
+ },
+ "airbusan": {
+  "name": "에어부산",
+  "code": "298690",
+  "country": "KR",
+  "aliases": [
+   "에어부산"
+  ]
+ },
+ "apsat": {
+  "name": "AP위성",
+  "code": "211270",
+  "country": "KR",
+  "aliases": [
+   "AP위성"
+  ]
+ },
+ "contec": {
+  "name": "컨텍",
+  "code": "451760",
+  "country": "KR",
+  "aliases": [
+   "컨텍"
+  ]
+ },
+ "embraer": {
+  "name": "엠브라에르",
+  "code": "EMBJ",
+  "country": "BR",
+  "aliases": [
+   "엠브라에르"
+  ]
+ },
+ "hwm": {
+  "name": "하우멧",
+  "code": "HWM",
+  "country": "US",
+  "aliases": [
+   "하우멧"
+  ]
+ },
+ "tdg": {
+  "name": "트랜스다임",
+  "code": "TDG",
+  "country": "US",
+  "aliases": [
+   "트랜스다임"
+  ]
+ },
+ "mtu": {
+  "name": "MTU에어로엔진",
+  "code": "MTX",
+  "country": "DE",
+  "aliases": [
+   "MTU에어로",
+   "MTU"
+  ]
+ },
+ "asts": {
+  "name": "AST스페이스모바일",
+  "code": "ASTS",
+  "country": "US",
+  "aliases": [
+   "AST스페이스모바일"
+  ]
+ },
+ "dal": {
+  "name": "델타항공",
+  "code": "DAL",
+  "country": "US",
+  "aliases": [
+   "델타항공"
+  ]
+ },
+ "kukdo": {
+  "name": "국도화학",
+  "code": "007690",
+  "country": "KR",
+  "aliases": [
+   "국도화학"
+  ]
+ },
+ "yulchon": {
+  "name": "율촌화학",
+  "code": "008730",
+  "country": "KR",
+  "aliases": [
+   "율촌화학"
+  ]
+ },
+ "inox": {
+  "name": "이녹스첨단소재",
+  "code": "272290",
+  "country": "KR",
+  "aliases": [
+   "이녹스첨단소재"
+  ]
+ },
+ "isuspc": {
+  "name": "이수스페셜티케미컬",
+  "code": "457190",
+  "country": "KR",
+  "aliases": [
+   "이수스페셜티케미컬"
+  ]
+ },
+ "apd": {
+  "name": "에어프로덕츠",
+  "code": "APD",
+  "country": "US",
+  "aliases": [
+   "에어프로덕츠"
+  ]
+ },
+ "dd": {
+  "name": "듀폰",
+  "code": "DD",
+  "country": "US",
+  "aliases": [
+   "듀폰"
+  ]
+ },
+ "mmm": {
+  "name": "3M",
+  "code": "MMM",
+  "country": "US",
+  "aliases": [
+   "3M"
+  ]
+ },
+ "sumichem": {
+  "name": "스미토모화학",
+  "code": "4005",
+  "country": "JP",
+  "aliases": [
+   "스미토모화학"
+  ]
+ },
+ "wanhua": {
+  "name": "완화화학",
+  "code": "600309",
+  "country": "CN",
+  "aliases": [
+   "완화화학"
+  ]
+ },
+ "hxl": {
+  "name": "헥셀",
+  "code": "HXL",
+  "country": "US",
+  "aliases": [
+   "헥셀"
+  ]
+ },
+ "asahikasei": {
+  "name": "아사히카세이",
+  "code": "3407",
+  "country": "JP",
+  "aliases": [
+   "아사히카세이"
+  ]
+ },
+ "nitto": {
+  "name": "닛토덴코",
+  "code": "6988",
+  "country": "JP",
+  "aliases": [
+   "닛토덴코"
+  ]
+ },
+ "kyeryong": {
+  "name": "계룡건설",
+  "code": "013580",
+  "country": "KR",
+  "aliases": [
+   "계룡건설"
+  ]
+ },
+ "taeyoung": {
+  "name": "태영건설",
+  "code": "009410",
+  "country": "KR",
+  "aliases": [
+   "태영건설"
+  ]
+ },
+ "kumhoenc": {
+  "name": "금호건설",
+  "code": "002990",
+  "country": "KR",
+  "aliases": [
+   "금호건설"
+  ]
+ },
+ "kolonglobal": {
+  "name": "코오롱글로벌",
+  "code": "003070",
+  "country": "KR",
+  "aliases": [
+   "코오롱글로벌"
+  ]
+ },
+ "dongbu": {
+  "name": "동부건설",
+  "code": "005960",
+  "country": "KR",
+  "aliases": [
+   "동부건설"
+  ]
+ },
+ "isdongseo": {
+  "name": "아이에스동서",
+  "code": "010780",
+  "country": "KR",
+  "aliases": [
+   "아이에스동서"
+  ]
+ },
+ "dlholding": {
+  "name": "DL",
+  "code": "000210",
+  "country": "KR",
+  "aliases": [
+   "DL그룹",
+   "DL㈜"
+  ]
+ },
+ "asiacem": {
+  "name": "아세아시멘트",
+  "code": "183190",
+  "country": "KR",
+  "aliases": [
+   "아세아시멘트"
+  ]
+ },
+ "sungshin": {
+  "name": "성신양회",
+  "code": "004980",
+  "country": "KR",
+  "aliases": [
+   "성신양회"
+  ]
+ },
+ "sampyocem": {
+  "name": "삼표시멘트",
+  "code": "038500",
+  "country": "KR",
+  "aliases": [
+   "삼표시멘트"
+  ]
+ },
+ "eugenecorp": {
+  "name": "유진기업",
+  "code": "023410",
+  "country": "KR",
+  "aliases": [
+   "유진기업"
+  ]
+ },
+ "byucksan": {
+  "name": "벽산",
+  "code": "007210",
+  "country": "KR",
+  "aliases": [
+   "벽산"
+  ]
+ },
+ "dongwha": {
+  "name": "동화기업",
+  "code": "025900",
+  "country": "KR",
+  "aliases": [
+   "동화기업"
+  ]
+ },
+ "hdlivart": {
+  "name": "현대리바트",
+  "code": "079430",
+  "country": "KR",
+  "aliases": [
+   "현대리바트"
+  ]
+ },
+ "kccglass": {
+  "name": "KCC글라스",
+  "code": "344820",
+  "country": "KR",
+  "aliases": [
+   "KCC글라스"
+  ]
+ },
+ "vinci": {
+  "name": "뱅시",
+  "code": "DG",
+  "country": "FR",
+  "aliases": [
+   "뱅시"
+  ]
+ },
+ "crh": {
+  "name": "CRH",
+  "code": "CRH",
+  "country": "IE",
+  "aliases": [
+   "CRH"
+  ]
+ },
+ "holn": {
+  "name": "홀심",
+  "code": "HOLN",
+  "country": "CH",
+  "aliases": [
+   "홀심"
+  ]
+ },
+ "vmc": {
+  "name": "벌컨머티리얼즈",
+  "code": "VMC",
+  "country": "US",
+  "aliases": [
+   "벌컨머티리얼즈"
+  ]
+ },
+ "fix": {
+  "name": "컴포트시스템즈",
+  "code": "FIX",
+  "country": "US",
+  "aliases": [
+   "컴포트시스템즈"
+  ]
+ },
+ "eme": {
+  "name": "EMCOR",
+  "code": "EME",
+  "country": "US",
+  "aliases": [
+   "EMCOR"
+  ]
+ },
+ "daikin": {
+  "name": "다이킨",
+  "code": "6367",
+  "country": "JP",
+  "aliases": [
+   "다이킨"
+  ]
+ },
+ "dawonsys": {
+  "name": "다원시스",
+  "code": "068240",
+  "country": "KR",
+  "aliases": [
+   "다원시스"
+  ]
+ },
+ "daeati": {
+  "name": "대아티아이",
+  "code": "045390",
+  "country": "KR",
+  "aliases": [
+   "대아티아이"
+  ]
+ },
+ "jinsung": {
+  "name": "진성티이씨",
+  "code": "036890",
+  "country": "KR",
+  "aliases": [
+   "진성티이씨"
+  ]
+ },
+ "samickthk": {
+  "name": "삼익THK",
+  "code": "004380",
+  "country": "KR",
+  "aliases": [
+   "삼익THK"
+  ]
+ },
+ "hcm": {
+  "name": "히타치건기",
+  "code": "6305",
+  "country": "JP",
+  "aliases": [
+   "히타치건기"
+  ]
+ },
+ "volvo": {
+  "name": "볼보그룹",
+  "code": "VOLV-B",
+  "country": "SE",
+  "aliases": [
+   "볼보그룹"
+  ]
+ },
+ "sany": {
+  "name": "싼이중공업",
+  "code": "600031",
+  "country": "CN",
+  "aliases": [
+   "싼이중공업"
+  ]
+ },
+ "kubota": {
+  "name": "쿠보타",
+  "code": "6326",
+  "country": "JP",
+  "aliases": [
+   "쿠보타"
+  ]
+ },
+ "cnh": {
+  "name": "CNH인더스트리얼",
+  "code": "CNH",
+  "country": "GB",
+  "aliases": [
+   "CNH인더스트리얼"
+  ]
+ },
+ "kone": {
+  "name": "코네",
+  "code": "KNEBV",
+  "country": "FI",
+  "aliases": [
+   "코네(KONE)"
+  ]
+ },
+ "schindler": {
+  "name": "쉰들러",
+  "code": "SCHP",
+  "country": "CH",
+  "aliases": [
+   "쉰들러"
+  ]
+ },
+ "atco": {
+  "name": "아틀라스콥코",
+  "code": "ATCO-A",
+  "country": "SE",
+  "aliases": [
+   "아틀라스콥코"
+  ]
+ },
+ "keyence": {
+  "name": "키엔스",
+  "code": "6861",
+  "country": "JP",
+  "aliases": [
+   "키엔스"
+  ]
+ },
+ "smc": {
+  "name": "SMC",
+  "code": "6273",
+  "country": "JP",
+  "aliases": [
+   "SMC코퍼레이션"
+  ]
+ },
+ "saebit": {
+  "name": "새빗켐",
+  "code": "107600",
+  "country": "KR",
+  "aliases": [
+   "새빗켐"
+  ]
+ },
+ "insun": {
+  "name": "인선이엔티",
+  "code": "060150",
+  "country": "KR",
+  "aliases": [
+   "인선이엔티"
+  ]
+ },
+ "rsg": {
+  "name": "리퍼블릭서비스",
+  "code": "RSG",
+  "country": "US",
+  "aliases": [
+   "리퍼블릭서비스"
+  ]
+ },
+ "veolia": {
+  "name": "베올리아",
+  "code": "VIE",
+  "country": "FR",
+  "aliases": [
+   "베올리아"
+  ]
+ },
+ "gem": {
+  "name": "GEM",
+  "code": "002340",
+  "country": "CN",
+  "aliases": [
+   "거린메이",
+   "GEM(거린메이)"
+  ]
+ },
+ "sl": {
+  "name": "에스엘",
+  "code": "005850",
+  "country": "KR",
+  "aliases": [
+   "에스엘"
+  ]
+ },
+ "hwashin": {
+  "name": "화신",
+  "code": "010690",
+  "country": "KR",
+  "aliases": [
+   "㈜화신"
+  ]
+ },
+ "sungwoo": {
+  "name": "성우하이텍",
+  "code": "015750",
+  "country": "KR",
+  "aliases": [
+   "성우하이텍"
+  ]
+ },
+ "kett": {
+  "name": "한국단자공업",
+  "code": "025540",
+  "country": "KR",
+  "aliases": [
+   "한국단자공업"
+  ]
+ },
+ "daewonks": {
+  "name": "대원강업",
+  "code": "000430",
+  "country": "KR",
+  "aliases": [
+   "대원강업"
+  ]
+ },
+ "sebang": {
+  "name": "세방전지",
+  "code": "004490",
+  "country": "KR",
+  "aliases": [
+   "세방전지"
+  ]
+ },
+ "motrex": {
+  "name": "모트렉스",
+  "code": "118990",
+  "country": "KR",
+  "aliases": [
+   "모트렉스"
+  ]
+ },
+ "hankookco": {
+  "name": "한국앤컴퍼니",
+  "code": "000240",
+  "country": "KR",
+  "aliases": [
+   "한국앤컴퍼니"
+  ]
+ },
+ "kgm": {
+  "name": "KG모빌리티",
+  "code": "003620",
+  "country": "KR",
+  "aliases": [
+   "KG모빌리티",
+   "KGM",
+   "쌍용자동차"
+  ]
+ },
+ "nextchip": {
+  "name": "넥스트칩",
+  "code": "396270",
+  "country": "KR",
+  "aliases": [
+   "넥스트칩"
+  ]
+ },
+ "telechips": {
+  "name": "텔레칩스",
+  "code": "054450",
+  "country": "KR",
+  "aliases": [
+   "텔레칩스"
+  ]
+ },
+ "conti": {
+  "name": "콘티넨탈",
+  "code": "CON",
+  "country": "DE",
+  "aliases": [
+   "콘티넨탈AG",
+   "독일 콘티넨탈"
+  ]
+ },
+ "aptv": {
+  "name": "앱티브",
+  "code": "APTV",
+  "country": "IE",
+  "aliases": [
+   "앱티브"
+  ]
+ },
+ "bwa": {
+  "name": "보그워너",
+  "code": "BWA",
+  "country": "US",
+  "aliases": [
+   "보그워너"
+  ]
+ },
+ "lea": {
+  "name": "리어",
+  "code": "LEA",
+  "country": "US",
+  "aliases": [
+   "리어코퍼레이션"
+  ]
+ },
+ "alv": {
+  "name": "오토리브",
+  "code": "ALV",
+  "country": "SE",
+  "aliases": [
+   "오토리브"
+  ]
+ },
+ "valeo": {
+  "name": "발레오",
+  "code": "FR",
+  "country": "FR",
+  "aliases": [
+   "발레오"
+  ]
+ },
+ "nissan": {
+  "name": "닛산",
+  "code": "7201",
+  "country": "JP",
+  "aliases": [
+   "닛산"
+  ]
+ },
+ "suzuki": {
+  "name": "스즈키",
+  "code": "7269",
+  "country": "JP",
+  "aliases": [
+   "스즈키"
+  ]
+ },
+ "li": {
+  "name": "리오토",
+  "code": "LI",
+  "country": "CN",
+  "aliases": [
+   "리오토"
+  ]
+ },
+ "nio": {
+  "name": "니오",
+  "code": "NIO",
+  "country": "CN",
+  "aliases": [
+   "니오(NIO)",
+   "NIO"
+  ]
+ },
+ "xpev": {
+  "name": "샤오펑",
+  "code": "XPEV",
+  "country": "CN",
+  "aliases": [
+   "샤오펑"
+  ]
+ },
+ "uber": {
+  "name": "우버",
+  "code": "UBER",
+  "country": "US",
+  "aliases": [
+   "우버"
+  ]
+ },
+ "pony": {
+  "name": "포니AI",
+  "code": "PONY",
+  "country": "CN",
+  "aliases": [
+   "포니AI",
+   "포니닷AI"
+  ]
+ },
+ "bidu": {
+  "name": "바이두",
+  "code": "BIDU",
+  "country": "CN",
+  "aliases": [
+   "바이두"
+  ]
+ },
+ "cosmoam": {
+  "name": "코스모신소재",
+  "code": "005070",
+  "country": "KR",
+  "aliases": [
+   "코스모신소재"
+  ]
+ },
+ "daejoo": {
+  "name": "대주전자재료",
+  "code": "078600",
+  "country": "KR",
+  "aliases": [
+   "대주전자재료"
+  ]
+ },
+ "chunbo": {
+  "name": "천보",
+  "code": "278280",
+  "country": "KR",
+  "aliases": [
+   "천보"
+  ]
+ },
+ "wcp": {
+  "name": "더블유씨피",
+  "code": "393890",
+  "country": "KR",
+  "aliases": [
+   "더블유씨피"
+  ]
+ },
+ "nanoshin": {
+  "name": "나노신소재",
+  "code": "121600",
+  "country": "KR",
+  "aliases": [
+   "나노신소재"
+  ]
+ },
+ "cis": {
+  "name": "SFA넥셀",
+  "code": "222080",
+  "country": "KR",
+  "aliases": [
+   "SFA넥셀",
+   "씨아이에스"
+  ]
+ },
+ "pnt": {
+  "name": "피엔티",
+  "code": "137400",
+  "country": "KR",
+  "aliases": [
+   "피엔티"
+  ]
+ },
+ "wonikpne": {
+  "name": "원익피앤이",
+  "code": "217820",
+  "country": "KR",
+  "aliases": [
+   "원익피앤이"
+  ]
+ },
+ "sangsin": {
+  "name": "상신이디피",
+  "code": "091580",
+  "country": "KR",
+  "aliases": [
+   "상신이디피"
+  ]
+ },
+ "shinheung": {
+  "name": "신흥에스이씨",
+  "code": "243840",
+  "country": "KR",
+  "aliases": [
+   "신흥에스이씨"
+  ]
+ },
+ "ecoandream": {
+  "name": "에코앤드림",
+  "code": "101360",
+  "country": "KR",
+  "aliases": [
+   "에코앤드림"
+  ]
+ },
+ "sama": {
+  "name": "삼아알미늄",
+  "code": "006110",
+  "country": "KR",
+  "aliases": [
+   "삼아알미늄"
+  ]
+ },
+ "eve": {
+  "name": "EVE에너지",
+  "code": "300014",
+  "country": "CN",
+  "aliases": [
+   "EVE에너지",
+   "이브에너지"
+  ]
+ },
+ "gotion": {
+  "name": "궈쉬안",
+  "code": "002074",
+  "country": "CN",
+  "aliases": [
+   "궈쉬안"
+  ]
+ },
+ "smm": {
+  "name": "스미토모금속광산",
+  "code": "5713",
+  "country": "JP",
+  "aliases": [
+   "스미토모금속광산"
+  ]
+ },
+ "flnc": {
+  "name": "플루언스",
+  "code": "FLNC",
+  "country": "US",
+  "aliases": [
+   "플루언스"
+  ]
+ },
+ "qs": {
+  "name": "퀀텀스케이프",
+  "code": "QS",
+  "country": "US",
+  "aliases": [
+   "퀀텀스케이프"
+  ]
+ },
+ "semcorp": {
+  "name": "셈코프",
+  "code": "002812",
+  "country": "CN",
+  "aliases": [
+   "셈코프",
+   "은첩"
+  ]
+ },
+ "yujinrobot": {
+  "name": "유진로봇",
+  "code": "056080",
+  "country": "KR",
+  "aliases": [
+   "유진로봇"
+  ]
+ },
+ "robostar": {
+  "name": "로보스타",
+  "code": "090360",
+  "country": "KR",
+  "aliases": [
+   "로보스타"
+  ]
+ },
+ "trobotics": {
+  "name": "티로보틱스",
+  "code": "117730",
+  "country": "KR",
+  "aliases": [
+   "티로보틱스"
+  ]
+ },
+ "clobot": {
+  "name": "클로봇",
+  "code": "466100",
+  "country": "KR",
+  "aliases": [
+   "클로봇"
+  ]
+ },
+ "neuromeka": {
+  "name": "뉴로메카",
+  "code": "348340",
+  "country": "KR",
+  "aliases": [
+   "뉴로메카"
+  ]
+ },
+ "sbb": {
+  "name": "에스비비테크",
+  "code": "389500",
+  "country": "KR",
+  "aliases": [
+   "에스비비테크"
+  ]
+ },
+ "rsauto": {
+  "name": "알에스오토메이션",
+  "code": "140670",
+  "country": "KR",
+  "aliases": [
+   "알에스오토메이션"
+  ]
+ },
+ "movex": {
+  "name": "현대무벡스",
+  "code": "319400",
+  "country": "KR",
+  "aliases": [
+   "현대무벡스"
+  ]
+ },
+ "yaskawa": {
+  "name": "야스카와전기",
+  "code": "6506",
+  "country": "JP",
+  "aliases": [
+   "야스카와전기"
+  ]
+ },
+ "khi": {
+  "name": "가와사키중공업",
+  "code": "7012",
+  "country": "JP",
+  "aliases": [
+   "가와사키중공업"
+  ]
+ },
+ "nidec": {
+  "name": "니덱",
+  "code": "6594",
+  "country": "JP",
+  "aliases": [
+   "니덱"
+  ]
+ },
+ "sym": {
+  "name": "심보틱",
+  "code": "SYM",
+  "country": "US",
+  "aliases": [
+   "심보틱"
+  ]
+ },
+ "ubtech": {
+  "name": "유비테크",
+  "code": "9880",
+  "country": "HK",
+  "aliases": [
+   "유비테크"
+  ]
+ },
+ "hsai": {
+  "name": "허사이",
+  "code": "HSAI",
+  "country": "CN",
+  "aliases": [
+   "허사이"
+  ]
+ },
+ "rok": {
+  "name": "로크웰오토메이션",
+  "code": "ROK",
+  "country": "US",
+  "aliases": [
+   "로크웰오토메이션"
+  ]
+ },
+ "yas": {
+  "name": "야스",
+  "code": "255440",
+  "country": "KR",
+  "aliases": [
+   "야스(YAS)"
+  ]
+ },
+ "hims": {
+  "name": "힘스",
+  "code": "238490",
+  "country": "KR",
+  "aliases": [
+   "힘스(HIMS)"
+  ]
+ },
+ "dwanatech": {
+  "name": "동운아나텍",
+  "code": "094170",
+  "country": "KR",
+  "aliases": [
+   "동운아나텍"
+  ]
+ },
+ "oled": {
+  "name": "유니버설디스플레이",
+  "code": "OLED",
+  "country": "US",
+  "aliases": [
+   "유니버설디스플레이"
+  ]
+ },
+ "auo": {
+  "name": "AUO",
+  "code": "2409",
+  "country": "TW",
+  "aliases": [
+   "AUO"
+  ]
+ },
+ "innolux": {
+  "name": "이노룩스",
+  "code": "3481",
+  "country": "TW",
+  "aliases": [
+   "이노룩스"
+  ]
+ },
+ "visionox": {
+  "name": "비전옥스",
+  "code": "002387",
+  "country": "CN",
+  "aliases": [
+   "비전옥스"
+  ]
+ },
+ "novatek": {
+  "name": "노바텍",
+  "code": "3034",
+  "country": "TW",
+  "aliases": [
+   "노바텍"
+  ]
+ },
+ "sharp": {
+  "name": "샤프",
+  "code": "6753",
+  "country": "JP",
+  "aliases": [
+   "샤프(Sharp)",
+   "日 샤프"
+  ]
+ },
+ "jdi": {
+  "name": "JDI",
+  "code": "6740",
+  "country": "JP",
+  "aliases": [
+   "JDI"
+  ]
+ },
+ "intops": {
+  "name": "인탑스",
+  "code": "049070",
+  "country": "KR",
+  "aliases": [
+   "인탑스"
+  ]
+ },
+ "jahwa": {
+  "name": "자화전자",
+  "code": "033240",
+  "country": "KR",
+  "aliases": [
+   "자화전자"
+  ]
+ },
+ "interflex": {
+  "name": "인터플렉스",
+  "code": "051370",
+  "country": "KR",
+  "aliases": [
+   "인터플렉스"
+  ]
+ },
+ "winix": {
+  "name": "위닉스",
+  "code": "044340",
+  "country": "KR",
+  "aliases": [
+   "위닉스"
+  ]
+ },
+ "cuckoo": {
+  "name": "쿠쿠홈시스",
+  "code": "284740",
+  "country": "KR",
+  "aliases": [
+   "쿠쿠홈시스"
+  ]
+ },
+ "murata": {
+  "name": "무라타제작소",
+  "code": "6981",
+  "country": "JP",
+  "aliases": [
+   "무라타제작소"
+  ]
+ },
+ "tdk": {
+  "name": "TDK",
+  "code": "6762",
+  "country": "JP",
+  "aliases": [
+   "TDK"
+  ]
+ },
+ "pegatron": {
+  "name": "페가트론",
+  "code": "4938",
+  "country": "TW",
+  "aliases": [
+   "페가트론"
+  ]
+ },
+ "largan": {
+  "name": "라간",
+  "code": "3008",
+  "country": "TW",
+  "aliases": [
+   "라간"
+  ]
+ },
+ "sunny": {
+  "name": "서니옵티컬",
+  "code": "2382",
+  "country": "HK",
+  "aliases": [
+   "서니옵티컬"
+  ]
+ },
+ "asus": {
+  "name": "에이수스",
+  "code": "2357",
+  "country": "TW",
+  "aliases": [
+   "에이수스"
+  ]
+ },
+ "midea": {
+  "name": "메이디",
+  "code": "000333",
+  "country": "CN",
+  "aliases": [
+   "메이디"
+  ]
+ },
+ "elux": {
+  "name": "일렉트로룩스",
+  "code": "ELUX-B",
+  "country": "SE",
+  "aliases": [
+   "일렉트로룩스"
+  ]
+ },
+ "swks": {
+  "name": "스카이웍스",
+  "code": "SWKS",
+  "country": "US",
+  "aliases": [
+   "스카이웍스"
+  ]
+ },
+ "transsion": {
+  "name": "트랜션",
+  "code": "688036",
+  "country": "CN",
+  "aliases": [
+   "트랜션"
+  ]
+ },
+ "com2us": {
+  "name": "컴투스",
+  "code": "078340",
+  "country": "KR",
+  "aliases": [
+   "컴투스"
+  ]
+ },
+ "devsisters": {
+  "name": "데브시스터즈",
+  "code": "194480",
+  "country": "KR",
+  "aliases": [
+   "데브시스터즈"
+  ]
+ },
+ "neowiz": {
+  "name": "네오위즈",
+  "code": "095660",
+  "country": "KR",
+  "aliases": [
+   "네오위즈"
+  ]
+ },
+ "webzen": {
+  "name": "웹젠",
+  "code": "069080",
+  "country": "KR",
+  "aliases": [
+   "웹젠"
+  ]
+ },
+ "dowgames": {
+  "name": "더블유게임즈",
+  "code": "192080",
+  "country": "KR",
+  "aliases": [
+   "더블유게임즈"
+  ]
+ },
+ "soop": {
+  "name": "SOOP",
+  "code": "067160",
+  "country": "KR",
+  "aliases": [
+   "SOOP",
+   "숲(SOOP)",
+   "아프리카TV"
+  ]
+ },
+ "danal": {
+  "name": "다날",
+  "code": "064260",
+  "country": "KR",
+  "aliases": [
+   "다날"
+  ]
+ },
+ "inicis": {
+  "name": "KG이니시스",
+  "code": "035600",
+  "country": "KR",
+  "aliases": [
+   "KG이니시스"
+  ]
+ },
+ "kcp": {
+  "name": "NHN KCP",
+  "code": "060250",
+  "country": "KR",
+  "aliases": [
+   "NHN KCP",
+   "NHN한국사이버결제"
+  ]
+ },
+ "socar": {
+  "name": "쏘카",
+  "code": "403550",
+  "country": "KR",
+  "aliases": [
+   "쏘카"
+  ]
+ },
+ "grvy": {
+  "name": "그라비티",
+  "code": "GRVY(나스닥)",
+  "country": "KR",
+  "aliases": [
+   "그라비티(Gravity)",
+   "라그나로크"
+  ]
+ },
+ "ntes": {
+  "name": "넷이즈",
+  "code": "NTES",
+  "country": "CN",
+  "aliases": [
+   "넷이즈"
+  ]
+ },
+ "rblx": {
+  "name": "로블록스",
+  "code": "RBLX",
+  "country": "US",
+  "aliases": [
+   "로블록스"
+  ]
+ },
+ "ttwo": {
+  "name": "테이크투",
+  "code": "TTWO",
+  "country": "US",
+  "aliases": [
+   "테이크투"
+  ]
+ },
+ "se": {
+  "name": "씨(Sea)",
+  "code": "SE",
+  "country": "SG",
+  "aliases": [
+   "씨리미티드",
+   "Sea Limited",
+   "쇼피"
+  ]
+ },
+ "dher": {
+  "name": "딜리버리히어로",
+  "code": "DHER",
+  "country": "DE",
+  "aliases": [
+   "딜리버리히어로"
+  ]
+ },
+ "contentree": {
+  "name": "콘텐트리중앙",
+  "code": "036420",
+  "country": "KR",
+  "aliases": [
+   "콘텐트리중앙"
+  ]
+ },
+ "showbox": {
+  "name": "쇼박스",
+  "code": "086980",
+  "country": "KR",
+  "aliases": [
+   "쇼박스"
+  ]
+ },
+ "astory": {
+  "name": "에이스토리",
+  "code": "241840",
+  "country": "KR",
+  "aliases": [
+   "에이스토리"
+  ]
+ },
+ "cube": {
+  "name": "큐브엔터",
+  "code": "182360",
+  "country": "KR",
+  "aliases": [
+   "큐브엔터",
+   "큐브엔터테인먼트"
+  ]
+ },
+ "dexter": {
+  "name": "덱스터",
+  "code": "206560",
+  "country": "KR",
+  "aliases": [
+   "덱스터스튜디오"
+  ]
+ },
+ "cgv": {
+  "name": "CJ CGV",
+  "code": "079160",
+  "country": "KR",
+  "aliases": [
+   "CJ CGV",
+   "CGV"
+  ]
+ },
+ "geniemusic": {
+  "name": "KT지니뮤직",
+  "code": "043610",
+  "country": "KR",
+  "aliases": [
+   "KT지니뮤직",
+   "지니뮤직"
+  ]
+ },
+ "dncmedia": {
+  "name": "디앤씨미디어",
+  "code": "263720",
+  "country": "KR",
+  "aliases": [
+   "디앤씨미디어"
+  ]
+ },
+ "kidari": {
+  "name": "키다리스튜디오",
+  "code": "020120",
+  "country": "KR",
+  "aliases": [
+   "키다리스튜디오"
+  ]
+ },
+ "wmg": {
+  "name": "워너뮤직",
+  "code": "WMG",
+  "country": "US",
+  "aliases": [
+   "워너뮤직"
+  ]
+ },
+ "cmcsa": {
+  "name": "컴캐스트",
+  "code": "CMCSA",
+  "country": "US",
+  "aliases": [
+   "컴캐스트"
+  ]
+ },
+ "bandai": {
+  "name": "반다이남코",
+  "code": "7832",
+  "country": "JP",
+  "aliases": [
+   "반다이남코"
+  ]
+ },
+ "amoreg": {
+  "name": "아모레퍼시픽홀딩스",
+  "code": "002790",
+  "country": "KR",
+  "aliases": [
+   "아모레퍼시픽홀딩스"
+  ]
+ },
+ "clio": {
+  "name": "클리오",
+  "code": "237880",
+  "country": "KR",
+  "aliases": [
+   "클리오"
+  ]
+ },
+ "englewood": {
+  "name": "잉글우드랩",
+  "code": "950140",
+  "country": "KR",
+  "aliases": [
+   "잉글우드랩"
+  ]
+ },
+ "cnc": {
+  "name": "씨앤씨인터내셔널",
+  "code": "352480",
+  "country": "KR",
+  "aliases": [
+   "씨앤씨인터내셔널"
+  ]
+ },
+ "manyo": {
+  "name": "마녀공장",
+  "code": "439090",
+  "country": "KR",
+  "aliases": [
+   "마녀공장"
+  ]
+ },
+ "ifamily": {
+  "name": "아이패밀리에스씨",
+  "code": "114840",
+  "country": "KR",
+  "aliases": [
+   "아이패밀리에스씨"
+  ]
+ },
+ "pumtech": {
+  "name": "펌텍코리아",
+  "code": "251970",
+  "country": "KR",
+  "aliases": [
+   "펌텍코리아"
+  ]
+ },
+ "yonwoo": {
+  "name": "연우",
+  "code": "비상장 (한국콜마 계열)",
+  "country": "KR",
+  "aliases": [
+   "㈜연우"
+  ]
+ },
+ "aekyungind": {
+  "name": "애경산업",
+  "code": "018250",
+  "country": "KR",
+  "aliases": [
+   "애경산업"
+  ]
+ },
+ "binggrae": {
+  "name": "빙그레",
+  "code": "005180",
+  "country": "KR",
+  "aliases": [
+   "빙그레"
+  ]
+ },
+ "lottechil": {
+  "name": "롯데칠성음료",
+  "code": "005300",
+  "country": "KR",
+  "aliases": [
+   "롯데칠성음료"
+  ]
+ },
+ "hitejinro": {
+  "name": "하이트진로",
+  "code": "000080",
+  "country": "KR",
+  "aliases": [
+   "하이트진로"
+  ]
+ },
+ "maeil": {
+  "name": "매일유업",
+  "code": "267980",
+  "country": "KR",
+  "aliases": [
+   "매일유업"
+  ]
+ },
+ "dongwonfb": {
+  "name": "동원F&B",
+  "code": "비상장 (동원산업 자회사)",
+  "country": "KR",
+  "aliases": [
+   "동원F&B"
+  ]
+ },
+ "pulmuone": {
+  "name": "풀무원",
+  "code": "017810",
+  "country": "KR",
+  "aliases": [
+   "풀무원"
+  ]
+ },
+ "spc": {
+  "name": "삼립",
+  "code": "005610",
+  "country": "KR",
+  "aliases": [
+   "SPC삼립",
+   "삼립"
+  ]
+ },
+ "unilever": {
+  "name": "유니레버",
+  "code": "ULVR",
+  "country": "GB",
+  "aliases": [
+   "유니레버"
+  ]
+ },
+ "nesn": {
+  "name": "네슬레",
+  "code": "NESN",
+  "country": "CH",
+  "aliases": [
+   "네슬레"
+  ]
+ },
+ "kao": {
+  "name": "가오",
+  "code": "4452",
+  "country": "JP",
+  "aliases": [
+   "가오(Kao)",
+   "카오(Kao)"
+  ]
+ },
+ "elf": {
+  "name": "e.l.f. 뷰티",
+  "code": "ELF",
+  "country": "US",
+  "aliases": [
+   "e.l.f.",
+   "엘프뷰티"
+  ]
+ },
+ "pep": {
+  "name": "펩시코",
+  "code": "PEP",
+  "country": "US",
+  "aliases": [
+   "펩시코"
+  ]
+ },
+ "mdlz": {
+  "name": "몬델리즈",
+  "code": "MDLZ",
+  "country": "US",
+  "aliases": [
+   "몬델리즈"
+  ]
+ },
+ "lvmh": {
+  "name": "LVMH",
+  "code": "MC",
+  "country": "FR",
+  "aliases": [
+   "LVMH"
+  ]
+ },
+ "bats": {
+  "name": "BAT",
+  "code": "BATS",
+  "country": "GB",
+  "aliases": [
+   "BAT로스만스",
+   "브리티시아메리칸토바코"
+  ]
+ },
+ "jt": {
+  "name": "JT",
+  "code": "2914",
+  "country": "JP",
+  "aliases": [
+   "재팬토바코",
+   "JT(재팬토바코)"
+  ]
+ },
+ "youngoneh": {
+  "name": "영원무역홀딩스",
+  "code": "009970",
+  "country": "KR",
+  "aliases": [
+   "영원무역홀딩스"
+  ]
+ },
+ "handsome": {
+  "name": "한섬",
+  "code": "020000",
+  "country": "KR",
+  "aliases": [
+   "한섬"
+  ]
+ },
+ "sikorea": {
+  "name": "신세계인터내셔날",
+  "code": "031430",
+  "country": "KR",
+  "aliases": [
+   "신세계인터내셔날"
+  ]
+ },
+ "lf": {
+  "name": "LF",
+  "code": "093050",
+  "country": "KR",
+  "aliases": [
+   "LF",
+   "LF몰"
+  ],
+  "block_after": [
+   "쏘나타"
+  ]
+ },
+ "fila": {
+  "name": "미스토홀딩스",
+  "code": "081660",
+  "country": "KR",
+  "aliases": [
+   "미스토홀딩스",
+   "휠라홀딩스"
+  ]
+ },
+ "naturehold": {
+  "name": "더네이쳐홀딩스",
+  "code": "298540",
+  "country": "KR",
+  "aliases": [
+   "더네이쳐홀딩스"
+  ]
+ },
+ "taepyung": {
+  "name": "TP",
+  "code": "007980",
+  "country": "KR",
+  "aliases": [
+   "태평양물산"
+  ]
+ },
+ "jscorp": {
+  "name": "제이에스코퍼레이션",
+  "code": "194370",
+  "country": "KR",
+  "aliases": [
+   "제이에스코퍼레이션"
+  ]
+ },
+ "fastretail": {
+  "name": "패스트리테일링",
+  "code": "9983",
+  "country": "JP",
+  "aliases": [
+   "패스트리테일링",
+   "유니클로"
+  ]
+ },
+ "itx": {
+  "name": "인디텍스",
+  "code": "ITX",
+  "country": "ES",
+  "aliases": [
+   "인디텍스",
+   "자라(ZARA)"
+  ]
+ },
+ "hm": {
+  "name": "H&M",
+  "code": "HM-B",
+  "country": "SE",
+  "aliases": [
+   "H&M"
+  ]
+ },
+ "deck": {
+  "name": "데커스",
+  "code": "DECK",
+  "country": "US",
+  "aliases": [
+   "데커스"
+  ]
+ },
+ "onon": {
+  "name": "온",
+  "code": "ONON",
+  "country": "CH",
+  "aliases": [
+   "온러닝",
+   "On Holding"
+  ]
+ },
+ "anta": {
+  "name": "안타",
+  "code": "2020",
+  "country": "HK",
+  "aliases": [
+   "안타스포츠",
+   "안타(Anta)"
+  ]
+ },
+ "shenzhou": {
+  "name": "선저우",
+  "code": "2313",
+  "country": "HK",
+  "aliases": [
+   "선저우인터내셔널",
+   "Shenzhou International"
+  ]
+ },
+ "pouchen": {
+  "name": "푸첸",
+  "code": "9904",
+  "country": "TW",
+  "aliases": [
+   "푸첸",
+   "위위안"
+  ]
+ },
+ "hanjin": {
+  "name": "한진",
+  "code": "002320",
+  "country": "KR",
+  "aliases": [
+   "한진"
+  ],
+  "block_after": [
+   "칼",
+   "그룹",
+   "중공업",
+   "해운"
+  ]
+ },
+ "himart": {
+  "name": "롯데하이마트",
+  "code": "071840",
+  "country": "KR",
+  "aliases": [
+   "롯데하이마트"
+  ]
+ },
+ "jd": {
+  "name": "JD닷컴",
+  "code": "JD",
+  "country": "CN",
+  "aliases": [
+   "징둥",
+   "JD닷컴"
+  ]
+ },
+ "seven": {
+  "name": "세븐앤아이",
+  "code": "3382",
+  "country": "JP",
+  "aliases": [
+   "세븐앤아이"
+  ]
+ },
+ "fdx": {
+  "name": "페덱스",
+  "code": "FDX",
+  "country": "US",
+  "aliases": [
+   "페덱스"
+  ]
+ },
+ "ups": {
+  "name": "UPS",
+  "code": "UPS",
+  "country": "US",
+  "aliases": [
+   "유피에스"
+  ]
+ },
+ "dhl": {
+  "name": "DHL",
+  "code": "DHL",
+  "country": "DE",
+  "aliases": [
+   "DHL"
+  ]
+ },
+ "shop": {
+  "name": "쇼피파이",
+  "code": "SHOP",
+  "country": "CA",
+  "aliases": [
+   "쇼피파이"
+  ]
+ },
+ "modetour": {
+  "name": "모두투어",
+  "code": "080160",
+  "country": "KR",
+  "aliases": [
+   "모두투어"
+  ]
+ },
+ "bkng": {
+  "name": "부킹홀딩스",
+  "code": "BKNG",
+  "country": "US",
+  "aliases": [
+   "부킹홀딩스",
+   "부킹닷컴"
+  ]
+ },
+ "tcom": {
+  "name": "트립닷컴",
+  "code": "TCOM",
+  "country": "CN",
+  "aliases": [
+   "트립닷컴",
+   "씨트립"
+  ]
+ },
+ "abnb": {
+  "name": "에어비앤비",
+  "code": "ABNB",
+  "country": "US",
+  "aliases": [
+   "에어비앤비"
+  ]
+ },
+ "mar": {
+  "name": "메리어트",
+  "code": "MAR",
+  "country": "US",
+  "aliases": [
+   "메리어트"
+  ]
+ },
+ "lvs": {
+  "name": "라스베이거스샌즈",
+  "code": "LVS",
+  "country": "US",
+  "aliases": [
+   "라스베이거스샌즈",
+   "샌즈차이나"
+  ]
+ },
+ "galaxy": {
+  "name": "갤럭시엔터",
+  "code": "0027",
+  "country": "HK",
+  "aliases": [
+   "갤럭시엔터테인먼트"
+  ]
+ },
+ "namhae": {
+  "name": "남해화학",
+  "code": "025860",
+  "country": "KR",
+  "aliases": [
+   "남해화학"
+  ]
+ },
+ "nongwoo": {
+  "name": "NH농우바이오",
+  "code": "054050",
+  "country": "KR",
+  "aliases": [
+   "NH농우바이오",
+   "농우바이오"
+  ]
+ },
+ "farmsco": {
+  "name": "팜스코",
+  "code": "036580",
+  "country": "KR",
+  "aliases": [
+   "팜스코"
+  ]
+ },
+ "sunjin": {
+  "name": "선진",
+  "code": "136490",
+  "country": "KR",
+  "aliases": [
+   "선진포크",
+   "㈜선진"
+  ]
+ },
+ "harimh": {
+  "name": "하림지주",
+  "code": "003380",
+  "country": "KR",
+  "aliases": [
+   "하림지주"
+  ]
+ },
+ "dhflour": {
+  "name": "대한제분",
+  "code": "001130",
+  "country": "KR",
+  "aliases": [
+   "대한제분"
+  ]
+ },
+ "samyangcorp": {
+  "name": "삼양사",
+  "code": "145990",
+  "country": "KR",
+  "aliases": [
+   "삼양사"
+  ]
+ },
+ "bg": {
+  "name": "번지",
+  "code": "BG",
+  "country": "US",
+  "aliases": [
+   "번지(Bunge)",
+   "Bunge"
+  ]
+ },
+ "ctva": {
+  "name": "코르테바",
+  "code": "CTVA",
+  "country": "US",
+  "aliases": [
+   "코르테바"
+  ]
+ },
+ "mos": {
+  "name": "모자이크",
+  "code": "MOS",
+  "country": "US",
+  "aliases": [
+   "모자이크(Mosaic)",
+   "Mosaic"
+  ]
+ },
+ "cf": {
+  "name": "CF인더스트리즈",
+  "code": "CF",
+  "country": "US",
+  "aliases": [
+   "CF인더스트리즈"
+  ]
+ },
+ "tsn": {
+  "name": "타이슨푸드",
+  "code": "TSN",
+  "country": "US",
+  "aliases": [
+   "타이슨푸드"
+  ]
+ },
+ "wilmar": {
+  "name": "윌마",
+  "code": "F34",
+  "country": "SG",
+  "aliases": [
+   "윌마인터내셔널"
+  ]
+ },
+ "hanwhagi": {
+  "name": "한화손해보험",
+  "code": "000370",
+  "country": "KR",
+  "aliases": [
+   "한화손해보험"
+  ]
+ },
+ "daishin": {
+  "name": "대신증권",
+  "code": "003540",
+  "country": "KR",
+  "aliases": [
+   "대신증권"
+  ]
+ },
+ "samcard": {
+  "name": "삼성카드",
+  "code": "029780",
+  "country": "KR",
+  "aliases": [
+   "삼성카드"
+  ]
+ },
+ "tongyang": {
+  "name": "동양생명",
+  "code": "비상장 (우리금융 자회사)",
+  "country": "KR",
+  "aliases": [
+   "동양생명"
+  ]
+ },
+ "koreanre": {
+  "name": "코리안리",
+  "code": "003690",
+  "country": "KR",
+  "aliases": [
+   "코리안리"
+  ]
+ },
+ "wooriti": {
+  "name": "우리기술투자",
+  "code": "041190",
+  "country": "KR",
+  "aliases": [
+   "우리기술투자"
+  ]
+ },
+ "hanwhasec": {
+  "name": "한화투자증권",
+  "code": "003530",
+  "country": "KR",
+  "aliases": [
+   "한화투자증권"
+  ]
+ },
+ "brk": {
+  "name": "버크셔해서웨이",
+  "code": "BRK-B",
+  "country": "US",
+  "aliases": [
+   "버크셔해서웨이",
+   "버크셔"
+  ]
+ },
+ "blk": {
+  "name": "블랙록",
+  "code": "BLK",
+  "country": "US",
+  "aliases": [
+   "블랙록"
+  ]
+ },
+ "ms": {
+  "name": "모건스탠리",
+  "code": "MS",
+  "country": "US",
+  "aliases": [
+   "모건스탠리"
+  ]
+ },
+ "bac": {
+  "name": "뱅크오브아메리카",
+  "code": "BAC",
+  "country": "US",
+  "aliases": [
+   "뱅크오브아메리카",
+   "BofA"
+  ]
+ },
+ "bx": {
+  "name": "블랙스톤",
+  "code": "BX",
+  "country": "US",
+  "aliases": [
+   "블랙스톤"
+  ]
+ },
+ "kkr": {
+  "name": "KKR",
+  "code": "KKR",
+  "country": "US",
+  "aliases": [
+   "KKR"
+  ]
+ },
+ "apo": {
+  "name": "아폴로",
+  "code": "APO",
+  "country": "US",
+  "aliases": [
+   "아폴로글로벌",
+   "아폴로 글로벌",
+   "Apollo Global"
+  ]
+ },
+ "mufg": {
+  "name": "미쓰비시UFJ",
+  "code": "8306",
+  "country": "JP",
+  "aliases": [
+   "미쓰비시UFJ",
+   "MUFG"
+  ]
+ },
+ "pypl": {
+  "name": "페이팔",
+  "code": "PYPL",
+  "country": "US",
+  "aliases": [
+   "페이팔"
+  ]
+ },
+ "hood": {
+  "name": "로빈후드",
+  "code": "HOOD",
+  "country": "US",
+  "aliases": [
+   "로빈후드"
+  ]
+ },
+ "spgi": {
+  "name": "S&P글로벌",
+  "code": "SPGI",
+  "country": "US",
+  "aliases": [
+   "S&P글로벌"
+  ]
+ },
+ "shinhanalpha": {
+  "name": "신한알파리츠",
+  "code": "293940",
+  "country": "KR",
+  "aliases": [
+   "신한알파리츠"
+  ]
+ },
+ "jrglobal": {
+  "name": "제이알글로벌리츠",
+  "code": "348950",
+  "country": "KR",
+  "aliases": [
+   "제이알글로벌리츠"
+  ]
+ },
+ "koramcolife": {
+  "name": "코람코라이프인프라리츠",
+  "code": "357120",
+  "country": "KR",
+  "aliases": [
+   "코람코라이프인프라리츠"
+  ]
+ },
+ "hanwhareit": {
+  "name": "한화리츠",
+  "code": "451800",
+  "country": "KR",
+  "aliases": [
+   "한화리츠"
+  ]
+ },
+ "samsungfnreit": {
+  "name": "삼성FN리츠",
+  "code": "448730",
+  "country": "KR",
+  "aliases": [
+   "삼성FN리츠"
+  ]
+ },
+ "kbstar": {
+  "name": "KB스타리츠",
+  "code": "432320",
+  "country": "KR",
+  "aliases": [
+   "KB스타리츠"
+  ]
+ },
+ "mkif": {
+  "name": "맥쿼리인프라",
+  "code": "088980",
+  "country": "KR",
+  "aliases": [
+   "맥쿼리인프라"
+  ]
+ },
+ "pld": {
+  "name": "프롤로지스",
+  "code": "PLD",
+  "country": "US",
+  "aliases": [
+   "프롤로지스"
+  ]
+ },
+ "amt": {
+  "name": "아메리칸타워",
+  "code": "AMT",
+  "country": "US",
+  "aliases": [
+   "아메리칸타워"
+  ]
+ },
+ "irm": {
+  "name": "아이언마운틴",
+  "code": "IRM",
+  "country": "US",
+  "aliases": [
+   "아이언마운틴"
+  ]
+ },
+ "o": {
+  "name": "리얼티인컴",
+  "code": "O",
+  "country": "US",
+  "aliases": [
+   "리얼티인컴"
+  ]
+ },
+ "samchundang": {
+  "name": "삼천당제약",
+  "code": "000250",
+  "country": "KR",
+  "aliases": [
+   "삼천당제약"
+  ]
+ },
+ "huons": {
+  "name": "휴온스",
+  "code": "243070",
+  "country": "KR",
+  "aliases": [
+   "휴온스"
+  ]
+ },
+ "dongast": {
+  "name": "동아에스티",
+  "code": "170900",
+  "country": "KR",
+  "aliases": [
+   "동아에스티"
+  ]
+ },
+ "ildong": {
+  "name": "일동제약",
+  "code": "249420",
+  "country": "KR",
+  "aliases": [
+   "일동제약"
+  ]
+ },
+ "boryung": {
+  "name": "보령",
+  "code": "003850",
+  "country": "KR",
+  "aliases": [
+   "보령제약"
+  ]
+ },
+ "jw": {
+  "name": "JW중외제약",
+  "code": "001060",
+  "country": "KR",
+  "aliases": [
+   "JW중외제약"
+  ]
+ },
+ "hanall": {
+  "name": "한올바이오파마",
+  "code": "009420",
+  "country": "KR",
+  "aliases": [
+   "한올바이오파마"
+  ]
+ },
+ "oscotec": {
+  "name": "오스코텍",
+  "code": "039200",
+  "country": "KR",
+  "aliases": [
+   "오스코텍"
+  ]
+ },
+ "olix": {
+  "name": "올릭스",
+  "code": "226950",
+  "country": "KR",
+  "aliases": [
+   "올릭스"
+  ]
+ },
+ "dndpharm": {
+  "name": "디앤디파마텍",
+  "code": "347850",
+  "country": "KR",
+  "aliases": [
+   "디앤디파마텍"
+  ]
+ },
+ "inventage": {
+  "name": "인벤티지랩",
+  "code": "389470",
+  "country": "KR",
+  "aliases": [
+   "인벤티지랩"
+  ]
+ },
+ "tissuegene": {
+  "name": "코오롱티슈진",
+  "code": "950160",
+  "country": "KR",
+  "aliases": [
+   "코오롱티슈진"
+  ]
+ },
+ "celltrionph": {
+  "name": "셀트리온제약",
+  "code": "068760",
+  "country": "KR",
+  "aliases": [
+   "셀트리온제약"
+  ]
+ },
+ "binex": {
+  "name": "바이넥스",
+  "code": "053030",
+  "country": "KR",
+  "aliases": [
+   "바이넥스"
+  ]
+ },
+ "hkinno": {
+  "name": "HK이노엔",
+  "code": "195940",
+  "country": "KR",
+  "aliases": [
+   "HK이노엔"
+  ]
+ },
+ "medytox": {
+  "name": "메디톡스",
+  "code": "086900",
+  "country": "KR",
+  "aliases": [
+   "메디톡스"
+  ]
+ },
+ "epish": {
+  "name": "삼성에피스홀딩스",
+  "code": "0126Z0",
+  "country": "KR",
+  "aliases": [
+   "삼성에피스홀딩스",
+   "삼성에피스"
+  ]
+ },
+ "vrtx": {
+  "name": "버텍스",
+  "code": "VRTX",
+  "country": "US",
+  "aliases": [
+   "버텍스 파마슈티컬스",
+   "버텍스파마"
+  ]
+ },
+ "gild": {
+  "name": "길리어드",
+  "code": "GILD",
+  "country": "US",
+  "aliases": [
+   "길리어드"
+  ]
+ },
+ "bmy": {
+  "name": "BMS",
+  "code": "BMY",
+  "country": "US",
+  "aliases": [
+   "BMS",
+   "브리스톨마이어스"
+  ]
+ },
+ "daiichi": {
+  "name": "다이이찌산쿄",
+  "code": "4568",
+  "country": "JP",
+  "aliases": [
+   "다이이찌산쿄"
+  ]
+ },
+ "takeda": {
+  "name": "다케다",
+  "code": "4502",
+  "country": "JP",
+  "aliases": [
+   "다케다"
+  ]
+ },
+ "tmo": {
+  "name": "써모피셔",
+  "code": "TMO",
+  "country": "US",
+  "aliases": [
+   "써모피셔"
+  ]
+ },
+ "wuxiapp": {
+  "name": "우시앱텍",
+  "code": "603259",
+  "country": "CN",
+  "aliases": [
+   "우시앱텍"
+  ]
+ },
+ "beone": {
+  "name": "베이진(비원)",
+  "code": "ONC",
+  "country": "CN",
+  "aliases": [
+   "비원메디슨",
+   "베이진"
+  ]
+ },
+ "innovent": {
+  "name": "이노벤트",
+  "code": "1801",
+  "country": "HK",
+  "aliases": [
+   "이노벤트"
+  ]
+ },
+ "akeso": {
+  "name": "아케소",
+  "code": "9926",
+  "country": "HK",
+  "aliases": [
+   "아케소"
+  ]
+ },
+ "vatech": {
+  "name": "바텍",
+  "code": "043150",
+  "country": "KR",
+  "aliases": [
+   "바텍"
+  ]
+ },
+ "ray": {
+  "name": "레이",
+  "code": "228670",
+  "country": "KR",
+  "aliases": [
+   "레이(Ray)"
+  ]
+ },
+ "dio": {
+  "name": "디오",
+  "code": "039840",
+  "country": "KR",
+  "aliases": [
+   "디오임플란트",
+   "디오 임플란트"
+  ]
+ },
+ "wontech": {
+  "name": "원텍",
+  "code": "336570",
+  "country": "KR",
+  "aliases": [
+   "원텍"
+  ]
+ },
+ "isens": {
+  "name": "아이센스",
+  "code": "099190",
+  "country": "KR",
+  "aliases": [
+   "아이센스"
+  ]
+ },
+ "seegene": {
+  "name": "씨젠",
+  "code": "096530",
+  "country": "KR",
+  "aliases": [
+   "씨젠"
+  ]
+ },
+ "sdbio": {
+  "name": "에스디바이오센서",
+  "code": "137310",
+  "country": "KR",
+  "aliases": [
+   "에스디바이오센서"
+  ]
+ },
+ "curexo": {
+  "name": "큐렉소",
+  "code": "060280",
+  "country": "KR",
+  "aliases": [
+   "큐렉소"
+  ]
+ },
+ "kohyoung": {
+  "name": "고영",
+  "code": "098460",
+  "country": "KR",
+  "aliases": [
+   "고영테크놀러지",
+   "고영(098460)"
+  ]
+ },
+ "abt": {
+  "name": "애보트",
+  "code": "ABT",
+  "country": "US",
+  "aliases": [
+   "애보트"
+  ]
+ },
+ "bsx": {
+  "name": "보스턴사이언티픽",
+  "code": "BSX",
+  "country": "US",
+  "aliases": [
+   "보스턴사이언티픽"
+  ]
+ },
+ "syk": {
+  "name": "스트라이커",
+  "code": "SYK",
+  "country": "US",
+  "aliases": [
+   "스트라이커(Stryker)",
+   "Stryker"
+  ]
+ },
+ "dxcm": {
+  "name": "덱스콤",
+  "code": "DXCM",
+  "country": "US",
+  "aliases": [
+   "덱스콤"
+  ]
+ },
+ "phia": {
+  "name": "필립스",
+  "code": "PHIA",
+  "country": "NL",
+  "aliases": [
+   "로열필립스",
+   "필립스(Philips)"
+  ]
+ },
+ "olympus": {
+  "name": "올림푸스",
+  "code": "7733",
+  "country": "JP",
+  "aliases": [
+   "올림푸스"
+  ]
+ },
+ "straumann": {
+  "name": "스트라우만",
+  "code": "STMN",
+  "country": "CH",
+  "aliases": [
+   "스트라우만"
+  ]
+ },
+ "mindray": {
+  "name": "마인드레이",
+  "code": "300760",
+  "country": "CN",
+  "aliases": [
+   "마인드레이"
+  ]
+ },
+ "tem": {
+  "name": "템퍼스AI",
+  "code": "TEM",
+  "country": "US",
+  "aliases": [
+   "템퍼스"
   ]
  }
 }

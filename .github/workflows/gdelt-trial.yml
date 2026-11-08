@@ -1,0 +1,18 @@
+# 임시 시험용: gdelt-trial 브랜치에서만 돈다. 결과 확인 후 지운다.
+name: GDELT 원본 파일 시험 (임시)
+on:
+  push:
+    branches: [gdelt-trial]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: GDELT 원본 파일 받아 보기
+        run: time python -u tools/gdelt_probe.py

@@ -1,0 +1,91 @@
+{
+ "v": 2,
+ "id": "techwing",
+ "name": "테크윙",
+ "country": "KR",
+ "codes": [
+  {
+   "code": "089030",
+   "label": "보통주"
+  }
+ ],
+ "market": "코스닥",
+ "eyebrow": "HBM·메모리 · 반도체 장비·소재 사슬",
+ "summary": "메모리 테스트 핸들러 세계 1위 회사. 핸들러는 테스터에 칩을 넣고 빼며 등급을 나누는 장비다. HBM을 쌓기 전 검사하는 큐브 프로버를 새로 키우고 있다.",
+ "role": "테스트 핸들러",
+ "info": "경기 안성 · 2002년 설립",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "SK하이닉스",
+      "id": "skh",
+      "item": "메모리 테스트 핸들러·HBM 큐브 프로버",
+      "note": "삼성·마이크론 확대는 증권사 전망",
+      "ev": "보도"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "ISC",
+      "id": "isc",
+      "item": "테스트 장비·소켓",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "리노공업",
+      "id": "leeno",
+      "item": "테스트 장비·소켓",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "어드밴테스트",
+      "id": "advantest",
+      "item": "테스트 장비·소켓",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "테라다인",
+      "id": "teradyne",
+      "item": "테스트 장비·소켓",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 4
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-techwing"
+  }
+ ],
+ "business": [
+  "메모리 테스트 핸들러: 매출의 중심",
+  "HBM 큐브 프로버: 적층 HBM 검사 장비. 삼성·마이크론 공급 기대가 보도됨",
+  "SSD·모듈 테스터",
+  "자회사: 디스플레이 검사 장비(이엔씨테크놀로지)"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

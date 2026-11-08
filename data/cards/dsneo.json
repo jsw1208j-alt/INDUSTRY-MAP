@@ -1,0 +1,56 @@
+{
+ "v": 2,
+ "id": "dsneo",
+ "name": "덕산네오룩스",
+ "country": "KR",
+ "codes": [
+  {
+   "code": "213420",
+   "label": "보통주"
+  }
+ ],
+ "market": "코스닥",
+ "eyebrow": "디스플레이 · 스마트폰·PC·가전 사슬",
+ "summary": "OLED 유기 발광 소재 회사. 삼성디스플레이와 애플용 OLED에 들어가는 정공수송층·발광 보조 재료를 만든다.",
+ "role": "OLED 소재",
+ "info": "충남 천안 · 2014년 덕산하이메탈에서 분할",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "삼성디스플레이",
+      "id": "sdc",
+      "item": "OLED 유기 소재",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-dsneo"
+  }
+ ],
+ "business": [
+  "OLED 소재: HTL·Red Host·Prime 등 유기 재료. 매출의 대부분",
+  "신소재: 블랙 PDL(무편광 OLED용)",
+  "고객: 삼성디스플레이 중심, 중국 패널사"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

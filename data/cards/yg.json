@@ -1,0 +1,97 @@
+{
+ "v": 2,
+ "id": "yg",
+ "name": "와이지엔터테인먼트",
+ "country": "KR",
+ "codes": [
+  {
+   "code": "122870",
+   "label": "보통주"
+  }
+ ],
+ "market": "코스닥",
+ "eyebrow": "엔터·콘텐츠 사슬",
+ "summary": "블랙핑크·베이비몬스터·트레저를 거느린 K팝 기획사.",
+ "role": "블랙핑크",
+ "info": "서울 마포 · 1996년 양현석 창업",
+ "chain": {
+  "groups": [
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "유니버설뮤직",
+      "id": "umg",
+      "item": "블랙핑크 해외 음반",
+      "note": "인터스코프",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "하이브",
+      "id": "hybe",
+      "item": "음반·기획",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "에스엠",
+      "id": "sm",
+      "item": "음반·기획",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "JYP Ent.",
+      "id": "jyp",
+      "item": "음반·기획",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "유니버설뮤직",
+      "id": "umg",
+      "item": "음반·기획",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "텐센트뮤직",
+      "id": "tme",
+      "item": "음반·기획",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 5
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-yg"
+  }
+ ],
+ "business": [
+  "음반·음원: 아티스트 앨범",
+  "공연: 월드투어(블랙핑크 투어 해에 실적 급증)",
+  "MD·IP: 굿즈·라이선스"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

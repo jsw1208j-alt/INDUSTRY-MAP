@@ -1,0 +1,55 @@
+{
+ "v": 2,
+ "id": "solus",
+ "name": "솔루스첨단소재",
+ "country": "KR",
+ "codes": [
+  {
+   "code": "336370",
+   "label": "보통주"
+  }
+ ],
+ "market": "코스피",
+ "eyebrow": "배터리·ESS 사슬",
+ "summary": "전지박·회로박과 OLED 소재 회사.",
+ "role": "동박·OLED 소재",
+ "info": "경기 용인 · 2019년 두산솔루스로 분할 · 코스피",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "LG에너지솔루션",
+      "id": "lgensol",
+      "item": "전지박(헝가리)",
+      "note": "",
+      "ev": "보도"
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-solus"
+  }
+ ],
+ "business": [
+  "동박: 헝가리 전지박·룩셈부르크 회로박(AI 가속기 기판용)",
+  "OLED 소재"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

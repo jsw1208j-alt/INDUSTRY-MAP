@@ -1,0 +1,103 @@
+{
+ "v": 2,
+ "id": "cssc",
+ "name": "중국선박집단(CSSC)",
+ "country": "CN",
+ "codes": [
+  {
+   "code": "600150",
+   "label": "종목코드"
+  }
+ ],
+ "market": "중국 상장",
+ "eyebrow": "조선·해운 사슬",
+ "summary": "세계 최대 조선 그룹 상장사. 컨테이너선·LNG선·탱커와 군함을 만든다.",
+ "role": "중국 조선 1위",
+ "info": "중국 상하이 · 중국선박그룹(CSSC) 상장사 · 상하이증권거래소",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "글로벌 선주·해운사",
+      "id": "owners",
+      "item": "LNG선·컨테이너선",
+      "note": "가격 경쟁력으로 추격",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "바오산강철",
+      "id": "baosteel",
+      "item": "조선용 후판",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "HD현대중공업",
+      "id": "hhi",
+      "item": "조선",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "삼성중공업",
+      "id": "shi",
+      "item": "조선",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "한화오션",
+      "id": "hanwhaocean",
+      "item": "조선",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "HD한국조선해양",
+      "id": "ksoe",
+      "item": "조선",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 4
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-cssc"
+  }
+ ],
+ "business": [
+  "상선: 컨테이너선·탱커·LNG선",
+  "함정: 중국 해군",
+  "엔진·기자재"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

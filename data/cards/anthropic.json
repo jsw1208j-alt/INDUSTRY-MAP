@@ -1,0 +1,92 @@
+{
+ "v": 2,
+ "id": "anthropic",
+ "name": "앤트로픽",
+ "country": "US",
+ "codes": [],
+ "market": "미국 · 비상장",
+ "eyebrow": "AI 돈의 순환 · AI 가속기·서버 · 네트워크·통신 사슬",
+ "summary": "Claude 모델을 만드는 AI 회사. 기업 고객과 API·코딩 도구 매출이 크다. 아마존·구글이 대규모로 투자했고, 구글 TPU 최대 100만 개를 쓰기로 했다.",
+ "role": "Claude",
+ "info": "미국 캘리포니아 샌프란시스코 · 2021년 설립 · 비상장",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "서비스나우",
+      "id": "now",
+      "item": "클로드 모델 탑재",
+      "note": "서비스나우 AI 플랫폼",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "알파벳(구글)",
+      "id": "googl",
+      "item": "TPU 최대 100만 개",
+      "note": "2027년부터 직접 구매해 배치",
+      "ev": "확인"
+     },
+     {
+      "name": "아마존(AWS)",
+      "id": "amzn",
+      "item": "트레이니엄 칩·클라우드",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 2
+   },
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "SK텔레콤",
+      "id": "sktel",
+      "item": "지분 투자",
+      "note": "2023년 1억 달러",
+      "ev": "확인"
+     },
+     {
+      "name": "기업·개인 고객",
+      "id": "enterprises",
+      "item": "Claude 구독·API",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 2
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-anthropic"
+  }
+ ],
+ "business": [
+  "기업·API: Claude API, 클라우드(아마존 베드록·구글 버텍스 등) 유통",
+  "소비자: Claude 구독",
+  "코딩: Claude Code",
+  "컴퓨트: 구글 TPU, 아마존 트레이니엄"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

@@ -1,0 +1,76 @@
+{
+ "v": 2,
+ "id": "innolight",
+ "name": "이노라이트",
+ "country": "CN",
+ "codes": [
+  {
+   "code": "300308",
+   "label": "종목코드"
+  }
+ ],
+ "market": "중국 상장",
+ "eyebrow": "네트워크·통신 사슬",
+ "summary": "세계 1위 광 트랜시버 회사. AI 데이터센터용 800G·1.6T 광모듈을 엔비디아·구글 등에 판다.",
+ "role": "광모듈 1위",
+ "info": "중국(쑤저우 운영) · 2008년 설립 · 선전증권거래소",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "엔비디아",
+      "id": "nvda",
+      "item": "800G·1.6T 광모듈",
+      "note": "",
+      "ev": "일반"
+     },
+     {
+      "name": "알파벳(구글)",
+      "id": "googl",
+      "item": "광모듈",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 2
+   },
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "루멘텀",
+      "id": "lite",
+      "item": "EML 레이저 칩",
+      "note": "광모듈의 핵심 부품",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-innolight"
+  }
+ ],
+ "business": [
+  "광모듈: 800G·1.6T 데이터센터 트랜시버. 매출 대부분",
+  "생산: 중국·태국",
+  "고객: 엔비디아·구글·마이크로소프트 등"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

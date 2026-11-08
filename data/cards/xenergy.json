@@ -1,0 +1,120 @@
+{
+ "v": 2,
+ "id": "xenergy",
+ "name": "X-에너지",
+ "country": "US",
+ "codes": [],
+ "market": "미국 · 비상장",
+ "eyebrow": "원전·SMR 사슬",
+ "summary": "고온가스로 SMR 개발 회사. Xe-100 원자로와 TRISO 연료를 개발하고, 아마존이 투자했다. 두산에너빌리티가 기자재를 만든다.",
+ "role": "고온가스로 SMR",
+ "info": "미국 메릴랜드 록빌 · 2009년 설립 · 비상장",
+ "chain": {
+  "groups": [
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "아마존(AWS)",
+      "id": "amzn",
+      "item": "지분 투자·SMR 전력",
+      "note": "2024년",
+      "ev": "확인"
+     },
+     {
+      "name": "두산에너빌리티",
+      "id": "doosan",
+      "item": "SMR 기자재 + 지분 투자",
+      "note": "",
+      "ev": "확인"
+     },
+     {
+      "name": "DL이앤씨",
+      "id": "dlenc",
+      "item": "SMR 지분 투자",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 3
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "두산에너빌리티",
+      "id": "doosan",
+      "item": "SMR에 돈을 댄 한국 기업",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "삼성물산",
+      "id": "samsungcnt",
+      "item": "SMR에 돈을 댄 한국 기업",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "GS건설",
+      "id": "gsenc",
+      "item": "SMR에 돈을 댄 한국 기업",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "SK이노베이션",
+      "id": "skinno",
+      "item": "SMR에 돈을 댄 한국 기업",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "HD한국조선해양",
+      "id": "ksoe",
+      "item": "SMR에 돈을 댄 한국 기업",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "뉴스케일",
+      "id": "smr",
+      "item": "SMR에 돈을 댄 한국 기업",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "테라파워",
+      "id": "terrapower",
+      "item": "SMR에 돈을 댄 한국 기업",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 7
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-xenergy"
+  }
+ ],
+ "business": [
+  "원자로: Xe-100 고온가스로",
+  "연료: TRISO-X",
+  "프로젝트: 다우 텍사스 화학단지, 아마존 워싱턴주"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

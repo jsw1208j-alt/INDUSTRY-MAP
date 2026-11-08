@@ -1,0 +1,68 @@
+{
+ "v": 2,
+ "id": "lite",
+ "name": "루멘텀",
+ "country": "US",
+ "codes": [
+  {
+   "code": "LITE",
+   "label": "티커"
+  }
+ ],
+ "market": "미국 상장",
+ "eyebrow": "네트워크·통신 사슬",
+ "summary": "광통신 부품 회사. AI 데이터센터 광 트랜시버에 들어가는 레이저 칩(EML)과 광모듈, 광 회로 스위치를 만든다.",
+ "role": "광레이저(EML)",
+ "info": "미국 캘리포니아 새너제이 · 2015년 JDSU에서 분사 · 나스닥",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "이노라이트",
+      "id": "innolight",
+      "item": "EML 레이저 칩",
+      "note": "광모듈의 핵심 부품",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "엔비디아",
+      "id": "nvda",
+      "item": "20억 달러 투자 + 구매 약정",
+      "note": "2026년 3월. 비독점",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-lite"
+  }
+ ],
+ "business": [
+  "클라우드·네트워킹: EML 레이저 칩, 800G·1.6T 광모듈, 광 회로 스위치",
+  "산업 기술: 산업용 레이저·3D 센싱"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

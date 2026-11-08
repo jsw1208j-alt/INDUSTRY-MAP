@@ -1,0 +1,96 @@
+{
+ "v": 2,
+ "id": "besi",
+ "name": "BESI",
+ "country": "NL",
+ "codes": [
+  {
+   "code": "BESI",
+   "label": "종목코드"
+  }
+ ],
+ "market": "네덜란드 상장",
+ "eyebrow": "HBM·메모리 · 반도체 장비·소재 사슬",
+ "summary": "첨단 패키징 장비 회사. 칩을 붙이는 다이 어태치와 하이브리드 본더에서 앞서 있고, 어플라이드 머티어리얼즈가 지분 약 9%를 샀다.",
+ "role": "하이브리드 본더",
+ "info": "네덜란드 뒤번 · 1995년 설립 · 유로넥스트",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "TSMC",
+      "id": "tsmc",
+      "item": "하이브리드 본더",
+      "note": "SoIC 3D 적층",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "어플라이드 머티어리얼즈",
+      "id": "amat",
+      "item": "지분 약 9% 투자",
+      "note": "2025년. 하이브리드 본딩 공동개발",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "한미반도체",
+      "id": "hanmi",
+      "item": "본딩 장비",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "한화세미텍",
+      "id": "hwsemi",
+      "item": "본딩 장비",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "ASMPT",
+      "id": "asmpt",
+      "item": "본딩 장비",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 3
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-besi"
+  }
+ ],
+ "business": [
+  "다이 어태치: 첨단·일반 다이 본더",
+  "하이브리드 본딩: 칩과 칩을 구리로 직접 붙이는 차세대 장비",
+  "패키징·도금 장비"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

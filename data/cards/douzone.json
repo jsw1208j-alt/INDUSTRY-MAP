@@ -1,0 +1,83 @@
+{
+ "v": 2,
+ "id": "douzone",
+ "name": "더존비즈온",
+ "country": "KR",
+ "codes": [
+  {
+   "code": "012510",
+   "label": "보통주"
+  }
+ ],
+ "market": "코스피",
+ "eyebrow": "소프트웨어·보안 사슬",
+ "summary": "중소·중견기업 ERP와 클라우드.",
+ "role": "중소기업 ERP·AI",
+ "info": "강원 춘천 · 1991년 설립 · 코스피",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "기업·개인 고객",
+      "id": "enterprises",
+      "item": "중소기업 ERP",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "세일즈포스",
+      "id": "crm",
+      "item": "업무 소프트웨어",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "서비스나우",
+      "id": "now",
+      "item": "업무 소프트웨어",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "SAP",
+      "id": "sap",
+      "item": "업무 소프트웨어",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 3
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-douzone"
+  }
+ ],
+ "business": [
+  "ERP",
+  "클라우드 그룹웨어",
+  "AI 회계"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

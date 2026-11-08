@@ -1,0 +1,131 @@
+{
+ "v": 2,
+ "id": "sny",
+ "name": "사노피",
+ "country": "FR",
+ "codes": [
+  {
+   "code": "SNY",
+   "label": "종목코드"
+  }
+ ],
+ "market": "프랑스 상장",
+ "eyebrow": "제약·바이오 사슬",
+ "summary": "대형 제약사. 면역 블록버스터 듀피젠트와 백신, 희귀질환 약을 판다. SK바이오사이언스와 백신을 공동 개발한다.",
+ "role": "빅파마",
+ "info": "프랑스 파리 · 2004년 사노피·아벤티스 합병 · 유로넥스트·나스닥",
+ "chain": {
+  "groups": [
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "에이비엘바이오",
+      "id": "abl",
+      "item": "파킨슨병 이중항체",
+      "note": "2022년 기술수출",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "리제네론",
+      "id": "regn",
+      "item": "듀피젠트 공동 개발·판매",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "유한양행",
+      "id": "yuhan",
+      "item": "신약",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "한미약품",
+      "id": "hanmipharm",
+      "item": "신약",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "SK바이오팜",
+      "id": "skbp",
+      "item": "신약",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "HLB",
+      "id": "hlb",
+      "item": "신약",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "에이비엘바이오",
+      "id": "abl",
+      "item": "신약",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "리가켐바이오",
+      "id": "ligachem",
+      "item": "신약",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "머크(MSD)",
+      "id": "mrk",
+      "item": "신약",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "일라이릴리",
+      "id": "lly",
+      "item": "신약",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 14
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-sny"
+  }
+ ],
+ "business": [
+  "의약품: 듀피젠트·희귀질환·혈액질환",
+  "백신: 독감·폐렴구균 공동 개발",
+  "소비자 헬스: 오펠라 분리 매각"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

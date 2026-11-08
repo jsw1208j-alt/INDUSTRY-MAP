@@ -1,0 +1,55 @@
+{
+ "v": 2,
+ "id": "celestica",
+ "name": "셀레스티카",
+ "country": "CA",
+ "codes": [
+  {
+   "code": "CLS",
+   "label": "종목코드"
+  }
+ ],
+ "market": "캐나다 상장",
+ "eyebrow": "AI 가속기·서버 사슬",
+ "summary": "데이터센터용 이더넷 스위치와 AI 서버를 하이퍼스케일러에 공급하는 위탁생산(EMS) 회사.",
+ "role": "AI 스위치·서버 조립",
+ "info": "캐나다 토론토 · 1994년 IBM에서 분사 · 뉴욕·토론토 상장",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "하이퍼스케일러",
+      "id": "hyperscalers",
+      "item": "AI 스위치·서버 조립",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-celestica"
+  }
+ ],
+ "business": [
+  "CCS: 데이터센터 스위치·서버·스토리지",
+  "ATS: 항공·산업·헬스케어"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

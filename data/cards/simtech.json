@@ -1,0 +1,63 @@
+{
+ "v": 2,
+ "id": "simtech",
+ "name": "심텍",
+ "country": "KR",
+ "codes": [
+  {
+   "code": "222800",
+   "label": "보통주"
+  }
+ ],
+ "market": "코스닥",
+ "eyebrow": "HBM·메모리 사슬",
+ "summary": "메모리용 PCB·패키지 기판 회사. 메모리 모듈 기판과 칩 패키지 기판(BOC·FC-CSP 등)에서 세계 상위권이다.",
+ "role": "메모리 패키지 기판",
+ "info": "충북 청주 · 2015년 심텍홀딩스에서 분할(전신 1987년)",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "삼성전자",
+      "id": "sec",
+      "item": "메모리 패키지 기판",
+      "note": "",
+      "ev": "일반"
+     },
+     {
+      "name": "SK하이닉스",
+      "id": "skh",
+      "item": "메모리 패키지 기판",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 2
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-simtech"
+  }
+ ],
+ "business": [
+  "모듈 PCB: 서버·PC용 D램 모듈 기판",
+  "패키지 기판: BOC·FC-CSP·MCP·SiP 등 메모리·모바일 칩 기판",
+  "자회사: 일본 기판사 등 해외 생산"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

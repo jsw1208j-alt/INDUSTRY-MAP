@@ -1,0 +1,57 @@
+{
+ "v": 2,
+ "id": "msci",
+ "name": "MSCI",
+ "country": "US",
+ "codes": [
+  {
+   "code": "MSCI",
+   "label": "티커"
+  }
+ ],
+ "market": "미국 상장",
+ "eyebrow": "금융·지배구조 사슬",
+ "summary": "주가지수 회사. MSCI 지수를 쓰는 펀드·ETF에서 라이선스 수수료를 받고, 위험 분석·ESG 데이터를 판다.",
+ "role": "지수 사업자",
+ "info": "미국 뉴욕 · 1998년 설립 · 뉴욕증권거래소",
+ "chain": {
+  "groups": [
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "국민연금",
+      "id": "nps",
+      "item": "투자 벤치마크 지수",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-msci"
+  }
+ ],
+ "business": [
+  "지수: 구독·ETF 자산 연동 수수료",
+  "분석: 리스크·포트폴리오 도구",
+  "ESG·기후 데이터",
+  "사모 자산 데이터"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

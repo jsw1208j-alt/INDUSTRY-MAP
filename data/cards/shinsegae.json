@@ -1,0 +1,96 @@
+{
+ "v": 2,
+ "id": "shinsegae",
+ "name": "신세계",
+ "country": "KR",
+ "codes": [
+  {
+   "code": "004170",
+   "label": "보통주"
+  }
+ ],
+ "market": "코스피",
+ "eyebrow": "유통·물류 · 여행·면세·카지노 사슬",
+ "summary": "백화점과 면세점.",
+ "role": "백화점·면세점",
+ "info": "서울 중구 · 1955년 설립 · 코스피",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "한국 소비자",
+      "id": "krcons",
+      "item": "백화점",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "중국 단체관광객",
+      "id": "cntour",
+      "item": "면세 쇼핑",
+      "note": "무비자 한 달 명동점 매출 +40%",
+      "ev": "보도"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "호텔신라",
+      "id": "hotelshilla",
+      "item": "면세",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "현대백화점",
+      "id": "hyundaidept",
+      "item": "면세",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "롯데쇼핑",
+      "id": "lotteshop",
+      "item": "백화점",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 3
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-shinsegae"
+  }
+ ],
+ "business": [
+  "백화점",
+  "면세: 신세계디에프",
+  "패션: 신세계인터내셔날"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

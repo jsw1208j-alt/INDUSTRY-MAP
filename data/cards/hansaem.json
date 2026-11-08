@@ -1,0 +1,56 @@
+{
+ "v": 2,
+ "id": "hansaem",
+ "name": "한샘",
+ "country": "KR",
+ "codes": [
+  {
+   "code": "009240",
+   "label": "보통주"
+  }
+ ],
+ "market": "코스피",
+ "eyebrow": "건설·건자재 사슬",
+ "summary": "가구·인테리어 회사.",
+ "role": "가구·인테리어",
+ "info": "서울 · 1970년 설립 · 코스피(IMM PE)",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "한국 주택 수요자",
+      "id": "krhousing",
+      "item": "부엌가구·리하우스",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-hansaem"
+  }
+ ],
+ "business": [
+  "부엌가구",
+  "리하우스",
+  "온라인"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

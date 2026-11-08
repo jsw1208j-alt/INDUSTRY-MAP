@@ -1,0 +1,102 @@
+{
+ "v": 2,
+ "id": "eqix",
+ "name": "에퀴닉스",
+ "country": "US",
+ "codes": [
+  {
+   "code": "EQIX",
+   "label": "티커"
+  }
+ ],
+ "market": "미국 상장",
+ "eyebrow": "데이터센터 전력 · 리츠·부동산 사슬",
+ "summary": "기업·클라우드가 장비를 넣고 서로 연결하는 코로케이션 데이터센터 리츠.",
+ "role": "데이터센터 리츠 1위",
+ "info": "미국 캘리포니아 레드우드시티 · 1998년 설립 · 나스닥(리츠)",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "기업·개인 고객",
+      "id": "enterprises",
+      "item": "코로케이션·상호연결",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "버티브",
+      "id": "vrt",
+      "item": "UPS·냉각",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "SK리츠",
+      "id": "skreit",
+      "item": "리츠",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "롯데리츠",
+      "id": "lottereit",
+      "item": "리츠",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "ESR켄달스퀘어리츠",
+      "id": "esrks",
+      "item": "리츠",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "디지털리얼티",
+      "id": "dlr",
+      "item": "리츠",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 4
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-eqix"
+  }
+ ],
+ "business": [
+  "코로케이션·상호연결",
+  "엑스스케일: 하이퍼스케일 합작"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

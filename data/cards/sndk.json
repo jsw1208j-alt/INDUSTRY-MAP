@@ -1,0 +1,97 @@
+{
+ "v": 2,
+ "id": "sndk",
+ "name": "샌디스크",
+ "country": "US",
+ "codes": [
+  {
+   "code": "SNDK",
+   "label": "티커"
+  }
+ ],
+ "market": "미국 상장",
+ "eyebrow": "HBM·메모리 사슬",
+ "summary": "낸드 플래시 회사. 일본 키오시아와 공장을 공동 운영하며 낸드를 만들고 SSD·메모리카드를 판다.",
+ "role": "낸드·SSD",
+ "info": "미국 캘리포니아 밀피타스 · 2025년 웨스턴디지털에서 분사 · 나스닥",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "하이퍼스케일러",
+      "id": "hyperscalers",
+      "item": "기업용 SSD",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "키옥시아",
+      "id": "kioxia",
+      "item": "낸드 공장 공동 운영",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "삼성전자",
+      "id": "sec",
+      "item": "낸드·SSD",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "SK하이닉스",
+      "id": "skh",
+      "item": "낸드·SSD",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "키옥시아",
+      "id": "kioxia",
+      "item": "낸드·SSD",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 3
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-sndk"
+  }
+ ],
+ "business": [
+  "기업용 SSD: 데이터센터·AI 서버용 고용량 SSD",
+  "클라이언트 SSD: PC·게임기",
+  "소비자: 메모리카드·USB",
+  "생산: 키오시아 합작 공장(일본)"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

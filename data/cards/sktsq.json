@@ -1,0 +1,63 @@
+{
+ "v": 2,
+ "id": "sktsq",
+ "name": "SK스퀘어",
+ "country": "KR",
+ "codes": [
+  {
+   "code": "402340",
+   "label": "보통주"
+  }
+ ],
+ "market": "코스피",
+ "eyebrow": "금융·지배구조 사슬",
+ "summary": "SK그룹의 투자형 지주회사. 가치 대부분이 SK하이닉스 지분 약 20%에서 나오고, 11번가·티맵·원스토어 등 ICT 자회사를 갖고 있다.",
+ "role": "하이닉스 중간지주",
+ "info": "서울 중구 · 2021년 SK텔레콤에서 인적분할 · SK그룹",
+ "chain": {
+  "groups": [
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "SK",
+      "id": "sk",
+      "item": "최대주주",
+      "note": "",
+      "ev": "확인"
+     },
+     {
+      "name": "SK하이닉스",
+      "id": "skh",
+      "item": "지분 약 20%",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 2
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-sktsq"
+  }
+ ],
+ "business": [
+  "핵심 지분: SK하이닉스 약 20%",
+  "ICT 포트폴리오: 11번가, 티맵모빌리티, 원스토어 등",
+  "주주환원: 자사주 매입·소각"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

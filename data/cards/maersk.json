@@ -1,0 +1,69 @@
+{
+ "v": 2,
+ "id": "maersk",
+ "name": "머스크",
+ "country": "DK",
+ "codes": [
+  {
+   "code": "MAERSK-B",
+   "label": "종목코드"
+  }
+ ],
+ "market": "덴마크 상장",
+ "eyebrow": "조선·해운 사슬",
+ "summary": "세계 2위권 컨테이너 해운사. 해운과 물류·터미널을 함께 한다.",
+ "role": "컨테이너선 2위",
+ "info": "덴마크 코펜하겐 · 1904년 설립 · 코펜하겐증권거래소",
+ "chain": {
+  "groups": [
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "HD현대중공업",
+      "id": "hhi",
+      "item": "메탄올 추진 컨테이너선",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "HMM",
+      "id": "hmm",
+      "item": "컨테이너 해운",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-maersk"
+  }
+ ],
+ "business": [
+  "오션: 컨테이너 해운",
+  "물류·서비스: 창고·통관·육상",
+  "터미널: APM 터미널"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

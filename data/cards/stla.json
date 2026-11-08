@@ -1,0 +1,125 @@
+{
+ "v": 2,
+ "id": "stla",
+ "name": "스텔란티스",
+ "country": "NL",
+ "codes": [
+  {
+   "code": "STLA",
+   "label": "종목코드"
+  }
+ ],
+ "market": "네덜란드 상장",
+ "eyebrow": "자동차 · 배터리·ESS 사슬",
+ "summary": "글로벌 자동차 그룹. 지프·램·크라이슬러·푸조·시트로엥·피아트·마세라티를 팔고, 삼성SDI와 미국 배터리 합작을 한다.",
+ "role": "크라이슬러·푸조",
+ "info": "네덜란드(운영 이탈리아·프랑스·미국) · 2021년 FCA·PSA 합병 · 밀라노·파리·뉴욕증권거래소",
+ "chain": {
+  "groups": [
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "LG에너지솔루션",
+      "id": "lgensol",
+      "item": "캐나다 넥스트스타 합작 셀",
+      "note": "",
+      "ev": "확인"
+     },
+     {
+      "name": "삼성SDI",
+      "id": "sdi",
+      "item": "합작(스타플러스) 셀",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 2
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "현대차",
+      "id": "hmc",
+      "item": "완성차",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "기아",
+      "id": "kia",
+      "item": "완성차",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "토요타",
+      "id": "toyota",
+      "item": "완성차",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "폭스바겐",
+      "id": "vw",
+      "item": "완성차",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "GM",
+      "id": "gm",
+      "item": "완성차",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "포드",
+      "id": "ford",
+      "item": "완성차",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "테슬라",
+      "id": "tsla",
+      "item": "완성차",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "BYD",
+      "id": "byd",
+      "item": "완성차",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 11
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-stla"
+  }
+ ],
+ "business": [
+  "북미: 지프·램 픽업. 이익의 중심",
+  "유럽: 푸조·피아트·시트로엥",
+  "배터리: 삼성SDI 합작(스타플러스 에너지)"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

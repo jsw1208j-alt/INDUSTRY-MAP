@@ -1,0 +1,64 @@
+{
+ "v": 2,
+ "id": "arm",
+ "name": "ARM",
+ "country": "GB",
+ "codes": [
+  {
+   "code": "ARM",
+   "label": "종목코드"
+  }
+ ],
+ "market": "영국 상장",
+ "eyebrow": "AI 가속기·서버 · 스마트폰·PC·가전 사슬",
+ "summary": "CPU 설계 지식재산(IP) 회사. 스마트폰 칩 거의 전부가 ARM 설계를 쓰고, 서버 CPU(AWS 그래비톤·엔비디아 그레이스)로 넓히고 있다.",
+ "role": "CPU 설계 IP",
+ "info": "영국 케임브리지 · 1990년 설립 · 2023년 나스닥 재상장 · 소프트뱅크가 약 90% 보유",
+ "chain": {
+  "groups": [
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "엔비디아",
+      "id": "nvda",
+      "item": "CPU 설계 IP",
+      "note": "그레이스·베라 CPU",
+      "ev": "확인"
+     },
+     {
+      "name": "퀄컴",
+      "id": "qcom",
+      "item": "CPU 설계 IP",
+      "note": "라이선스 분쟁(2024년 소송)",
+      "ev": "확인"
+     }
+    ],
+    "total": 2
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-arm"
+  }
+ ],
+ "business": [
+  "로열티: 칩 출하량에 따른 사용료. 매출의 절반 이상",
+  "라이선스: 설계 사용권",
+  "서버·AI: 네오버스 플랫폼, 컴퓨트 서브시스템",
+  "신사업: 자체 칩 개발 추진"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

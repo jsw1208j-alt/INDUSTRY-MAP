@@ -1,0 +1,83 @@
+{
+ "v": 2,
+ "id": "trane",
+ "name": "트레인",
+ "country": "US",
+ "codes": [
+  {
+   "code": "TT",
+   "label": "티커"
+  }
+ ],
+ "market": "미국 상장",
+ "eyebrow": "데이터센터 전력 사슬",
+ "summary": "상업용 냉난방공조 회사. 빌딩·데이터센터용 칠러와 공조 시스템, 운송 냉장 장비를 만든다.",
+ "role": "칠러·공조",
+ "info": "아일랜드 스워즈(운영 미국) · 2020년 잉거솔랜드에서 분사 · 뉴욕증권거래소",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "하이퍼스케일러",
+      "id": "hyperscalers",
+      "item": "칠러",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "LG전자",
+      "id": "lge",
+      "item": "데이터센터 냉각",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "삼성전자",
+      "id": "sec",
+      "item": "데이터센터 냉각",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "버티브",
+      "id": "vrt",
+      "item": "데이터센터 냉각",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 3
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-trane"
+  }
+ ],
+ "business": [
+  "상업용 HVAC: 칠러·공조. 데이터센터 냉각",
+  "주거용 HVAC",
+  "운송 냉장: 써모킹"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

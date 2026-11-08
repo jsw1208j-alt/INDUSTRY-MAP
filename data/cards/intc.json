@@ -1,0 +1,110 @@
+{
+ "v": 2,
+ "id": "intc",
+ "name": "인텔",
+ "country": "US",
+ "codes": [
+  {
+   "code": "INTC",
+   "label": "티커"
+  }
+ ],
+ "market": "미국 상장",
+ "eyebrow": "AI 가속기·서버 · 반도체 장비·소재 · 스마트폰·PC·가전 사슬",
+ "summary": "PC·서버 CPU 회사이자 파운드리 재건을 시도하는 회사. 2025년 미국 정부가 약 10% 지분을 받았고, 엔비디아가 50억 달러를 투자해 CPU를 함께 개발한다.",
+ "role": "CPU·파운드리 재건",
+ "info": "미국 캘리포니아 산타클라라 · 1968년 설립 · 나스닥",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "레노버",
+      "id": "lenovo",
+      "item": "PC CPU",
+      "note": "PC 둔화가 2027년 상반기까지 간다는 경고",
+      "ev": "일반"
+     },
+     {
+      "name": "HP",
+      "id": "hp",
+      "item": "PC CPU",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 2
+   },
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "ASML",
+      "id": "asml",
+      "item": "High-NA EUV",
+      "note": "차세대 노광장비 첫 고객",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "엔비디아",
+      "id": "nvda",
+      "item": "50억 달러 투자 + CPU 공동개발",
+      "note": "2025년 9월",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "삼성전자",
+      "id": "sec",
+      "item": "파운드리",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "TSMC",
+      "id": "tsmc",
+      "item": "파운드리",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 2
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-intc"
+  }
+ ],
+ "business": [
+  "클라이언트: PC CPU(코어 울트라)",
+  "데이터센터: 제온 서버 CPU, 가우디 AI 칩",
+  "파운드리: 인텔 18A·14A 공정, 미국·유럽 공장",
+  "기타: 알테라(일부 매각)·모빌아이 지분"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

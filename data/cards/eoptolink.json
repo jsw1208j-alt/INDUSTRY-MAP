@@ -1,0 +1,55 @@
+{
+ "v": 2,
+ "id": "eoptolink",
+ "name": "이옵토링크",
+ "country": "CN",
+ "codes": [
+  {
+   "code": "300502",
+   "label": "종목코드"
+  }
+ ],
+ "market": "중국 상장",
+ "eyebrow": "네트워크·통신 사슬",
+ "summary": "데이터센터용 광트랜시버 제조사.",
+ "role": "중국 광모듈",
+ "info": "중국 청두 · 2008년 설립 · 선전 창업판",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "엔비디아",
+      "id": "nvda",
+      "item": "800G 광모듈",
+      "note": "",
+      "ev": "보도"
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-eoptolink"
+  }
+ ],
+ "business": [
+  "광모듈: 400G·800G·1.6T",
+  "실리콘 포토닉스"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

@@ -1,0 +1,105 @@
+{
+ "v": 2,
+ "id": "hqcells",
+ "name": "한화큐셀",
+ "country": "KR",
+ "codes": [],
+ "market": "한국 · 비상장 (한화솔루션 사업부)",
+ "eyebrow": "데이터센터 전력 · 신재생·수소 · 배터리·ESS 사슬",
+ "summary": "한화솔루션의 태양광 사업. 미국 조지아 달튼·카터스빌에 셀·모듈·웨이퍼 통합 공장을 운영한다.",
+ "role": "태양광·ESS EPC",
+ "info": "한화솔루션 신재생 부문 · 한화그룹",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "마이크로소프트",
+      "id": "msft",
+      "item": "태양광 모듈 12GW",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "LG에너지솔루션",
+      "id": "lgensol",
+      "item": "ESS 배터리",
+      "note": "",
+      "ev": "확인"
+     },
+     {
+      "name": "한화솔루션",
+      "id": "hsol",
+      "item": "태양광 사업부",
+      "note": "",
+      "ev": "확인"
+     },
+     {
+      "name": "미국 정부",
+      "id": "usgov",
+      "item": "45X 생산세액공제",
+      "note": "",
+      "ev": "확인"
+     },
+     {
+      "name": "OCI홀딩스",
+      "id": "oci",
+      "item": "비중국 폴리실리콘",
+      "note": "",
+      "ev": "보도"
+     }
+    ],
+    "total": 4
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "OCI홀딩스",
+      "id": "oci",
+      "item": "태양광",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "퍼스트솔라",
+      "id": "fslr",
+      "item": "태양광",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 2
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-hqcells"
+  }
+ ],
+ "business": [
+  "모듈: 미국·유럽 주택·상업용 태양광 모듈",
+  "통합 생산: 잉곳·웨이퍼·셀·모듈 미국 내 생산",
+  "발전소: 미국·유럽 태양광 발전소 개발·매각"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

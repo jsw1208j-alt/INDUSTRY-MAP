@@ -1,0 +1,68 @@
+{
+ "v": 2,
+ "id": "sunic",
+ "name": "선익시스템",
+ "country": "KR",
+ "codes": [
+  {
+   "code": "171090",
+   "label": "보통주"
+  }
+ ],
+ "market": "코스닥",
+ "eyebrow": "디스플레이 사슬",
+ "summary": "OLED 유기물 증착 장비 회사.",
+ "role": "OLED 증착기",
+ "info": "경기 화성 · 1990년 설립 · 2017년 코스닥",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "BOE",
+      "id": "boe",
+      "item": "8.6세대 증착기",
+      "note": "",
+      "ev": "보도"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "캐논토키",
+      "id": "canontokki",
+      "item": "증착기",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-sunic"
+  }
+ ],
+ "business": [
+  "증착기: 8.6세대 IT·마이크로OLED",
+  "연구용 장비"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

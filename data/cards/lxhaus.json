@@ -1,0 +1,56 @@
+{
+ "v": 2,
+ "id": "lxhaus",
+ "name": "LX하우시스",
+ "country": "KR",
+ "codes": [
+  {
+   "code": "108670",
+   "label": "보통주"
+  }
+ ],
+ "market": "코스피",
+ "eyebrow": "건설·건자재 사슬",
+ "summary": "건자재와 자동차 소재 회사.",
+ "role": "창호·바닥재",
+ "info": "서울 · 2009년 분할 · 코스피",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "한국 주택 수요자",
+      "id": "krhousing",
+      "item": "창호·바닥재",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-lxhaus"
+  }
+ ],
+ "business": [
+  "건자재: 창호·바닥재",
+  "자동차 소재",
+  "미국 엔지니어드스톤"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

@@ -1,0 +1,58 @@
+{
+ "v": 2,
+ "id": "gscaltex",
+ "name": "GS칼텍스",
+ "country": "KR",
+ "codes": [],
+ "market": "한국 · 비상장 (GS·셰브런 50:50)",
+ "eyebrow": "정유·화학·가스 사슬",
+ "summary": "국내 2위권 정유사. 여수에 대형 정제 설비를 갖고 석유화학·윤활유도 한다.",
+ "role": "정유",
+ "info": "서울 강남(공장 전남 여수) · 1967년 호남정유로 출발 · GS에너지와 셰브런 50:50 합작",
+ "chain": {
+  "groups": [
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "셰브런",
+      "id": "cvx",
+      "item": "지분 50%",
+      "note": "",
+      "ev": "확인"
+     },
+     {
+      "name": "GS",
+      "id": "gsh",
+      "item": "지분 50%(GS에너지)",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 2
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-gscaltex"
+  }
+ ],
+ "business": [
+  "정유: 휘발유·경유·항공유",
+  "석유화학: 방향족·올레핀",
+  "윤활유: 킥스"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

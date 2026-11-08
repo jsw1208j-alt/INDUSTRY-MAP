@@ -1,0 +1,51 @@
+{
+ "v": 2,
+ "id": "anduril",
+ "name": "안두릴",
+ "country": "US",
+ "codes": [],
+ "market": "미국 · 비상장",
+ "eyebrow": "방산 사슬",
+ "summary": "드론·자율잠수정·대드론 체계를 AI 소프트웨어(래티스)로 묶는 방산 회사.",
+ "role": "AI 자율무기",
+ "info": "미국 캘리포니아 코스타메사 · 2017년 설립 · 비상장",
+ "chain": {
+  "groups": [
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "미 국방부",
+      "id": "dod",
+      "item": "자율무기·대드론 계약",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-anduril"
+  }
+ ],
+ "business": [
+  "소프트웨어: 래티스",
+  "무기: 퓨리 무인전투기·로드러너·대드론",
+  "해양: 자율잠수정"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

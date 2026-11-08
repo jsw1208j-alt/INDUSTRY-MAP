@@ -1,0 +1,82 @@
+{
+ "v": 2,
+ "id": "crwv",
+ "name": "코어위브",
+ "country": "US",
+ "codes": [
+  {
+   "code": "CRWV",
+   "label": "티커"
+  }
+ ],
+ "market": "미국 상장",
+ "eyebrow": "AI 돈의 순환 · AI 가속기·서버 사슬",
+ "summary": "GPU 클라우드 전문 회사(네오클라우드). 엔비디아 GPU를 대량으로 사서 오픈AI·마이크로소프트·메타 등에 빌려준다.",
+ "role": "GPU 임대(네오클라우드)",
+ "info": "미국 뉴저지 리빙스턴 · 2017년 설립 · 2025년 나스닥 상장",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "오픈AI",
+      "id": "openai",
+      "item": "GPU 클라우드",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "델",
+      "id": "dell",
+      "item": "AI 서버",
+      "note": "네오클라우드·기업 고객",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "엔비디아",
+      "id": "nvda",
+      "item": "지분 보유·남는 용량 구매 약정",
+      "note": "공급사이자 주주이자 고객",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-crwv"
+  }
+ ],
+ "business": [
+  "GPU 클라우드: AI 학습·추론용 컴퓨트 임대. 매출 거의 전부",
+  "데이터센터: 직접 구축·임차",
+  "고객: 오픈AI·마이크로소프트·메타 등"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

@@ -1,0 +1,96 @@
+{
+ "v": 2,
+ "id": "lguplus",
+ "name": "LG유플러스",
+ "country": "KR",
+ "codes": [
+  {
+   "code": "032640",
+   "label": "보통주"
+  }
+ ],
+ "market": "코스피",
+ "eyebrow": "네트워크·통신 사슬",
+ "summary": "국내 이동통신 3위 회사. 인터넷·IPTV와 함께 데이터센터(IDC) 사업이 강하다.",
+ "role": "통신·데이터센터",
+ "info": "서울 용산 · 1996년 LG텔레콤으로 출발 · LG그룹",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "기업·개인 고객",
+      "id": "enterprises",
+      "item": "데이터센터 임대",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "LG",
+      "id": "lg",
+      "item": "최대주주",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "SK텔레콤",
+      "id": "sktel",
+      "item": "통신사",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "KT",
+      "id": "kt",
+      "item": "통신사",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "버라이즌",
+      "id": "vz",
+      "item": "통신사",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 3
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-lguplus"
+  }
+ ],
+ "business": [
+  "이동통신: 통신 요금",
+  "스마트홈: 인터넷·IPTV",
+  "기업: IDC(평촌 메가센터 등)·기업 회선"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

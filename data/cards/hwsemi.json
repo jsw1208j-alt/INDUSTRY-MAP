@@ -1,0 +1,78 @@
+{
+ "v": 2,
+ "id": "hwsemi",
+ "name": "한화세미텍",
+ "country": "KR",
+ "codes": [],
+ "market": "한국 · 비상장 (한화 계열)",
+ "eyebrow": "HBM·메모리 · 반도체 장비·소재 사슬",
+ "summary": "칩 마운터와 HBM용 TC 본더를 만드는 한화그룹 장비 회사. 2025년 SK하이닉스에 TC 본더를 공급하며 한미반도체와 경쟁하게 됐다.",
+ "role": "TC 본더 후발",
+ "info": "경남 창원 · 옛 한화정밀기계 · 한화그룹",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "SK하이닉스",
+      "id": "skh",
+      "item": "TC 본더",
+      "note": "",
+      "ev": "보도"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "한미반도체",
+      "id": "hanmi",
+      "item": "본딩 장비",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "ASMPT",
+      "id": "asmpt",
+      "item": "본딩 장비",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "BESI",
+      "id": "besi",
+      "item": "본딩 장비",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 3
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-hwsemi"
+  }
+ ],
+ "business": [
+  "TC 본더: HBM 적층 장비",
+  "칩 마운터: 전자부품 실장 장비",
+  "후공정 장비: 패키징 장비"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

@@ -1,0 +1,56 @@
+{
+ "v": 2,
+ "id": "safran",
+ "name": "사프란",
+ "country": "FR",
+ "codes": [
+  {
+   "code": "SAF",
+   "label": "종목코드"
+  }
+ ],
+ "market": "프랑스 상장",
+ "eyebrow": "항공·우주 사슬",
+ "summary": "항공기 엔진(CFM 합작)·랜딩기어·객실 장비 회사.",
+ "role": "항공엔진(CFM)",
+ "info": "프랑스 파리 · 2005년 합병 설립 · 유로넥스트 파리",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "에어버스",
+      "id": "airbus",
+      "item": "CFM LEAP 엔진·랜딩기어",
+      "note": "GE와 50:50 합작 엔진",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-safran"
+  }
+ ],
+ "business": [
+  "추진: CFM LEAP(GE 50:50)",
+  "장비: 랜딩기어·브레이크",
+  "객실"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

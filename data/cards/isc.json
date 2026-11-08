@@ -1,0 +1,90 @@
+{
+ "v": 2,
+ "id": "isc",
+ "name": "ISC",
+ "country": "KR",
+ "codes": [
+  {
+   "code": "095340",
+   "label": "보통주"
+  }
+ ],
+ "market": "코스닥",
+ "eyebrow": "반도체 장비·소재 사슬",
+ "summary": "반도체 테스트 소켓 회사. 칩을 출하 전 검사할 때 칩과 장비를 잇는 실리콘 러버 소켓 세계 1위다.",
+ "role": "테스트 소켓",
+ "info": "경기 성남 · 2001년 설립 · 2023년 SKC가 인수해 SK그룹 편입",
+ "chain": {
+  "groups": [
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "SKC",
+      "id": "skc",
+      "item": "자회사(2023년 인수)",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "리노공업",
+      "id": "leeno",
+      "item": "테스트 장비·소켓",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "테크윙",
+      "id": "techwing",
+      "item": "테스트 장비·소켓",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "어드밴테스트",
+      "id": "advantest",
+      "item": "테스트 장비·소켓",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "테라다인",
+      "id": "teradyne",
+      "item": "테스트 장비·소켓",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 4
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-isc"
+  }
+ ],
+ "business": [
+  "테스트 소켓: 실리콘 러버 소켓·포고 소켓. AP·GPU·CPU 같은 비메모리 비중이 크다",
+  "번인 소켓: 고온 신뢰성 시험용",
+  "기타: 소재·장비"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

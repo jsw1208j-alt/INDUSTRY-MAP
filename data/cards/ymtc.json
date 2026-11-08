@@ -1,0 +1,57 @@
+{
+ "v": 2,
+ "id": "ymtc",
+ "name": "YMTC(창장메모리)",
+ "country": "CN",
+ "codes": [],
+ "market": "중국 · 비상장",
+ "eyebrow": "반도체 장비·소재 사슬",
+ "summary": "3D 낸드를 만드는 중국 최대 낸드 회사.",
+ "role": "중국 낸드 1위",
+ "info": "중국 우한 · 2016년 설립 · 비상장(국가 펀드)",
+ "chain": {
+  "groups": [
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "AMEC(중미반도체)",
+      "id": "amec",
+      "item": "식각 장비",
+      "note": "",
+      "ev": "보도"
+     },
+     {
+      "name": "나우라",
+      "id": "naura",
+      "item": "식각·증착 장비",
+      "note": "미국 장비 대신 자국 장비",
+      "ev": "일반"
+     }
+    ],
+    "total": 2
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-ymtc"
+  }
+ ],
+ "business": [
+  "3D 낸드: 엑스태킹 구조",
+  "SSD 완제품"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

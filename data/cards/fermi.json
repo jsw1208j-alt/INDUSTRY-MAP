@@ -1,0 +1,63 @@
+{
+ "v": 2,
+ "id": "fermi",
+ "name": "페르미 아메리카",
+ "country": "US",
+ "codes": [
+  {
+   "code": "FRMI",
+   "label": "티커"
+  }
+ ],
+ "market": "미국 상장",
+ "eyebrow": "원전·SMR 사슬",
+ "summary": "텍사스에 초대형 AI 에너지·데이터센터 단지를 짓는 개발 회사. 가스·원전 발전을 함께 계획한다.",
+ "role": "텍사스 AI 에너지 단지",
+ "info": "미국 텍사스 아마릴로 · 2025년 상장 · 나스닥",
+ "chain": {
+  "groups": [
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "현대건설",
+      "id": "hdec",
+      "item": "텍사스 AI 에너지 단지 원전 협력",
+      "note": "2025년 7월 MOU, AP1000 4기 추진",
+      "ev": "확인"
+     },
+     {
+      "name": "웨스팅하우스",
+      "id": "westinghouse",
+      "item": "AP1000 원전 기술",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 2
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-fermi"
+  }
+ ],
+ "business": [
+  "단지 개발: 하이퍼그리드 AI 캠퍼스",
+  "발전: 가스터빈·원전(웨스팅하우스·현대건설 협력)",
+  "임대: 데이터센터 입주사"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

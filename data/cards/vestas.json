@@ -1,0 +1,96 @@
+{
+ "v": 2,
+ "id": "vestas",
+ "name": "베스타스",
+ "country": "DK",
+ "codes": [
+  {
+   "code": "VWS",
+   "label": "종목코드"
+  }
+ ],
+ "market": "덴마크 상장",
+ "eyebrow": "신재생·수소 사슬",
+ "summary": "풍력 터빈 제조·서비스.",
+ "role": "풍력 터빈 1위",
+ "info": "덴마크 오르후스 · 1945년 설립 · 나스닥 코펜하겐",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "넥스트에라",
+      "id": "nee",
+      "item": "풍력 터빈",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "씨에스윈드",
+      "id": "cswind",
+      "item": "풍력 타워",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "씨에스윈드",
+      "id": "cswind",
+      "item": "풍력 기자재",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "SK오션플랜트",
+      "id": "skoceanplant",
+      "item": "풍력 기자재",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "지멘스 에너지",
+      "id": "siemense",
+      "item": "풍력 기자재",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 3
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-vestas"
+  }
+ ],
+ "business": [
+  "육상 터빈",
+  "해상 터빈",
+  "서비스"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

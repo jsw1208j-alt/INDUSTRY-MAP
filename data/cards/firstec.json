@@ -1,0 +1,56 @@
+{
+ "v": 2,
+ "id": "firstec",
+ "name": "퍼스텍",
+ "country": "KR",
+ "codes": [
+  {
+   "code": "010820",
+   "label": "보통주"
+  }
+ ],
+ "market": "코스피",
+ "eyebrow": "방산 사슬",
+ "summary": "유도무기 구성품과 무인기·로봇을 만든다.",
+ "role": "유도무기 구성품·무인기",
+ "info": "경남 창원 · 1975년 설립 · 코스피",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "LIG넥스원",
+      "id": "lignex1",
+      "item": "유도무기 구성품",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-firstec"
+  }
+ ],
+ "business": [
+  "방산: 유도무기 구성품·화력 장비",
+  "무인기·드론",
+  "우주 부품"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

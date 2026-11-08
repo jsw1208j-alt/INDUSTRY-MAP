@@ -1,0 +1,126 @@
+{
+ "v": 2,
+ "id": "tcehy",
+ "name": "텐센트",
+ "country": "HK",
+ "codes": [
+  {
+   "code": "0700",
+   "label": "종목코드"
+  }
+ ],
+ "market": "홍콩 상장",
+ "eyebrow": "인터넷·게임 사슬",
+ "summary": "중국 최대 인터넷 회사. 위챗·게임·광고·핀테크·클라우드를 하고 크래프톤 2대 주주, 시프트업 주요 주주다.",
+ "role": "게임·메신저",
+ "info": "중국 선전 · 1998년 마화텅 등 창업 · 홍콩증권거래소",
+ "chain": {
+  "groups": [
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "크래프톤",
+      "id": "krafton",
+      "item": "2대 주주 + 중국판 배그 운영",
+      "note": "운영 수익 일부를 로열티로 준다",
+      "ev": "확인"
+     },
+     {
+      "name": "넷마블",
+      "id": "netmarble",
+      "item": "주요 주주",
+      "note": "",
+      "ev": "확인"
+     },
+     {
+      "name": "시프트업",
+      "id": "shiftup",
+      "item": "2대 주주",
+      "note": "",
+      "ev": "확인"
+     },
+     {
+      "name": "카카오",
+      "id": "kakao",
+      "item": "주요 주주",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 4
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "크래프톤",
+      "id": "krafton",
+      "item": "게임",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "엔씨소프트",
+      "id": "ncsoft",
+      "item": "게임",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "넷마블",
+      "id": "netmarble",
+      "item": "게임",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "시프트업",
+      "id": "shiftup",
+      "item": "게임",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "소니",
+      "id": "sony",
+      "item": "게임",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "닌텐도",
+      "id": "nintendo",
+      "item": "게임",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 6
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-tcehy"
+  }
+ ],
+ "business": [
+  "부가가치 서비스: 국내·해외 게임, 소셜",
+  "마케팅 서비스: 위챗 광고",
+  "핀테크·기업 서비스: 위챗페이·클라우드",
+  "투자: 크래프톤·시프트업·넷마블 등"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

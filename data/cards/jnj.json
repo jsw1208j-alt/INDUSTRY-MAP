@@ -1,0 +1,124 @@
+{
+ "v": 2,
+ "id": "jnj",
+ "name": "존슨앤드존슨",
+ "country": "US",
+ "codes": [
+  {
+   "code": "JNJ",
+   "label": "티커"
+  }
+ ],
+ "market": "미국 상장",
+ "eyebrow": "제약·바이오 사슬",
+ "summary": "세계 최대 헬스케어 회사. 전문의약품과 의료기기를 하고, 유한양행 렉라자를 들여와 폐암 병용요법을 판다.",
+ "role": "렉라자 파트너",
+ "info": "미국 뉴저지 뉴브런즈윅 · 1886년 설립 · 뉴욕증권거래소",
+ "chain": {
+  "groups": [
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "유한양행",
+      "id": "yuhan",
+      "item": "레이저티닙 기술수출",
+      "note": "라즈클루즈로 미국 승인(2024년 8월), 로열티 수령",
+      "ev": "확인"
+     },
+     {
+      "name": "리가켐바이오",
+      "id": "ligachem",
+      "item": "ADC 후보물질 기술수출",
+      "note": "2023년 12월 최대 17억 달러",
+      "ev": "확인"
+     }
+    ],
+    "total": 2
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "유한양행",
+      "id": "yuhan",
+      "item": "신약",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "한미약품",
+      "id": "hanmipharm",
+      "item": "신약",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "SK바이오팜",
+      "id": "skbp",
+      "item": "신약",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "HLB",
+      "id": "hlb",
+      "item": "신약",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "에이비엘바이오",
+      "id": "abl",
+      "item": "신약",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "리가켐바이오",
+      "id": "ligachem",
+      "item": "신약",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "머크(MSD)",
+      "id": "mrk",
+      "item": "신약",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "일라이릴리",
+      "id": "lly",
+      "item": "신약",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 14
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-jnj"
+  }
+ ],
+ "business": [
+  "혁신 의약품: 면역(스텔라라)·항암(다잘렉스·리브리반트+렉라자)",
+  "메드테크: 수술·정형외과·심혈관 기기"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

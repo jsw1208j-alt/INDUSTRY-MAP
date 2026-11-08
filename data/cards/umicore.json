@@ -1,0 +1,90 @@
+{
+ "v": 2,
+ "id": "umicore",
+ "name": "유미코어",
+ "country": "BE",
+ "codes": [
+  {
+   "code": "UMI",
+   "label": "종목코드"
+  }
+ ],
+ "market": "벨기에 상장",
+ "eyebrow": "배터리·ESS 사슬",
+ "summary": "소재·재활용 회사. 자동차 배기 촉매와 귀금속 재활용이 주력이고, 배터리 양극재는 축소했다.",
+ "role": "양극재·재활용",
+ "info": "벨기에 브뤼셀 · 1805년 설립 · 유로넥스트 브뤼셀",
+ "chain": {
+  "groups": [
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "폭스바겐",
+      "id": "vw",
+      "item": "양극재 합작(아이온웨이)",
+      "note": "파워코와 공동",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "에코프로비엠",
+      "id": "ecoprobm",
+      "item": "양극재",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "포스코퓨처엠",
+      "id": "poscofm",
+      "item": "양극재",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "엘앤에프",
+      "id": "lnf",
+      "item": "양극재",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "LG화학",
+      "id": "lgchem",
+      "item": "양극재",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 4
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-umicore"
+  }
+ ],
+ "business": [
+  "촉매: 자동차 배기 촉매",
+  "재활용: 귀금속 회수",
+  "배터리 소재: 양극재(투자 축소·손상차손)"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

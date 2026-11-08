@@ -1,0 +1,118 @@
+{
+ "v": 2,
+ "id": "sdc",
+ "name": "삼성디스플레이",
+ "country": "KR",
+ "codes": [],
+ "market": "한국 · 비상장 (삼성전자 자회사)",
+ "eyebrow": "디스플레이 · 스마트폰·PC·가전 사슬",
+ "summary": "세계 1위 스마트폰 OLED 회사. 아이폰·갤럭시용 OLED를 만들고, QD-OLED로 TV·모니터 패널을 만든다.",
+ "role": "OLED 1위",
+ "info": "충남 아산 · 2012년 설립 · 삼성전자 자회사",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "애플",
+      "id": "aapl",
+      "item": "아이폰 OLED",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "캐논토키",
+      "id": "canontokki",
+      "item": "OLED 증착기",
+      "note": "",
+      "ev": "확인"
+     },
+     {
+      "name": "AP시스템",
+      "id": "apsys",
+      "item": "레이저 장비(LLO·ELA)",
+      "note": "",
+      "ev": "확인"
+     },
+     {
+      "name": "덕산네오룩스",
+      "id": "dsneo",
+      "item": "OLED 유기 소재",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 3
+   },
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "삼성전자",
+      "id": "sec",
+      "item": "자회사",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "LG디스플레이",
+      "id": "lgd",
+      "item": "디스플레이",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "BOE",
+      "id": "boe",
+      "item": "디스플레이",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "TCL테크(CSOT)",
+      "id": "tcl",
+      "item": "패널",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 3
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-sdc"
+  }
+ ],
+ "business": [
+  "중소형 OLED: 스마트폰(애플·삼성)·워치·폴더블",
+  "IT OLED: 8.6세대 노트북·태블릿 라인",
+  "대형: QD-OLED TV·모니터"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

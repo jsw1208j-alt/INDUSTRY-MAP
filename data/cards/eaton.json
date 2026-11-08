@@ -1,0 +1,76 @@
+{
+ "v": 2,
+ "id": "eaton",
+ "name": "이튼",
+ "country": "US",
+ "codes": [
+  {
+   "code": "ETN",
+   "label": "티커"
+  }
+ ],
+ "market": "미국 상장",
+ "eyebrow": "데이터센터 전력 사슬",
+ "summary": "전력관리 회사. 배전·UPS·차단기를 데이터센터·빌딩·유틸리티에 팔고, 항공·차량 부품도 만든다.",
+ "role": "배전·UPS",
+ "info": "아일랜드 더블린(운영 미국 오하이오) · 1911년 설립 · 뉴욕증권거래소",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "하이퍼스케일러",
+      "id": "hyperscalers",
+      "item": "배전·UPS",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "LS일렉트릭",
+      "id": "lselec",
+      "item": "배전·전력관리",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "슈나이더 일렉트릭",
+      "id": "schneider",
+      "item": "배전·전력관리",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 2
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-eaton"
+  }
+ ],
+ "business": [
+  "전기 아메리카·글로벌: 배전반·UPS·차단기·변압기. 매출의 중심",
+  "항공우주: 연료·유압 부품",
+  "차량·e모빌리티: 변속기·전력 부품"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

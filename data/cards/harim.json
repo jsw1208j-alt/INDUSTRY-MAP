@@ -1,0 +1,102 @@
+{
+ "v": 2,
+ "id": "harim",
+ "name": "하림",
+ "country": "KR",
+ "codes": [
+  {
+   "code": "136480",
+   "label": "보통주"
+  }
+ ],
+ "market": "코스닥",
+ "eyebrow": "식량·농업·식품 사슬",
+ "summary": "닭고기 생산·가공.",
+ "role": "닭고기 1위",
+ "info": "전북 익산 · 1978년 설립 · 2011년 코스닥",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "한국 소비자",
+      "id": "krcons",
+      "item": "닭고기",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "ADM",
+      "id": "adm",
+      "item": "사료 곡물",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "CJ제일제당",
+      "id": "cjcj",
+      "item": "식품",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "대상",
+      "id": "daesang",
+      "item": "식품",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "오뚜기",
+      "id": "ottogi",
+      "item": "식품",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "동원산업",
+      "id": "dongwon",
+      "item": "식품",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 4
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-harim"
+  }
+ ],
+ "business": [
+  "육계",
+  "가공식품"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:28+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

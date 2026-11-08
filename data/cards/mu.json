@@ -1,0 +1,131 @@
+{
+ "v": 2,
+ "id": "mu",
+ "name": "마이크론",
+ "country": "US",
+ "codes": [
+  {
+   "code": "MU",
+   "label": "티커"
+  }
+ ],
+ "market": "미국 상장",
+ "eyebrow": "AI 가속기·서버 · HBM·메모리 · 반도체 장비·소재 사슬",
+ "summary": "미국 유일의 대형 메모리 회사. DRAM·낸드를 만들고 HBM3E·HBM4로 엔비디아·AMD에 공급한다.",
+ "role": "미국 메모리",
+ "info": "미국 아이다호 보이시 · 1978년 설립 · 나스닥",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "AMD",
+      "id": "amd",
+      "item": "HBM3E 12단",
+      "note": "MI350 시리즈 탑재(마이크론 발표)",
+      "ev": "확인"
+     },
+     {
+      "name": "엔비디아",
+      "id": "nvda",
+      "item": "HBM3E · 추론용 HBM4",
+      "note": "",
+      "ev": "확인"
+     },
+     {
+      "name": "삼성전자",
+      "id": "sec",
+      "item": "모바일 DRAM(LPDDR5X)",
+      "note": "갤럭시용 공급 확대 보도",
+      "ev": "보도"
+     },
+     {
+      "name": "하이퍼스케일러",
+      "id": "hyperscalers",
+      "item": "서버 D램·기업용 SSD",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 4
+   },
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "한미반도체",
+      "id": "hanmi",
+      "item": "TC 본더",
+      "note": "마이크론 HBM 생산용",
+      "ev": "확인"
+     },
+     {
+      "name": "ASMPT",
+      "id": "asmpt",
+      "item": "TC 본더",
+      "note": "시험 장비 공급 뒤 양산 확대 보도",
+      "ev": "보도"
+     },
+     {
+      "name": "디스코",
+      "id": "disco",
+      "item": "웨이퍼 연삭·절단 장비",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 3
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "SK하이닉스",
+      "id": "skh",
+      "item": "DRAM·HBM",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "삼성전자",
+      "id": "sec",
+      "item": "DRAM·HBM",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "CXMT",
+      "id": "cxmt",
+      "item": "DRAM·HBM",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 3
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-mu"
+  }
+ ],
+ "business": [
+  "DRAM: 서버·PC·모바일, HBM. 매출의 중심",
+  "낸드: 기업용 SSD·모바일",
+  "생산: 미국 아이다호·뉴욕 신공장(보조금), 대만·일본·싱가포르"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

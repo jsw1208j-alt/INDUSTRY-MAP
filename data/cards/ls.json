@@ -1,0 +1,64 @@
+{
+ "v": 2,
+ "id": "ls",
+ "name": "LS",
+ "country": "KR",
+ "codes": [
+  {
+   "code": "006260",
+   "label": "보통주"
+  }
+ ],
+ "market": "코스피",
+ "eyebrow": "데이터센터 전력 사슬",
+ "summary": "LS그룹 지주회사. LS전선(해저·초고압 케이블), LS일렉트릭, LS MnM(구리 제련), LS엠트론, E1 등을 거느린다.",
+ "role": "LS그룹 지주",
+ "info": "경기 안양 · 2003년 LG그룹에서 분리 · LS그룹 지주회사",
+ "chain": {
+  "groups": [
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "LS전선",
+      "id": "lscable",
+      "item": "자회사",
+      "note": "",
+      "ev": "확인"
+     },
+     {
+      "name": "LS일렉트릭",
+      "id": "lselec",
+      "item": "최대주주",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 2
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-ls"
+  }
+ ],
+ "business": [
+  "LS전선(비상장): 초고압·해저 케이블, 미국 버지니아 해저케이블 공장 건설",
+  "LS일렉트릭: 전력기기·자동화",
+  "LS MnM: 동 제련, 이차전지 소재",
+  "기타: LS엠트론(트랙터·사출기), E1(LPG), LS에코에너지 등"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

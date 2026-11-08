@@ -1,0 +1,57 @@
+{
+ "v": 2,
+ "id": "mediatek",
+ "name": "미디어텍",
+ "country": "TW",
+ "codes": [
+  {
+   "code": "2454",
+   "label": "종목코드"
+  }
+ ],
+ "market": "대만 상장",
+ "eyebrow": "AI 가속기·서버 사슬",
+ "summary": "스마트폰·TV·와이파이 칩을 설계하는 팹리스. 데이터센터 맞춤 칩(ASIC) 사업을 키우고 있다.",
+ "role": "스마트폰 칩·맞춤 AI 칩",
+ "info": "대만 신주 · 1997년 설립 · 대만증권거래소",
+ "chain": {
+  "groups": [
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "알파벳(구글)",
+      "id": "googl",
+      "item": "TPU 설계 협력",
+      "note": "일부 세대 TPU 설계 참여 보도",
+      "ev": "보도"
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-mediatek"
+  }
+ ],
+ "business": [
+  "모바일 AP: 디멘시티",
+  "스마트홈·TV 칩",
+  "맞춤 AI 칩: 구글 TPU 협력 보도",
+  "차량용 칩"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

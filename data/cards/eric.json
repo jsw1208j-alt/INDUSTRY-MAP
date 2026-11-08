@@ -1,0 +1,77 @@
+{
+ "v": 2,
+ "id": "eric",
+ "name": "에릭슨",
+ "country": "SE",
+ "codes": [
+  {
+   "code": "ERIC",
+   "label": "종목코드"
+  }
+ ],
+ "market": "스웨덴 상장",
+ "eyebrow": "네트워크·통신 사슬",
+ "summary": "5G 기지국 장비 세계 상위 회사. 통신사에 무선망을 팔고 특허 라이선스 수입이 있다.",
+ "role": "기지국 장비 1위권",
+ "info": "스웨덴 스톡홀름 · 1876년 설립 · 스톡홀름·나스닥",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "버라이즌",
+      "id": "vz",
+      "item": "5G 기지국 장비",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "삼성전자",
+      "id": "sec",
+      "item": "통신장비",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "노키아",
+      "id": "nok",
+      "item": "통신장비",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 2
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-eric"
+  }
+ ],
+ "business": [
+  "네트워크: 5G 무선 장비",
+  "클라우드 소프트웨어·서비스",
+  "엔터프라이즈: 기업 통신",
+  "IPR: 특허 라이선스"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

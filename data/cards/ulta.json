@@ -1,0 +1,56 @@
+{
+ "v": 2,
+ "id": "ulta",
+ "name": "울타 뷰티",
+ "country": "US",
+ "codes": [
+  {
+   "code": "ULTA",
+   "label": "티커"
+  }
+ ],
+ "market": "미국 상장",
+ "eyebrow": "뷰티·식품·소비재 사슬",
+ "summary": "미국 최대 뷰티 전문 유통사. 매장과 온라인에서 화장품을 팔고 K뷰티 입점을 늘리고 있다.",
+ "role": "미국 뷰티 소매",
+ "info": "미국 일리노이 볼링브룩 · 1990년 설립 · 나스닥",
+ "chain": {
+  "groups": [
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "K뷰티 인디 브랜드",
+      "id": "kbrand",
+      "item": "매장 입점",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-ulta"
+  }
+ ],
+ "business": [
+  "매장: 1,400여 개",
+  "온라인: 자사몰",
+  "살롱: 헤어 서비스"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

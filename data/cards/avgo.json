@@ -1,0 +1,103 @@
+{
+ "v": 2,
+ "id": "avgo",
+ "name": "브로드컴",
+ "country": "US",
+ "codes": [
+  {
+   "code": "AVGO",
+   "label": "티커"
+  }
+ ],
+ "market": "미국 상장",
+ "eyebrow": "AI 가속기·서버 · HBM·메모리 · 네트워크·통신 사슬",
+ "summary": "맞춤 AI 칩과 네트워크 칩 1위 회사. 구글 TPU·메타 MTIA 등 빅테크 자체 AI 칩을 설계해 주고, 데이터센터 이더넷 스위치 칩을 판다. 소프트웨어(VMware)도 크다.",
+ "role": "맞춤 AI 칩·스위치 칩",
+ "info": "미국 캘리포니아 팰로앨토 · 옛 아바고가 2016년 브로드컴 인수 · 나스닥",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "아리스타",
+      "id": "anet",
+      "item": "이더넷 스위치 칩(토마호크)",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "TSMC",
+      "id": "tsmc",
+      "item": "맞춤 AI 칩 생산",
+      "note": "",
+      "ev": "확인"
+     },
+     {
+      "name": "SK하이닉스",
+      "id": "skh",
+      "item": "HBM",
+      "note": "구글 TPU 등 맞춤 칩용",
+      "ev": "보도"
+     },
+     {
+      "name": "삼성전자",
+      "id": "sec",
+      "item": "HBM",
+      "note": "구글 TPU용(보도)",
+      "ev": "보도"
+     }
+    ],
+    "total": 3
+   },
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "알파벳(구글)",
+      "id": "googl",
+      "item": "TPU 공동설계·생산 관리",
+      "note": "구글이 설계하고 브로드컴이 칩으로 완성",
+      "ev": "확인"
+     },
+     {
+      "name": "오픈AI",
+      "id": "openai",
+      "item": "자체 가속기 공동개발 10GW",
+      "note": "2026년 하반기부터 2029년까지",
+      "ev": "확인"
+     }
+    ],
+    "total": 2
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-avgo"
+  }
+ ],
+ "business": [
+  "반도체: 맞춤 AI 칩(XPU), 이더넷 스위치 칩(토마호크·제리코), 광·무선 칩. 매출의 큰 축",
+  "인프라 소프트웨어: VMware, 메인프레임·보안 소프트웨어",
+  "고객: 구글·메타·오픈AI·애플 등"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

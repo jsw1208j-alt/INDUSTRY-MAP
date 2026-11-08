@@ -1,0 +1,90 @@
+{
+ "v": 2,
+ "id": "ottogi",
+ "name": "오뚜기",
+ "country": "KR",
+ "codes": [
+  {
+   "code": "007310",
+   "label": "보통주"
+  }
+ ],
+ "market": "코스피",
+ "eyebrow": "뷰티·식품·소비재 · 식량·농업·식품 사슬",
+ "summary": "카레·소스·라면·즉석밥 종합식품.",
+ "role": "종합식품",
+ "info": "경기 안양 · 1969년 설립 · 코스피",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "한국 소비자",
+      "id": "krcons",
+      "item": "라면·소스·즉석밥",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "CJ제일제당",
+      "id": "cjcj",
+      "item": "식품",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "대상",
+      "id": "daesang",
+      "item": "식품",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "하림",
+      "id": "harim",
+      "item": "식품",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "동원산업",
+      "id": "dongwon",
+      "item": "식품",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 4
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-ottogi"
+  }
+ ],
+ "business": [
+  "라면",
+  "소스·카레",
+  "즉석밥·냉동"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

@@ -1,0 +1,56 @@
+{
+ "v": 2,
+ "id": "enchem",
+ "name": "엔켐",
+ "country": "KR",
+ "codes": [
+  {
+   "code": "348370",
+   "label": "보통주"
+  }
+ ],
+ "market": "코스닥",
+ "eyebrow": "배터리·ESS 사슬",
+ "summary": "2차전지 전해액 회사. LG에너지솔루션·SK온 등에 전해액을 공급하고, 미국 조지아에 공장을 둬 북미 현지 공급을 늘렸다.",
+ "role": "전해액",
+ "info": "2012년 설립 · 2023년 코스닥 상장",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "LG에너지솔루션",
+      "id": "lgensol",
+      "item": "전해액",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-enchem"
+  }
+ ],
+ "business": [
+  "전해액: 리튬이온 배터리 전해액. 매출의 대부분",
+  "첨가제: 전해질 첨가제",
+  "생산: 한국·중국·미국·유럽"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

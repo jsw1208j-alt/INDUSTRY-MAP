@@ -1,0 +1,97 @@
+{
+ "v": 2,
+ "id": "onsemi",
+ "name": "온세미",
+ "country": "US",
+ "codes": [
+  {
+   "code": "ON",
+   "label": "티커"
+  }
+ ],
+ "market": "미국 상장",
+ "eyebrow": "반도체 장비·소재 · 자동차 사슬",
+ "summary": "전력·이미지센서 반도체 회사.",
+ "role": "SiC 전력반도체",
+ "info": "미국 애리조나 스코츠데일 · 1999년 모토로라에서 분사 · 나스닥",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "폭스바겐",
+      "id": "vw",
+      "item": "SiC 인버터 모듈",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "DB하이텍",
+      "id": "dbhitek",
+      "item": "아날로그·전력 칩",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "인피니언",
+      "id": "infineon",
+      "item": "아날로그·전력 칩",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "텍사스인스트루먼트",
+      "id": "txn",
+      "item": "아날로그·전력 칩",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "NXP",
+      "id": "nxp",
+      "item": "아날로그·전력 칩",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "르네사스",
+      "id": "renesas",
+      "item": "아날로그·전력 칩",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 5
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-onsemi"
+  }
+ ],
+ "business": [
+  "전력: SiC·IGBT·MOSFET",
+  "아날로그·혼합신호",
+  "센서: 차량 이미지센서"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

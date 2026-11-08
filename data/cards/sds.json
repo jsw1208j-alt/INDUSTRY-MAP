@@ -1,0 +1,104 @@
+{
+ "v": 2,
+ "id": "sds",
+ "name": "삼성에스디에스",
+ "country": "KR",
+ "codes": [
+  {
+   "code": "018260",
+   "label": "보통주"
+  }
+ ],
+ "market": "코스피",
+ "eyebrow": "AI 가속기·서버 · 소프트웨어·보안 사슬",
+ "summary": "삼성그룹의 IT 서비스 회사. 시스템 구축(SI)·클라우드·AI 전환을 하고, 물류 플랫폼(첼로)도 운영한다.",
+ "role": "삼성 IT·클라우드",
+ "info": "서울 송파 · 1985년 설립 · 삼성그룹",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "삼성전자",
+      "id": "sec",
+      "item": "그룹 IT·클라우드",
+      "note": "그룹 내부 매출 비중이 크다",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "NAVER",
+      "id": "naver",
+      "item": "클라우드·IT 서비스",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "LG CNS",
+      "id": "lgcns",
+      "item": "클라우드·IT 서비스",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "KT",
+      "id": "kt",
+      "item": "클라우드·IT 서비스",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "마이크로소프트",
+      "id": "msft",
+      "item": "클라우드·IT 서비스",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "아마존(AWS)",
+      "id": "amzn",
+      "item": "클라우드·IT 서비스",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "오라클",
+      "id": "orcl",
+      "item": "클라우드·IT 서비스",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 6
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-sds"
+  }
+ ],
+ "business": [
+  "IT 서비스: 클라우드(삼성 클라우드 플랫폼), 솔루션, SI·운영. 삼성 계열사 매출 비중이 크다",
+  "물류: 첼로스퀘어 디지털 포워딩",
+  "AI: 생성형 AI 플랫폼·국가 AI 컴퓨팅 센터 사업"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

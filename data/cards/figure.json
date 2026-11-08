@@ -1,0 +1,112 @@
+{
+ "v": 2,
+ "id": "figure",
+ "name": "피규어 AI",
+ "country": "US",
+ "codes": [],
+ "market": "미국 · 비상장",
+ "eyebrow": "로봇 사슬",
+ "summary": "범용 휴머노이드 회사. 자체 AI(헬릭스)로 움직이는 휴머노이드를 공장·가정용으로 개발한다. 엔비디아 등이 투자했다.",
+ "role": "휴머노이드",
+ "info": "미국 캘리포니아 · 2022년 설립 · 비상장",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "BMW",
+      "id": "bmw",
+      "item": "공장 시범 투입",
+      "note": "미국 스파턴버그 공장",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "엔비디아",
+      "id": "nvda",
+      "item": "지분 투자",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "레인보우로보틱스",
+      "id": "rainbow",
+      "item": "로봇 완제품",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "두산로보틱스",
+      "id": "doosanrobo",
+      "item": "로봇 완제품",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "화낙",
+      "id": "fanuc",
+      "item": "로봇 완제품",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "ABB",
+      "id": "abb",
+      "item": "로봇 완제품",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "테라다인",
+      "id": "teradyne",
+      "item": "로봇 완제품",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "테슬라",
+      "id": "tsla",
+      "item": "로봇 완제품",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 6
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-figure"
+  }
+ ],
+ "business": [
+  "휴머노이드: 피규어 시리즈",
+  "AI: 헬릭스 로봇 제어 모델",
+  "시범: 자동차 공장 투입"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

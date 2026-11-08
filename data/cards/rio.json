@@ -1,0 +1,77 @@
+{
+ "v": 2,
+ "id": "rio",
+ "name": "리오틴토",
+ "country": "GB",
+ "codes": [
+  {
+   "code": "RIO",
+   "label": "종목코드"
+  }
+ ],
+ "market": "영국 상장",
+ "eyebrow": "철강·비철·건설기계 · 배터리·ESS 사슬",
+ "summary": "세계 2대 광산 회사. 철광석·구리·알루미늄을 캐고 2025년 아르카디움을 인수해 리튬에 들어갔다.",
+ "role": "철광석·리튬",
+ "info": "영국 런던 · 1873년 설립 · 런던·호주·뉴욕증권거래소",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "포스코홀딩스",
+      "id": "posco",
+      "item": "철광석",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "포스코홀딩스",
+      "id": "posco",
+      "item": "리튬",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "앨버말",
+      "id": "alb",
+      "item": "리튬",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 2
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-rio"
+  }
+ ],
+ "business": [
+  "철광석: 필바라, 기니 시만두",
+  "구리: 몽골 오유톨고이 등",
+  "알루미늄: 캐나다 수력 제련",
+  "리튬: 아르카디움"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

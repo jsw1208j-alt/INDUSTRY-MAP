@@ -1,0 +1,77 @@
+{
+ "v": 2,
+ "id": "furiosa",
+ "name": "퓨리오사AI",
+ "country": "KR",
+ "codes": [],
+ "market": "한국 · 비상장",
+ "eyebrow": "AI 가속기·서버 사슬",
+ "summary": "데이터센터 AI 추론 칩 설계사. 2세대 칩 레니게이드(RNGD)를 TSMC에서 만들고 HBM3를 붙였다.",
+ "role": "AI 추론 칩 RNGD",
+ "info": "서울 강남 · 2017년 설립 · 비상장",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "LG",
+      "id": "lg",
+      "item": "RNGD 추론 서버",
+      "note": "LG AI연구원이 엑사원 추론에 채택",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "TSMC",
+      "id": "tsmc",
+      "item": "RNGD 칩 생산",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "리벨리온",
+      "id": "rebellions",
+      "item": "국산 AI 칩",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-furiosa"
+  }
+ ],
+ "business": [
+  "추론 칩: 워보이(1세대)·레니게이드(2세대)",
+  "서버: RNGD 서버",
+  "고객: LG AI연구원 등"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

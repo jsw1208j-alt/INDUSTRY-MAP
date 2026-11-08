@@ -1,0 +1,104 @@
+{
+ "v": 2,
+ "id": "nintendo",
+ "name": "닌텐도",
+ "country": "JP",
+ "codes": [
+  {
+   "code": "7974",
+   "label": "종목코드"
+  }
+ ],
+ "market": "일본 상장",
+ "eyebrow": "스마트폰·PC·가전 · 인터넷·게임 사슬",
+ "summary": "게임기·게임 IP 회사. 2025년 스위치 2를 출시했고 마리오·젤다·포켓몬(지분) IP가 강하다.",
+ "role": "스위치 2",
+ "info": "일본 교토 · 1889년 설립 · 도쿄증권거래소",
+ "chain": {
+  "groups": [
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "삼성전자",
+      "id": "sec",
+      "item": "스위치 2 칩 생산",
+      "note": "엔비디아 설계, 8nm. 블룸버그 보도(2025년 5월)",
+      "ev": "보도"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "크래프톤",
+      "id": "krafton",
+      "item": "게임",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "엔씨소프트",
+      "id": "ncsoft",
+      "item": "게임",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "넷마블",
+      "id": "netmarble",
+      "item": "게임",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "시프트업",
+      "id": "shiftup",
+      "item": "게임",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "텐센트",
+      "id": "tcehy",
+      "item": "게임",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "소니",
+      "id": "sony",
+      "item": "게임",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 6
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-nintendo"
+  }
+ ],
+ "business": [
+  "게임기: 스위치·스위치 2",
+  "소프트: 자체 개발 게임",
+  "IP: 영화·테마파크·캐릭터 라이선스"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

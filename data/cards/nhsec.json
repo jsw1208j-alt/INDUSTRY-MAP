@@ -1,0 +1,97 @@
+{
+ "v": 2,
+ "id": "nhsec",
+ "name": "NH투자증권",
+ "country": "KR",
+ "codes": [
+  {
+   "code": "005940",
+   "label": "보통주"
+  }
+ ],
+ "market": "코스피",
+ "eyebrow": "금융·지배구조 사슬",
+ "summary": "대형 증권사. 주식·채권 발행 주관(IB)에 강하고 리테일 중개·운용을 한다.",
+ "role": "증권(농협 계열)",
+ "info": "서울 영등포(여의도) · 우리투자증권과 NH농협증권이 2014년 합병 · 농협금융그룹",
+ "chain": {
+  "groups": [
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "한국 개인투자자",
+      "id": "retailkr",
+      "item": "해외주식 거래",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "미래에셋증권",
+      "id": "mirae",
+      "item": "증권",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "키움증권",
+      "id": "kiwoom",
+      "item": "증권",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "한국금융지주",
+      "id": "kih",
+      "item": "증권",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "삼성증권",
+      "id": "samsec",
+      "item": "증권",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "골드만삭스",
+      "id": "gs",
+      "item": "증권",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 5
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-nhsec"
+  }
+ ],
+ "business": [
+  "IB: 기업공개·회사채 주관 상위권",
+  "브로커리지: 리테일 중개",
+  "운용: 자기자본·트레이딩"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

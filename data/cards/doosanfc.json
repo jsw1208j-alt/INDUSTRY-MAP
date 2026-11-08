@@ -1,0 +1,68 @@
+{
+ "v": 2,
+ "id": "doosanfc",
+ "name": "두산퓨얼셀",
+ "country": "KR",
+ "codes": [
+  {
+   "code": "336260",
+   "label": "보통주"
+  }
+ ],
+ "market": "코스피",
+ "eyebrow": "신재생·수소 사슬",
+ "summary": "인산형·고체산화물 연료전지 발전 설비.",
+ "role": "발전용 연료전지",
+ "info": "전북 익산 · 2019년 분할 · 코스피",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "한국전력",
+      "id": "kepco",
+      "item": "발전용 연료전지",
+      "note": "청정수소 발전 입찰",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "한국 정부·국회",
+      "id": "korgov",
+      "item": "청정수소 발전 입찰",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-doosanfc"
+  }
+ ],
+ "business": [
+  "연료전지: PAFC·SOFC",
+  "서비스: 장기 유지보수"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

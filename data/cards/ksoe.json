@@ -1,0 +1,152 @@
+{
+ "v": 2,
+ "id": "ksoe",
+ "name": "HD한국조선해양",
+ "country": "KR",
+ "codes": [
+  {
+   "code": "009540",
+   "label": "보통주"
+  }
+ ],
+ "market": "코스피",
+ "eyebrow": "원전·SMR · 조선·해운 사슬",
+ "summary": "HD현대의 조선 중간지주회사. HD현대중공업·HD현대미포·HD현대삼호·HD현대마린엔진을 거느린 세계 1위 조선 그룹의 몸통이다.",
+ "role": "HD현대 조선 지주",
+ "info": "경기 성남(판교) · 1972년 현대조선으로 출발, 2019년 조선 중간지주로 전환 · HD현대그룹",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "HMM",
+      "id": "hmm",
+      "item": "1.3만TEU 컨테이너선 8척 약 1.92조 원",
+      "note": "2026년 10월 20일. HD현대삼호 6척·HD현대중공업 2척",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "테라파워",
+      "id": "terrapower",
+      "item": "지분 투자",
+      "note": "2022년",
+      "ev": "확인"
+     },
+     {
+      "name": "HD현대",
+      "id": "hdhd",
+      "item": "자회사",
+      "note": "",
+      "ev": "확인"
+     },
+     {
+      "name": "HD현대중공업",
+      "id": "hhi",
+      "item": "자회사",
+      "note": "",
+      "ev": "확인"
+     },
+     {
+      "name": "HD현대삼호",
+      "id": "samho",
+      "item": "자회사",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 4
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "두산에너빌리티",
+      "id": "doosan",
+      "item": "SMR에 돈을 댄 한국 기업",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "삼성물산",
+      "id": "samsungcnt",
+      "item": "SMR에 돈을 댄 한국 기업",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "GS건설",
+      "id": "gsenc",
+      "item": "SMR에 돈을 댄 한국 기업",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "SK이노베이션",
+      "id": "skinno",
+      "item": "SMR에 돈을 댄 한국 기업",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "뉴스케일",
+      "id": "smr",
+      "item": "SMR에 돈을 댄 한국 기업",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "X-에너지",
+      "id": "xenergy",
+      "item": "SMR에 돈을 댄 한국 기업",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "테라파워",
+      "id": "terrapower",
+      "item": "SMR에 돈을 댄 한국 기업",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "HD현대중공업",
+      "id": "hhi",
+      "item": "조선",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 11
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-ksoe"
+  }
+ ],
+ "business": [
+  "자회사: HD현대중공업(울산), HD현대미포(중형선), HD현대삼호(전남 영암), HD현대마린엔진",
+  "R&D: 친환경 선박·자율운항 기술 개발",
+  "해외: 미국·필리핀 등 조선 협력"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

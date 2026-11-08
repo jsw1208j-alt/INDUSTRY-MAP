@@ -1,0 +1,92 @@
+{
+ "v": 2,
+ "id": "hlmando",
+ "name": "HL만도",
+ "country": "KR",
+ "codes": [
+  {
+   "code": "204320",
+   "label": "보통주"
+  }
+ ],
+ "market": "코스피",
+ "eyebrow": "자동차 사슬",
+ "summary": "제동·조향·현가 부품 회사. 전기차용 통합 브레이크와 전자식 조향을 만들고, 자율주행 부품(HL클레무브)을 한다.",
+ "role": "제동·조향",
+ "info": "경기 성남(판교) · 1962년 만도기계로 출발 · HL그룹",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "현대차",
+      "id": "hmc",
+      "item": "제동·조향",
+      "note": "",
+      "ev": "일반"
+     },
+     {
+      "name": "GM",
+      "id": "gm",
+      "item": "제동·조향",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 2
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "현대모비스",
+      "id": "mobis",
+      "item": "부품",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "한온시스템",
+      "id": "hanon",
+      "item": "부품",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "덴소",
+      "id": "denso",
+      "item": "부품",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 3
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-hlmando"
+  }
+ ],
+ "business": [
+  "제동: 통합전동브레이크(IDB) 등. 매출의 큰 축",
+  "조향: 전동식 조향, 스티어 바이 와이어",
+  "현가: 서스펜션",
+  "ADAS: 레이더·카메라(HL클레무브)",
+  "고객: 현대차·기아, GM, 중국·북미 전기차 업체"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

@@ -1,0 +1,83 @@
+{
+ "v": 2,
+ "id": "hii",
+ "name": "헌팅턴 잉걸스",
+ "country": "US",
+ "codes": [
+  {
+   "code": "HII",
+   "label": "티커"
+  }
+ ],
+ "market": "미국 상장",
+ "eyebrow": "조선·해운 사슬",
+ "summary": "미국 최대 군함 조선사. 핵추진 항공모함은 혼자 만들고 핵잠수함·구축함·상륙함을 짓는다.",
+ "role": "미 해군 최대 조선",
+ "info": "미국 버지니아 뉴포트뉴스 · 2011년 노스럽그러먼에서 분사 · 뉴욕증권거래소",
+ "chain": {
+  "groups": [
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "HD현대중공업",
+      "id": "hhi",
+      "item": "함정 건조 협력 협약",
+      "note": "2025년",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "한화오션",
+      "id": "hanwhaocean",
+      "item": "미 해군 함정",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "HD현대중공업",
+      "id": "hhi",
+      "item": "미 해군 함정",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "오스탈",
+      "id": "austal",
+      "item": "미 해군 함정",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 3
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-hii"
+  }
+ ],
+ "business": [
+  "뉴포트뉴스: 항공모함·버지니아급·컬럼비아급 잠수함",
+  "잉걸스: 구축함·상륙함",
+  "미션 기술: 무인·국방 서비스"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

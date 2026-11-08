@@ -1,0 +1,139 @@
+{
+ "v": 2,
+ "id": "gev",
+ "name": "GE 버노바",
+ "country": "US",
+ "codes": [
+  {
+   "code": "GEV",
+   "label": "티커"
+  }
+ ],
+ "market": "미국 상장",
+ "eyebrow": "데이터센터 전력 · 신재생·수소 사슬",
+ "summary": "가스터빈·전력망 장비 회사. 대형 가스터빈 세계 1위권이고, 변압기·송전 장비, 풍력, SMR(BWRX-300)을 한다.",
+ "role": "가스터빈 3강",
+ "info": "미국 매사추세츠 케임브리지 · 2024년 GE에서 분사 · 뉴욕증권거래소",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "하이퍼스케일러",
+      "id": "hyperscalers",
+      "item": "대형 가스터빈",
+      "note": "3강이 2030년 인도분까지 계약",
+      "ev": "일반"
+     },
+     {
+      "name": "넥스트에라",
+      "id": "nee",
+      "item": "풍력 터빈",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 2
+   },
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "미국 셰일가스",
+      "id": "usgas",
+      "item": "가스발전 연료",
+      "note": "가스터빈 수요의 근원",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "HD현대일렉트릭",
+      "id": "hde",
+      "item": "변압기",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "효성중공업",
+      "id": "hyosung",
+      "item": "변압기",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "일진전기",
+      "id": "iljin",
+      "item": "변압기",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "산일전기",
+      "id": "sanil",
+      "item": "변압기",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "제룡전기",
+      "id": "jeryong",
+      "item": "변압기",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "히타치(히타치 에너지)",
+      "id": "hitachi",
+      "item": "변압기",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "지멘스 에너지",
+      "id": "siemense",
+      "item": "변압기",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "두산에너빌리티",
+      "id": "doosan",
+      "item": "가스터빈",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 9
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-gev"
+  }
+ ],
+ "business": [
+  "파워: 가스터빈·원자력·수력·서비스. 이익의 중심",
+  "일렉트리피케이션: 변압기·HVDC·그리드 소프트웨어",
+  "윈드: 육상·해상 풍력(적자)",
+  "원자력: GE-히타치 BWRX-300 SMR"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

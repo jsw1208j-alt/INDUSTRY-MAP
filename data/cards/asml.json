@@ -1,0 +1,78 @@
+{
+ "v": 2,
+ "id": "asml",
+ "name": "ASML",
+ "country": "NL",
+ "codes": [
+  {
+   "code": "ASML",
+   "label": "종목코드"
+  }
+ ],
+ "market": "네덜란드 상장",
+ "eyebrow": "HBM·메모리 · 반도체 장비·소재 사슬",
+ "summary": "EUV 노광장비를 세계에서 혼자 만드는 회사. 최첨단 로직 칩과 최신 DRAM은 ASML 장비 없이 만들 수 없다.",
+ "role": "EUV 노광 독점",
+ "info": "네덜란드 펠트호번 · 1984년 필립스·ASMI 합작으로 출발 · 유로넥스트·나스닥",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "인텔",
+      "id": "intc",
+      "item": "High-NA EUV",
+      "note": "차세대 노광장비 첫 고객",
+      "ev": "확인"
+     },
+     {
+      "name": "TSMC",
+      "id": "tsmc",
+      "item": "EUV 노광장비",
+      "note": "첨단 공정에 필수. 대체 공급자가 없다",
+      "ev": "일반"
+     },
+     {
+      "name": "삼성전자",
+      "id": "sec",
+      "item": "EUV 노광장비",
+      "note": "파운드리·최신 DRAM 공정",
+      "ev": "일반"
+     },
+     {
+      "name": "SK하이닉스",
+      "id": "skh",
+      "item": "EUV 노광장비",
+      "note": "1b·1c급 DRAM 공정",
+      "ev": "일반"
+     }
+    ],
+    "total": 4
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-asml"
+  }
+ ],
+ "business": [
+  "EUV: 저NA·High-NA EUV 노광장비. 이익의 중심",
+  "DUV: 액침·건식 노광장비(중국 비중 큼)",
+  "계측·검사: 전자빔 검사(HMI)",
+  "설치 기반 관리: 서비스·업그레이드. 안정적 반복 매출"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

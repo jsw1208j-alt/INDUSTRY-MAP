@@ -1,0 +1,126 @@
+{
+ "v": 2,
+ "id": "terrapower",
+ "name": "테라파워",
+ "country": "US",
+ "codes": [],
+ "market": "미국 · 비상장",
+ "eyebrow": "원전·SMR 사슬",
+ "summary": "차세대 원자로 개발 회사. 나트륨 냉각 고속로 나트리움을 와이오밍에 짓고 있다. SK와 HD현대가 투자했다.",
+ "role": "나트륨 SMR",
+ "info": "미국 워싱턴주 벨뷰 · 2008년 빌 게이츠 설립 · 비상장",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "메타",
+      "id": "meta",
+      "item": "SMR 전력 계약",
+      "note": "2026년 1월 발표",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "SK이노베이션",
+      "id": "skinno",
+      "item": "투자(SK와 공동 2억 5천만 달러)",
+      "note": "2022년",
+      "ev": "확인"
+     },
+     {
+      "name": "HD한국조선해양",
+      "id": "ksoe",
+      "item": "지분 투자",
+      "note": "2022년",
+      "ev": "확인"
+     }
+    ],
+    "total": 2
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "두산에너빌리티",
+      "id": "doosan",
+      "item": "SMR에 돈을 댄 한국 기업",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "삼성물산",
+      "id": "samsungcnt",
+      "item": "SMR에 돈을 댄 한국 기업",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "GS건설",
+      "id": "gsenc",
+      "item": "SMR에 돈을 댄 한국 기업",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "SK이노베이션",
+      "id": "skinno",
+      "item": "SMR에 돈을 댄 한국 기업",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "HD한국조선해양",
+      "id": "ksoe",
+      "item": "SMR에 돈을 댄 한국 기업",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "뉴스케일",
+      "id": "smr",
+      "item": "SMR에 돈을 댄 한국 기업",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "X-에너지",
+      "id": "xenergy",
+      "item": "SMR에 돈을 댄 한국 기업",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 7
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-terrapower"
+  }
+ ],
+ "business": [
+  "나트리움: 345MW 원자로+용융염 저장",
+  "의료 동위원소",
+  "파트너: SK·HD현대·미 에너지부"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

@@ -1,0 +1,56 @@
+{
+ "v": 2,
+ "id": "alstom",
+ "name": "알스톰",
+ "country": "FR",
+ "codes": [
+  {
+   "code": "ALO",
+   "label": "종목코드"
+  }
+ ],
+ "market": "프랑스 상장",
+ "eyebrow": "기계·철도·농기계 사슬",
+ "summary": "철도차량·신호 회사.",
+ "role": "철도차량 2위",
+ "info": "프랑스 생투앙 · 1928년 설립 · 유로넥스트 파리",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "모로코 철도청(ONCF)",
+      "id": "morocco",
+      "item": "고속열차",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-alstom"
+  }
+ ],
+ "business": [
+  "차량",
+  "신호",
+  "서비스"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

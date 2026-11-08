@@ -1,0 +1,103 @@
+{
+ "v": 2,
+ "id": "evolus",
+ "name": "에볼루스",
+ "country": "US",
+ "codes": [
+  {
+   "code": "EOLS",
+   "label": "티커"
+  }
+ ],
+ "market": "미국 상장",
+ "eyebrow": "제약·바이오 사슬",
+ "summary": "미용 톡신 회사. 대웅제약 나보타를 미국에서 주보라는 이름으로 판다.",
+ "role": "주보(나보타) 판매",
+ "info": "미국 캘리포니아 뉴포트비치 · 2012년 설립 · 나스닥",
+ "chain": {
+  "groups": [
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "대웅제약",
+      "id": "daewoong",
+      "item": "나보타 미국·유럽 판권",
+      "note": "미국 제품명 '주보'",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "휴젤",
+      "id": "hugel",
+      "item": "톡신·미용의료",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "대웅제약",
+      "id": "daewoong",
+      "item": "톡신·미용의료",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "클래시스",
+      "id": "classys",
+      "item": "톡신·미용의료",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "파마리서치",
+      "id": "pharmaresearch",
+      "item": "톡신·미용의료",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "애브비",
+      "id": "abbv",
+      "item": "톡신·미용의료",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "갈더마",
+      "id": "galderma",
+      "item": "톡신·미용의료",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 6
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-evolus"
+  }
+ ],
+ "business": [
+  "톡신: 주보(나보타)",
+  "필러: 에볼리스 필러"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

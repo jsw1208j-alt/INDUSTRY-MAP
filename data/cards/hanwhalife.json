@@ -1,0 +1,105 @@
+{
+ "v": 2,
+ "id": "hanwhalife",
+ "name": "한화생명",
+ "country": "KR",
+ "codes": [
+  {
+   "code": "088350",
+   "label": "보통주"
+  }
+ ],
+ "market": "코스피",
+ "eyebrow": "금융·지배구조 사슬",
+ "summary": "국내 2위권 생명보험사. 보험 판매 자회사(GA)를 크게 키웠고 인도네시아·베트남 등 해외로 넓히고 있다.",
+ "role": "생명보험",
+ "info": "서울 영등포(63빌딩) · 1946년 대한생명으로 출발 · 한화그룹",
+ "chain": {
+  "groups": [
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "한화",
+      "id": "hanwha",
+      "item": "최대주주",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "삼성생명",
+      "id": "samlife",
+      "item": "보험",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "삼성화재",
+      "id": "samfire",
+      "item": "보험",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "메리츠금융지주",
+      "id": "meritz",
+      "item": "보험",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "DB손해보험",
+      "id": "dbins",
+      "item": "보험",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "현대해상",
+      "id": "hyundaimarine",
+      "item": "보험",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "메트라이프",
+      "id": "met",
+      "item": "보험",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 6
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-hanwhalife"
+  }
+ ],
+ "business": [
+  "생명보험: 종신·건강·연금",
+  "판매: 한화생명금융서비스(GA)",
+  "해외: 인도네시아 노부은행 지분, 베트남 법인 등",
+  "자산운용: 한화자산운용"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

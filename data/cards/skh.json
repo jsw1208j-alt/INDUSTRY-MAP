@@ -1,0 +1,221 @@
+{
+ "v": 2,
+ "id": "skh",
+ "name": "SK하이닉스",
+ "country": "KR",
+ "codes": [
+  {
+   "code": "000660",
+   "label": "보통주"
+  }
+ ],
+ "market": "코스피",
+ "eyebrow": "AI 돈의 순환 · AI 가속기·서버 · HBM·메모리 사슬",
+ "summary": "세계 2대 메모리 회사이자 HBM 1위. DRAM·낸드를 만들고, AI 가속기에 붙는 HBM에서 엔비디아의 최대 공급사다. 미국 솔리다임(옛 인텔 낸드)을 자회사로 둔다.",
+ "role": "HBM 1위",
+ "info": "경기 이천(청주·용인·미국 인디애나) · 1983년 현대전자로 출발, 2012년 SK그룹 편입",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "엔비디아",
+      "id": "nvda",
+      "item": "HBM3E · HBM4",
+      "note": "2026년 엔비디아 HBM의 절반 이상을 공급할 전망(트렌드포스)",
+      "ev": "확인"
+     },
+     {
+      "name": "브로드컴",
+      "id": "avgo",
+      "item": "HBM",
+      "note": "구글 TPU 등 맞춤 칩용",
+      "ev": "보도"
+     },
+     {
+      "name": "하이퍼스케일러",
+      "id": "hyperscalers",
+      "item": "서버 D램·기업용 SSD",
+      "note": "AI 서버가 늘면 HBM만이 아니라 범용 서버 D램·eSSD 주문도 함께 는다",
+      "ev": "일반"
+     },
+     {
+      "name": "애플",
+      "id": "aapl",
+      "item": "모바일 D램·낸드",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 4
+   },
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "TSMC",
+      "id": "tsmc",
+      "item": "HBM4 베이스 다이 생산",
+      "note": "HBM4부터 맨 아래층을 로직 공정으로 만든다",
+      "ev": "확인"
+     },
+     {
+      "name": "한미반도체",
+      "id": "hanmi",
+      "item": "TC 본더",
+      "note": "HBM 적층 장비 주력 공급사",
+      "ev": "확인"
+     },
+     {
+      "name": "엔비디아",
+      "id": "nvda",
+      "item": "GPU 5만 개",
+      "note": "SK그룹 AI 팩토리",
+      "ev": "확인"
+     },
+     {
+      "name": "하나마이크론",
+      "id": "hanamicron",
+      "item": "메모리 패키징·테스트 외주",
+      "note": "",
+      "ev": "확인"
+     },
+     {
+      "name": "테크윙",
+      "id": "techwing",
+      "item": "메모리 테스트 핸들러·HBM 큐브 프로버",
+      "note": "삼성·마이크론 확대는 증권사 전망",
+      "ev": "보도"
+     },
+     {
+      "name": "한화세미텍",
+      "id": "hwsemi",
+      "item": "TC 본더",
+      "note": "",
+      "ev": "보도"
+     },
+     {
+      "name": "ASMPT",
+      "id": "asmpt",
+      "item": "HBM4용 TC 본더",
+      "note": "2025년 12월 수주 보도. 한미·한화 특허 분쟁과 맞물린 공급처 다변화",
+      "ev": "보도"
+     },
+     {
+      "name": "피에스케이홀딩스",
+      "id": "pskh",
+      "item": "HBM 리플로우·디스컴 장비",
+      "note": "",
+      "ev": "보도"
+     }
+    ],
+    "total": 26
+   },
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "오픈AI",
+      "id": "openai",
+      "item": "스타게이트 메모리 의향서",
+      "note": "2025년 10월. 삼성과 합쳐 웨이퍼 월 최대 90만 장 규모",
+      "ev": "확인"
+     },
+     {
+      "name": "솔리다임",
+      "id": "solidigm",
+      "item": "자회사(인텔 낸드 인수)",
+      "note": "",
+      "ev": "확인"
+     },
+     {
+      "name": "키옥시아",
+      "id": "kioxia",
+      "item": "간접 지분(베인 컨소시엄)",
+      "note": "",
+      "ev": "확인"
+     },
+     {
+      "name": "SK스퀘어",
+      "id": "sktsq",
+      "item": "지분 약 20%",
+      "note": "",
+      "ev": "확인"
+     },
+     {
+      "name": "엔비디아",
+      "id": "nvda",
+      "item": "HBM 대금",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 5
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "삼성전자",
+      "id": "sec",
+      "item": "DRAM·HBM",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "마이크론",
+      "id": "mu",
+      "item": "DRAM·HBM",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "CXMT",
+      "id": "cxmt",
+      "item": "DRAM·HBM",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "키옥시아",
+      "id": "kioxia",
+      "item": "낸드·SSD",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "샌디스크",
+      "id": "sndk",
+      "item": "낸드·SSD",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 5
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-skh"
+  }
+ ],
+ "business": [
+  "DRAM: 서버·PC·모바일용 범용 D램과 HBM. 이익의 대부분",
+  "낸드·SSD: 기업용 SSD(솔리다임 포함), 모바일 낸드",
+  "생산: 이천·청주, 용인 반도체 클러스터 건설, 미국 인디애나 HBM 패키징 공장 추진"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

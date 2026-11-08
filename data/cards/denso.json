@@ -1,0 +1,84 @@
+{
+ "v": 2,
+ "id": "denso",
+ "name": "덴소",
+ "country": "JP",
+ "codes": [
+  {
+   "code": "6902",
+   "label": "종목코드"
+  }
+ ],
+ "market": "일본 상장",
+ "eyebrow": "자동차 사슬",
+ "summary": "세계 2위 자동차 부품 회사. 열관리·파워트레인·전동화·ADAS·차량 반도체를 만들고 토요타가 대주주다.",
+ "role": "부품 세계 2위",
+ "info": "일본 아이치현 가리야 · 1949년 토요타에서 분사 · 도쿄증권거래소",
+ "chain": {
+  "groups": [
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "토요타",
+      "id": "toyota",
+      "item": "그룹 계열 지분",
+      "note": "토요타 핵심 부품사",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "현대모비스",
+      "id": "mobis",
+      "item": "부품",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "HL만도",
+      "id": "hlmando",
+      "item": "부품",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "한온시스템",
+      "id": "hanon",
+      "item": "부품",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 3
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-denso"
+  }
+ ],
+ "business": [
+  "열관리: 공조·히트펌프",
+  "전동화: 인버터·모터·배터리 관리",
+  "ADAS·전장: 센서·ECU",
+  "반도체: 차량용 칩·SiC"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

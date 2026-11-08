@@ -1,0 +1,96 @@
+{
+ "v": 2,
+ "id": "haier",
+ "name": "하이얼",
+ "country": "CN",
+ "codes": [
+  {
+   "code": "6690",
+   "label": "종목코드"
+  }
+ ],
+ "market": "중국 상장",
+ "eyebrow": "스마트폰·PC·가전 사슬",
+ "summary": "세계 상위 백색가전 회사. 2016년 GE 가전을 인수해 미국 시장이 크다.",
+ "role": "세계 가전 1위",
+ "info": "중국 칭다오 · 1984년 설립 · 상하이·홍콩·프랑크푸르트증권거래소",
+ "chain": {
+  "groups": [
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "BOE",
+      "id": "boe",
+      "item": "TV·가전 패널",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "삼성전자",
+      "id": "sec",
+      "item": "가전·TV",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "LG전자",
+      "id": "lge",
+      "item": "가전·TV",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "코웨이",
+      "id": "coway",
+      "item": "가전·TV",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "월풀",
+      "id": "whirlpool",
+      "item": "가전·TV",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "소니",
+      "id": "sony",
+      "item": "가전·TV",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 5
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-haier"
+  }
+ ],
+ "business": [
+  "냉장고·세탁기·에어컨",
+  "해외 브랜드: GE 어플라이언스·캔디·피셔앤페이켈"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

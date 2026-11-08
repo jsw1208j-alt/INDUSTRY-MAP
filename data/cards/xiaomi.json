@@ -1,0 +1,85 @@
+{
+ "v": 2,
+ "id": "xiaomi",
+ "name": "샤오미",
+ "country": "CN",
+ "codes": [
+  {
+   "code": "1810",
+   "label": "종목코드"
+  }
+ ],
+ "market": "중국 상장",
+ "eyebrow": "디스플레이 · 스마트폰·PC·가전 사슬",
+ "summary": "스마트폰 세계 3위 회사. IoT 가전과 인터넷 서비스를 하고, 전기차(SU7·YU7)로 크게 성공했다.",
+ "role": "스마트폰·전기차",
+ "info": "중국 베이징 · 2010년 레이쥔 창업 · 홍콩증권거래소",
+ "chain": {
+  "groups": [
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "CXMT",
+      "id": "cxmt",
+      "item": "범용 DRAM",
+      "note": "중국 기기 업체",
+      "ev": "일반"
+     },
+     {
+      "name": "퀄컴",
+      "id": "qcom",
+      "item": "스냅드래곤 AP",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 2
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "삼성전자",
+      "id": "sec",
+      "item": "스마트폰",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "애플",
+      "id": "aapl",
+      "item": "스마트폰",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 2
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-xiaomi"
+  }
+ ],
+ "business": [
+  "스마트폰: 샤오미·레드미",
+  "IoT·생활가전",
+  "인터넷 서비스: 광고·게임",
+  "스마트 전기차: SU7·YU7",
+  "칩: 자체 AP 개발"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

@@ -1,0 +1,56 @@
+{
+ "v": 2,
+ "id": "gaonchips",
+ "name": "가온칩스",
+ "country": "KR",
+ "codes": [
+  {
+   "code": "399720",
+   "label": "보통주"
+  }
+ ],
+ "market": "코스닥",
+ "eyebrow": "AI 가속기·서버 사슬",
+ "summary": "칩 설계를 파운드리 생산 단계로 넘겨 주는 디자인하우스.",
+ "role": "삼성 파운드리 디자인하우스",
+ "info": "경기 성남 · 2012년 설립 · 2022년 코스닥",
+ "chain": {
+  "groups": [
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "삼성전자",
+      "id": "sec",
+      "item": "파운드리 웨이퍼",
+      "note": "삼성 파운드리 디자인 파트너(DSP)",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-gaonchips"
+  }
+ ],
+ "business": [
+  "설계 서비스: 백엔드 설계·검증",
+  "턴키: 시제품부터 양산까지",
+  "고객: AI·자동차 칩 팹리스"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

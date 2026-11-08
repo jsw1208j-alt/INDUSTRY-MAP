@@ -1,0 +1,98 @@
+{
+ "v": 2,
+ "id": "amd",
+ "name": "AMD",
+ "country": "US",
+ "codes": [
+  {
+   "code": "AMD",
+   "label": "티커"
+  }
+ ],
+ "market": "미국 상장",
+ "eyebrow": "AI 돈의 순환 · AI 가속기·서버 · HBM·메모리 사슬",
+ "summary": "CPU·GPU 회사. 서버 CPU(EPYC)로 인텔 점유율을 가져왔고, AI 가속기(Instinct MI 시리즈)로 엔비디아의 대안이 되려 한다. 오픈AI와 6GW 공급 계약을 맺었다.",
+ "role": "GPU 2위·CPU",
+ "info": "미국 캘리포니아 산타클라라 · 1969년 설립 · 나스닥",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "오픈AI",
+      "id": "openai",
+      "item": "MI450 6GW",
+      "note": "오픈AI는 AMD 지분 최대 약 10% 워런트를 받는다",
+      "ev": "확인"
+     },
+     {
+      "name": "델",
+      "id": "dell",
+      "item": "PC·서버 CPU",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 2
+   },
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "마이크론",
+      "id": "mu",
+      "item": "HBM3E 12단",
+      "note": "MI350 시리즈 탑재(마이크론 발표)",
+      "ev": "확인"
+     },
+     {
+      "name": "삼성전자",
+      "id": "sec",
+      "item": "HBM3E 12단",
+      "note": "AMD가 MI350 탑재를 공식 확인(2025년 6월)",
+      "ev": "확인"
+     },
+     {
+      "name": "TSMC",
+      "id": "tsmc",
+      "item": "GPU·CPU 위탁생산",
+      "note": "",
+      "ev": "확인"
+     },
+     {
+      "name": "삼성전기",
+      "id": "semco",
+      "item": "FC-BGA 기판",
+      "note": "서버 CPU·가속기용",
+      "ev": "보도"
+     }
+    ],
+    "total": 4
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-amd"
+  }
+ ],
+ "business": [
+  "데이터센터: EPYC 서버 CPU, Instinct AI 가속기(MI350·MI450), 랙 시스템(ZT 시스템즈 인수)",
+  "클라이언트: 라이젠 PC CPU",
+  "게이밍: 플레이스테이션·엑스박스 칩, 라데온 GPU",
+  "임베디드: 자일링스 FPGA"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

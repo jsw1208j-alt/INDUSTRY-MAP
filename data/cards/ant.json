@@ -1,0 +1,51 @@
+{
+ "v": 2,
+ "id": "ant",
+ "name": "앤트그룹",
+ "country": "CN",
+ "codes": [],
+ "market": "중국 · 비상장",
+ "eyebrow": "금융·지배구조 사슬",
+ "summary": "알리페이를 운영하는 중국 최대 핀테크 회사. 카카오페이 2대 주주다.",
+ "role": "알리페이",
+ "info": "중국 항저우 · 2014년 설립 · 비상장 · 알리바바 계열",
+ "chain": {
+  "groups": [
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "카카오페이",
+      "id": "kakaopay",
+      "item": "2대 주주",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-ant"
+  }
+ ],
+ "business": [
+  "결제: 알리페이(국내·해외)",
+  "디지털 금융: 대출·자산관리 중개",
+  "기술: 블록체인·AI"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

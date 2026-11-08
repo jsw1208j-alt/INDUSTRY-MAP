@@ -1,0 +1,118 @@
+{
+ "v": 2,
+ "id": "iljin",
+ "name": "일진전기",
+ "country": "KR",
+ "codes": [
+  {
+   "code": "103590",
+   "label": "보통주"
+  }
+ ],
+ "market": "코스피",
+ "eyebrow": "데이터센터 전력 사슬",
+ "summary": "전선과 중전기기를 함께 하는 회사. 초고압 케이블과 변압기·개폐기를 만들어 국내 전력망과 미국 등에 판다.",
+ "role": "변압기·전선",
+ "info": "경기 화성 · 일진그룹",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "하이퍼스케일러",
+      "id": "hyperscalers",
+      "item": "데이터센터용 초고압 변압기",
+      "note": "영국 수주",
+      "ev": "보도"
+     },
+     {
+      "name": "미국 유틸리티",
+      "id": "usutil",
+      "item": "변압기·전선",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 2
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "HD현대일렉트릭",
+      "id": "hde",
+      "item": "변압기",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "효성중공업",
+      "id": "hyosung",
+      "item": "변압기",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "산일전기",
+      "id": "sanil",
+      "item": "변압기",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "제룡전기",
+      "id": "jeryong",
+      "item": "변압기",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "히타치(히타치 에너지)",
+      "id": "hitachi",
+      "item": "변압기",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "지멘스 에너지",
+      "id": "siemense",
+      "item": "변압기",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "GE 버노바",
+      "id": "gev",
+      "item": "변압기",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 7
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-iljin"
+  }
+ ],
+ "business": [
+  "전선: 초고압·중저압 케이블, 나선",
+  "중전기: 변압기, 가스절연개폐장치",
+  "해외: 미국 변압기·케이블 수출 확대"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

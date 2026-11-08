@@ -1,0 +1,56 @@
+{
+ "v": 2,
+ "id": "intellian",
+ "name": "인텔리안테크",
+ "country": "KR",
+ "codes": [
+  {
+   "code": "189300",
+   "label": "보통주"
+  }
+ ],
+ "market": "코스닥",
+ "eyebrow": "항공·우주 사슬",
+ "summary": "해상용 위성 안테나와 저궤도(LEO) 지상 안테나·단말.",
+ "role": "위성 안테나",
+ "info": "경기 평택 · 2004년 설립 · 2016년 코스닥",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "유텔샛(원웹)",
+      "id": "eutelsat",
+      "item": "원웹 지상 안테나",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-intellian"
+  }
+ ],
+ "business": [
+  "해상 VSAT",
+  "저궤도: 원웹 게이트웨이·사용자 단말",
+  "정부·국방"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

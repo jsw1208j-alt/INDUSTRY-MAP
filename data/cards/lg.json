@@ -1,0 +1,104 @@
+{
+ "v": 2,
+ "id": "lg",
+ "name": "LG",
+ "country": "KR",
+ "codes": [
+  {
+   "code": "003550",
+   "label": "보통주"
+  }
+ ],
+ "market": "코스피",
+ "eyebrow": "AI 가속기·서버 · 소프트웨어·보안 · 배터리·ESS 사슬",
+ "summary": "LG그룹 지주회사. LG전자·LG화학·LG유플러스·LG생활건강·LG CNS 등을 지배하고, LG AI연구원(엑사원)을 둔다.",
+ "role": "LG그룹 지주",
+ "info": "서울 영등포(여의도) · 2003년 지주회사 출범 · LG그룹",
+ "chain": {
+  "groups": [
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "퓨리오사AI",
+      "id": "furiosa",
+      "item": "RNGD 추론 서버",
+      "note": "LG AI연구원이 엑사원 추론에 채택",
+      "ev": "확인"
+     },
+     {
+      "name": "한국 정부·국회",
+      "id": "korgov",
+      "item": "독자 AI 파운데이션 모델 사업",
+      "note": "LG AI연구원 엑사원",
+      "ev": "보도"
+     }
+    ],
+    "total": 2
+   },
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "LG CNS",
+      "id": "lgcns",
+      "item": "최대주주",
+      "note": "",
+      "ev": "확인"
+     },
+     {
+      "name": "LG생활건강",
+      "id": "lghh",
+      "item": "최대주주",
+      "note": "",
+      "ev": "확인"
+     },
+     {
+      "name": "LG유플러스",
+      "id": "lguplus",
+      "item": "최대주주",
+      "note": "",
+      "ev": "확인"
+     },
+     {
+      "name": "LG화학",
+      "id": "lgchem",
+      "item": "최대주주",
+      "note": "",
+      "ev": "확인"
+     },
+     {
+      "name": "LG전자",
+      "id": "lge",
+      "item": "최대주주",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 5
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-lg"
+  }
+ ],
+ "business": [
+  "지분: LG전자, LG화학(→LG에너지솔루션), LG유플러스, LG생활건강, LG CNS",
+  "AI: LG AI연구원(엑사원)",
+  "기타: 부동산(LG트윈타워)·브랜드 수수료"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

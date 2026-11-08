@@ -1,0 +1,104 @@
+{
+ "v": 2,
+ "id": "cjenm",
+ "name": "CJ ENM",
+ "country": "KR",
+ "codes": [
+  {
+   "code": "035760",
+   "label": "보통주"
+  }
+ ],
+ "market": "코스닥",
+ "eyebrow": "엔터·콘텐츠 사슬",
+ "summary": "CJ그룹의 미디어·엔터 회사. tvN·티빙, 영화·드라마(스튜디오드래곤·피프스시즌), 음악(Mnet·MAMA), 홈쇼핑(CJ온스타일)을 한다.",
+ "role": "방송·영화·음악",
+ "info": "서울 마포(상암) · CJ오쇼핑과 CJ E&M이 2018년 합병 · CJ그룹",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "디즈니",
+      "id": "dis",
+      "item": "드라마·영화 판권",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "CJ",
+      "id": "cj",
+      "item": "최대주주",
+      "note": "",
+      "ev": "확인"
+     },
+     {
+      "name": "스튜디오드래곤",
+      "id": "dragon",
+      "item": "최대주주",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 2
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "스튜디오드래곤",
+      "id": "dragon",
+      "item": "영상·OTT",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "넷플릭스",
+      "id": "nflx",
+      "item": "영상·OTT",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "디즈니",
+      "id": "dis",
+      "item": "영상·OTT",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 3
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-cjenm"
+  }
+ ],
+ "business": [
+  "미디어플랫폼: tvN 등 방송, 티빙(OTT)",
+  "영화·드라마: 스튜디오드래곤 지분, 미국 피프스시즌, CJ 영화",
+  "음악: Mnet·MAMA·일본 레이블",
+  "커머스: CJ온스타일(홈쇼핑·모바일)"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

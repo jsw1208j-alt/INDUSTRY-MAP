@@ -1,0 +1,89 @@
+{
+ "v": 2,
+ "id": "unimicron",
+ "name": "유니마이크론",
+ "country": "TW",
+ "codes": [
+  {
+   "code": "3037",
+   "label": "종목코드"
+  }
+ ],
+ "market": "대만 상장",
+ "eyebrow": "AI 가속기·서버 사슬",
+ "summary": "세계 최대 ABF 기판 회사. 엔비디아·AMD 등 AI·서버 칩용 기판과 HDI·PCB를 만든다.",
+ "role": "ABF 기판 1위",
+ "info": "대만 타오위안 · 1990년 설립 · UMC 계열 · 대만증권거래소",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "엔비디아",
+      "id": "nvda",
+      "item": "ABF 패키지 기판",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "삼성전기",
+      "id": "semco",
+      "item": "패키지 기판",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "대덕전자",
+      "id": "daeduck",
+      "item": "패키지 기판",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "LG이노텍",
+      "id": "lginnotek",
+      "item": "패키지 기판",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "이비덴",
+      "id": "ibiden",
+      "item": "패키지 기판",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 4
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-unimicron"
+  }
+ ],
+ "business": [
+  "IC 기판: ABF·BT 기판",
+  "HDI·PCB: 스마트폰·서버 기판"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

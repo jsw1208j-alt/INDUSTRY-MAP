@@ -1,0 +1,103 @@
+{
+ "v": 2,
+ "id": "vrt",
+ "name": "버티브",
+ "country": "US",
+ "codes": [
+  {
+   "code": "VRT",
+   "label": "티커"
+  }
+ ],
+ "market": "미국 상장",
+ "eyebrow": "AI 돈의 순환 · 데이터센터 전력 사슬",
+ "summary": "데이터센터 전력·냉각 회사. UPS·배전과 액체냉각·열관리 장비를 만든다. 엔비디아와 랙 전력·냉각을 함께 설계한다.",
+ "role": "전력·액체냉각",
+ "info": "미국 오하이오 웨스터빌 · 2016년 에머슨 네트워크 파워 분사 · 뉴욕증권거래소",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "하이퍼스케일러",
+      "id": "hyperscalers",
+      "item": "액체냉각·전력 장비",
+      "note": "",
+      "ev": "일반"
+     },
+     {
+      "name": "에퀴닉스",
+      "id": "eqix",
+      "item": "UPS·냉각",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 2
+   },
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "엔비디아",
+      "id": "nvda",
+      "item": "랙 전력·액체냉각 설계 협력",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "LG전자",
+      "id": "lge",
+      "item": "데이터센터 냉각",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "삼성전자",
+      "id": "sec",
+      "item": "데이터센터 냉각",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "트레인",
+      "id": "trane",
+      "item": "데이터센터 냉각",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 3
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-vrt"
+  }
+ ],
+ "business": [
+  "냉각: 공랭·액체냉각(CDU), 칠러",
+  "전력: UPS·배전·버스웨이",
+  "서비스: 유지보수"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

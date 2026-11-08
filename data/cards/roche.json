@@ -1,0 +1,55 @@
+{
+ "v": 2,
+ "id": "roche",
+ "name": "로슈",
+ "country": "CH",
+ "codes": [
+  {
+   "code": "ROG",
+   "label": "종목코드"
+  }
+ ],
+ "market": "스위스 상장",
+ "eyebrow": "제약·바이오 사슬",
+ "summary": "제약·진단 대형사.",
+ "role": "제약·진단 1위권",
+ "info": "스위스 바젤 · 1896년 설립 · 스위스증권거래소",
+ "chain": {
+  "groups": [
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "할로자임",
+      "id": "halo",
+      "item": "피하주사 기술(ENHANZE)",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-roche"
+  }
+ ],
+ "business": [
+  "제약: 항암·면역·안과",
+  "진단"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

@@ -1,0 +1,117 @@
+{
+ "v": 2,
+ "id": "doosanrobo",
+ "name": "두산로보틱스",
+ "country": "KR",
+ "codes": [
+  {
+   "code": "454910",
+   "label": "보통주"
+  }
+ ],
+ "market": "코스피",
+ "eyebrow": "로봇 사슬",
+ "summary": "국내 1위 협동로봇 회사. 사람 옆에서 일하는 협동로봇을 만들어 제조·식음료·물류 현장에 판다. AI 로봇 솔루션으로 전환 중이다.",
+ "role": "협동로봇",
+ "info": "경기 수원 · 2015년 설립, 2023년 상장 · 두산그룹",
+ "chain": {
+  "groups": [
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "에스피지",
+      "id": "spg",
+      "item": "로봇 감속기",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "두산",
+      "id": "doosancorp",
+      "item": "최대주주",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "레인보우로보틱스",
+      "id": "rainbow",
+      "item": "로봇 완제품",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "화낙",
+      "id": "fanuc",
+      "item": "로봇 완제품",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "ABB",
+      "id": "abb",
+      "item": "로봇 완제품",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "테라다인",
+      "id": "teradyne",
+      "item": "로봇 완제품",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "테슬라",
+      "id": "tsla",
+      "item": "로봇 완제품",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "피규어 AI",
+      "id": "figure",
+      "item": "로봇 완제품",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 6
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-doosanrobo"
+  }
+ ],
+ "business": [
+  "협동로봇: M·H·A·E 시리즈. 매출의 중심",
+  "솔루션: 용접·포장·조리 등 응용 패키지",
+  "신사업: AI 기반 휴머노이드·자율 로봇, 미국 로봇 솔루션 회사 인수"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

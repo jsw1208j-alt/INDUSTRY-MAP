@@ -1,0 +1,70 @@
+{
+ "v": 2,
+ "id": "bhp",
+ "name": "BHP",
+ "country": "AU",
+ "codes": [
+  {
+   "code": "BHP",
+   "label": "종목코드"
+  }
+ ],
+ "market": "호주 상장",
+ "eyebrow": "철강·비철·건설기계 · 기계·철도·농기계 사슬",
+ "summary": "세계 최대 광산 회사. 철광석·구리·제철용 석탄·칼륨을 캔다.",
+ "role": "철광석·구리",
+ "info": "호주 멜버른 · 2001년 BHP·빌리턴 합병 · 호주·런던·뉴욕증권거래소",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "포스코홀딩스",
+      "id": "posco",
+      "item": "철광석·원료탄",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "고마쓰",
+      "id": "komatsu",
+      "item": "광산 장비",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-bhp"
+  }
+ ],
+ "business": [
+  "철광석: 호주 필바라",
+  "구리: 칠레 에스콘디다 등",
+  "석탄: 제철용",
+  "칼륨: 캐나다 잰슨(개발)"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

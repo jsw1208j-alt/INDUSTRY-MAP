@@ -1,0 +1,97 @@
+{
+ "v": 2,
+ "id": "nucor",
+ "name": "뉴코어",
+ "country": "US",
+ "codes": [
+  {
+   "code": "NUE",
+   "label": "티커"
+  }
+ ],
+ "market": "미국 상장",
+ "eyebrow": "철강·비철·건설기계 · 건설·건자재 사슬",
+ "summary": "미국 최대 철강사. 전기로로 철근·판재·형강을 만들고 철강 가공품도 판다.",
+ "role": "미국 철강 1위",
+ "info": "미국 노스캐롤라이나 샬럿 · 뉴욕증권거래소",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "미국 데이터센터·공장 건설",
+      "id": "usbuild",
+      "item": "철근·형강",
+      "note": "데이터센터·공장 착공이 철근 수요",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "포스코홀딩스",
+      "id": "posco",
+      "item": "철강",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "현대제철",
+      "id": "hsteel",
+      "item": "철강",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "동국제강",
+      "id": "dongkuk",
+      "item": "철강",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "일본제철",
+      "id": "nippon",
+      "item": "철강",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "바오산강철",
+      "id": "baosteel",
+      "item": "철강",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 5
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-nucor"
+  }
+ ],
+ "business": [
+  "철강 공장: 판재·봉형강",
+  "철강 제품: 데크·구조물·데이터센터 부재",
+  "원자재: 고철·DRI"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

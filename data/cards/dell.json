@@ -1,0 +1,76 @@
+{
+ "v": 2,
+ "id": "dell",
+ "name": "델",
+ "country": "US",
+ "codes": [
+  {
+   "code": "DELL",
+   "label": "티커"
+  }
+ ],
+ "market": "미국 상장",
+ "eyebrow": "AI 가속기·서버 · 스마트폰·PC·가전 사슬",
+ "summary": "AI 서버·스토리지·PC 회사. 엔비디아 GPU를 넣은 AI 서버를 일론 머스크의 xAI·코어위브 등에 대량 납품한다.",
+ "role": "AI 서버·PC",
+ "info": "미국 텍사스 라운드록 · 1984년 마이클 델 창업 · 뉴욕증권거래소",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "코어위브",
+      "id": "crwv",
+      "item": "AI 서버",
+      "note": "네오클라우드·기업 고객",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "엔비디아",
+      "id": "nvda",
+      "item": "GPU·보드",
+      "note": "",
+      "ev": "일반"
+     },
+     {
+      "name": "AMD",
+      "id": "amd",
+      "item": "PC·서버 CPU",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 2
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-dell"
+  }
+ ],
+ "business": [
+  "ISG(인프라): AI 서버·일반 서버·스토리지. 성장의 중심",
+  "CSG(클라이언트): 기업·소비자 PC",
+  "서비스: 금융·유지보수"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

@@ -1,0 +1,140 @@
+{
+ "v": 2,
+ "id": "bmw",
+ "name": "BMW",
+ "country": "DE",
+ "codes": [
+  {
+   "code": "BMW",
+   "label": "종목코드"
+  }
+ ],
+ "market": "독일 상장",
+ "eyebrow": "자동차 · 배터리·ESS · 로봇 사슬",
+ "summary": "프리미엄 자동차 회사. BMW·미니·롤스로이스와 모토라드를 하고, 새 전기차 플랫폼 노이에 클라쎄를 내놨다. 삼성SDI·CATL에서 셀을 산다.",
+ "role": "프리미엄 완성차",
+ "info": "독일 뮌헨 · 1916년 설립 · 프랑크푸르트증권거래소",
+ "chain": {
+  "groups": [
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "LG에너지솔루션",
+      "id": "lgensol",
+      "item": "원통형 46시리즈",
+      "note": "약 10조 원 규모 보도(2026년 4월)",
+      "ev": "확인"
+     },
+     {
+      "name": "피규어 AI",
+      "id": "figure",
+      "item": "공장 시범 투입",
+      "note": "미국 스파턴버그 공장",
+      "ev": "확인"
+     },
+     {
+      "name": "마그나",
+      "id": "magna",
+      "item": "완성차 위탁생산",
+      "note": "오스트리아 그라츠 공장",
+      "ev": "확인"
+     },
+     {
+      "name": "삼성SDI",
+      "id": "sdi",
+      "item": "배터리 셀",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 4
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "현대차",
+      "id": "hmc",
+      "item": "완성차",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "기아",
+      "id": "kia",
+      "item": "완성차",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "토요타",
+      "id": "toyota",
+      "item": "완성차",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "폭스바겐",
+      "id": "vw",
+      "item": "완성차",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "GM",
+      "id": "gm",
+      "item": "완성차",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "포드",
+      "id": "ford",
+      "item": "완성차",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "테슬라",
+      "id": "tsla",
+      "item": "완성차",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "BYD",
+      "id": "byd",
+      "item": "완성차",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 11
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-bmw"
+  }
+ ],
+ "business": [
+  "자동차: BMW·미니·롤스로이스",
+  "모터사이클: 모토라드",
+  "금융 서비스",
+  "전기차: 노이에 클라쎄(원통형 셀)"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

@@ -1,0 +1,68 @@
+{
+ "v": 2,
+ "id": "otis",
+ "name": "오티스",
+ "country": "US",
+ "codes": [
+  {
+   "code": "OTIS",
+   "label": "티커"
+  }
+ ],
+ "market": "미국 상장",
+ "eyebrow": "기계·철도·농기계 사슬",
+ "summary": "엘리베이터 세계 1위.",
+ "role": "엘리베이터 1위",
+ "info": "미국 코네티컷 파밍턴 · 1853년 설립 · 뉴욕증권거래소",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "미국 데이터센터·공장 건설",
+      "id": "usbuild",
+      "item": "엘리베이터",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "현대엘리베이터",
+      "id": "hdelev",
+      "item": "승강기",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-otis"
+  }
+ ],
+ "business": [
+  "신규 설치",
+  "유지보수"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

@@ -1,0 +1,56 @@
+{
+ "v": 2,
+ "id": "nabtesco",
+ "name": "나브테스코",
+ "country": "JP",
+ "codes": [
+  {
+   "code": "6268",
+   "label": "종목코드"
+  }
+ ],
+ "market": "일본 상장",
+ "eyebrow": "로봇 사슬",
+ "summary": "로봇용 정밀 감속기·철도 브레이크·자동문 회사.",
+ "role": "RV 감속기 1위",
+ "info": "일본 도쿄 · 2003년 합병 설립 · 도쿄증권거래소",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "화낙",
+      "id": "fanuc",
+      "item": "RV 감속기",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-nabtesco"
+  }
+ ],
+ "business": [
+  "정밀 감속기: RV",
+  "운송: 철도 브레이크·항공 유압",
+  "자동문"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

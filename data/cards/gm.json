@@ -1,0 +1,160 @@
+{
+ "v": 2,
+ "id": "gm",
+ "name": "GM",
+ "country": "US",
+ "codes": [
+  {
+   "code": "GM",
+   "label": "티커"
+  }
+ ],
+ "market": "미국 상장",
+ "eyebrow": "핵심광물·희토류 · 자동차 · 배터리·ESS 사슬",
+ "summary": "미국 최대 자동차 회사. 쉐보레·GMC·캐딜락·뷰익을 팔고 한국에 생산 공장(한국GM)이 있다.",
+ "role": "미국 1위",
+ "info": "미국 미시간 디트로이트 · 1908년 설립 · 뉴욕증권거래소",
+ "chain": {
+  "groups": [
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "MP머티리얼즈",
+      "id": "mp",
+      "item": "희토류 자석",
+      "note": "",
+      "ev": "확인"
+     },
+     {
+      "name": "HL만도",
+      "id": "hlmando",
+      "item": "제동·조향",
+      "note": "",
+      "ev": "일반"
+     },
+     {
+      "name": "LG전자",
+      "id": "lge",
+      "item": "전기차 구동부품·인포테인먼트",
+      "note": "VS사업·LG마그나",
+      "ev": "일반"
+     }
+    ],
+    "total": 3
+   },
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "현대차",
+      "id": "hmc",
+      "item": "차량 공동개발 5종",
+      "note": "2025년 8월. 2028년 출시 목표",
+      "ev": "확인"
+     },
+     {
+      "name": "LG에너지솔루션",
+      "id": "lgensol",
+      "item": "합작(얼티엄셀즈) 셀",
+      "note": "",
+      "ev": "확인"
+     },
+     {
+      "name": "삼성SDI",
+      "id": "sdi",
+      "item": "인디애나 합작 → 재편 중",
+      "note": "2026년 GM 지분을 삼성SDI가 넘겨받아 단독 운영하는 방향(보도)",
+      "ev": "보도"
+     }
+    ],
+    "total": 3
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "현대차",
+      "id": "hmc",
+      "item": "완성차",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "기아",
+      "id": "kia",
+      "item": "완성차",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "토요타",
+      "id": "toyota",
+      "item": "완성차",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "폭스바겐",
+      "id": "vw",
+      "item": "완성차",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "포드",
+      "id": "ford",
+      "item": "완성차",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "테슬라",
+      "id": "tsla",
+      "item": "완성차",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "BYD",
+      "id": "byd",
+      "item": "완성차",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "스텔란티스",
+      "id": "stla",
+      "item": "완성차",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 11
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-gm"
+  }
+ ],
+ "business": [
+  "GM 북미: 픽업·SUV. 이익의 중심",
+  "GM 인터내셔널: 한국·중국 등",
+  "GM 파이낸셜: 자동차 금융",
+  "전기차: 얼티엄 배터리(LG에너지솔루션 합작)"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

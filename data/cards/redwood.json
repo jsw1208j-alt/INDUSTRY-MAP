@@ -1,0 +1,63 @@
+{
+ "v": 2,
+ "id": "redwood",
+ "name": "레드우드 머티리얼즈",
+ "country": "US",
+ "codes": [],
+ "market": "미국 · 비상장",
+ "eyebrow": "환경·재활용 사슬",
+ "summary": "폐배터리 재활용과 배터리 소재.",
+ "role": "북미 배터리 재활용",
+ "info": "미국 네바다 카슨시티 · 2017년 설립 · 비상장",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "파나소닉",
+      "id": "pana",
+      "item": "재생 소재",
+      "note": "네바다 공장 스크랩을 받아 다시 공급",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "성일하이텍",
+      "id": "sungeel",
+      "item": "배터리 재활용",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-redwood"
+  }
+ ],
+ "business": [
+  "재활용",
+  "ESS 재사용(레드우드 에너지)"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

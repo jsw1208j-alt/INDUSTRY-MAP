@@ -1,0 +1,103 @@
+{
+ "v": 2,
+ "id": "shenzhou",
+ "name": "선저우",
+ "country": "HK",
+ "codes": [
+  {
+   "code": "2313",
+   "label": "종목코드"
+  }
+ ],
+ "market": "홍콩 상장",
+ "eyebrow": "패션·의류 OEM 사슬",
+ "summary": "나이키·아디다스·유니클로 의류를 만드는 세계 최대 스포츠 의류 OEM이다. 베트남·캄보디아 공장 비중이 크다.",
+ "role": "스포츠 의류 OEM",
+ "info": "중국 저장성(홍콩 상장) · 1988년 설립",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "나이키",
+      "id": "nke",
+      "item": "스포츠 의류 OEM",
+      "note": "",
+      "ev": "일반"
+     },
+     {
+      "name": "아디다스",
+      "id": "adidas",
+      "item": "스포츠 의류 OEM",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 2
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "영원무역",
+      "id": "youngone",
+      "item": "의류 OEM",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "한세실업",
+      "id": "hansae",
+      "item": "의류 OEM",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "화승엔터프라이즈",
+      "id": "hwaseung",
+      "item": "의류 OEM",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "TP",
+      "id": "taepyung",
+      "item": "의류 OEM",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "푸첸",
+      "id": "pouchen",
+      "item": "의류 OEM",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 5
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-shenzhou"
+  }
+ ],
+ "business": [
+  "스포츠 의류 OEM",
+  "원단"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

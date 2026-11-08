@@ -1,0 +1,96 @@
+{
+ "v": 2,
+ "id": "pls",
+ "name": "필바라미네랄스",
+ "country": "AU",
+ "codes": [
+  {
+   "code": "PLS",
+   "label": "종목코드"
+  }
+ ],
+ "market": "호주 상장",
+ "eyebrow": "핵심광물·희토류 · 배터리·ESS 사슬",
+ "summary": "호주 최대 독립 리튬 광산 회사. 리튬 정광(스포듀민)을 판다. 포스코홀딩스와 광양 수산화리튬 합작 공장을 운영한다.",
+ "role": "호주 리튬 광산",
+ "info": "호주 퍼스 · 2005년 설립",
+ "chain": {
+  "groups": [
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "포스코홀딩스",
+      "id": "posco",
+      "item": "리튬 정광(합작)",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "포스코홀딩스",
+      "id": "posco",
+      "item": "리튬",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "앨버말",
+      "id": "alb",
+      "item": "리튬",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "리오틴토",
+      "id": "rio",
+      "item": "리튬",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "간펑리튬",
+      "id": "ganfeng",
+      "item": "리튬",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "톈치리튬",
+      "id": "tianqi",
+      "item": "리튬",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 5
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-pls"
+  }
+ ],
+ "business": [
+  "리튬 정광: 필강구라 광산",
+  "하류 합작: 포스코"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

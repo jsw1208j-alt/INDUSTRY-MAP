@@ -1,0 +1,83 @@
+{
+ "v": 2,
+ "id": "gem",
+ "name": "GEM",
+ "country": "CN",
+ "codes": [
+  {
+   "code": "002340",
+   "label": "종목코드"
+  }
+ ],
+ "market": "중국 상장",
+ "eyebrow": "환경·재활용 · 배터리·ESS 사슬",
+ "summary": "중국 최대 폐배터리 재활용 회사이자 니켈 전구체 회사다. 에코프로와 인도네시아·한국에서 협력한다.",
+ "role": "니켈·폐배터리 재활용",
+ "info": "중국 선전 · 2001년 설립",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "에코프로비엠",
+      "id": "ecoprobm",
+      "item": "전구체",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "성일하이텍",
+      "id": "sungeel",
+      "item": "배터리 재활용",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "레드우드 머티리얼즈",
+      "id": "redwood",
+      "item": "배터리 재활용",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "새빗켐",
+      "id": "saebit",
+      "item": "배터리 재활용",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 3
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-gem"
+  }
+ ],
+ "business": [
+  "전구체",
+  "폐배터리 재활용",
+  "니켈 제련(인도네시아)"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

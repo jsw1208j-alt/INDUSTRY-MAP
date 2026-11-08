@@ -1,0 +1,89 @@
+{
+ "v": 2,
+ "id": "hensoldt",
+ "name": "헨솔트",
+ "country": "DE",
+ "codes": [
+  {
+   "code": "HAG",
+   "label": "종목코드"
+  }
+ ],
+ "market": "독일 상장",
+ "eyebrow": "방산 사슬",
+ "summary": "독일 방산 레이더·광학 센서 회사다. 유럽 방공망(IRIS-T SLM) 레이더를 공급한다.",
+ "role": "유럽 레이더·센서",
+ "info": "독일 타우프키르헨 · 2017년 에어버스에서 분리",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "유럽 기타 국가",
+      "id": "europe",
+      "item": "방공 레이더",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "탈레스",
+      "id": "thales",
+      "item": "유럽 방산",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "사브",
+      "id": "saab",
+      "item": "유럽 방산",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "레오나르도",
+      "id": "leonardo",
+      "item": "유럽 방산",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "콩스베르그",
+      "id": "kog",
+      "item": "유럽 방산",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 4
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-hensoldt"
+  }
+ ],
+ "business": [
+  "레이더",
+  "광전자 센서"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

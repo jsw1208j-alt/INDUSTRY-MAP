@@ -1,0 +1,310 @@
+{
+ "v": 2,
+ "id": "pony",
+ "name": "포니AI",
+ "country": "CN",
+ "codes": [
+  {
+   "code": "PONY",
+   "label": "종목코드"
+  }
+ ],
+ "market": "중국 상장",
+ "eyebrow": "자동차 사슬",
+ "summary": "중국 로보택시 회사. 토요타와 로보택시를 함께 만든다. 2024년 미국에 상장했다.",
+ "role": "중국 로보택시",
+ "info": "중국 광저우 · 2016년 설립",
+ "chain": {
+  "groups": [
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "토요타",
+      "id": "toyota",
+      "item": "공동 개발·투자",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "sec",
+   "title": "SEC EDGAR 공시·XBRL 재무 (자동 수집)",
+   "publisher": "미국 증권거래위원회",
+   "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=PONY"
+  },
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-pony"
+  }
+ ],
+ "business": [
+  "로보택시",
+  "로보트럭",
+  "기술 라이선스"
+ ],
+ "annual_margin": {
+  "rows": [
+   {
+    "y": "2022",
+    "m": -249.63
+   },
+   {
+    "y": "2023",
+    "m": -199.22
+   },
+   {
+    "y": "2024",
+    "m": -380.57
+   },
+   {
+    "y": "2025",
+    "m": -289.84
+   }
+  ],
+  "src": [
+   "sec"
+  ]
+ },
+ "finance": {
+  "tiles": [
+   {
+    "label": "자산총계",
+    "value": "18.1억 달러"
+   },
+   {
+    "label": "자본총계",
+    "value": "16.5억 달러"
+   },
+   {
+    "label": "부채비율",
+    "value": "6%",
+    "sub": "부채 ÷ 자본"
+   },
+   {
+    "label": "유동비율",
+    "value": "1367%",
+    "sub": "유동자산 ÷ 유동부채"
+   },
+   {
+    "label": "현금및현금성자산",
+    "value": "2.9억 달러"
+   }
+  ],
+  "note": "2025.12.31 기준 SEC 공시 (연결).",
+  "src": [
+   "sec"
+  ],
+  "table": {
+   "head": [
+    "현금흐름",
+    "2025년 회계연도"
+   ],
+   "rows": [
+    [
+     "영업활동 현금흐름",
+     "−1.6억 달러"
+    ]
+   ]
+  }
+ },
+ "stock": {
+  "rows": [
+   [
+    "발행주식 수 (2025.12.31)",
+    "433,541,553주"
+   ]
+  ],
+  "src": [
+   "sec"
+  ]
+ },
+ "filings": {
+  "items": [
+   {
+    "date": "2026.11.05",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1969302/000110465926123303/tm2628988d1_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.10.20",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1969302/000110465926117402/tm2627809d1_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.10.09",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1969302/000110465926115030/tm2627277d1_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.10.07",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1969302/000110465926114347/tm2627105d1_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.10.02",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1969302/000110465926112948/tm2626664d1_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.09.23",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1969302/000110465926109772/tm2625374d1_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.09.04",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1969302/000110465926105488/tm2624542d1_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.08.25",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1969302/000110465926100791/tm2623870d1_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.08.18",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1969302/000110465926098113/tm2623382d1_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.08.14",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1969302/000110465926096218/tm2623123d1_6k.htm",
+    "key": false
+   }
+  ],
+  "note": "최근 90일 공시(임원 지분 신고처럼 매일 반복되는 공시는 뺌). '주요'는 실적·계약·배당·자사주·증자 같은 공시. 눌러서 원문을 본다."
+ },
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": true,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
+ "_fin": {
+  "src": "sec",
+  "cur": "USD",
+  "fs_word": "연결",
+  "quarters": [],
+  "annual": [
+   {
+    "y": "2022",
+    "m": -249.63
+   },
+   {
+    "y": "2023",
+    "m": -199.22
+   },
+   {
+    "y": "2024",
+    "m": -380.57
+   },
+   {
+    "y": "2025",
+    "m": -289.84
+   }
+  ],
+  "filings": [
+   {
+    "date": "2026.11.05",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1969302/000110465926123303/tm2628988d1_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.10.20",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1969302/000110465926117402/tm2627809d1_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.10.09",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1969302/000110465926115030/tm2627277d1_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.10.07",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1969302/000110465926114347/tm2627105d1_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.10.02",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1969302/000110465926112948/tm2626664d1_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.09.23",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1969302/000110465926109772/tm2625374d1_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.09.04",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1969302/000110465926105488/tm2624542d1_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.08.25",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1969302/000110465926100791/tm2623870d1_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.08.18",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1969302/000110465926098113/tm2623382d1_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.08.14",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1969302/000110465926096218/tm2623123d1_6k.htm",
+    "key": false
+   }
+  ],
+  "bs": {
+   "assets": 1812.8,
+   "liab": 103.8,
+   "equity": 1652.3,
+   "cur_assets": 1250.6,
+   "cur_liab": 91.5,
+   "cash": 293.5
+  },
+  "period_name": "2025.12.31 기준 SEC 공시",
+  "cf": {
+   "cfo": -165.0,
+   "capex": null,
+   "label": "2025년 회계연도"
+  },
+  "stock_rows": [
+   [
+    "발행주식 수 (2025.12.31)",
+    "433,541,553주"
+   ]
+  ],
+  "sec_name": "Pony AI Inc."
+ }
+}

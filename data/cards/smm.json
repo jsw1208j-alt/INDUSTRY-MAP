@@ -1,0 +1,104 @@
+{
+ "v": 2,
+ "id": "smm",
+ "name": "스미토모금속광산",
+ "country": "JP",
+ "codes": [
+  {
+   "code": "5713",
+   "label": "종목코드"
+  }
+ ],
+ "market": "일본 상장",
+ "eyebrow": "핵심광물·희토류 · 배터리·ESS 사슬",
+ "summary": "니켈 제련과 양극재를 하는 일본 회사. 파나소닉을 거쳐 테슬라 배터리에 양극재가 들어간다. 금·구리 광산도 한다.",
+ "role": "니켈 제련·양극재",
+ "info": "일본 도쿄 · 1590년 출발",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "파나소닉",
+      "id": "pana",
+      "item": "양극재",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "에코프로비엠",
+      "id": "ecoprobm",
+      "item": "양극재",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "포스코퓨처엠",
+      "id": "poscofm",
+      "item": "양극재",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "엘앤에프",
+      "id": "lnf",
+      "item": "양극재",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "LG화학",
+      "id": "lgchem",
+      "item": "양극재",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "유미코어",
+      "id": "umicore",
+      "item": "양극재",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "코스모신소재",
+      "id": "cosmoam",
+      "item": "양극재",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 6
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-smm"
+  }
+ ],
+ "business": [
+  "자원: 구리·금 광산",
+  "제련: 니켈·구리",
+  "소재: 양극재"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

@@ -1,0 +1,76 @@
+{
+ "v": 2,
+ "id": "asahikasei",
+ "name": "아사히카세이",
+ "country": "JP",
+ "codes": [
+  {
+   "code": "3407",
+   "label": "종목코드"
+  }
+ ],
+ "market": "일본 상장",
+ "eyebrow": "배터리·ESS 사슬",
+ "summary": "2차전지 습식 분리막 대형 업체이자 화학·주택·헬스케어 회사다. 캐나다에 혼다와 분리막 합작 공장을 짓는다.",
+ "role": "분리막·화학",
+ "info": "일본 도쿄 · 1931년 설립",
+ "chain": {
+  "groups": [
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "혼다",
+      "id": "honda",
+      "item": "분리막 합작",
+      "note": "캐나다",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "더블유씨피",
+      "id": "wcp",
+      "item": "분리막",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "셈코프",
+      "id": "semcorp",
+      "item": "분리막",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 2
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-asahikasei"
+  }
+ ],
+ "business": [
+  "소재: 분리막·화학",
+  "주택",
+  "헬스케어"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

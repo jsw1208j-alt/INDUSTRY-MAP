@@ -1,0 +1,118 @@
+{
+ "v": 2,
+ "id": "nissan",
+ "name": "닛산",
+ "country": "JP",
+ "codes": [
+  {
+   "code": "7201",
+   "label": "종목코드"
+  }
+ ],
+ "market": "일본 상장",
+ "eyebrow": "자동차 사슬",
+ "summary": "일본 3위 완성차. 2024~25년 큰 적자로 공장을 줄이는 구조조정 중이다. 혼다와 합병을 논의했다가 무산됐다.",
+ "role": "일본 완성차",
+ "info": "일본 요코하마 · 1933년 설립",
+ "chain": {
+  "groups": [
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "덴소",
+      "id": "denso",
+      "item": "부품",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "현대차",
+      "id": "hmc",
+      "item": "완성차",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "기아",
+      "id": "kia",
+      "item": "완성차",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "토요타",
+      "id": "toyota",
+      "item": "완성차",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "폭스바겐",
+      "id": "vw",
+      "item": "완성차",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "GM",
+      "id": "gm",
+      "item": "완성차",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "포드",
+      "id": "ford",
+      "item": "완성차",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "테슬라",
+      "id": "tsla",
+      "item": "완성차",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "BYD",
+      "id": "byd",
+      "item": "완성차",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 14
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-nissan"
+  }
+ ],
+ "business": [
+  "승용차",
+  "전기차",
+  "금융"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

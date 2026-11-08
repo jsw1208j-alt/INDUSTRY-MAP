@@ -1,0 +1,96 @@
+{
+ "v": 2,
+ "id": "hlag",
+ "name": "하팍로이드",
+ "country": "DE",
+ "codes": [
+  {
+   "code": "HLAG",
+   "label": "종목코드"
+  }
+ ],
+ "market": "독일 상장",
+ "eyebrow": "조선·해운 사슬",
+ "summary": "독일 최대 컨테이너 해운사로 세계 5위권이다. 머스크와 해운 동맹(제미니)을 맺었다.",
+ "role": "독일 컨테이너 해운",
+ "info": "독일 함부르크 · 1970년 합병",
+ "chain": {
+  "groups": [
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "HD현대중공업",
+      "id": "hhi",
+      "item": "컨테이너선 건조",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "HMM",
+      "id": "hmm",
+      "item": "컨테이너 해운",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "머스크",
+      "id": "maersk",
+      "item": "컨테이너 해운",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "에버그린",
+      "id": "evergreen",
+      "item": "컨테이너 해운",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "코스코해운",
+      "id": "coscoship",
+      "item": "컨테이너 해운",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "ZIM",
+      "id": "zim",
+      "item": "컨테이너 해운",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 5
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-hlag"
+  }
+ ],
+ "business": [
+  "컨테이너 운송",
+  "터미널·인프라"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

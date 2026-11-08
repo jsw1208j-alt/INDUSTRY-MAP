@@ -1,0 +1,90 @@
+{
+ "v": 2,
+ "id": "kubota",
+ "name": "쿠보타",
+ "country": "JP",
+ "codes": [
+  {
+   "code": "6326",
+   "label": "종목코드"
+  }
+ ],
+ "market": "일본 상장",
+ "eyebrow": "기계·철도·농기계 사슬",
+ "summary": "일본 최대 농기계 회사. 소형 트랙터·소형 건설기계와 엔진을 만든다. 미국 소형 트랙터 시장에서 대동·TYM과 경쟁한다.",
+ "role": "농기계·소형 엔진",
+ "info": "일본 오사카 · 1890년 설립",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "미국 농가",
+      "id": "usfarm",
+      "item": "소형 트랙터",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "디어",
+      "id": "deere",
+      "item": "농기계",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "대동",
+      "id": "daedong",
+      "item": "농기계",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "TYM",
+      "id": "tym",
+      "item": "농기계",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "CNH인더스트리얼",
+      "id": "cnh",
+      "item": "농기계",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 4
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-kubota"
+  }
+ ],
+ "business": [
+  "농기계·엔진",
+  "소형 건설기계",
+  "수처리"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

@@ -1,0 +1,57 @@
+{
+ "v": 2,
+ "id": "khi",
+ "name": "가와사키중공업",
+ "country": "JP",
+ "codes": [
+  {
+   "code": "7012",
+   "label": "종목코드"
+  }
+ ],
+ "market": "일본 상장",
+ "eyebrow": "항공·우주 · 로봇 사슬",
+ "summary": "산업용 로봇, 항공기 부품, 수소 운반선, 모터사이클을 하는 일본 중공업 회사다. 보잉 787 동체 일부를 만든다.",
+ "role": "로봇·항공·조선",
+ "info": "일본 고베 · 1896년 설립",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "보잉",
+      "id": "boeing",
+      "item": "787 동체 부품",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-khi"
+  }
+ ],
+ "business": [
+  "항공·방산",
+  "정밀기계·로봇",
+  "에너지·선박",
+  "모터사이클"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

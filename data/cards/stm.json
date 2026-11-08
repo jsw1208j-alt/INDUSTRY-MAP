@@ -1,0 +1,488 @@
+{
+ "v": 2,
+ "id": "stm",
+ "name": "ST마이크로",
+ "country": "CH",
+ "codes": [
+  {
+   "code": "STM",
+   "label": "종목코드"
+  }
+ ],
+ "market": "스위스 상장",
+ "eyebrow": "반도체 장비·소재 사슬",
+ "summary": "유럽 최대 반도체 회사. 차량용 MCU, SiC 전력반도체, 센서를 판다. 테슬라에 SiC 전력반도체를 대 온 대표 공급사다.",
+ "role": "차량·산업 칩",
+ "info": "스위스 제네바 · 프랑스·이탈리아 정부가 대주주",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "테슬라",
+      "id": "tsla",
+      "item": "SiC 전력반도체",
+      "note": "",
+      "ev": "일반"
+     },
+     {
+      "name": "애플",
+      "id": "aapl",
+      "item": "센서·칩",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 2
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "DB하이텍",
+      "id": "dbhitek",
+      "item": "아날로그·전력 칩",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "인피니언",
+      "id": "infineon",
+      "item": "아날로그·전력 칩",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "텍사스인스트루먼트",
+      "id": "txn",
+      "item": "아날로그·전력 칩",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "온세미",
+      "id": "onsemi",
+      "item": "아날로그·전력 칩",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "NXP",
+      "id": "nxp",
+      "item": "아날로그·전력 칩",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "르네사스",
+      "id": "renesas",
+      "item": "아날로그·전력 칩",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "아날로그디바이스",
+      "id": "adi",
+      "item": "아날로그·전력 칩",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "마이크로칩",
+      "id": "mchp",
+      "item": "아날로그·전력 칩",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 8
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "sec",
+   "title": "SEC EDGAR 공시·XBRL 재무 (자동 수집)",
+   "publisher": "미국 증권거래위원회",
+   "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=STM"
+  },
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-stm"
+  }
+ ],
+ "business": [
+  "자동차·전력: SiC·MCU",
+  "산업: 아날로그·센서",
+  "개인기기: 애플 등 센서·칩"
+ ],
+ "annual_margin": {
+  "rows": [
+   {
+    "y": "2016",
+    "m": 3.26
+   },
+   {
+    "y": "2017",
+    "m": 12.04
+   },
+   {
+    "y": "2018",
+    "m": 14.49
+   },
+   {
+    "y": "2019",
+    "m": 12.59
+   },
+   {
+    "y": "2020",
+    "m": 12.95
+   },
+   {
+    "y": "2021",
+    "m": 18.96
+   },
+   {
+    "y": "2022",
+    "m": 27.52
+   },
+   {
+    "y": "2023",
+    "m": 26.67
+   },
+   {
+    "y": "2024",
+    "m": 12.63
+   },
+   {
+    "y": "2025",
+    "m": 1.48
+   }
+  ],
+  "src": [
+   "sec"
+  ]
+ },
+ "finance": {
+  "tiles": [
+   {
+    "label": "자산총계",
+    "value": "248.0억 달러"
+   },
+   {
+    "label": "자본총계",
+    "value": "178.3억 달러"
+   },
+   {
+    "label": "부채비율",
+    "value": "37%",
+    "sub": "부채 ÷ 자본"
+   },
+   {
+    "label": "유동비율",
+    "value": "336%",
+    "sub": "유동자산 ÷ 유동부채"
+   },
+   {
+    "label": "현금및현금성자산",
+    "value": "28.4억 달러"
+   }
+  ],
+  "note": "2025.12.31 기준 SEC 공시 (연결).",
+  "src": [
+   "sec"
+  ],
+  "table": {
+   "head": [
+    "현금흐름",
+    "2025년 회계연도"
+   ],
+   "rows": [
+    [
+     "영업활동 현금흐름",
+     "21.5억 달러"
+    ]
+   ]
+  }
+ },
+ "returns": {
+  "dividends": {
+   "head": [
+    "연도",
+    "보통주 주당 배당"
+   ],
+   "rows": [
+    [
+     "2025",
+     "0.36달러"
+    ],
+    [
+     "2024",
+     "0.36달러"
+    ],
+    [
+     "2023",
+     "0.24달러"
+    ]
+   ]
+  },
+  "src": [
+   "sec"
+  ]
+ },
+ "stock": {
+  "rows": [
+   [
+    "발행주식 수 (2025.12.31)",
+    "888,768,152주"
+   ]
+  ],
+  "src": [
+   "sec"
+  ]
+ },
+ "filings": {
+  "items": [
+   {
+    "date": "2026.11.04",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/932787/000093278726000094/stm-6k_q3x2026.htm",
+    "key": false
+   },
+   {
+    "date": "2026.11.02",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/932787/000093278726000091/c3421c-nov22026xdisclosure.htm",
+    "key": false
+   },
+   {
+    "date": "2026.10.29",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/932787/000093278726000089/c3420c-october292026xstann.htm",
+    "key": false
+   },
+   {
+    "date": "2026.10.29",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/932787/000093278726000086/c3419c-q326earningspressre.htm",
+    "key": false
+   },
+   {
+    "date": "2026.10.26",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/932787/000093278726000083/c3418c-october262026xdiscl.htm",
+    "key": false
+   },
+   {
+    "date": "2026.10.19",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/932787/000093278726000081/c3417c-october192026xdiscl.htm",
+    "key": false
+   },
+   {
+    "date": "2026.10.13",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/932787/000093278726000078/c3416c-october132026xsttop.htm",
+    "key": false
+   },
+   {
+    "date": "2026.10.13",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/932787/000093278726000076/c3415c-october122026xdiscl.htm",
+    "key": false
+   },
+   {
+    "date": "2026.10.05",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/932787/000093278726000074/c3414c-oct52026xdisclosure.htm",
+    "key": false
+   },
+   {
+    "date": "2026.08.31",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/932787/000093278726000072/c3412c-august312026xdisclo.htm",
+    "key": false
+   }
+  ],
+  "note": "최근 90일 공시(임원 지분 신고처럼 매일 반복되는 공시는 뺌). '주요'는 실적·계약·배당·자사주·증자 같은 공시. 눌러서 원문을 본다."
+ },
+ "risks": [
+  {
+   "text": "연간 영업이익률은 2016~2025년 사이 가장 낮은 해 1.5%(2025), 가장 높은 해 27.5%(2022)였다.",
+   "ev": "계산",
+   "src": "sec"
+  }
+ ],
+ "risks_title": "숫자로 본 점검 항목",
+ "risks_lead": "공시 숫자에서 자동으로 계산한 사실이다. 좋고 나쁨을 판단하지 않는다.",
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": true,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
+ "_fin": {
+  "src": "sec",
+  "cur": "USD",
+  "fs_word": "연결",
+  "quarters": [],
+  "annual": [
+   {
+    "y": "2016",
+    "m": 3.26
+   },
+   {
+    "y": "2017",
+    "m": 12.04
+   },
+   {
+    "y": "2018",
+    "m": 14.49
+   },
+   {
+    "y": "2019",
+    "m": 12.59
+   },
+   {
+    "y": "2020",
+    "m": 12.95
+   },
+   {
+    "y": "2021",
+    "m": 18.96
+   },
+   {
+    "y": "2022",
+    "m": 27.52
+   },
+   {
+    "y": "2023",
+    "m": 26.67
+   },
+   {
+    "y": "2024",
+    "m": 12.63
+   },
+   {
+    "y": "2025",
+    "m": 1.48
+   }
+  ],
+  "filings": [
+   {
+    "date": "2026.11.04",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/932787/000093278726000094/stm-6k_q3x2026.htm",
+    "key": false
+   },
+   {
+    "date": "2026.11.02",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/932787/000093278726000091/c3421c-nov22026xdisclosure.htm",
+    "key": false
+   },
+   {
+    "date": "2026.10.29",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/932787/000093278726000089/c3420c-october292026xstann.htm",
+    "key": false
+   },
+   {
+    "date": "2026.10.29",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/932787/000093278726000086/c3419c-q326earningspressre.htm",
+    "key": false
+   },
+   {
+    "date": "2026.10.26",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/932787/000093278726000083/c3418c-october262026xdiscl.htm",
+    "key": false
+   },
+   {
+    "date": "2026.10.19",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/932787/000093278726000081/c3417c-october192026xdiscl.htm",
+    "key": false
+   },
+   {
+    "date": "2026.10.13",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/932787/000093278726000078/c3416c-october132026xsttop.htm",
+    "key": false
+   },
+   {
+    "date": "2026.10.13",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/932787/000093278726000076/c3415c-october122026xdiscl.htm",
+    "key": false
+   },
+   {
+    "date": "2026.10.05",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/932787/000093278726000074/c3414c-oct52026xdisclosure.htm",
+    "key": false
+   },
+   {
+    "date": "2026.08.31",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/932787/000093278726000072/c3412c-august312026xdisclo.htm",
+    "key": false
+   },
+   {
+    "date": "2026.08.25",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/932787/000094787126000828/ss6743381_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.08.19",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/932787/000094787126000820/ss6727672_6k.htm",
+    "key": false
+   }
+  ],
+  "bs": {
+   "assets": 24800.0,
+   "liab": 6575.0,
+   "equity": 17828.0,
+   "cur_assets": 11271.0,
+   "cur_liab": 3351.0,
+   "cash": 2837.0
+  },
+  "period_name": "2025.12.31 기준 SEC 공시",
+  "cf": {
+   "cfo": 2152.0,
+   "capex": null,
+   "label": "2025년 회계연도"
+  },
+  "div": {
+   "years": [
+    2025,
+    2024,
+    2023
+   ],
+   "unit": "달러",
+   "rows": {
+    "보통주": [
+     0.36,
+     0.36,
+     0.24
+    ]
+   }
+  },
+  "stock_rows": [
+   [
+    "발행주식 수 (2025.12.31)",
+    "888,768,152주"
+   ]
+  ],
+  "sec_name": "STMicroelectronics N.V."
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "v": 2,
+ "id": "itx",
+ "name": "인디텍스",
+ "country": "ES",
+ "codes": [
+  {
+   "code": "ITX",
+   "label": "종목코드"
+  }
+ ],
+ "market": "스페인 상장",
+ "eyebrow": "패션·의류 OEM 사슬",
+ "summary": "자라를 가진 세계 최대 의류 회사다. 빠른 상품 회전 방식(SPA)의 대표 주자다.",
+ "role": "자라",
+ "info": "스페인 아르테이호 · 1985년 설립",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "해외 소매점",
+      "id": "globalretail",
+      "item": "의류",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "패스트리테일링",
+      "id": "fastretail",
+      "item": "SPA 의류",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "H&M",
+      "id": "hm",
+      "item": "SPA 의류",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 2
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-itx"
+  }
+ ],
+ "business": [
+  "자라",
+  "마시모두띠·풀앤베어 등"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

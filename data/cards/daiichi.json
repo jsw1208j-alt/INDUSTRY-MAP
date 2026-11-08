@@ -1,0 +1,117 @@
+{
+ "v": 2,
+ "id": "daiichi",
+ "name": "다이이찌산쿄",
+ "country": "JP",
+ "codes": [
+  {
+   "code": "4568",
+   "label": "종목코드"
+  }
+ ],
+ "market": "일본 상장",
+ "eyebrow": "제약·바이오 사슬",
+ "summary": "항체약물접합체(ADC) 항암제 엔허투를 만든 일본 제약사다. 아스트라제네카·머크와 ADC를 공동 개발한다.",
+ "role": "ADC 항암",
+ "info": "일본 도쿄 · 2005년 합병",
+ "chain": {
+  "groups": [
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "아스트라제네카",
+      "id": "azn",
+      "item": "엔허투 공동 개발",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "유한양행",
+      "id": "yuhan",
+      "item": "신약",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "한미약품",
+      "id": "hanmipharm",
+      "item": "신약",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "SK바이오팜",
+      "id": "skbp",
+      "item": "신약",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "HLB",
+      "id": "hlb",
+      "item": "신약",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "에이비엘바이오",
+      "id": "abl",
+      "item": "신약",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "리가켐바이오",
+      "id": "ligachem",
+      "item": "신약",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "머크(MSD)",
+      "id": "mrk",
+      "item": "신약",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "일라이릴리",
+      "id": "lly",
+      "item": "신약",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 23
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-daiichi"
+  }
+ ],
+ "business": [
+  "ADC 항암제: 엔허투",
+  "기타 의약품"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

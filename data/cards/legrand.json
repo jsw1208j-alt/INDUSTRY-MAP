@@ -1,0 +1,56 @@
+{
+ "v": 2,
+ "id": "legrand",
+ "name": "르그랑",
+ "country": "FR",
+ "codes": [
+  {
+   "code": "LR",
+   "label": "종목코드"
+  }
+ ],
+ "market": "프랑스 상장",
+ "eyebrow": "데이터센터 전력 사슬",
+ "summary": "콘센트·스위치 같은 배선기구 세계 1위. 데이터센터 랙·전력 분배 장치로 넓혔다. 데이터센터 매출 비중이 빠르게 커졌다.",
+ "role": "배선기구·데이터센터 랙",
+ "info": "프랑스 리모주 · 1865년 설립",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "하이퍼스케일러",
+      "id": "hyperscalers",
+      "item": "랙·전력 분배 장치",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-legrand"
+  }
+ ],
+ "business": [
+  "건물 배선기구",
+  "데이터센터: 랙·PDU·냉각",
+  "에너지 관리"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

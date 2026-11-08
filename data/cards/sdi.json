@@ -54,6 +54,13 @@
     "title": "사는 곳 (공급사)",
     "rows": [
      {
+      "name": "이수스페셜티케미컬",
+      "id": "isuspc",
+      "item": "전고체용 황화리튬",
+      "note": "",
+      "ev": "보도"
+     },
+     {
       "name": "에코프로비엠",
       "id": "ecoprobm",
       "item": "하이니켈 양극재",
@@ -66,9 +73,37 @@
       "item": "전지박",
       "note": "",
       "ev": "일반"
+     },
+     {
+      "name": "코스모신소재",
+      "id": "cosmoam",
+      "item": "양극재",
+      "note": "",
+      "ev": "일반"
+     },
+     {
+      "name": "더블유씨피",
+      "id": "wcp",
+      "item": "분리막",
+      "note": "",
+      "ev": "일반"
+     },
+     {
+      "name": "원익피앤이",
+      "id": "wonikpne",
+      "item": "충방전 장비",
+      "note": "",
+      "ev": "일반"
+     },
+     {
+      "name": "상신이디피",
+      "id": "sangsin",
+      "item": "원통형 배터리 캔",
+      "note": "",
+      "ev": "일반"
      }
     ],
-    "total": 2
+    "total": 7
    },
    {
     "title": "지분·협력·돈",
@@ -141,9 +176,23 @@
       "item": "셀",
       "note": "",
       "ev": ""
+     },
+     {
+      "name": "EVE에너지",
+      "id": "eve",
+      "item": "셀",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "궈쉬안",
+      "id": "gotion",
+      "item": "셀",
+      "note": "",
+      "ev": ""
      }
     ],
-    "total": 5
+    "total": 7
    }
   ]
  },
@@ -477,7 +526,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-08T18:41:02+09:00"
+  "built_at": "2026-11-08T21:55:21+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {

@@ -1,0 +1,118 @@
+{
+ "v": 2,
+ "id": "formosa",
+ "name": "포모사플라스틱",
+ "country": "TW",
+ "codes": [
+  {
+   "code": "1301",
+   "label": "종목코드"
+  }
+ ],
+ "market": "대만 상장",
+ "eyebrow": "정유·화학·가스 사슬",
+ "summary": "대만 최대 석유화학 그룹의 핵심 회사. PVC·폴리에틸렌을 만든다. 대만 DRAM 업체 난야와 같은 그룹이다.",
+ "role": "대만 석유화학",
+ "info": "대만 타이베이 · 1954년 설립",
+ "chain": {
+  "groups": [
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "난야",
+      "id": "nanya",
+      "item": "같은 그룹 계열사",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "LG화학",
+      "id": "lgchem",
+      "item": "석유화학",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "롯데케미칼",
+      "id": "lotte",
+      "item": "석유화학",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "한화솔루션",
+      "id": "hsol",
+      "item": "석유화학",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "금호석유화학",
+      "id": "kumho",
+      "item": "석유화학",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "다우",
+      "id": "dow",
+      "item": "석유화학",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "시노펙",
+      "id": "sinopec",
+      "item": "석유화학",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "대한유화",
+      "id": "khc",
+      "item": "석유화학",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "효성화학",
+      "id": "hschem",
+      "item": "석유화학",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 11
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-formosa"
+  }
+ ],
+ "business": [
+  "PVC·PE",
+  "가성소다",
+  "미국 텍사스 공장"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

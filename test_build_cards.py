@@ -289,6 +289,49 @@ class TestSec(unittest.TestCase):
         self.assertIn("callout", card)                                      # 영업이익 +15.6%, 순이익 −25%
 
 
+class TestSecIdentity(unittest.TestCase):
+    """본국 티커가 우연히 다른 미국 회사 티커와 같으면 그 회사 숫자를 받지 않는다."""
+
+    def test_sec_symbol(self):
+        m = bc.read_map()
+        self.assertEqual(bc.sec_symbol(m, "nvda"), ("NVDA", True))
+        self.assertEqual(bc.sec_symbol(m, "tsmc"), ("TSM", True))          # '2330 · TSM' 의 미국 티커
+        self.assertEqual(bc.sec_symbol(m, "airliquide"), ("AI", False))    # 이름 확인 필요
+        self.assertEqual(bc.sec_symbol(m, "sec"), (None, False))
+
+    def test_same_company(self):
+        self.assertTrue(bc.same_company("ASML Holding", "ASML HOLDING NV"))
+        self.assertTrue(bc.same_company("Taiwan Semiconductor Manufacturing", "TAIWAN SEMICONDUCTOR MANUFACTURING CO LTD"))
+        self.assertFalse(bc.same_company("Air Liquide", "C3.ai, Inc."))
+        self.assertFalse(bc.same_company("L'Oréal", "OR Royalties Inc."))
+        self.assertFalse(bc.same_company("Siemens Energy", "ENERGIZER HOLDINGS, INC."))
+        self.assertFalse(bc.same_company("ASM International", "AVINO SILVER & GOLD MINES LTD"))
+        self.assertFalse(bc.same_company("Merck KGaA", "Merck & Co., Inc."))           # 같은 'Merck' 라도 다른 회사
+        self.assertTrue(bc.same_company("On Holding", "On Holding AG"))                # 짧은 이름
+        self.assertTrue(bc.same_company("Novo Nordisk", "NOVO NORDISK A S"))
+
+    def test_foreign_collision_not_fetched(self):
+        def opener(url):
+            if url.endswith("company_tickers.json"):
+                return json.dumps({"0": {"cik_str": 1045810, "ticker": "AI", "title": "C3.ai, Inc."}}).encode()
+            return fake_sec_open(url)
+        m = bc.read_map()
+        res = bc.build(only={"airliquide"}, dry_run=True, today=TODAY, log=lambda *_: None, m=m,
+                       sec_client=bc.Sec(pause=0, opener=opener))
+        card = res["airliquide"][0]
+        self.assertFalse(card["generated"]["auto"])
+        self.assertNotIn("quarters", card)
+
+    def test_stale_sec_numbers_dropped(self):
+        m = bc.read_map()
+        self.assertFalse(bc.sec_fin_ok(m, "airliquide", {"src": "sec"}))
+        self.assertTrue(bc.sec_fin_ok(m, "asml", {"src": "sec", "sec_name": "ASML HOLDING NV"}))
+        self.assertTrue(bc.sec_fin_ok(m, "nvda", {"src": "sec"}))
+        self.assertTrue(bc.sec_fin_ok(m, "sec", {"src": "dart"}))
+        self.assertTrue(bc.prev_fin_ok(m, "sec", {"src": "dart"}))
+        self.assertFalse(bc.prev_fin_ok(m, "sksiltron", {"src": "dart"}))   # 종목코드 없는(비상장) 회사
+
+
 class TestHelpers(unittest.TestCase):
     def test_fmt_money(self):
         self.assertEqual(bc.fmt_money(1953000, "KRW"), "195.3조")

@@ -1,0 +1,28 @@
+name: 종목코드 검사
+
+# 손으로만 돌린다(Actions → 종목코드 검사 → Run workflow).
+# 지도의 한국 종목코드를 DART 회사 목록과, 해외 티커를 SEC 등록 이름과 맞춰 보고 결과를 내려받을 파일로 남긴다.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 검사
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python -u tools/audit_codes.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: audit-result
+          path: audit/result.json

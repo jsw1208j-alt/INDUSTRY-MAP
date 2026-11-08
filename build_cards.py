@@ -25,6 +25,7 @@ import re
 import sys
 import threading
 import time
+import unicodedata
 from concurrent.futures import ThreadPoolExecutor
 import urllib.error
 import urllib.parse
@@ -124,8 +125,8 @@ def _grab(src, name):
 
 def read_map(path=ROOT / "map.html"):
     src = path.read_text(encoding="utf-8")
-    m = {k: _grab(src, k) for k in ("C", "E", "ETAG", "PEERS", "CHAINS", "KOSDAQ", "DESC")}
-    for k, empty in (("E", []), ("ETAG", {}), ("PEERS", []), ("CHAINS", []), ("KOSDAQ", []), ("DESC", {})):
+    m = {k: _grab(src, k) for k in ("C", "E", "ETAG", "PEERS", "CHAINS", "KOSDAQ", "DESC", "PROF")}
+    for k, empty in (("E", []), ("ETAG", {}), ("PEERS", []), ("CHAINS", []), ("KOSDAQ", []), ("DESC", {}), ("PROF", {})):
         if m[k] is None:
             m[k] = empty
     cm = re.search(r"var\s+COUNTRY\s*=\s*\{([^}]*)\}", src)
@@ -138,11 +139,14 @@ def companies(m):
     return [k for k, v in m["C"].items() if v[1] != "—"]
 
 
+KR_CODE = r"\d{6}|\d{4}[0-9A-Z]\d"   # 2024년부터 새로 상장한 회사는 '0126Z0'처럼 영문이 섞인다
+
+
 def stock_code(m, cid):
     if m["C"][cid][2] != "KR":
         return None
     code = str(m["C"][cid][1]).split("·")[0].strip()
-    return code if re.fullmatch(r"\d{6}", code) else None
+    return code if re.fullmatch(KR_CODE, code) else None
 
 
 def ticker(m, cid):
@@ -159,6 +163,69 @@ def listed_kr(m):
 
 def listed_us(m):
     return [k for k in companies(m) if m["C"][k][2] == "US" and ticker(m, k)]
+
+
+def sec_symbol(m, cid):
+    """SEC 에서 찾을 티커와, 이름 확인 없이 믿어도 되는지.
+    미국 회사: 티커 그대로(믿음). 해외 회사: 코드에 '2330 · TSM'처럼 미국 티커를 따로 적었으면 그 티커(믿음),
+    아니면 본국 티커(같은 글자의 다른 미국 회사일 수 있어 SEC 회사 이름이 영문명과 맞을 때만 쓴다)."""
+    c = m["C"][cid]
+    if c[2] == "KR":
+        return None, False
+    if c[2] == "US":
+        return ticker(m, cid), True
+    for part in [p.strip() for p in str(c[1]).split("·")][1:]:
+        if re.fullmatch(r"[A-Z][A-Z.\-]{0,5}", part):
+            return part, True
+    return ticker(m, cid), False
+
+
+_NAME_STOP = {"inc", "corp", "corporation", "co", "ltd", "limited", "plc", "group", "holdings", "holding", "the",
+              "company", "technologies", "technology", "international", "industries", "industrial", "energy", "systems",
+              "class", "global", "and", "nv", "ag", "se", "sa", "spa", "asa", "oyj"}
+
+
+def _name_tokens(s, keep_stop=False):
+    s = unicodedata.normalize("NFKD", str(s or "")).encode("ascii", "ignore").decode().lower()
+    s = re.sub(r"['’`]", "", s)
+    words = [t for t in re.split(r"[^a-z0-9]+", s) if t]
+    if keep_stop:
+        return {t for t in words if len(t) >= 2}
+    return {t for t in words if len(t) >= 3 and t not in _NAME_STOP}
+
+
+def same_company(eng, title):
+    """지도 영문명과 SEC 등록 이름이 같은 회사를 가리키는지.
+    영문명의 핵심 단어가 모두 SEC 이름에 들어 있어야 한다('Merck KGaA' ≠ 'Merck & Co').
+    핵심 단어가 하나도 안 남는 짧은 이름('On Holding')은 흔한 단어까지 넣어 비교한다."""
+    want = _name_tokens(eng)
+    have = _name_tokens(title)
+    if not want:
+        want, have = _name_tokens(eng, True), _name_tokens(title, True)
+    return bool(want) and want <= have
+
+
+def eng_name(m, cid):
+    return ((m.get("PROF") or {}).get(cid) or [""])[0] or m["C"][cid][0]
+
+
+def prev_fin_ok(m, cid, fin):
+    """지난번 숫자를 계속 써도 되는지. 상장폐지돼 종목코드가 없어진 한국 회사, 다른 미국 회사로 잘못 받은 숫자는 버린다."""
+    if not fin:
+        return True
+    if fin.get("src") == "dart":
+        return bool(stock_code(m, cid))
+    return sec_fin_ok(m, cid, fin)
+
+
+def sec_fin_ok(m, cid, fin):
+    """지난번에 받아 둔 SEC 숫자를 계속 써도 되는지. 이름 확인이 필요한 해외 회사는 확인된 이름이 있어야 한다."""
+    if not fin or fin.get("src") != "sec":
+        return True
+    t, trusted = sec_symbol(m, cid)
+    if not t:
+        return False
+    return trusted or same_company(eng_name(m, cid), fin.get("sec_name", ""))
 
 
 def market_info(m, cid):
@@ -346,6 +413,7 @@ class Sec:
 
     def tickers(self):
         d = self.json(SEC_TICKERS) or {}
+        self.titles = {v["ticker"].upper(): v.get("title", "") for v in d.values()}
         return {v["ticker"].upper(): int(v["cik_str"]) for v in d.values()}
 
     def facts(self, cik):
@@ -362,7 +430,7 @@ def parse_corp_codes(xml_bytes):
     for el in ET.fromstring(xml_bytes).iter("list"):
         sc = (el.findtext("stock_code") or "").strip()
         cc = (el.findtext("corp_code") or "").strip()
-        if re.fullmatch(r"\d{6}", sc) and cc:
+        if re.fullmatch(KR_CODE, sc) and cc:
             out[sc] = cc
     return out
 
@@ -892,15 +960,26 @@ def collect_sec(s, m, ids, today, log=print, deadline=None):
         return {}
     log("SEC 티커 목록 받음 (%.0f초)" % (time.monotonic() - t0))
 
+    titles = getattr(s, "titles", {}) or {}
+
     def work(cid):
-        t = ticker(m, cid)
-        cik = tick.get(t) or tick.get(t.replace(".", "-"))
+        t, trusted = sec_symbol(m, cid)
+        if not t:
+            return None
+        key = t if t in tick else t.replace(".", "-")
+        cik = tick.get(key)
         if not cik:
+            return None
+        title = titles.get(key, "")
+        if not trusted and not same_company(eng_name(m, cid), title):
+            log("  SEC %s: 티커 %s 는 다른 회사(%s) — 건너뜀" % (cid, t, title or "?"))
             return None
         ex = extract_sec(s.facts(cik))
         if not ex:
             return None
-        return normalize_sec(ex, s.subs(cik), cik, today)
+        fin = normalize_sec(ex, s.subs(cik), cik, today)
+        fin["sec_name"] = title
+        return fin
 
     out = run_parallel(ids, work, deadline, log, "SEC")
     log("SEC 호출 %d회, 숫자 채운 회사 %d곳 (%.0f초)" % (s.calls, len(out), time.monotonic() - t0))
@@ -1227,7 +1306,7 @@ def build(only=None, dry_run=False, online=True, today=None, log=print, m=None, 
         # 시간 예산(분): 미국을 먼저 받고(빠름), 남은 시간으로 한국을 받는다. 다 못 받으면 지난번 숫자를 쓴다.
         budget = float(os.environ.get("CARDS_BUDGET_MIN", "28")) * 60
         start = time.monotonic()
-        us = [t for t in targets if m["C"][t][2] != "KR" and ticker(m, t)]
+        us = [t for t in targets if sec_symbol(m, t)[0]]
         if us:
             s = sec_client or Sec(os.environ.get("SEC_USER_AGENT", "").strip() or None)
             fins.update(collect_sec(s, m, us, today, log, deadline=start + budget * 0.35))
@@ -1248,6 +1327,8 @@ def build(only=None, dry_run=False, online=True, today=None, log=print, m=None, 
         fin = fins.get(cid)
         if fin is None and prev:
             fin = prev.get("_fin")          # 이번에 못 받았으면 지난번 숫자를 그대로 쓴다
+            if not prev_fin_ok(m, cid, fin):  # 상장폐지됐거나 다른 미국 회사 숫자였으면 버린다
+                fin = None
         card = finalize(merge(auto_card(m, cid, fin, today), manual), manual, fin is not None, today)
         if fin:
             card["_fin"] = fin

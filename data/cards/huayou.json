@@ -1,0 +1,76 @@
+{
+ "v": 2,
+ "id": "huayou",
+ "name": "화유코발트",
+ "country": "CN",
+ "codes": [
+  {
+   "code": "603799",
+   "label": "종목코드"
+  }
+ ],
+ "market": "중국 상장",
+ "eyebrow": "핵심광물·희토류 · 배터리·ESS 사슬",
+ "summary": "코발트·니켈 정제와 양극재 전구체를 만든다. 인도네시아 니켈 제련소가 크다. LG화학·포스코퓨처엠과 합작 공장이 있다.",
+ "role": "니켈·코발트 전구체",
+ "info": "중국 저장성 · 2002년 설립",
+ "chain": {
+  "groups": [
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "CMOC",
+      "id": "cmoc",
+      "item": "코발트 원료",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "LG화학",
+      "id": "lgchem",
+      "item": "전구체 합작",
+      "note": "",
+      "ev": "일반"
+     },
+     {
+      "name": "포스코퓨처엠",
+      "id": "poscofm",
+      "item": "전구체 합작",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 2
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-huayou"
+  }
+ ],
+ "business": [
+  "코발트·니켈 정제",
+  "전구체·양극재",
+  "인도네시아 니켈"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

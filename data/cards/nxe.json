@@ -1,0 +1,184 @@
+{
+ "v": 2,
+ "id": "nxe",
+ "name": "넥스젠",
+ "country": "CA",
+ "codes": [
+  {
+   "code": "NXE",
+   "label": "종목코드"
+  }
+ ],
+ "market": "캐나다 상장",
+ "eyebrow": "원전·SMR 사슬",
+ "summary": "캐나다 아서배스카 분지의 대형 우라늄 광산(루크)을 개발하는 회사다. 광산이 가동되면 세계 최대급 우라늄 광산이 된다.",
+ "role": "우라늄 개발",
+ "info": "캐나다 밴쿠버 · 2011년 설립",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "미국 유틸리티",
+      "id": "usutil",
+      "item": "우라늄(생산 예정)",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "sec",
+   "title": "SEC EDGAR 공시·XBRL 재무 (자동 수집)",
+   "publisher": "미국 증권거래위원회",
+   "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=NXE"
+  },
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-nxe"
+  }
+ ],
+ "business": [
+  "우라늄 광산 개발: 루크 프로젝트"
+ ],
+ "finance": {
+  "tiles": [
+   {
+    "label": "자산총계",
+    "value": "2,473백만 CAD"
+   },
+   {
+    "label": "자본총계",
+    "value": "1,832백만 CAD"
+   },
+   {
+    "label": "부채비율",
+    "value": "35%",
+    "sub": "부채 ÷ 자본"
+   },
+   {
+    "label": "유동비율",
+    "value": "182%",
+    "sub": "유동자산 ÷ 유동부채"
+   }
+  ],
+  "note": "2025.12.31 기준 SEC 공시 (연결).",
+  "src": [
+   "sec"
+  ],
+  "table": {
+   "head": [
+    "현금흐름",
+    "2025년 회계연도"
+   ],
+   "rows": [
+    [
+     "영업활동 현금흐름",
+     "−48백만 CAD"
+    ],
+    [
+     "유형자산 취득",
+     "0백만 CAD"
+    ]
+   ]
+  }
+ },
+ "stock": {
+  "rows": [
+   [
+    "발행주식 수 (2025.12.31)",
+    "659,960,072주"
+   ]
+  ],
+  "src": [
+   "sec"
+  ]
+ },
+ "filings": {
+  "items": [
+   {
+    "date": "2026.11.05",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1698535/000106299326005762/form6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.08.28",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1698535/000106299326004684/form6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.08.25",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1698535/000106299326004583/form6k.htm",
+    "key": false
+   }
+  ],
+  "note": "최근 90일 공시(임원 지분 신고처럼 매일 반복되는 공시는 뺌). '주요'는 실적·계약·배당·자사주·증자 같은 공시. 눌러서 원문을 본다."
+ },
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": true,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
+ "_fin": {
+  "src": "sec",
+  "cur": "CAD",
+  "fs_word": "연결",
+  "quarters": [],
+  "annual": [],
+  "filings": [
+   {
+    "date": "2026.11.05",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1698535/000106299326005762/form6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.08.28",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1698535/000106299326004684/form6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.08.25",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1698535/000106299326004583/form6k.htm",
+    "key": false
+   }
+  ],
+  "bs": {
+   "assets": 2472.9,
+   "liab": 640.8,
+   "equity": 1832.1,
+   "cur_assets": 1147.6,
+   "cur_liab": 630.4,
+   "cash": null
+  },
+  "period_name": "2025.12.31 기준 SEC 공시",
+  "cf": {
+   "cfo": -47.5,
+   "capex": 0.5,
+   "label": "2025년 회계연도"
+  },
+  "stock_rows": [
+   [
+    "발행주식 수 (2025.12.31)",
+    "659,960,072주"
+   ]
+  ],
+  "sec_name": "NexGen Energy Ltd."
+ }
+}

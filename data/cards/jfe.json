@@ -1,0 +1,118 @@
+{
+ "v": 2,
+ "id": "jfe",
+ "name": "JFE홀딩스",
+ "country": "JP",
+ "codes": [
+  {
+   "code": "5411",
+   "label": "종목코드"
+  }
+ ],
+ "market": "일본 상장",
+ "eyebrow": "철강·비철·건설기계 사슬",
+ "summary": "일본 2위 철강 회사. 엔지니어링·상사 사업도 한다. 인도 JSW와 합작을 늘리고 있다.",
+ "role": "일본 2위 철강",
+ "info": "일본 도쿄 · 2002년 가와사키제철·NKK 통합",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "토요타",
+      "id": "toyota",
+      "item": "자동차 강판",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "포스코홀딩스",
+      "id": "posco",
+      "item": "철강",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "현대제철",
+      "id": "hsteel",
+      "item": "철강",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "동국제강",
+      "id": "dongkuk",
+      "item": "철강",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "뉴코어",
+      "id": "nucor",
+      "item": "철강",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "일본제철",
+      "id": "nippon",
+      "item": "철강",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "바오산강철",
+      "id": "baosteel",
+      "item": "철강",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "KG스틸",
+      "id": "kgsteel",
+      "item": "철강",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "동국씨엠",
+      "id": "dkcm",
+      "item": "철강",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 12
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-jfe"
+  }
+ ],
+ "business": [
+  "철강",
+  "엔지니어링",
+  "상사"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

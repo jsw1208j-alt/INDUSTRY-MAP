@@ -1,0 +1,327 @@
+{
+ "v": 2,
+ "id": "nio",
+ "name": "니오",
+ "country": "CN",
+ "codes": [
+  {
+   "code": "NIO",
+   "label": "종목코드"
+  }
+ ],
+ "market": "중국 상장",
+ "eyebrow": "자동차 사슬",
+ "summary": "배터리 교체소를 갖춘 중국 프리미엄 전기차 회사다. 적자가 길고 증자로 자금을 마련해 왔다.",
+ "role": "중국 프리미엄 전기차",
+ "info": "중국 상하이 · 2014년 설립",
+ "chain": {
+  "groups": [
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "CATL",
+      "id": "catl",
+      "item": "배터리 셀",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "리오토",
+      "id": "li",
+      "item": "중국 전기차",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "샤오펑",
+      "id": "xpev",
+      "item": "중국 전기차",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 2
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "sec",
+   "title": "SEC EDGAR 공시·XBRL 재무 (자동 수집)",
+   "publisher": "미국 증권거래위원회",
+   "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=NIO"
+  },
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-nio"
+  }
+ ],
+ "business": [
+  "전기차: 니오·온보·파이어플라이",
+  "배터리 교체"
+ ],
+ "annual_margin": {
+  "rows": [
+   {
+    "y": "2018",
+    "m": -193.81
+   },
+   {
+    "y": "2019",
+    "m": -141.59
+   },
+   {
+    "y": "2020",
+    "m": -28.34
+   },
+   {
+    "y": "2021",
+    "m": -12.44
+   },
+   {
+    "y": "2022",
+    "m": -31.75
+   },
+   {
+    "y": "2023",
+    "m": -40.73
+   },
+   {
+    "y": "2024",
+    "m": -33.28
+   },
+   {
+    "y": "2025",
+    "m": -16.05
+   }
+  ],
+  "src": [
+   "sec"
+  ]
+ },
+ "finance": {
+  "tiles": [
+   {
+    "label": "자산총계",
+    "value": "177.9억 달러"
+   },
+   {
+    "label": "자본총계",
+    "value": "5.9억 달러"
+   },
+   {
+    "label": "부채비율",
+    "value": "2686%",
+    "sub": "부채 ÷ 자본"
+   },
+   {
+    "label": "유동비율",
+    "value": "98%",
+    "sub": "유동자산 ÷ 유동부채"
+   },
+   {
+    "label": "현금및현금성자산",
+    "value": "16.1억 달러"
+   }
+  ],
+  "note": "2025.12.31 기준 SEC 공시 (연결).",
+  "src": [
+   "sec"
+  ],
+  "table": {
+   "head": [
+    "현금흐름",
+    "2025년 회계연도"
+   ],
+   "rows": [
+    [
+     "영업활동 현금흐름",
+     "4.3억 달러"
+    ]
+   ]
+  }
+ },
+ "filings": {
+  "items": [
+   {
+    "date": "2026.11.02",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1736541/000110465926120841/tm2628721d1_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.10.02",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1736541/000110465926112996/tm2626774d1_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.09.28",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1736541/000110465926111125/tm2626448d1_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.09.01",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1736541/000110465926104116/tm2624535d2_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.09.01",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1736541/000110465926104110/tm2624535d3_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.09.01",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1736541/000110465926104027/tm2624535d1_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.08.20",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1736541/000110465926098991/tm2623685d1_6k.htm",
+    "key": false
+   }
+  ],
+  "note": "최근 90일 공시(임원 지분 신고처럼 매일 반복되는 공시는 뺌). '주요'는 실적·계약·배당·자사주·증자 같은 공시. 눌러서 원문을 본다."
+ },
+ "risks": [
+  {
+   "text": "연간 영업이익률은 2018~2025년 사이 가장 낮은 해 -193.8%(2018), 가장 높은 해 -12.4%(2021)였다.",
+   "ev": "계산",
+   "src": "sec"
+  },
+  {
+   "text": "부채비율(부채 ÷ 자본)이 2686%다.",
+   "ev": "계산",
+   "src": "sec"
+  },
+  {
+   "text": "유동비율이 98%로, 1년 안에 갚을 부채가 1년 안에 현금화할 자산보다 많다.",
+   "ev": "계산",
+   "src": "sec"
+  }
+ ],
+ "risks_title": "숫자로 본 점검 항목",
+ "risks_lead": "공시 숫자에서 자동으로 계산한 사실이다. 좋고 나쁨을 판단하지 않는다.",
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": true,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
+ "_fin": {
+  "src": "sec",
+  "cur": "USD",
+  "fs_word": "연결",
+  "quarters": [],
+  "annual": [
+   {
+    "y": "2018",
+    "m": -193.81
+   },
+   {
+    "y": "2019",
+    "m": -141.59
+   },
+   {
+    "y": "2020",
+    "m": -28.34
+   },
+   {
+    "y": "2021",
+    "m": -12.44
+   },
+   {
+    "y": "2022",
+    "m": -31.75
+   },
+   {
+    "y": "2023",
+    "m": -40.73
+   },
+   {
+    "y": "2024",
+    "m": -33.28
+   },
+   {
+    "y": "2025",
+    "m": -16.05
+   }
+  ],
+  "filings": [
+   {
+    "date": "2026.11.02",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1736541/000110465926120841/tm2628721d1_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.10.02",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1736541/000110465926112996/tm2626774d1_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.09.28",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1736541/000110465926111125/tm2626448d1_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.09.01",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1736541/000110465926104116/tm2624535d2_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.09.01",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1736541/000110465926104110/tm2624535d3_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.09.01",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1736541/000110465926104027/tm2624535d1_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.08.20",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1736541/000110465926098991/tm2623685d1_6k.htm",
+    "key": false
+   }
+  ],
+  "bs": {
+   "assets": 17789.1,
+   "liab": 15974.1,
+   "equity": 594.8,
+   "cur_assets": 10958.4,
+   "cur_liab": 11237.2,
+   "cash": 1612.2
+  },
+  "period_name": "2025.12.31 기준 SEC 공시",
+  "cf": {
+   "cfo": 427.9,
+   "capex": null,
+   "label": "2025년 회계연도"
+  },
+  "sec_name": "NIO Inc."
+ }
+}

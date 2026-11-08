@@ -1,0 +1,566 @@
+{
+ "v": 2,
+ "id": "daishin",
+ "name": "대신증권",
+ "country": "KR",
+ "codes": [
+  {
+   "code": "003540",
+   "label": "보통주"
+  }
+ ],
+ "market": "코스피",
+ "eyebrow": "금융·지배구조 사슬",
+ "summary": "중견 증권사. 부동산 금융과 자산운용도 한다. 부동산 금융 자회사(대신F&I)를 거느린다.",
+ "role": "증권",
+ "info": "서울 중구 · 1962년 설립",
+ "chain": {
+  "groups": [
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "한국 개인투자자",
+      "id": "retailkr",
+      "item": "주식 거래 수수료",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "미래에셋증권",
+      "id": "mirae",
+      "item": "증권",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "키움증권",
+      "id": "kiwoom",
+      "item": "증권",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "한국금융지주",
+      "id": "kih",
+      "item": "증권",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "삼성증권",
+      "id": "samsec",
+      "item": "증권",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "NH투자증권",
+      "id": "nhsec",
+      "item": "증권",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "골드만삭스",
+      "id": "gs",
+      "item": "증권",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "한화투자증권",
+      "id": "hanwhasec",
+      "item": "증권",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 7
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "dart",
+   "title": "DART 정기보고서·공시 (자동 수집)",
+   "publisher": "금융감독원 DART",
+   "url": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EB%8C%80%EC%8B%A0%EC%A6%9D%EA%B6%8C"
+  },
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-daishin"
+  }
+ ],
+ "business": [
+  "위탁매매",
+  "IB",
+  "부동산 금융",
+  "자산운용"
+ ],
+ "quarters": {
+  "cur": "KRW",
+  "rows": [
+   {
+    "p": "2Q25",
+    "rev": 13221.0,
+    "op": 1357.4,
+    "ni": 752.2,
+    "margin": 10.3
+   },
+   {
+    "p": "3Q25",
+    "rev": 8258.2,
+    "op": 736.4,
+    "ni": 400.7,
+    "margin": 8.9
+   },
+   {
+    "p": "4Q25",
+    "rev": 17912.3,
+    "op": 532.4,
+    "ni": -54.2,
+    "margin": 3.0
+   },
+   {
+    "p": "1Q26",
+    "rev": 24013.9,
+    "op": 1024.6,
+    "ni": 1454.9,
+    "margin": 4.3
+   },
+   {
+    "p": "2Q26",
+    "rev": 25504.1,
+    "op": 3599.3,
+    "ni": 2578.1,
+    "margin": 14.1
+   }
+  ],
+  "note": "연결 기준. 분기 값은 누적 값의 차이로 계산했다.",
+  "src": [
+   "dart"
+  ]
+ },
+ "highlights": {
+  "title": "2Q26 한눈에",
+  "items": [
+   {
+    "label": "매출",
+    "value": "2.6조",
+    "sub": "전분기 +6.2% · 전년 +92.9%"
+   },
+   {
+    "label": "영업이익",
+    "value": "3,599억",
+    "sub": "이익률 14.1%"
+   },
+   {
+    "label": "순이익",
+    "value": "2,578억"
+   },
+   {
+    "label": "부채비율",
+    "value": "835%",
+    "sub": "부채 ÷ 자본"
+   }
+  ],
+  "caption": "2026년 반기보고서 (연결).",
+  "src": [
+   "dart"
+  ]
+ },
+ "callout": {
+  "title": "영업이익과 순이익이 다르게 움직였다",
+  "text": "2Q26 영업이익은 전분기보다 +251.3%, 순이익은 +77.2% 바뀌었다.",
+  "note": "차이는 금융손익·지분법손익·법인세 같은 영업 밖 항목에서 생긴다. 원문 손익계산서에서 확인한다."
+ },
+ "annual_margin": {
+  "rows": [
+   {
+    "y": "2023",
+    "m": 4.19
+   },
+   {
+    "y": "2024",
+    "m": 2.04
+   },
+   {
+    "y": "2025",
+    "m": 5.95
+   }
+  ],
+  "src": [
+   "dart"
+  ]
+ },
+ "finance": {
+  "tiles": [
+   {
+    "label": "자산총계",
+    "value": "42.6조"
+   },
+   {
+    "label": "자본총계",
+    "value": "4.6조"
+   },
+   {
+    "label": "부채비율",
+    "value": "835%",
+    "sub": "부채 ÷ 자본"
+   }
+  ],
+  "note": "2026년 반기보고서 (연결).",
+  "src": [
+   "dart"
+  ],
+  "table": {
+   "head": [
+    "현금흐름",
+    "2026년 반기보고서 (연초부터 누적)"
+   ],
+   "rows": [
+    [
+     "영업활동 현금흐름",
+     "−2.8조"
+    ]
+   ]
+  }
+ },
+ "returns": {
+  "dividends": {
+   "head": [
+    "연도",
+    "보통주 주당 배당",
+    "우선주 주당 배당"
+   ],
+   "rows": [
+    [
+     "2025",
+     "1,200원",
+     "1,250원"
+    ],
+    [
+     "2024",
+     "1,200원",
+     "1,250원"
+    ],
+    [
+     "2023",
+     "1,200원",
+     "1,250원"
+    ]
+   ]
+  },
+  "src": [
+   "dart"
+  ]
+ },
+ "stock": {
+  "rows": [
+   [
+    "발행주식 수 (2026.06.30)",
+    "보통 47,666,126 · 우선 33,990,000"
+   ],
+   [
+    "자기주식 (2026.06.30)",
+    "보통 9,182,722주 · 우선 4,020,000주"
+   ]
+  ],
+  "src": [
+   "dart"
+  ]
+ },
+ "filings": {
+  "items": [
+   {
+    "date": "2026.10.28",
+    "title": "최대주주등소유주식변동신고서",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261028800579",
+    "key": true
+   },
+   {
+    "date": "2026.10.19",
+    "title": "최대주주등소유주식변동신고서",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261019800449",
+    "key": true
+   },
+   {
+    "date": "2026.10.15",
+    "title": "최대주주등소유주식변동신고서",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261015800515",
+    "key": true
+   },
+   {
+    "date": "2026.10.14",
+    "title": "계열금융회사의약관에의한금융거래-[유가증권-채권]",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261014000307",
+    "key": false
+   },
+   {
+    "date": "2026.10.14",
+    "title": "계열금융회사의약관에의한금융거래-[유가증권-수익증권]",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261014000301",
+    "key": false
+   },
+   {
+    "date": "2026.10.14",
+    "title": "계열금융회사의약관에의한금융거래-[기타유가증권]",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261014000299",
+    "key": false
+   },
+   {
+    "date": "2026.10.14",
+    "title": "계열금융회사의약관에의한금융거래-[파생금융상품]",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261014000296",
+    "key": false
+   },
+   {
+    "date": "2026.10.13",
+    "title": "최대주주등소유주식변동신고서",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261013800397",
+    "key": true
+   },
+   {
+    "date": "2026.10.08",
+    "title": "[기재정정]일괄신고서(기타파생결합사채)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261008000131",
+    "key": false
+   },
+   {
+    "date": "2026.10.08",
+    "title": "[기재정정]일괄신고서(기타파생결합증권)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261008000129",
+    "key": false
+   }
+  ],
+  "note": "최근 90일 공시(임원 지분 신고처럼 매일 반복되는 공시는 뺌). '주요'는 실적·계약·배당·자사주·증자 같은 공시. 눌러서 원문을 본다."
+ },
+ "risks": [
+  {
+   "text": "최근 5개 분기 중 1개 분기(4Q25)에 순손실을 냈다.",
+   "ev": "계산",
+   "src": "dart"
+  },
+  {
+   "text": "2Q26 매출이 1년 전 같은 분기보다 92.9% 늘었다.",
+   "ev": "계산",
+   "src": "dart"
+  },
+  {
+   "text": "부채비율(부채 ÷ 자본)이 835%다.",
+   "ev": "계산",
+   "src": "dart"
+  }
+ ],
+ "risks_title": "숫자로 본 점검 항목",
+ "risks_lead": "공시 숫자에서 자동으로 계산한 사실이다. 좋고 나쁨을 판단하지 않는다.",
+ "calendar": [
+  {
+   "date": "2026.11.14",
+   "text": "2026년 3분기보고서 제출 기한",
+   "status": "법정 기한 · 12월 결산 기준"
+  }
+ ],
+ "calendar_src": [
+  "dart"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": true,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
+ "_fin": {
+  "src": "dart",
+  "cur": "KRW",
+  "fs_word": "연결",
+  "period_name": "2026년 반기보고서",
+  "quarters": [
+   {
+    "p": "2Q25",
+    "rev": 13221.0,
+    "op": 1357.4,
+    "ni": 752.2,
+    "margin": 10.3
+   },
+   {
+    "p": "3Q25",
+    "rev": 8258.2,
+    "op": 736.4,
+    "ni": 400.7,
+    "margin": 8.9
+   },
+   {
+    "p": "4Q25",
+    "rev": 17912.3,
+    "op": 532.4,
+    "ni": -54.2,
+    "margin": 3.0
+   },
+   {
+    "p": "1Q26",
+    "rev": 24013.9,
+    "op": 1024.6,
+    "ni": 1454.9,
+    "margin": 4.3
+   },
+   {
+    "p": "2Q26",
+    "rev": 25504.1,
+    "op": 3599.3,
+    "ni": 2578.1,
+    "margin": 14.1
+   }
+  ],
+  "annual": [
+   {
+    "y": "2023",
+    "m": 4.19
+   },
+   {
+    "y": "2024",
+    "m": 2.04
+   },
+   {
+    "y": "2025",
+    "m": 5.95
+   }
+  ],
+  "bs": {
+   "assets": 425935.9,
+   "liab": 380365.7,
+   "equity": 45570.2,
+   "cur_assets": null,
+   "cur_liab": null,
+   "cash": null
+  },
+  "cf": {
+   "cfo": -28031.4,
+   "capex": null,
+   "label": "2026년 반기보고서 (연초부터 누적)"
+  },
+  "filings": [
+   {
+    "date": "2026.10.28",
+    "title": "최대주주등소유주식변동신고서",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261028800579",
+    "key": true
+   },
+   {
+    "date": "2026.10.19",
+    "title": "최대주주등소유주식변동신고서",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261019800449",
+    "key": true
+   },
+   {
+    "date": "2026.10.15",
+    "title": "최대주주등소유주식변동신고서",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261015800515",
+    "key": true
+   },
+   {
+    "date": "2026.10.14",
+    "title": "계열금융회사의약관에의한금융거래-[유가증권-채권]",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261014000307",
+    "key": false
+   },
+   {
+    "date": "2026.10.14",
+    "title": "계열금융회사의약관에의한금융거래-[유가증권-수익증권]",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261014000301",
+    "key": false
+   },
+   {
+    "date": "2026.10.14",
+    "title": "계열금융회사의약관에의한금융거래-[기타유가증권]",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261014000299",
+    "key": false
+   },
+   {
+    "date": "2026.10.14",
+    "title": "계열금융회사의약관에의한금융거래-[파생금융상품]",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261014000296",
+    "key": false
+   },
+   {
+    "date": "2026.10.13",
+    "title": "최대주주등소유주식변동신고서",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261013800397",
+    "key": true
+   },
+   {
+    "date": "2026.10.08",
+    "title": "[기재정정]일괄신고서(기타파생결합사채)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261008000131",
+    "key": false
+   },
+   {
+    "date": "2026.10.08",
+    "title": "[기재정정]일괄신고서(기타파생결합증권)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261008000129",
+    "key": false
+   },
+   {
+    "date": "2026.10.08",
+    "title": "[기재정정]일괄신고서(파생결합사채-주가연계파생결합사채)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261008000126",
+    "key": false
+   },
+   {
+    "date": "2026.10.08",
+    "title": "[기재정정]일괄신고서(파생결합증권-주가연계증권)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261008000123",
+    "key": false
+   }
+  ],
+  "calendar": [
+   {
+    "date": "2026.11.14",
+    "text": "2026년 3분기보고서 제출 기한",
+    "status": "법정 기한 · 12월 결산 기준"
+   }
+  ],
+  "div": {
+   "years": [
+    2025,
+    2024,
+    2023
+   ],
+   "unit": "원",
+   "rows": {
+    "보통주": [
+     1200,
+     1200,
+     1200
+    ],
+    "우선주": [
+     1250,
+     1250,
+     1250
+    ]
+   }
+  },
+  "stock_rows": [
+   [
+    "발행주식 수 (2026.06.30)",
+    "보통 47,666,126 · 우선 33,990,000"
+   ],
+   [
+    "자기주식 (2026.06.30)",
+    "보통 9,182,722주 · 우선 4,020,000주"
+   ]
+  ]
+ }
+}

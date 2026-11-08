@@ -1,0 +1,532 @@
+{
+ "v": 2,
+ "id": "unison",
+ "name": "유니슨",
+ "country": "KR",
+ "codes": [
+  {
+   "code": "018000",
+   "label": "보통주"
+  }
+ ],
+ "market": "코스닥",
+ "eyebrow": "신재생·수소 사슬",
+ "summary": "국산 풍력 터빈과 타워를 만드는 회사다. 중국 밍양이 투자자로 들어왔다.",
+ "role": "국산 풍력 터빈",
+ "info": "경남 사천 · 1984년 설립",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "한국전력",
+      "id": "kepco",
+      "item": "풍력 터빈",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "dart",
+   "title": "DART 정기보고서·공시 (자동 수집)",
+   "publisher": "금융감독원 DART",
+   "url": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%9C%A0%EB%8B%88%EC%8A%A8"
+  },
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-unison"
+  }
+ ],
+ "business": [
+  "풍력 터빈",
+  "타워",
+  "풍력단지 개발"
+ ],
+ "quarters": {
+  "cur": "KRW",
+  "rows": [
+   {
+    "p": "2Q25",
+    "rev": 132.9,
+    "op": -16.5,
+    "ni": -77.0,
+    "margin": -12.4
+   },
+   {
+    "p": "3Q25",
+    "rev": 163.2,
+    "op": -27.9,
+    "ni": -51.1,
+    "margin": -17.1
+   },
+   {
+    "p": "4Q25",
+    "rev": 45.6,
+    "op": -32.7,
+    "ni": -46.5,
+    "margin": -71.7
+   },
+   {
+    "p": "1Q26",
+    "rev": 37.8,
+    "op": -26.1,
+    "ni": -45.7,
+    "margin": -69.0
+   },
+   {
+    "p": "2Q26",
+    "rev": 57.6,
+    "op": -49.4,
+    "ni": -102.6,
+    "margin": -85.8
+   }
+  ],
+  "note": "연결 기준. 분기 값은 누적 값의 차이로 계산했다.",
+  "src": [
+   "dart"
+  ]
+ },
+ "highlights": {
+  "title": "2Q26 한눈에",
+  "items": [
+   {
+    "label": "매출",
+    "value": "58억",
+    "sub": "전분기 +52.4% · 전년 −56.7%"
+   },
+   {
+    "label": "영업이익",
+    "value": "−49억",
+    "sub": "이익률 -85.8%"
+   },
+   {
+    "label": "순이익",
+    "value": "−103억"
+   },
+   {
+    "label": "부채비율",
+    "value": "171%",
+    "sub": "부채 ÷ 자본"
+   }
+  ],
+  "caption": "2026년 반기보고서 (연결).",
+  "src": [
+   "dart"
+  ]
+ },
+ "annual_margin": {
+  "rows": [
+   {
+    "y": "2016",
+    "m": -18.65
+   },
+   {
+    "y": "2017",
+    "m": 8.61
+   },
+   {
+    "y": "2018",
+    "m": 0.58
+   },
+   {
+    "y": "2019",
+    "m": -18.17
+   },
+   {
+    "y": "2020",
+    "m": -14.6
+   },
+   {
+    "y": "2021",
+    "m": 3.34
+   },
+   {
+    "y": "2022",
+    "m": 0.79
+   },
+   {
+    "y": "2023",
+    "m": -18.16
+   },
+   {
+    "y": "2024",
+    "m": -48.62
+   },
+   {
+    "y": "2025",
+    "m": -23.67
+   }
+  ],
+  "src": [
+   "dart"
+  ]
+ },
+ "finance": {
+  "tiles": [
+   {
+    "label": "자산총계",
+    "value": "2,850억"
+   },
+   {
+    "label": "자본총계",
+    "value": "1,050억"
+   },
+   {
+    "label": "부채비율",
+    "value": "171%",
+    "sub": "부채 ÷ 자본"
+   },
+   {
+    "label": "유동비율",
+    "value": "42%",
+    "sub": "유동자산 ÷ 유동부채"
+   },
+   {
+    "label": "현금및현금성자산",
+    "value": "297억"
+   }
+  ],
+  "note": "2026년 반기보고서 (연결).",
+  "src": [
+   "dart"
+  ],
+  "table": {
+   "head": [
+    "현금흐름",
+    "2026년 반기보고서 (연초부터 누적)"
+   ],
+   "rows": [
+    [
+     "영업활동 현금흐름",
+     "−102억"
+    ]
+   ]
+  }
+ },
+ "stock": {
+  "rows": [
+   [
+    "발행주식 수 (2026.06.30)",
+    "보통 259,498,284"
+   ]
+  ],
+  "src": [
+   "dart"
+  ]
+ },
+ "filings": {
+  "items": [
+   {
+    "date": "2026.11.03",
+    "title": "주권매매거래정지해제 (액면병합 주권 변경상장)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261103900406",
+    "key": false
+   },
+   {
+    "date": "2026.10.27",
+    "title": "[기재정정]타법인주식및출자증권취득결정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261027900474",
+    "key": true
+   },
+   {
+    "date": "2026.10.19",
+    "title": "타법인주식및출자증권취득결정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261019900628",
+    "key": true
+   },
+   {
+    "date": "2026.10.12",
+    "title": "주권매매거래정지 (주식의 병합, 분할 등 전자등록 변경, 말소)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261012900623",
+    "key": true
+   },
+   {
+    "date": "2026.10.02",
+    "title": "임시주주총회결과",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261002900612",
+    "key": false
+   },
+   {
+    "date": "2026.09.29",
+    "title": "[기재정정]단일판매ㆍ공급계약체결",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260929900528",
+    "key": true
+   },
+   {
+    "date": "2026.09.18",
+    "title": "의결권대리행사권유참고서류",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260918000114",
+    "key": false
+   },
+   {
+    "date": "2026.09.08",
+    "title": "의결권대리행사권유참고서류",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260908000387",
+    "key": false
+   },
+   {
+    "date": "2026.09.08",
+    "title": "주주총회소집공고",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260908000383",
+    "key": false
+   },
+   {
+    "date": "2026.09.08",
+    "title": "[기재정정]주주총회소집결의 (임시주주총회)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260908900498",
+    "key": false
+   }
+  ],
+  "note": "최근 90일 공시(임원 지분 신고처럼 매일 반복되는 공시는 뺌). '주요'는 실적·계약·배당·자사주·증자 같은 공시. 눌러서 원문을 본다."
+ },
+ "risks": [
+  {
+   "text": "연간 영업이익률은 2016~2025년 사이 가장 낮은 해 -48.6%(2024), 가장 높은 해 8.6%(2017)였다.",
+   "ev": "계산",
+   "src": "dart"
+  },
+  {
+   "text": "최근 5개 분기 중 5개 분기(2Q25, 3Q25, 4Q25, 1Q26, 2Q26)에 영업손실을 냈다.",
+   "ev": "계산",
+   "src": "dart"
+  },
+  {
+   "text": "최근 5개 분기 중 5개 분기(2Q25, 3Q25, 4Q25, 1Q26, 2Q26)에 순손실을 냈다.",
+   "ev": "계산",
+   "src": "dart"
+  },
+  {
+   "text": "2Q26 매출이 1년 전 같은 분기보다 56.7% 줄었다.",
+   "ev": "계산",
+   "src": "dart"
+  },
+  {
+   "text": "유동비율이 42%로, 1년 안에 갚을 부채가 1년 안에 현금화할 자산보다 많다.",
+   "ev": "계산",
+   "src": "dart"
+  }
+ ],
+ "risks_title": "숫자로 본 점검 항목",
+ "risks_lead": "공시 숫자에서 자동으로 계산한 사실이다. 좋고 나쁨을 판단하지 않는다.",
+ "calendar": [
+  {
+   "date": "2026.11.14",
+   "text": "2026년 3분기보고서 제출 기한",
+   "status": "법정 기한 · 12월 결산 기준"
+  }
+ ],
+ "calendar_src": [
+  "dart"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": true,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
+ "_fin": {
+  "src": "dart",
+  "cur": "KRW",
+  "fs_word": "연결",
+  "period_name": "2026년 반기보고서",
+  "quarters": [
+   {
+    "p": "2Q25",
+    "rev": 132.9,
+    "op": -16.5,
+    "ni": -77.0,
+    "margin": -12.4
+   },
+   {
+    "p": "3Q25",
+    "rev": 163.2,
+    "op": -27.9,
+    "ni": -51.1,
+    "margin": -17.1
+   },
+   {
+    "p": "4Q25",
+    "rev": 45.6,
+    "op": -32.7,
+    "ni": -46.5,
+    "margin": -71.7
+   },
+   {
+    "p": "1Q26",
+    "rev": 37.8,
+    "op": -26.1,
+    "ni": -45.7,
+    "margin": -69.0
+   },
+   {
+    "p": "2Q26",
+    "rev": 57.6,
+    "op": -49.4,
+    "ni": -102.6,
+    "margin": -85.8
+   }
+  ],
+  "annual": [
+   {
+    "y": "2016",
+    "m": -18.65
+   },
+   {
+    "y": "2017",
+    "m": 8.61
+   },
+   {
+    "y": "2018",
+    "m": 0.58
+   },
+   {
+    "y": "2019",
+    "m": -18.17
+   },
+   {
+    "y": "2020",
+    "m": -14.6
+   },
+   {
+    "y": "2021",
+    "m": 3.34
+   },
+   {
+    "y": "2022",
+    "m": 0.79
+   },
+   {
+    "y": "2023",
+    "m": -18.16
+   },
+   {
+    "y": "2024",
+    "m": -48.62
+   },
+   {
+    "y": "2025",
+    "m": -23.67
+   }
+  ],
+  "bs": {
+   "assets": 2849.9,
+   "liab": 1799.6,
+   "equity": 1050.3,
+   "cur_assets": 656.4,
+   "cur_liab": 1554.2,
+   "cash": 296.6
+  },
+  "cf": {
+   "cfo": -101.5,
+   "capex": null,
+   "label": "2026년 반기보고서 (연초부터 누적)"
+  },
+  "filings": [
+   {
+    "date": "2026.11.03",
+    "title": "주권매매거래정지해제 (액면병합 주권 변경상장)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261103900406",
+    "key": false
+   },
+   {
+    "date": "2026.10.27",
+    "title": "[기재정정]타법인주식및출자증권취득결정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261027900474",
+    "key": true
+   },
+   {
+    "date": "2026.10.19",
+    "title": "타법인주식및출자증권취득결정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261019900628",
+    "key": true
+   },
+   {
+    "date": "2026.10.12",
+    "title": "주권매매거래정지 (주식의 병합, 분할 등 전자등록 변경, 말소)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261012900623",
+    "key": true
+   },
+   {
+    "date": "2026.10.02",
+    "title": "임시주주총회결과",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261002900612",
+    "key": false
+   },
+   {
+    "date": "2026.09.29",
+    "title": "[기재정정]단일판매ㆍ공급계약체결",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260929900528",
+    "key": true
+   },
+   {
+    "date": "2026.09.18",
+    "title": "의결권대리행사권유참고서류",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260918000114",
+    "key": false
+   },
+   {
+    "date": "2026.09.08",
+    "title": "의결권대리행사권유참고서류",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260908000387",
+    "key": false
+   },
+   {
+    "date": "2026.09.08",
+    "title": "주주총회소집공고",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260908000383",
+    "key": false
+   },
+   {
+    "date": "2026.09.08",
+    "title": "[기재정정]주주총회소집결의 (임시주주총회)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260908900498",
+    "key": false
+   },
+   {
+    "date": "2026.09.08",
+    "title": "[기재정정]주식병합결정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260908900495",
+    "key": false
+   },
+   {
+    "date": "2026.09.08",
+    "title": "전환가액의조정 (제18회차)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260908900491",
+    "key": false
+   }
+  ],
+  "calendar": [
+   {
+    "date": "2026.11.14",
+    "text": "2026년 3분기보고서 제출 기한",
+    "status": "법정 기한 · 12월 결산 기준"
+   }
+  ],
+  "div": {
+   "years": [
+    2025,
+    2024,
+    2023
+   ],
+   "unit": "원",
+   "rows": {}
+  },
+  "stock_rows": [
+   [
+    "발행주식 수 (2026.06.30)",
+    "보통 259,498,284"
+   ]
+  ]
+ }
+}

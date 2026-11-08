@@ -1,0 +1,102 @@
+{
+ "v": 2,
+ "id": "nanya",
+ "name": "난야",
+ "country": "TW",
+ "codes": [
+  {
+   "code": "2408",
+   "label": "종목코드"
+  }
+ ],
+ "market": "대만 상장",
+ "eyebrow": "HBM·메모리 사슬",
+ "summary": "대만 DRAM 업체. 범용 DDR4·DDR5와 저전력 D램을 만든다. 메모리 3사가 HBM에 생산능력을 돌리면서 범용 DRAM 값 상승의 덕을 봤다.",
+ "role": "대만 DRAM",
+ "info": "대만 타오위안 · 포모사그룹 계열",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "기업·개인 고객",
+      "id": "enterprises",
+      "item": "범용 DRAM",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "포모사플라스틱",
+      "id": "formosa",
+      "item": "같은 그룹 계열사",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "SK하이닉스",
+      "id": "skh",
+      "item": "DRAM·HBM",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "삼성전자",
+      "id": "sec",
+      "item": "DRAM·HBM",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "마이크론",
+      "id": "mu",
+      "item": "DRAM·HBM",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "CXMT",
+      "id": "cxmt",
+      "item": "DRAM·HBM",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 4
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-nanya"
+  }
+ ],
+ "business": [
+  "범용 DRAM: DDR4·DDR5·LPDDR",
+  "고객: PC·서버·소비자 기기"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

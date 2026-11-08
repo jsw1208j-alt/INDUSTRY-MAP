@@ -1,6 +1,28 @@
 {
- "updated": "2026-11-08T18:30:43+09:00",
+ "updated": "2026-11-08T21:55:24+09:00",
  "cards": {
+  "aa": {
+   "name": "알코아",
+   "code": "AA",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "aaoi": {
+   "name": "AAOI",
+   "code": "AAOI",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "aapl": {
    "name": "애플",
    "code": "AAPL",
@@ -45,6 +67,83 @@
    "manual": false,
    "warnings": []
   },
+  "abnb": {
+   "name": "에어비앤비",
+   "code": "ABNB",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "abt": {
+   "name": "애보트",
+   "code": "ABT",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "accton": {
+   "name": "어크톤",
+   "code": "2345",
+   "market": "대만 상장",
+   "country": "TW",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "acetech": {
+   "name": "에이스테크",
+   "code": "088800",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "acn": {
+   "name": "액센츄어",
+   "code": "ACN",
+   "market": "아일랜드 상장",
+   "country": "IE",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "adbe": {
+   "name": "어도비",
+   "code": "ADBE",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "adi": {
+   "name": "아날로그디바이스",
+   "code": "ADI",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "adidas": {
    "name": "아디다스",
    "code": "ADS",
@@ -67,6 +166,17 @@
    "manual": false,
    "warnings": []
   },
+  "adtech": {
+   "name": "에이디테크놀로지",
+   "code": "200710",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "advantest": {
    "name": "어드밴테스트",
    "code": "6857",
@@ -74,6 +184,28 @@
    "country": "JP",
    "as_of": "2026-11-08",
    "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "aekyungchem": {
+   "name": "애경케미칼",
+   "code": "161000",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "aekyungind": {
+   "name": "애경산업",
+   "code": "018250",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
    "reviewed": false,
    "manual": false,
    "warnings": []
@@ -95,6 +227,17 @@
    "market": "프랑스 상장",
    "country": "FR",
    "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "airbusan": {
+   "name": "에어부산",
+   "code": "298690",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
    "auto": true,
    "reviewed": false,
    "manual": false,
@@ -106,7 +249,7 @@
    "market": "프랑스 상장",
    "country": "FR",
    "as_of": "2026-11-08",
-   "auto": true,
+   "auto": false,
    "reviewed": false,
    "manual": false,
    "warnings": []
@@ -122,6 +265,17 @@
    "manual": false,
    "warnings": []
   },
+  "akeso": {
+   "name": "아케소",
+   "code": "9926",
+   "market": "홍콩 상장",
+   "country": "HK",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "alb": {
    "name": "앨버말",
    "code": "ALB",
@@ -129,6 +283,17 @@
    "country": "US",
    "as_of": "2026-11-08",
    "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "alchip": {
+   "name": "알칩",
+   "code": "3661",
+   "market": "대만 상장",
+   "country": "TW",
+   "as_of": "2026-11-08",
+   "auto": false,
    "reviewed": false,
    "manual": false,
    "warnings": []
@@ -149,6 +314,17 @@
    "code": "196170",
    "market": "코스닥",
    "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "alv": {
+   "name": "오토리브",
+   "code": "ALV",
+   "market": "스웨덴 상장",
+   "country": "SE",
    "as_of": "2026-11-08",
    "auto": true,
    "reviewed": false,
@@ -199,11 +375,44 @@
    "manual": false,
    "warnings": []
   },
+  "amkor": {
+   "name": "앰코",
+   "code": "AMKR",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "amore": {
    "name": "아모레퍼시픽",
    "code": "090430",
    "market": "코스피",
    "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "amoreg": {
+   "name": "아모레퍼시픽홀딩스",
+   "code": "002790",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "amt": {
+   "name": "아메리칸타워",
+   "code": "AMT",
+   "market": "미국 상장",
+   "country": "US",
    "as_of": "2026-11-08",
    "auto": true,
    "reviewed": false,
@@ -265,6 +474,17 @@
    "manual": false,
    "warnings": []
   },
+  "anta": {
+   "name": "안타",
+   "code": "2020",
+   "market": "홍콩 상장",
+   "country": "HK",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "anthropic": {
    "name": "앤트로픽",
    "code": "",
@@ -276,9 +496,31 @@
    "manual": false,
    "warnings": []
   },
+  "apd": {
+   "name": "에어프로덕츠",
+   "code": "APD",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "aph": {
    "name": "암페놀",
    "code": "APH",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "apo": {
+   "name": "아폴로",
+   "code": "APO",
    "market": "미국 상장",
    "country": "US",
    "as_of": "2026-11-08",
@@ -300,11 +542,44 @@
     "문맥 확인: '성장주' (.summary)"
    ]
   },
+  "apsat": {
+   "name": "AP위성",
+   "code": "211270",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "apsys": {
    "name": "AP시스템",
    "code": "265520",
    "market": "코스닥",
    "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "aptc": {
+   "name": "브이엠",
+   "code": "089970",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "aptv": {
+   "name": "앱티브",
+   "code": "APTV",
+   "market": "아일랜드 상장",
+   "country": "IE",
    "as_of": "2026-11-08",
    "auto": true,
    "reviewed": false,
@@ -333,13 +608,57 @@
    "manual": false,
    "warnings": []
   },
+  "asahikasei": {
+   "name": "아사히카세이",
+   "code": "3407",
+   "market": "일본 상장",
+   "country": "JP",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "ase": {
+   "name": "ASE",
+   "code": "3711",
+   "market": "대만 상장",
+   "country": "TW",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "asiacem": {
+   "name": "아세아시멘트",
+   "code": "183190",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "asiana": {
+   "name": "아시아나항공",
+   "code": "020560",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "asmi": {
    "name": "ASM 인터내셔널",
    "code": "ASM",
    "market": "네덜란드 상장",
    "country": "NL",
    "as_of": "2026-11-08",
-   "auto": true,
+   "auto": false,
    "reviewed": false,
    "manual": false,
    "warnings": []
@@ -388,13 +707,90 @@
    "manual": false,
    "warnings": []
   },
+  "astory": {
+   "name": "에이스토리",
+   "code": "241840",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "asts": {
+   "name": "AST스페이스모바일",
+   "code": "ASTS",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "asus": {
+   "name": "에이수스",
+   "code": "2357",
+   "market": "대만 상장",
+   "country": "TW",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "atco": {
+   "name": "아틀라스콥코",
+   "code": "ATCO-A",
+   "market": "스웨덴 상장",
+   "country": "SE",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "att": {
+   "name": "AT&T",
+   "code": "T",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "auo": {
+   "name": "AUO",
+   "code": "2409",
+   "market": "대만 상장",
+   "country": "TW",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "auros": {
+   "name": "오로스테크놀로지",
+   "code": "322310",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "austal": {
    "name": "오스탈",
    "code": "ASB",
    "market": "호주 상장",
    "country": "AU",
    "as_of": "2026-11-08",
-   "auto": true,
+   "auto": false,
    "reviewed": false,
    "manual": false,
    "warnings": []
@@ -404,6 +800,17 @@
    "code": "307950",
    "market": "코스피",
    "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "avav": {
+   "name": "에어로바이런먼트",
+   "code": "AVAV",
+   "market": "미국 상장",
+   "country": "US",
    "as_of": "2026-11-08",
    "auto": true,
    "reviewed": false,
@@ -443,11 +850,33 @@
    "manual": false,
    "warnings": []
   },
+  "bac": {
+   "name": "뱅크오브아메리카",
+   "code": "BAC",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "bae": {
    "name": "BAE시스템스",
    "code": "BA.",
    "market": "영국 상장",
    "country": "GB",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "bandai": {
+   "name": "반다이남코",
+   "code": "7832",
+   "market": "일본 상장",
+   "country": "JP",
    "as_of": "2026-11-08",
    "auto": false,
    "reviewed": false,
@@ -461,6 +890,39 @@
    "country": "CN",
    "as_of": "2026-11-08",
    "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "basf": {
+   "name": "BASF",
+   "code": "BAS",
+   "market": "독일 상장",
+   "country": "DE",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "bats": {
+   "name": "BAT",
+   "code": "BATS",
+   "market": "영국 상장",
+   "country": "GB",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "bcnc": {
+   "name": "비씨엔씨",
+   "code": "146320",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
    "reviewed": false,
    "manual": false,
    "warnings": []
@@ -498,6 +960,17 @@
    "manual": false,
    "warnings": []
   },
+  "beone": {
+   "name": "베이진(비원)",
+   "code": "ONC",
+   "market": "중국 상장",
+   "country": "CN",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "besi": {
    "name": "BESI",
    "code": "BESI",
@@ -505,6 +978,17 @@
    "country": "NL",
    "as_of": "2026-11-08",
    "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "bg": {
+   "name": "번지",
+   "code": "BG",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
    "reviewed": false,
    "manual": false,
    "warnings": []
@@ -524,6 +1008,17 @@
    "name": "비에이치",
    "code": "090460",
    "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "bhfc": {
+   "name": "범한퓨얼셀",
+   "code": "382900",
+   "market": "코스닥",
    "country": "KR",
    "as_of": "2026-11-08",
    "auto": true,
@@ -553,6 +1048,61 @@
    "manual": false,
    "warnings": []
   },
+  "bidu": {
+   "name": "바이두",
+   "code": "BIDU",
+   "market": "중국 상장",
+   "country": "CN",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "binex": {
+   "name": "바이넥스",
+   "code": "053030",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "binggrae": {
+   "name": "빙그레",
+   "code": "005180",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "bkng": {
+   "name": "부킹홀딩스",
+   "code": "BKNG",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "blk": {
+   "name": "블랙록",
+   "code": "BLK",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "bmw": {
    "name": "BMW",
    "code": "BMW",
@@ -560,6 +1110,17 @@
    "country": "DE",
    "as_of": "2026-11-08",
    "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "bmy": {
+   "name": "BMS",
+   "code": "BMY",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
    "reviewed": false,
    "manual": false,
    "warnings": []
@@ -608,6 +1169,41 @@
    "manual": false,
    "warnings": []
   },
+  "boryung": {
+   "name": "보령",
+   "code": "003850",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "bosung": {
+   "name": "보성파워텍",
+   "code": "006910",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": [
+    "문맥 확인: '전망' (.summary)"
+   ]
+  },
+  "bp": {
+   "name": "BP",
+   "code": "BP.",
+   "market": "영국 상장",
+   "country": "GB",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "bridgestone": {
    "name": "브리지스톤",
    "code": "5108",
@@ -615,6 +1211,39 @@
    "country": "JP",
    "as_of": "2026-11-08",
    "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "brk": {
+   "name": "버크셔해서웨이",
+   "code": "BRK-B",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "bsx": {
+   "name": "보스턴사이언티픽",
+   "code": "BSX",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "bwa": {
+   "name": "보그워너",
+   "code": "BWA",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
    "reviewed": false,
    "manual": false,
    "warnings": []
@@ -630,6 +1259,17 @@
    "manual": false,
    "warnings": []
   },
+  "bx": {
+   "name": "블랙스톤",
+   "code": "BX",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "byd": {
    "name": "BYD",
    "code": "1211",
@@ -637,6 +1277,17 @@
    "country": "CN",
    "as_of": "2026-11-08",
    "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "byucksan": {
+   "name": "벽산",
+   "code": "007210",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
    "reviewed": false,
    "manual": false,
    "warnings": []
@@ -696,6 +1347,17 @@
    "manual": false,
    "warnings": []
   },
+  "cdns": {
+   "name": "케이던스",
+   "code": "CDNS",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "ceg": {
    "name": "콘스텔레이션",
    "code": "CEG",
@@ -729,6 +1391,17 @@
    "manual": false,
    "warnings": []
   },
+  "celltrionph": {
+   "name": "셀트리온제약",
+   "code": "068760",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "cez": {
    "name": "체코전력(CEZ)",
    "code": "CEZ",
@@ -736,6 +1409,28 @@
    "country": "CZ",
    "as_of": "2026-11-08",
    "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "cf": {
+   "name": "CF인더스트리즈",
+   "code": "CF",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "cgv": {
+   "name": "CJ CGV",
+   "code": "079160",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
    "reviewed": false,
    "manual": false,
    "warnings": []
@@ -751,11 +1446,44 @@
    "manual": false,
    "warnings": []
   },
+  "chipsmedia": {
+   "name": "칩스앤미디어",
+   "code": "094360",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "chunbo": {
+   "name": "천보",
+   "code": "278280",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "ciena": {
    "name": "시에나",
    "code": "CIEN",
    "market": "미국 상장",
    "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "cis": {
+   "name": "SFA넥셀",
+   "code": "222080",
+   "market": "코스닥",
+   "country": "KR",
    "as_of": "2026-11-08",
    "auto": true,
    "reviewed": false,
@@ -828,6 +1556,94 @@
    "manual": false,
    "warnings": []
   },
+  "clf": {
+   "name": "클리블랜드클리프스",
+   "code": "CLF",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "clio": {
+   "name": "클리오",
+   "code": "237880",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "clobot": {
+   "name": "클로봇",
+   "code": "466100",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "cmcsa": {
+   "name": "컴캐스트",
+   "code": "CMCSA",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "cmi": {
+   "name": "커민스",
+   "code": "CMI",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "cmoc": {
+   "name": "CMOC",
+   "code": "603993",
+   "market": "중국 상장",
+   "country": "CN",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "cnc": {
+   "name": "씨앤씨인터내셔널",
+   "code": "352480",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "cnh": {
+   "name": "CNH인더스트리얼",
+   "code": "CNH",
+   "market": "영국 상장",
+   "country": "GB",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "cohr": {
    "name": "코히런트",
    "code": "COHR",
@@ -850,6 +1666,72 @@
    "manual": false,
    "warnings": []
   },
+  "com2us": {
+   "name": "컴투스",
+   "code": "078340",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "contec": {
+   "name": "컨텍",
+   "code": "451760",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "contentree": {
+   "name": "콘텐트리중앙",
+   "code": "036420",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "conti": {
+   "name": "콘티넨탈",
+   "code": "CON",
+   "market": "독일 상장",
+   "country": "DE",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "cop": {
+   "name": "코노코필립스",
+   "code": "COP",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "coscoship": {
+   "name": "코스코해운",
+   "code": "1919",
+   "market": "홍콩 상장",
+   "country": "HK",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "cosmax": {
    "name": "코스맥스",
    "code": "192820",
@@ -865,6 +1747,17 @@
    "name": "코스메카코리아",
    "code": "241710",
    "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "cosmoam": {
+   "name": "코스모신소재",
+   "code": "005070",
+   "market": "코스피",
    "country": "KR",
    "as_of": "2026-11-08",
    "auto": true,
@@ -927,6 +1820,17 @@
    "manual": false,
    "warnings": []
   },
+  "crh": {
+   "name": "CRH",
+   "code": "CRH",
+   "market": "아일랜드 상장",
+   "country": "IE",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "crm": {
    "name": "세일즈포스",
    "code": "CRM",
@@ -954,6 +1858,17 @@
    "code": "CRWV",
    "market": "미국 상장",
    "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "csbearing": {
+   "name": "씨에스베어링",
+   "code": "297090",
+   "market": "코스닥",
+   "country": "KR",
    "as_of": "2026-11-08",
    "auto": true,
    "reviewed": false,
@@ -993,9 +1908,64 @@
    "manual": false,
    "warnings": []
   },
+  "ctva": {
+   "name": "코르테바",
+   "code": "CTVA",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "cube": {
+   "name": "큐브엔터",
+   "code": "182360",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "cuckoo": {
+   "name": "쿠쿠홈시스",
+   "code": "284740",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "curexo": {
+   "name": "큐렉소",
+   "code": "060280",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "cvx": {
    "name": "셰브런",
    "code": "CVX",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "cw": {
+   "name": "커티스라이트",
+   "code": "CW",
    "market": "미국 상장",
    "country": "US",
    "as_of": "2026-11-08",
@@ -1011,6 +1981,28 @@
    "country": "CN",
    "as_of": "2026-11-08",
    "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "daeati": {
+   "name": "대아티아이",
+   "code": "045390",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "daechang": {
+   "name": "대창",
+   "code": "012800",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
    "reviewed": false,
    "manual": false,
    "warnings": []
@@ -1048,9 +2040,53 @@
    "manual": false,
    "warnings": []
   },
+  "daejoo": {
+   "name": "대주전자재료",
+   "code": "078600",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "daemyung": {
+   "name": "대명에너지",
+   "code": "389260",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "daesang": {
    "name": "대상",
    "code": "001680",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "daewonks": {
+   "name": "대원강업",
+   "code": "000430",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "daewonwire": {
+   "name": "대원전선",
+   "code": "006340",
    "market": "코스피",
    "country": "KR",
    "as_of": "2026-11-08",
@@ -1081,10 +2117,98 @@
    "manual": false,
    "warnings": []
   },
+  "daeyang": {
+   "name": "대양전기공업",
+   "code": "108380",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "daiichi": {
+   "name": "다이이찌산쿄",
+   "code": "4568",
+   "market": "일본 상장",
+   "country": "JP",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "daikin": {
+   "name": "다이킨",
+   "code": "6367",
+   "market": "일본 상장",
+   "country": "JP",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "daishin": {
+   "name": "대신증권",
+   "code": "003540",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "dal": {
+   "name": "델타항공",
+   "code": "DAL",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "dalba": {
    "name": "달바글로벌",
    "code": "483650",
    "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "danal": {
+   "name": "다날",
+   "code": "064260",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "dasan": {
+   "name": "다산네트웍스",
+   "code": "039560",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "dawonsys": {
+   "name": "다원시스",
+   "code": "068240",
+   "market": "코스닥",
    "country": "KR",
    "as_of": "2026-11-08",
    "auto": true,
@@ -1114,6 +2238,28 @@
    "manual": false,
    "warnings": []
   },
+  "dd": {
+   "name": "듀폰",
+   "code": "DD",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "ddog": {
+   "name": "데이터독",
+   "code": "DDOG",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "dearu": {
    "name": "디어유",
    "code": "376300",
@@ -1121,6 +2267,28 @@
    "country": "KR",
    "as_of": "2026-11-08",
    "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "deck": {
+   "name": "데커스",
+   "code": "DECK",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "deepx": {
+   "name": "딥엑스",
+   "code": "",
+   "market": "한국 · 비상장",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": false,
    "reviewed": false,
    "manual": false,
    "warnings": []
@@ -1169,9 +2337,86 @@
    "manual": false,
    "warnings": []
   },
+  "devsisters": {
+   "name": "데브시스터즈",
+   "code": "194480",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "dexter": {
+   "name": "덱스터",
+   "code": "206560",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "dher": {
+   "name": "딜리버리히어로",
+   "code": "DHER",
+   "market": "독일 상장",
+   "country": "DE",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "dhflour": {
+   "name": "대한제분",
+   "code": "001130",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "dhl": {
+   "name": "DHL",
+   "code": "DHL",
+   "market": "독일 상장",
+   "country": "DE",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "dhlight": {
    "name": "대한광통신",
    "code": "010170",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "di": {
+   "name": "디아이",
+   "code": "003160",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "dio": {
+   "name": "디오",
+   "code": "039840",
    "market": "코스닥",
    "country": "KR",
    "as_of": "2026-11-08",
@@ -1202,9 +2447,31 @@
    "manual": false,
    "warnings": []
   },
+  "dkcm": {
+   "name": "동국씨엠",
+   "code": "460850",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "dlenc": {
    "name": "DL이앤씨",
    "code": "375500",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "dlholding": {
+   "name": "DL",
+   "code": "000210",
    "market": "코스피",
    "country": "KR",
    "as_of": "2026-11-08",
@@ -1224,11 +2491,66 @@
    "manual": false,
    "warnings": []
   },
+  "dncmedia": {
+   "name": "디앤씨미디어",
+   "code": "263720",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "dndpharm": {
+   "name": "디앤디파마텍",
+   "code": "347850",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "dnf": {
+   "name": "디엔에프",
+   "code": "092070",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "dom": {
    "name": "도미니언 에너지",
    "code": "D",
    "market": "미국 상장",
    "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "dongast": {
+   "name": "동아에스티",
+   "code": "170900",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "dongbu": {
+   "name": "동부건설",
+   "code": "005960",
+   "market": "코스피",
+   "country": "KR",
    "as_of": "2026-11-08",
    "auto": true,
    "reviewed": false,
@@ -1268,6 +2590,19 @@
    "manual": false,
    "warnings": []
   },
+  "dongwha": {
+   "name": "동화기업",
+   "code": "025900",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": [
+    "문맥 확인: '바닥' (.business[0])"
+   ]
+  },
   "dongwon": {
    "name": "동원산업",
    "code": "006040",
@@ -1275,6 +2610,17 @@
    "country": "KR",
    "as_of": "2026-11-08",
    "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "dongwonfb": {
+   "name": "동원F&B",
+   "code": "",
+   "market": "한국 · 비상장 (동원산업 자회사)",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": false,
    "reviewed": false,
    "manual": false,
    "warnings": []
@@ -1325,11 +2671,11 @@
   },
   "douzone": {
    "name": "더존비즈온",
-   "code": "012510",
-   "market": "코스피",
+   "code": "",
+   "market": "한국 · 비상장 (EQT, 2026년 상장폐지)",
    "country": "KR",
    "as_of": "2026-11-08",
-   "auto": true,
+   "auto": false,
    "reviewed": false,
    "manual": false,
    "warnings": []
@@ -1339,6 +2685,17 @@
    "code": "DOW",
    "market": "미국 상장",
    "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "dowgames": {
+   "name": "더블유게임즈",
+   "code": "192080",
+   "market": "코스피",
+   "country": "KR",
    "as_of": "2026-11-08",
    "auto": true,
    "reviewed": false,
@@ -1367,11 +2724,33 @@
    "manual": false,
    "warnings": []
   },
+  "dsr": {
+   "name": "대한제강",
+   "code": "084010",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "dte": {
    "name": "DTE 에너지",
    "code": "DTE",
    "market": "미국 상장",
    "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "duksanhm": {
+   "name": "덕산하이메탈",
+   "code": "077360",
+   "market": "코스닥",
+   "country": "KR",
    "as_of": "2026-11-08",
    "auto": true,
    "reviewed": false,
@@ -1389,11 +2768,55 @@
    "manual": false,
    "warnings": []
   },
+  "dwanatech": {
+   "name": "동운아나텍",
+   "code": "094170",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "dxcm": {
+   "name": "덱스콤",
+   "code": "DXCM",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "e1": {
+   "name": "E1",
+   "code": "017940",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "eaton": {
    "name": "이튼",
    "code": "ETN",
    "market": "미국 상장",
    "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "ecoandream": {
+   "name": "에코앤드림",
+   "code": "101360",
+   "market": "코스닥",
+   "country": "KR",
    "as_of": "2026-11-08",
    "auto": true,
    "reviewed": false,
@@ -1444,6 +2867,28 @@
    "manual": false,
    "warnings": []
   },
+  "elf": {
+   "name": "e.l.f. 뷰티",
+   "code": "ELF",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "elux": {
+   "name": "일렉트로룩스",
+   "code": "ELUX-B",
+   "market": "스웨덴 상장",
+   "country": "SE",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "emart": {
    "name": "이마트",
    "code": "139480",
@@ -1455,11 +2900,77 @@
    "manual": false,
    "warnings": []
   },
+  "embraer": {
+   "name": "엠브라에르",
+   "code": "EMBJ",
+   "market": "브라질 상장",
+   "country": "BR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "eme": {
+   "name": "EMCOR",
+   "code": "EME",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "enchem": {
    "name": "엔켐",
    "code": "348370",
    "market": "코스닥",
    "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "enertork": {
+   "name": "에너토크",
+   "code": "019990",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "enf": {
+   "name": "이엔에프테크놀로지",
+   "code": "102710",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "englewood": {
+   "name": "잉글우드랩",
+   "code": "950140",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "enph": {
+   "name": "인페이즈",
+   "code": "ENPH",
+   "market": "미국 상장",
+   "country": "US",
    "as_of": "2026-11-08",
    "auto": true,
    "reviewed": false,
@@ -1510,6 +3021,17 @@
    "manual": false,
    "warnings": []
   },
+  "epish": {
+   "name": "삼성에피스홀딩스",
+   "code": "0126Z0",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "eqix": {
    "name": "에퀴닉스",
    "code": "EQIX",
@@ -1532,6 +3054,17 @@
    "manual": false,
    "warnings": []
   },
+  "eslt": {
+   "name": "엘빗시스템즈",
+   "code": "ESLT",
+   "market": "이스라엘 상장",
+   "country": "IL",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "esrks": {
    "name": "ESR켄달스퀘어리츠",
    "code": "365550",
@@ -1543,9 +3076,31 @@
    "manual": false,
    "warnings": []
   },
+  "estsoft": {
+   "name": "이스트소프트",
+   "code": "047560",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "eugene": {
    "name": "유진테크",
    "code": "084370",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "eugenecorp": {
+   "name": "유진기업",
+   "code": "023410",
    "market": "코스닥",
    "country": "KR",
    "as_of": "2026-11-08",
@@ -1565,11 +3120,44 @@
    "manual": false,
    "warnings": []
   },
+  "eve": {
+   "name": "EVE에너지",
+   "code": "300014",
+   "market": "중국 상장",
+   "country": "CN",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "evergreen": {
+   "name": "에버그린",
+   "code": "2603",
+   "market": "대만 상장",
+   "country": "TW",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "evolus": {
    "name": "에볼루스",
    "code": "EOLS",
    "market": "미국 상장",
    "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "exicon": {
+   "name": "엑시콘",
+   "code": "092870",
+   "market": "코스닥",
+   "country": "KR",
    "as_of": "2026-11-08",
    "auto": true,
    "reviewed": false,
@@ -1587,6 +3175,17 @@
    "manual": false,
    "warnings": []
   },
+  "fadu": {
+   "name": "파두",
+   "code": "440110",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "fanuc": {
    "name": "화낙",
    "code": "6954",
@@ -1598,9 +3197,53 @@
    "manual": false,
    "warnings": []
   },
+  "farmsco": {
+   "name": "팜스코",
+   "code": "036580",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "fasoo": {
+   "name": "파수AI",
+   "code": "150900",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "fastretail": {
+   "name": "패스트리테일링",
+   "code": "9983",
+   "market": "일본 상장",
+   "country": "JP",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "fcx": {
    "name": "프리포트",
    "code": "FCX",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "fdx": {
+   "name": "페덱스",
+   "code": "FDX",
    "market": "미국 상장",
    "country": "US",
    "as_of": "2026-11-08",
@@ -1631,6 +3274,17 @@
    "manual": false,
    "warnings": []
   },
+  "fila": {
+   "name": "미스토홀딩스",
+   "code": "081660",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "firstec": {
    "name": "퍼스텍",
    "code": "010820",
@@ -1642,9 +3296,42 @@
    "manual": false,
    "warnings": []
   },
+  "fix": {
+   "name": "컴포트시스템즈",
+   "code": "FIX",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "flnc": {
+   "name": "플루언스",
+   "code": "FLNC",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "fnf": {
    "name": "F&F",
    "code": "383220",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "foosung": {
+   "name": "후성",
+   "code": "093370",
    "market": "코스피",
    "country": "KR",
    "as_of": "2026-11-08",
@@ -1664,6 +3351,28 @@
    "manual": false,
    "warnings": []
   },
+  "form": {
+   "name": "폼팩터",
+   "code": "FORM",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "formosa": {
+   "name": "포모사플라스틱",
+   "code": "1301",
+   "market": "대만 상장",
+   "country": "TW",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "foxconn": {
    "name": "폭스콘(홍하이)",
    "code": "2317",
@@ -1671,6 +3380,17 @@
    "country": "TW",
    "as_of": "2026-11-08",
    "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "fro": {
+   "name": "프론트라인",
+   "code": "FRO",
+   "market": "키프로스 상장",
+   "country": "CY",
+   "as_of": "2026-11-08",
+   "auto": true,
    "reviewed": false,
    "manual": false,
    "warnings": []
@@ -1686,6 +3406,39 @@
    "manual": false,
    "warnings": []
   },
+  "fst": {
+   "name": "에프에스티",
+   "code": "036810",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "ftnt": {
+   "name": "포티넷",
+   "code": "FTNT",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "fujikura": {
+   "name": "후지쿠라",
+   "code": "5803",
+   "market": "일본 상장",
+   "country": "JP",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "furiosa": {
    "name": "퓨리오사AI",
    "code": "",
@@ -1697,11 +3450,44 @@
    "manual": false,
    "warnings": []
   },
+  "gabia": {
+   "name": "가비아",
+   "code": "079940",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "galaxy": {
+   "name": "갤럭시엔터",
+   "code": "0027",
+   "market": "홍콩 상장",
+   "country": "HK",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "galderma": {
    "name": "갈더마",
    "code": "GALD",
    "market": "스위스 상장",
    "country": "CH",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "ganfeng": {
+   "name": "간펑리튬",
+   "code": "002460",
+   "market": "중국 상장",
+   "country": "CN",
    "as_of": "2026-11-08",
    "auto": false,
    "reviewed": false,
@@ -1785,9 +3571,86 @@
    "manual": false,
    "warnings": []
   },
+  "gem": {
+   "name": "GEM",
+   "code": "002340",
+   "market": "중국 상장",
+   "country": "CN",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "genians": {
+   "name": "지니언스",
+   "code": "263860",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "geniemusic": {
+   "name": "KT지니뮤직",
+   "code": "043610",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "genohco": {
+   "name": "제노코",
+   "code": "361390",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "gev": {
    "name": "GE 버노바",
    "code": "GEV",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "gfs": {
+   "name": "글로벌파운드리즈",
+   "code": "GFS",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "gigabyte": {
+   "name": "기가바이트",
+   "code": "2376",
+   "market": "대만 상장",
+   "country": "TW",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "gild": {
+   "name": "길리어드",
+   "code": "GILD",
    "market": "미국 상장",
    "country": "US",
    "as_of": "2026-11-08",
@@ -1862,6 +3725,17 @@
    "manual": false,
    "warnings": []
   },
+  "gnrc": {
+   "name": "제너락",
+   "code": "GNRC",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "googl": {
    "name": "알파벳(구글)",
    "code": "GOOGL",
@@ -1869,6 +3743,28 @@
    "country": "US",
    "as_of": "2026-11-08",
    "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "gotion": {
+   "name": "궈쉬안",
+   "code": "002074",
+   "market": "중국 상장",
+   "country": "CN",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "grvy": {
+   "name": "그라비티",
+   "code": "",
+   "market": "한국 · GRVY(나스닥)",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": false,
    "reviewed": false,
    "manual": false,
    "warnings": []
@@ -1941,6 +3837,17 @@
    "manual": false,
    "warnings": []
   },
+  "gst": {
+   "name": "GST",
+   "code": "083450",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "gtt": {
    "name": "GTT",
    "code": "GTT",
@@ -1948,6 +3855,39 @@
    "country": "FR",
    "as_of": "2026-11-08",
    "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "guc": {
+   "name": "GUC",
+   "code": "3443",
+   "market": "대만 상장",
+   "country": "TW",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "gwafers": {
+   "name": "글로벌웨이퍼스",
+   "code": "6488",
+   "market": "대만 상장",
+   "country": "TW",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "haesung": {
+   "name": "해성디에스",
+   "code": "195870",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
    "reviewed": false,
    "manual": false,
    "warnings": []
@@ -1977,6 +3917,17 @@
   "hana": {
    "name": "하나금융지주",
    "code": "086790",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "hanall": {
+   "name": "한올바이오파마",
+   "code": "009420",
    "market": "코스피",
    "country": "KR",
    "as_of": "2026-11-08",
@@ -2019,8 +3970,19 @@
    "warnings": []
   },
   "hancom": {
-   "name": "한글과컴퓨터",
+   "name": "한컴",
    "code": "030520",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "handsome": {
+   "name": "한섬",
+   "code": "020000",
    "market": "코스피",
    "country": "KR",
    "as_of": "2026-11-08",
@@ -2040,9 +4002,42 @@
    "manual": false,
    "warnings": []
   },
+  "hanilforg": {
+   "name": "한일단조",
+   "code": "024740",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "hanjin": {
+   "name": "한진",
+   "code": "002320",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "hankook": {
    "name": "한국타이어앤테크놀로지",
    "code": "161390",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "hankookco": {
+   "name": "한국앤컴퍼니",
+   "code": "000240",
    "market": "코스피",
    "country": "KR",
    "as_of": "2026-11-08",
@@ -2139,6 +4134,17 @@
    "manual": false,
    "warnings": []
   },
+  "hanwhagi": {
+   "name": "한화손해보험",
+   "code": "000370",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "hanwhalife": {
    "name": "한화생명",
    "code": "088350",
@@ -2161,9 +4167,42 @@
    "manual": false,
    "warnings": []
   },
+  "hanwhareit": {
+   "name": "한화리츠",
+   "code": "451800",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "hanwhasec": {
+   "name": "한화투자증권",
+   "code": "003530",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "hanwhasys": {
    "name": "한화시스템",
    "code": "272210",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "hanwhavision": {
+   "name": "한화비전",
+   "code": "489790",
    "market": "코스피",
    "country": "KR",
    "as_of": "2026-11-08",
@@ -2183,8 +4222,30 @@
    "manual": false,
    "warnings": []
   },
+  "harimh": {
+   "name": "하림지주",
+   "code": "003380",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "hcm": {
+   "name": "히타치건기",
+   "code": "6305",
+   "market": "일본 상장",
+   "country": "JP",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "hdcd": {
-   "name": "HDC현대산업개발",
+   "name": "IPARK현대산업개발",
    "code": "294870",
    "market": "코스피",
    "country": "KR",
@@ -2238,9 +4299,31 @@
    "manual": false,
    "warnings": []
   },
+  "hdes": {
+   "name": "HD현대에너지솔루션",
+   "code": "322000",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "hdhd": {
    "name": "HD현대",
    "code": "267250",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "hdlivart": {
+   "name": "현대리바트",
+   "code": "079430",
    "market": "코스피",
    "country": "KR",
    "as_of": "2026-11-08",
@@ -2293,6 +4376,28 @@
    "manual": false,
    "warnings": []
   },
+  "hensoldt": {
+   "name": "헨솔트",
+   "code": "HAG",
+   "market": "독일 상장",
+   "country": "DE",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "hfr": {
+   "name": "에치에프알",
+   "code": "230240",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "hhi": {
    "name": "HD현대중공업",
    "code": "329180",
@@ -2326,6 +4431,28 @@
    "manual": false,
    "warnings": []
   },
+  "himart": {
+   "name": "롯데하이마트",
+   "code": "071840",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "hims": {
+   "name": "힘스",
+   "code": "238490",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "hitachi": {
    "name": "히타치(히타치 에너지)",
    "code": "6501",
@@ -2337,6 +4464,17 @@
    "manual": false,
    "warnings": []
   },
+  "hitejinro": {
+   "name": "하이트진로",
+   "code": "000080",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "hj": {
    "name": "HJ중공업",
    "code": "097230",
@@ -2344,6 +4482,28 @@
    "country": "KR",
    "as_of": "2026-11-08",
    "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "hkinno": {
+   "name": "HK이노엔",
+   "code": "195940",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "hlag": {
+   "name": "하팍로이드",
+   "code": "HLAG",
+   "market": "독일 상장",
+   "country": "DE",
+   "as_of": "2026-11-08",
+   "auto": false,
    "reviewed": false,
    "manual": false,
    "warnings": []
@@ -2370,6 +4530,17 @@
    "manual": false,
    "warnings": []
   },
+  "hm": {
+   "name": "H&M",
+   "code": "HM-B",
+   "market": "스웨덴 상장",
+   "country": "SE",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "hmc": {
    "name": "현대차",
    "code": "005380",
@@ -2392,6 +4563,17 @@
    "manual": false,
    "warnings": []
   },
+  "holn": {
+   "name": "홀심",
+   "code": "HOLN",
+   "market": "스위스 상장",
+   "country": "CH",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "honda": {
    "name": "혼다",
    "code": "7267",
@@ -2399,6 +4581,17 @@
    "country": "JP",
    "as_of": "2026-11-08",
    "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "hood": {
+   "name": "로빈후드",
+   "code": "HOOD",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
    "reviewed": false,
    "manual": false,
    "warnings": []
@@ -2458,6 +4651,28 @@
    "manual": false,
    "warnings": []
   },
+  "hsai": {
+   "name": "허사이",
+   "code": "HSAI",
+   "market": "중국 상장",
+   "country": "CN",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "hschem": {
+   "name": "효성화학",
+   "code": "298000",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "hsol": {
    "name": "한화솔루션",
    "code": "009830",
@@ -2480,9 +4695,64 @@
    "manual": false,
    "warnings": []
   },
+  "huayou": {
+   "name": "화유코발트",
+   "code": "603799",
+   "market": "중국 상장",
+   "country": "CN",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "hubb": {
+   "name": "허벨",
+   "code": "HUBB",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "huchems": {
+   "name": "TKG휴켐스",
+   "code": "069260",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "hugel": {
    "name": "휴젤",
    "code": "145020",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "huneed": {
+   "name": "휴니드",
+   "code": "005870",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "huons": {
+   "name": "휴온스",
+   "code": "243070",
    "market": "코스닥",
    "country": "KR",
    "as_of": "2026-11-08",
@@ -2513,11 +4783,33 @@
    "manual": false,
    "warnings": []
   },
+  "hwashin": {
+   "name": "화신",
+   "code": "010690",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "hwengine": {
    "name": "한화엔진",
    "code": "082740",
    "market": "코스피",
    "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "hwm": {
+   "name": "하우멧",
+   "code": "HWM",
+   "market": "미국 상장",
+   "country": "US",
    "as_of": "2026-11-08",
    "auto": true,
    "reviewed": false,
@@ -2535,6 +4827,17 @@
    "manual": false,
    "warnings": []
   },
+  "hxl": {
+   "name": "헥셀",
+   "code": "HXL",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "hybe": {
    "name": "하이브",
    "code": "352820",
@@ -2546,9 +4849,42 @@
    "manual": false,
    "warnings": []
   },
+  "hyeng": {
+   "name": "한양이엔지",
+   "code": "045100",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "hylok": {
+   "name": "하이록코리아",
+   "code": "013030",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "hyosung": {
    "name": "효성중공업",
    "code": "298040",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "hyosungcorp": {
+   "name": "효성",
+   "code": "004800",
    "market": "코스피",
    "country": "KR",
    "as_of": "2026-11-08",
@@ -2623,6 +4959,17 @@
    "manual": false,
    "warnings": []
   },
+  "ibe": {
+   "name": "이베르드롤라",
+   "code": "IBE",
+   "market": "스페인 상장",
+   "country": "ES",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "ibiden": {
    "name": "이비덴",
    "code": "4062",
@@ -2645,10 +4992,65 @@
    "manual": false,
    "warnings": []
   },
+  "ibm": {
+   "name": "IBM",
+   "code": "IBM",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "ifamily": {
+   "name": "아이패밀리에스씨",
+   "code": "114840",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "ildong": {
+   "name": "일동제약",
+   "code": "249420",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "iljin": {
    "name": "일진전기",
    "code": "103590",
    "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "iljinhy": {
+   "name": "일진하이솔루스",
+   "code": "271940",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "iljinpower": {
+   "name": "일진파워",
+   "code": "094820",
+   "market": "코스닥",
    "country": "KR",
    "as_of": "2026-11-08",
    "auto": true,
@@ -2689,6 +5091,28 @@
    "manual": false,
    "warnings": []
   },
+  "inhwa": {
+   "name": "인화정공",
+   "code": "101930",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "inicis": {
+   "name": "KG이니시스",
+   "code": "035600",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "innolight": {
    "name": "이노라이트",
    "code": "300308",
@@ -2700,9 +5124,64 @@
    "manual": false,
    "warnings": []
   },
+  "innolux": {
+   "name": "이노룩스",
+   "code": "3481",
+   "market": "대만 상장",
+   "country": "TW",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "innospace": {
    "name": "이노스페이스",
    "code": "462350",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "innovent": {
+   "name": "이노벤트",
+   "code": "1801",
+   "market": "홍콩 상장",
+   "country": "HK",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "innowireless": {
+   "name": "LIG아큐버",
+   "code": "073490",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "inox": {
+   "name": "이녹스첨단소재",
+   "code": "272290",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "insun": {
+   "name": "인선이엔티",
+   "code": "060150",
    "market": "코스닥",
    "country": "KR",
    "as_of": "2026-11-08",
@@ -2722,6 +5201,17 @@
    "manual": false,
    "warnings": []
   },
+  "intekplus": {
+   "name": "인텍플러스",
+   "code": "064290",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "intellian": {
    "name": "인텔리안테크",
    "code": "189300",
@@ -2733,9 +5223,75 @@
    "manual": false,
    "warnings": []
   },
+  "interflex": {
+   "name": "인터플렉스",
+   "code": "051370",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "intops": {
+   "name": "인탑스",
+   "code": "049070",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "inventage": {
+   "name": "인벤티지랩",
+   "code": "389470",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "irm": {
+   "name": "아이언마운틴",
+   "code": "IRM",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "isc": {
    "name": "ISC",
    "code": "095340",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "isdongseo": {
+   "name": "아이에스동서",
+   "code": "010780",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "isens": {
+   "name": "아이센스",
+   "code": "099190",
    "market": "코스닥",
    "country": "KR",
    "as_of": "2026-11-08",
@@ -2766,6 +5322,39 @@
    "manual": false,
    "warnings": []
   },
+  "isuspc": {
+   "name": "이수스페셜티케미컬",
+   "code": "457190",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "itx": {
+   "name": "인디텍스",
+   "code": "ITX",
+   "market": "스페인 상장",
+   "country": "ES",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "jahwa": {
+   "name": "자화전자",
+   "code": "033240",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "jb": {
    "name": "JB금융지주",
    "code": "175330",
@@ -2777,10 +5366,43 @@
    "manual": false,
    "warnings": []
   },
+  "jd": {
+   "name": "JD닷컴",
+   "code": "JD",
+   "market": "중국 상장",
+   "country": "CN",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "jdi": {
+   "name": "JDI",
+   "code": "6740",
+   "market": "일본 상장",
+   "country": "JP",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "jeju": {
    "name": "제주항공",
    "code": "089590",
    "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "jejusemi": {
+   "name": "제주반도체",
+   "code": "080220",
+   "market": "코스닥",
    "country": "KR",
    "as_of": "2026-11-08",
    "auto": true,
@@ -2799,6 +5421,17 @@
    "manual": false,
    "warnings": []
   },
+  "jfe": {
+   "name": "JFE홀딩스",
+   "code": "5411",
+   "market": "일본 상장",
+   "country": "JP",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "jinair": {
    "name": "진에어",
    "code": "272450",
@@ -2806,6 +5439,28 @@
    "country": "KR",
    "as_of": "2026-11-08",
    "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "jinsung": {
+   "name": "진성티이씨",
+   "code": "036890",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "jlmag": {
+   "name": "JL맥",
+   "code": "300748",
+   "market": "중국 상장",
+   "country": "CN",
+   "as_of": "2026-11-08",
+   "auto": false,
    "reviewed": false,
    "manual": false,
    "warnings": []
@@ -2832,10 +5487,54 @@
    "manual": false,
    "warnings": []
   },
+  "jrglobal": {
+   "name": "제이알글로벌리츠",
+   "code": "348950",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "jscorp": {
+   "name": "제이에스코퍼레이션",
+   "code": "194370",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "jt": {
+   "name": "JT",
+   "code": "2914",
+   "market": "일본 상장",
+   "country": "JP",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "jusung": {
    "name": "주성엔지니어링",
    "code": "036930",
    "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "jw": {
+   "name": "JW중외제약",
+   "code": "001060",
+   "market": "코스피",
    "country": "KR",
    "as_of": "2026-11-08",
    "auto": true,
@@ -2931,6 +5630,17 @@
    "manual": false,
    "warnings": []
   },
+  "kao": {
+   "name": "가오",
+   "code": "4452",
+   "market": "일본 상장",
+   "country": "JP",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "kap": {
    "name": "카자톰프롬",
    "code": "KAP",
@@ -2945,6 +5655,17 @@
   "kbfg": {
    "name": "KB금융",
    "code": "105560",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "kbstar": {
+   "name": "KB스타리츠",
+   "code": "432320",
    "market": "코스피",
    "country": "KR",
    "as_of": "2026-11-08",
@@ -2975,6 +5696,42 @@
    "manual": false,
    "warnings": []
   },
+  "kccglass": {
+   "name": "KCC글라스",
+   "code": "344820",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": [
+    "문맥 확인: '바닥' (.summary)",
+    "문맥 확인: '바닥' (.business[2])"
+   ]
+  },
+  "kcircuit": {
+   "name": "코리아써키트",
+   "code": "007810",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "kcp": {
+   "name": "NHN KCP",
+   "code": "060250",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "kctech": {
    "name": "케이씨텍",
    "code": "281820",
@@ -2986,9 +5743,31 @@
    "manual": false,
    "warnings": []
   },
+  "kdyuhwa": {
+   "name": "극동유화",
+   "code": "014530",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "kencoa": {
    "name": "켄코아에어로스페이스",
    "code": "274090",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "kenersol": {
+   "name": "케이엔솔",
+   "code": "053080",
    "market": "코스닥",
    "country": "KR",
    "as_of": "2026-11-08",
@@ -3021,6 +5800,72 @@
    "manual": false,
    "warnings": []
   },
+  "kett": {
+   "name": "한국단자공업",
+   "code": "025540",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "keyence": {
+   "name": "키엔스",
+   "code": "6861",
+   "market": "일본 상장",
+   "country": "JP",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "kgm": {
+   "name": "KG모빌리티",
+   "code": "003620",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "kgsteel": {
+   "name": "KG스틸",
+   "code": "016380",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "khc": {
+   "name": "대한유화",
+   "code": "006650",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "khi": {
+   "name": "가와사키중공업",
+   "code": "7012",
+   "market": "일본 상장",
+   "country": "JP",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "khnp": {
    "name": "한국수력원자력",
    "code": "",
@@ -3043,10 +5888,32 @@
    "manual": false,
    "warnings": []
   },
+  "kidari": {
+   "name": "키다리스튜디오",
+   "code": "020120",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "kih": {
    "name": "한국금융지주",
    "code": "071050",
    "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "kinx": {
+   "name": "케이아이엔엑스",
+   "code": "093320",
+   "market": "코스닥",
    "country": "KR",
    "as_of": "2026-11-08",
    "auto": true,
@@ -3065,11 +5932,44 @@
    "manual": false,
    "warnings": []
   },
+  "kisco": {
+   "name": "한국철강",
+   "code": "104700",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "kiswire": {
+   "name": "고려제강",
+   "code": "002240",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "kiwoom": {
    "name": "키움증권",
    "code": "039490",
    "market": "코스피",
    "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "kkr": {
+   "name": "KKR",
+   "code": "KKR",
+   "market": "미국 상장",
+   "country": "US",
    "as_of": "2026-11-08",
    "auto": true,
    "reviewed": false,
@@ -3098,9 +5998,31 @@
    "manual": false,
    "warnings": []
   },
+  "kmelec": {
+   "name": "광명전기",
+   "code": "017040",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "kmw": {
    "name": "케이엠더블유",
    "code": "032500",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "knj": {
+   "name": "케이엔제이",
+   "code": "272110",
    "market": "코스닥",
    "country": "KR",
    "as_of": "2026-11-08",
@@ -3120,6 +6042,17 @@
    "manual": false,
    "warnings": []
   },
+  "kog": {
+   "name": "콩스베르그",
+   "code": "KOG",
+   "market": "노르웨이 상장",
+   "country": "NO",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "kogas": {
    "name": "한국가스공사",
    "code": "036460",
@@ -3127,6 +6060,28 @@
    "country": "KR",
    "as_of": "2026-11-08",
    "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "kohyoung": {
+   "name": "고영",
+   "code": "098460",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "kokusai": {
+   "name": "고쿠사이일렉트릭",
+   "code": "6525",
+   "market": "일본 상장",
+   "country": "JP",
+   "as_of": "2026-11-08",
+   "auto": false,
    "reviewed": false,
    "manual": false,
    "warnings": []
@@ -3153,6 +6108,17 @@
    "manual": false,
    "warnings": []
   },
+  "kolonglobal": {
+   "name": "코오롱글로벌",
+   "code": "003070",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "komatsu": {
    "name": "고마쓰",
    "code": "6301",
@@ -3160,6 +6126,72 @@
    "country": "JP",
    "as_of": "2026-11-08",
    "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "komico": {
+   "name": "코미코",
+   "code": "183300",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "konan": {
+   "name": "코난테크놀로지",
+   "code": "402030",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "kone": {
+   "name": "코네",
+   "code": "KNEBV",
+   "market": "핀란드 상장",
+   "country": "FI",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "koramcolife": {
+   "name": "코람코라이프인프라리츠",
+   "code": "357120",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "koreanre": {
+   "name": "코리안리",
+   "code": "003690",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "kotz": {
+   "name": "코츠테크놀로지",
+   "code": "448710",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
    "reviewed": false,
    "manual": false,
    "warnings": []
@@ -3208,6 +6240,17 @@
    "manual": false,
    "warnings": []
   },
+  "kss": {
+   "name": "KSS해운",
+   "code": "044450",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "kt": {
    "name": "KT",
    "code": "030200",
@@ -3230,9 +6273,53 @@
    "manual": false,
    "warnings": []
   },
+  "ktos": {
+   "name": "크라토스",
+   "code": "KTOS",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "kubota": {
+   "name": "쿠보타",
+   "code": "6326",
+   "market": "일본 상장",
+   "country": "JP",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "kukdo": {
+   "name": "국도화학",
+   "code": "007690",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "kumho": {
    "name": "금호석유화학",
    "code": "011780",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "kumhoenc": {
+   "name": "금호건설",
+   "code": "002990",
    "market": "코스피",
    "country": "KR",
    "as_of": "2026-11-08",
@@ -3252,6 +6339,28 @@
    "manual": false,
    "warnings": []
   },
+  "kyeryong": {
+   "name": "계룡건설",
+   "code": "013580",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "lake": {
+   "name": "레이크머티리얼즈",
+   "code": "281740",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "lam": {
    "name": "램리서치",
    "code": "LRCX",
@@ -3259,6 +6368,17 @@
    "country": "US",
    "as_of": "2026-11-08",
    "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "largan": {
+   "name": "라간",
+   "code": "3008",
+   "market": "대만 상장",
+   "country": "TW",
+   "as_of": "2026-11-08",
+   "auto": false,
    "reviewed": false,
    "manual": false,
    "warnings": []
@@ -3274,6 +6394,39 @@
    "manual": false,
    "warnings": []
   },
+  "lbsemi": {
+   "name": "LB세미콘",
+   "code": "061970",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "lea": {
+   "name": "리어",
+   "code": "LEA",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "leegu": {
+   "name": "이구산업",
+   "code": "025820",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "leeno": {
    "name": "리노공업",
    "code": "058470",
@@ -3281,6 +6434,17 @@
    "country": "KR",
    "as_of": "2026-11-08",
    "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "legrand": {
+   "name": "르그랑",
+   "code": "LR",
+   "market": "프랑스 상장",
+   "country": "FR",
+   "as_of": "2026-11-08",
+   "auto": false,
    "reviewed": false,
    "manual": false,
    "warnings": []
@@ -3312,6 +6476,17 @@
    "code": "LEU",
    "market": "미국 상장",
    "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "lf": {
+   "name": "LF",
+   "code": "093050",
+   "market": "코스피",
+   "country": "KR",
    "as_of": "2026-11-08",
    "auto": true,
    "reviewed": false,
@@ -3417,6 +6592,28 @@
    "manual": false,
    "warnings": []
   },
+  "lhx": {
+   "name": "L3해리스",
+   "code": "LHX",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "li": {
+   "name": "리오토",
+   "code": "LI",
+   "market": "중국 상장",
+   "country": "CN",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "ligachem": {
    "name": "리가켐바이오",
    "code": "141080",
@@ -3429,7 +6626,7 @@
    "warnings": []
   },
   "lignex1": {
-   "name": "LIG넥스원",
+   "name": "LIG D&A",
    "code": "079550",
    "market": "코스피",
    "country": "KR",
@@ -3494,6 +6691,17 @@
    "manual": false,
    "warnings": []
   },
+  "longi": {
+   "name": "론지",
+   "code": "601012",
+   "market": "중국 상장",
+   "country": "CN",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "lonza": {
    "name": "론자",
    "code": "LONN",
@@ -3511,7 +6719,7 @@
    "market": "프랑스 상장",
    "country": "FR",
    "as_of": "2026-11-08",
-   "auto": true,
+   "auto": false,
    "reviewed": false,
    "manual": false,
    "warnings": []
@@ -3519,6 +6727,17 @@
   "lotte": {
    "name": "롯데케미칼",
    "code": "011170",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "lottechil": {
+   "name": "롯데칠성음료",
+   "code": "005300",
    "market": "코스피",
    "country": "KR",
    "as_of": "2026-11-08",
@@ -3552,6 +6771,17 @@
   "lottehold": {
    "name": "롯데지주",
    "code": "004990",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "lotteinno": {
+   "name": "롯데이노베이트",
+   "code": "286940",
    "market": "코스피",
    "country": "KR",
    "as_of": "2026-11-08",
@@ -3604,6 +6834,17 @@
    "manual": false,
    "warnings": []
   },
+  "lotvac": {
+   "name": "엘오티베큠",
+   "code": "083310",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "ls": {
    "name": "LS",
    "code": "006260",
@@ -3626,10 +6867,32 @@
    "manual": false,
    "warnings": []
   },
+  "lsecoe": {
+   "name": "LS에코에너지",
+   "code": "229640",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "lselec": {
    "name": "LS일렉트릭",
    "code": "010120",
    "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "lsmat": {
+   "name": "LS머트리얼즈",
+   "code": "417200",
+   "market": "코스닥",
    "country": "KR",
    "as_of": "2026-11-08",
    "auto": true,
@@ -3670,6 +6933,28 @@
    "manual": false,
    "warnings": []
   },
+  "lvmh": {
+   "name": "LVMH",
+   "code": "MC",
+   "market": "프랑스 상장",
+   "country": "FR",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "lvs": {
+   "name": "라스베이거스샌즈",
+   "code": "LVS",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "lxhaus": {
    "name": "LX하우시스",
    "code": "108670",
@@ -3690,6 +6975,17 @@
    "code": "108320",
    "market": "코스피",
    "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "lyb": {
+   "name": "라이온델바셀",
+   "code": "LYB",
+   "market": "네덜란드 상장",
+   "country": "NL",
    "as_of": "2026-11-08",
    "auto": true,
    "reviewed": false,
@@ -3740,6 +7036,17 @@
    "manual": false,
    "warnings": []
   },
+  "maeil": {
+   "name": "매일유업",
+   "code": "267980",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "maersk": {
    "name": "머스크",
    "code": "MAERSK-B",
@@ -3762,6 +7069,28 @@
    "manual": false,
    "warnings": []
   },
+  "manyo": {
+   "name": "마녀공장",
+   "code": "439090",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "mar": {
+   "name": "메리어트",
+   "code": "MAR",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "mbg": {
    "name": "메르세데스-벤츠",
    "code": "MBG",
@@ -3773,11 +7102,33 @@
    "manual": false,
    "warnings": []
   },
+  "mchp": {
+   "name": "마이크로칩",
+   "code": "MCHP",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "mcnex": {
    "name": "엠씨넥스",
    "code": "097520",
-   "market": "코스닥",
+   "market": "코스피",
    "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "mdlz": {
+   "name": "몬델리즈",
+   "code": "MDLZ",
+   "market": "미국 상장",
+   "country": "US",
    "as_of": "2026-11-08",
    "auto": true,
    "reviewed": false,
@@ -3800,6 +7151,39 @@
    "code": "2454",
    "market": "대만 상장",
    "country": "TW",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "medytox": {
+   "name": "메디톡스",
+   "code": "086900",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "melco": {
+   "name": "미쓰비시전기",
+   "code": "6503",
+   "market": "일본 상장",
+   "country": "JP",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "merckkgaa": {
+   "name": "머크(독일)",
+   "code": "MRK",
+   "market": "독일 상장",
+   "country": "DE",
    "as_of": "2026-11-08",
    "auto": false,
    "reviewed": false,
@@ -3861,11 +7245,66 @@
    "manual": false,
    "warnings": []
   },
+  "mico": {
+   "name": "미코",
+   "code": "059090",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "midea": {
+   "name": "메이디",
+   "code": "000333",
+   "market": "중국 상장",
+   "country": "CN",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "mindray": {
+   "name": "마인드레이",
+   "code": "300760",
+   "market": "중국 상장",
+   "country": "CN",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "mirae": {
    "name": "미래에셋증권",
    "code": "006800",
    "market": "코스피",
    "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "mkif": {
+   "name": "맥쿼리인프라",
+   "code": "088980",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "mmm": {
+   "name": "3M",
+   "code": "MMM",
+   "market": "미국 상장",
+   "country": "US",
    "as_of": "2026-11-08",
    "auto": true,
    "reviewed": false,
@@ -3898,6 +7337,50 @@
    "name": "현대모비스",
    "code": "012330",
    "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "modetour": {
+   "name": "모두투어",
+   "code": "080160",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "mos": {
+   "name": "모자이크",
+   "code": "MOS",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "motrex": {
+   "name": "모트렉스",
+   "code": "118990",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "movex": {
+   "name": "현대무벡스",
+   "code": "319400",
+   "market": "코스닥",
    "country": "KR",
    "as_of": "2026-11-08",
    "auto": true,
@@ -3938,6 +7421,17 @@
    "manual": false,
    "warnings": []
   },
+  "ms": {
+   "name": "모건스탠리",
+   "code": "MS",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "msci": {
    "name": "MSCI",
    "code": "MSCI",
@@ -3960,6 +7454,28 @@
    "manual": false,
    "warnings": []
   },
+  "mt": {
+   "name": "아르셀로미탈",
+   "code": "MT",
+   "market": "룩셈부르크 상장",
+   "country": "LU",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "mtu": {
+   "name": "MTU에어로엔진",
+   "code": "MTX",
+   "market": "독일 상장",
+   "country": "DE",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "mu": {
    "name": "마이크론",
    "code": "MU",
@@ -3971,6 +7487,28 @@
    "manual": false,
    "warnings": []
   },
+  "mufg": {
+   "name": "미쓰비시UFJ",
+   "code": "8306",
+   "market": "일본 상장",
+   "country": "JP",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "murata": {
+   "name": "무라타제작소",
+   "code": "6981",
+   "market": "일본 상장",
+   "country": "JP",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "nabtesco": {
    "name": "나브테스코",
    "code": "6268",
@@ -3978,6 +7516,50 @@
    "country": "JP",
    "as_of": "2026-11-08",
    "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "namhae": {
+   "name": "남해화학",
+   "code": "025860",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "nanoshin": {
+   "name": "나노신소재",
+   "code": "121600",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "nanya": {
+   "name": "난야",
+   "code": "2408",
+   "market": "대만 상장",
+   "country": "TW",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "naturehold": {
+   "name": "더네이쳐홀딩스",
+   "code": "298540",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
    "reviewed": false,
    "manual": false,
    "warnings": []
@@ -4004,8 +7586,19 @@
    "manual": false,
    "warnings": []
   },
+  "nbis": {
+   "name": "네비우스",
+   "code": "NBIS",
+   "market": "네덜란드 상장",
+   "country": "NL",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "ncsoft": {
-   "name": "엔씨소프트",
+   "name": "엔씨(NC)",
    "code": "036570",
    "market": "코스피",
    "country": "KR",
@@ -4026,6 +7619,50 @@
    "manual": false,
    "warnings": []
   },
+  "neowiz": {
+   "name": "네오위즈",
+   "code": "095660",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "nepes": {
+   "name": "네패스",
+   "code": "033640",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "nesn": {
+   "name": "네슬레",
+   "code": "NESN",
+   "market": "스위스 상장",
+   "country": "CH",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "net": {
+   "name": "클라우드플레어",
+   "code": "NET",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "netmarble": {
    "name": "넷마블",
    "code": "251270",
@@ -4036,6 +7673,30 @@
    "reviewed": false,
    "manual": false,
    "warnings": []
+  },
+  "neuromeka": {
+   "name": "뉴로메카",
+   "code": "348340",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "nexans": {
+   "name": "넥상스",
+   "code": "NEX",
+   "market": "프랑스 상장",
+   "country": "FR",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": [
+    "문맥 확인: '전망' (.summary)"
+   ]
   },
   "nexen": {
    "name": "넥센타이어",
@@ -4055,6 +7716,28 @@
    "country": "JP",
    "as_of": "2026-11-08",
    "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "nextchip": {
+   "name": "넥스트칩",
+   "code": "396270",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "nexteel": {
+   "name": "넥스틸",
+   "code": "092790",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
    "reviewed": false,
    "manual": false,
    "warnings": []
@@ -4081,6 +7764,17 @@
    "manual": false,
    "warnings": []
   },
+  "nhn": {
+   "name": "NHN",
+   "code": "181710",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "nhsec": {
    "name": "NH투자증권",
    "code": "005940",
@@ -4088,6 +7782,17 @@
    "country": "KR",
    "as_of": "2026-11-08",
    "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "nidec": {
+   "name": "니덱",
+   "code": "6594",
+   "market": "일본 상장",
+   "country": "JP",
+   "as_of": "2026-11-08",
+   "auto": false,
    "reviewed": false,
    "manual": false,
    "warnings": []
@@ -4103,6 +7808,17 @@
    "manual": false,
    "warnings": []
   },
+  "nio": {
+   "name": "니오",
+   "code": "NIO",
+   "market": "중국 상장",
+   "country": "CN",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "nippon": {
    "name": "일본제철",
    "code": "5401",
@@ -4114,9 +7830,31 @@
    "manual": false,
    "warnings": []
   },
+  "nissan": {
+   "name": "닛산",
+   "code": "7201",
+   "market": "일본 상장",
+   "country": "JP",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "nissin": {
    "name": "닛신식품",
    "code": "2897",
+   "market": "일본 상장",
+   "country": "JP",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "nitto": {
+   "name": "닛토덴코",
+   "code": "6988",
    "market": "일본 상장",
    "country": "JP",
    "as_of": "2026-11-08",
@@ -4169,6 +7907,28 @@
    "manual": false,
    "warnings": []
   },
+  "nongwoo": {
+   "name": "NH농우바이오",
+   "code": "054050",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "nordex": {
+   "name": "노르덱스",
+   "code": "NDX1",
+   "market": "독일 상장",
+   "country": "DE",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "northrare": {
    "name": "북방희토",
    "code": "600111",
@@ -4180,11 +7940,44 @@
    "manual": false,
    "warnings": []
   },
+  "nova": {
+   "name": "노바",
+   "code": "NVMI",
+   "market": "이스라엘 상장",
+   "country": "IL",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "novatek": {
+   "name": "노바텍",
+   "code": "3034",
+   "market": "대만 상장",
+   "country": "TW",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "now": {
    "name": "서비스나우",
    "code": "NOW",
    "market": "미국 상장",
    "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "ntes": {
+   "name": "넷이즈",
+   "code": "NTES",
+   "market": "중국 상장",
+   "country": "CN",
    "as_of": "2026-11-08",
    "auto": true,
    "reviewed": false,
@@ -4248,11 +8041,55 @@
    "manual": false,
    "warnings": []
   },
+  "nvt": {
+   "name": "엔벤트",
+   "code": "NVT",
+   "market": "영국 상장",
+   "country": "GB",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "nxe": {
+   "name": "넥스젠",
+   "code": "NXE",
+   "market": "캐나다 상장",
+   "country": "CA",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "nxp": {
    "name": "NXP",
    "code": "NXPI",
    "market": "네덜란드 상장",
    "country": "NL",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "nxt": {
+   "name": "넥스트파워",
+   "code": "NXT",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "o": {
+   "name": "리얼티인컴",
+   "code": "O",
+   "market": "미국 상장",
+   "country": "US",
    "as_of": "2026-11-08",
    "auto": true,
    "reviewed": false,
@@ -4270,9 +8107,31 @@
    "manual": false,
    "warnings": []
   },
+  "oe": {
+   "name": "오이솔루션",
+   "code": "138080",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "oklo": {
    "name": "오클로",
    "code": "OKLO",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "oled": {
+   "name": "유니버설디스플레이",
+   "code": "OLED",
    "market": "미국 상장",
    "country": "US",
    "as_of": "2026-11-08",
@@ -4292,9 +8151,53 @@
    "manual": false,
    "warnings": []
   },
+  "olix": {
+   "name": "올릭스",
+   "code": "226950",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "olympus": {
+   "name": "올림푸스",
+   "code": "7733",
+   "market": "일본 상장",
+   "country": "JP",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "onon": {
+   "name": "온",
+   "code": "ONON",
+   "market": "스위스 상장",
+   "country": "CH",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "onsemi": {
    "name": "온세미",
    "code": "ON",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "onto": {
+   "name": "온투이노베이션",
+   "code": "ONTO",
    "market": "미국 상장",
    "country": "US",
    "as_of": "2026-11-08",
@@ -4314,11 +8217,44 @@
    "manual": false,
    "warnings": []
   },
+  "openedges": {
+   "name": "오픈엣지테크놀로지",
+   "code": "394280",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "orbitech": {
+   "name": "오르비텍",
+   "code": "046120",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "orcl": {
    "name": "오라클",
    "code": "ORCL",
    "market": "미국 상장",
    "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "oriental": {
+   "name": "오리엔탈정공",
+   "code": "014940",
+   "market": "코스닥",
+   "country": "KR",
    "as_of": "2026-11-08",
    "auto": true,
    "reviewed": false,
@@ -4343,6 +8279,17 @@
    "country": "DK",
    "as_of": "2026-11-08",
    "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "oscotec": {
+   "name": "오스코텍",
+   "code": "039200",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
    "reviewed": false,
    "manual": false,
    "warnings": []
@@ -4416,7 +8363,7 @@
   "paradise": {
    "name": "파라다이스",
    "code": "034230",
-   "market": "코스닥",
+   "market": "코스피",
    "country": "KR",
    "as_of": "2026-11-08",
    "auto": true,
@@ -4468,6 +8415,28 @@
    "manual": false,
    "warnings": []
   },
+  "pegatron": {
+   "name": "페가트론",
+   "code": "4938",
+   "market": "대만 상장",
+   "country": "TW",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "pep": {
+   "name": "펩시코",
+   "code": "PEP",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "peptron": {
    "name": "펩트론",
    "code": "087010",
@@ -4512,13 +8481,46 @@
    "manual": false,
    "warnings": []
   },
+  "phia": {
+   "name": "필립스",
+   "code": "PHIA",
+   "market": "네덜란드 상장",
+   "country": "NL",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "pi": {
    "name": "PI첨단소재",
    "code": "178920",
-   "market": "코스닥",
+   "market": "코스피",
    "country": "KR",
    "as_of": "2026-11-08",
    "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "pld": {
+   "name": "프롤로지스",
+   "code": "PLD",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "pls": {
+   "name": "필바라미네랄스",
+   "code": "PLS",
+   "market": "호주 상장",
+   "country": "AU",
+   "as_of": "2026-11-08",
+   "auto": false,
    "reviewed": false,
    "manual": false,
    "warnings": []
@@ -4539,6 +8541,52 @@
    "code": "PM",
    "market": "미국 상장",
    "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "pnctech": {
+   "name": "피앤씨테크",
+   "code": "237750",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": [
+    "문맥 확인: '전망' (.summary)"
+   ]
+  },
+  "pnt": {
+   "name": "피엔티",
+   "code": "137400",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "polaris": {
+   "name": "폴라리스오피스",
+   "code": "041020",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "pony": {
+   "name": "포니AI",
+   "code": "PONY",
+   "market": "중국 상장",
+   "country": "CN",
    "as_of": "2026-11-08",
    "auto": true,
    "reviewed": false,
@@ -4567,6 +8615,17 @@
    "manual": false,
    "warnings": []
   },
+  "poscodx": {
+   "name": "포스코DX",
+   "code": "022100",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "poscofm": {
    "name": "포스코퓨처엠",
    "code": "003670",
@@ -4582,6 +8641,50 @@
    "name": "포스코인터내셔널",
    "code": "047050",
    "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "poscomtech": {
+   "name": "포스코엠텍",
+   "code": "009520",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "poscosteelion": {
+   "name": "포스코스틸리온",
+   "code": "058430",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "pouchen": {
+   "name": "푸첸",
+   "code": "9904",
+   "market": "대만 상장",
+   "country": "TW",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "protec": {
+   "name": "프로텍",
+   "code": "053610",
+   "market": "코스닥",
    "country": "KR",
    "as_of": "2026-11-08",
    "auto": true,
@@ -4622,9 +8725,64 @@
    "manual": false,
    "warnings": []
   },
+  "pulmuone": {
+   "name": "풀무원",
+   "code": "017810",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "pumtech": {
+   "name": "펌텍코리아",
+   "code": "251970",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "pwr": {
+   "name": "퀀타 서비스",
+   "code": "PWR",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "pypl": {
+   "name": "페이팔",
+   "code": "PYPL",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "qcom": {
    "name": "퀄컴",
    "code": "QCOM",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "qs": {
+   "name": "퀀텀스케이프",
+   "code": "QS",
    "market": "미국 상장",
    "country": "US",
    "as_of": "2026-11-08",
@@ -4649,6 +8807,39 @@
    "code": "277810",
    "market": "코스닥",
    "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "raon": {
+   "name": "라온시큐어",
+   "code": "042510",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "ray": {
+   "name": "레이",
+   "code": "228670",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "rblx": {
+   "name": "로블록스",
+   "code": "RBLX",
+   "market": "미국 상장",
+   "country": "US",
    "as_of": "2026-11-08",
    "auto": true,
    "reviewed": false,
@@ -4691,6 +8882,17 @@
   "renesas": {
    "name": "르네사스",
    "code": "6723",
+   "market": "일본 상장",
+   "country": "JP",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "resonac": {
+   "name": "레조낙",
+   "code": "4004",
    "market": "일본 상장",
    "country": "JP",
    "as_of": "2026-11-08",
@@ -4754,6 +8956,17 @@
    "manual": false,
    "warnings": []
   },
+  "robostar": {
+   "name": "로보스타",
+   "code": "090360",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "robotis": {
    "name": "로보티즈",
    "code": "108490",
@@ -4770,6 +8983,17 @@
    "code": "ROG",
    "market": "스위스 상장",
    "country": "CH",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "rok": {
+   "name": "로크웰오토메이션",
+   "code": "ROK",
+   "market": "미국 상장",
+   "country": "US",
    "as_of": "2026-11-08",
    "auto": true,
    "reviewed": false,
@@ -4798,6 +9022,28 @@
    "manual": false,
    "warnings": []
   },
+  "rsauto": {
+   "name": "알에스오토메이션",
+   "code": "140670",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "rsg": {
+   "name": "리퍼블릭서비스",
+   "code": "RSG",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "rtx": {
    "name": "RTX",
    "code": "RTX",
@@ -4805,6 +9051,17 @@
    "country": "US",
    "as_of": "2026-11-08",
    "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "rwe": {
+   "name": "RWE",
+   "code": "RWE",
+   "market": "독일 상장",
+   "country": "DE",
+   "as_of": "2026-11-08",
+   "auto": false,
    "reviewed": false,
    "manual": false,
    "warnings": []
@@ -4820,6 +9077,17 @@
    "manual": false,
    "warnings": []
   },
+  "saebit": {
+   "name": "새빗켐",
+   "code": "107600",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "safran": {
    "name": "사프란",
    "code": "SAF",
@@ -4827,6 +9095,50 @@
    "country": "FR",
    "as_of": "2026-11-08",
    "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "saltlux": {
+   "name": "솔트룩스",
+   "code": "304100",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "sama": {
+   "name": "삼아알미늄",
+   "code": "006110",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "samcard": {
+   "name": "삼성카드",
+   "code": "029780",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "samchundang": {
+   "name": "삼천당제약",
+   "code": "000250",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
    "reviewed": false,
    "manual": false,
    "warnings": []
@@ -4853,10 +9165,32 @@
    "manual": false,
    "warnings": []
   },
+  "samickthk": {
+   "name": "삼익THK",
+   "code": "004380",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "samlife": {
    "name": "삼성생명",
    "code": "032830",
    "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "sampyocem": {
+   "name": "삼표시멘트",
+   "code": "038500",
+   "market": "코스닥",
    "country": "KR",
    "as_of": "2026-11-08",
    "auto": true,
@@ -4897,9 +9231,42 @@
    "manual": false,
    "warnings": []
   },
+  "samsungfnreit": {
+   "name": "삼성FN리츠",
+   "code": "448730",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "samwhacap": {
+   "name": "삼화콘덴서",
+   "code": "001820",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "samyang": {
    "name": "삼양식품",
    "code": "003230",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "samyangcorp": {
+   "name": "삼양사",
+   "code": "145990",
    "market": "코스피",
    "country": "KR",
    "as_of": "2026-11-08",
@@ -4919,6 +9286,17 @@
    "manual": false,
    "warnings": []
   },
+  "sangsin": {
+   "name": "상신이디피",
+   "code": "091580",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "sanil": {
    "name": "산일전기",
    "code": "062040",
@@ -4926,6 +9304,17 @@
    "country": "KR",
    "as_of": "2026-11-08",
    "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "sany": {
+   "name": "싼이중공업",
+   "code": "600031",
+   "market": "중국 상장",
+   "country": "CN",
+   "as_of": "2026-11-08",
+   "auto": false,
    "reviewed": false,
    "manual": false,
    "warnings": []
@@ -4944,6 +9333,17 @@
   "satrec": {
    "name": "쎄트렉아이",
    "code": "099320",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "sbb": {
+   "name": "에스비비테크",
+   "code": "389500",
    "market": "코스닥",
    "country": "KR",
    "as_of": "2026-11-08",
@@ -4974,11 +9374,55 @@
    "manual": false,
    "warnings": []
   },
+  "scco": {
+   "name": "서던코퍼",
+   "code": "SCCO",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "schindler": {
+   "name": "쉰들러",
+   "code": "SCHP",
+   "market": "스위스 상장",
+   "country": "CH",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "schneider": {
    "name": "슈나이더 일렉트릭",
    "code": "SU",
    "market": "프랑스 상장",
    "country": "FR",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "screen": {
+   "name": "스크린홀딩스",
+   "code": "7735",
+   "market": "일본 상장",
+   "country": "JP",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "sdbio": {
+   "name": "에스디바이오센서",
+   "code": "137310",
+   "market": "코스피",
+   "country": "KR",
    "as_of": "2026-11-08",
    "auto": true,
    "reviewed": false,
@@ -5018,6 +9462,17 @@
    "manual": false,
    "warnings": []
   },
+  "se": {
+   "name": "씨(Sea)",
+   "code": "SE",
+   "market": "싱가포르 상장",
+   "country": "SG",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "seah": {
    "name": "세아베스틸지주",
    "code": "001430",
@@ -5029,9 +9484,42 @@
    "manual": false,
    "warnings": []
   },
+  "seahspecial": {
+   "name": "세아특수강",
+   "code": "",
+   "market": "한국 · 비상장 (세아베스틸지주 계열)",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "seahsteel": {
    "name": "세아제강",
    "code": "306200",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "seahsteelh": {
+   "name": "세아제강지주",
+   "code": "003030",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "sebang": {
+   "name": "세방전지",
+   "code": "004490",
    "market": "코스피",
    "country": "KR",
    "as_of": "2026-11-08",
@@ -5049,6 +9537,17 @@
    "auto": true,
    "reviewed": false,
    "manual": true,
+   "warnings": []
+  },
+  "seegene": {
+   "name": "씨젠",
+   "code": "096530",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
    "warnings": []
   },
   "sejin": {
@@ -5073,6 +9572,17 @@
    "manual": false,
    "warnings": []
   },
+  "semcorp": {
+   "name": "셈코프",
+   "code": "002812",
+   "market": "중국 상장",
+   "country": "CN",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "semes": {
    "name": "세메스",
    "code": "",
@@ -5080,6 +9590,28 @@
    "country": "KR",
    "as_of": "2026-11-08",
    "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "seojeon": {
+   "name": "서전기전",
+   "code": "189860",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "seojin": {
+   "name": "서진시스템",
+   "code": "178320",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
    "reviewed": false,
    "manual": false,
    "warnings": []
@@ -5095,6 +9627,28 @@
    "manual": false,
    "warnings": []
   },
+  "seven": {
+   "name": "세븐앤아이",
+   "code": "3382",
+   "market": "일본 상장",
+   "country": "JP",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "sharp": {
+   "name": "샤프",
+   "code": "6753",
+   "market": "일본 상장",
+   "country": "JP",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "shel": {
    "name": "셸",
    "code": "SHEL",
@@ -5102,6 +9656,17 @@
    "country": "GB",
    "as_of": "2026-11-08",
    "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "shenzhou": {
+   "name": "선저우",
+   "code": "2313",
+   "market": "홍콩 상장",
+   "country": "HK",
+   "as_of": "2026-11-08",
+   "auto": false,
    "reviewed": false,
    "manual": false,
    "warnings": []
@@ -5150,9 +9715,42 @@
    "manual": false,
    "warnings": []
   },
+  "shinhanalpha": {
+   "name": "신한알파리츠",
+   "code": "293940",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "shinheung": {
+   "name": "신흥에스이씨",
+   "code": "243840",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "shinsegae": {
    "name": "신세계",
    "code": "004170",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "shinsung": {
+   "name": "신성이엔지",
+   "code": "011930",
    "market": "코스피",
    "country": "KR",
    "as_of": "2026-11-08",
@@ -5183,11 +9781,55 @@
    "manual": false,
    "warnings": []
   },
+  "shop": {
+   "name": "쇼피파이",
+   "code": "SHOP",
+   "market": "캐나다 상장",
+   "country": "CA",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "showbox": {
+   "name": "쇼박스",
+   "code": "086980",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "siemens": {
+   "name": "지멘스",
+   "code": "SIE",
+   "market": "독일 상장",
+   "country": "DE",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "siemense": {
    "name": "지멘스 에너지",
    "code": "ENR",
    "market": "독일 상장",
    "country": "DE",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "sikorea": {
+   "name": "신세계인터내셔날",
+   "code": "031430",
+   "market": "코스피",
+   "country": "KR",
    "as_of": "2026-11-08",
    "auto": true,
    "reviewed": false,
@@ -5201,6 +9843,17 @@
    "country": "KR",
    "as_of": "2026-11-08",
    "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "siltronic": {
+   "name": "실트로닉",
+   "code": "WAF",
+   "market": "독일 상장",
+   "country": "DE",
+   "as_of": "2026-11-08",
+   "auto": false,
    "reviewed": false,
    "manual": false,
    "warnings": []
@@ -5274,6 +9927,28 @@
   "skc": {
    "name": "SKC",
    "code": "011790",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "sketernix": {
+   "name": "SK이터닉스",
+   "code": "475150",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "skgas": {
+   "name": "SK가스",
+   "code": "018670",
    "market": "코스피",
    "country": "KR",
    "as_of": "2026-11-08",
@@ -5395,6 +10070,17 @@
    "manual": false,
    "warnings": []
   },
+  "sl": {
+   "name": "에스엘",
+   "code": "005850",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "sm": {
    "name": "에스엠",
    "code": "041510",
@@ -5406,6 +10092,17 @@
    "manual": false,
    "warnings": []
   },
+  "smc": {
+   "name": "SMC",
+   "code": "6273",
+   "market": "일본 상장",
+   "country": "JP",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "smci": {
    "name": "슈퍼마이크로",
    "code": "SMCI",
@@ -5413,6 +10110,28 @@
    "country": "US",
    "as_of": "2026-11-08",
    "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "smic": {
+   "name": "SMIC",
+   "code": "0981",
+   "market": "중국 상장",
+   "country": "CN",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "smm": {
+   "name": "스미토모금속광산",
+   "code": "5713",
+   "market": "일본 상장",
+   "country": "JP",
+   "as_of": "2026-11-08",
+   "auto": false,
    "reviewed": false,
    "manual": false,
    "warnings": []
@@ -5450,6 +10169,17 @@
    "manual": false,
    "warnings": []
   },
+  "snps": {
+   "name": "시놉시스",
+   "code": "SNPS",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "snstech": {
    "name": "에스앤에스텍",
    "code": "101490",
@@ -5477,6 +10207,28 @@
    "code": "SNY",
    "market": "프랑스 상장",
    "country": "FR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "so": {
+   "name": "서던컴퍼니",
+   "code": "SO",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "socar": {
+   "name": "쏘카",
+   "code": "403550",
+   "market": "코스피",
+   "country": "KR",
    "as_of": "2026-11-08",
    "auto": true,
    "reviewed": false,
@@ -5538,11 +10290,44 @@
    "manual": false,
    "warnings": []
   },
+  "songwon": {
+   "name": "송원산업",
+   "code": "004430",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "sony": {
    "name": "소니",
    "code": "SONY",
    "market": "일본 상장",
    "country": "JP",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "soop": {
+   "name": "SOOP",
+   "code": "067160",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "soosan": {
+   "name": "수산인더스트리",
+   "code": "126720",
+   "market": "코스피",
+   "country": "KR",
    "as_of": "2026-11-08",
    "auto": true,
    "reviewed": false,
@@ -5571,11 +10356,44 @@
    "manual": false,
    "warnings": []
   },
+  "spc": {
+   "name": "삼립",
+   "code": "005610",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "speco": {
+   "name": "스페코",
+   "code": "013810",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "spg": {
    "name": "에스피지",
    "code": "058610",
    "market": "코스닥",
    "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "spgi": {
+   "name": "S&P글로벌",
+   "code": "SPGI",
+   "market": "미국 상장",
+   "country": "US",
    "as_of": "2026-11-08",
    "auto": true,
    "reviewed": false,
@@ -5595,7 +10413,7 @@
   },
   "sqm": {
    "name": "SQM",
-   "code": "SQM",
+   "code": "SQM-B",
    "market": "칠레 상장",
    "country": "CL",
    "as_of": "2026-11-08",
@@ -5606,8 +10424,30 @@
   },
   "sscne": {
    "name": "쌍용C&E",
-   "code": "003410",
+   "code": "",
+   "market": "한국 · 비상장 (한앤컴퍼니, 2024년 상장폐지)",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "ssgic": {
+   "name": "신세계I&C",
+   "code": "035510",
    "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "sti": {
+   "name": "에스티아이",
+   "code": "039440",
+   "market": "코스닥",
    "country": "KR",
    "as_of": "2026-11-08",
    "auto": true,
@@ -5626,11 +10466,55 @@
    "manual": false,
    "warnings": []
   },
+  "stld": {
+   "name": "스틸다이내믹스",
+   "code": "STLD",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "stm": {
+   "name": "ST마이크로",
+   "code": "STM",
+   "market": "스위스 상장",
+   "country": "CH",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "stpharm": {
    "name": "에스티팜",
    "code": "237690",
    "market": "코스닥",
    "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "straumann": {
+   "name": "스트라우만",
+   "code": "STMN",
+   "market": "스위스 상장",
+   "country": "CH",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "stx": {
+   "name": "씨게이트",
+   "code": "STX",
+   "market": "미국 상장",
+   "country": "US",
    "as_of": "2026-11-08",
    "auto": true,
    "reviewed": false,
@@ -5651,6 +10535,28 @@
   "sumco": {
    "name": "섬코",
    "code": "3436",
+   "market": "일본 상장",
+   "country": "JP",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "sumichem": {
+   "name": "스미토모화학",
+   "code": "4005",
+   "market": "일본 상장",
+   "country": "JP",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "sumielec": {
+   "name": "스미토모전기",
+   "code": "5802",
    "market": "일본 상장",
    "country": "JP",
    "as_of": "2026-11-08",
@@ -5681,11 +10587,99 @@
    "manual": false,
    "warnings": []
   },
+  "sungshin": {
+   "name": "성신양회",
+   "code": "004980",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "sungwoo": {
+   "name": "성우하이텍",
+   "code": "015750",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "sunic": {
    "name": "선익시스템",
    "code": "171090",
    "market": "코스닥",
    "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "sunjin": {
+   "name": "선진",
+   "code": "136490",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "sunny": {
+   "name": "서니옵티컬",
+   "code": "2382",
+   "market": "홍콩 상장",
+   "country": "HK",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "suzuki": {
+   "name": "스즈키",
+   "code": "7269",
+   "market": "일본 상장",
+   "country": "JP",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "swks": {
+   "name": "스카이웍스",
+   "code": "SWKS",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "syk": {
+   "name": "스트라이커",
+   "code": "SYK",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "sym": {
+   "name": "심보틱",
+   "code": "SYM",
+   "market": "미국 상장",
+   "country": "US",
    "as_of": "2026-11-08",
    "auto": true,
    "reviewed": false,
@@ -5703,6 +10697,39 @@
    "manual": false,
    "warnings": []
   },
+  "taekwangind": {
+   "name": "태광산업",
+   "code": "003240",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "taepyung": {
+   "name": "TP",
+   "code": "007980",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "taeyoung": {
+   "name": "태영건설",
+   "code": "009410",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "taihan": {
    "name": "대한전선",
    "code": "001440",
@@ -5710,6 +10737,17 @@
    "country": "KR",
    "as_of": "2026-11-08",
    "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "takeda": {
+   "name": "다케다",
+   "code": "4502",
+   "market": "일본 상장",
+   "country": "JP",
+   "as_of": "2026-11-08",
+   "auto": false,
    "reviewed": false,
    "manual": false,
    "warnings": []
@@ -5747,6 +10785,39 @@
    "manual": false,
    "warnings": []
   },
+  "tcom": {
+   "name": "트립닷컴",
+   "code": "TCOM",
+   "market": "중국 상장",
+   "country": "CN",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "tdg": {
+   "name": "트랜스다임",
+   "code": "TDG",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "tdk": {
+   "name": "TDK",
+   "code": "6762",
+   "market": "일본 상장",
+   "country": "JP",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "techwing": {
    "name": "테크윙",
    "code": "089030",
@@ -5760,6 +10831,28 @@
     "문맥 확인: '전망' (.chain.groups[0].rows[0].note)"
    ]
   },
+  "teck": {
+   "name": "테크리소시스",
+   "code": "TECK",
+   "market": "캐나다 상장",
+   "country": "CA",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "tecon": {
+   "name": "TE커넥티비티",
+   "code": "TEL",
+   "market": "스위스 상장",
+   "country": "CH",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "tel": {
    "name": "도쿄일렉트론",
    "code": "8035",
@@ -5767,6 +10860,28 @@
    "country": "JP",
    "as_of": "2026-11-08",
    "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "telechips": {
+   "name": "텔레칩스",
+   "code": "054450",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "tem": {
+   "name": "템퍼스AI",
+   "code": "TEM",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
    "reviewed": false,
    "manual": false,
    "warnings": []
@@ -5793,6 +10908,28 @@
    "manual": false,
    "warnings": []
   },
+  "tes": {
+   "name": "테스",
+   "code": "095610",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "tesna": {
+   "name": "두산테스나",
+   "code": "131970",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "tgt": {
    "name": "타깃",
    "code": "TGT",
@@ -5811,6 +10948,39 @@
    "country": "FR",
    "as_of": "2026-11-08",
    "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "tianqi": {
+   "name": "톈치리튬",
+   "code": "002466",
+   "market": "중국 상장",
+   "country": "CN",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "tissuegene": {
+   "name": "코오롱티슈진",
+   "code": "950160",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "tlb": {
+   "name": "티엘비",
+   "code": "356860",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
    "reviewed": false,
    "manual": false,
    "warnings": []
@@ -5837,11 +11007,44 @@
    "manual": false,
    "warnings": []
   },
+  "tmo": {
+   "name": "써모피셔",
+   "code": "TMO",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "tmus": {
+   "name": "T모바일 US",
+   "code": "TMUS",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "tok": {
    "name": "도쿄오카공업",
    "code": "4186",
    "market": "일본 상장",
    "country": "JP",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "tongyang": {
+   "name": "동양생명",
+   "code": "",
+   "market": "한국 · 비상장 (우리금융 자회사)",
+   "country": "KR",
    "as_of": "2026-11-08",
    "auto": false,
    "reviewed": false,
@@ -5881,6 +11084,39 @@
    "manual": false,
    "warnings": []
   },
+  "transsion": {
+   "name": "트랜션",
+   "code": "688036",
+   "market": "중국 상장",
+   "country": "CN",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "trobotics": {
+   "name": "티로보틱스",
+   "code": "117730",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "tse": {
+   "name": "티에스이",
+   "code": "131290",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "tsla": {
    "name": "테슬라",
    "code": "TSLA",
@@ -5898,7 +11134,51 @@
    "market": "대만 상장",
    "country": "TW",
    "as_of": "2026-11-08",
-   "auto": false,
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "tsn": {
+   "name": "타이슨푸드",
+   "code": "TSN",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "tte": {
+   "name": "토탈에너지스",
+   "code": "TTE",
+   "market": "프랑스 상장",
+   "country": "FR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "ttwo": {
+   "name": "테이크투",
+   "code": "TTWO",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "tway": {
+   "name": "트리니티항공",
+   "code": "091810",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
    "reviewed": false,
    "manual": false,
    "warnings": []
@@ -5925,6 +11205,50 @@
    "manual": false,
    "warnings": []
   },
+  "uber": {
+   "name": "우버",
+   "code": "UBER",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "ubiquoss": {
+   "name": "유비쿼스",
+   "code": "264450",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "ubtech": {
+   "name": "유비테크",
+   "code": "9880",
+   "market": "홍콩 상장",
+   "country": "HK",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "uec": {
+   "name": "우라늄 에너지",
+   "code": "UEC",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "ulta": {
    "name": "울타 뷰티",
    "code": "ULTA",
@@ -5932,6 +11256,17 @@
    "country": "US",
    "as_of": "2026-11-08",
    "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "umc": {
+   "name": "UMC",
+   "code": "2303",
+   "market": "대만 상장",
+   "country": "TW",
+   "as_of": "2026-11-08",
+   "auto": false,
    "reviewed": false,
    "manual": false,
    "warnings": []
@@ -5958,6 +11293,17 @@
    "manual": false,
    "warnings": []
   },
+  "unilever": {
+   "name": "유니레버",
+   "code": "ULVR",
+   "market": "영국 상장",
+   "country": "GB",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "unimicron": {
    "name": "유니마이크론",
    "code": "3037",
@@ -5969,6 +11315,17 @@
    "manual": false,
    "warnings": []
   },
+  "unison": {
+   "name": "유니슨",
+   "code": "018000",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "unitree": {
    "name": "유니트리",
    "code": "",
@@ -5976,6 +11333,28 @@
    "country": "CN",
    "as_of": "2026-11-08",
    "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "ups": {
+   "name": "UPS",
+   "code": "UPS",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "uuuu": {
+   "name": "에너지퓨얼스",
+   "code": "UUUU",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
    "reviewed": false,
    "manual": false,
    "warnings": []
@@ -6002,6 +11381,39 @@
    "manual": false,
    "warnings": []
   },
+  "valeo": {
+   "name": "발레오",
+   "code": "FR",
+   "market": "프랑스 상장",
+   "country": "FR",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "vatech": {
+   "name": "바텍",
+   "code": "043150",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "veolia": {
+   "name": "베올리아",
+   "code": "VIE",
+   "market": "프랑스 상장",
+   "country": "FR",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "vestas": {
    "name": "베스타스",
    "code": "VWS",
@@ -6024,6 +11436,105 @@
    "manual": false,
    "warnings": []
   },
+  "vg": {
+   "name": "벤처글로벌",
+   "code": "VG",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "victek": {
+   "name": "빅텍",
+   "code": "065450",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "vinatech": {
+   "name": "비나텍",
+   "code": "126340",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "vinci": {
+   "name": "뱅시",
+   "code": "DG",
+   "market": "프랑스 상장",
+   "country": "FR",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "visionox": {
+   "name": "비전옥스",
+   "code": "002387",
+   "market": "중국 상장",
+   "country": "CN",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "vitzrocell": {
+   "name": "비츠로셀",
+   "code": "082920",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "vitzrotech": {
+   "name": "비츠로테크",
+   "code": "042370",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "vmc": {
+   "name": "벌컨머티리얼즈",
+   "code": "VMC",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "volvo": {
+   "name": "볼보그룹",
+   "code": "VOLV-B",
+   "market": "스웨덴 상장",
+   "country": "SE",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "voronoi": {
    "name": "보로노이",
    "code": "310210",
@@ -6038,6 +11549,17 @@
   "vrt": {
    "name": "버티브",
    "code": "VRT",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "vrtx": {
+   "name": "버텍스",
+   "code": "VRTX",
    "market": "미국 상장",
    "country": "US",
    "as_of": "2026-11-08",
@@ -6101,6 +11623,28 @@
    "manual": false,
    "warnings": []
   },
+  "wanhua": {
+   "name": "완화화학",
+   "code": "600309",
+   "market": "중국 상장",
+   "country": "CN",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "wartsila": {
+   "name": "바르질라",
+   "code": "WRT1V",
+   "market": "핀란드 상장",
+   "country": "FI",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "waymo": {
    "name": "웨이모",
    "code": "",
@@ -6117,6 +11661,72 @@
    "code": "WBTN",
    "market": "미국 상장",
    "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "wcp": {
+   "name": "더블유씨피",
+   "code": "393890",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "wdc": {
+   "name": "웨스턴디지털",
+   "code": "WDC",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "wds": {
+   "name": "우드사이드",
+   "code": "WDS",
+   "market": "호주 상장",
+   "country": "AU",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "wdx": {
+   "name": "월덱스",
+   "code": "101160",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "webcash": {
+   "name": "웹케시",
+   "code": "053580",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "webzen": {
+   "name": "웹젠",
+   "code": "069080",
+   "market": "코스닥",
+   "country": "KR",
    "as_of": "2026-11-08",
    "auto": true,
    "reviewed": false,
@@ -6167,6 +11777,50 @@
    "manual": false,
    "warnings": []
   },
+  "wilmar": {
+   "name": "윌마",
+   "code": "F34",
+   "market": "싱가포르 상장",
+   "country": "SG",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "winix": {
+   "name": "위닉스",
+   "code": "044340",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "wins": {
+   "name": "윈스테크넷",
+   "code": "136540",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "wistron": {
+   "name": "위스트론",
+   "code": "3231",
+   "market": "대만 상장",
+   "country": "TW",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "wiwynn": {
    "name": "위윈",
    "code": "6669",
@@ -6181,6 +11835,17 @@
   "wm": {
    "name": "웨이스트매니지먼트",
    "code": "WM",
+   "market": "미국 상장",
+   "country": "US",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "wmg": {
+   "name": "워너뮤직",
+   "code": "WMG",
    "market": "미국 상장",
    "country": "US",
    "as_of": "2026-11-08",
@@ -6211,9 +11876,42 @@
    "manual": false,
    "warnings": []
   },
+  "wonikmat": {
+   "name": "원익머트리얼즈",
+   "code": "104830",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "wonikpne": {
+   "name": "원익피앤이",
+   "code": "217820",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "wonikqnc": {
    "name": "원익QnC",
    "code": "074600",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "wontech": {
+   "name": "원텍",
+   "code": "336570",
    "market": "코스닥",
    "country": "KR",
    "as_of": "2026-11-08",
@@ -6255,11 +11953,33 @@
    "manual": false,
    "warnings": []
   },
+  "wooriti": {
+   "name": "우리기술투자",
+   "code": "041190",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "wuxi": {
    "name": "우시바이오로직스",
    "code": "2269",
    "market": "홍콩 상장",
    "country": "HK",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "wuxiapp": {
+   "name": "우시앱텍",
+   "code": "603259",
+   "market": "중국 상장",
+   "country": "CN",
    "as_of": "2026-11-08",
    "auto": false,
    "reviewed": false,
@@ -6299,6 +12019,50 @@
    "manual": false,
    "warnings": []
   },
+  "xpev": {
+   "name": "샤오펑",
+   "code": "XPEV",
+   "market": "중국 상장",
+   "country": "CN",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "yas": {
+   "name": "야스",
+   "code": "255440",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "yaskawa": {
+   "name": "야스카와전기",
+   "code": "6506",
+   "market": "일본 상장",
+   "country": "JP",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "yc": {
+   "name": "와이씨",
+   "code": "232140",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "yg": {
    "name": "와이지엔터테인먼트",
    "code": "122870",
@@ -6321,9 +12085,31 @@
    "manual": false,
    "warnings": []
   },
+  "yonwoo": {
+   "name": "연우",
+   "code": "",
+   "market": "한국 · 비상장 (한국콜마 계열)",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
   "youngone": {
    "name": "영원무역",
    "code": "111770",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "youngoneh": {
+   "name": "영원무역홀딩스",
+   "code": "009970",
    "market": "코스피",
    "country": "KR",
    "as_of": "2026-11-08",
@@ -6348,6 +12134,72 @@
    "code": "000100",
    "market": "코스피",
    "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "yujinrobot": {
+   "name": "유진로봇",
+   "code": "056080",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "yulchon": {
+   "name": "율촌화학",
+   "code": "008730",
+   "market": "코스피",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "yzj": {
+   "name": "양쯔장조선",
+   "code": "BS6",
+   "market": "싱가포르 상장",
+   "country": "SG",
+   "as_of": "2026-11-08",
+   "auto": false,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "zeus": {
+   "name": "제우스",
+   "code": "079370",
+   "market": "코스닥",
+   "country": "KR",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "zim": {
+   "name": "ZIM",
+   "code": "ZIM",
+   "market": "이스라엘 상장",
+   "country": "IL",
+   "as_of": "2026-11-08",
+   "auto": true,
+   "reviewed": false,
+   "manual": false,
+   "warnings": []
+  },
+  "zs": {
+   "name": "지스케일러",
+   "code": "ZS",
+   "market": "미국 상장",
+   "country": "US",
    "as_of": "2026-11-08",
    "auto": true,
    "reviewed": false,

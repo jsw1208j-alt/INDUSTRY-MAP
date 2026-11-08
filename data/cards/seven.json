@@ -1,0 +1,75 @@
+{
+ "v": 2,
+ "id": "seven",
+ "name": "세븐앤아이",
+ "country": "JP",
+ "codes": [
+  {
+   "code": "3382",
+   "label": "종목코드"
+  }
+ ],
+ "market": "일본 상장",
+ "eyebrow": "유통·물류 사슬",
+ "summary": "세븐일레븐을 가진 일본 유통 회사다. 캐나다 쿠쉬타르의 인수 제안을 받았다가 무산됐다.",
+ "role": "세븐일레븐",
+ "info": "일본 도쿄 · 2005년 지주 설립",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "미국 소비자",
+      "id": "uscons",
+      "item": "편의점",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "BGF리테일",
+      "id": "bgf",
+      "item": "편의점",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "GS리테일",
+      "id": "gsr",
+      "item": "편의점",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 2
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-seven"
+  }
+ ],
+ "business": [
+  "편의점: 일본·북미",
+  "슈퍼마켓"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

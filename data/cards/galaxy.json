@@ -1,0 +1,96 @@
+{
+ "v": 2,
+ "id": "galaxy",
+ "name": "갤럭시엔터",
+ "country": "HK",
+ "codes": [
+  {
+   "code": "0027",
+   "label": "종목코드"
+  }
+ ],
+ "market": "홍콩 상장",
+ "eyebrow": "여행·면세·카지노 사슬",
+ "summary": "마카오 카지노 리조트 회사다. 중국인 관광객 회복에 실적이 달렸다.",
+ "role": "마카오 카지노",
+ "info": "홍콩 · 1991년 설립",
+ "chain": {
+  "groups": [
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "중국 단체관광객",
+      "id": "cntour",
+      "item": "카지노 방문",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "파라다이스",
+      "id": "paradise",
+      "item": "카지노",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "GKL",
+      "id": "gkl",
+      "item": "카지노",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "강원랜드",
+      "id": "kangwon",
+      "item": "카지노",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "롯데관광개발",
+      "id": "lottetour",
+      "item": "카지노",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "라스베이거스샌즈",
+      "id": "lvs",
+      "item": "카지노",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 5
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-galaxy"
+  }
+ ],
+ "business": [
+  "마카오 카지노",
+  "건자재"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

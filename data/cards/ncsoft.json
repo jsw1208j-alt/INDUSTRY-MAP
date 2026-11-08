@@ -1,7 +1,7 @@
 {
  "v": 2,
  "id": "ncsoft",
- "name": "엔씨소프트",
+ "name": "엔씨(NC)",
  "country": "KR",
  "codes": [
   {
@@ -13,7 +13,7 @@
  "eyebrow": "인터넷·게임 사슬",
  "summary": "MMORPG 리니지 시리즈로 성장한 게임 회사. 리니지 매출이 줄면서 구조조정을 했고, 아이온2 등 신작으로 반등을 노린다.",
  "role": "리니지",
- "info": "경기 성남(판교) · 1997년 김택진 창업",
+ "info": "경기 성남(판교) · 1997년 김택진 창업 · 2026년 엔씨에서 사명 변경",
  "chain": {
   "groups": [
    {
@@ -73,9 +73,23 @@
       "item": "게임",
       "note": "",
       "ev": ""
+     },
+     {
+      "name": "NHN",
+      "id": "nhn",
+      "item": "게임",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "컴투스",
+      "id": "com2us",
+      "item": "게임",
+      "note": "",
+      "ev": ""
      }
     ],
-    "total": 6
+    "total": 13
    }
   ]
  },
@@ -84,7 +98,7 @@
    "id": "dart",
    "title": "DART 정기보고서·공시 (자동 수집)",
    "publisher": "금융감독원 DART",
-   "url": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%97%94%EC%94%A8%EC%86%8C%ED%94%84%ED%8A%B8"
+   "url": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%97%94%EC%94%A8%28NC%29"
   },
   {
    "id": "map",
@@ -413,7 +427,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-08T18:41:02+09:00"
+  "built_at": "2026-11-08T21:55:22+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {

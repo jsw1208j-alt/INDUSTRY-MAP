@@ -1,0 +1,56 @@
+{
+ "v": 2,
+ "id": "keyence",
+ "name": "키엔스",
+ "country": "JP",
+ "codes": [
+  {
+   "code": "6861",
+   "label": "종목코드"
+  }
+ ],
+ "market": "일본 상장",
+ "eyebrow": "로봇 사슬",
+ "summary": "공장 자동화용 센서·측정기·비전 장비를 직접 판매하는 회사. 이익률이 50%를 넘는다. 공장을 짓지 않고 생산을 외주로 맡긴다.",
+ "role": "공장 자동화 센서",
+ "info": "일본 오사카 · 1974년 설립",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "기업·개인 고객",
+      "id": "enterprises",
+      "item": "공장 자동화 센서",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-keyence"
+  }
+ ],
+ "business": [
+  "센서",
+  "측정기·비전 시스템",
+  "현미경"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

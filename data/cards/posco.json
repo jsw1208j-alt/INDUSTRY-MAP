@@ -67,9 +67,16 @@
       "item": "열연 코일",
       "note": "",
       "ev": "일반"
+     },
+     {
+      "name": "KG스틸",
+      "id": "kgsteel",
+      "item": "열연 코일",
+      "note": "",
+      "ev": "일반"
      }
     ],
-    "total": 7
+    "total": 9
    },
    {
     "title": "사는 곳 (공급사)",
@@ -94,9 +101,23 @@
       "item": "철광석",
       "note": "",
       "ev": "일반"
+     },
+     {
+      "name": "포스코DX",
+      "id": "poscodx",
+      "item": "제철소 IT·자동화",
+      "note": "",
+      "ev": "일반"
+     },
+     {
+      "name": "포스코엠텍",
+      "id": "poscomtech",
+      "item": "철강 포장·탈산제",
+      "note": "",
+      "ev": "일반"
      }
     ],
-    "total": 3
+    "total": 5
    },
    {
     "title": "지분·협력·돈",
@@ -114,9 +135,23 @@
       "item": "자회사",
       "note": "",
       "ev": "확인"
+     },
+     {
+      "name": "필바라미네랄스",
+      "id": "pls",
+      "item": "리튬 정광(합작)",
+      "note": "",
+      "ev": "확인"
+     },
+     {
+      "name": "뉴로메카",
+      "id": "neuromeka",
+      "item": "지분 투자",
+      "note": "",
+      "ev": "일반"
      }
     ],
-    "total": 2
+    "total": 4
    },
    {
     "title": "경쟁·비교",
@@ -157,21 +192,28 @@
       "ev": ""
      },
      {
-      "name": "앨버말",
-      "id": "alb",
-      "item": "리튬",
+      "name": "KG스틸",
+      "id": "kgsteel",
+      "item": "철강",
       "note": "",
       "ev": ""
      },
      {
-      "name": "리오틴토",
-      "id": "rio",
-      "item": "리튬",
+      "name": "동국씨엠",
+      "id": "dkcm",
+      "item": "철강",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "대한제강",
+      "id": "dsr",
+      "item": "철강",
       "note": "",
       "ev": ""
      }
     ],
-    "total": 7
+    "total": 17
    }
   ]
  },
@@ -500,7 +542,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-08T18:41:02+09:00"
+  "built_at": "2026-11-08T21:55:22+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {

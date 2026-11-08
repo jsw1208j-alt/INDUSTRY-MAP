@@ -1,0 +1,75 @@
+{
+ "v": 2,
+ "id": "largan",
+ "name": "라간",
+ "country": "TW",
+ "codes": [
+  {
+   "code": "3008",
+   "label": "종목코드"
+  }
+ ],
+ "market": "대만 상장",
+ "eyebrow": "스마트폰·PC·가전 사슬",
+ "summary": "스마트폰 카메라 렌즈 세계 1위 회사. 아이폰 렌즈를 대부분 공급한다. 이익률이 매우 높다.",
+ "role": "스마트폰 렌즈 1위",
+ "info": "대만 타이중 · 1987년 설립",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "애플",
+      "id": "aapl",
+      "item": "카메라 렌즈",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "무라타제작소",
+      "id": "murata",
+      "item": "전자 부품",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "TDK",
+      "id": "tdk",
+      "item": "전자 부품",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 2
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-largan"
+  }
+ ],
+ "business": [
+  "스마트폰 렌즈",
+  "차량·기타 렌즈"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

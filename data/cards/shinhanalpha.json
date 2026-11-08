@@ -1,0 +1,444 @@
+{
+ "v": 2,
+ "id": "shinhanalpha",
+ "name": "신한알파리츠",
+ "country": "KR",
+ "codes": [
+  {
+   "code": "293940",
+   "label": "보통주"
+  }
+ ],
+ "market": "코스피",
+ "eyebrow": "리츠·부동산 사슬",
+ "summary": "판교 알파돔·용산 더프라임 같은 오피스를 가진 리츠다. 신한리츠운용이 운용한다.",
+ "role": "오피스 리츠",
+ "info": "서울 중구 · 2017년 설립",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "한국 개인투자자",
+      "id": "retailkr",
+      "item": "배당",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "SK리츠",
+      "id": "skreit",
+      "item": "리츠",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "롯데리츠",
+      "id": "lottereit",
+      "item": "리츠",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "ESR켄달스퀘어리츠",
+      "id": "esrks",
+      "item": "리츠",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "에퀴닉스",
+      "id": "eqix",
+      "item": "리츠",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "디지털리얼티",
+      "id": "dlr",
+      "item": "리츠",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "제이알글로벌리츠",
+      "id": "jrglobal",
+      "item": "리츠",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "코람코라이프인프라리츠",
+      "id": "koramcolife",
+      "item": "리츠",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "한화리츠",
+      "id": "hanwhareit",
+      "item": "리츠",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 10
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "dart",
+   "title": "DART 정기보고서·공시 (자동 수집)",
+   "publisher": "금융감독원 DART",
+   "url": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%8B%A0%ED%95%9C%EC%95%8C%ED%8C%8C%EB%A6%AC%EC%B8%A0"
+  },
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-shinhanalpha"
+  }
+ ],
+ "business": [
+  "오피스 임대"
+ ],
+ "annual_margin": {
+  "rows": [
+   {
+    "y": "2024",
+    "m": 57.93
+   },
+   {
+    "y": "2025",
+    "m": 61.66
+   },
+   {
+    "y": "2026",
+    "m": 66.65
+   }
+  ],
+  "src": [
+   "dart"
+  ]
+ },
+ "finance": {
+  "tiles": [
+   {
+    "label": "자산총계",
+    "value": "3.1조"
+   },
+   {
+    "label": "자본총계",
+    "value": "8,016억"
+   },
+   {
+    "label": "부채비율",
+    "value": "291%",
+    "sub": "부채 ÷ 자본"
+   },
+   {
+    "label": "유동비율",
+    "value": "10%",
+    "sub": "유동자산 ÷ 유동부채"
+   },
+   {
+    "label": "현금및현금성자산",
+    "value": "929억"
+   }
+  ],
+  "note": "2026년 사업보고서 (연결).",
+  "src": [
+   "dart"
+  ],
+  "table": {
+   "head": [
+    "현금흐름",
+    "2026년 사업보고서 (연초부터 누적)"
+   ],
+   "rows": [
+    [
+     "영업활동 현금흐름",
+     "243억"
+    ]
+   ]
+  }
+ },
+ "returns": {
+  "dividends": {
+   "head": [
+    "연도",
+    "보통주 주당 배당"
+   ],
+   "rows": [
+    [
+     "2026",
+     "182원"
+    ],
+    [
+     "2025",
+     "179원"
+    ],
+    [
+     "2024",
+     "173원"
+    ]
+   ]
+  },
+  "src": [
+   "dart"
+  ]
+ },
+ "stock": {
+  "rows": [
+   [
+    "발행주식 수 (2026.03.31)",
+    "보통 120,940,123"
+   ]
+  ],
+  "src": [
+   "dart"
+  ]
+ },
+ "filings": {
+  "items": [
+   {
+    "date": "2026.10.29",
+    "title": "기타경영사항(자율공시)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029800060",
+    "key": false
+   },
+   {
+    "date": "2026.10.26",
+    "title": "매출액또는손익구조30%(대규모법인은15%)이상변경",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261026800270",
+    "key": false
+   },
+   {
+    "date": "2026.10.26",
+    "title": "부동산투자회사금전배당결정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261026800263",
+    "key": true
+   },
+   {
+    "date": "2026.10.26",
+    "title": "현금ㆍ현물배당을위한주주명부폐쇄(기준일)결정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261026800253",
+    "key": true
+   },
+   {
+    "date": "2026.10.13",
+    "title": "기업설명회(IR)개최(안내공시)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261013800482",
+    "key": false
+   },
+   {
+    "date": "2026.10.12",
+    "title": "기타경영사항(자율공시)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261012800293",
+    "key": false
+   },
+   {
+    "date": "2026.09.18",
+    "title": "[기재정정]부동산투자회사자금차입",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260918800761",
+    "key": false
+   },
+   {
+    "date": "2026.09.18",
+    "title": "부동산투자회사자금차입",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260918800222",
+    "key": false
+   },
+   {
+    "date": "2026.09.14",
+    "title": "주주명부폐쇄기간또는기준일설정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260914800358",
+    "key": false
+   },
+   {
+    "date": "2026.09.10",
+    "title": "기타경영사항(자율공시)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260910800063",
+    "key": false
+   }
+  ],
+  "note": "최근 90일 공시(임원 지분 신고처럼 매일 반복되는 공시는 뺌). '주요'는 실적·계약·배당·자사주·증자 같은 공시. 눌러서 원문을 본다."
+ },
+ "risks": [
+  {
+   "text": "부채비율(부채 ÷ 자본)이 291%다.",
+   "ev": "계산",
+   "src": "dart"
+  },
+  {
+   "text": "유동비율이 10%로, 1년 안에 갚을 부채가 1년 안에 현금화할 자산보다 많다.",
+   "ev": "계산",
+   "src": "dart"
+  }
+ ],
+ "risks_title": "숫자로 본 점검 항목",
+ "risks_lead": "공시 숫자에서 자동으로 계산한 사실이다. 좋고 나쁨을 판단하지 않는다.",
+ "calendar": [
+  {
+   "date": "2027.05.15",
+   "text": "2027년 1분기보고서 제출 기한",
+   "status": "법정 기한 · 12월 결산 기준"
+  }
+ ],
+ "calendar_src": [
+  "dart"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": true,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
+ "_fin": {
+  "src": "dart",
+  "cur": "KRW",
+  "fs_word": "연결",
+  "period_name": "2026년 사업보고서",
+  "quarters": [],
+  "annual": [
+   {
+    "y": "2024",
+    "m": 57.93
+   },
+   {
+    "y": "2025",
+    "m": 61.66
+   },
+   {
+    "y": "2026",
+    "m": 66.65
+   }
+  ],
+  "bs": {
+   "assets": 31316.8,
+   "liab": 23301.0,
+   "equity": 8015.8,
+   "cur_assets": 1038.0,
+   "cur_liab": 10525.2,
+   "cash": 928.8
+  },
+  "cf": {
+   "cfo": 243.1,
+   "capex": null,
+   "label": "2026년 사업보고서 (연초부터 누적)"
+  },
+  "filings": [
+   {
+    "date": "2026.10.29",
+    "title": "기타경영사항(자율공시)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029800060",
+    "key": false
+   },
+   {
+    "date": "2026.10.26",
+    "title": "매출액또는손익구조30%(대규모법인은15%)이상변경",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261026800270",
+    "key": false
+   },
+   {
+    "date": "2026.10.26",
+    "title": "부동산투자회사금전배당결정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261026800263",
+    "key": true
+   },
+   {
+    "date": "2026.10.26",
+    "title": "현금ㆍ현물배당을위한주주명부폐쇄(기준일)결정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261026800253",
+    "key": true
+   },
+   {
+    "date": "2026.10.13",
+    "title": "기업설명회(IR)개최(안내공시)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261013800482",
+    "key": false
+   },
+   {
+    "date": "2026.10.12",
+    "title": "기타경영사항(자율공시)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261012800293",
+    "key": false
+   },
+   {
+    "date": "2026.09.18",
+    "title": "[기재정정]부동산투자회사자금차입",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260918800761",
+    "key": false
+   },
+   {
+    "date": "2026.09.18",
+    "title": "부동산투자회사자금차입",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260918800222",
+    "key": false
+   },
+   {
+    "date": "2026.09.14",
+    "title": "주주명부폐쇄기간또는기준일설정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260914800358",
+    "key": false
+   },
+   {
+    "date": "2026.09.10",
+    "title": "기타경영사항(자율공시)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260910800063",
+    "key": false
+   },
+   {
+    "date": "2026.08.14",
+    "title": "반기보고서 (2026.06)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260814002042",
+    "key": false
+   },
+   {
+    "date": "2026.08.12",
+    "title": "기타경영사항(자율공시)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260812800084",
+    "key": false
+   }
+  ],
+  "calendar": [
+   {
+    "date": "2027.05.15",
+    "text": "2027년 1분기보고서 제출 기한",
+    "status": "법정 기한 · 12월 결산 기준"
+   }
+  ],
+  "div": {
+   "years": [
+    2026,
+    2025,
+    2024
+   ],
+   "unit": "원",
+   "rows": {
+    "보통주": [
+     182,
+     179,
+     173
+    ]
+   }
+  },
+  "stock_rows": [
+   [
+    "발행주식 수 (2026.03.31)",
+    "보통 120,940,123"
+   ]
+  ]
+ }
+}

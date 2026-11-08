@@ -73,9 +73,23 @@
       "item": "웨이퍼 연삭·절단 장비",
       "note": "",
       "ev": "일반"
+     },
+     {
+      "name": "폼팩터",
+      "id": "form",
+      "item": "HBM용 프로브카드",
+      "note": "",
+      "ev": "일반"
+     },
+     {
+      "name": "글로벌웨이퍼스",
+      "id": "gwafers",
+      "item": "실리콘 웨이퍼",
+      "note": "",
+      "ev": "일반"
      }
     ],
-    "total": 3
+    "total": 5
    },
    {
     "title": "경쟁·비교",
@@ -100,9 +114,16 @@
       "item": "DRAM·HBM",
       "note": "",
       "ev": ""
+     },
+     {
+      "name": "난야",
+      "id": "nanya",
+      "item": "DRAM·HBM",
+      "note": "",
+      "ev": ""
      }
     ],
-    "total": 3
+    "total": 4
    }
   ]
  },
@@ -375,7 +396,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-08T18:32:02+09:00"
+  "built_at": "2026-11-08T21:55:21+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -521,6 +542,7 @@
     "발행주식 수 (2026.10.02)",
     "1,131,423,212주"
    ]
-  ]
+  ],
+  "sec_name": "MICRON TECHNOLOGY INC"
  }
 }

@@ -1,0 +1,103 @@
+{
+ "v": 2,
+ "id": "gwafers",
+ "name": "글로벌웨이퍼스",
+ "country": "TW",
+ "codes": [
+  {
+   "code": "6488",
+   "label": "종목코드"
+  }
+ ],
+ "market": "대만 상장",
+ "eyebrow": "반도체 장비·소재 사슬",
+ "summary": "실리콘 웨이퍼 세계 3위. 미국 텍사스에 300mm 웨이퍼 공장을 지었다. 미국 반도체법(CHIPS) 보조금을 받은 웨이퍼 업체다.",
+ "role": "웨이퍼 3위",
+ "info": "대만 신주 · 시노아메리칸 실리콘 계열",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "TSMC",
+      "id": "tsmc",
+      "item": "실리콘 웨이퍼",
+      "note": "",
+      "ev": "일반"
+     },
+     {
+      "name": "마이크론",
+      "id": "mu",
+      "item": "실리콘 웨이퍼",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 2
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "SK실트론",
+      "id": "sksiltron",
+      "item": "웨이퍼",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "신에쓰화학",
+      "id": "shinetsu",
+      "item": "웨이퍼",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "섬코",
+      "id": "sumco",
+      "item": "웨이퍼",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "월덱스",
+      "id": "wdx",
+      "item": "웨이퍼",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "실트로닉",
+      "id": "siltronic",
+      "item": "웨이퍼",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 5
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-gwafers"
+  }
+ ],
+ "business": [
+  "300mm·200mm 실리콘 웨이퍼",
+  "SiC 웨이퍼"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

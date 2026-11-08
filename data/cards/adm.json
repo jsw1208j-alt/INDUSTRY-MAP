@@ -32,9 +32,37 @@
       "item": "사료 곡물",
       "note": "",
       "ev": "일반"
+     },
+     {
+      "name": "팜스코",
+      "id": "farmsco",
+      "item": "사료 곡물",
+      "note": "",
+      "ev": "일반"
+     },
+     {
+      "name": "선진",
+      "id": "sunjin",
+      "item": "사료 곡물",
+      "note": "",
+      "ev": "일반"
+     },
+     {
+      "name": "대한제분",
+      "id": "dhflour",
+      "item": "밀",
+      "note": "",
+      "ev": "일반"
+     },
+     {
+      "name": "삼양사",
+      "id": "samyangcorp",
+      "item": "옥수수",
+      "note": "",
+      "ev": "일반"
      }
     ],
-    "total": 2
+    "total": 6
    },
    {
     "title": "사는 곳 (공급사)",
@@ -58,9 +86,37 @@
       "item": "곡물·비료",
       "note": "",
       "ev": ""
+     },
+     {
+      "name": "남해화학",
+      "id": "namhae",
+      "item": "곡물·비료",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "번지",
+      "id": "bg",
+      "item": "곡물·비료",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "모자이크",
+      "id": "mos",
+      "item": "곡물·비료",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "윌마",
+      "id": "wilmar",
+      "item": "곡물·비료",
+      "note": "",
+      "ev": ""
      }
     ],
-    "total": 1
+    "total": 5
    }
   ]
  },
@@ -257,7 +313,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-08T18:32:04+09:00"
+  "built_at": "2026-11-08T21:55:22+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -352,6 +408,7 @@
     "발행주식 수 (2026.10.30)",
     "475,919,192주"
    ]
-  ]
+  ],
+  "sec_name": "Archer-Daniels-Midland Co"
  }
 }

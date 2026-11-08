@@ -30,6 +30,26 @@
     "total": 1
    },
    {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "넥스트칩",
+      "id": "nextchip",
+      "item": "차량 카메라 칩",
+      "note": "",
+      "ev": "일반"
+     },
+     {
+      "name": "텔레칩스",
+      "id": "telechips",
+      "item": "인포테인먼트 AP",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 2
+   },
+   {
     "title": "지분·협력·돈",
     "rows": [
      {
@@ -72,9 +92,37 @@
       "item": "부품",
       "note": "",
       "ev": ""
+     },
+     {
+      "name": "에스엘",
+      "id": "sl",
+      "item": "부품",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "한국단자공업",
+      "id": "kett",
+      "item": "부품",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "앱티브",
+      "id": "aptv",
+      "item": "부품",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "보그워너",
+      "id": "bwa",
+      "item": "부품",
+      "note": "",
+      "ev": ""
      }
     ],
-    "total": 3
+    "total": 7
    }
   ]
  },
@@ -392,7 +440,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-08T18:32:03+09:00"
+  "built_at": "2026-11-08T21:55:22+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {

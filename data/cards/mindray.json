@@ -1,0 +1,69 @@
+{
+ "v": 2,
+ "id": "mindray",
+ "name": "마인드레이",
+ "country": "CN",
+ "codes": [
+  {
+   "code": "300760",
+   "label": "종목코드"
+  }
+ ],
+ "market": "중국 상장",
+ "eyebrow": "의료기기·의료AI 사슬",
+ "summary": "환자 감시 장비·초음파·체외진단 장비를 만드는 중국 최대 의료기기 회사다. 해외 매출 비중을 늘리고 있다.",
+ "role": "중국 의료기기 1위",
+ "info": "중국 선전 · 1991년 설립",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "환자·의료기관",
+      "id": "patients",
+      "item": "의료기기",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "중국 정부",
+      "id": "chinagov",
+      "item": "병원 장비 구매 정책",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-mindray"
+  }
+ ],
+ "business": [
+  "환자 감시·생명유지",
+  "체외진단",
+  "의료영상"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

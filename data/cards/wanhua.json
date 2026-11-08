@@ -1,0 +1,118 @@
+{
+ "v": 2,
+ "id": "wanhua",
+ "name": "완화화학",
+ "country": "CN",
+ "codes": [
+  {
+   "code": "600309",
+   "label": "종목코드"
+  }
+ ],
+ "market": "중국 상장",
+ "eyebrow": "특수화학·소재 사슬",
+ "summary": "폴리우레탄 원료 MDI 세계 1위 회사다. 석유화학·배터리 소재로 넓혀 한국 화학사와 경쟁이 커졌다.",
+ "role": "MDI 세계 1위",
+ "info": "중국 산둥성 · 1998년 설립",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "기업·개인 고객",
+      "id": "enterprises",
+      "item": "MDI 폴리우레탄 원료",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "LG화학",
+      "id": "lgchem",
+      "item": "석유화학",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "롯데케미칼",
+      "id": "lotte",
+      "item": "석유화학",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "한화솔루션",
+      "id": "hsol",
+      "item": "석유화학",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "금호석유화학",
+      "id": "kumho",
+      "item": "석유화학",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "다우",
+      "id": "dow",
+      "item": "석유화학",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "시노펙",
+      "id": "sinopec",
+      "item": "석유화학",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "대한유화",
+      "id": "khc",
+      "item": "석유화학",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "효성화학",
+      "id": "hschem",
+      "item": "석유화학",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 11
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-wanhua"
+  }
+ ],
+ "business": [
+  "폴리우레탄: MDI·TDI",
+  "석유화학",
+  "정밀화학·신소재"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

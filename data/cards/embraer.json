@@ -1,0 +1,389 @@
+{
+ "v": 2,
+ "id": "embraer",
+ "name": "엠브라에르",
+ "country": "BR",
+ "codes": [
+  {
+   "code": "EMBJ",
+   "label": "종목코드"
+  }
+ ],
+ "market": "브라질 상장",
+ "eyebrow": "항공·우주 사슬",
+ "summary": "세계 3위 민항기 제조사. 100석 안팎 중형 여객기와 군용 수송기(C-390)를 만든다. 한국 공군이 C-390 수송기를 도입하기로 했다.",
+ "role": "중형 여객기·군용기",
+ "info": "브라질 상조제두스캄푸스 · 1969년 설립",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "한국 방위사업청",
+      "id": "dapa",
+      "item": "C-390 수송기",
+      "note": "2023년 선정",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "sec",
+   "title": "SEC EDGAR 공시·XBRL 재무 (자동 수집)",
+   "publisher": "미국 증권거래위원회",
+   "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=EMBJ"
+  },
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-embraer"
+  }
+ ],
+ "business": [
+  "상용기",
+  "비즈니스 제트",
+  "방산: C-390·슈퍼투카노",
+  "도심항공(이브)"
+ ],
+ "annual_margin": {
+  "rows": [
+   {
+    "y": "2016",
+    "m": 3.44
+   },
+   {
+    "y": "2017",
+    "m": -7.69
+   },
+   {
+    "y": "2018",
+    "m": 0.7
+   },
+   {
+    "y": "2019",
+    "m": -1.41
+   },
+   {
+    "y": "2020",
+    "m": -8.58
+   },
+   {
+    "y": "2021",
+    "m": 4.8
+   },
+   {
+    "y": "2022",
+    "m": -2.43
+   },
+   {
+    "y": "2023",
+    "m": 5.97
+   },
+   {
+    "y": "2024",
+    "m": 10.44
+   },
+   {
+    "y": "2025",
+    "m": 8.02
+   }
+  ],
+  "src": [
+   "sec"
+  ]
+ },
+ "finance": {
+  "tiles": [
+   {
+    "label": "자산총계",
+    "value": "129.2억 달러"
+   },
+   {
+    "label": "자본총계",
+    "value": "38.1억 달러"
+   },
+   {
+    "label": "부채비율",
+    "value": "239%",
+    "sub": "부채 ÷ 자본"
+   },
+   {
+    "label": "유동비율",
+    "value": "150%",
+    "sub": "유동자산 ÷ 유동부채"
+   },
+   {
+    "label": "현금및현금성자산",
+    "value": "19.5억 달러"
+   }
+  ],
+  "note": "2025.12.31 기준 SEC 공시 (연결).",
+  "src": [
+   "sec"
+  ],
+  "table": {
+   "head": [
+    "현금흐름",
+    "2025년 회계연도"
+   ],
+   "rows": [
+    [
+     "영업활동 현금흐름",
+     "8.7억 달러"
+    ],
+    [
+     "유형자산 취득",
+     "1.9억 달러"
+    ]
+   ]
+  }
+ },
+ "stock": {
+  "rows": [
+   [
+    "발행주식 수 (2025.12.31)",
+    "722,766,139주"
+   ]
+  ],
+  "src": [
+   "sec"
+  ]
+ },
+ "filings": {
+  "items": [
+   {
+    "date": "2026.11.02",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1355444/000129281426005108/embj20261101_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.11.02",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1355444/000129281426005086/embj20261030_6k2.htm",
+    "key": false
+   },
+   {
+    "date": "2026.11.02",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1355444/000129281426005082/embj20261030_6k1.htm",
+    "key": false
+   },
+   {
+    "date": "2026.11.02",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1355444/000129281426005080/embj20261030_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.10.30",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1355444/000129281426005066/embj20261029_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.10.23",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1355444/000129281426004988/embj20261023_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.10.02",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1355444/000129281426004832/embj20261002_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.10.01",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1355444/000129281426004774/embj20260930_6k1.htm",
+    "key": false
+   },
+   {
+    "date": "2026.10.01",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1355444/000129281426004766/embj20260930_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.09.04",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1355444/000129281426004474/embj20260903_6k.htm",
+    "key": false
+   }
+  ],
+  "note": "최근 90일 공시(임원 지분 신고처럼 매일 반복되는 공시는 뺌). '주요'는 실적·계약·배당·자사주·증자 같은 공시. 눌러서 원문을 본다."
+ },
+ "risks": [
+  {
+   "text": "연간 영업이익률은 2016~2025년 사이 가장 낮은 해 -8.6%(2020), 가장 높은 해 10.4%(2024)였다.",
+   "ev": "계산",
+   "src": "sec"
+  },
+  {
+   "text": "부채비율(부채 ÷ 자본)이 239%다.",
+   "ev": "계산",
+   "src": "sec"
+  }
+ ],
+ "risks_title": "숫자로 본 점검 항목",
+ "risks_lead": "공시 숫자에서 자동으로 계산한 사실이다. 좋고 나쁨을 판단하지 않는다.",
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": true,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
+ "_fin": {
+  "src": "sec",
+  "cur": "USD",
+  "fs_word": "연결",
+  "quarters": [],
+  "annual": [
+   {
+    "y": "2016",
+    "m": 3.44
+   },
+   {
+    "y": "2017",
+    "m": -7.69
+   },
+   {
+    "y": "2018",
+    "m": 0.7
+   },
+   {
+    "y": "2019",
+    "m": -1.41
+   },
+   {
+    "y": "2020",
+    "m": -8.58
+   },
+   {
+    "y": "2021",
+    "m": 4.8
+   },
+   {
+    "y": "2022",
+    "m": -2.43
+   },
+   {
+    "y": "2023",
+    "m": 5.97
+   },
+   {
+    "y": "2024",
+    "m": 10.44
+   },
+   {
+    "y": "2025",
+    "m": 8.02
+   }
+  ],
+  "filings": [
+   {
+    "date": "2026.11.02",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1355444/000129281426005108/embj20261101_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.11.02",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1355444/000129281426005086/embj20261030_6k2.htm",
+    "key": false
+   },
+   {
+    "date": "2026.11.02",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1355444/000129281426005082/embj20261030_6k1.htm",
+    "key": false
+   },
+   {
+    "date": "2026.11.02",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1355444/000129281426005080/embj20261030_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.10.30",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1355444/000129281426005066/embj20261029_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.10.23",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1355444/000129281426004988/embj20261023_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.10.02",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1355444/000129281426004832/embj20261002_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.10.01",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1355444/000129281426004774/embj20260930_6k1.htm",
+    "key": false
+   },
+   {
+    "date": "2026.10.01",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1355444/000129281426004766/embj20260930_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.09.04",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1355444/000129281426004474/embj20260903_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.08.20",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1355444/000129281426004306/embj20260820_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.08.14",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1355444/000129281426004242/embj20260813_6k.htm",
+    "key": false
+   }
+  ],
+  "bs": {
+   "assets": 12920.2,
+   "liab": 9108.2,
+   "equity": 3812.0,
+   "cur_assets": 7150.1,
+   "cur_liab": 4761.7,
+   "cash": 1949.8
+  },
+  "period_name": "2025.12.31 기준 SEC 공시",
+  "cf": {
+   "cfo": 870.0,
+   "capex": 187.2,
+   "label": "2025년 회계연도"
+  },
+  "stock_rows": [
+   [
+    "발행주식 수 (2025.12.31)",
+    "722,766,139주"
+   ]
+  ],
+  "sec_name": "EMBRAER S.A."
+ }
+}

@@ -1,0 +1,104 @@
+{
+ "v": 2,
+ "id": "wuxiapp",
+ "name": "우시앱텍",
+ "country": "CN",
+ "codes": [
+  {
+   "code": "603259",
+   "label": "종목코드"
+  }
+ ],
+ "market": "중국 상장",
+ "eyebrow": "제약·바이오 사슬",
+ "summary": "신약 후보물질 합성·개발을 대신해 주는 중국 최대 CRDMO 회사다. 미국 생물보안법 대상 기업으로 거론됐다.",
+ "role": "신약 개발 위탁",
+ "info": "중국 상하이 · 2000년 설립",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "일라이릴리",
+      "id": "lly",
+      "item": "펩타이드 원료 합성",
+      "note": "",
+      "ev": "보도"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "삼성바이오로직스",
+      "id": "sbl",
+      "item": "위탁생산(CDMO)",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "SK바이오사이언스",
+      "id": "skbs",
+      "item": "위탁생산(CDMO)",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "론자",
+      "id": "lonza",
+      "item": "위탁생산(CDMO)",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "우시바이오로직스",
+      "id": "wuxi",
+      "item": "위탁생산(CDMO)",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "바이넥스",
+      "id": "binex",
+      "item": "위탁생산(CDMO)",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "써모피셔",
+      "id": "tmo",
+      "item": "위탁생산(CDMO)",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 6
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-wuxiapp"
+  }
+ ],
+ "business": [
+  "화학 합성(CRDMO)",
+  "검사·임상",
+  "세포·유전자(매각)"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

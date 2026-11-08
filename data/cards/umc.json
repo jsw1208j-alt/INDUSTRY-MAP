@@ -1,0 +1,96 @@
+{
+ "v": 2,
+ "id": "umc",
+ "name": "UMC",
+ "country": "TW",
+ "codes": [
+  {
+   "code": "2303",
+   "label": "종목코드"
+  }
+ ],
+ "market": "대만 상장",
+ "eyebrow": "반도체 장비·소재 사슬",
+ "summary": "대만 2위 파운드리. 22~28나노 이상 성숙공정에 집중한다. 인텔과 12나노 공정을 함께 개발하기로 했다.",
+ "role": "성숙공정 파운드리",
+ "info": "대만 신주 · 1980년 설립",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "퀄컴",
+      "id": "qcom",
+      "item": "성숙공정 위탁생산",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "삼성전자",
+      "id": "sec",
+      "item": "파운드리",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "TSMC",
+      "id": "tsmc",
+      "item": "파운드리",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "인텔",
+      "id": "intc",
+      "item": "파운드리",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "글로벌파운드리즈",
+      "id": "gfs",
+      "item": "파운드리",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "SMIC",
+      "id": "smic",
+      "item": "파운드리",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 5
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-umc"
+  }
+ ],
+ "business": [
+  "파운드리: 디스플레이 구동칩·전력칩·통신칩",
+  "특수공정: 이미지센서·임베디드 메모리"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

@@ -1,7 +1,7 @@
 {
  "v": 2,
  "id": "hancom",
- "name": "한글과컴퓨터",
+ "name": "한컴",
  "country": "KR",
  "codes": [
   {
@@ -9,11 +9,11 @@
    "label": "보통주"
   }
  ],
- "market": "코스피",
+ "market": "코스닥",
  "eyebrow": "소프트웨어·보안 사슬",
  "summary": "한글 오피스 소프트웨어 회사.",
  "role": "오피스 SW",
- "info": "경기 성남 · 1990년 설립 · 코스피",
+ "info": "경기 성남(판교) · 1990년 설립 · 코스닥 · 2026년 한컴에서 사명 변경",
  "chain": {
   "groups": [
    {
@@ -36,7 +36,7 @@
    "id": "dart",
    "title": "DART 정기보고서·공시 (자동 수집)",
    "publisher": "금융감독원 DART",
-   "url": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%ED%95%9C%EA%B8%80%EA%B3%BC%EC%BB%B4%ED%93%A8%ED%84%B0"
+   "url": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%ED%95%9C%EC%BB%B4"
   },
   {
    "id": "map",
@@ -307,7 +307,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-08T18:41:03+09:00"
+  "built_at": "2026-11-08T21:55:22+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {

@@ -1,0 +1,56 @@
+{
+ "v": 2,
+ "id": "cmoc",
+ "name": "CMOC",
+ "country": "CN",
+ "codes": [
+  {
+   "code": "603993",
+   "label": "종목코드"
+  }
+ ],
+ "market": "중국 상장",
+ "eyebrow": "핵심광물·희토류 사슬",
+ "summary": "콩고 광산을 가진 세계 최대 코발트 생산 회사. 구리도 크게 캔다. 코발트 공급을 쥐고 있어 가격을 좌우한다.",
+ "role": "코발트·구리 광산",
+ "info": "중국 허난성 · 1969년 설립",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "화유코발트",
+      "id": "huayou",
+      "item": "코발트 원료",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-cmoc"
+  }
+ ],
+ "business": [
+  "구리·코발트: 콩고 TFM·KFM",
+  "몰리브덴·텅스텐",
+  "니오븀(브라질)"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

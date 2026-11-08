@@ -131,7 +131,7 @@
       "ev": "일반"
      }
     ],
-    "total": 12
+    "total": 21
    },
    {
     "title": "지분·협력·돈",
@@ -142,9 +142,23 @@
       "item": "생산 대금",
       "note": "",
       "ev": "일반"
+     },
+     {
+      "name": "알칩",
+      "id": "alchip",
+      "item": "협력 디자인하우스",
+      "note": "",
+      "ev": "일반"
+     },
+     {
+      "name": "GUC",
+      "id": "guc",
+      "item": "지분(최대주주)",
+      "note": "",
+      "ev": "일반"
      }
     ],
-    "total": 1
+    "total": 3
    },
    {
     "title": "경쟁·비교",
@@ -162,13 +176,40 @@
       "item": "파운드리",
       "note": "",
       "ev": ""
+     },
+     {
+      "name": "UMC",
+      "id": "umc",
+      "item": "파운드리",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "글로벌파운드리즈",
+      "id": "gfs",
+      "item": "파운드리",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "SMIC",
+      "id": "smic",
+      "item": "파운드리",
+      "note": "",
+      "ev": ""
      }
     ],
-    "total": 2
+    "total": 5
    }
   ]
  },
  "sources": [
+  {
+   "id": "sec",
+   "title": "SEC EDGAR 공시·XBRL 재무 (자동 수집)",
+   "publisher": "미국 증권거래위원회",
+   "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2330"
+  },
   {
    "id": "map",
    "title": "공급망 지도 · 관계와 근거 표시",
@@ -182,13 +223,312 @@
   "해외 공장: 미국 애리조나(대규모 투자), 일본 구마모토, 독일 드레스덴",
   "고객: 애플·엔비디아·AMD·퀄컴·브로드컴 등"
  ],
+ "annual_margin": {
+  "rows": [
+   {
+    "y": "2017",
+    "m": 39.45
+   },
+   {
+    "y": "2018",
+    "m": 37.19
+   },
+   {
+    "y": "2019",
+    "m": 34.83
+   },
+   {
+    "y": "2020",
+    "m": 42.32
+   },
+   {
+    "y": "2021",
+    "m": 40.95
+   },
+   {
+    "y": "2022",
+    "m": 49.53
+   },
+   {
+    "y": "2023",
+    "m": 42.63
+   },
+   {
+    "y": "2024",
+    "m": 45.68
+   }
+  ],
+  "src": [
+   "sec"
+  ]
+ },
+ "finance": {
+  "tiles": [
+   {
+    "label": "자산총계",
+    "value": "2,041억 달러"
+   },
+   {
+    "label": "자본총계",
+    "value": "1,305억 달러"
+   },
+   {
+    "label": "부채비율",
+    "value": "56%",
+    "sub": "부채 ÷ 자본"
+   },
+   {
+    "label": "유동비율",
+    "value": "236%",
+    "sub": "유동자산 ÷ 유동부채"
+   },
+   {
+    "label": "현금및현금성자산",
+    "value": "648.9억 달러"
+   }
+  ],
+  "note": "2024.12.31 기준 SEC 공시 (연결).",
+  "src": [
+   "sec"
+  ],
+  "table": {
+   "head": [
+    "현금흐름",
+    "2024년 회계연도"
+   ],
+   "rows": [
+    [
+     "영업활동 현금흐름",
+     "556.9억 달러"
+    ],
+    [
+     "유형자산 취득",
+     "291.6억 달러"
+    ]
+   ]
+  }
+ },
+ "stock": {
+  "rows": [
+   [
+    "발행주식 수 (2025.12.31)",
+    "25,932,524,521주"
+   ]
+  ],
+  "src": [
+   "sec"
+  ]
+ },
+ "filings": {
+  "items": [
+   {
+    "date": "2026.10.22",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000728/tsm-monthend6kx20261022.htm",
+    "key": false
+   },
+   {
+    "date": "2026.10.15",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000726/tsm-20261015x6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.10.08",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000680/tsm-revenue20261008.htm",
+    "key": false
+   },
+   {
+    "date": "2026.09.24",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000660/tsm-monthend6kx20260924.htm",
+    "key": false
+   },
+   {
+    "date": "2026.09.10",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000658/tsm-revenue20260910.htm",
+    "key": false
+   },
+   {
+    "date": "2026.09.01",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000552/tsm-dividendadjustmentx202.htm",
+    "key": false
+   },
+   {
+    "date": "2026.08.25",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000545/tsm-monthend6kx20260825.htm",
+    "key": false
+   },
+   {
+    "date": "2026.08.14",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000541/tsm-fsx20260814x6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.08.11",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000539/sonysemiconductorsolutions.htm",
+    "key": false
+   },
+   {
+    "date": "2026.08.11",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000536/tsm-boardx20260811.htm",
+    "key": false
+   }
+  ],
+  "note": "최근 90일 공시(임원 지분 신고처럼 매일 반복되는 공시는 뺌). '주요'는 실적·계약·배당·자사주·증자 같은 공시. 눌러서 원문을 본다."
+ },
+ "risks": [
+  {
+   "text": "연간 영업이익률은 2017~2024년 사이 가장 낮은 해 34.8%(2019), 가장 높은 해 49.5%(2022)였다.",
+   "ev": "계산",
+   "src": "sec"
+  }
+ ],
+ "risks_title": "숫자로 본 점검 항목",
+ "risks_lead": "공시 숫자에서 자동으로 계산한 사실이다. 좋고 나쁨을 판단하지 않는다.",
  "as_of": "2026-11-08",
  "generated": {
-  "auto": false,
+  "auto": true,
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-08T17:27:27+09:00"
+  "built_at": "2026-11-08T21:55:21+09:00"
  },
- "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
+ "_fin": {
+  "src": "sec",
+  "cur": "USD",
+  "fs_word": "연결",
+  "quarters": [],
+  "annual": [
+   {
+    "y": "2017",
+    "m": 39.45
+   },
+   {
+    "y": "2018",
+    "m": 37.19
+   },
+   {
+    "y": "2019",
+    "m": 34.83
+   },
+   {
+    "y": "2020",
+    "m": 42.32
+   },
+   {
+    "y": "2021",
+    "m": 40.95
+   },
+   {
+    "y": "2022",
+    "m": 49.53
+   },
+   {
+    "y": "2023",
+    "m": 42.63
+   },
+   {
+    "y": "2024",
+    "m": 45.68
+   }
+  ],
+  "filings": [
+   {
+    "date": "2026.10.22",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000728/tsm-monthend6kx20261022.htm",
+    "key": false
+   },
+   {
+    "date": "2026.10.15",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000726/tsm-20261015x6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.10.08",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000680/tsm-revenue20261008.htm",
+    "key": false
+   },
+   {
+    "date": "2026.09.24",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000660/tsm-monthend6kx20260924.htm",
+    "key": false
+   },
+   {
+    "date": "2026.09.10",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000658/tsm-revenue20260910.htm",
+    "key": false
+   },
+   {
+    "date": "2026.09.01",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000552/tsm-dividendadjustmentx202.htm",
+    "key": false
+   },
+   {
+    "date": "2026.08.25",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000545/tsm-monthend6kx20260825.htm",
+    "key": false
+   },
+   {
+    "date": "2026.08.14",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000541/tsm-fsx20260814x6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.08.11",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000539/sonysemiconductorsolutions.htm",
+    "key": false
+   },
+   {
+    "date": "2026.08.11",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000536/tsm-boardx20260811.htm",
+    "key": false
+   },
+   {
+    "date": "2026.08.10",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000471/tsm-revenue20260810.htm",
+    "key": false
+   }
+  ],
+  "bs": {
+   "assets": 204079.4,
+   "liab": 73574.0,
+   "equity": 130505.4,
+   "cur_assets": 94185.8,
+   "cur_liab": 39910.2,
+   "cash": 64886.5
+  },
+  "period_name": "2024.12.31 기준 SEC 공시",
+  "cf": {
+   "cfo": 55693.1,
+   "capex": 29155.4,
+   "label": "2024년 회계연도"
+  },
+  "stock_rows": [
+   [
+    "발행주식 수 (2025.12.31)",
+    "25,932,524,521주"
+   ]
+  ],
+  "sec_name": "TAIWAN SEMICONDUCTOR MANUFACTURING CO LTD"
+ }
 }

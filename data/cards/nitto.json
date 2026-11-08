@@ -1,0 +1,56 @@
+{
+ "v": 2,
+ "id": "nitto",
+ "name": "닛토덴코",
+ "country": "JP",
+ "codes": [
+  {
+   "code": "6988",
+   "label": "종목코드"
+  }
+ ],
+ "market": "일본 상장",
+ "eyebrow": "디스플레이 사슬",
+ "summary": "디스플레이 편광필름과 산업용 테이프, 회로 소재를 만든다. 스마트폰 부품용 회로재(HDD 서스펜션) 수요가 크다.",
+ "role": "광학 필름·테이프",
+ "info": "일본 오사카 · 1918년 설립",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "삼성디스플레이",
+      "id": "sdc",
+      "item": "편광필름",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-nitto"
+  }
+ ],
+ "business": [
+  "산업 테이프",
+  "광학 필름",
+  "회로재·헬스케어"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

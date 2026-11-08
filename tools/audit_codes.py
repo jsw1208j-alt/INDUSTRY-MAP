@@ -138,6 +138,8 @@ def main():
                 break
         return k, out
     t0 = time.time()
+    if os.environ.get("AUDIT_YAHOO") != "1":
+        print("yahoo skipped"); return
     with ThreadPoolExecutor(6) as ex:
         for k, out in ex.map(one, list(rows.items())):
             if out is not None:

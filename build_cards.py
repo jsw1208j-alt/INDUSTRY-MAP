@@ -23,7 +23,9 @@ import json
 import os
 import re
 import sys
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -239,10 +241,29 @@ class FetchError(Exception):
 DartError = FetchError
 
 
+class Pace:
+    """여러 스레드가 같이 써도 호출 간격을 지키는 속도 조절기."""
+
+    def __init__(self, interval):
+        self.interval = interval
+        self.lock = threading.Lock()
+        self.next = 0.0
+        self.calls = 0
+
+    def wait(self):
+        with self.lock:
+            self.calls += 1
+            now = time.monotonic()
+            at = max(now, self.next)
+            self.next = at + self.interval
+        if at > now:
+            time.sleep(at - now)
+
+
 def _default_open(ua):
     def go(url):
         try:
-            return urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": ua}), timeout=60).read()
+            return urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": ua}), timeout=25).read()
         except urllib.error.HTTPError as e:
             if e.code == 404:
                 return None
@@ -253,27 +274,29 @@ def _default_open(ua):
 class Dart:
     """DART 오픈API. 분당 1,000회를 넘지 않게 호출 사이를 띄운다."""
 
-    def __init__(self, key, pause=0.12, opener=None):
+    def __init__(self, key, pause=0.07, opener=None):
         self.key = key
-        self.pause = pause
+        self.pace = Pace(pause)          # 0.07초 간격 = 분당 약 850회 (한도 1,000회)
         self.open = opener or _default_open(UA)
-        self.calls = 0
+
+    @property
+    def calls(self):
+        return self.pace.calls
 
     def raw(self, endpoint, **params):
         params["crtfc_key"] = self.key
         url = DART_BASE + endpoint + "?" + urllib.parse.urlencode(params)
         last = None
-        for attempt in range(3):
+        for attempt in range(2):
             try:
-                self.calls += 1
+                self.pace.wait()
                 body = self.open(url)
-                time.sleep(self.pause)
                 if body is None:
                     raise FetchError("404")
                 return body
-            except Exception as e:  # 네트워크 오류는 잠깐 쉬고 다시
+            except Exception as e:  # 네트워크 오류는 잠깐 쉬고 한 번 더
                 last = e
-                time.sleep(2 + attempt * 3)
+                time.sleep(2)
         raise FetchError("%s 연결 실패: %s" % (endpoint, last))
 
     def get(self, endpoint, **params):
@@ -285,7 +308,7 @@ class Dart:
             if st == "013":            # 조회된 데이터 없음
                 return {"status": "013", "list": []}
             if st in ("020", "800"):   # 요청 제한·점검: 쉬었다가 다시
-                time.sleep(20 * (attempt + 1))
+                time.sleep(10 * (attempt + 1))
                 continue
             raise FetchError("%s %s %s" % (endpoint, st, d.get("message", "")))
         raise FetchError("%s 요청 제한이 풀리지 않음" % endpoint)
@@ -301,22 +324,24 @@ class Dart:
 class Sec:
     """SEC EDGAR. 초당 10회 제한보다 천천히 부른다."""
 
-    def __init__(self, ua=None, pause=0.15, opener=None):
-        self.pause = pause
+    def __init__(self, ua=None, pause=0.12, opener=None):
+        self.pace = Pace(pause)          # 0.12초 간격 = 초당 약 8회 (한도 10회)
         self.open = opener or _default_open(ua or SEC_UA_DEFAULT)
-        self.calls = 0
+
+    @property
+    def calls(self):
+        return self.pace.calls
 
     def json(self, url):
         last = None
-        for attempt in range(3):
+        for attempt in range(2):
             try:
-                self.calls += 1
+                self.pace.wait()
                 body = self.open(url)
-                time.sleep(self.pause)
                 return None if body is None else json.loads(body.decode("utf-8"))
             except Exception as e:
                 last = e
-                time.sleep(3 + attempt * 5)
+                time.sleep(3)
         raise FetchError("SEC 연결 실패: %s (%s)" % (url, last))
 
     def tickers(self):
@@ -565,39 +590,79 @@ def normalize_dart(rec, today):
     return fin
 
 
-def collect_dart(d, m, ids, today, log=print):
+def run_parallel(ids, work, deadline, log, label, workers=4):
+    """ids 마다 work(cid) 를 동시에 돌린다. 마감 시각이 지나면 새 회사는 시작하지 않는다."""
+    out, done, skipped = {}, [0], [0]
+    t0 = time.monotonic()
+    lock = threading.Lock()
+
+    def one(cid):
+        if deadline and time.monotonic() > deadline:
+            with lock:
+                skipped[0] += 1
+            return
+        try:
+            r = work(cid)
+        except Exception as e:     # 한 회사가 실패해도 나머지는 계속
+            log("  %s %s 실패: %s" % (label, cid, e))
+            r = None
+        with lock:
+            if r is not None:
+                out[cid] = r
+            done[0] += 1
+            if done[0] % 25 == 0:
+                log("  %s %d/%d곳 (%.0f초)" % (label, done[0], len(ids), time.monotonic() - t0))
+
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        list(ex.map(one, ids))
+    if skipped[0]:
+        log("  %s 시간 예산이 다 돼 %d곳은 이번에 건너뜀 (지난번 숫자 유지)" % (label, skipped[0]))
+    return out
+
+
+def collect_dart(d, m, ids, today, log=print, deadline=None):
     """DART 에서 ids 회사들의 자료를 모은다. 실패한 회사는 빠진다."""
+    t0 = time.monotonic()
     codes = {cid: stock_code(m, cid) for cid in ids}
     cc = d.corp_codes()
     corp = {cid: cc[c] for cid, c in codes.items() if c in cc}
     stock_to_id = {c: cid for cid, c in codes.items()}
     corp_to_id = {v: k for k, v in corp.items()}
     ids = [cid for cid in ids if cid in corp]
-    log("DART 고유번호 찾음: %d / %d" % (len(ids), len(codes)))
+    log("DART 고유번호 찾음: %d / %d (%.0f초)" % (len(ids), len(codes), time.monotonic() - t0))
 
     periods = {cid: {} for cid in ids}
     y = today.year
     wanted = [(str(yy), r) for yy in (y - 1, y) for r in ("11013", "11012", "11014", "11011")]
     wanted += [(str(yy), "11011") for yy in range(y - 11, y - 1)]
     batches = [ids[i:i + 100] for i in range(0, len(ids), 100)]
+    fails = 0
     for yy, r in wanted:
+        if deadline and time.monotonic() > deadline:
+            log("  주요계정: 시간 예산이 다 돼 멈춤")
+            break
+        if fails >= 5:
+            raise FetchError("주요계정 요청이 연달아 실패함")
         for b in batches:
             try:
                 res = d.get("fnlttMultiAcnt.json", corp_code=",".join(corp[c] for c in b), bsns_year=yy, reprt_code=r)
+                fails = 0
             except FetchError as e:
+                fails += 1
                 log("  주요계정 %s %s 실패: %s" % (yy, r, e))
                 continue
             for cid, rows in group_rows(res.get("list", []), stock_to_id, corp_to_id).items():
                 ex = extract_main(rows)
                 if ex.get("rev") or ex.get("op") or ex.get("assets"):
                     periods[cid][(yy, r)] = ex
+    log("DART 주요계정 %d개 기간 받음 (%.0f초)" % (len(wanted), time.monotonic() - t0))
 
     since = (today - timedelta(days=90)).strftime("%Y%m%d")
-    out = {}
-    for cid in ids:
+
+    def detail(cid):
         ps = periods[cid]
         if not ps:
-            continue
+            return None
         latest = max(ps, key=lambda k: (int(k[0]), REPRT_Q[k[1]]))
         annual = {k[0]: v for k, v in ps.items() if k[1] == "11011"}
         rec = {"periods": ps, "latest": latest, "annual": annual}
@@ -616,8 +681,10 @@ def collect_dart(d, m, ids, today, log=print):
             rec["filings"] = filings_from(ls.get("list", []))
         except FetchError as e:
             log("  %s 상세 실패: %s" % (cid, e))
-        out[cid] = normalize_dart(rec, today)
-    log("DART 호출 %d회, 숫자 채운 회사 %d곳" % (d.calls, len(out)))
+        return normalize_dart(rec, today)
+
+    out = run_parallel(ids, detail, deadline, log, "DART")
+    log("DART 호출 %d회, 숫자 채운 회사 %d곳 (%.0f초)" % (d.calls, len(out), time.monotonic() - t0))
     return out
 
 
@@ -813,27 +880,27 @@ def normalize_sec(ex, subs, cik, today):
     return fin
 
 
-def collect_sec(s, m, ids, today, log=print):
+def collect_sec(s, m, ids, today, log=print, deadline=None):
+    t0 = time.monotonic()
     try:
         tick = s.tickers()
     except FetchError as e:
         log("SEC 티커 목록 실패: %s" % e)
         return {}
-    out = {}
-    for cid in ids:
+    log("SEC 티커 목록 받음 (%.0f초)" % (time.monotonic() - t0))
+
+    def work(cid):
         t = ticker(m, cid)
         cik = tick.get(t) or tick.get(t.replace(".", "-"))
         if not cik:
-            continue
-        try:
-            ex = extract_sec(s.facts(cik))
-            if not ex:
-                continue
-            subs = s.subs(cik)
-            out[cid] = normalize_sec(ex, subs, cik, today)
-        except FetchError as e:
-            log("  %s SEC 실패: %s" % (cid, e))
-    log("SEC 호출 %d회, 숫자 채운 회사 %d곳" % (s.calls, len(out)))
+            return None
+        ex = extract_sec(s.facts(cik))
+        if not ex:
+            return None
+        return normalize_sec(ex, s.subs(cik), cik, today)
+
+    out = run_parallel(ids, work, deadline, log, "SEC")
+    log("SEC 호출 %d회, 숫자 채운 회사 %d곳 (%.0f초)" % (s.calls, len(out), time.monotonic() - t0))
     return out
 
 
@@ -1153,18 +1220,21 @@ def build(only=None, dry_run=False, online=True, today=None, log=print, m=None, 
     targets = [t for t in companies(m) if not only or t in only]
     fins = {}
     if online:
+        # 시간 예산(분): 미국을 먼저 받고(빠름), 남은 시간으로 한국을 받는다. 다 못 받으면 지난번 숫자를 쓴다.
+        budget = float(os.environ.get("CARDS_BUDGET_MIN", "28")) * 60
+        start = time.monotonic()
+        us = [t for t in targets if m["C"][t][2] != "KR" and ticker(m, t)]
+        if us:
+            s = sec_client or Sec(os.environ.get("SEC_USER_AGENT", "").strip() or None)
+            fins.update(collect_sec(s, m, us, today, log, deadline=start + budget * 0.35))
         kr = [t for t in targets if stock_code(m, t)]
         if kr and (key or dart_client):
             try:
-                fins.update(collect_dart(dart_client or Dart(key), m, kr, today, log))
+                fins.update(collect_dart(dart_client or Dart(key), m, kr, today, log, deadline=start + budget))
             except FetchError as e:
                 log("DART 수집 중단: %s" % e)
         elif kr:
             log("DART_API_KEY 없음: 한국 상장사는 숫자 없이 기본 카드만 만든다")
-        us = [t for t in targets if m["C"][t][2] != "KR" and ticker(m, t)]
-        if us:
-            s = sec_client or Sec(os.environ.get("SEC_USER_AGENT", "").strip() or None)
-            fins.update(collect_sec(s, m, us, today, log))
 
     results, written = {}, 0
     for cid in targets:
@@ -1228,7 +1298,8 @@ def main():
     ap.add_argument("--dry-run", action="store_true", help="저장하지 않고 검사 결과만")
     ap.add_argument("--offline", "--no-dart", action="store_true", help="DART·SEC 를 부르지 않는다")
     a = ap.parse_args()
-    build(only=set(a.only.split(",")) if a.only else None, dry_run=a.dry_run, online=not a.offline)
+    log = lambda *x: print(*x, flush=True)   # Actions 기록에 바로바로 보이게
+    build(log=log, only=set(a.only.split(",")) if a.only else None, dry_run=a.dry_run, online=not a.offline)
 
 
 if __name__ == "__main__":

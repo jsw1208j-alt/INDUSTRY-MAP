@@ -330,5 +330,20 @@ class TestHelpers(unittest.TestCase):
             self.assertEqual(e, [], cid)
 
 
+class TestParallel(unittest.TestCase):
+    def test_deadline_skips_and_errors_isolated(self):
+        import time as _t
+        logs = []
+        out = bc.run_parallel(["a", "b"], lambda c: 1, _t.monotonic() - 1, logs.append, "T")
+        self.assertEqual(out, {})
+        self.assertTrue(any("건너뜀" in x for x in logs))
+        def work(c):
+            if c == "bad":
+                raise ValueError("x")
+            return c
+        out = bc.run_parallel(["ok", "bad"], work, None, logs.append, "T")
+        self.assertEqual(out, {"ok": "ok"})
+
+
 if __name__ == "__main__":
     unittest.main()

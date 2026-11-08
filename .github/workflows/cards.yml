@@ -25,11 +25,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: main
 
       - uses: actions/setup-python@v5
         with:
@@ -42,8 +40,9 @@ jobs:
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          CARDS_BUDGET_MIN: "28"   # 받는 데 쓰는 최대 시간(분). 넘으면 받은 만큼만 저장
         # 코드·수동 카드를 고쳐 저장(push)했을 때는 인터넷에서 받지 않고 지난번 숫자로 다시 만든다
-        run: python build_cards.py ${{ github.event_name == 'push' && '--offline' || '' }}
+        run: python -u build_cards.py ${{ github.event_name == 'push' && '--offline' || '' }}
 
       - name: 결과 저장
         if: always()
@@ -55,10 +54,10 @@ jobs:
             echo "바뀐 것 없음"
           else
             git commit -m "기업 카드 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')"
-            if ! git pull --rebase -X theirs origin main; then
+            if ! git pull --rebase -X theirs origin "$GITHUB_REF_NAME"; then
               git rebase --abort || true
               echo "다른 실행과 겹쳐 이번 저장은 건너뜀 (내일 다시 만듦)"
               exit 0
             fi
-            git push
+            git push origin HEAD:"$GITHUB_REF_NAME"
           fi

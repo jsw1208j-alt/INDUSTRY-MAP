@@ -1,0 +1,62 @@
+name: 기업 카드
+
+# 매일 아침 6시 43분(한국 시각)에 DART 공시·실적으로 기업 카드를 다시 만든다.
+# 저장소 Settings → Secrets and variables → Actions 에 DART_API_KEY 를 넣으면 상장사 전체,
+# 없으면 config/cards/ 에 사람이 쓴 카드만 만든다.
+on:
+  schedule:
+    - cron: "43 21 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "config/cards/**"
+      - "config/banned_terms.json"
+      - "build_cards.py"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cards
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 테스트
+        run: python -m unittest -q test_build_cards.py
+
+      - name: 카드 만들기
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+        # 수동 저장(push)으로 돌 때는 DART 를 부르지 않고 사람이 고친 카드만 다시 만든다
+        run: python build_cards.py ${{ github.event_name == 'push' && '--no-dart' || '' }}
+
+      - name: 결과 저장
+        if: always()
+        run: |
+          git config user.name "cards-bot"
+          git config user.email "cards-bot@users.noreply.github.com"
+          git add data/cards/
+          if git diff --cached --quiet; then
+            echo "바뀐 것 없음"
+          else
+            git commit -m "기업 카드 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')"
+            if ! git pull --rebase -X theirs origin main; then
+              git rebase --abort || true
+              echo "다른 실행과 겹쳐 이번 저장은 건너뜀 (내일 다시 만듦)"
+              exit 0
+            fi
+            git push
+          fi

@@ -62,6 +62,32 @@
 - 네이버 검색 API는 쓰지 않았습니다. 2026년 9월 7일부터 바뀐 약관이 검색 결과를 저장·캐싱하거나 AI에 넣는 것을 금지하고, 새 키는 신용카드를 등록해야 하는 NAVER API HUB에서만 발급됩니다.
 - 저장하는 것은 제목, 링크, 언론사, 시각, 종목 태그뿐입니다. 기사 본문은 저장하지 않습니다.
 
+## 기업 카드
+
+`company.html?id=sec` 처럼 회사마다 사실만 모은 카드 화면이 나옵니다. 지도에서 회사를 누르면 카드가 있는 회사에 `기업 카드` 버튼이 생깁니다. 가치평가·목표가·매수·매도 의견은 싣지 않습니다.
+
+```
+매일 아침 6시 43분 (GitHub Actions)
+  └─ build_cards.py
+       1. 지도(map.html)에서 회사 설명·공급망 관계를 읽음
+       2. DART 에서 분기 실적, 10년 영업이익률, 재무, 배당, 주식 수, 최근 90일 공시를 받음
+       3. config/cards/<id>.json 에 사람이 쓴 내용이 있으면 그 값을 우선
+       4. 금지어(config/banned_terms.json)·출처 검사를 통과한 카드만 data/cards/<id>.json 으로 저장
+```
+
+| 파일 | 내용 |
+|---|---|
+| `company.html` | 카드 화면 (모든 회사 공용). `company.html` 만 열면 카드 목록 |
+| `build_cards.py` | 카드 만들기 |
+| `test_build_cards.py` | 인터넷 없이 도는 테스트 |
+| `config/cards/sec.json` | 삼성전자 카드에서 사람이 쓴 부분 (사업부별 실적, 최근 일, 회사 계획, 위험 요인 등) |
+| `config/banned_terms.json` | 카드에 쓰면 안 되는 말과 예외 |
+| `data/cards/` | 만들어진 카드 (자동 생성) |
+
+**DART 키 넣기 (한 번만)**: opendart.fss.or.kr → 인증키 신청 (무료, 이메일로 바로 발급) → GitHub 저장소 `Settings` → `Secrets and variables` → `Actions` → `New repository secret` → 이름 `DART_API_KEY`, 값에 인증키 → 저장. 다음 날 아침부터 상장사 전체 카드가 자동으로 생깁니다. 키가 없으면 사람이 쓴 카드만 만듭니다.
+
+**사람이 쓴 카드 고치기**: `config/cards/<id>.json` 을 고쳐 저장하면 몇 분 안에 카드가 다시 만들어집니다. 숫자는 출처(`src`) 원문 그대로 쓰고, 다 확인했으면 `"reviewed": true` 로 바꿉니다. 금지어가 들어가면 그 카드는 저장되지 않고 Actions 기록에 이유가 남습니다.
+
 ## 다음 단계
 
 1. ~~매시간 검색·분류~~ ← 지금 여기

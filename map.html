@@ -908,7 +908,7 @@ const DESC = {"wonik":["원익그룹 · 경기 평택 · 2016년 원익홀딩스
     if (sub.length) top += '<p class="meta">' + sub.join("") + "</p>";
     if (listed) {
       var iv = invLink(id);
-      top += '<div class="acts"><a class="act main" href="' + esc(iv.u) + '" target="_blank" rel="noopener">' + (iv.direct ? "investing.com 종목 페이지" : "investing.com에서 찾기") + ' <span aria-hidden="true">↗</span></a>';
+      top += '<div class="acts">' + (CARDS[id] ? '<a class="act main" href="company.html?id=' + encodeURIComponent(id) + '">기업 카드</a>' : "") + '<a class="act' + (CARDS[id] ? "" : " main") + '" href="' + esc(iv.u) + '" target="_blank" rel="noopener">' + (iv.direct ? "investing.com 종목 페이지" : "investing.com에서 찾기") + ' <span aria-hidden="true">↗</span></a>';
       if (kr) top += '<a class="act" href="https://finance.naver.com/item/main.naver?code=' + esc(c[1]) + '" target="_blank" rel="noopener">네이버 증권 <span aria-hidden="true">↗</span></a>';
       top += "</div>";
     }
@@ -1106,6 +1106,15 @@ const DESC = {"wonik":["원익그룹 · 경기 평택 · 2016년 원익홀딩스
       Object.keys(byCo).forEach(function (c) { byCo[c].sort(function (a, z) { return new Date(z.published) - new Date(a.published); }); });
       NEWSD = { byCo: byCo, byChain: byChain, all: all, ok: true };
   }
+  // ── 기업 카드 목록: 카드가 있는 회사에만 '기업 카드' 버튼을 붙인다
+  var CARDS = {};
+  function loadCards() {
+    fetch("data/cards/index.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      if (!d || !d.cards) return;
+      CARDS = d.cards;
+      if (cur && cur.kind === "company" && !sheet.hidden) companySheet(cur.id, null, true);
+    }).catch(function () {});
+  }
   function loadNews() {
     Promise.all([
       fetch("data/news.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }),
@@ -1236,6 +1245,7 @@ const DESC = {"wonik":["원익그룹 · 경기 평택 · 2016년 원익홀딩스
   window.addEventListener("hashchange", route);
   route();
   loadNews();
+  loadCards();
   loadOutlook();
   setInterval(function () { if (!document.hidden) loadNews(); }, 10 * 60e3);
 })();

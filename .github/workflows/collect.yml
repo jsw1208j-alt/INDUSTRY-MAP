@@ -39,6 +39,7 @@ jobs:
       - name: 뉴스 수집
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
           PUBLIC_OK: ${{ steps.public_test.outcome }}
         run: |
           pub=""

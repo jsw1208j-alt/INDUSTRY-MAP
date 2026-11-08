@@ -2,7 +2,10 @@
 
 import json
 import re
+import tempfile
 import unittest
+import urllib.parse
+from pathlib import Path
 from datetime import datetime, timedelta, timezone
 
 import collect as C
@@ -85,11 +88,34 @@ def press_page(rows):
             % "".join(rows)).encode()
 
 
+def atom_entry(form, name, cik, acc, updated, items=()):
+    summary = "&lt;b&gt;Filed:&lt;/b&gt; 2026-11-06 &lt;b&gt;AccNo:&lt;/b&gt; %s" % acc + "".join(
+        "&lt;br&gt;Item %s: something" % i for i in items)
+    return """<entry>
+  <title>%s - %s (%010d) (Filer)</title>
+  <link rel="alternate" type="text/html" href="https://www.sec.gov/Archives/edgar/data/%d/%s-index.htm"/>
+  <summary type="html">%s</summary>
+  <updated>%s</updated>
+  <category scheme="https://www.sec.gov/" label="form type" term="%s"/>
+  <id>urn:tag:sec.gov,2008:accession-number=%s</id>
+</entry>""" % (form, name, cik, cik, acc.replace("-", ""), summary, updated, form, acc)
+
+
+def atom_page(entries):
+    return ('<?xml version="1.0" encoding="ISO-8859-1" ?>\n<feed xmlns="http://www.w3.org/2005/Atom">'
+            "<title>Latest Filings</title>%s</feed>" % "".join(entries)).encode("iso-8859-1")
+
+
+EMPTY_ATOM = atom_page([])
+CIKS = {1045810: "mu", 320193: "hhi"}     # 시험용 (실제 회사와 무관)
+
+
 class FakeFetcher:
-    def __init__(self, dart=None, gdelt=None, press=None):
+    def __init__(self, dart=None, gdelt=None, press=None, sec=None):
         self.dart = dart or {}        # pblntf_ty -> [응답 바이트, ...] (쪽 순서)
         self.gdelt = gdelt or []      # 차례대로 돌려줄 응답
         self.press = press            # 보도자료 목록 화면
+        self.sec = sec or {}          # 서식(8-K/6-K) -> [쪽 응답, ...]
         self.urls = []
 
     def __call__(self, url):
@@ -99,6 +125,10 @@ class FakeFetcher:
             pages = self.dart.get(q["pblntf_ty"], [])
             i = int(q["page_no"]) - 1
             return pages[i] if i < len(pages) else json.dumps({"status": "013"}).encode()
+        if url.startswith("https://www.sec.gov/cgi-bin/browse-edgar"):
+            pages = self.sec.get(urllib.parse.unquote(q["type"]), [])
+            i = int(q["start"]) // 100
+            return pages[i] if i < len(pages) else EMPTY_ATOM
         if url.startswith("https://www.motir.go.kr"):
             return self.press
         if url.startswith(P.GDELT_DOC):
@@ -276,6 +306,56 @@ class TestPress(unittest.TestCase):
         self.assertIn("모양", errors[0]["error"])
 
 
+class TestSec(unittest.TestCase):
+    def test_parse_atom_and_titles(self):
+        rows = P.parse_sec_atom(atom_page([
+            atom_entry("8-K", "MICRON TECHNOLOGY INC", 1045810, "0001045810-26-000001", "2026-11-07T21:05:00-05:00",
+                       ["2.02", "9.01"]),
+            atom_entry("8-K", "MICRON TECHNOLOGY INC", 1045810, "0001045810-26-000001", "2026-11-07T21:05:00-05:00",
+                       ["2.02", "9.01"]),          # 같은 접수번호(공동 제출자 줄)는 한 번만
+            atom_entry("6-K", "TAIWAN SEMICONDUCTOR", 1046179, "0001046179-26-000002", "2026-11-07T20:00:00-05:00"),
+        ]))
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(rows[0]["cik"], 1045810)
+        self.assertEqual(rows[0]["items"], ["2.02", "9.01"])
+        self.assertEqual(rows[0]["updated"], datetime(2026, 11, 8, 2, 5, tzinfo=timezone.utc))
+        self.assertEqual(P.sec_title("8-K", ["2.02", "9.01"]), "8-K 실적 발표")
+        self.assertEqual(P.sec_title("8-K/A", ["5.02"]), "8-K 정정 경영진·이사 변경")
+        self.assertEqual(P.sec_title("6-K", []), "6-K 해외 발행사 보고")
+        self.assertEqual(P.sec_title("8-K", []), "8-K 수시공시")
+
+    def test_only_card_companies_and_skip_exhibit_only(self):
+        rows = P.parse_sec_atom(atom_page([
+            atom_entry("8-K", "MICRON", 1045810, "a-1", "2026-11-08T01:00:00+00:00", ["1.01"]),
+            atom_entry("8-K", "MICRON", 1045810, "a-2", "2026-11-08T01:10:00+00:00", ["9.01"]),   # 첨부서류만
+            atom_entry("8-K", "SOMEONE ELSE", 999, "a-3", "2026-11-08T01:20:00+00:00", ["2.02"]),  # 카드에 없는 회사
+        ]))
+        out = P.sec_items(rows, CIKS, COMPANIES, {})
+        self.assertEqual([o["title"] for o in out], ["마이크론 · 8-K 중요 계약 체결"])
+        self.assertEqual(out[0]["companies"], ["mu"])
+        self.assertEqual(out[0]["source"], "SEC EDGAR")
+        self.assertEqual(out[0]["kind"], P.KIND_DISCLOSURE)
+
+    def test_paging_stops_at_lookback(self):
+        new = [atom_entry("8-K", "MICRON", 1045810, "n-%d" % i, "2026-11-08T02:%02d:00+00:00" % i, ["8.01"]) for i in range(3)]
+        old = [atom_entry("8-K", "MICRON", 1045810, "o-1", "2026-11-07T10:00:00+00:00", ["8.01"])]
+        f = FakeFetcher(sec={"8-K": [atom_page(new + old), atom_page(new)]})
+        items, errors = P.collect_sec({"forms": {"8-K": 4}, "lookback_hours": 6}, CIKS, COMPANIES, NOW, f,
+                                      lambda *a: None, sleep=0)
+        self.assertEqual(errors, [])
+        self.assertEqual(len(items), 3)                      # 6시간보다 오래된 것은 뺀다
+        self.assertEqual(sum("browse-edgar" in u for u in f.urls), 1)   # 오래된 공시가 나와서 다음 쪽은 안 받음
+
+    def test_cik_map_from_cards(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            (d / "mu.json").write_text(json.dumps({"id": "mu", "_fin": {"src": "sec", "filings": [
+                {"url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000001/x.htm"}]}}))
+            (d / "sec.json").write_text(json.dumps({"id": "sec", "_fin": {"src": "dart", "filings": []}}))
+            (d / "index.json").write_text("{}")
+            self.assertEqual(P.sec_cik_map(d), {723125: "mu"})
+
+
 class TestMerge(unittest.TestCase):
     def disc(self, rno, title, cid="sec"):
         return {"title": title, "link": P.DART_VIEW + rno, "published": NOW, "source": P.DART_SOURCE,
@@ -323,9 +403,10 @@ class TestRun(unittest.TestCase):
                 dart_row("005930", "삼성전자", "현금ㆍ현물배당결정", "20261108000001"),
                 dart_row("329180", "HD현대중공업", "단일판매ㆍ공급계약체결", "20261108000002")])]},
             gdelt=[gdelt_page([art("https://www.reuters.com/a", "Micron flags HBM4 supply tightness through 2027")]),
-                   gdelt_page([art("https://www.reuters.com/b", "Shipbuilding boom lifts LNG carrier prices to record")])])
+                   gdelt_page([art("https://www.reuters.com/b", "Shipbuilding boom lifts LNG carrier prices to record")])],
+            sec={"8-K": [atom_page([atom_entry("8-K", "MICRON", 1045810, "s-1", "2026-11-08T02:00:00+00:00", ["2.02"])])]})
         res, errors, stats = P.run(CHAINS, COMPANIES, FILTERS, PCFG, NOW, fetcher=f, log=lambda *a: None,
-                                   dart_key="KEY", dart_sleep=0, gdelt_sleep=0, names=NAMES)
+                                   dart_key="KEY", dart_sleep=0, gdelt_sleep=0, names=NAMES, cik_map=CIKS, sec_sleep=0)
         self.assertEqual(errors, [])
         # 삼성전자 공시는 삼성전자가 들어 있는 두 산업(hbm, auto)에 모두 들어간다
         self.assertEqual([i["title"] for i in res["auto"]], ["삼성전자 · 현금ㆍ현물배당결정"])
@@ -333,18 +414,20 @@ class TestRun(unittest.TestCase):
         self.assertIn("HD현대중공업 · 단일판매ㆍ공급계약체결", [i["title"] for i in res["ship"]])
         self.assertEqual(stats["dart"], 2)
         self.assertEqual(stats["gdelt"], 2)
+        self.assertEqual(stats["sec"], 1)
+        self.assertIn("마이크론 · 8-K 실적 발표", [i["title"] for i in res["hbm"]])
 
     def test_press_and_credits(self):
         cfg = dict(PCFG, press=[PRESS_SRC], gdelt=dict(PCFG["gdelt"], enabled=False))
         f = FakeFetcher(dart={"B": [], "I": []},
                         press=press_page([press_row("9", "조선업 LNG 운반선 수주 지원", "조선해양플랜트과", "2026-11-08")]))
         res, errors, stats = P.run(CHAINS, COMPANIES, FILTERS, cfg, NOW, fetcher=f, log=lambda *a: None,
-                                   dart_key="KEY", dart_sleep=0, gdelt_sleep=0, names=NAMES)
+                                   dart_key="KEY", dart_sleep=0, gdelt_sleep=0, names=NAMES, cik_map=CIKS, sec_sleep=0)
         self.assertEqual(errors, [])
         self.assertEqual([i["title"] for i in res["ship"]], ["조선업 LNG 운반선 수주 지원"])
         self.assertEqual(stats["press"], 1)
         self.assertEqual([c["name"] for c in stats["credits"]],
-                         ["금융감독원 전자공시시스템(DART)", "산업통상부 보도자료 (공공누리 제1유형)"])
+                         ["금융감독원 전자공시시스템(DART)", "미국 SEC EDGAR", "산업통상부 보도자료 (공공누리 제1유형)"])
         self.assertFalse(any(u.startswith(P.GDELT_DOC) for u in f.urls))
         store = {}
         P.merge_public(store, "ship", res["ship"] * 2, NOW, 7, 60)       # 같은 보도자료는 한 번만
@@ -355,7 +438,7 @@ class TestRun(unittest.TestCase):
     def test_no_key_skips_dart(self):
         f = FakeFetcher(gdelt=[gdelt_page([]), gdelt_page([])])
         res, errors, stats = P.run(CHAINS, COMPANIES, FILTERS, PCFG, NOW, fetcher=f, log=lambda *a: None,
-                                   dart_key=None, gdelt_sleep=0, names=NAMES)
+                                   dart_key=None, gdelt_sleep=0, names=NAMES, cik_map=CIKS, sec_sleep=0)
         self.assertTrue(any(e["source"] == "dart" for e in errors))
         self.assertFalse(any(u.startswith(P.DART_LIST) for u in f.urls))
 

@@ -1,8 +1,9 @@
 """출시판 뉴스 수집기.
 
-출시판(공개용)에는 이용 조건이 확인된 자료만 싣는다. 지금 모으는 것은 셋이다.
+출시판(공개용)에는 이용 조건이 확인된 자료만 싣는다. 지금 모으는 것은 넷이다.
 
   1. 공시: 금융감독원 전자공시(DART). 지도에 있는 한국 상장사의 주요 공시.
+  1-1. 미국 공시: SEC EDGAR 의 8-K(수시공시)·6-K(해외 발행사 보고). 기업 카드가 SEC 에서 확인한 회사만.
   2. 보도자료: 정부 부처 보도자료 중 공공누리 제1유형(출처 표시하면 상업 이용 가능)인 것. 지금은 산업통상부.
   3. 해외 기사: GDELT Project 의 기사 색인. 정해 둔 해외 언론의 영어 기사 제목과 링크만.
      (GitHub Actions 서버에서는 대부분 막혀서 설정에서 꺼 둠)
@@ -27,6 +28,8 @@ import re
 import sys
 import time
 import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 
 import collect as C   # 종목 태그·기사 묶기·저장 형식은 개인판 수집기와 같이 쓴다
@@ -48,6 +51,22 @@ LICENSE = {
     KIND_DISCLOSURE: "공시 · 금융감독원 DART",
     KIND_OVERSEAS: "제목·링크만 · 기사 목록 GDELT Project",
 }
+SEC_CURRENT = ("https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=%s&company=&dateb=&owner=include"
+               "&start=%d&count=100&output=atom")
+SEC_SOURCE = "SEC EDGAR"
+SEC_SITE = "https://www.sec.gov"
+SEC_UA_DEFAULT = "supply-news-collector github.com/jsw1208j-alt/INDUSTRY-MAP"
+SEC_LICENSE = "공시 · 미국 SEC EDGAR"
+# 8-K 항목 번호 -> 화면에 보일 말 (9.01 첨부서류는 따로 말하지 않는다)
+SEC_ITEMS = {
+    "1.01": "중요 계약 체결", "1.02": "중요 계약 종료", "1.03": "파산·회생", "1.05": "사이버 보안 사고",
+    "2.01": "인수·매각 완료", "2.02": "실적 발표", "2.03": "채무 발생", "2.04": "채무 조기상환 사유",
+    "2.05": "구조조정", "2.06": "자산 손상", "3.01": "상장 요건 관련", "3.02": "주식 발행(비등록)",
+    "3.03": "주주 권리 변경", "4.01": "회계법인 변경", "4.02": "재무제표 정정", "5.01": "지배권 변경",
+    "5.02": "경영진·이사 변경", "5.03": "정관 변경", "5.07": "주주총회 결과", "7.01": "투자자 안내(Reg FD)",
+    "8.01": "기타 주요 사항",
+}
+CREDIT_SEC = {"name": "미국 SEC EDGAR", "url": "https://www.sec.gov/edgar/search/"}
 CREDIT_DART = {"name": "금융감독원 전자공시시스템(DART)", "url": "https://dart.fss.or.kr"}
 CREDIT_GDELT = {"name": "GDELT Project", "url": "https://www.gdeltproject.org/"}
 
@@ -192,6 +211,126 @@ def collect_dart(key, cfg, code_map, now, fetcher, log, sleep=0.3, day=None):
                 time.sleep(sleep)
     items = dart_items(rows, code_map, cfg, now)
     log("DART      공시 %d건 중 %d건 (요청 %d번)" % (len(rows), len(items), calls))
+    return items, errors
+
+
+# ───────────────────────── 미국 공시 (SEC EDGAR 8-K·6-K)
+
+ATOM = "{http://www.w3.org/2005/Atom}"
+
+
+def sec_fetch(url):
+    """SEC 는 연락처가 적힌 User-Agent 를 요구한다 (Secret SEC_USER_AGENT, 없으면 기본값)."""
+    ua = os.environ.get("SEC_USER_AGENT", "").strip() or SEC_UA_DEFAULT
+    last = None
+    for attempt in range(2):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": ua, "Accept-Encoding": "identity"})
+            with urllib.request.urlopen(req, timeout=15) as r:
+                return r.read()
+        except Exception as e:
+            last = e
+            time.sleep(1.5)
+    raise last
+
+
+def sec_cik_map(cards_dir=None):
+    """기업 카드가 SEC 에서 받아 이름까지 확인한 회사만: {CIK 숫자: 회사 id}.
+    카드의 공시 링크(.../edgar/data/<CIK>/...)에서 CIK 를 읽는다."""
+    cards_dir = cards_dir or (C.DATA / "cards")
+    out = {}
+    for path in sorted(cards_dir.glob("*.json")):
+        if path.name == "index.json":
+            continue
+        try:
+            with open(path, encoding="utf-8") as f:
+                card = json.load(f)
+        except (OSError, ValueError):
+            continue
+        fin = card.get("_fin") or {}
+        if fin.get("src") != "sec":
+            continue
+        for fl in fin.get("filings") or []:
+            m = re.search(r"/edgar/data/(\d+)/", fl.get("url", ""))
+            if m:
+                out.setdefault(int(m.group(1)), card.get("id") or path.stem)
+                break
+    return out
+
+
+def parse_sec_atom(raw):
+    """EDGAR '최신 공시' Atom -> [{form, cik, acc, link, updated, items}]. 같은 접수번호는 한 번만."""
+    root = ET.fromstring(raw)
+    out, seen = [], set()
+    for e in root.findall(ATOM + "entry"):
+        title = (e.findtext(ATOM + "title") or "").strip()
+        m = re.match(r"(\S+)\s+-\s+(.*?)\s+\((\d{10})\)", title)
+        if not m:
+            continue
+        acc = re.search(r"accession-number=([\d-]+)", e.findtext(ATOM + "id") or "")
+        acc = acc.group(1) if acc else ""
+        if acc and acc in seen:
+            continue
+        seen.add(acc)
+        link = e.find(ATOM + "link")
+        try:
+            updated = datetime.fromisoformat((e.findtext(ATOM + "updated") or "").strip()).astimezone(timezone.utc)
+        except ValueError:
+            continue
+        summary = html.unescape(e.findtext(ATOM + "summary") or "")
+        out.append({"form": m.group(1), "name": m.group(2), "cik": int(m.group(3)), "acc": acc,
+                    "link": link.get("href") if link is not None else "", "updated": updated,
+                    "items": re.findall(r"Item\s+(\d\.\d\d)", summary)})
+    return out
+
+
+def sec_title(form, items):
+    base = form.replace("/A", " 정정")
+    if form.startswith("6-K"):
+        return base + " 해외 발행사 보고"
+    labels = [SEC_ITEMS[i] for i in items if i in SEC_ITEMS]
+    return base + (" " + " · ".join(dict.fromkeys(labels[:3])) if labels else " 수시공시")
+
+
+def sec_items(rows, cik_map, companies, cfg):
+    skip_only = set(cfg.get("skip_only_items", ["9.01"]))
+    out, seen = [], set()
+    for r in rows:
+        cid = cik_map.get(r["cik"])
+        if not cid or not r["link"]:
+            continue
+        if r["form"].startswith("8-K") and r["items"] and set(r["items"]) <= skip_only:
+            continue        # 첨부서류만 있는 8-K
+        if (r["acc"] or r["link"]) in seen:
+            continue
+        seen.add(r["acc"] or r["link"])
+        name = (companies.get(cid) or {}).get("name") or r["name"]
+        out.append({"title": "%s · %s" % (name, sec_title(r["form"], r["items"])), "link": r["link"],
+                    "published": r["updated"], "source": SEC_SOURCE, "source_url": SEC_SITE,
+                    "companies": [cid], "kind": KIND_DISCLOSURE, "license": SEC_LICENSE})
+    return out
+
+
+def collect_sec(cfg, cik_map, companies, now, fetcher, log, sleep=0.2):
+    """최근 공시 목록을 앞쪽부터 넘기며, lookback 시간보다 오래된 공시가 나오면 멈춘다."""
+    lookback = now - timedelta(hours=float(cfg.get("lookback_hours", 6)))
+    rows, errors, calls = [], [], 0
+    for form, max_pages in (cfg.get("forms") or {"8-K": 4, "6-K": 2}).items():
+        for page in range(int(max_pages)):
+            try:
+                got = parse_sec_atom(fetcher(SEC_CURRENT % (urllib.parse.quote(form), page * 100)))
+            except Exception as e:
+                errors.append({"source": "sec", "form": form, "page": page + 1, "error": str(e)[:200]})
+                log("  ! SEC %s %d쪽 실패: %s" % (form, page + 1, e))
+                break
+            calls += 1
+            rows.extend(r for r in got if r["updated"] >= lookback)
+            if not got or min(r["updated"] for r in got) < lookback:
+                break
+            if sleep:
+                time.sleep(sleep)
+    items = sec_items(rows, cik_map, companies, cfg)
+    log("SEC       공시 %d건 중 %d건 (요청 %d번, 대상 회사 %d곳)" % (len(rows), len(items), calls, len(cik_map)))
     return items, errors
 
 
@@ -469,7 +608,8 @@ def merge_public(store_chains, chain_id, new_items, now, keep_days, max_per_chai
 # ───────────────────────── 실행
 
 def run(chains, companies, filters, pcfg, now, fetcher=None, log=functools.partial(print, flush=True),
-        dart_key=None, dart_sleep=0.3, gdelt_sleep=5.5, names=None, dart_day=None):
+        dart_key=None, dart_sleep=0.3, gdelt_sleep=5.5, names=None, dart_day=None,
+        cik_map=None, cards_dir=None, sec_sleep=0.2):
     """fetcher 를 주면(테스트) 두 자료 모두 그것으로 받고, 안 주면 자료마다 정한 시간 제한으로 받는다."""
     results = {c["id"]: [] for c in chains}
     errors, stats, credits = [], {}, []
@@ -489,6 +629,19 @@ def run(chains, companies, filters, pcfg, now, fetcher=None, log=functools.parti
     else:
         errors.append({"source": "dart", "error": "DART_API_KEY 가 없어 공시를 건너뜀"})
         log("  ! DART_API_KEY 없음: 공시 건너뜀")
+
+    sec_cfg = pcfg.get("sec") or {}
+    if sec_cfg.get("enabled", True):
+        cik_map = sec_cik_map(cards_dir) if cik_map is None else cik_map
+        items, errs = collect_sec(sec_cfg, cik_map, companies, now, fetcher or sec_fetch, log, sec_sleep)
+        errors += errs
+        for n in items:
+            n["tier"] = tiers(n["source"], n["source_url"])
+            for cid in member.get(n["companies"][0], []):
+                results[cid].append(dict(n))
+        stats["sec"] = len(items)
+        if not errs or items:
+            credits.append(CREDIT_SEC)
 
     press_src = [p for p in pcfg.get("press", []) if p.get("enabled", True)]
     if press_src:
@@ -528,10 +681,13 @@ def main():
     ap.add_argument("--dry-run", action="store_true", help="저장하지 않고 결과만 출력")
     ap.add_argument("--gdelt-all", action="store_true", help="시험용: 돌아가며 하지 않고 모든 산업을 한 번에 검색")
     ap.add_argument("--dart-date", help="시험용: 이날(YYYYMMDD) 공시만 받기")
+    ap.add_argument("--sec-hours", type=float, help="시험용: SEC 공시를 몇 시간 전까지 받을지")
     args = ap.parse_args()
 
     chains, companies, filters = C.load_config()
     pcfg = load_public_config()
+    if args.sec_hours:
+        pcfg.setdefault("sec", {}).update({"lookback_hours": args.sec_hours, "forms": {"8-K": 8, "6-K": 4}})
     if args.gdelt_all:
         g = pcfg.setdefault("gdelt", {})
         g["per_run"] = len(g.get("queries", {}))
@@ -552,8 +708,9 @@ def main():
 
     status = {"last_run": C.iso(now), "last_run_kst": now.astimezone(C.KST).strftime("%Y-%m-%d %H:%M"),
               "added": added, "stats": stats, "errors": errors}
-    print("출시판 새 항목 %d건 (공시 %s, 보도자료 %s, 해외 %s), 오류 %d개"
-          % (added, stats.get("dart", "-"), stats.get("press", "-"), stats.get("gdelt", "-"), len(errors)))
+    print("출시판 새 항목 %d건 (공시 %s, 미국 공시 %s, 보도자료 %s, 해외 %s), 오류 %d개"
+          % (added, stats.get("dart", "-"), stats.get("sec", "-"), stats.get("press", "-"), stats.get("gdelt", "-"),
+             len(errors)))
 
     if args.dry_run:
         for e in errors[:10]:

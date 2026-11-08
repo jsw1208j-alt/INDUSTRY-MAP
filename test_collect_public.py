@@ -54,10 +54,38 @@ def art(url, title, seendate="20261108T020000Z"):
     return {"url": url, "title": title, "seendate": seendate, "domain": "", "language": "English"}
 
 
+PRESS_SRC = {"name": "산업통상부", "list_url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c",
+             "board": "ATCL3f49a5a8c", "site": "https://www.motir.go.kr", "license": "공공누리 제1유형"}
+
+
+def press_row(no, title, dept, date):
+    """산업통상부 목록 화면의 한 줄 (2026-11-08 실제 모양을 줄인 것)"""
+    return """
+    <tr>
+      <td class="num">%s</td>
+      <td><span class="badge-category"><i>보도자료</i></span></td>
+      <td class="ta-l"><div class="board-link">
+        <a href="/kor/article/ATCL3f49a5a8c/%s/view?mno=&amp;pageIndex=1" onclick="article.view('%s'); return false;">
+          <i>%s</i>
+        </a>
+        <span class="badge-new"><i><img src="/images/ico/ico_new01.png" alt="새글" /></i></span>
+      </div></td>
+      <td><i>%s</i></td>
+      <td>%s</td>
+      <td>255</td>
+    </tr>""" % (no, no, no, title, dept, date)
+
+
+def press_page(rows):
+    return ("<html><body><table><thead><tr><th>번호</th><th>제목</th></tr></thead><tbody>%s</tbody></table></body></html>"
+            % "".join(rows)).encode()
+
+
 class FakeFetcher:
-    def __init__(self, dart=None, gdelt=None):
+    def __init__(self, dart=None, gdelt=None, press=None):
         self.dart = dart or {}        # pblntf_ty -> [응답 바이트, ...] (쪽 순서)
         self.gdelt = gdelt or []      # 차례대로 돌려줄 응답
+        self.press = press            # 보도자료 목록 화면
         self.urls = []
 
     def __call__(self, url):
@@ -67,6 +95,8 @@ class FakeFetcher:
             pages = self.dart.get(q["pblntf_ty"], [])
             i = int(q["page_no"]) - 1
             return pages[i] if i < len(pages) else json.dumps({"status": "013"}).encode()
+        if url.startswith("https://www.motir.go.kr"):
+            return self.press
         if url.startswith(P.GDELT_DOC):
             r = self.gdelt.pop(0)
             if isinstance(r, Exception):
@@ -204,6 +234,37 @@ class TestGdelt(unittest.TestCase):
         self.assertEqual(len(done), 1)
 
 
+class TestPress(unittest.TestCase):
+    def test_parse_list(self):
+        rows = P.parse_press_list(press_page([
+            press_row("172389", "한류 열기 타고 K-소비재,  대양주 시장 공략한다", "무역진흥과", "2026-11-08"),
+            press_row("172388", "HBM 등 &quot;첨단 메모리&quot; 수출 역대 최대", "반도체과", "2026-11-06"),
+        ]), PRESS_SRC)
+        self.assertEqual([r["id"] for r in rows], ["172389", "172388"])
+        self.assertEqual(rows[0]["title"], "한류 열기 타고 K-소비재, 대양주 시장 공략한다")
+        self.assertEqual(rows[1]["title"], 'HBM 등 "첨단 메모리" 수출 역대 최대')
+        self.assertEqual(rows[0]["dept"], "무역진흥과")
+        self.assertEqual(rows[0]["link"],
+                         "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172389/view?mno=&pageIndex=1")
+
+    def test_items_go_to_matching_chains_only(self):
+        rows = [{"id": "1", "title": "HBM 등 첨단 메모리 수출 역대 최대", "date": "2026-11-08", "link": "https://x/1", "dept": "반도체과"},
+                {"id": "2", "title": "여성공학인의 도전과 성장을 지원한다", "date": "2026-11-08", "link": "https://x/2", "dept": ""},
+                {"id": "3", "title": "HBM 수출 지원 대책", "date": "2026-10-20", "link": "https://x/3", "dept": ""}]   # 너무 오래됨
+        out = P.press_items(rows, PRESS_SRC, CHAINS, C.Tagger(COMPANIES), NOW)
+        self.assertEqual(list(out), ["hbm"])
+        self.assertEqual(out["hbm"][0]["source"], "산업통상부")
+        self.assertEqual(out["hbm"][0]["license"], "공공누리 제1유형")
+        self.assertEqual(out["hbm"][0]["kind"], P.KIND_PRESS)
+        self.assertEqual(out["hbm"][0]["published"], NOW)
+
+    def test_layout_change_is_reported(self):
+        f = FakeFetcher(press=b"<html><body>\xec\xa0\x90\xea\xb2\x80</body></html>")
+        res, errors, used = P.collect_press([PRESS_SRC], CHAINS, C.Tagger(COMPANIES), NOW, f, lambda *a: None)
+        self.assertEqual(used, [])
+        self.assertIn("모양", errors[0]["error"])
+
+
 class TestMerge(unittest.TestCase):
     def disc(self, rno, title, cid="sec"):
         return {"title": title, "link": P.DART_VIEW + rno, "published": NOW, "source": P.DART_SOURCE,
@@ -262,6 +323,24 @@ class TestRun(unittest.TestCase):
         self.assertEqual(stats["dart"], 2)
         self.assertEqual(stats["gdelt"], 2)
 
+    def test_press_and_credits(self):
+        cfg = dict(PCFG, press=[PRESS_SRC], gdelt=dict(PCFG["gdelt"], enabled=False))
+        f = FakeFetcher(dart={"B": [], "I": []},
+                        press=press_page([press_row("9", "조선업 LNG 운반선 수주 지원", "조선해양플랜트과", "2026-11-08")]))
+        res, errors, stats = P.run(CHAINS, COMPANIES, FILTERS, cfg, NOW, fetcher=f, log=lambda *a: None,
+                                   dart_key="KEY", dart_sleep=0, gdelt_sleep=0, names=NAMES)
+        self.assertEqual(errors, [])
+        self.assertEqual([i["title"] for i in res["ship"]], ["조선업 LNG 운반선 수주 지원"])
+        self.assertEqual(stats["press"], 1)
+        self.assertEqual([c["name"] for c in stats["credits"]],
+                         ["금융감독원 전자공시시스템(DART)", "산업통상부 보도자료 (공공누리 제1유형)"])
+        self.assertFalse(any(u.startswith(P.GDELT_DOC) for u in f.urls))
+        store = {}
+        P.merge_public(store, "ship", res["ship"] * 2, NOW, 7, 60)       # 같은 보도자료는 한 번만
+        self.assertEqual(len(store["ship"]), 1)
+        self.assertEqual(store["ship"][0]["kind"], P.KIND_PRESS)
+        self.assertEqual(store["ship"][0]["license"], "공공누리 제1유형")
+
     def test_no_key_skips_dart(self):
         f = FakeFetcher(gdelt=[gdelt_page([]), gdelt_page([])])
         res, errors, stats = P.run(CHAINS, COMPANIES, FILTERS, PCFG, NOW, fetcher=f, log=lambda *a: None,
@@ -283,6 +362,9 @@ class TestConfig(unittest.TestCase):
         re.compile(cfg["dart"]["exclude"])
         for terms in cfg["gdelt"]["queries"].values():
             self.assertTrue(all(len(t) >= 3 for t in terms), terms)
+        for p in cfg.get("press", []):
+            self.assertTrue({"name", "list_url", "board", "site", "license"} <= set(p), p)
+            self.assertIn("공공누리 제1유형", p["license"])
 
     def test_english_names_from_map(self):
         names = P.english_names()

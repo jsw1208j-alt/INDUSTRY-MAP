@@ -19,15 +19,16 @@ jobs:
           python-version: "3.12"
       - name: 테스트
         run: python -m unittest -q test_collect_public.py test_collect.py
-      - name: 시험 수집 (저장 안 함, 지난 금요일 공시)
+      - name: 시험 수집 (지난 금요일 공시 + 오늘 보도자료, 파일로 저장)
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
-        run: time python -u collect_public.py --dry-run --dart-date 20261106
-      - name: 산업통상부 보도자료 목록 모양 확인 (다음 단계용)
         run: |
-          UA="Mozilla/5.0 (compatible; supply-news-collector/1.0)"
-          curl -sS -m 20 -A "$UA" "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c" -o motir.html || true
-          wc -c motir.html || true
-          L=$(grep -n -m1 'ATCL3f49a5a8c/[0-9]*/view' motir.html | cut -d: -f1)
-          echo "첫 기사 줄: $L"
-          [ -n "$L" ] && sed -n "$((L-12)),$((L+30))p" motir.html | cut -c1-300 || true
+          time python -u collect_public.py --dart-date 20261106
+          cat data/public_status.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: public-news-trial
+          path: |
+            data/public_news.json
+            data/public_status.json
+          retention-days: 3

@@ -11,7 +11,7 @@ permissions:
 jobs:
   trial:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -22,7 +22,7 @@ jobs:
       - name: 시험 수집 (저장 안 함, 모든 산업 검색)
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
-        run: time python collect_public.py --dry-run --gdelt-all
+        run: time python -u collect_public.py --dry-run --gdelt-all
       - name: 산업통상부 보도자료 사이트 확인 (다음 단계용)
         run: |
           UA="Mozilla/5.0 (compatible; supply-news-collector/1.0)"

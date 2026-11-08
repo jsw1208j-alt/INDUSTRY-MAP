@@ -193,10 +193,14 @@ class TestGdelt(unittest.TestCase):
         self.assertEqual(len(res["ship"]), 1)
 
     def test_budget_stops_early(self):
-        ticks = iter([0, 100, 100])
+        calls = []
+
+        def clock():                     # 처음 잰 뒤로는 100초가 지난 것처럼
+            calls.append(1)
+            return 0 if len(calls) == 1 else 100
         f = FakeFetcher(gdelt=[gdelt_page([]), gdelt_page([])])
         res, errors, done = P.collect_gdelt(CHAINS, PCFG["gdelt"], self.tagger, self.tiers, NOW, f,
-                                            lambda *a: None, sleep=1, clock=lambda: next(ticks))
+                                            lambda *a: None, sleep=1, clock=clock)
         self.assertEqual(len(done), 1)
 
 

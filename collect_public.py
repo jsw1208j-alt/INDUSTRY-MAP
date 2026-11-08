@@ -17,6 +17,7 @@
 """
 
 import argparse
+import functools
 import json
 import os
 import re
@@ -197,6 +198,15 @@ class RateLimited(Exception):
     pass
 
 
+def dart_fetch(url):
+    return C.fetch(url, retries=1, timeout=10)
+
+
+def gdelt_fetch(url):
+    """GDELT 는 느리거나 막힐 때가 있어 한 번만, 짧게 기다린다 (시간 한도 안에서 다음 산업으로 넘어가게)."""
+    return C.fetch(url, retries=0, timeout=15)
+
+
 def gdelt_query(terms):
     """["AI capex", "Nvidia"] -> '("AI capex" OR Nvidia) sourcelang:english'"""
     parts = ['"%s"' % t if re.search(r"[\s\-&]", t) else t for t in terms]
@@ -305,6 +315,7 @@ def collect_gdelt(chains, cfg, tagger, tiers, now, fetcher, log, sleep=5.5, cloc
         url = gdelt_url(terms, cfg.get("timespan", "6h"), cfg.get("maxrecords", 75))
         arts = None
         for attempt in range(2):
+            t0 = clock()
             try:
                 arts = parse_gdelt(fetcher(url))
                 break
@@ -318,12 +329,12 @@ def collect_gdelt(chains, cfg, tagger, tiers, now, fetcher, log, sleep=5.5, cloc
                 errors.append({"source": "gdelt", "chain": cid, "error": str(e)[:200]})
                 break
         if arts is None:
-            log("  ! GDELT %s 실패" % cid)
+            log("  ! GDELT %s 실패 (%.1f초): %s" % (cid, clock() - t0, errors[-1]["error"][:120] if errors else ""))
             continue
         items = gdelt_items(arts, by_id[cid], terms, domains, tagger, tiers, now)
         results[cid] = items
         done.append(cid)
-        log("GDELT     %-9s 기사 %3d건 중 %2d건" % (cid, len(arts), len(items)))
+        log("GDELT     %-9s 기사 %3d건 중 %2d건 (%.1f초)" % (cid, len(arts), len(items), clock() - t0))
     return results, errors, done
 
 
@@ -365,15 +376,17 @@ def merge_public(store_chains, chain_id, new_items, now, keep_days, max_per_chai
 
 # ───────────────────────── 실행
 
-def run(chains, companies, filters, pcfg, now, fetcher=C.fetch, log=print, dart_key=None,
-        dart_sleep=0.3, gdelt_sleep=5.5, names=None):
+def run(chains, companies, filters, pcfg, now, fetcher=None, log=functools.partial(print, flush=True),
+        dart_key=None, dart_sleep=0.3, gdelt_sleep=5.5, names=None):
+    """fetcher 를 주면(테스트) 두 자료 모두 그것으로 받고, 안 주면 자료마다 정한 시간 제한으로 받는다."""
     results = {c["id"]: [] for c in chains}
     errors, stats = [], {}
     tiers = C.Tiers(filters.get("_sources"))
     member = chains_of(chains)
 
     if dart_key:
-        items, errs = collect_dart(dart_key, pcfg.get("dart", {}), kr_code_map(companies), now, fetcher, log, dart_sleep)
+        items, errs = collect_dart(dart_key, pcfg.get("dart", {}), kr_code_map(companies), now,
+                                   fetcher or dart_fetch, log, dart_sleep)
         errors += errs
         for n in items:
             n["tier"] = tiers(n["source"], n["source_url"])
@@ -386,7 +399,7 @@ def run(chains, companies, filters, pcfg, now, fetcher=C.fetch, log=print, dart_
 
     tagger = english_tagger(names if names is not None else english_names(),
                             pcfg.get("en_aliases", {}), set(pcfg.get("en_skip", [])))
-    g, errs, done = collect_gdelt(chains, pcfg.get("gdelt", {}), tagger, tiers, now, fetcher, log, gdelt_sleep)
+    g, errs, done = collect_gdelt(chains, pcfg.get("gdelt", {}), tagger, tiers, now, fetcher or gdelt_fetch, log, gdelt_sleep)
     errors += errs
     for cid, items in g.items():
         results[cid].extend(items)
@@ -408,7 +421,7 @@ def main():
     if args.gdelt_all:
         g = pcfg.setdefault("gdelt", {})
         g["per_run"] = len(g.get("queries", {}))
-        g["budget_seconds"] = 10 ** 6
+        g["budget_seconds"] = 420
     now = datetime.now(timezone.utc)
     results, errors, stats = run(chains, companies, filters, pcfg, now,
                                  dart_key=os.environ.get("DART_API_KEY", "").strip() or None)

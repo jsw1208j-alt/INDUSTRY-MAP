@@ -43,7 +43,7 @@ jobs:
         run: |
           pub=""
           if [ "$PUBLIC_OK" = "success" ]; then
-            python collect_public.py > public.log 2>&1 &
+            python -u collect_public.py > public.log 2>&1 &
             pub=$!
           else
             echo "출시판 테스트 실패: 출시판 수집 건너뜀"

@@ -190,36 +190,6 @@
  "filings": {
   "items": [
    {
-    "date": "2026.11.05",
-    "title": "임원ㆍ주요주주특정증권등소유상황보고서",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261105000463",
-    "key": false
-   },
-   {
-    "date": "2026.10.29",
-    "title": "임원ㆍ주요주주특정증권등소유상황보고서",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029000518",
-    "key": false
-   },
-   {
-    "date": "2026.10.22",
-    "title": "임원ㆍ주요주주특정증권등소유상황보고서",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261022000415",
-    "key": false
-   },
-   {
-    "date": "2026.10.16",
-    "title": "증권발행실적보고서",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261016000482",
-    "key": true
-   },
-   {
-    "date": "2026.10.16",
-    "title": "투자설명서",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261016000005",
-    "key": false
-   },
-   {
     "date": "2026.10.15",
     "title": "[기재정정]부동산투자회사자금차입",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261015800792",
@@ -229,12 +199,6 @@
     "date": "2026.10.15",
     "title": "[발행조건확정]증권신고서(채무증권)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261015000417",
-    "key": false
-   },
-   {
-    "date": "2026.10.15",
-    "title": "임원ㆍ주요주주특정증권등소유상황보고서",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261015000354",
     "key": false
    },
    {
@@ -254,15 +218,9 @@
     "title": "[기재정정]증권신고서(채무증권)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261012000412",
     "key": false
-   },
-   {
-    "date": "2026.10.08",
-    "title": "임원ㆍ주요주주특정증권등소유상황보고서",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261008000602",
-    "key": false
    }
   ],
-  "note": "최근 90일 공시. '주요'는 실적·계약·배당·자사주·증자 같은 공시. 눌러서 원문을 본다."
+  "note": "최근 90일 공시(임원 지분 신고처럼 매일 반복되는 공시는 뺌). '주요'는 실적·계약·배당·자사주·증자 같은 공시. 눌러서 원문을 본다."
  },
  "risks": [
   {
@@ -294,7 +252,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-08T18:30:43+09:00"
+  "built_at": "2026-11-08T18:32:04+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {

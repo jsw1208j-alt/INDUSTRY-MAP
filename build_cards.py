@@ -524,11 +524,14 @@ def stock_from(rows):
     return out or None
 
 
+# 매일 수십 건씩 나오는 지분 변동 신고 같은 반복 공시는 카드 목록에서 뺀다 (DART 원문에는 그대로 있음)
+NOISE_FILING = re.compile(r"특정증권등소유상황보고서|특정증권등거래계획보고서|주식등의대량보유상황보고서|자기주식취득결과보고서$|증권발행실적보고서|투자설명서|일괄신고추가서류")
 KEY_FILING = re.compile(r"잠정|실적|공급계약|배당|자기주식|유상증자|무상증자|전환사채|신주인수권|교환사채|합병|분할|최대주주|타법인주식|영업정지|소송|상장폐지|감자|투자판단")
 
 
 def filings_from(rows, limit=12):
     out = []
+    rows = [r for r in rows if not NOISE_FILING.search(r.get("report_nm", ""))]
     for r in rows[:limit]:
         d = str(r.get("rcept_dt", ""))
         title = re.sub(r"\s+", " ", r.get("report_nm", "")).strip()
@@ -1068,8 +1071,9 @@ def auto_card(m, cid, fin=None, today=None):
 
     if fin.get("stock_rows"):
         card["stock"] = {"rows": fin["stock_rows"], "src": [src]}
-    if fin.get("filings"):
-        card["filings"] = {"items": fin["filings"], "note": "최근 90일 공시. '주요'는 실적·계약·배당·자사주·증자 같은 공시. 눌러서 원문을 본다."}
+    items = [f for f in (fin.get("filings") or []) if not NOISE_FILING.search(f.get("title", ""))][:10]
+    if items:
+        card["filings"] = {"items": items, "note": "최근 90일 공시(임원 지분 신고처럼 매일 반복되는 공시는 뺌). '주요'는 실적·계약·배당·자사주·증자 같은 공시. 눌러서 원문을 본다."}
     flags = auto_flags(fin, cur)
     if flags:
         card["risks"] = flags
@@ -1262,7 +1266,8 @@ def build(only=None, dry_run=False, online=True, today=None, log=print, m=None, 
     if not dry_run:
         write_index(results)
     ok = sum(1 for v in results.values() if not v[1])
-    log("카드 %d개 통과(새로 쓴 파일 %d개), %d개 보류, 숫자 있는 카드 %d개" % (ok, written, len(results) - ok, len(fins)))
+    nums = sum(1 for v in results.values() if v[0].get("generated", {}).get("auto"))
+    log("카드 %d개 통과(새로 쓴 파일 %d개), %d개 보류, 공시 숫자 있는 카드 %d개 (오늘 새로 받은 곳 %d)" % (ok, written, len(results) - ok, nums, len(fins)))
     return results
 
 

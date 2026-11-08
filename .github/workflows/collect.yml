@@ -28,8 +28,33 @@ jobs:
       - name: 테스트
         run: python -m unittest -q test_collect.py
 
+      # 출시판 수집기 테스트. 실패해도 개인판 수집은 그대로 돈다(출시판 수집만 건너뜀)
+      - name: 출시판 테스트
+        id: public_test
+        continue-on-error: true
+        run: python -m unittest -q test_collect_public.py
+
+      # 출시판 수집기(collect_public.py)는 개인판 수집기가 검색 사이에 쉬는 동안 같이 돈다.
+      # 그래서 Actions 사용 시간이 거의 늘지 않는다. 출시판이 실패해도 개인판 결과는 저장된다.
       - name: 뉴스 수집
-        run: python collect.py
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          PUBLIC_OK: ${{ steps.public_test.outcome }}
+        run: |
+          pub=""
+          if [ "$PUBLIC_OK" = "success" ]; then
+            python -u collect_public.py > public.log 2>&1 &
+            pub=$!
+          else
+            echo "출시판 테스트 실패: 출시판 수집 건너뜀"
+          fi
+          personal=0
+          python collect.py || personal=$?
+          if [ -n "$pub" ]; then
+            if wait "$pub"; then echo "── 출시판 수집 완료"; else echo "── 출시판 수집 실패 (개인판에는 영향 없음)"; fi
+            cat public.log || true
+          fi
+          exit "$personal"
 
       - name: 결과 저장
         if: always()

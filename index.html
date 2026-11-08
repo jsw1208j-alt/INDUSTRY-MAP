@@ -244,6 +244,16 @@ footer p { max-width: 70ch; }
   // 판 설정 (edition.js). 파일을 못 읽으면 개인판으로 본다.
   var ED = window.EDITION || { id: "personal", news: "data/news.json" };
   if (ED.note) { var noteEl = document.getElementById("news-note"); if (noteEl) noteEl.textContent = ED.note; }
+  if (ED.credits && ED.credits.length) {   // 자료 출처 표시 (GDELT 는 출처와 링크 표시가 이용 조건)
+    var footEl = document.querySelector("footer.wrap"), cr = document.createElement("p");
+    cr.appendChild(document.createTextNode("자료: "));
+    ED.credits.forEach(function (c, i) {
+      if (i) cr.appendChild(document.createTextNode(" · "));
+      var a = document.createElement("a"); a.href = c.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = c.name;
+      cr.appendChild(a);
+    });
+    if (footEl) footEl.appendChild(cr);
+  }
   // 산업 부제. 여기 없는 산업은 config/chains.json 의 sub 를 쓴다.
   var SUB = {
     "money": "AI 투자 자금이 어디서 들어와 어디로 나가는가", "ai-chip": "칩 한 개가 클라우드 데이터센터에 꽂히기까지",

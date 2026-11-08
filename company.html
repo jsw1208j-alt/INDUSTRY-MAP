@@ -461,7 +461,7 @@ details summary { cursor: pointer; color: var(--accent); font-weight: 500; font-
         var when = isNaN(dt) ? "" : (dt.getUTCMonth() + 1) + "." + dt.getUTCDate() + " " + String(dt.getUTCHours()).padStart(2, "0") + ":" + String(dt.getUTCMinutes()).padStart(2, "0");
         var u = /^https?:\/\//i.test(it.link || "") ? it.link : "";
         return '<li class="news-row"><p class="nm"><span class="mono">' + esc(when) + "</span><span>" + esc(it.source || "") + "</span>" + ((it.count || 1) > 1 ? "<span>외 " + ((it.count || 1) - 1) + "곳</span>" : "") + "</p>" + (u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(it.title) + "</a>" : esc(it.title)) + "</li>";
-      }).join("") + "</ul>" + cap("뉴스 화면이 매시간 모은 기사 중 이 회사 이름이 나온 기사. 제목과 링크만 싣는다."));
+      }).join("") + "</ul>" + cap("뉴스 화면이 매시간 모은 기사 중 이 회사 이름이 나온 기사. 제목과 링크만 싣는다." + (((window.EDITION || {}).credits || []).length ? " 자료: " + EDITION.credits.map(function (x) { return x.name; }).join(", ") + "." : "")));
       var tc = document.querySelector(".toc"), tr = tc && tc.querySelector('a[href="#trend"]');
       if (tc) { var a = document.createElement("a"); a.href = "#co-news"; a.textContent = "뉴스"; tc.insertBefore(a, tr || null); }
     }).catch(function () {});

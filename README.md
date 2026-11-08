@@ -110,13 +110,28 @@
 |---|---|---|
 | 주소 | industry-map-drab.vercel.app | 출시판 Vercel 프로젝트 |
 | 올리는 것 | 저장소 전체 그대로 | `node build_public.mjs` 가 만든 `public/` 폴더만 |
-| 뉴스 | `data/news.json` (구글 뉴스, 개인용) | `data/public_news.json` (이용이 허락된 자료만, 수집기 준비 중) |
+| 뉴스 | `data/news.json` (구글 뉴스, 개인용) | `data/public_news.json` (이용 조건이 확인된 자료만, 아래 참고) |
 | 판 설정 | 저장소의 `edition.js` | `public/edition.js` (빌드가 바꿔 씀) |
 
 - `build_public.mjs` 는 **넣는 목록**에 적힌 파일만 담습니다. 새 파일을 출시판에 넣으려면 이 목록에 추가해야 합니다.
 - 담은 뒤에 `data/news.json`, `.py` 파일, 구글 뉴스 링크(`news.google.com`)가 섞였는지 한 번 더 검사하고, 섞였으면 빌드를 멈춥니다. 그러면 출시판은 지난 배포가 그대로 유지됩니다.
 - 정식 공개 전에는 `robots.txt` 로 검색 수집을 막습니다. 공개할 때 `build_public.mjs` 의 `LAUNCHED` 를 `true` 로 바꿉니다.
 - 출시판 Vercel 설정: Build Command `node build_public.mjs`, Output Directory `public`, Install Command 비움.
+
+### 출시판 뉴스 수집기 (`collect_public.py`)
+
+매시간 개인판 수집기와 **같은 작업 안에서 동시에** 돈다. 개인판 수집기가 검색 사이에 쉬는 동안 끝나서 Actions 사용 시간이 거의 늘지 않는다. 출시판 테스트나 수집이 실패해도 개인판 수집과 저장은 그대로 된다.
+
+| 자료 | 무엇을 | 이용 조건 | 상태 |
+|---|---|---|---|
+| 금융감독원 DART | 지도에 있는 한국 상장사 288곳의 주요 공시 (주요사항보고서 전부 + 실적·공급계약·배당·자사주·증자·조회공시 등) | 공공 공시 | 켜짐 (`DART_API_KEY` 필요, 기업 카드와 같은 키) |
+| 산업통상부 보도자료 | 목록 첫 화면을 매시간 한 번 읽고, 제목에 산업별 말(`press_terms`)이 있는 산업에 넣음 | 공공누리 제1유형 (출처 표시하면 상업 이용 가능) | 켜짐 |
+| GDELT (해외 영어 기사 제목·링크) | 산업별 영어 검색어, 정해 둔 해외 언론만 | 상업 이용 가능, 출처·링크 표시 | **꺼짐**: GitHub Actions 서버에서 보낸 요청이 대부분 429(요청 너무 많음)로 막힘 |
+
+- 설정: `config/public_sources.json` (공시 고르는 규칙, 보도자료 출처와 산업별 말, GDELT 검색어·언론 목록)
+- 결과: `data/public_news.json` (화면용), `data/public_status.json` (마지막 실행·오류)
+- 화면 아래 "자료:" 줄은 그 실행에서 실제로 쓴 자료만 적는다(공공누리·GDELT 는 출처 표시가 조건).
+- 시험: `python -m unittest test_collect_public.py`, `python collect_public.py --dry-run` (인터넷 필요). `--dart-date 20261106` 으로 지난 날 공시를 받아 볼 수 있다.
 
 ## 다음 단계
 

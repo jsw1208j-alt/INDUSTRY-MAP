@@ -1,0 +1,63 @@
+{
+ "v": 2,
+ "id": "kokusai",
+ "name": "고쿠사이일렉트릭",
+ "country": "JP",
+ "codes": [
+  {
+   "code": "6525",
+   "label": "종목코드"
+  }
+ ],
+ "market": "일본 상장",
+ "eyebrow": "반도체 장비·소재 사슬",
+ "summary": "웨이퍼 여러 장을 한꺼번에 넣고 막을 쌓는 배치형 증착·열처리 장비를 만든다. 3D 낸드와 DRAM 공정에 강하고 어플라이드 머티어리얼즈가 대주주였던 적이 있다.",
+ "role": "배치 증착 장비",
+ "info": "일본 도쿄 · 옛 히타치국제전기 반도체 장비 부문, 2023년 상장",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "SK하이닉스",
+      "id": "skh",
+      "item": "배치 증착 장비",
+      "note": "",
+      "ev": "일반"
+     },
+     {
+      "name": "삼성전자",
+      "id": "sec",
+      "item": "배치 증착 장비",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 2
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-kokusai"
+  }
+ ],
+ "business": [
+  "배치 증착·열처리 장비",
+  "트리트먼트 장비",
+  "서비스"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

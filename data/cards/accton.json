@@ -1,0 +1,68 @@
+{
+ "v": 2,
+ "id": "accton",
+ "name": "어크톤",
+ "country": "TW",
+ "codes": [
+  {
+   "code": "2345",
+   "label": "종목코드"
+  }
+ ],
+ "market": "대만 상장",
+ "eyebrow": "네트워크·통신 사슬",
+ "summary": "클라우드 업체가 직접 설계한 데이터센터 스위치를 만들어 주는 ODM이다. 아마존이 최대 고객으로 알려져 있다.",
+ "role": "화이트박스 스위치 ODM",
+ "info": "대만 신주 · 1988년 설립",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "아마존(AWS)",
+      "id": "amzn",
+      "item": "데이터센터 스위치",
+      "note": "",
+      "ev": "보도"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "브로드컴",
+      "id": "avgo",
+      "item": "스위치 칩",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-accton"
+  }
+ ],
+ "business": [
+  "데이터센터 스위치 ODM",
+  "무선 장비"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

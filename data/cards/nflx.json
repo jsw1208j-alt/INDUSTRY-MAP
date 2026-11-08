@@ -39,9 +39,23 @@
       "item": "웹툰 원작 판권",
       "note": "원작 웹툰이 OTT 드라마가 된다",
       "ev": "일반"
+     },
+     {
+      "name": "콘텐트리중앙",
+      "id": "contentree",
+      "item": "드라마 판권",
+      "note": "",
+      "ev": "일반"
+     },
+     {
+      "name": "에이스토리",
+      "id": "astory",
+      "item": "드라마 판권",
+      "note": "",
+      "ev": "일반"
      }
     ],
-    "total": 3
+    "total": 5
    },
    {
     "title": "경쟁·비교",
@@ -66,9 +80,23 @@
       "item": "영상·OTT",
       "note": "",
       "ev": ""
+     },
+     {
+      "name": "콘텐트리중앙",
+      "id": "contentree",
+      "item": "영상·OTT",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "컴캐스트",
+      "id": "cmcsa",
+      "item": "영상·OTT",
+      "note": "",
+      "ev": ""
      }
     ],
-    "total": 3
+    "total": 5
    }
   ]
  },
@@ -299,7 +327,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-08T18:32:03+09:00"
+  "built_at": "2026-11-08T21:55:22+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -418,6 +446,7 @@
     "발행주식 수 (2026.09.30)",
     "4,106,325,903주"
    ]
-  ]
+  ],
+  "sec_name": "NETFLIX INC"
  }
 }

@@ -1,0 +1,96 @@
+{
+ "v": 2,
+ "id": "nordex",
+ "name": "노르덱스",
+ "country": "DE",
+ "codes": [
+  {
+   "code": "NDX1",
+   "label": "종목코드"
+  }
+ ],
+ "market": "독일 상장",
+ "eyebrow": "신재생·수소 사슬",
+ "summary": "육상 풍력 터빈 전문 업체. 유럽 육상풍력 시장 점유율이 높다. 스페인 아치오나가 최대주주다.",
+ "role": "육상 풍력 터빈",
+ "info": "독일 함부르크 · 1985년 설립",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "RWE",
+      "id": "rwe",
+      "item": "육상 풍력 터빈",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "씨에스윈드",
+      "id": "cswind",
+      "item": "풍력 기자재",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "SK오션플랜트",
+      "id": "skoceanplant",
+      "item": "풍력 기자재",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "베스타스",
+      "id": "vestas",
+      "item": "풍력 기자재",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "지멘스 에너지",
+      "id": "siemense",
+      "item": "풍력 기자재",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "씨에스베어링",
+      "id": "csbearing",
+      "item": "풍력 기자재",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 5
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-nordex"
+  }
+ ],
+ "business": [
+  "육상 풍력 터빈",
+  "유지보수"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

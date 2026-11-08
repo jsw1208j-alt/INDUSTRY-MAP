@@ -1,0 +1,57 @@
+{
+ "v": 2,
+ "id": "bandai",
+ "name": "반다이남코",
+ "country": "JP",
+ "codes": [
+  {
+   "code": "7832",
+   "label": "종목코드"
+  }
+ ],
+ "market": "일본 상장",
+ "eyebrow": "엔터·콘텐츠 사슬",
+ "summary": "건담 프라모델과 캐릭터 완구, 게임을 하는 일본 회사다. IP를 완구·게임·영상으로 넓게 활용한다.",
+ "role": "캐릭터 완구·게임",
+ "info": "일본 도쿄 · 2005년 통합",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "해외 소매점",
+      "id": "globalretail",
+      "item": "캐릭터 완구",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-bandai"
+  }
+ ],
+ "business": [
+  "완구·취미",
+  "게임",
+  "영상·음악",
+  "놀이시설"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

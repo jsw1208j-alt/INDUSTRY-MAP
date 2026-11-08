@@ -1,0 +1,308 @@
+{
+ "v": 2,
+ "id": "onon",
+ "name": "온",
+ "country": "CH",
+ "codes": [
+  {
+   "code": "ONON",
+   "label": "종목코드"
+  }
+ ],
+ "market": "스위스 상장",
+ "eyebrow": "패션·의류 OEM 사슬",
+ "summary": "스위스 러닝화 브랜드 온(On)을 파는 회사다. 테니스 선수 페더러가 투자했다.",
+ "role": "러닝화 브랜드",
+ "info": "스위스 취리히 · 2010년 설립",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "미국 소비자",
+      "id": "uscons",
+      "item": "러닝화",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "나이키",
+      "id": "nke",
+      "item": "스포츠 브랜드",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "아디다스",
+      "id": "adidas",
+      "item": "스포츠 브랜드",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "룰루레몬",
+      "id": "lulu",
+      "item": "스포츠 브랜드",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "VF코퍼레이션",
+      "id": "vfc",
+      "item": "스포츠 브랜드",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "F&F",
+      "id": "fnf",
+      "item": "스포츠 브랜드",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "미스토홀딩스",
+      "id": "fila",
+      "item": "스포츠 브랜드",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "데커스",
+      "id": "deck",
+      "item": "스포츠 브랜드",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "안타",
+      "id": "anta",
+      "item": "스포츠 브랜드",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 8
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "sec",
+   "title": "SEC EDGAR 공시·XBRL 재무 (자동 수집)",
+   "publisher": "미국 증권거래위원회",
+   "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=ONON"
+  },
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-onon"
+  }
+ ],
+ "business": [
+  "러닝화",
+  "의류"
+ ],
+ "quarters": {
+  "cur": "CHF",
+  "rows": [
+   {
+    "p": "2Q21",
+    "op": 23.4
+   },
+   {
+    "p": "2Q22",
+    "op": 26.3
+   },
+   {
+    "p": "2Q23",
+    "op": 39.4
+   },
+   {
+    "p": "2Q24",
+    "op": 47.3
+   },
+   {
+    "p": "2Q25",
+    "op": 92.8
+   }
+  ],
+  "note": "연결 기준. 분기 이름은 기간이 끝난 달력 분기다.",
+  "src": [
+   "sec"
+  ]
+ },
+ "highlights": {
+  "title": "2Q25 한눈에",
+  "items": [
+   {
+    "label": "영업이익",
+    "value": "93백만 CHF",
+    "sub": ""
+   },
+   {
+    "label": "부채비율",
+    "value": "74%",
+    "sub": "부채 ÷ 자본"
+   }
+  ],
+  "caption": "2025.12.31 기준 SEC 공시 (연결).",
+  "src": [
+   "sec"
+  ]
+ },
+ "finance": {
+  "tiles": [
+   {
+    "label": "자산총계",
+    "value": "2,835백만 CHF"
+   },
+   {
+    "label": "자본총계",
+    "value": "1,632백만 CHF"
+   },
+   {
+    "label": "부채비율",
+    "value": "74%",
+    "sub": "부채 ÷ 자본"
+   },
+   {
+    "label": "유동비율",
+    "value": "271%",
+    "sub": "유동자산 ÷ 유동부채"
+   },
+   {
+    "label": "현금및현금성자산",
+    "value": "1,020백만 CHF"
+   }
+  ],
+  "note": "2025.12.31 기준 SEC 공시 (연결).",
+  "src": [
+   "sec"
+  ],
+  "table": {
+   "head": [
+    "현금흐름",
+    "2025년 회계연도"
+   ],
+   "rows": [
+    [
+     "영업활동 현금흐름",
+     "360백만 CHF"
+    ],
+    [
+     "유형자산 취득",
+     "73백만 CHF"
+    ]
+   ]
+  }
+ },
+ "stock": {
+  "rows": [
+   [
+    "발행주식 수 (2025.12.31)",
+    "296,873,353주"
+   ]
+  ],
+  "src": [
+   "sec"
+  ]
+ },
+ "filings": {
+  "items": [
+   {
+    "date": "2026.09.22",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1858985/000185898526000021/form6-kxinvestordaypressre.htm",
+    "key": false
+   },
+   {
+    "date": "2026.08.11",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1858985/000185898526000018/onholdingag-20260630.htm",
+    "key": false
+   }
+  ],
+  "note": "최근 90일 공시(임원 지분 신고처럼 매일 반복되는 공시는 뺌). '주요'는 실적·계약·배당·자사주·증자 같은 공시. 눌러서 원문을 본다."
+ },
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": true,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
+ "_fin": {
+  "src": "sec",
+  "cur": "CHF",
+  "fs_word": "연결",
+  "quarters": [
+   {
+    "p": "2Q21",
+    "op": 23.4
+   },
+   {
+    "p": "2Q22",
+    "op": 26.3
+   },
+   {
+    "p": "2Q23",
+    "op": 39.4
+   },
+   {
+    "p": "2Q24",
+    "op": 47.3
+   },
+   {
+    "p": "2Q25",
+    "op": 92.8
+   }
+  ],
+  "annual": [],
+  "filings": [
+   {
+    "date": "2026.09.22",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1858985/000185898526000021/form6-kxinvestordaypressre.htm",
+    "key": false
+   },
+   {
+    "date": "2026.08.11",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1858985/000185898526000018/onholdingag-20260630.htm",
+    "key": false
+   }
+  ],
+  "bs": {
+   "assets": 2835.4,
+   "liab": 1203.0,
+   "equity": 1632.4,
+   "cur_assets": 1962.4,
+   "cur_liab": 724.4,
+   "cash": 1019.9
+  },
+  "period_name": "2025.12.31 기준 SEC 공시",
+  "cf": {
+   "cfo": 359.5,
+   "capex": 72.9,
+   "label": "2025년 회계연도"
+  },
+  "stock_rows": [
+   [
+    "발행주식 수 (2025.12.31)",
+    "296,873,353주"
+   ]
+  ],
+  "sec_name": "On Holding AG"
+ }
+}

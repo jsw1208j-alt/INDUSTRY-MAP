@@ -1,0 +1,323 @@
+{
+ "v": 2,
+ "id": "hood",
+ "name": "로빈후드",
+ "country": "US",
+ "codes": [
+  {
+   "code": "HOOD",
+   "label": "티커"
+  }
+ ],
+ "market": "미국 상장",
+ "eyebrow": "금융·지배구조 사슬",
+ "summary": "수수료 없는 주식·가상자산 거래 앱 회사다. 유럽에서 미국 주식 토큰 거래를 시작했다.",
+ "role": "미국 주식·코인 앱",
+ "info": "미국 캘리포니아 · 2013년 설립",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "미국 소비자",
+      "id": "uscons",
+      "item": "주식·코인 거래",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "카카오페이",
+      "id": "kakaopay",
+      "item": "결제·가상자산",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "카카오뱅크",
+      "id": "kakaobank",
+      "item": "결제·가상자산",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "두나무",
+      "id": "dunamu",
+      "item": "결제·가상자산",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "비자",
+      "id": "v",
+      "item": "결제·가상자산",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "마스터카드",
+      "id": "ma",
+      "item": "결제·가상자산",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "코인베이스",
+      "id": "coin",
+      "item": "결제·가상자산",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "서클",
+      "id": "crcl",
+      "item": "결제·가상자산",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "KG이니시스",
+      "id": "inicis",
+      "item": "결제·가상자산",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 11
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "sec",
+   "title": "SEC EDGAR 공시·XBRL 재무 (자동 수집)",
+   "publisher": "미국 증권거래위원회",
+   "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=HOOD"
+  },
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-hood"
+  }
+ ],
+ "business": [
+  "거래 수수료(주문 흐름)",
+  "이자",
+  "구독(골드)"
+ ],
+ "quarters": {
+  "cur": "USD",
+  "rows": [
+   {
+    "p": "3Q25",
+    "rev": 1274.0,
+    "ni": 556.0
+   },
+   {
+    "p": "4Q25",
+    "rev": 1283.0,
+    "ni": 605.0
+   },
+   {
+    "p": "1Q26",
+    "rev": 1067.0,
+    "ni": 350.0
+   },
+   {
+    "p": "2Q26",
+    "rev": 1308.0,
+    "ni": 561.0
+   },
+   {
+    "p": "3Q26",
+    "rev": 1424.0,
+    "ni": 468.0
+   }
+  ],
+  "note": "연결 기준. 분기 이름은 기간이 끝난 달력 분기다.",
+  "src": [
+   "sec"
+  ]
+ },
+ "highlights": {
+  "title": "3Q26 한눈에",
+  "items": [
+   {
+    "label": "매출",
+    "value": "14.2억 달러",
+    "sub": "전분기 +8.9% · 전년 +11.8%"
+   },
+   {
+    "label": "순이익",
+    "value": "4.7억 달러"
+   },
+   {
+    "label": "부채비율",
+    "value": "478%",
+    "sub": "부채 ÷ 자본"
+   }
+  ],
+  "caption": "2026.09.30 기준 SEC 공시 (연결).",
+  "src": [
+   "sec"
+  ]
+ },
+ "finance": {
+  "tiles": [
+   {
+    "label": "자산총계",
+    "value": "582.7억 달러"
+   },
+   {
+    "label": "자본총계",
+    "value": "100.8억 달러"
+   },
+   {
+    "label": "부채비율",
+    "value": "478%",
+    "sub": "부채 ÷ 자본"
+   },
+   {
+    "label": "유동비율",
+    "value": "124%",
+    "sub": "유동자산 ÷ 유동부채"
+   },
+   {
+    "label": "현금및현금성자산",
+    "value": "58.3억 달러"
+   }
+  ],
+  "note": "2026.09.30 기준 SEC 공시 (연결).",
+  "src": [
+   "sec"
+  ],
+  "table": {
+   "head": [
+    "현금흐름",
+    "2025년 회계연도"
+   ],
+   "rows": [
+    [
+     "영업활동 현금흐름",
+     "16.4억 달러"
+    ]
+   ]
+  }
+ },
+ "filings": {
+  "items": [
+   {
+    "date": "2026.10.28",
+    "title": "8-K 정정: 실적 발표",
+    "url": "https://www.sec.gov/Archives/edgar/data/1783879/000178387926000170/hood-20261027.htm",
+    "key": true
+   },
+   {
+    "date": "2026.10.28",
+    "title": "10-Q 분기보고서",
+    "url": "https://www.sec.gov/Archives/edgar/data/1783879/000178387926000167/hood-20260930.htm",
+    "key": true
+   },
+   {
+    "date": "2026.10.27",
+    "title": "8-K 수시공시: 실적 발표",
+    "url": "https://www.sec.gov/Archives/edgar/data/1783879/000178387926000164/hood-20261027.htm",
+    "key": true
+   }
+  ],
+  "note": "최근 90일 공시(임원 지분 신고처럼 매일 반복되는 공시는 뺌). '주요'는 실적·계약·배당·자사주·증자 같은 공시. 눌러서 원문을 본다."
+ },
+ "risks": [
+  {
+   "text": "부채비율(부채 ÷ 자본)이 478%다.",
+   "ev": "계산",
+   "src": "sec"
+  }
+ ],
+ "risks_title": "숫자로 본 점검 항목",
+ "risks_lead": "공시 숫자에서 자동으로 계산한 사실이다. 좋고 나쁨을 판단하지 않는다.",
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": true,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
+ "_fin": {
+  "src": "sec",
+  "cur": "USD",
+  "fs_word": "연결",
+  "quarters": [
+   {
+    "p": "3Q25",
+    "rev": 1274.0,
+    "ni": 556.0
+   },
+   {
+    "p": "4Q25",
+    "rev": 1283.0,
+    "ni": 605.0
+   },
+   {
+    "p": "1Q26",
+    "rev": 1067.0,
+    "ni": 350.0
+   },
+   {
+    "p": "2Q26",
+    "rev": 1308.0,
+    "ni": 561.0
+   },
+   {
+    "p": "3Q26",
+    "rev": 1424.0,
+    "ni": 468.0
+   }
+  ],
+  "annual": [],
+  "filings": [
+   {
+    "date": "2026.10.28",
+    "title": "8-K 정정: 실적 발표",
+    "url": "https://www.sec.gov/Archives/edgar/data/1783879/000178387926000170/hood-20261027.htm",
+    "key": true
+   },
+   {
+    "date": "2026.10.28",
+    "title": "10-Q 분기보고서",
+    "url": "https://www.sec.gov/Archives/edgar/data/1783879/000178387926000167/hood-20260930.htm",
+    "key": true
+   },
+   {
+    "date": "2026.10.27",
+    "title": "8-K 수시공시: 실적 발표",
+    "url": "https://www.sec.gov/Archives/edgar/data/1783879/000178387926000164/hood-20261027.htm",
+    "key": true
+   }
+  ],
+  "bs": {
+   "assets": 58271.0,
+   "liab": 48193.0,
+   "equity": 10078.0,
+   "cur_assets": 56278.0,
+   "cur_liab": 45243.0,
+   "cash": 5829.0
+  },
+  "period_name": "2026.09.30 기준 SEC 공시",
+  "cf": {
+   "cfo": 1638.0,
+   "capex": null,
+   "label": "2025년 회계연도"
+  },
+  "sec_name": "Robinhood Markets, Inc."
+ }
+}

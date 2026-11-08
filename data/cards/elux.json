@@ -1,0 +1,116 @@
+{
+ "v": 2,
+ "id": "elux",
+ "name": "일렉트로룩스",
+ "country": "SE",
+ "codes": [
+  {
+   "code": "ELUX-B",
+   "label": "종목코드"
+  }
+ ],
+ "market": "스웨덴 상장",
+ "eyebrow": "스마트폰·PC·가전 사슬",
+ "summary": "스웨덴 가전 회사. 북미·유럽에서 LG전자·삼성전자와 경쟁한다. 구조조정으로 비용을 줄이고 있다.",
+ "role": "유럽 가전",
+ "info": "스웨덴 스톡홀름 · 1919년 설립",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "미국 소비자",
+      "id": "uscons",
+      "item": "가전",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "삼성전자",
+      "id": "sec",
+      "item": "가전·TV",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "LG전자",
+      "id": "lge",
+      "item": "가전·TV",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "코웨이",
+      "id": "coway",
+      "item": "가전·TV",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "월풀",
+      "id": "whirlpool",
+      "item": "가전·TV",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "하이얼",
+      "id": "haier",
+      "item": "가전·TV",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "소니",
+      "id": "sony",
+      "item": "가전·TV",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "쿠쿠홈시스",
+      "id": "cuckoo",
+      "item": "가전·TV",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "메이디",
+      "id": "midea",
+      "item": "가전·TV",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 8
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-elux"
+  }
+ ],
+ "business": [
+  "가전: 유럽·북미·남미"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

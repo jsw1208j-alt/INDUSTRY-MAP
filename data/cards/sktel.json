@@ -17,6 +17,26 @@
  "chain": {
   "groups": [
    {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "에치에프알",
+      "id": "hfr",
+      "item": "광전송 장비",
+      "note": "",
+      "ev": "일반"
+     },
+     {
+      "name": "LIG아큐버",
+      "id": "innowireless",
+      "item": "망 품질 측정 장비",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 2
+   },
+   {
     "title": "지분·협력·돈",
     "rows": [
      {
@@ -39,9 +59,16 @@
       "item": "최대주주",
       "note": "",
       "ev": "확인"
+     },
+     {
+      "name": "코난테크놀로지",
+      "id": "konan",
+      "item": "지분(2대 주주)",
+      "note": "",
+      "ev": "일반"
      }
     ],
-    "total": 3
+    "total": 4
    },
    {
     "title": "경쟁·비교",
@@ -66,9 +93,23 @@
       "item": "통신사",
       "note": "",
       "ev": ""
+     },
+     {
+      "name": "T모바일 US",
+      "id": "tmus",
+      "item": "통신사",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "AT&T",
+      "id": "att",
+      "item": "통신사",
+      "note": "",
+      "ev": ""
      }
     ],
-    "total": 3
+    "total": 5
    }
   ]
  },
@@ -397,7 +438,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-08T18:41:02+09:00"
+  "built_at": "2026-11-08T21:55:21+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {

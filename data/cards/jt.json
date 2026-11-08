@@ -1,0 +1,83 @@
+{
+ "v": 2,
+ "id": "jt",
+ "name": "JT",
+ "country": "JP",
+ "codes": [
+  {
+   "code": "2914",
+   "label": "종목코드"
+  }
+ ],
+ "market": "일본 상장",
+ "eyebrow": "뷰티·식품·소비재 사슬",
+ "summary": "일본 최대 담배 회사로 세계 3위권이다. 메비우스·윈스턴을 판다. 해외 매출 비중이 크다.",
+ "role": "일본 담배",
+ "info": "일본 도쿄 · 1985년 민영화",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "해외 소매점",
+      "id": "globalretail",
+      "item": "담배",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "KT&G",
+      "id": "ktg",
+      "item": "담배",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "필립모리스",
+      "id": "pm",
+      "item": "담배",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "BAT",
+      "id": "bats",
+      "item": "담배",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 3
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-jt"
+  }
+ ],
+ "business": [
+  "담배",
+  "가열담배(플룸)",
+  "제약·식품"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

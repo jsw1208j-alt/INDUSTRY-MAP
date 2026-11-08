@@ -1,0 +1,96 @@
+{
+ "v": 2,
+ "id": "evergreen",
+ "name": "에버그린",
+ "country": "TW",
+ "codes": [
+  {
+   "code": "2603",
+   "label": "종목코드"
+  }
+ ],
+ "market": "대만 상장",
+ "eyebrow": "조선·해운 사슬",
+ "summary": "대만 최대 컨테이너 해운사. 세계 7위권이다. 한국 조선소에 대형 컨테이너선을 발주했다.",
+ "role": "컨테이너 해운 7위권",
+ "info": "대만 타오위안 · 1968년 설립",
+ "chain": {
+  "groups": [
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "삼성중공업",
+      "id": "shi",
+      "item": "컨테이너선 건조",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "HMM",
+      "id": "hmm",
+      "item": "컨테이너 해운",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "머스크",
+      "id": "maersk",
+      "item": "컨테이너 해운",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "코스코해운",
+      "id": "coscoship",
+      "item": "컨테이너 해운",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "하팍로이드",
+      "id": "hlag",
+      "item": "컨테이너 해운",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "ZIM",
+      "id": "zim",
+      "item": "컨테이너 해운",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 5
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-evergreen"
+  }
+ ],
+ "business": [
+  "컨테이너 운송",
+  "터미널"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

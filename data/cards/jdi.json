@@ -1,0 +1,56 @@
+{
+ "v": 2,
+ "id": "jdi",
+ "name": "JDI",
+ "country": "JP",
+ "codes": [
+  {
+   "code": "6740",
+   "label": "종목코드"
+  }
+ ],
+ "market": "일본 상장",
+ "eyebrow": "디스플레이 사슬",
+ "summary": "소니·도시바·히타치 중소형 패널 사업을 합친 회사다. 적자가 길어 구조조정을 이어간다.",
+ "role": "일본 중소형 패널",
+ "info": "일본 도쿄 · 2012년 소니·도시바·히타치 패널 사업 통합",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "기업·개인 고객",
+      "id": "enterprises",
+      "item": "중소형 디스플레이",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-jdi"
+  }
+ ],
+ "business": [
+  "차량용 디스플레이",
+  "스마트워치·VR",
+  "신기술(eLEAP)"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

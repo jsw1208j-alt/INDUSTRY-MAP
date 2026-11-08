@@ -1,0 +1,110 @@
+{
+ "v": 2,
+ "id": "gotion",
+ "name": "궈쉬안",
+ "country": "CN",
+ "codes": [
+  {
+   "code": "002074",
+   "label": "종목코드"
+  }
+ ],
+ "market": "중국 상장",
+ "eyebrow": "배터리·ESS 사슬",
+ "summary": "중국 LFP 배터리 회사. 폭스바겐이 최대주주다. 미국 공장 건설은 정치적 반대에 부딪혔다.",
+ "role": "중국 LFP 배터리",
+ "info": "중국 허페이 · 2006년 설립",
+ "chain": {
+  "groups": [
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "폭스바겐",
+      "id": "vw",
+      "item": "지분(최대주주)",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "LG에너지솔루션",
+      "id": "lgensol",
+      "item": "셀",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "삼성SDI",
+      "id": "sdi",
+      "item": "셀",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "SK온",
+      "id": "skon",
+      "item": "셀",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "CATL",
+      "id": "catl",
+      "item": "셀",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "BYD",
+      "id": "byd",
+      "item": "셀",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "파나소닉",
+      "id": "pana",
+      "item": "셀",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "EVE에너지",
+      "id": "eve",
+      "item": "셀",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 7
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-gotion"
+  }
+ ],
+ "business": [
+  "LFP 동력 전지",
+  "ESS"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

@@ -1,0 +1,97 @@
+{
+ "v": 2,
+ "id": "yzj",
+ "name": "양쯔장조선",
+ "country": "SG",
+ "codes": [
+  {
+   "code": "BS6",
+   "label": "종목코드"
+  }
+ ],
+ "market": "싱가포르 상장",
+ "eyebrow": "조선·해운 사슬",
+ "summary": "중국 최대 민영 조선소. 컨테이너선과 벌크선이 주력이다. 싱가포르 증시에 상장돼 있다.",
+ "role": "중국 민영 조선",
+ "info": "중국 장쑤성(싱가포르 상장) · 1956년 설립",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "글로벌 선주·해운사",
+      "id": "owners",
+      "item": "컨테이너선·벌크선",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "HD현대중공업",
+      "id": "hhi",
+      "item": "조선",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "삼성중공업",
+      "id": "shi",
+      "item": "조선",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "한화오션",
+      "id": "hanwhaocean",
+      "item": "조선",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "HD한국조선해양",
+      "id": "ksoe",
+      "item": "조선",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "중국선박집단(CSSC)",
+      "id": "cssc",
+      "item": "조선",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 5
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-yzj"
+  }
+ ],
+ "business": [
+  "컨테이너선",
+  "벌크선·LNG선",
+  "해운 투자"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

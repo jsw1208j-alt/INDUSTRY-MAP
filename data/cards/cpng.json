@@ -74,6 +74,20 @@
       "ev": ""
      },
      {
+      "name": "씨(Sea)",
+      "id": "se",
+      "item": "이커머스",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "딜리버리히어로",
+      "id": "dher",
+      "item": "이커머스",
+      "note": "",
+      "ev": ""
+     },
+     {
       "name": "NAVER",
       "id": "naver",
       "item": "이커머스",
@@ -86,9 +100,16 @@
       "item": "이커머스",
       "note": "",
       "ev": ""
+     },
+     {
+      "name": "JD닷컴",
+      "id": "jd",
+      "item": "이커머스",
+      "note": "",
+      "ev": ""
      }
     ],
-    "total": 5
+    "total": 9
    }
   ]
  },
@@ -315,7 +336,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-08T18:32:03+09:00"
+  "built_at": "2026-11-08T21:55:22+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -416,6 +437,7 @@
    "cfo": 1773.0,
    "capex": 1251.0,
    "label": "2025년 회계연도"
-  }
+  },
+  "sec_name": "Coupang, Inc."
  }
 }

@@ -1,0 +1,97 @@
+{
+ "v": 2,
+ "id": "wilmar",
+ "name": "윌마",
+ "country": "SG",
+ "codes": [
+  {
+   "code": "F34",
+   "label": "종목코드"
+  }
+ ],
+ "market": "싱가포르 상장",
+ "eyebrow": "식량·농업·식품 사슬",
+ "summary": "세계 최대 팜유 회사이자 아시아 곡물·식용유 회사다. 중국 식용유 시장 점유율이 높다.",
+ "role": "팜유·곡물",
+ "info": "싱가포르 · 1991년 설립",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "농심",
+      "id": "nongshim",
+      "item": "팜유",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "ADM",
+      "id": "adm",
+      "item": "곡물·비료",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "뉴트리엔",
+      "id": "ntr",
+      "item": "곡물·비료",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "남해화학",
+      "id": "namhae",
+      "item": "곡물·비료",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "번지",
+      "id": "bg",
+      "item": "곡물·비료",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "모자이크",
+      "id": "mos",
+      "item": "곡물·비료",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 5
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-wilmar"
+  }
+ ],
+ "business": [
+  "식품 제품",
+  "팜유",
+  "사탕수수"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

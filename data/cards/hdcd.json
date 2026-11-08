@@ -1,7 +1,7 @@
 {
  "v": 2,
  "id": "hdcd",
- "name": "HDC현대산업개발",
+ "name": "IPARK현대산업개발",
  "country": "KR",
  "codes": [
   {
@@ -13,7 +13,7 @@
  "eyebrow": "건설·건자재 사슬",
  "summary": "주택 개발·시공(아이파크).",
  "role": "주택 개발·시공",
- "info": "서울 · 1976년 설립 · 2018년 분할 코스피",
+ "info": "서울 용산 · 1976년 한국도시개발로 출발 · 2018년 분할 · 2026년 IPARK현대산업개발에서 사명 변경",
  "chain": {
   "groups": [
    {
@@ -79,9 +79,30 @@
       "item": "건설사",
       "note": "",
       "ev": ""
+     },
+     {
+      "name": "계룡건설",
+      "id": "kyeryong",
+      "item": "건설사",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "태영건설",
+      "id": "taeyoung",
+      "item": "건설사",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "금호건설",
+      "id": "kumhoenc",
+      "item": "건설사",
+      "note": "",
+      "ev": ""
      }
     ],
-    "total": 5
+    "total": 8
    }
   ]
  },
@@ -90,7 +111,7 @@
    "id": "dart",
    "title": "DART 정기보고서·공시 (자동 수집)",
    "publisher": "금융감독원 DART",
-   "url": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=HDC%ED%98%84%EB%8C%80%EC%82%B0%EC%97%85%EA%B0%9C%EB%B0%9C"
+   "url": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=IPARK%ED%98%84%EB%8C%80%EC%82%B0%EC%97%85%EA%B0%9C%EB%B0%9C"
   },
   {
    "id": "map",
@@ -396,7 +417,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-08T18:41:03+09:00"
+  "built_at": "2026-11-08T21:55:22+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {

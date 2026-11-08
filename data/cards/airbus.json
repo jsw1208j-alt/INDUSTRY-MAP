@@ -45,19 +45,27 @@
       "item": "A320·A350 날개 부품",
       "note": "",
       "ev": "일반"
+     },
+     {
+      "name": "트랜스다임",
+      "id": "tdg",
+      "item": "항공 부품",
+      "note": "",
+      "ev": "일반"
+     },
+     {
+      "name": "헥셀",
+      "id": "hxl",
+      "item": "탄소섬유 복합재",
+      "note": "",
+      "ev": "일반"
      }
     ],
-    "total": 2
+    "total": 4
    }
   ]
  },
  "sources": [
-  {
-   "id": "sec",
-   "title": "SEC EDGAR 공시·XBRL 재무 (자동 수집)",
-   "publisher": "미국 증권거래위원회",
-   "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=AIR"
-  },
   {
    "id": "map",
    "title": "공급망 지도 · 관계와 근거 표시",
@@ -70,311 +78,13 @@
   "헬리콥터",
   "방산·우주: 군용기·위성"
  ],
- "quarters": {
-  "cur": "USD",
-  "rows": [
-   {
-    "p": "3Q25",
-    "rev": 739.6,
-    "ni": 34.4
-   },
-   {
-    "p": "4Q25",
-    "rev": 795.3,
-    "ni": 34.6
-   },
-   {
-    "p": "1Q26",
-    "rev": 845.1,
-    "ni": 68.0
-   },
-   {
-    "p": "2Q26",
-    "rev": 928.0,
-    "ni": 50.7
-   },
-   {
-    "p": "3Q26",
-    "rev": 918.0,
-    "ni": 40.1
-   }
-  ],
-  "note": "연결 기준. 분기 이름은 기간이 끝난 달력 분기다.",
-  "src": [
-   "sec"
-  ]
- },
- "highlights": {
-  "title": "3Q26 한눈에",
-  "items": [
-   {
-    "label": "매출",
-    "value": "9.2억 달러",
-    "sub": "전분기 −1.1% · 전년 +24.1%"
-   },
-   {
-    "label": "순이익",
-    "value": "40백만 달러"
-   },
-   {
-    "label": "부채비율",
-    "value": "97%",
-    "sub": "부채 ÷ 자본"
-   }
-  ],
-  "caption": "2026.08.31 기준 SEC 공시 (연결).",
-  "src": [
-   "sec"
-  ]
- },
- "finance": {
-  "tiles": [
-   {
-    "label": "자산총계",
-    "value": "34.3억 달러"
-   },
-   {
-    "label": "자본총계",
-    "value": "17.4억 달러"
-   },
-   {
-    "label": "부채비율",
-    "value": "97%",
-    "sub": "부채 ÷ 자본"
-   },
-   {
-    "label": "유동비율",
-    "value": "283%",
-    "sub": "유동자산 ÷ 유동부채"
-   },
-   {
-    "label": "현금및현금성자산",
-    "value": "1.0억 달러"
-   }
-  ],
-  "note": "2026.08.31 기준 SEC 공시 (연결).",
-  "src": [
-   "sec"
-  ],
-  "table": {
-   "head": [
-    "현금흐름",
-    "2026년 회계연도"
-   ],
-   "rows": [
-    [
-     "영업활동 현금흐름",
-     "99백만 달러"
-    ],
-    [
-     "유형자산 취득",
-     "37백만 달러"
-    ]
-   ]
-  }
- },
- "returns": {
-  "dividends": {
-   "head": [
-    "연도",
-    "보통주 주당 배당"
-   ],
-   "rows": [
-    [
-     "2019",
-     "0.30달러"
-    ],
-    [
-     "2018",
-     "0.30달러"
-    ],
-    [
-     "2017",
-     "0.30달러"
-    ]
-   ]
-  },
-  "src": [
-   "sec"
-  ]
- },
- "stock": {
-  "rows": [
-   [
-    "발행주식 수 (2026.08.31)",
-    "40,194,211주"
-   ]
-  ],
-  "src": [
-   "sec"
-  ]
- },
- "filings": {
-  "items": [
-   {
-    "date": "2026.11.02",
-    "title": "8-K 수시공시: 공정공시",
-    "url": "https://www.sec.gov/Archives/edgar/data/1750/000110465926120932/tm2628524d1_8k.htm",
-    "key": false
-   },
-   {
-    "date": "2026.10.27",
-    "title": "8-K 수시공시: 공정공시",
-    "url": "https://www.sec.gov/Archives/edgar/data/1750/000110465926118987/tm2628131d1_8k.htm",
-    "key": false
-   },
-   {
-    "date": "2026.10.26",
-    "title": "8-K 수시공시: 중요 계약 체결, 채무 발생, 공정공시",
-    "url": "https://www.sec.gov/Archives/edgar/data/1750/000110465926118655/tm2628131d2_8k.htm",
-    "key": true
-   },
-   {
-    "date": "2026.09.29",
-    "title": "10-Q 분기보고서",
-    "url": "https://www.sec.gov/Archives/edgar/data/1750/000110465926111786/air-20260831x10q.htm",
-    "key": true
-   },
-   {
-    "date": "2026.09.29",
-    "title": "8-K 수시공시: 중요 계약 체결, 증권 발행, 공정공시",
-    "url": "https://www.sec.gov/Archives/edgar/data/1750/000110465926111482/tm2626100d3_8k.htm",
-    "key": true
-   },
-   {
-    "date": "2026.09.28",
-    "title": "8-K 수시공시: 실적 발표",
-    "url": "https://www.sec.gov/Archives/edgar/data/1750/000110465926111403/tm2626100d2_8k.htm",
-    "key": true
-   },
-   {
-    "date": "2026.09.24",
-    "title": "8-K 수시공시: 임원·이사 변동, 주주총회 결과",
-    "url": "https://www.sec.gov/Archives/edgar/data/1750/000110465926110332/tm2626008d1_8k.htm",
-    "key": true
-   }
-  ],
-  "note": "최근 90일 공시(임원 지분 신고처럼 매일 반복되는 공시는 뺌). '주요'는 실적·계약·배당·자사주·증자 같은 공시. 눌러서 원문을 본다."
- },
  "as_of": "2026-11-08",
  "generated": {
-  "auto": true,
+  "auto": false,
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-08T18:32:03+09:00"
+  "built_at": "2026-11-08T21:55:22+09:00"
  },
- "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
- "_fin": {
-  "src": "sec",
-  "cur": "USD",
-  "fs_word": "연결",
-  "quarters": [
-   {
-    "p": "3Q25",
-    "rev": 739.6,
-    "ni": 34.4
-   },
-   {
-    "p": "4Q25",
-    "rev": 795.3,
-    "ni": 34.6
-   },
-   {
-    "p": "1Q26",
-    "rev": 845.1,
-    "ni": 68.0
-   },
-   {
-    "p": "2Q26",
-    "rev": 928.0,
-    "ni": 50.7
-   },
-   {
-    "p": "3Q26",
-    "rev": 918.0,
-    "ni": 40.1
-   }
-  ],
-  "annual": [],
-  "filings": [
-   {
-    "date": "2026.11.02",
-    "title": "8-K 수시공시: 공정공시",
-    "url": "https://www.sec.gov/Archives/edgar/data/1750/000110465926120932/tm2628524d1_8k.htm",
-    "key": false
-   },
-   {
-    "date": "2026.10.27",
-    "title": "8-K 수시공시: 공정공시",
-    "url": "https://www.sec.gov/Archives/edgar/data/1750/000110465926118987/tm2628131d1_8k.htm",
-    "key": false
-   },
-   {
-    "date": "2026.10.26",
-    "title": "8-K 수시공시: 중요 계약 체결, 채무 발생, 공정공시",
-    "url": "https://www.sec.gov/Archives/edgar/data/1750/000110465926118655/tm2628131d2_8k.htm",
-    "key": true
-   },
-   {
-    "date": "2026.09.29",
-    "title": "10-Q 분기보고서",
-    "url": "https://www.sec.gov/Archives/edgar/data/1750/000110465926111786/air-20260831x10q.htm",
-    "key": true
-   },
-   {
-    "date": "2026.09.29",
-    "title": "8-K 수시공시: 중요 계약 체결, 증권 발행, 공정공시",
-    "url": "https://www.sec.gov/Archives/edgar/data/1750/000110465926111482/tm2626100d3_8k.htm",
-    "key": true
-   },
-   {
-    "date": "2026.09.28",
-    "title": "8-K 수시공시: 실적 발표",
-    "url": "https://www.sec.gov/Archives/edgar/data/1750/000110465926111403/tm2626100d2_8k.htm",
-    "key": true
-   },
-   {
-    "date": "2026.09.24",
-    "title": "8-K 수시공시: 임원·이사 변동, 주주총회 결과",
-    "url": "https://www.sec.gov/Archives/edgar/data/1750/000110465926110332/tm2626008d1_8k.htm",
-    "key": true
-   }
-  ],
-  "bs": {
-   "assets": 3426.9,
-   "liab": 1684.5,
-   "equity": 1742.4,
-   "cur_assets": 1839.8,
-   "cur_liab": 650.7,
-   "cash": 104.5
-  },
-  "period_name": "2026.08.31 기준 SEC 공시",
-  "cf": {
-   "cfo": 98.7,
-   "capex": 36.6,
-   "label": "2026년 회계연도"
-  },
-  "div": {
-   "years": [
-    2019,
-    2018,
-    2017
-   ],
-   "unit": "달러",
-   "rows": {
-    "보통주": [
-     0.3,
-     0.3,
-     0.3
-    ]
-   }
-  },
-  "stock_rows": [
-   [
-    "발행주식 수 (2026.08.31)",
-    "40,194,211주"
-   ]
-  ]
- }
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
 }

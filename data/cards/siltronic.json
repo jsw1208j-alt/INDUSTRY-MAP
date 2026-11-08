@@ -1,0 +1,96 @@
+{
+ "v": 2,
+ "id": "siltronic",
+ "name": "실트로닉",
+ "country": "DE",
+ "codes": [
+  {
+   "code": "WAF",
+   "label": "종목코드"
+  }
+ ],
+ "market": "독일 상장",
+ "eyebrow": "반도체 장비·소재 사슬",
+ "summary": "실리콘 웨이퍼 세계 4위권 업체. 바커 케미가 최대주주다. 싱가포르에 대형 300mm 공장을 새로 지었다.",
+ "role": "웨이퍼 4위권",
+ "info": "독일 뮌헨 · 바커 케미 자회사",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "TSMC",
+      "id": "tsmc",
+      "item": "실리콘 웨이퍼",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "SK실트론",
+      "id": "sksiltron",
+      "item": "웨이퍼",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "신에쓰화학",
+      "id": "shinetsu",
+      "item": "웨이퍼",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "섬코",
+      "id": "sumco",
+      "item": "웨이퍼",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "월덱스",
+      "id": "wdx",
+      "item": "웨이퍼",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "글로벌웨이퍼스",
+      "id": "gwafers",
+      "item": "웨이퍼",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 5
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-siltronic"
+  }
+ ],
+ "business": [
+  "300mm 웨이퍼: 로직·메모리용",
+  "200mm 이하 웨이퍼"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

@@ -73,9 +73,23 @@
       "item": "결제·가상자산",
       "note": "",
       "ev": ""
+     },
+     {
+      "name": "KG이니시스",
+      "id": "inicis",
+      "item": "결제·가상자산",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "NHN KCP",
+      "id": "kcp",
+      "item": "결제·가상자산",
+      "note": "",
+      "ev": ""
      }
     ],
-    "total": 6
+    "total": 11
    }
   ]
  },
@@ -306,7 +320,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-08T18:32:03+09:00"
+  "built_at": "2026-11-08T21:55:22+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -419,6 +433,7 @@
    "cfo": 2426.4,
    "capex": null,
    "label": "2025년 회계연도"
-  }
+  },
+  "sec_name": "Coinbase Global, Inc."
  }
 }

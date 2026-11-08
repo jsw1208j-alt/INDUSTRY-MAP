@@ -1,0 +1,108 @@
+{
+ "v": 2,
+ "id": "jlmag",
+ "name": "JL맥",
+ "country": "CN",
+ "codes": [
+  {
+   "code": "300748",
+   "label": "종목코드"
+  }
+ ],
+ "market": "중국 상장",
+ "eyebrow": "핵심광물·희토류 사슬",
+ "summary": "중국 최대 희토류 영구자석 회사. 전기차 구동모터와 로봇용 자석을 만든다. 테슬라·BYD 등 전기차 회사가 고객이다.",
+ "role": "희토류 영구자석",
+ "info": "중국 장시성 · 2008년 설립",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "테슬라",
+      "id": "tsla",
+      "item": "구동모터 자석",
+      "note": "",
+      "ev": "보도"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "북방희토",
+      "id": "northrare",
+      "item": "희토류 원료",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "MP머티리얼즈",
+      "id": "mp",
+      "item": "희토류",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "라이너스",
+      "id": "lynas",
+      "item": "희토류",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "북방희토",
+      "id": "northrare",
+      "item": "희토류",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "성림첨단산업",
+      "id": "sungrim",
+      "item": "희토류",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "에너지퓨얼스",
+      "id": "uuuu",
+      "item": "희토류",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 5
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-jlmag"
+  }
+ ],
+ "business": [
+  "네오디뮴 자석: 전기차·풍력·로봇·가전"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

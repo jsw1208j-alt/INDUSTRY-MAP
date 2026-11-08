@@ -1,0 +1,70 @@
+{
+ "v": 2,
+ "id": "takeda",
+ "name": "다케다",
+ "country": "JP",
+ "codes": [
+  {
+   "code": "4502",
+   "label": "종목코드"
+  }
+ ],
+ "market": "일본 상장",
+ "eyebrow": "제약·바이오 사슬",
+ "summary": "일본 최대 제약사. 2019년 샤이어를 인수했다. 소화기·희귀질환·혈장 치료제가 강하다.",
+ "role": "일본 1위 제약",
+ "info": "일본 도쿄 · 1781년 출발",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "환자·의료기관",
+      "id": "patients",
+      "item": "소화기·희귀질환 치료제",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "이노벤트",
+      "id": "innovent",
+      "item": "항암 후보 기술 이전",
+      "note": "2025년",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-takeda"
+  }
+ ],
+ "business": [
+  "소화기",
+  "희귀질환",
+  "혈장 치료제",
+  "신경과학"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

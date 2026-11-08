@@ -25,9 +25,16 @@
       "item": "드라마·영화 판권",
       "note": "",
       "ev": "일반"
+     },
+     {
+      "name": "CJ CGV",
+      "id": "cgv",
+      "item": "영화 배급",
+      "note": "",
+      "ev": "일반"
      }
     ],
-    "total": 1
+    "total": 2
    },
    {
     "title": "지분·협력·돈",
@@ -45,9 +52,16 @@
       "item": "최대주주",
       "note": "",
       "ev": "확인"
+     },
+     {
+      "name": "컴캐스트",
+      "id": "cmcsa",
+      "item": "콘텐츠 공동 제작·판권",
+      "note": "",
+      "ev": "일반"
      }
     ],
-    "total": 2
+    "total": 3
    },
    {
     "title": "경쟁·비교",
@@ -72,9 +86,23 @@
       "item": "영상·OTT",
       "note": "",
       "ev": ""
+     },
+     {
+      "name": "콘텐트리중앙",
+      "id": "contentree",
+      "item": "영상·OTT",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "컴캐스트",
+      "id": "cmcsa",
+      "item": "영상·OTT",
+      "note": "",
+      "ev": ""
      }
     ],
-    "total": 3
+    "total": 5
    }
   ]
  },
@@ -399,7 +427,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-08T18:32:03+09:00"
+  "built_at": "2026-11-08T21:55:22+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {

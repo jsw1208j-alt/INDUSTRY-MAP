@@ -1,0 +1,411 @@
+{
+ "v": 2,
+ "id": "bg",
+ "name": "번지",
+ "country": "US",
+ "codes": [
+  {
+   "code": "BG",
+   "label": "티커"
+  }
+ ],
+ "market": "미국 상장",
+ "eyebrow": "식량·농업·식품 사슬",
+ "summary": "세계 최대 곡물·유지작물 회사 중 하나. 2025년 비테라와 합병했다. 대두 가공 1위다.",
+ "role": "곡물 메이저",
+ "info": "미국 미주리(본사) · 1818년 설립",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "CJ제일제당",
+      "id": "cjcj",
+      "item": "대두·옥수수",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "ADM",
+      "id": "adm",
+      "item": "곡물·비료",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "뉴트리엔",
+      "id": "ntr",
+      "item": "곡물·비료",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "남해화학",
+      "id": "namhae",
+      "item": "곡물·비료",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "모자이크",
+      "id": "mos",
+      "item": "곡물·비료",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "윌마",
+      "id": "wilmar",
+      "item": "곡물·비료",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 5
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "sec",
+   "title": "SEC EDGAR 공시·XBRL 재무 (자동 수집)",
+   "publisher": "미국 증권거래위원회",
+   "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=BG"
+  },
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-bg"
+  }
+ ],
+ "business": [
+  "농산물 유통·가공",
+  "식용유",
+  "제분"
+ ],
+ "quarters": {
+  "cur": "USD",
+  "rows": [
+   {
+    "p": "3Q25",
+    "rev": 22155.0,
+    "ni": 166.0
+   },
+   {
+    "p": "4Q25",
+    "rev": 23762.0,
+    "ni": 95.0
+   },
+   {
+    "p": "1Q26",
+    "rev": 21861.0,
+    "ni": 68.0
+   },
+   {
+    "p": "2Q26",
+    "rev": 24041.0,
+    "ni": 678.0
+   },
+   {
+    "p": "3Q26",
+    "rev": 23804.0,
+    "ni": 318.0
+   }
+  ],
+  "note": "연결 기준. 분기 이름은 기간이 끝난 달력 분기다.",
+  "src": [
+   "sec"
+  ]
+ },
+ "highlights": {
+  "title": "3Q26 한눈에",
+  "items": [
+   {
+    "label": "매출",
+    "value": "238.0억 달러",
+    "sub": "전분기 −1.0% · 전년 +7.4%"
+   },
+   {
+    "label": "순이익",
+    "value": "3.2억 달러"
+   },
+   {
+    "label": "부채비율",
+    "value": "205%",
+    "sub": "부채 ÷ 자본"
+   }
+  ],
+  "caption": "2026.09.30 기준 SEC 공시 (연결).",
+  "src": [
+   "sec"
+  ]
+ },
+ "finance": {
+  "tiles": [
+   {
+    "label": "자산총계",
+    "value": "496.6억 달러"
+   },
+   {
+    "label": "자본총계",
+    "value": "163.0억 달러"
+   },
+   {
+    "label": "부채비율",
+    "value": "205%",
+    "sub": "부채 ÷ 자본"
+   },
+   {
+    "label": "유동비율",
+    "value": "150%",
+    "sub": "유동자산 ÷ 유동부채"
+   },
+   {
+    "label": "현금및현금성자산",
+    "value": "5.2억 달러"
+   }
+  ],
+  "note": "2026.09.30 기준 SEC 공시 (연결).",
+  "src": [
+   "sec"
+  ],
+  "table": {
+   "head": [
+    "현금흐름",
+    "2025년 회계연도"
+   ],
+   "rows": [
+    [
+     "영업활동 현금흐름",
+     "8.4억 달러"
+    ],
+    [
+     "유형자산 취득",
+     "17.2억 달러"
+    ]
+   ]
+  }
+ },
+ "returns": {
+  "dividends": {
+   "head": [
+    "연도",
+    "보통주 주당 배당"
+   ],
+   "rows": [
+    [
+     "2026",
+     "2.80달러"
+    ],
+    [
+     "2025",
+     "2.80달러"
+    ],
+    [
+     "2025",
+     "2.72달러"
+    ]
+   ]
+  },
+  "src": [
+   "sec"
+  ]
+ },
+ "stock": {
+  "rows": [
+   [
+    "발행주식 수 (2026.10.27)",
+    "192,143,784주"
+   ]
+  ],
+  "src": [
+   "sec"
+  ]
+ },
+ "filings": {
+  "items": [
+   {
+    "date": "2026.11.03",
+    "title": "8-K 수시공시: 중요 계약 체결, 채무 발생",
+    "url": "https://www.sec.gov/Archives/edgar/data/1996862/000162828026069484/bg-20261030.htm",
+    "key": true
+   },
+   {
+    "date": "2026.10.29",
+    "title": "10-Q 분기보고서",
+    "url": "https://www.sec.gov/Archives/edgar/data/1996862/000162828026068130/bg-20260930.htm",
+    "key": true
+   },
+   {
+    "date": "2026.10.29",
+    "title": "8-K 수시공시: 실적 발표",
+    "url": "https://www.sec.gov/Archives/edgar/data/1996862/000162828026068051/bg-20261029.htm",
+    "key": true
+   },
+   {
+    "date": "2026.10.05",
+    "title": "8-K 수시공시: 임원·이사 변동",
+    "url": "https://www.sec.gov/Archives/edgar/data/1996862/000162828026064933/bg-20261005.htm",
+    "key": true
+   },
+   {
+    "date": "2026.09.21",
+    "title": "8-K 수시공시: 기타 사건",
+    "url": "https://www.sec.gov/Archives/edgar/data/1996862/000162828026062880/bg-20260917.htm",
+    "key": false
+   },
+   {
+    "date": "2026.09.03",
+    "title": "8-K 수시공시: 임원·이사 변동",
+    "url": "https://www.sec.gov/Archives/edgar/data/1996862/000162828026060388/bg-20260901.htm",
+    "key": true
+   },
+   {
+    "date": "2026.08.19",
+    "title": "8-K 수시공시: 기타 사건",
+    "url": "https://www.sec.gov/Archives/edgar/data/1996862/000110465926098782/tm2623458d1_8k.htm",
+    "key": false
+   }
+  ],
+  "note": "최근 90일 공시(임원 지분 신고처럼 매일 반복되는 공시는 뺌). '주요'는 실적·계약·배당·자사주·증자 같은 공시. 눌러서 원문을 본다."
+ },
+ "risks": [
+  {
+   "text": "부채비율(부채 ÷ 자본)이 205%다.",
+   "ev": "계산",
+   "src": "sec"
+  }
+ ],
+ "risks_title": "숫자로 본 점검 항목",
+ "risks_lead": "공시 숫자에서 자동으로 계산한 사실이다. 좋고 나쁨을 판단하지 않는다.",
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": true,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
+ "_fin": {
+  "src": "sec",
+  "cur": "USD",
+  "fs_word": "연결",
+  "quarters": [
+   {
+    "p": "3Q25",
+    "rev": 22155.0,
+    "ni": 166.0
+   },
+   {
+    "p": "4Q25",
+    "rev": 23762.0,
+    "ni": 95.0
+   },
+   {
+    "p": "1Q26",
+    "rev": 21861.0,
+    "ni": 68.0
+   },
+   {
+    "p": "2Q26",
+    "rev": 24041.0,
+    "ni": 678.0
+   },
+   {
+    "p": "3Q26",
+    "rev": 23804.0,
+    "ni": 318.0
+   }
+  ],
+  "annual": [],
+  "filings": [
+   {
+    "date": "2026.11.03",
+    "title": "8-K 수시공시: 중요 계약 체결, 채무 발생",
+    "url": "https://www.sec.gov/Archives/edgar/data/1996862/000162828026069484/bg-20261030.htm",
+    "key": true
+   },
+   {
+    "date": "2026.10.29",
+    "title": "10-Q 분기보고서",
+    "url": "https://www.sec.gov/Archives/edgar/data/1996862/000162828026068130/bg-20260930.htm",
+    "key": true
+   },
+   {
+    "date": "2026.10.29",
+    "title": "8-K 수시공시: 실적 발표",
+    "url": "https://www.sec.gov/Archives/edgar/data/1996862/000162828026068051/bg-20261029.htm",
+    "key": true
+   },
+   {
+    "date": "2026.10.05",
+    "title": "8-K 수시공시: 임원·이사 변동",
+    "url": "https://www.sec.gov/Archives/edgar/data/1996862/000162828026064933/bg-20261005.htm",
+    "key": true
+   },
+   {
+    "date": "2026.09.21",
+    "title": "8-K 수시공시: 기타 사건",
+    "url": "https://www.sec.gov/Archives/edgar/data/1996862/000162828026062880/bg-20260917.htm",
+    "key": false
+   },
+   {
+    "date": "2026.09.03",
+    "title": "8-K 수시공시: 임원·이사 변동",
+    "url": "https://www.sec.gov/Archives/edgar/data/1996862/000162828026060388/bg-20260901.htm",
+    "key": true
+   },
+   {
+    "date": "2026.08.19",
+    "title": "8-K 수시공시: 기타 사건",
+    "url": "https://www.sec.gov/Archives/edgar/data/1996862/000110465926098782/tm2623458d1_8k.htm",
+    "key": false
+   }
+  ],
+  "bs": {
+   "assets": 49656.0,
+   "liab": 33360.0,
+   "equity": 16296.0,
+   "cur_assets": 29209.0,
+   "cur_liab": 19435.0,
+   "cash": 524.0
+  },
+  "period_name": "2026.09.30 기준 SEC 공시",
+  "cf": {
+   "cfo": 844.0,
+   "capex": 1723.0,
+   "label": "2025년 회계연도"
+  },
+  "div": {
+   "years": [
+    2026,
+    2025,
+    2025
+   ],
+   "unit": "달러",
+   "rows": {
+    "보통주": [
+     2.8,
+     2.8,
+     2.72
+    ]
+   }
+  },
+  "stock_rows": [
+   [
+    "발행주식 수 (2026.10.27)",
+    "192,143,784주"
+   ]
+  ],
+  "sec_name": "Bunge Global SA"
+ }
+}

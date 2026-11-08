@@ -1,0 +1,76 @@
+{
+ "v": 2,
+ "id": "fastretail",
+ "name": "패스트리테일링",
+ "country": "JP",
+ "codes": [
+  {
+   "code": "9983",
+   "label": "종목코드"
+  }
+ ],
+ "market": "일본 상장",
+ "eyebrow": "패션·의류 OEM 사슬",
+ "summary": "유니클로를 가진 아시아 최대 의류 회사다. 한국에서도 불매운동 이후 판매가 회복됐다.",
+ "role": "유니클로",
+ "info": "일본 야마구치 · 1963년 설립",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "한국 소비자",
+      "id": "krcons",
+      "item": "의류",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "인디텍스",
+      "id": "itx",
+      "item": "SPA 의류",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "H&M",
+      "id": "hm",
+      "item": "SPA 의류",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 2
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-fastretail"
+  }
+ ],
+ "business": [
+  "유니클로 일본",
+  "유니클로 해외",
+  "GU"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

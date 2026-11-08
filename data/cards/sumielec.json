@@ -1,0 +1,76 @@
+{
+ "v": 2,
+ "id": "sumielec",
+ "name": "스미토모전기",
+ "country": "JP",
+ "codes": [
+  {
+   "code": "5802",
+   "label": "종목코드"
+  }
+ ],
+ "market": "일본 상장",
+ "eyebrow": "네트워크·통신 · 데이터센터 전력 사슬",
+ "summary": "일본 최대 전선 회사. 자동차 와이어링 하네스, 광섬유, 초고압 케이블을 만든다. 데이터센터 광섬유와 전력 케이블 수요를 함께 받는다.",
+ "role": "전선·광섬유·와이어링",
+ "info": "일본 오사카 · 1897년 설립",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "토요타",
+      "id": "toyota",
+      "item": "와이어링 하네스",
+      "note": "",
+      "ev": "일반"
+     },
+     {
+      "name": "하이퍼스케일러",
+      "id": "hyperscalers",
+      "item": "광섬유",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 2
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "후지쿠라",
+      "id": "fujikura",
+      "item": "광섬유·광케이블",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-sumielec"
+  }
+ ],
+ "business": [
+  "자동차: 와이어링 하네스",
+  "정보통신: 광섬유·광부품",
+  "전력: 초고압·해저 케이블"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

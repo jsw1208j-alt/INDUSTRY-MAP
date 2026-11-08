@@ -1,0 +1,56 @@
+{
+ "v": 2,
+ "id": "sharp",
+ "name": "샤프",
+ "country": "JP",
+ "codes": [
+  {
+   "code": "6753",
+   "label": "종목코드"
+  }
+ ],
+ "market": "일본 상장",
+ "eyebrow": "디스플레이 · 스마트폰·PC·가전 사슬",
+ "summary": "폭스콘이 대주주인 일본 가전·디스플레이 회사다. 대형 LCD 공장을 닫고 AI 데이터센터 부지로 바꾸는 중이다.",
+ "role": "일본 가전·패널",
+ "info": "일본 사카이 · 1912년 설립, 폭스콘 계열",
+ "chain": {
+  "groups": [
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "폭스콘(홍하이)",
+      "id": "foxconn",
+      "item": "지분(최대주주)",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-sharp"
+  }
+ ],
+ "business": [
+  "가전·TV",
+  "디스플레이",
+  "사무기기"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

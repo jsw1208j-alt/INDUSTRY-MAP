@@ -1,0 +1,83 @@
+{
+ "v": 2,
+ "id": "bats",
+ "name": "BAT",
+ "country": "GB",
+ "codes": [
+  {
+   "code": "BATS",
+   "label": "종목코드"
+  }
+ ],
+ "market": "영국 상장",
+ "eyebrow": "뷰티·식품·소비재 사슬",
+ "summary": "세계 2위 담배 회사. 전자담배(글로)와 니코틴 파우치(벨로)를 판다. 한국에서 글로로 KT&G·필립모리스와 경쟁한다.",
+ "role": "담배 2위",
+ "info": "영국 런던 · 1902년 설립",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "한국 소비자",
+      "id": "krcons",
+      "item": "담배·전자담배",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "KT&G",
+      "id": "ktg",
+      "item": "담배",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "필립모리스",
+      "id": "pm",
+      "item": "담배",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "JT",
+      "id": "jt",
+      "item": "담배",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 3
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-bats"
+  }
+ ],
+ "business": [
+  "일반 담배",
+  "가열담배",
+  "액상·니코틴 파우치"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

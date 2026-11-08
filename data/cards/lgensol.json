@@ -55,14 +55,28 @@
       "ev": "보도"
      },
      {
+      "name": "플루언스",
+      "id": "flnc",
+      "item": "ESS 셀",
+      "note": "",
+      "ev": "보도"
+     },
+     {
       "name": "성일하이텍",
       "id": "sungeel",
       "item": "공장 스크랩",
       "note": "",
       "ev": "일반"
+     },
+     {
+      "name": "새빗켐",
+      "id": "saebit",
+      "item": "공정 스크랩",
+      "note": "",
+      "ev": "일반"
      }
     ],
-    "total": 6
+    "total": 8
    },
    {
     "title": "사는 곳 (공급사)",
@@ -78,6 +92,13 @@
       "name": "솔루스첨단소재",
       "id": "solus",
       "item": "전지박(헝가리)",
+      "note": "",
+      "ev": "보도"
+     },
+     {
+      "name": "율촌화학",
+      "id": "yulchon",
+      "item": "파우치 필름",
       "note": "",
       "ev": "보도"
      },
@@ -101,9 +122,23 @@
       "item": "전해액",
       "note": "",
       "ev": "일반"
+     },
+     {
+      "name": "대주전자재료",
+      "id": "daejoo",
+      "item": "실리콘 음극재",
+      "note": "",
+      "ev": "일반"
+     },
+     {
+      "name": "나노신소재",
+      "id": "nanoshin",
+      "item": "CNT 도전재",
+      "note": "",
+      "ev": "일반"
      }
     ],
-    "total": 5
+    "total": 12
    },
    {
     "title": "지분·협력·돈",
@@ -183,9 +218,23 @@
       "item": "셀",
       "note": "",
       "ev": ""
+     },
+     {
+      "name": "EVE에너지",
+      "id": "eve",
+      "item": "셀",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "궈쉬안",
+      "id": "gotion",
+      "item": "셀",
+      "note": "",
+      "ev": ""
      }
     ],
-    "total": 5
+    "total": 7
    }
   ]
  },
@@ -490,7 +539,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-08T18:41:02+09:00"
+  "built_at": "2026-11-08T21:55:21+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {

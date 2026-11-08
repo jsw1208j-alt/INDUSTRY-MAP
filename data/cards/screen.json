@@ -1,0 +1,124 @@
+{
+ "v": 2,
+ "id": "screen",
+ "name": "스크린홀딩스",
+ "country": "JP",
+ "codes": [
+  {
+   "code": "7735",
+   "label": "종목코드"
+  }
+ ],
+ "market": "일본 상장",
+ "eyebrow": "반도체 장비·소재 사슬",
+ "summary": "웨이퍼 세정 장비 세계 1위. TSMC·삼성전자·인텔 등 거의 모든 칩 회사가 쓴다. 인쇄·디스플레이 장비에서 출발했고, 지금은 반도체 장비가 매출 대부분이다.",
+ "role": "세정 장비 1위",
+ "info": "일본 교토 · 1943년 설립",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "TSMC",
+      "id": "tsmc",
+      "item": "웨이퍼 세정 장비",
+      "note": "",
+      "ev": "일반"
+     },
+     {
+      "name": "삼성전자",
+      "id": "sec",
+      "item": "웨이퍼 세정 장비",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 2
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "원익IPS",
+      "id": "wonik",
+      "item": "증착·식각 장비",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "주성엔지니어링",
+      "id": "jusung",
+      "item": "증착·식각 장비",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "유진테크",
+      "id": "eugene",
+      "item": "증착·식각 장비",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "피에스케이",
+      "id": "psk",
+      "item": "증착·식각 장비",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "세메스",
+      "id": "semes",
+      "item": "증착·식각 장비",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "어플라이드 머티어리얼즈",
+      "id": "amat",
+      "item": "증착·식각 장비",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "램리서치",
+      "id": "lam",
+      "item": "증착·식각 장비",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "도쿄일렉트론",
+      "id": "tel",
+      "item": "증착·식각 장비",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 9
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-screen"
+  }
+ ],
+ "business": [
+  "반도체 장비: 매엽식·배치식 세정",
+  "디스플레이·인쇄 장비"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

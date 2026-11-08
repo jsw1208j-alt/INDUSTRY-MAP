@@ -25,9 +25,16 @@
       "item": "최대주주",
       "note": "",
       "ev": "확인"
+     },
+     {
+      "name": "한화손해보험",
+      "id": "hanwhagi",
+      "item": "지분(최대주주)",
+      "note": "",
+      "ev": "일반"
      }
     ],
-    "total": 1
+    "total": 2
    },
    {
     "title": "경쟁·비교",
@@ -73,9 +80,23 @@
       "item": "보험",
       "note": "",
       "ev": ""
+     },
+     {
+      "name": "한화손해보험",
+      "id": "hanwhagi",
+      "item": "보험",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "동양생명",
+      "id": "tongyang",
+      "item": "보험",
+      "note": "",
+      "ev": ""
      }
     ],
-    "total": 6
+    "total": 9
    }
   ]
  },
@@ -327,7 +348,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-08T18:41:02+09:00"
+  "built_at": "2026-11-08T21:55:22+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {

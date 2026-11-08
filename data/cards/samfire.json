@@ -17,6 +17,26 @@
  "chain": {
   "groups": [
    {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "코리안리",
+      "id": "koreanre",
+      "item": "재보험 출재",
+      "note": "",
+      "ev": "일반"
+     },
+     {
+      "name": "삼성FN리츠",
+      "id": "samsungfnreit",
+      "item": "오피스 임차(스폰서)",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 2
+   },
+   {
     "title": "지분·협력·돈",
     "rows": [
      {
@@ -73,9 +93,23 @@
       "item": "보험",
       "note": "",
       "ev": ""
+     },
+     {
+      "name": "한화손해보험",
+      "id": "hanwhagi",
+      "item": "보험",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "동양생명",
+      "id": "tongyang",
+      "item": "보험",
+      "note": "",
+      "ev": ""
      }
     ],
-    "total": 6
+    "total": 9
    }
   ]
  },
@@ -323,7 +357,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-08T18:41:02+09:00"
+  "built_at": "2026-11-08T21:55:22+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {

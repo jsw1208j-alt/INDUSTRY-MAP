@@ -1,0 +1,96 @@
+{
+ "v": 2,
+ "id": "coscoship",
+ "name": "코스코해운",
+ "country": "HK",
+ "codes": [
+  {
+   "code": "1919",
+   "label": "종목코드"
+  }
+ ],
+ "market": "홍콩 상장",
+ "eyebrow": "조선·해운 사슬",
+ "summary": "중국 국영 컨테이너 해운사. 자회사 OOCL과 함께 세계 4위권이다. 미국의 중국 선박 입항 수수료 정책 대상이다.",
+ "role": "중국 컨테이너 해운",
+ "info": "중국 상하이 · 중국원양해운그룹 계열",
+ "chain": {
+  "groups": [
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "중국선박집단(CSSC)",
+      "id": "cssc",
+      "item": "선박 건조",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "HMM",
+      "id": "hmm",
+      "item": "컨테이너 해운",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "머스크",
+      "id": "maersk",
+      "item": "컨테이너 해운",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "에버그린",
+      "id": "evergreen",
+      "item": "컨테이너 해운",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "하팍로이드",
+      "id": "hlag",
+      "item": "컨테이너 해운",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "ZIM",
+      "id": "zim",
+      "item": "컨테이너 해운",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 5
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-coscoship"
+  }
+ ],
+ "business": [
+  "컨테이너 운송: 코스코·OOCL",
+  "터미널"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

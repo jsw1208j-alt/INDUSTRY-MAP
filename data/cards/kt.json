@@ -45,9 +45,30 @@
       "item": "광케이블",
       "note": "",
       "ev": "일반"
+     },
+     {
+      "name": "다산네트웍스",
+      "id": "dasan",
+      "item": "유선 접속 장비",
+      "note": "",
+      "ev": "일반"
+     },
+     {
+      "name": "유비쿼스",
+      "id": "ubiquoss",
+      "item": "이더넷 스위치",
+      "note": "",
+      "ev": "일반"
+     },
+     {
+      "name": "윈스테크넷",
+      "id": "wins",
+      "item": "네트워크 보안 장비",
+      "note": "",
+      "ev": "일반"
      }
     ],
-    "total": 2
+    "total": 5
    },
    {
     "title": "지분·협력·돈",
@@ -58,9 +79,16 @@
       "item": "AI·클라우드 5년 협력",
       "note": "2024년 9월",
       "ev": "확인"
+     },
+     {
+      "name": "KT지니뮤직",
+      "id": "geniemusic",
+      "item": "최대주주",
+      "note": "",
+      "ev": "일반"
      }
     ],
-    "total": 1
+    "total": 2
    },
    {
     "title": "경쟁·비교",
@@ -108,21 +136,21 @@
       "ev": ""
      },
      {
-      "name": "SK텔레콤",
-      "id": "sktel",
-      "item": "통신사",
+      "name": "네비우스",
+      "id": "nbis",
+      "item": "클라우드·IT 서비스",
       "note": "",
       "ev": ""
      },
      {
-      "name": "LG유플러스",
-      "id": "lguplus",
-      "item": "통신사",
+      "name": "롯데이노베이트",
+      "id": "lotteinno",
+      "item": "클라우드·IT 서비스",
       "note": "",
       "ev": ""
      }
     ],
-    "total": 9
+    "total": 14
    }
   ]
  },
@@ -441,7 +469,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-08T18:41:02+09:00"
+  "built_at": "2026-11-08T21:55:21+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {

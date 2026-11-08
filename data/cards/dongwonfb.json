@@ -1,0 +1,64 @@
+{
+ "v": 2,
+ "id": "dongwonfb",
+ "name": "동원F&B",
+ "country": "KR",
+ "codes": [],
+ "market": "한국 · 비상장 (동원산업 자회사)",
+ "eyebrow": "식량·농업·식품 사슬",
+ "summary": "동원참치 캔과 가공식품을 만든다. 동원산업 자회사다. 2025년 동원산업의 완전 자회사가 되며 상장폐지됐다.",
+ "role": "참치캔·식품",
+ "info": "서울 서초 · 2000년 설립 · 동원그룹",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "한국 소비자",
+      "id": "krcons",
+      "item": "참치캔·가공식품",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "동원산업",
+      "id": "dongwon",
+      "item": "지분(모회사)",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-dongwonfb"
+  }
+ ],
+ "business": [
+  "참치캔·수산",
+  "유제품·음료",
+  "조미식품"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

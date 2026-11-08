@@ -32,9 +32,16 @@
       "item": "아미랄 석유화학 패키지",
       "note": "",
       "ev": "확인"
+     },
+     {
+      "name": "인선이엔티",
+      "id": "insun",
+      "item": "건설폐기물 처리",
+      "note": "",
+      "ev": "일반"
      }
     ],
-    "total": 2
+    "total": 3
    },
    {
     "title": "사는 곳 (공급사)",
@@ -52,9 +59,30 @@
       "item": "시멘트",
       "note": "",
       "ev": "일반"
+     },
+     {
+      "name": "대한제강",
+      "id": "dsr",
+      "item": "철근",
+      "note": "",
+      "ev": "일반"
+     },
+     {
+      "name": "아세아시멘트",
+      "id": "asiacem",
+      "item": "시멘트",
+      "note": "",
+      "ev": "일반"
+     },
+     {
+      "name": "유진기업",
+      "id": "eugenecorp",
+      "item": "레미콘",
+      "note": "",
+      "ev": "일반"
      }
     ],
-    "total": 2
+    "total": 5
    },
    {
     "title": "지분·협력·돈",
@@ -101,7 +129,7 @@
       "ev": ""
      },
      {
-      "name": "HDC현대산업개발",
+      "name": "IPARK현대산업개발",
       "id": "hdcd",
       "item": "건설사",
       "note": "",
@@ -113,9 +141,30 @@
       "item": "건설사",
       "note": "",
       "ev": ""
+     },
+     {
+      "name": "계룡건설",
+      "id": "kyeryong",
+      "item": "건설사",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "태영건설",
+      "id": "taeyoung",
+      "item": "건설사",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "금호건설",
+      "id": "kumhoenc",
+      "item": "건설사",
+      "note": "",
+      "ev": ""
      }
     ],
-    "total": 5
+    "total": 8
    }
   ]
  },
@@ -435,7 +484,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-08T18:41:02+09:00"
+  "built_at": "2026-11-08T21:55:21+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {

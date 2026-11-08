@@ -1,0 +1,117 @@
+{
+ "v": 2,
+ "id": "olympus",
+ "name": "올림푸스",
+ "country": "JP",
+ "codes": [
+  {
+   "code": "7733",
+   "label": "종목코드"
+  }
+ ],
+ "market": "일본 상장",
+ "eyebrow": "의료기기·의료AI 사슬",
+ "summary": "소화기 내시경 세계 1위 회사다. 카메라 사업을 팔고 의료기기에 집중한다.",
+ "role": "내시경 1위",
+ "info": "일본 도쿄 · 1919년 설립",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "환자·의료기관",
+      "id": "patients",
+      "item": "내시경",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "인튜이티브서지컬",
+      "id": "isrg",
+      "item": "의료기기",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "메드트로닉",
+      "id": "mdt",
+      "item": "의료기기",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "GE헬스케어",
+      "id": "gehc",
+      "item": "의료기기",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "지멘스 헬시니어스",
+      "id": "shl",
+      "item": "의료기기",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "아이센스",
+      "id": "isens",
+      "item": "의료기기",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "애보트",
+      "id": "abt",
+      "item": "의료기기",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "보스턴사이언티픽",
+      "id": "bsx",
+      "item": "의료기기",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "스트라이커",
+      "id": "syk",
+      "item": "의료기기",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 10
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-olympus"
+  }
+ ],
+ "business": [
+  "내시경",
+  "치료 기기"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

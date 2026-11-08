@@ -1,0 +1,58 @@
+{
+ "v": 2,
+ "id": "lvmh",
+ "name": "LVMH",
+ "country": "FR",
+ "codes": [
+  {
+   "code": "MC",
+   "label": "종목코드"
+  }
+ ],
+ "market": "프랑스 상장",
+ "eyebrow": "뷰티·식품·소비재 · 패션·의류 OEM 사슬",
+ "summary": "루이비통·디올·티파니·세포라를 가진 세계 최대 명품 그룹이다. 중국 명품 수요 둔화로 성장이 꺾였다.",
+ "role": "명품 1위",
+ "info": "프랑스 파리 · 1987년 합병",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "호텔신라",
+      "id": "hotelshilla",
+      "item": "면세점 명품 입점",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-lvmh"
+  }
+ ],
+ "business": [
+  "패션·가죽",
+  "와인·주류",
+  "화장품·향수",
+  "시계·보석",
+  "유통: 세포라·DFS"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

@@ -1,0 +1,96 @@
+{
+ "v": 2,
+ "id": "dher",
+ "name": "딜리버리히어로",
+ "country": "DE",
+ "codes": [
+  {
+   "code": "DHER",
+   "label": "종목코드"
+  }
+ ],
+ "market": "독일 상장",
+ "eyebrow": "인터넷·게임 · 유통·물류 사슬",
+ "summary": "세계 배달앱 회사. 한국 배달의민족(우아한형제들)의 모회사다. 한국에서 쿠팡이츠와 경쟁이 거세다.",
+ "role": "배달의민족 모회사",
+ "info": "독일 베를린 · 2011년 설립",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "한국 소비자",
+      "id": "krcons",
+      "item": "배달의민족",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "이마트",
+      "id": "emart",
+      "item": "이커머스",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "쿠팡",
+      "id": "cpng",
+      "item": "이커머스",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "아마존(AWS)",
+      "id": "amzn",
+      "item": "이커머스",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "알리바바",
+      "id": "baba",
+      "item": "이커머스",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "씨(Sea)",
+      "id": "se",
+      "item": "이커머스",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 5
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-dher"
+  }
+ ],
+ "business": [
+  "배달 플랫폼: 아시아·중동·유럽",
+  "퀵커머스"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

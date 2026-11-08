@@ -1,0 +1,117 @@
+{
+ "v": 2,
+ "id": "ubtech",
+ "name": "유비테크",
+ "country": "HK",
+ "codes": [
+  {
+   "code": "9880",
+   "label": "종목코드"
+  }
+ ],
+ "market": "홍콩 상장",
+ "eyebrow": "로봇 사슬",
+ "summary": "중국 휴머노이드 로봇(워커) 회사다. 중국 자동차 공장에 휴머노이드를 시험 투입했다.",
+ "role": "중국 휴머노이드",
+ "info": "중국 선전 · 2012년 설립",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "BYD",
+      "id": "byd",
+      "item": "공장 휴머노이드 시범",
+      "note": "",
+      "ev": "보도"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "레인보우로보틱스",
+      "id": "rainbow",
+      "item": "로봇 완제품",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "두산로보틱스",
+      "id": "doosanrobo",
+      "item": "로봇 완제품",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "화낙",
+      "id": "fanuc",
+      "item": "로봇 완제품",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "ABB",
+      "id": "abb",
+      "item": "로봇 완제품",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "테라다인",
+      "id": "teradyne",
+      "item": "로봇 완제품",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "테슬라",
+      "id": "tsla",
+      "item": "로봇 완제품",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "피규어 AI",
+      "id": "figure",
+      "item": "로봇 완제품",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "유진로봇",
+      "id": "yujinrobot",
+      "item": "로봇 완제품",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 12
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-ubtech"
+  }
+ ],
+ "business": [
+  "휴머노이드",
+  "교육·서비스 로봇"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

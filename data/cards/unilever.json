@@ -1,0 +1,91 @@
+{
+ "v": 2,
+ "id": "unilever",
+ "name": "유니레버",
+ "country": "GB",
+ "codes": [
+  {
+   "code": "ULVR",
+   "label": "종목코드"
+  }
+ ],
+ "market": "영국 상장",
+ "eyebrow": "뷰티·식품·소비재 사슬",
+ "summary": "도브·바세린 같은 생활용품과 식품을 파는 세계 2위권 소비재 회사다. 2025년 아이스크림 사업(매그넘)을 분사했다.",
+ "role": "생활용품·식품",
+ "info": "영국 런던 · 1929년 설립",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "해외 소매점",
+      "id": "globalretail",
+      "item": "생활용품",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "LG생활건강",
+      "id": "lghh",
+      "item": "생활용품",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "P&G",
+      "id": "pg",
+      "item": "생활용품",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "애경산업",
+      "id": "aekyungind",
+      "item": "생활용품",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "가오",
+      "id": "kao",
+      "item": "생활용품",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 4
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-unilever"
+  }
+ ],
+ "business": [
+  "뷰티·웰빙",
+  "퍼스널케어",
+  "홈케어",
+  "식품"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

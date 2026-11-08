@@ -1,0 +1,69 @@
+{
+ "v": 2,
+ "id": "fujikura",
+ "name": "후지쿠라",
+ "country": "JP",
+ "codes": [
+  {
+   "code": "5803",
+   "label": "종목코드"
+  }
+ ],
+ "market": "일본 상장",
+ "eyebrow": "네트워크·통신 사슬",
+ "summary": "광섬유·광케이블과 데이터센터 광커넥터를 만든다. AI 데이터센터 광케이블 수요로 이익이 크게 늘었다. 고밀도 광케이블이 미국 하이퍼스케일러에 들어간다.",
+ "role": "광섬유·광커넥터",
+ "info": "일본 도쿄 · 1885년 설립",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "하이퍼스케일러",
+      "id": "hyperscalers",
+      "item": "고밀도 광케이블",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "스미토모전기",
+      "id": "sumielec",
+      "item": "광섬유·광케이블",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-fujikura"
+  }
+ ],
+ "business": [
+  "광통신: 광섬유·광케이블·커넥터",
+  "전력 케이블",
+  "전자 부품"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

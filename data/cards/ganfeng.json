@@ -1,0 +1,104 @@
+{
+ "v": 2,
+ "id": "ganfeng",
+ "name": "간펑리튬",
+ "country": "CN",
+ "codes": [
+  {
+   "code": "002460",
+   "label": "종목코드"
+  }
+ ],
+ "market": "중국 상장",
+ "eyebrow": "핵심광물·희토류 · 배터리·ESS 사슬",
+ "summary": "중국 최대 리튬 화합물 회사. 호주·아르헨티나 광산 지분을 갖고 있다. 리튬 금속·고체전지까지 넓혔다.",
+ "role": "중국 리튬 1위권",
+ "info": "중국 장시성 · 2000년 설립",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "LG화학",
+      "id": "lgchem",
+      "item": "수산화리튬",
+      "note": "",
+      "ev": "일반"
+     },
+     {
+      "name": "테슬라",
+      "id": "tsla",
+      "item": "수산화리튬",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 2
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "포스코홀딩스",
+      "id": "posco",
+      "item": "리튬",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "앨버말",
+      "id": "alb",
+      "item": "리튬",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "리오틴토",
+      "id": "rio",
+      "item": "리튬",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "필바라미네랄스",
+      "id": "pls",
+      "item": "리튬",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "톈치리튬",
+      "id": "tianqi",
+      "item": "리튬",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 5
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-ganfeng"
+  }
+ ],
+ "business": [
+  "리튬 화합물",
+  "광산 지분",
+  "배터리"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

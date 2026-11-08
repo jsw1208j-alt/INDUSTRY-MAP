@@ -1,0 +1,104 @@
+{
+ "v": 2,
+ "id": "volvo",
+ "name": "볼보그룹",
+ "country": "SE",
+ "codes": [
+  {
+   "code": "VOLV-B",
+   "label": "종목코드"
+  }
+ ],
+ "market": "스웨덴 상장",
+ "eyebrow": "기계·철도·농기계 사슬",
+ "summary": "세계 2위권 트럭 회사이자 건설기계 회사다. 승용차 볼보카와는 다른 회사다. 볼보건설기계는 경남 창원에 대형 굴착기 공장을 두고 있다.",
+ "role": "트럭·건설기계",
+ "info": "스웨덴 예테보리 · 1927년 설립",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "미국 데이터센터·공장 건설",
+      "id": "usbuild",
+      "item": "건설기계",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "HD건설기계",
+      "id": "hdce",
+      "item": "건설기계",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "두산밥캣",
+      "id": "bobcat",
+      "item": "건설기계",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "캐터필러",
+      "id": "cat",
+      "item": "건설기계",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "고마쓰",
+      "id": "komatsu",
+      "item": "건설기계",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "히타치건기",
+      "id": "hcm",
+      "item": "건설기계",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "싼이중공업",
+      "id": "sany",
+      "item": "건설기계",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 6
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-volvo"
+  }
+ ],
+ "business": [
+  "트럭",
+  "건설기계",
+  "버스·선박 엔진"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

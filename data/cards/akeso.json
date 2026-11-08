@@ -1,0 +1,55 @@
+{
+ "v": 2,
+ "id": "akeso",
+ "name": "아케소",
+ "country": "HK",
+ "codes": [
+  {
+   "code": "9926",
+   "label": "종목코드"
+  }
+ ],
+ "market": "홍콩 상장",
+ "eyebrow": "제약·바이오 사슬",
+ "summary": "PD-1·VEGF 이중항체(이보네시맙)를 만든 중국 바이오 회사다. 미국 서밋 테라퓨틱스에 해외 권리를 넘겼다.",
+ "role": "이중항체 항암",
+ "info": "중국 중산(홍콩 상장) · 2012년 설립",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "글로벌 빅파마",
+      "id": "bigpharma",
+      "item": "이중항체 해외 권리 이전",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-akeso"
+  }
+ ],
+ "business": [
+  "이중항체 항암",
+  "자가면역"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

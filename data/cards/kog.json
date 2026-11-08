@@ -1,0 +1,97 @@
+{
+ "v": 2,
+ "id": "kog",
+ "name": "콩스베르그",
+ "country": "NO",
+ "codes": [
+  {
+   "code": "KOG",
+   "label": "종목코드"
+  }
+ ],
+ "market": "노르웨이 상장",
+ "eyebrow": "조선·해운 · 방산 사슬",
+ "summary": "노르웨이 방산·해양 기술 회사. NASAMS 방공체계와 대함미사일을 만든다. 선박 자동화 장비로 조선 업계와도 연결된다.",
+ "role": "노르웨이 방산·해양",
+ "info": "노르웨이 콩스베르그 · 1814년 설립",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "유럽 기타 국가",
+      "id": "europe",
+      "item": "NASAMS 방공체계",
+      "note": "",
+      "ev": "일반"
+     },
+     {
+      "name": "HD현대중공업",
+      "id": "hhi",
+      "item": "선박 자동화 장비",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 2
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "탈레스",
+      "id": "thales",
+      "item": "유럽 방산",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "사브",
+      "id": "saab",
+      "item": "유럽 방산",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "레오나르도",
+      "id": "leonardo",
+      "item": "유럽 방산",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "헨솔트",
+      "id": "hensoldt",
+      "item": "유럽 방산",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 4
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-kog"
+  }
+ ],
+ "business": [
+  "방산: NASAMS·대함미사일",
+  "해양: 선박 자동화·추진",
+  "디지털"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

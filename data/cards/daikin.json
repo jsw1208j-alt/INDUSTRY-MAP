@@ -1,0 +1,96 @@
+{
+ "v": 2,
+ "id": "daikin",
+ "name": "다이킨",
+ "country": "JP",
+ "codes": [
+  {
+   "code": "6367",
+   "label": "종목코드"
+  }
+ ],
+ "market": "일본 상장",
+ "eyebrow": "데이터센터 전력 사슬",
+ "summary": "세계 1위 에어컨·공조 회사. 데이터센터 냉각 장비로 넓히고 있다. 미국 공조 시장 점유율을 늘리고 있다.",
+ "role": "세계 1위 공조",
+ "info": "일본 오사카 · 1924년 설립",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "하이퍼스케일러",
+      "id": "hyperscalers",
+      "item": "데이터센터 칠러",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "LG전자",
+      "id": "lge",
+      "item": "데이터센터 냉각",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "삼성전자",
+      "id": "sec",
+      "item": "데이터센터 냉각",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "버티브",
+      "id": "vrt",
+      "item": "데이터센터 냉각",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "트레인",
+      "id": "trane",
+      "item": "데이터센터 냉각",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "엔벤트",
+      "id": "nvt",
+      "item": "데이터센터 냉각",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 5
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-daikin"
+  }
+ ],
+ "business": [
+  "공조: 가정·상업·데이터센터",
+  "화학: 불소 소재"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

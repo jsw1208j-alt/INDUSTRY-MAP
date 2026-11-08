@@ -1,0 +1,117 @@
+{
+ "v": 2,
+ "id": "yaskawa",
+ "name": "야스카와전기",
+ "country": "JP",
+ "codes": [
+  {
+   "code": "6506",
+   "label": "종목코드"
+  }
+ ],
+ "market": "일본 상장",
+ "eyebrow": "로봇 사슬",
+ "summary": "산업용 로봇과 서보모터 세계 선두 회사다. 화낙·ABB·쿠카와 함께 산업용 로봇 4강이다.",
+ "role": "산업용 로봇·서보",
+ "info": "일본 기타큐슈 · 1915년 설립",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "토요타",
+      "id": "toyota",
+      "item": "산업용 로봇",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "레인보우로보틱스",
+      "id": "rainbow",
+      "item": "로봇 완제품",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "두산로보틱스",
+      "id": "doosanrobo",
+      "item": "로봇 완제품",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "화낙",
+      "id": "fanuc",
+      "item": "로봇 완제품",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "ABB",
+      "id": "abb",
+      "item": "로봇 완제품",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "테라다인",
+      "id": "teradyne",
+      "item": "로봇 완제품",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "테슬라",
+      "id": "tsla",
+      "item": "로봇 완제품",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "피규어 AI",
+      "id": "figure",
+      "item": "로봇 완제품",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "유진로봇",
+      "id": "yujinrobot",
+      "item": "로봇 완제품",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 12
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-yaskawa"
+  }
+ ],
+ "business": [
+  "모션 제어: 서보·인버터",
+  "로봇"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

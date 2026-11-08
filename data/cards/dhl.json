@@ -1,0 +1,84 @@
+{
+ "v": 2,
+ "id": "dhl",
+ "name": "DHL",
+ "country": "DE",
+ "codes": [
+  {
+   "code": "DHL",
+   "label": "종목코드"
+  }
+ ],
+ "market": "독일 상장",
+ "eyebrow": "유통·물류 사슬",
+ "summary": "국제 특송·물류 세계 1위 회사다. 독일 우편 사업도 한다.",
+ "role": "국제 특송 1위",
+ "info": "독일 본 · 옛 도이치포스트",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "기업·개인 고객",
+      "id": "enterprises",
+      "item": "국제 특송·물류",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "한진",
+      "id": "hanjin",
+      "item": "택배·물류",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "페덱스",
+      "id": "fdx",
+      "item": "택배·물류",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "UPS",
+      "id": "ups",
+      "item": "택배·물류",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 3
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-dhl"
+  }
+ ],
+ "business": [
+  "특송",
+  "화물 운송",
+  "계약 물류",
+  "우편"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

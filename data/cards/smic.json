@@ -1,0 +1,103 @@
+{
+ "v": 2,
+ "id": "smic",
+ "name": "SMIC",
+ "country": "CN",
+ "codes": [
+  {
+   "code": "0981",
+   "label": "종목코드"
+  }
+ ],
+ "market": "중국 상장",
+ "eyebrow": "반도체 장비·소재 사슬",
+ "summary": "중국 최대 파운드리. 미국 규제로 EUV 없이 7나노급을 만든다. 화웨이 칩을 만드는 것으로 알려져 미국 수출 규제 대상이다.",
+ "role": "중국 파운드리 1위",
+ "info": "중국 상하이 · 2000년 설립",
+ "chain": {
+  "groups": [
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "나우라",
+      "id": "naura",
+      "item": "식각·증착 장비",
+      "note": "",
+      "ev": "일반"
+     },
+     {
+      "name": "AMEC(중미반도체)",
+      "id": "amec",
+      "item": "식각 장비",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 2
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "삼성전자",
+      "id": "sec",
+      "item": "파운드리",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "TSMC",
+      "id": "tsmc",
+      "item": "파운드리",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "인텔",
+      "id": "intc",
+      "item": "파운드리",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "UMC",
+      "id": "umc",
+      "item": "파운드리",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "글로벌파운드리즈",
+      "id": "gfs",
+      "item": "파운드리",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 5
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-smic"
+  }
+ ],
+ "business": [
+  "파운드리: 성숙공정·7나노급",
+  "고객: 중국 팹리스·화웨이"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

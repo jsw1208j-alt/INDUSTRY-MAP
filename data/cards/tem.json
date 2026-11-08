@@ -1,0 +1,371 @@
+{
+ "v": 2,
+ "id": "tem",
+ "name": "템퍼스AI",
+ "country": "US",
+ "codes": [
+  {
+   "code": "TEM",
+   "label": "티커"
+  }
+ ],
+ "market": "미국 상장",
+ "eyebrow": "의료기기·의료AI 사슬",
+ "summary": "유전체 검사와 의료 데이터를 AI로 분석하는 정밀의료 회사다. 제약사에 임상 데이터를 판다.",
+ "role": "정밀의료 AI",
+ "info": "미국 시카고 · 2015년 설립",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "글로벌 빅파마",
+      "id": "bigpharma",
+      "item": "임상 데이터",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "루닛",
+      "id": "lunit",
+      "item": "의료 AI",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "뷰노",
+      "id": "vuno",
+      "item": "의료 AI",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 2
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "sec",
+   "title": "SEC EDGAR 공시·XBRL 재무 (자동 수집)",
+   "publisher": "미국 증권거래위원회",
+   "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=TEM"
+  },
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-tem"
+  }
+ ],
+ "business": [
+  "유전체 검사",
+  "데이터·AI 서비스"
+ ],
+ "quarters": {
+  "cur": "USD",
+  "rows": [
+   {
+    "p": "3Q25",
+    "rev": 334.2,
+    "op": -61.0,
+    "ni": -80.0,
+    "margin": -18.3
+   },
+   {
+    "p": "4Q25",
+    "rev": 367.2,
+    "op": -61.4,
+    "ni": -54.1,
+    "margin": -16.7
+   },
+   {
+    "p": "1Q26",
+    "rev": 348.1,
+    "op": -84.7,
+    "ni": -125.9,
+    "margin": -24.3
+   },
+   {
+    "p": "2Q26",
+    "rev": 382.5,
+    "op": -75.9,
+    "ni": 5.6,
+    "margin": -19.8
+   },
+   {
+    "p": "3Q26",
+    "rev": 411.5,
+    "op": -56.9,
+    "ni": -14.9,
+    "margin": -13.8
+   }
+  ],
+  "note": "연결 기준. 분기 이름은 기간이 끝난 달력 분기다.",
+  "src": [
+   "sec"
+  ]
+ },
+ "highlights": {
+  "title": "3Q26 한눈에",
+  "items": [
+   {
+    "label": "매출",
+    "value": "4.1억 달러",
+    "sub": "전분기 +7.6% · 전년 +23.1%"
+   },
+   {
+    "label": "영업이익",
+    "value": "−57백만 달러",
+    "sub": "이익률 -13.8%"
+   },
+   {
+    "label": "순이익",
+    "value": "−15백만 달러"
+   },
+   {
+    "label": "부채비율",
+    "value": "390%",
+    "sub": "부채 ÷ 자본"
+   }
+  ],
+  "caption": "2026.09.30 기준 SEC 공시 (연결).",
+  "src": [
+   "sec"
+  ]
+ },
+ "annual_margin": {
+  "rows": [
+   {
+    "y": "2022",
+    "m": -82.78
+   },
+   {
+    "y": "2023",
+    "m": -36.87
+   },
+   {
+    "y": "2024",
+    "m": -99.67
+   },
+   {
+    "y": "2025",
+    "m": -19.88
+   }
+  ],
+  "src": [
+   "sec"
+  ]
+ },
+ "finance": {
+  "tiles": [
+   {
+    "label": "자산총계",
+    "value": "24.5억 달러"
+   },
+   {
+    "label": "자본총계",
+    "value": "5.0억 달러"
+   },
+   {
+    "label": "부채비율",
+    "value": "390%",
+    "sub": "부채 ÷ 자본"
+   },
+   {
+    "label": "유동비율",
+    "value": "261%",
+    "sub": "유동자산 ÷ 유동부채"
+   },
+   {
+    "label": "현금및현금성자산",
+    "value": "5.9억 달러"
+   }
+  ],
+  "note": "2026.09.30 기준 SEC 공시 (연결).",
+  "src": [
+   "sec"
+  ],
+  "table": {
+   "head": [
+    "현금흐름",
+    "2025년 회계연도"
+   ],
+   "rows": [
+    [
+     "영업활동 현금흐름",
+     "−2.2억 달러"
+    ],
+    [
+     "유형자산 취득",
+     "21백만 달러"
+    ]
+   ]
+  }
+ },
+ "filings": {
+  "items": [
+   {
+    "date": "2026.11.02",
+    "title": "10-Q 분기보고서",
+    "url": "https://www.sec.gov/Archives/edgar/data/1717115/000119312526442624/tem-20260930.htm",
+    "key": true
+   },
+   {
+    "date": "2026.11.02",
+    "title": "8-K 수시공시: 실적 발표, 공정공시",
+    "url": "https://www.sec.gov/Archives/edgar/data/1717115/000119312526442619/tem-20261102.htm",
+    "key": true
+   },
+   {
+    "date": "2026.10.23",
+    "title": "8-K 수시공시: 기타 사건",
+    "url": "https://www.sec.gov/Archives/edgar/data/1717115/000119312526429533/d135568d8k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.08.31",
+    "title": "합병 증권신고서",
+    "url": "https://www.sec.gov/Archives/edgar/data/1717115/000119312526376895/d864810ds4.htm",
+    "key": false
+   }
+  ],
+  "note": "최근 90일 공시(임원 지분 신고처럼 매일 반복되는 공시는 뺌). '주요'는 실적·계약·배당·자사주·증자 같은 공시. 눌러서 원문을 본다."
+ },
+ "risks": [
+  {
+   "text": "최근 5개 분기 중 5개 분기(3Q25, 4Q25, 1Q26, 2Q26, 3Q26)에 영업손실을 냈다.",
+   "ev": "계산",
+   "src": "sec"
+  },
+  {
+   "text": "최근 5개 분기 중 4개 분기(3Q25, 4Q25, 1Q26, 3Q26)에 순손실을 냈다.",
+   "ev": "계산",
+   "src": "sec"
+  },
+  {
+   "text": "부채비율(부채 ÷ 자본)이 390%다.",
+   "ev": "계산",
+   "src": "sec"
+  }
+ ],
+ "risks_title": "숫자로 본 점검 항목",
+ "risks_lead": "공시 숫자에서 자동으로 계산한 사실이다. 좋고 나쁨을 판단하지 않는다.",
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": true,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T21:55:23+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
+ "_fin": {
+  "src": "sec",
+  "cur": "USD",
+  "fs_word": "연결",
+  "quarters": [
+   {
+    "p": "3Q25",
+    "rev": 334.2,
+    "op": -61.0,
+    "ni": -80.0,
+    "margin": -18.3
+   },
+   {
+    "p": "4Q25",
+    "rev": 367.2,
+    "op": -61.4,
+    "ni": -54.1,
+    "margin": -16.7
+   },
+   {
+    "p": "1Q26",
+    "rev": 348.1,
+    "op": -84.7,
+    "ni": -125.9,
+    "margin": -24.3
+   },
+   {
+    "p": "2Q26",
+    "rev": 382.5,
+    "op": -75.9,
+    "ni": 5.6,
+    "margin": -19.8
+   },
+   {
+    "p": "3Q26",
+    "rev": 411.5,
+    "op": -56.9,
+    "ni": -14.9,
+    "margin": -13.8
+   }
+  ],
+  "annual": [
+   {
+    "y": "2022",
+    "m": -82.78
+   },
+   {
+    "y": "2023",
+    "m": -36.87
+   },
+   {
+    "y": "2024",
+    "m": -99.67
+   },
+   {
+    "y": "2025",
+    "m": -19.88
+   }
+  ],
+  "filings": [
+   {
+    "date": "2026.11.02",
+    "title": "10-Q 분기보고서",
+    "url": "https://www.sec.gov/Archives/edgar/data/1717115/000119312526442624/tem-20260930.htm",
+    "key": true
+   },
+   {
+    "date": "2026.11.02",
+    "title": "8-K 수시공시: 실적 발표, 공정공시",
+    "url": "https://www.sec.gov/Archives/edgar/data/1717115/000119312526442619/tem-20261102.htm",
+    "key": true
+   },
+   {
+    "date": "2026.10.23",
+    "title": "8-K 수시공시: 기타 사건",
+    "url": "https://www.sec.gov/Archives/edgar/data/1717115/000119312526429533/d135568d8k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.08.31",
+    "title": "합병 증권신고서",
+    "url": "https://www.sec.gov/Archives/edgar/data/1717115/000119312526376895/d864810ds4.htm",
+    "key": false
+   }
+  ],
+  "bs": {
+   "assets": 2451.6,
+   "liab": 1951.2,
+   "equity": 500.4,
+   "cur_assets": 1136.9,
+   "cur_liab": 436.4,
+   "cash": 590.5
+  },
+  "period_name": "2026.09.30 기준 SEC 공시",
+  "cf": {
+   "cfo": -218.1,
+   "capex": 21.0,
+   "label": "2025년 회계연도"
+  },
+  "sec_name": "Tempus AI, Inc."
+ }
+}

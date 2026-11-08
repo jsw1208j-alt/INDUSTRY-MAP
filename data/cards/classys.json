@@ -95,6 +95,12 @@
  },
  "sources": [
   {
+   "id": "dart",
+   "title": "DART 정기보고서·공시 (자동 수집)",
+   "publisher": "금융감독원 DART",
+   "url": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%ED%81%B4%EB%9E%98%EC%8B%9C%EC%8A%A4"
+  },
+  {
    "id": "map",
    "title": "공급망 지도 · 관계와 근거 표시",
    "publisher": "이 사이트",
@@ -106,13 +112,480 @@
   "소모품: 카트리지·팁. 매출과 이익의 큰 축",
   "해외: 브라질·일본·유럽·동남아 등 60여 개국"
  ],
+ "quarters": {
+  "cur": "KRW",
+  "rows": [
+   {
+    "p": "2Q25",
+    "rev": 832.8,
+    "op": 430.1,
+    "ni": 264.7,
+    "margin": 51.6
+   },
+   {
+    "p": "3Q25",
+    "rev": 830.0,
+    "op": 376.2,
+    "ni": 331.1,
+    "margin": 45.3
+   },
+   {
+    "p": "4Q25",
+    "rev": 934.3,
+    "op": 511.9,
+    "ni": 426.7,
+    "margin": 54.8
+   },
+   {
+    "p": "1Q26",
+    "rev": 871.8,
+    "op": 372.0,
+    "ni": 331.6,
+    "margin": 42.7
+   },
+   {
+    "p": "2Q26",
+    "rev": 1055.2,
+    "op": 439.4,
+    "ni": 255.2,
+    "margin": 41.6
+   }
+  ],
+  "note": "연결 기준. 분기 값은 누적 값의 차이로 계산했다.",
+  "src": [
+   "dart"
+  ]
+ },
+ "highlights": {
+  "title": "2Q26 한눈에",
+  "items": [
+   {
+    "label": "매출",
+    "value": "1,055억",
+    "sub": "전분기 +21.0% · 전년 +26.7%"
+   },
+   {
+    "label": "영업이익",
+    "value": "439억",
+    "sub": "이익률 41.6%"
+   },
+   {
+    "label": "순이익",
+    "value": "255억"
+   },
+   {
+    "label": "부채비율",
+    "value": "40%",
+    "sub": "부채 ÷ 자본"
+   }
+  ],
+  "caption": "2026년 반기보고서 (연결).",
+  "src": [
+   "dart"
+  ]
+ },
+ "callout": {
+  "title": "영업이익과 순이익이 다르게 움직였다",
+  "text": "2Q26 영업이익은 전분기보다 +18.1%, 순이익은 −23.0% 바뀌었다.",
+  "note": "차이는 금융손익·지분법손익·법인세 같은 영업 밖 항목에서 생긴다. 원문 손익계산서에서 확인한다."
+ },
+ "annual_margin": {
+  "rows": [
+   {
+    "y": "2017",
+    "m": 30.98
+   },
+   {
+    "y": "2018",
+    "m": 36.81
+   },
+   {
+    "y": "2019",
+    "m": 51.41
+   },
+   {
+    "y": "2020",
+    "m": 53.11
+   },
+   {
+    "y": "2021",
+    "m": 51.41
+   },
+   {
+    "y": "2022",
+    "m": 48.57
+   },
+   {
+    "y": "2023",
+    "m": 49.76
+   },
+   {
+    "y": "2024",
+    "m": 50.4
+   },
+   {
+    "y": "2025",
+    "m": 50.65
+   }
+  ],
+  "src": [
+   "dart"
+  ]
+ },
+ "finance": {
+  "tiles": [
+   {
+    "label": "자산총계",
+    "value": "7,747억"
+   },
+   {
+    "label": "자본총계",
+    "value": "5,551억"
+   },
+   {
+    "label": "부채비율",
+    "value": "40%",
+    "sub": "부채 ÷ 자본"
+   },
+   {
+    "label": "유동비율",
+    "value": "160%",
+    "sub": "유동자산 ÷ 유동부채"
+   },
+   {
+    "label": "현금및현금성자산",
+    "value": "787억"
+   }
+  ],
+  "note": "2026년 반기보고서 (연결).",
+  "src": [
+   "dart"
+  ],
+  "table": {
+   "head": [
+    "현금흐름",
+    "2026년 반기보고서 (연초부터 누적)"
+   ],
+   "rows": [
+    [
+     "영업활동 현금흐름",
+     "155억"
+    ]
+   ]
+  }
+ },
+ "stock": {
+  "rows": [
+   [
+    "발행주식 수 (2026.06.30)",
+    "보통 65,235,659"
+   ],
+   [
+    "자기주식 (2026.06.30)",
+    "보통 15,964주"
+   ]
+  ],
+  "src": [
+   "dart"
+  ]
+ },
+ "filings": {
+  "items": [
+   {
+    "date": "2026.11.05",
+    "title": "기업설명회(IR)개최",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261105900645",
+    "key": false
+   },
+   {
+    "date": "2026.10.06",
+    "title": "기업설명회(IR)개최",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261006900180",
+    "key": false
+   },
+   {
+    "date": "2026.09.28",
+    "title": "기업설명회(IR)개최",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260928900900",
+    "key": false
+   },
+   {
+    "date": "2026.09.15",
+    "title": "기업설명회(IR)개최",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260915900686",
+    "key": false
+   },
+   {
+    "date": "2026.09.09",
+    "title": "기업설명회(IR)개최",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260909900692",
+    "key": false
+   },
+   {
+    "date": "2026.09.03",
+    "title": "주식등의대량보유상황보고서(약식)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260903000007",
+    "key": false
+   },
+   {
+    "date": "2026.09.01",
+    "title": "기업설명회(IR)개최",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260901900346",
+    "key": false
+   },
+   {
+    "date": "2026.08.26",
+    "title": "기업설명회(IR)개최",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260826900698",
+    "key": false
+   },
+   {
+    "date": "2026.08.19",
+    "title": "기업설명회(IR)개최",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260819900650",
+    "key": false
+   },
+   {
+    "date": "2026.08.14",
+    "title": "반기보고서 (2026.06)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260814004072",
+    "key": false
+   },
+   {
+    "date": "2026.08.14",
+    "title": "기업설명회(IR)개최",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260814902552",
+    "key": false
+   },
+   {
+    "date": "2026.08.12",
+    "title": "불성실공시법인미지정 (공시불이행)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260812900805",
+    "key": false
+   }
+  ],
+  "note": "최근 90일 공시. '주요'는 실적·계약·배당·자사주·증자 같은 공시. 눌러서 원문을 본다."
+ },
+ "risks": [
+  {
+   "text": "연간 영업이익률은 2017~2025년 사이 가장 낮은 해 31.0%(2017), 가장 높은 해 53.1%(2020)였다.",
+   "ev": "계산",
+   "src": "dart"
+  }
+ ],
+ "risks_title": "숫자로 본 점검 항목",
+ "risks_lead": "공시 숫자에서 자동으로 계산한 사실이다. 좋고 나쁨을 판단하지 않는다.",
+ "calendar": [
+  {
+   "date": "2026.11.14",
+   "text": "2026년 3분기보고서 제출 기한",
+   "status": "법정 기한 · 12월 결산 기준"
+  }
+ ],
+ "calendar_src": [
+  "dart"
+ ],
  "as_of": "2026-11-08",
  "generated": {
-  "auto": false,
+  "auto": true,
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-08T17:27:27+09:00"
+  "built_at": "2026-11-08T18:30:42+09:00"
  },
- "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
+ "_fin": {
+  "src": "dart",
+  "cur": "KRW",
+  "fs_word": "연결",
+  "period_name": "2026년 반기보고서",
+  "quarters": [
+   {
+    "p": "2Q25",
+    "rev": 832.8,
+    "op": 430.1,
+    "ni": 264.7,
+    "margin": 51.6
+   },
+   {
+    "p": "3Q25",
+    "rev": 830.0,
+    "op": 376.2,
+    "ni": 331.1,
+    "margin": 45.3
+   },
+   {
+    "p": "4Q25",
+    "rev": 934.3,
+    "op": 511.9,
+    "ni": 426.7,
+    "margin": 54.8
+   },
+   {
+    "p": "1Q26",
+    "rev": 871.8,
+    "op": 372.0,
+    "ni": 331.6,
+    "margin": 42.7
+   },
+   {
+    "p": "2Q26",
+    "rev": 1055.2,
+    "op": 439.4,
+    "ni": 255.2,
+    "margin": 41.6
+   }
+  ],
+  "annual": [
+   {
+    "y": "2017",
+    "m": 30.98
+   },
+   {
+    "y": "2018",
+    "m": 36.81
+   },
+   {
+    "y": "2019",
+    "m": 51.41
+   },
+   {
+    "y": "2020",
+    "m": 53.11
+   },
+   {
+    "y": "2021",
+    "m": 51.41
+   },
+   {
+    "y": "2022",
+    "m": 48.57
+   },
+   {
+    "y": "2023",
+    "m": 49.76
+   },
+   {
+    "y": "2024",
+    "m": 50.4
+   },
+   {
+    "y": "2025",
+    "m": 50.65
+   }
+  ],
+  "bs": {
+   "assets": 7747.4,
+   "liab": 2196.5,
+   "equity": 5551.0,
+   "cur_assets": 3177.2,
+   "cur_liab": 1989.0,
+   "cash": 787.0
+  },
+  "cf": {
+   "cfo": 154.7,
+   "capex": null,
+   "label": "2026년 반기보고서 (연초부터 누적)"
+  },
+  "filings": [
+   {
+    "date": "2026.11.05",
+    "title": "기업설명회(IR)개최",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261105900645",
+    "key": false
+   },
+   {
+    "date": "2026.10.06",
+    "title": "기업설명회(IR)개최",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261006900180",
+    "key": false
+   },
+   {
+    "date": "2026.09.28",
+    "title": "기업설명회(IR)개최",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260928900900",
+    "key": false
+   },
+   {
+    "date": "2026.09.15",
+    "title": "기업설명회(IR)개최",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260915900686",
+    "key": false
+   },
+   {
+    "date": "2026.09.09",
+    "title": "기업설명회(IR)개최",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260909900692",
+    "key": false
+   },
+   {
+    "date": "2026.09.03",
+    "title": "주식등의대량보유상황보고서(약식)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260903000007",
+    "key": false
+   },
+   {
+    "date": "2026.09.01",
+    "title": "기업설명회(IR)개최",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260901900346",
+    "key": false
+   },
+   {
+    "date": "2026.08.26",
+    "title": "기업설명회(IR)개최",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260826900698",
+    "key": false
+   },
+   {
+    "date": "2026.08.19",
+    "title": "기업설명회(IR)개최",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260819900650",
+    "key": false
+   },
+   {
+    "date": "2026.08.14",
+    "title": "반기보고서 (2026.06)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260814004072",
+    "key": false
+   },
+   {
+    "date": "2026.08.14",
+    "title": "기업설명회(IR)개최",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260814902552",
+    "key": false
+   },
+   {
+    "date": "2026.08.12",
+    "title": "불성실공시법인미지정 (공시불이행)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260812900805",
+    "key": false
+   }
+  ],
+  "calendar": [
+   {
+    "date": "2026.11.14",
+    "text": "2026년 3분기보고서 제출 기한",
+    "status": "법정 기한 · 12월 결산 기준"
+   }
+  ],
+  "div": {
+   "years": [
+    2025,
+    2024,
+    2023
+   ],
+   "unit": "원",
+   "rows": {}
+  },
+  "stock_rows": [
+   [
+    "발행주식 수 (2026.06.30)",
+    "보통 65,235,659"
+   ],
+   [
+    "자기주식 (2026.06.30)",
+    "보통 15,964주"
+   ]
+  ]
+ }
 }

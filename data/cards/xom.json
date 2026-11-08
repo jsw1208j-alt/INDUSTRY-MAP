@@ -60,6 +60,12 @@
  },
  "sources": [
   {
+   "id": "sec",
+   "title": "SEC EDGAR 공시·XBRL 재무 (자동 수집)",
+   "publisher": "미국 증권거래위원회",
+   "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=XOM"
+  },
+  {
    "id": "map",
    "title": "공급망 지도 · 관계와 근거 표시",
    "publisher": "이 사이트",
@@ -73,13 +79,216 @@
   "저탄소: 탄소 포집·수소",
   "LNG: 카타르·파푸아뉴기니·미국"
  ],
+ "quarters": {
+  "cur": "USD",
+  "rows": [
+   {
+    "p": "2Q25",
+    "rev": 81506.0,
+    "ni": 7082.0
+   },
+   {
+    "p": "3Q25",
+    "rev": 85294.0,
+    "ni": 7548.0
+   },
+   {
+    "p": "2Q26",
+    "rev": 116017.0,
+    "ni": 14525.0
+   },
+   {
+    "p": "3Q26",
+    "rev": 113164.0,
+    "ni": 15413.0
+   }
+  ],
+  "note": "연결 기준. 분기 이름은 기간이 끝난 달력 분기다.",
+  "src": [
+   "sec"
+  ]
+ },
+ "highlights": {
+  "title": "3Q26 한눈에",
+  "items": [
+   {
+    "label": "매출",
+    "value": "1,132억 달러",
+    "sub": "전분기 −2.5% · 전년 +32.7%"
+   },
+   {
+    "label": "순이익",
+    "value": "154.1억 달러"
+   },
+   {
+    "label": "부채비율",
+    "value": "75%",
+    "sub": "부채 ÷ 자본"
+   }
+  ],
+  "caption": "2026.09.30 기준 SEC 공시 (연결).",
+  "src": [
+   "sec"
+  ]
+ },
+ "finance": {
+  "tiles": [
+   {
+    "label": "자산총계",
+    "value": "4,709억 달러"
+   },
+   {
+    "label": "자본총계",
+    "value": "2,658억 달러"
+   },
+   {
+    "label": "부채비율",
+    "value": "75%",
+    "sub": "부채 ÷ 자본"
+   },
+   {
+    "label": "유동비율",
+    "value": "119%",
+    "sub": "유동자산 ÷ 유동부채"
+   },
+   {
+    "label": "현금및현금성자산",
+    "value": "121.5억 달러"
+   }
+  ],
+  "note": "2026.09.30 기준 SEC 공시 (연결).",
+  "src": [
+   "sec"
+  ]
+ },
+ "stock": {
+  "rows": [
+   [
+    "발행주식 수 (2026.09.30)",
+    "4,079,222,444주"
+   ]
+  ],
+  "src": [
+   "sec"
+  ]
+ },
+ "filings": {
+  "items": [
+   {
+    "date": "2026.11.02",
+    "title": "10-Q 분기보고서",
+    "url": "https://www.sec.gov/Archives/edgar/data/2115436/000211543626000020/xom-20260930.htm",
+    "key": true
+   },
+   {
+    "date": "2026.10.30",
+    "title": "8-K 수시공시: 실적 발표, 공정공시",
+    "url": "https://www.sec.gov/Archives/edgar/data/2115436/000211543626000018/xom-20261030.htm",
+    "key": true
+   },
+   {
+    "date": "2026.10.16",
+    "title": "8-K 수시공시: 공정공시",
+    "url": "https://www.sec.gov/Archives/edgar/data/2115436/000211543626000013/xom-20261016.htm",
+    "key": false
+   },
+   {
+    "date": "2026.09.25",
+    "title": "8-K 수시공시: 기타 사건",
+    "url": "https://www.sec.gov/Archives/edgar/data/2115436/000119312526402986/d15072d8k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.08.28",
+    "title": "8-K 수시공시: 기타 사건",
+    "url": "https://www.sec.gov/Archives/edgar/data/2115436/000119312526373026/d82162d8k.htm",
+    "key": false
+   }
+  ],
+  "note": "최근 90일 공시. '주요'는 실적·계약·배당·자사주·증자 같은 공시. 눌러서 원문을 본다."
+ },
  "as_of": "2026-11-08",
  "generated": {
-  "auto": false,
+  "auto": true,
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-08T17:27:27+09:00"
+  "built_at": "2026-11-08T18:30:41+09:00"
  },
- "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
+ "_fin": {
+  "src": "sec",
+  "cur": "USD",
+  "fs_word": "연결",
+  "quarters": [
+   {
+    "p": "2Q25",
+    "rev": 81506.0,
+    "ni": 7082.0
+   },
+   {
+    "p": "3Q25",
+    "rev": 85294.0,
+    "ni": 7548.0
+   },
+   {
+    "p": "2Q26",
+    "rev": 116017.0,
+    "ni": 14525.0
+   },
+   {
+    "p": "3Q26",
+    "rev": 113164.0,
+    "ni": 15413.0
+   }
+  ],
+  "annual": [],
+  "filings": [
+   {
+    "date": "2026.11.02",
+    "title": "10-Q 분기보고서",
+    "url": "https://www.sec.gov/Archives/edgar/data/2115436/000211543626000020/xom-20260930.htm",
+    "key": true
+   },
+   {
+    "date": "2026.10.30",
+    "title": "8-K 수시공시: 실적 발표, 공정공시",
+    "url": "https://www.sec.gov/Archives/edgar/data/2115436/000211543626000018/xom-20261030.htm",
+    "key": true
+   },
+   {
+    "date": "2026.10.16",
+    "title": "8-K 수시공시: 공정공시",
+    "url": "https://www.sec.gov/Archives/edgar/data/2115436/000211543626000013/xom-20261016.htm",
+    "key": false
+   },
+   {
+    "date": "2026.09.25",
+    "title": "8-K 수시공시: 기타 사건",
+    "url": "https://www.sec.gov/Archives/edgar/data/2115436/000119312526402986/d15072d8k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.08.28",
+    "title": "8-K 수시공시: 기타 사건",
+    "url": "https://www.sec.gov/Archives/edgar/data/2115436/000119312526373026/d82162d8k.htm",
+    "key": false
+   }
+  ],
+  "bs": {
+   "assets": 470917.0,
+   "liab": 198397.0,
+   "equity": 265789.0,
+   "cur_assets": 107625.0,
+   "cur_liab": 90209.0,
+   "cash": 12153.0
+  },
+  "period_name": "2026.09.30 기준 SEC 공시",
+  "stock_rows": [
+   [
+    "발행주식 수 (2026.09.30)",
+    "4,079,222,444주"
+   ]
+  ]
+ }
 }

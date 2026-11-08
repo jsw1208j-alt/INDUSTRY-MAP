@@ -108,6 +108,12 @@
  },
  "sources": [
   {
+   "id": "sec",
+   "title": "SEC EDGAR 공시·XBRL 재무 (자동 수집)",
+   "publisher": "미국 증권거래위원회",
+   "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=SNY"
+  },
+  {
    "id": "map",
    "title": "공급망 지도 · 관계와 근거 표시",
    "publisher": "이 사이트",
@@ -119,13 +125,148 @@
   "백신: 독감·폐렴구균 공동 개발",
   "소비자 헬스: 오펠라 분리 매각"
  ],
+ "finance": {
+  "tiles": [
+   {
+    "label": "자산총계",
+    "value": "126,805백만 EUR"
+   },
+   {
+    "label": "자본총계",
+    "value": "71,710백만 EUR"
+   },
+   {
+    "label": "부채비율",
+    "value": "77%",
+    "sub": "부채 ÷ 자본"
+   },
+   {
+    "label": "유동비율",
+    "value": "109%",
+    "sub": "유동자산 ÷ 유동부채"
+   },
+   {
+    "label": "현금및현금성자산",
+    "value": "7,657백만 EUR"
+   }
+  ],
+  "note": "2025.12.31 기준 SEC 공시 (연결).",
+  "src": [
+   "sec"
+  ],
+  "table": {
+   "head": [
+    "현금흐름",
+    "2025년 회계연도"
+   ],
+   "rows": [
+    [
+     "영업활동 현금흐름",
+     "10,750백만 EUR"
+    ]
+   ]
+  }
+ },
+ "stock": {
+  "rows": [
+   [
+    "발행주식 수 (2025.12.31)",
+    "1,219,427,096주"
+   ]
+  ],
+  "src": [
+   "sec"
+  ]
+ },
+ "filings": {
+  "items": [
+   {
+    "date": "2026.10.30",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1121404/000112140426000009/a6kcoverpagepressreleaseq3.htm",
+    "key": false
+   },
+   {
+    "date": "2026.10.26",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1121404/000119312526431012/d104191d6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.10.01",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1121404/000119312526410232/d143371d6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.09.17",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1121404/000119312526393653/d517247d6k.htm",
+    "key": false
+   }
+  ],
+  "note": "최근 90일 공시. '주요'는 실적·계약·배당·자사주·증자 같은 공시. 눌러서 원문을 본다."
+ },
  "as_of": "2026-11-08",
  "generated": {
-  "auto": false,
+  "auto": true,
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-08T17:27:27+09:00"
+  "built_at": "2026-11-08T18:30:42+09:00"
  },
- "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
+ "_fin": {
+  "src": "sec",
+  "cur": "EUR",
+  "fs_word": "연결",
+  "quarters": [],
+  "annual": [],
+  "filings": [
+   {
+    "date": "2026.10.30",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1121404/000112140426000009/a6kcoverpagepressreleaseq3.htm",
+    "key": false
+   },
+   {
+    "date": "2026.10.26",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1121404/000119312526431012/d104191d6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.10.01",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1121404/000119312526410232/d143371d6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.09.17",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1121404/000119312526393653/d517247d6k.htm",
+    "key": false
+   }
+  ],
+  "bs": {
+   "assets": 126805.0,
+   "liab": 55095.0,
+   "equity": 71710.0,
+   "cur_assets": 30952.0,
+   "cur_liab": 28345.0,
+   "cash": 7657.0
+  },
+  "period_name": "2025.12.31 기준 SEC 공시",
+  "cf": {
+   "cfo": 10750.0,
+   "capex": null,
+   "label": "2025년 회계연도"
+  },
+  "stock_rows": [
+   [
+    "발행주식 수 (2025.12.31)",
+    "1,219,427,096주"
+   ]
+  ]
+ }
 }

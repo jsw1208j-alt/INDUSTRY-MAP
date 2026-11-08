@@ -74,6 +74,12 @@
  },
  "sources": [
   {
+   "id": "sec",
+   "title": "SEC EDGAR 공시·XBRL 재무 (자동 수집)",
+   "publisher": "미국 증권거래위원회",
+   "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=GS"
+  },
+  {
    "id": "map",
    "title": "공급망 지도 · 관계와 근거 표시",
    "publisher": "이 사이트",
@@ -85,13 +91,184 @@
   "자산·자산관리: 사모·대체투자, 고액자산가",
   "플랫폼: 소비자 금융 축소(애플카드 정리)"
  ],
+ "finance": {
+  "tiles": [
+   {
+    "label": "자산총계",
+    "value": "21,804억 달러"
+   },
+   {
+    "label": "자본총계",
+    "value": "1,249억 달러"
+   },
+   {
+    "label": "부채비율",
+    "value": "1645%",
+    "sub": "부채 ÷ 자본"
+   },
+   {
+    "label": "현금및현금성자산",
+    "value": "1,768억 달러"
+   }
+  ],
+  "note": "2026.09.30 기준 SEC 공시 (연결).",
+  "src": [
+   "sec"
+  ],
+  "table": {
+   "head": [
+    "현금흐름",
+    "2025년 회계연도"
+   ],
+   "rows": [
+    [
+     "영업활동 현금흐름",
+     "−451.5억 달러"
+    ],
+    [
+     "유형자산 취득",
+     "20.6억 달러"
+    ]
+   ]
+  }
+ },
+ "returns": {
+  "dividends": {
+   "head": [
+    "연도",
+    "보통주 주당 배당"
+   ],
+   "rows": [
+    [
+     "2025",
+     "14.00달러"
+    ],
+    [
+     "2024",
+     "11.50달러"
+    ],
+    [
+     "2023",
+     "10.50달러"
+    ]
+   ]
+  },
+  "src": [
+   "sec"
+  ]
+ },
+ "stock": {
+  "rows": [
+   [
+    "발행주식 수 (2026.10.16)",
+    "288,434,583주"
+   ]
+  ],
+  "src": [
+   "sec"
+  ]
+ },
+ "filings": {
+  "items": [
+   {
+    "date": "2026.11.02",
+    "title": "10-Q 분기보고서",
+    "url": "https://www.sec.gov/Archives/edgar/data/886982/000088698226000532/gs-20260930.htm",
+    "key": true
+   },
+   {
+    "date": "2026.10.13",
+    "title": "8-K 수시공시: 실적 발표, 공정공시",
+    "url": "https://www.sec.gov/Archives/edgar/data/886982/000088698226000529/gs-20261013.htm",
+    "key": true
+   },
+   {
+    "date": "2026.08.11",
+    "title": "8-K 수시공시: 정관 변경",
+    "url": "https://www.sec.gov/Archives/edgar/data/886982/000119312526344912/d179572d8k.htm",
+    "key": false
+   }
+  ],
+  "note": "최근 90일 공시. '주요'는 실적·계약·배당·자사주·증자 같은 공시. 눌러서 원문을 본다."
+ },
+ "risks": [
+  {
+   "text": "부채비율(부채 ÷ 자본)이 1645%다.",
+   "ev": "계산",
+   "src": "sec"
+  }
+ ],
+ "risks_title": "숫자로 본 점검 항목",
+ "risks_lead": "공시 숫자에서 자동으로 계산한 사실이다. 좋고 나쁨을 판단하지 않는다.",
  "as_of": "2026-11-08",
  "generated": {
-  "auto": false,
+  "auto": true,
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-08T17:27:27+09:00"
+  "built_at": "2026-11-08T18:30:41+09:00"
  },
- "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
+ "_fin": {
+  "src": "sec",
+  "cur": "USD",
+  "fs_word": "연결",
+  "quarters": [],
+  "annual": [],
+  "filings": [
+   {
+    "date": "2026.11.02",
+    "title": "10-Q 분기보고서",
+    "url": "https://www.sec.gov/Archives/edgar/data/886982/000088698226000532/gs-20260930.htm",
+    "key": true
+   },
+   {
+    "date": "2026.10.13",
+    "title": "8-K 수시공시: 실적 발표, 공정공시",
+    "url": "https://www.sec.gov/Archives/edgar/data/886982/000088698226000529/gs-20261013.htm",
+    "key": true
+   },
+   {
+    "date": "2026.08.11",
+    "title": "8-K 수시공시: 정관 변경",
+    "url": "https://www.sec.gov/Archives/edgar/data/886982/000119312526344912/d179572d8k.htm",
+    "key": false
+   }
+  ],
+  "bs": {
+   "assets": 2180426.0,
+   "liab": 2055497.0,
+   "equity": 124929.0,
+   "cur_assets": null,
+   "cur_liab": null,
+   "cash": 176767.0
+  },
+  "period_name": "2026.09.30 기준 SEC 공시",
+  "cf": {
+   "cfo": -45154.0,
+   "capex": 2064.0,
+   "label": "2025년 회계연도"
+  },
+  "div": {
+   "years": [
+    2025,
+    2024,
+    2023
+   ],
+   "unit": "달러",
+   "rows": {
+    "보통주": [
+     14,
+     11.5,
+     10.5
+    ]
+   }
+  },
+  "stock_rows": [
+   [
+    "발행주식 수 (2026.10.16)",
+    "288,434,583주"
+   ]
+  ]
+ }
 }

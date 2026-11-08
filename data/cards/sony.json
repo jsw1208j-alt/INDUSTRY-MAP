@@ -115,6 +115,12 @@
  },
  "sources": [
   {
+   "id": "sec",
+   "title": "SEC EDGAR 공시·XBRL 재무 (자동 수집)",
+   "publisher": "미국 증권거래위원회",
+   "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=SONY"
+  },
+  {
    "id": "map",
    "title": "공급망 지도 · 관계와 근거 표시",
    "publisher": "이 사이트",
@@ -127,13 +133,391 @@
   "영화: 소니 픽처스",
   "이미징·센싱: 이미지센서(애플 공급)"
  ],
+ "annual_margin": {
+  "rows": [
+   {
+    "y": "2016",
+    "m": 3.63
+   },
+   {
+    "y": "2017",
+    "m": 3.8
+   },
+   {
+    "y": "2018",
+    "m": 8.6
+   },
+   {
+    "y": "2019",
+    "m": 10.32
+   },
+   {
+    "y": "2020",
+    "m": 10.24
+   },
+   {
+    "y": "2021",
+    "m": 10.8
+   },
+   {
+    "y": "2022",
+    "m": 12.12
+   },
+   {
+    "y": "2023",
+    "m": 11.87
+   },
+   {
+    "y": "2024",
+    "m": 9.28
+   },
+   {
+    "y": "2025",
+    "m": 10.86
+   }
+  ],
+  "src": [
+   "sec"
+  ]
+ },
+ "finance": {
+  "tiles": [
+   {
+    "label": "자산총계",
+    "value": "35,293,173백만 JPY"
+   },
+   {
+    "label": "자본총계",
+    "value": "8,510,151백만 JPY"
+   },
+   {
+    "label": "부채비율",
+    "value": "315%",
+    "sub": "부채 ÷ 자본"
+   },
+   {
+    "label": "유동비율",
+    "value": "70%",
+    "sub": "유동자산 ÷ 유동부채"
+   },
+   {
+    "label": "현금및현금성자산",
+    "value": "2,980,956백만 JPY"
+   }
+  ],
+  "note": "2025.03.31 기준 SEC 공시 (연결).",
+  "src": [
+   "sec"
+  ],
+  "table": {
+   "head": [
+    "현금흐름",
+    "2025년 회계연도"
+   ],
+   "rows": [
+    [
+     "영업활동 현금흐름",
+     "2,321,675백만 JPY"
+    ]
+   ]
+  }
+ },
+ "returns": {
+  "dividends": {
+   "head": [
+    "연도",
+    "보통주 주당 배당"
+   ],
+   "rows": [
+    [
+     "2021",
+     "55.00달러"
+    ],
+    [
+     "2020",
+     "45.00달러"
+    ],
+    [
+     "2019",
+     "35.00달러"
+    ]
+   ]
+  },
+  "src": [
+   "sec"
+  ]
+ },
+ "stock": {
+  "rows": [
+   [
+    "발행주식 수 (2019.03.31)",
+    "1,250,746,867주"
+   ]
+  ],
+  "src": [
+   "sec"
+  ]
+ },
+ "filings": {
+  "items": [
+   {
+    "date": "2026.11.05",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/313838/000110465926123129/tm2628525d6_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.11.05",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/313838/000110465926122964/tm2628525d5_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.11.05",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/313838/000110465926122935/tm2628525d4_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.10.30",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/313838/000110465926120456/tm2628525d1_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.10.30",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/313838/000110465926120454/tm2628525d3_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.10.30",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/313838/000110465926120452/tm2628525d2_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.10.14",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/313838/000110465926115761/tm2627356d1_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.10.05",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/313838/000110465926113566/tm2626783d1_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.09.14",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/313838/000110465926107340/tm2625084d1_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.09.03",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/313838/000110465926104960/tm2624661d1_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.08.12",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/313838/000110465926094573/tm2622562d1_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.08.11",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/313838/000110465926093634/tm2622696d1_6k.htm",
+    "key": false
+   }
+  ],
+  "note": "최근 90일 공시. '주요'는 실적·계약·배당·자사주·증자 같은 공시. 눌러서 원문을 본다."
+ },
+ "risks": [
+  {
+   "text": "연간 영업이익률은 2016~2025년 사이 가장 낮은 해 3.6%(2016), 가장 높은 해 12.1%(2022)였다.",
+   "ev": "계산",
+   "src": "sec"
+  },
+  {
+   "text": "부채비율(부채 ÷ 자본)이 315%다.",
+   "ev": "계산",
+   "src": "sec"
+  },
+  {
+   "text": "유동비율이 70%로, 1년 안에 갚을 부채가 1년 안에 현금화할 자산보다 많다.",
+   "ev": "계산",
+   "src": "sec"
+  }
+ ],
+ "risks_title": "숫자로 본 점검 항목",
+ "risks_lead": "공시 숫자에서 자동으로 계산한 사실이다. 좋고 나쁨을 판단하지 않는다.",
  "as_of": "2026-11-08",
  "generated": {
-  "auto": false,
+  "auto": true,
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-08T17:27:27+09:00"
+  "built_at": "2026-11-08T18:30:42+09:00"
  },
- "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
+ "_fin": {
+  "src": "sec",
+  "cur": "JPY",
+  "fs_word": "연결",
+  "quarters": [],
+  "annual": [
+   {
+    "y": "2016",
+    "m": 3.63
+   },
+   {
+    "y": "2017",
+    "m": 3.8
+   },
+   {
+    "y": "2018",
+    "m": 8.6
+   },
+   {
+    "y": "2019",
+    "m": 10.32
+   },
+   {
+    "y": "2020",
+    "m": 10.24
+   },
+   {
+    "y": "2021",
+    "m": 10.8
+   },
+   {
+    "y": "2022",
+    "m": 12.12
+   },
+   {
+    "y": "2023",
+    "m": 11.87
+   },
+   {
+    "y": "2024",
+    "m": 9.28
+   },
+   {
+    "y": "2025",
+    "m": 10.86
+   }
+  ],
+  "filings": [
+   {
+    "date": "2026.11.05",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/313838/000110465926123129/tm2628525d6_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.11.05",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/313838/000110465926122964/tm2628525d5_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.11.05",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/313838/000110465926122935/tm2628525d4_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.10.30",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/313838/000110465926120456/tm2628525d1_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.10.30",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/313838/000110465926120454/tm2628525d3_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.10.30",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/313838/000110465926120452/tm2628525d2_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.10.14",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/313838/000110465926115761/tm2627356d1_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.10.05",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/313838/000110465926113566/tm2626783d1_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.09.14",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/313838/000110465926107340/tm2625084d1_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.09.03",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/313838/000110465926104960/tm2624661d1_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.08.12",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/313838/000110465926094573/tm2622562d1_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.08.11",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/313838/000110465926093634/tm2622696d1_6k.htm",
+    "key": false
+   }
+  ],
+  "bs": {
+   "assets": 35293173.0,
+   "liab": 26783022.0,
+   "equity": 8510151.0,
+   "cur_assets": 7454988.0,
+   "cur_liab": 10688788.0,
+   "cash": 2980956.0
+  },
+  "period_name": "2025.03.31 기준 SEC 공시",
+  "cf": {
+   "cfo": 2321675.0,
+   "capex": null,
+   "label": "2025년 회계연도"
+  },
+  "div": {
+   "years": [
+    2021,
+    2020,
+    2019
+   ],
+   "unit": "달러",
+   "rows": {
+    "보통주": [
+     55,
+     45,
+     35
+    ]
+   }
+  },
+  "stock_rows": [
+   [
+    "발행주식 수 (2019.03.31)",
+    "1,250,746,867주"
+   ]
+  ]
+ }
 }

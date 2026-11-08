@@ -81,6 +81,12 @@
  },
  "sources": [
   {
+   "id": "dart",
+   "title": "DART 정기보고서·공시 (자동 수집)",
+   "publisher": "금융감독원 DART",
+   "url": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%82%BC%EC%84%B1%ED%99%94%EC%9E%AC"
+  },
+  {
    "id": "map",
    "title": "공급망 지도 · 관계와 근거 표시",
    "publisher": "이 사이트",
@@ -93,13 +99,401 @@
   "일반보험: 기업 재산·배상",
   "해외: 캐노피우스(로이즈) 지분"
  ],
+ "quarters": {
+  "cur": "KRW",
+  "rows": [
+   {
+    "p": "2Q25",
+    "op": 8114.6,
+    "ni": 6383.8
+   },
+   {
+    "p": "3Q25",
+    "op": 6640.6,
+    "ni": 5385.0
+   },
+   {
+    "p": "4Q25",
+    "op": 3912.6,
+    "ni": 2343.8
+   },
+   {
+    "p": "1Q26",
+    "op": 8611.3,
+    "ni": 6352.2
+   },
+   {
+    "p": "2Q26",
+    "op": 8853.3,
+    "ni": 7387.3
+   }
+  ],
+  "note": "연결 기준. 분기 값은 누적 값의 차이로 계산했다.",
+  "src": [
+   "dart"
+  ]
+ },
+ "highlights": {
+  "title": "2Q26 한눈에",
+  "items": [
+   {
+    "label": "영업이익",
+    "value": "8,853억",
+    "sub": ""
+   },
+   {
+    "label": "순이익",
+    "value": "7,387억"
+   },
+   {
+    "label": "부채비율",
+    "value": "219%",
+    "sub": "부채 ÷ 자본"
+   }
+  ],
+  "caption": "2026년 반기보고서 (연결).",
+  "src": [
+   "dart"
+  ]
+ },
+ "finance": {
+  "tiles": [
+   {
+    "label": "자산총계",
+    "value": "115.5조"
+   },
+   {
+    "label": "자본총계",
+    "value": "36.2조"
+   },
+   {
+    "label": "부채비율",
+    "value": "219%",
+    "sub": "부채 ÷ 자본"
+   }
+  ],
+  "note": "2026년 반기보고서 (연결).",
+  "src": [
+   "dart"
+  ],
+  "table": {
+   "head": [
+    "현금흐름",
+    "2026년 반기보고서 (연초부터 누적)"
+   ],
+   "rows": [
+    [
+     "영업활동 현금흐름",
+     "2.5조"
+    ]
+   ]
+  }
+ },
+ "returns": {
+  "dividends": {
+   "head": [
+    "연도",
+    "보통주 주당 배당",
+    "우선주 주당 배당"
+   ],
+   "rows": [
+    [
+     "2025",
+     "19,500원",
+     "19,505원"
+    ],
+    [
+     "2024",
+     "19,000원",
+     "19,005원"
+    ],
+    [
+     "2023",
+     "16,000원",
+     "16,005원"
+    ]
+   ]
+  },
+  "src": [
+   "dart"
+  ]
+ },
+ "stock": {
+  "rows": [
+   [
+    "발행주식 수 (2026.06.30)",
+    "보통 44,647,473 · 우선 3,007,020"
+   ],
+   [
+    "자기주식 (2026.06.30)",
+    "보통 4,819,177주 · 우선 325,800주"
+   ]
+  ],
+  "src": [
+   "dart"
+  ]
+ },
+ "filings": {
+  "items": [
+   {
+    "date": "2026.10.30",
+    "title": "기업설명회(IR)개최(안내공시)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261030801167",
+    "key": false
+   },
+   {
+    "date": "2026.10.30",
+    "title": "특수관계인에대한증여",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261030000511",
+    "key": false
+   },
+   {
+    "date": "2026.10.30",
+    "title": "특수관계인과의수익증권거래",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261030000393",
+    "key": false
+   },
+   {
+    "date": "2026.10.16",
+    "title": "계열금융회사의약관에의한금융거래-[유가증권-수익증권]",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261016000422",
+    "key": false
+   },
+   {
+    "date": "2026.10.16",
+    "title": "계열금융회사의약관에의한금융거래-[유가증권-채권]",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261016000405",
+    "key": false
+   },
+   {
+    "date": "2026.10.16",
+    "title": "계열금융회사의약관에의한금융거래-[보험]",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261016000371",
+    "key": false
+   },
+   {
+    "date": "2026.10.02",
+    "title": "풍문또는보도에대한해명(미확정)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261002800183",
+    "key": false
+   },
+   {
+    "date": "2026.09.18",
+    "title": "특수관계인에대한출자",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260918000180",
+    "key": false
+   },
+   {
+    "date": "2026.09.18",
+    "title": "특수관계인에대한출자",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260918000179",
+    "key": false
+   },
+   {
+    "date": "2026.09.18",
+    "title": "특수관계인과의수익증권거래",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260918000177",
+    "key": false
+   },
+   {
+    "date": "2026.09.10",
+    "title": "주식등의대량보유상황보고서(약식)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260910000042",
+    "key": false
+   },
+   {
+    "date": "2026.09.03",
+    "title": "풍문또는보도에대한해명(미확정)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260903800106",
+    "key": false
+   }
+  ],
+  "note": "최근 90일 공시. '주요'는 실적·계약·배당·자사주·증자 같은 공시. 눌러서 원문을 본다."
+ },
+ "risks": [
+  {
+   "text": "부채비율(부채 ÷ 자본)이 219%다.",
+   "ev": "계산",
+   "src": "dart"
+  }
+ ],
+ "risks_title": "숫자로 본 점검 항목",
+ "risks_lead": "공시 숫자에서 자동으로 계산한 사실이다. 좋고 나쁨을 판단하지 않는다.",
+ "calendar": [
+  {
+   "date": "2026.11.14",
+   "text": "2026년 3분기보고서 제출 기한",
+   "status": "법정 기한 · 12월 결산 기준"
+  }
+ ],
+ "calendar_src": [
+  "dart"
+ ],
  "as_of": "2026-11-08",
  "generated": {
-  "auto": false,
+  "auto": true,
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-08T17:27:27+09:00"
+  "built_at": "2026-11-08T18:30:42+09:00"
  },
- "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
+ "_fin": {
+  "src": "dart",
+  "cur": "KRW",
+  "fs_word": "연결",
+  "period_name": "2026년 반기보고서",
+  "quarters": [
+   {
+    "p": "2Q25",
+    "op": 8114.6,
+    "ni": 6383.8
+   },
+   {
+    "p": "3Q25",
+    "op": 6640.6,
+    "ni": 5385.0
+   },
+   {
+    "p": "4Q25",
+    "op": 3912.6,
+    "ni": 2343.8
+   },
+   {
+    "p": "1Q26",
+    "op": 8611.3,
+    "ni": 6352.2
+   },
+   {
+    "p": "2Q26",
+    "op": 8853.3,
+    "ni": 7387.3
+   }
+  ],
+  "annual": [],
+  "bs": {
+   "assets": 1155156.4,
+   "liab": 793045.0,
+   "equity": 362111.4,
+   "cur_assets": null,
+   "cur_liab": null,
+   "cash": null
+  },
+  "cf": {
+   "cfo": 24822.6,
+   "capex": null,
+   "label": "2026년 반기보고서 (연초부터 누적)"
+  },
+  "filings": [
+   {
+    "date": "2026.10.30",
+    "title": "기업설명회(IR)개최(안내공시)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261030801167",
+    "key": false
+   },
+   {
+    "date": "2026.10.30",
+    "title": "특수관계인에대한증여",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261030000511",
+    "key": false
+   },
+   {
+    "date": "2026.10.30",
+    "title": "특수관계인과의수익증권거래",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261030000393",
+    "key": false
+   },
+   {
+    "date": "2026.10.16",
+    "title": "계열금융회사의약관에의한금융거래-[유가증권-수익증권]",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261016000422",
+    "key": false
+   },
+   {
+    "date": "2026.10.16",
+    "title": "계열금융회사의약관에의한금융거래-[유가증권-채권]",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261016000405",
+    "key": false
+   },
+   {
+    "date": "2026.10.16",
+    "title": "계열금융회사의약관에의한금융거래-[보험]",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261016000371",
+    "key": false
+   },
+   {
+    "date": "2026.10.02",
+    "title": "풍문또는보도에대한해명(미확정)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261002800183",
+    "key": false
+   },
+   {
+    "date": "2026.09.18",
+    "title": "특수관계인에대한출자",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260918000180",
+    "key": false
+   },
+   {
+    "date": "2026.09.18",
+    "title": "특수관계인에대한출자",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260918000179",
+    "key": false
+   },
+   {
+    "date": "2026.09.18",
+    "title": "특수관계인과의수익증권거래",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260918000177",
+    "key": false
+   },
+   {
+    "date": "2026.09.10",
+    "title": "주식등의대량보유상황보고서(약식)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260910000042",
+    "key": false
+   },
+   {
+    "date": "2026.09.03",
+    "title": "풍문또는보도에대한해명(미확정)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260903800106",
+    "key": false
+   }
+  ],
+  "calendar": [
+   {
+    "date": "2026.11.14",
+    "text": "2026년 3분기보고서 제출 기한",
+    "status": "법정 기한 · 12월 결산 기준"
+   }
+  ],
+  "div": {
+   "years": [
+    2025,
+    2024,
+    2023
+   ],
+   "unit": "원",
+   "rows": {
+    "보통주": [
+     19500,
+     19000,
+     16000
+    ],
+    "우선주": [
+     19505,
+     19005,
+     16005
+    ]
+   }
+  },
+  "stock_rows": [
+   [
+    "발행주식 수 (2026.06.30)",
+    "보통 44,647,473 · 우선 3,007,020"
+   ],
+   [
+    "자기주식 (2026.06.30)",
+    "보통 4,819,177주 · 우선 325,800주"
+   ]
+  ]
+ }
 }

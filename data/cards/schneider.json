@@ -53,6 +53,12 @@
  },
  "sources": [
   {
+   "id": "sec",
+   "title": "SEC EDGAR 공시·XBRL 재무 (자동 수집)",
+   "publisher": "미국 증권거래위원회",
+   "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=SU"
+  },
+  {
    "id": "map",
    "title": "공급망 지도 · 관계와 근거 표시",
    "publisher": "이 사이트",
@@ -63,13 +69,143 @@
   "에너지 관리: 배전·UPS·데이터센터 냉각. 매출 대부분",
   "산업 자동화: PLC·드라이브·아베바 소프트웨어"
  ],
+ "finance": {
+  "tiles": [
+   {
+    "label": "자산총계",
+    "value": "89,913백만 CAD"
+   },
+   {
+    "label": "자본총계",
+    "value": "45,124백만 CAD"
+   },
+   {
+    "label": "부채비율",
+    "value": "99%",
+    "sub": "부채 ÷ 자본"
+   },
+   {
+    "label": "유동비율",
+    "value": "139%",
+    "sub": "유동자산 ÷ 유동부채"
+   },
+   {
+    "label": "현금및현금성자산",
+    "value": "3,650백만 CAD"
+   }
+  ],
+  "note": "2025.12.31 기준 SEC 공시 (연결).",
+  "src": [
+   "sec"
+  ]
+ },
+ "stock": {
+  "rows": [
+   [
+    "발행주식 수 (2025.12.31)",
+    "1,193,519,494주"
+   ]
+  ],
+  "src": [
+   "sec"
+  ]
+ },
+ "filings": {
+  "items": [
+   {
+    "date": "2026.11.04",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/311337/000110465926122236/su-20261103x6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.11.04",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/311337/000110465926122233/su-20261103x6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.11.04",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/311337/000110465926122211/tm2628911d1_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.10.20",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/311337/000110465926117466/tm2627015d2_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.10.05",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/311337/000110465926113453/tm2627015d1_6k.htm",
+    "key": false
+   }
+  ],
+  "note": "최근 90일 공시(임원 지분 신고처럼 매일 반복되는 공시는 뺌). '주요'는 실적·계약·배당·자사주·증자 같은 공시. 눌러서 원문을 본다."
+ },
  "as_of": "2026-11-08",
  "generated": {
-  "auto": false,
+  "auto": true,
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-08T17:27:27+09:00"
+  "built_at": "2026-11-08T18:32:02+09:00"
  },
- "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
+ "_fin": {
+  "src": "sec",
+  "cur": "CAD",
+  "fs_word": "연결",
+  "quarters": [],
+  "annual": [],
+  "filings": [
+   {
+    "date": "2026.11.04",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/311337/000110465926122236/su-20261103x6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.11.04",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/311337/000110465926122233/su-20261103x6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.11.04",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/311337/000110465926122211/tm2628911d1_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.10.20",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/311337/000110465926117466/tm2627015d2_6k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.10.05",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/311337/000110465926113453/tm2627015d1_6k.htm",
+    "key": false
+   }
+  ],
+  "bs": {
+   "assets": 89913.0,
+   "liab": 44789.0,
+   "equity": 45124.0,
+   "cur_assets": 14229.0,
+   "cur_liab": 10210.0,
+   "cash": 3650.0
+  },
+  "period_name": "2025.12.31 기준 SEC 공시",
+  "stock_rows": [
+   [
+    "발행주식 수 (2025.12.31)",
+    "1,193,519,494주"
+   ]
+  ]
+ }
 }

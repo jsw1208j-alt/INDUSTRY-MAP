@@ -33,6 +33,12 @@
  },
  "sources": [
   {
+   "id": "dart",
+   "title": "DART 정기보고서·공시 (자동 수집)",
+   "publisher": "금융감독원 DART",
+   "url": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%97%94%EC%A0%A4%EB%A1%9C%EB%B3%B4%ED%8B%B1%EC%8A%A4"
+  },
+  {
    "id": "map",
    "title": "공급망 지도 · 관계와 근거 표시",
    "publisher": "이 사이트",
@@ -43,13 +49,421 @@
   "의료: 엔젤렉스",
   "산업·일상 보조"
  ],
+ "quarters": {
+  "cur": "KRW",
+  "rows": [
+   {
+    "p": "2Q25",
+    "rev": 14.9,
+    "op": -21.8,
+    "ni": -19.7,
+    "margin": -146.3
+   },
+   {
+    "p": "3Q25",
+    "rev": 8.1,
+    "op": -28.4,
+    "ni": -26.8,
+    "margin": -350.6
+   },
+   {
+    "p": "4Q25",
+    "rev": 12.7,
+    "op": -27.7,
+    "ni": -26.3,
+    "margin": -218.1
+   },
+   {
+    "p": "1Q26",
+    "rev": 5.1,
+    "op": -26.8,
+    "ni": -25.3,
+    "margin": -525.5
+   },
+   {
+    "p": "2Q26",
+    "rev": 7.9,
+    "op": -34.9,
+    "ni": -11.4,
+    "margin": -441.8
+   }
+  ],
+  "note": "별도 기준. 분기 값은 누적 값의 차이로 계산했다.",
+  "src": [
+   "dart"
+  ]
+ },
+ "highlights": {
+  "title": "2Q26 한눈에",
+  "items": [
+   {
+    "label": "매출",
+    "value": "8억",
+    "sub": "전분기 +54.9% · 전년 −47.0%"
+   },
+   {
+    "label": "영업이익",
+    "value": "−35억",
+    "sub": "이익률 -441.8%"
+   },
+   {
+    "label": "순이익",
+    "value": "−11억"
+   },
+   {
+    "label": "부채비율",
+    "value": "17%",
+    "sub": "부채 ÷ 자본"
+   }
+  ],
+  "caption": "2026년 반기보고서 (별도).",
+  "src": [
+   "dart"
+  ]
+ },
+ "annual_margin": {
+  "rows": [
+   {
+    "y": "2023",
+    "m": -126.24
+   },
+   {
+    "y": "2024",
+    "m": -257.47
+   },
+   {
+    "y": "2025",
+    "m": -221.41
+   }
+  ],
+  "src": [
+   "dart"
+  ]
+ },
+ "finance": {
+  "tiles": [
+   {
+    "label": "자산총계",
+    "value": "363억"
+   },
+   {
+    "label": "자본총계",
+    "value": "310억"
+   },
+   {
+    "label": "부채비율",
+    "value": "17%",
+    "sub": "부채 ÷ 자본"
+   },
+   {
+    "label": "유동비율",
+    "value": "1530%",
+    "sub": "유동자산 ÷ 유동부채"
+   },
+   {
+    "label": "현금및현금성자산",
+    "value": "50억"
+   }
+  ],
+  "note": "2026년 반기보고서 (별도).",
+  "src": [
+   "dart"
+  ],
+  "table": {
+   "head": [
+    "현금흐름",
+    "2026년 반기보고서 (연초부터 누적)"
+   ],
+   "rows": [
+    [
+     "영업활동 현금흐름",
+     "−44억"
+    ]
+   ]
+  }
+ },
+ "returns": {
+  "dividends": {
+   "head": [
+    "연도",
+    "보통주 주당 배당",
+    "우선주 주당 배당"
+   ],
+   "rows": [
+    [
+     "2025",
+     "—",
+     "—"
+    ],
+    [
+     "2024",
+     "—",
+     "—"
+    ],
+    [
+     "2023",
+     "—",
+     "—"
+    ]
+   ]
+  },
+  "src": [
+   "dart"
+  ]
+ },
+ "stock": {
+  "rows": [
+   [
+    "발행주식 수 (2026.06.30)",
+    "보통 15,392,981"
+   ]
+  ],
+  "src": [
+   "dart"
+  ]
+ },
+ "filings": {
+  "items": [
+   {
+    "date": "2026.11.06",
+    "title": "독립이사의선임ㆍ해임또는중도퇴임에관한신고",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261106000063",
+    "key": false
+   },
+   {
+    "date": "2026.11.06",
+    "title": "임시주주총회결과",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261106900334",
+    "key": false
+   },
+   {
+    "date": "2026.10.22",
+    "title": "주주총회소집공고",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261022000105",
+    "key": false
+   },
+   {
+    "date": "2026.10.16",
+    "title": "대표이사변경",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261016900220",
+    "key": false
+   },
+   {
+    "date": "2026.09.30",
+    "title": "주주명부폐쇄기간또는기준일설정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260930901096",
+    "key": false
+   },
+   {
+    "date": "2026.09.30",
+    "title": "주주총회소집결의 (임시주주총회)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260930901041",
+    "key": false
+   },
+   {
+    "date": "2026.08.14",
+    "title": "반기보고서 (2026.06)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260814003038",
+    "key": false
+   }
+  ],
+  "note": "최근 90일 공시(임원 지분 신고처럼 매일 반복되는 공시는 뺌). '주요'는 실적·계약·배당·자사주·증자 같은 공시. 눌러서 원문을 본다."
+ },
+ "risks": [
+  {
+   "text": "최근 5개 분기 중 5개 분기(2Q25, 3Q25, 4Q25, 1Q26, 2Q26)에 영업손실을 냈다.",
+   "ev": "계산",
+   "src": "dart"
+  },
+  {
+   "text": "최근 5개 분기 중 5개 분기(2Q25, 3Q25, 4Q25, 1Q26, 2Q26)에 순손실을 냈다.",
+   "ev": "계산",
+   "src": "dart"
+  },
+  {
+   "text": "2Q26 매출이 1년 전 같은 분기보다 47.0% 줄었다.",
+   "ev": "계산",
+   "src": "dart"
+  }
+ ],
+ "risks_title": "숫자로 본 점검 항목",
+ "risks_lead": "공시 숫자에서 자동으로 계산한 사실이다. 좋고 나쁨을 판단하지 않는다.",
+ "calendar": [
+  {
+   "date": "2026.11.14",
+   "text": "2026년 3분기보고서 제출 기한",
+   "status": "법정 기한 · 12월 결산 기준"
+  }
+ ],
+ "calendar_src": [
+  "dart"
+ ],
  "as_of": "2026-11-08",
  "generated": {
-  "auto": false,
+  "auto": true,
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-08T17:27:27+09:00"
+  "built_at": "2026-11-08T18:32:03+09:00"
  },
- "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
+ "_fin": {
+  "src": "dart",
+  "cur": "KRW",
+  "fs_word": "별도",
+  "period_name": "2026년 반기보고서",
+  "quarters": [
+   {
+    "p": "2Q25",
+    "rev": 14.9,
+    "op": -21.8,
+    "ni": -19.7,
+    "margin": -146.3
+   },
+   {
+    "p": "3Q25",
+    "rev": 8.1,
+    "op": -28.4,
+    "ni": -26.8,
+    "margin": -350.6
+   },
+   {
+    "p": "4Q25",
+    "rev": 12.7,
+    "op": -27.7,
+    "ni": -26.3,
+    "margin": -218.1
+   },
+   {
+    "p": "1Q26",
+    "rev": 5.1,
+    "op": -26.8,
+    "ni": -25.3,
+    "margin": -525.5
+   },
+   {
+    "p": "2Q26",
+    "rev": 7.9,
+    "op": -34.9,
+    "ni": -11.4,
+    "margin": -441.8
+   }
+  ],
+  "annual": [
+   {
+    "y": "2023",
+    "m": -126.24
+   },
+   {
+    "y": "2024",
+    "m": -257.47
+   },
+   {
+    "y": "2025",
+    "m": -221.41
+   }
+  ],
+  "bs": {
+   "assets": 362.7,
+   "liab": 52.8,
+   "equity": 309.8,
+   "cur_assets": 289.2,
+   "cur_liab": 18.9,
+   "cash": 50.5
+  },
+  "cf": {
+   "cfo": -44.1,
+   "capex": null,
+   "label": "2026년 반기보고서 (연초부터 누적)"
+  },
+  "filings": [
+   {
+    "date": "2026.11.06",
+    "title": "독립이사의선임ㆍ해임또는중도퇴임에관한신고",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261106000063",
+    "key": false
+   },
+   {
+    "date": "2026.11.06",
+    "title": "임시주주총회결과",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261106900334",
+    "key": false
+   },
+   {
+    "date": "2026.11.03",
+    "title": "주식등의대량보유상황보고서(약식)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261103000306",
+    "key": false
+   },
+   {
+    "date": "2026.10.22",
+    "title": "주주총회소집공고",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261022000105",
+    "key": false
+   },
+   {
+    "date": "2026.10.16",
+    "title": "대표이사변경",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261016900220",
+    "key": false
+   },
+   {
+    "date": "2026.10.08",
+    "title": "주식등의대량보유상황보고서(약식)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261008000613",
+    "key": false
+   },
+   {
+    "date": "2026.09.30",
+    "title": "주주명부폐쇄기간또는기준일설정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260930901096",
+    "key": false
+   },
+   {
+    "date": "2026.09.30",
+    "title": "주주총회소집결의 (임시주주총회)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260930901041",
+    "key": false
+   },
+   {
+    "date": "2026.08.14",
+    "title": "반기보고서 (2026.06)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260814003038",
+    "key": false
+   }
+  ],
+  "calendar": [
+   {
+    "date": "2026.11.14",
+    "text": "2026년 3분기보고서 제출 기한",
+    "status": "법정 기한 · 12월 결산 기준"
+   }
+  ],
+  "div": {
+   "years": [
+    2025,
+    2024,
+    2023
+   ],
+   "unit": "원",
+   "rows": {
+    "보통주": [
+     null,
+     null,
+     null
+    ],
+    "우선주": [
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  "stock_rows": [
+   [
+    "발행주식 수 (2026.06.30)",
+    "보통 15,392,981"
+   ]
+  ]
+ }
 }

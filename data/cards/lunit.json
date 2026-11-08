@@ -46,6 +46,12 @@
  },
  "sources": [
   {
+   "id": "dart",
+   "title": "DART 정기보고서·공시 (자동 수집)",
+   "publisher": "금융감독원 DART",
+   "url": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EB%A3%A8%EB%8B%9B"
+  },
+  {
    "id": "map",
    "title": "공급망 지도 · 관계와 근거 표시",
    "publisher": "이 사이트",
@@ -57,13 +63,408 @@
   "바이오마커: 스코프",
   "볼파라(뉴질랜드) 인수"
  ],
+ "quarters": {
+  "cur": "KRW",
+  "rows": [
+   {
+    "p": "2Q25",
+    "rev": 178.7,
+    "op": -212.5,
+    "ni": -351.0,
+    "margin": -118.9
+   },
+   {
+    "p": "3Q25",
+    "rev": 195.8,
+    "op": -215.6,
+    "ni": 181.2,
+    "margin": -110.1
+   },
+   {
+    "p": "4Q25",
+    "rev": 264.8,
+    "op": -196.4,
+    "ni": -324.5,
+    "margin": -74.2
+   },
+   {
+    "p": "1Q26",
+    "rev": 239.5,
+    "op": -135.9,
+    "ni": -178.1,
+    "margin": -56.7
+   },
+   {
+    "p": "2Q26",
+    "rev": 218.1,
+    "op": -153.7,
+    "ni": -235.6,
+    "margin": -70.5
+   }
+  ],
+  "note": "연결 기준. 분기 값은 누적 값의 차이로 계산했다.",
+  "src": [
+   "dart"
+  ]
+ },
+ "highlights": {
+  "title": "2Q26 한눈에",
+  "items": [
+   {
+    "label": "매출",
+    "value": "218억",
+    "sub": "전분기 −8.9% · 전년 +22.0%"
+   },
+   {
+    "label": "영업이익",
+    "value": "−154억",
+    "sub": "이익률 -70.5%"
+   },
+   {
+    "label": "순이익",
+    "value": "−236억"
+   },
+   {
+    "label": "부채비율",
+    "value": "64%",
+    "sub": "부채 ÷ 자본"
+   }
+  ],
+  "caption": "2026년 반기보고서 (연결).",
+  "src": [
+   "dart"
+  ]
+ },
+ "annual_margin": {
+  "rows": [
+   {
+    "y": "2022",
+    "m": -365.3
+   },
+   {
+    "y": "2023",
+    "m": -168.33
+   },
+   {
+    "y": "2024",
+    "m": -124.9
+   },
+   {
+    "y": "2025",
+    "m": -99.97
+   }
+  ],
+  "src": [
+   "dart"
+  ]
+ },
+ "finance": {
+  "tiles": [
+   {
+    "label": "자산총계",
+    "value": "5,453억"
+   },
+   {
+    "label": "자본총계",
+    "value": "3,316억"
+   },
+   {
+    "label": "부채비율",
+    "value": "64%",
+    "sub": "부채 ÷ 자본"
+   },
+   {
+    "label": "유동비율",
+    "value": "110%",
+    "sub": "유동자산 ÷ 유동부채"
+   },
+   {
+    "label": "현금및현금성자산",
+    "value": "1,545억"
+   }
+  ],
+  "note": "2026년 반기보고서 (연결).",
+  "src": [
+   "dart"
+  ],
+  "table": {
+   "head": [
+    "현금흐름",
+    "2026년 반기보고서 (연초부터 누적)"
+   ],
+   "rows": [
+    [
+     "영업활동 현금흐름",
+     "−218억"
+    ]
+   ]
+  }
+ },
+ "stock": {
+  "rows": [
+   [
+    "발행주식 수 (2026.06.30)",
+    "보통 74,458,180"
+   ]
+  ],
+  "src": [
+   "dart"
+  ]
+ },
+ "filings": {
+  "items": [
+   {
+    "date": "2026.11.04",
+    "title": "주요사항보고서(전환사채권발행결정)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261104000318",
+    "key": true
+   },
+   {
+    "date": "2026.11.03",
+    "title": "전환사채(해외전환사채포함)발행후만기전사채취득",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261103900508",
+    "key": true
+   },
+   {
+    "date": "2026.10.02",
+    "title": "전환사채(해외전환사채포함)발행후만기전사채취득",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261002900904",
+    "key": true
+   },
+   {
+    "date": "2026.10.01",
+    "title": "전환가액의조정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261001900466",
+    "key": false
+   },
+   {
+    "date": "2026.09.28",
+    "title": "전환사채(해외전환사채포함)발행후만기전사채취득",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260928900615",
+    "key": true
+   },
+   {
+    "date": "2026.09.23",
+    "title": "전환사채(해외전환사채포함)발행후만기전사채취득",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260923900544",
+    "key": true
+   },
+   {
+    "date": "2026.09.04",
+    "title": "전환가액의조정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260904900638",
+    "key": false
+   },
+   {
+    "date": "2026.08.31",
+    "title": "전환사채(해외전환사채포함)발행후만기전사채취득",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260831900522",
+    "key": true
+   },
+   {
+    "date": "2026.08.20",
+    "title": "주식매수선택권부여에관한신고",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260820000351",
+    "key": false
+   },
+   {
+    "date": "2026.08.11",
+    "title": "반기보고서 (2026.06)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260811000657",
+    "key": false
+   }
+  ],
+  "note": "최근 90일 공시(임원 지분 신고처럼 매일 반복되는 공시는 뺌). '주요'는 실적·계약·배당·자사주·증자 같은 공시. 눌러서 원문을 본다."
+ },
+ "risks": [
+  {
+   "text": "최근 5개 분기 중 5개 분기(2Q25, 3Q25, 4Q25, 1Q26, 2Q26)에 영업손실을 냈다.",
+   "ev": "계산",
+   "src": "dart"
+  },
+  {
+   "text": "최근 5개 분기 중 4개 분기(2Q25, 4Q25, 1Q26, 2Q26)에 순손실을 냈다.",
+   "ev": "계산",
+   "src": "dart"
+  }
+ ],
+ "risks_title": "숫자로 본 점검 항목",
+ "risks_lead": "공시 숫자에서 자동으로 계산한 사실이다. 좋고 나쁨을 판단하지 않는다.",
+ "calendar": [
+  {
+   "date": "2026.11.14",
+   "text": "2026년 3분기보고서 제출 기한",
+   "status": "법정 기한 · 12월 결산 기준"
+  }
+ ],
+ "calendar_src": [
+  "dart"
+ ],
  "as_of": "2026-11-08",
  "generated": {
-  "auto": false,
+  "auto": true,
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-08T17:27:28+09:00"
+  "built_at": "2026-11-08T18:32:04+09:00"
  },
- "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
+ "_fin": {
+  "src": "dart",
+  "cur": "KRW",
+  "fs_word": "연결",
+  "period_name": "2026년 반기보고서",
+  "quarters": [
+   {
+    "p": "2Q25",
+    "rev": 178.7,
+    "op": -212.5,
+    "ni": -351.0,
+    "margin": -118.9
+   },
+   {
+    "p": "3Q25",
+    "rev": 195.8,
+    "op": -215.6,
+    "ni": 181.2,
+    "margin": -110.1
+   },
+   {
+    "p": "4Q25",
+    "rev": 264.8,
+    "op": -196.4,
+    "ni": -324.5,
+    "margin": -74.2
+   },
+   {
+    "p": "1Q26",
+    "rev": 239.5,
+    "op": -135.9,
+    "ni": -178.1,
+    "margin": -56.7
+   },
+   {
+    "p": "2Q26",
+    "rev": 218.1,
+    "op": -153.7,
+    "ni": -235.6,
+    "margin": -70.5
+   }
+  ],
+  "annual": [
+   {
+    "y": "2022",
+    "m": -365.3
+   },
+   {
+    "y": "2023",
+    "m": -168.33
+   },
+   {
+    "y": "2024",
+    "m": -124.9
+   },
+   {
+    "y": "2025",
+    "m": -99.97
+   }
+  ],
+  "bs": {
+   "assets": 5452.7,
+   "liab": 2136.3,
+   "equity": 3316.4,
+   "cur_assets": 2171.6,
+   "cur_liab": 1967.9,
+   "cash": 1545.3
+  },
+  "cf": {
+   "cfo": -218.3,
+   "capex": null,
+   "label": "2026년 반기보고서 (연초부터 누적)"
+  },
+  "filings": [
+   {
+    "date": "2026.11.04",
+    "title": "주요사항보고서(전환사채권발행결정)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261104000318",
+    "key": true
+   },
+   {
+    "date": "2026.11.03",
+    "title": "전환사채(해외전환사채포함)발행후만기전사채취득",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261103900508",
+    "key": true
+   },
+   {
+    "date": "2026.10.02",
+    "title": "전환사채(해외전환사채포함)발행후만기전사채취득",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261002900904",
+    "key": true
+   },
+   {
+    "date": "2026.10.01",
+    "title": "전환가액의조정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261001900466",
+    "key": false
+   },
+   {
+    "date": "2026.09.28",
+    "title": "전환사채(해외전환사채포함)발행후만기전사채취득",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260928900615",
+    "key": true
+   },
+   {
+    "date": "2026.09.23",
+    "title": "전환사채(해외전환사채포함)발행후만기전사채취득",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260923900544",
+    "key": true
+   },
+   {
+    "date": "2026.09.04",
+    "title": "전환가액의조정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260904900638",
+    "key": false
+   },
+   {
+    "date": "2026.08.31",
+    "title": "전환사채(해외전환사채포함)발행후만기전사채취득",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260831900522",
+    "key": true
+   },
+   {
+    "date": "2026.08.20",
+    "title": "주식매수선택권부여에관한신고",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260820000351",
+    "key": false
+   },
+   {
+    "date": "2026.08.11",
+    "title": "반기보고서 (2026.06)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260811000657",
+    "key": false
+   }
+  ],
+  "calendar": [
+   {
+    "date": "2026.11.14",
+    "text": "2026년 3분기보고서 제출 기한",
+    "status": "법정 기한 · 12월 결산 기준"
+   }
+  ],
+  "div": {
+   "years": [
+    2025,
+    2024,
+    2023
+   ],
+   "unit": "원",
+   "rows": {}
+  },
+  "stock_rows": [
+   [
+    "발행주식 수 (2026.06.30)",
+    "보통 74,458,180"
+   ]
+  ]
+ }
 }

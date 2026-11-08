@@ -1,0 +1,89 @@
+{
+ "v": 2,
+ "id": "qcom",
+ "name": "퀄컴",
+ "country": "US",
+ "codes": [
+  {
+   "code": "QCOM",
+   "label": "티커"
+  }
+ ],
+ "market": "미국 상장",
+ "eyebrow": "반도체 장비·소재 · 스마트폰·PC·가전 사슬",
+ "summary": "스마트폰 AP와 통신 모뎀 1위 회사. 스냅드래곤 칩과 무선 특허 라이선스로 돈을 벌고, 자동차·PC·데이터센터 칩으로 넓히고 있다.",
+ "role": "스마트폰 AP·모뎀",
+ "info": "미국 캘리포니아 샌디에이고 · 1985년 설립 · 나스닥",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "삼성전자",
+      "id": "sec",
+      "item": "스냅드래곤 AP",
+      "note": "갤럭시 일부 모델",
+      "ev": "일반"
+     },
+     {
+      "name": "샤오미",
+      "id": "xiaomi",
+      "item": "스냅드래곤 AP",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 2
+   },
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "리노공업",
+      "id": "leeno",
+      "item": "AP 테스트 핀·소켓",
+      "note": "스마트폰 AP 테스트용",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "ARM",
+      "id": "arm",
+      "item": "CPU 설계 IP",
+      "note": "라이선스 분쟁(2024년 소송)",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-qcom"
+  }
+ ],
+ "business": [
+  "QCT(칩): 스마트폰 AP·모뎀, 자동차(스냅드래곤 디지털 섀시), PC(스냅드래곤 X), IoT",
+  "QTL(라이선스): 무선 표준 특허 로열티, 이익률이 매우 높다",
+  "신사업: 데이터센터 AI 칩"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

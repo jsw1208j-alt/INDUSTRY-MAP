@@ -1,0 +1,139 @@
+{
+ "v": 2,
+ "id": "nvs",
+ "name": "노바티스",
+ "country": "CH",
+ "codes": [
+  {
+   "code": "NVS",
+   "label": "종목코드"
+  }
+ ],
+ "market": "스위스 상장",
+ "eyebrow": "제약·바이오 사슬",
+ "summary": "혁신신약 전문 제약사. 심혈관·면역·항암과 방사성의약품을 하고, 2023년 산도스를 분사했다. 알테오젠과 대형 계약을 맺었다.",
+ "role": "스위스 빅파마",
+ "info": "스위스 바젤 · 1996년 시바가이기·산도즈 합병 · 스위스·뉴욕증권거래소",
+ "chain": {
+  "groups": [
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "에스티팜",
+      "id": "stpharm",
+      "item": "올리고 원료(렉비오)",
+      "note": "",
+      "ev": "보도"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "알테오젠",
+      "id": "alteogen",
+      "item": "ALT-B4 옵션·라이선스",
+      "note": "2026년 9월, 최대 32.2억 달러(약 4.4조 원)",
+      "ev": "확인"
+     },
+     {
+      "name": "종근당",
+      "id": "ckd",
+      "item": "CKD-510 기술이전",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 2
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "유한양행",
+      "id": "yuhan",
+      "item": "신약",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "한미약품",
+      "id": "hanmipharm",
+      "item": "신약",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "SK바이오팜",
+      "id": "skbp",
+      "item": "신약",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "HLB",
+      "id": "hlb",
+      "item": "신약",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "에이비엘바이오",
+      "id": "abl",
+      "item": "신약",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "리가켐바이오",
+      "id": "ligachem",
+      "item": "신약",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "머크(MSD)",
+      "id": "mrk",
+      "item": "신약",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "일라이릴리",
+      "id": "lly",
+      "item": "신약",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 14
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-nvs"
+  }
+ ],
+ "business": [
+  "심혈관·신장·대사: 엔트레스토·레콰비오",
+  "면역: 코센틱스",
+  "항암: 키스칼리·플루빅토(방사성)",
+  "신경과학"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

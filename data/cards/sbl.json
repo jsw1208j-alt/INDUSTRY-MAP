@@ -1,0 +1,103 @@
+{
+ "v": 2,
+ "id": "sbl",
+ "name": "삼성바이오로직스",
+ "country": "KR",
+ "codes": [
+  {
+   "code": "207940",
+   "label": "보통주"
+  }
+ ],
+ "market": "코스피",
+ "eyebrow": "금융·지배구조 · 제약·바이오 사슬",
+ "summary": "세계 최대 생산능력의 바이오의약품 위탁개발·생산(CDMO) 회사. 빅파마의 항체 의약품을 대신 만든다. 2025년 바이오시밀러 자회사(삼성바이오에피스)를 인적분할로 떼어냈다.",
+ "role": "CDMO 세계 최대",
+ "info": "인천 송도 · 2011년 설립 · 삼성그룹(삼성물산 약 43%)",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "화이자",
+      "id": "pfe",
+      "item": "항체 위탁생산 2건",
+      "note": "2023년, 약 1.2조 원",
+      "ev": "확인"
+     },
+     {
+      "name": "글로벌 빅파마",
+      "id": "bigpharma",
+      "item": "항체 위탁생산",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 2
+   },
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "삼성물산",
+      "id": "samsungcnt",
+      "item": "지분 약 43%",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "SK바이오사이언스",
+      "id": "skbs",
+      "item": "위탁생산(CDMO)",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "론자",
+      "id": "lonza",
+      "item": "위탁생산(CDMO)",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "우시바이오로직스",
+      "id": "wuxi",
+      "item": "위탁생산(CDMO)",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 3
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-sbl"
+  }
+ ],
+ "business": [
+  "CDMO: 송도 1~5공장, 항체·ADC 생산. 매출의 대부분",
+  "개발: 세포주·공정 개발(CDO)",
+  "신규: ADC·mRNA 생산 설비, 6공장 이후 증설"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

@@ -1,0 +1,69 @@
+{
+ "v": 2,
+ "id": "bh",
+ "name": "비에이치",
+ "country": "KR",
+ "codes": [
+  {
+   "code": "090460",
+   "label": "보통주"
+  }
+ ],
+ "market": "코스피",
+ "eyebrow": "특수화학·소재 · 스마트폰·PC·가전 사슬",
+ "summary": "연성 회로기판(FPCB) 회사. 아이폰 OLED 패널에 들어가는 연성 기판이 주력이고, 차량 무선충전 사업을 인수했다.",
+ "role": "연성회로기판",
+ "info": "인천 · 1999년 설립",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "애플",
+      "id": "aapl",
+      "item": "연성회로기판(FPCB)",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "PI첨단소재",
+      "id": "pi",
+      "item": "PI필름",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-bh"
+  }
+ ],
+ "business": [
+  "FPCB: 스마트폰 OLED용 연성 기판. 매출의 대부분(애플 공급망)",
+  "전장: 차량 무선충전 모듈(인수)",
+  "기타: 배터리용 기판"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

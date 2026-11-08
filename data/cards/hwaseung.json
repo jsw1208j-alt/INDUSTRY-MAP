@@ -1,0 +1,75 @@
+{
+ "v": 2,
+ "id": "hwaseung",
+ "name": "화승엔터프라이즈",
+ "country": "KR",
+ "codes": [
+  {
+   "code": "241590",
+   "label": "보통주"
+  }
+ ],
+ "market": "코스피",
+ "eyebrow": "패션·의류 OEM 사슬",
+ "summary": "스포츠 신발 OEM.",
+ "role": "아디다스 신발 OEM",
+ "info": "경남 양산 · 1953년 설립(전신) · 코스피",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "아디다스",
+      "id": "adidas",
+      "item": "신발 OEM",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "영원무역",
+      "id": "youngone",
+      "item": "의류 OEM",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "한세실업",
+      "id": "hansae",
+      "item": "의류 OEM",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 2
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-hwaseung"
+  }
+ ],
+ "business": [
+  "신발 OEM: 아디다스",
+  "베트남·인도네시아 공장"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:28+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

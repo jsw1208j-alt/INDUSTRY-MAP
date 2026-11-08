@@ -1,0 +1,138 @@
+{
+ "v": 2,
+ "id": "mbg",
+ "name": "메르세데스-벤츠",
+ "country": "DE",
+ "codes": [
+  {
+   "code": "MBG",
+   "label": "종목코드"
+  }
+ ],
+ "market": "독일 상장",
+ "eyebrow": "자동차 사슬",
+ "summary": "프리미엄 승용차·밴 회사. 메르세데스-벤츠와 AMG·마이바흐를 판다.",
+ "role": "프리미엄 완성차",
+ "info": "독일 슈투트가르트 · 1926년 다임러·벤츠 합병이 뿌리 · 프랑크푸르트증권거래소",
+ "chain": {
+  "groups": [
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "LG에너지솔루션",
+      "id": "lgensol",
+      "item": "46시리즈·LFP 배터리",
+      "note": "2025~26년 누적 약 25조 원 규모 보도",
+      "ev": "보도"
+     },
+     {
+      "name": "미쉐린",
+      "id": "michelin",
+      "item": "신차용 타이어",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 2
+   },
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "지리자동차",
+      "id": "geely",
+      "item": "창업자 지분",
+      "note": "리수푸 회장 약 10%",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "현대차",
+      "id": "hmc",
+      "item": "완성차",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "기아",
+      "id": "kia",
+      "item": "완성차",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "토요타",
+      "id": "toyota",
+      "item": "완성차",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "폭스바겐",
+      "id": "vw",
+      "item": "완성차",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "GM",
+      "id": "gm",
+      "item": "완성차",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "포드",
+      "id": "ford",
+      "item": "완성차",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "테슬라",
+      "id": "tsla",
+      "item": "완성차",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "BYD",
+      "id": "byd",
+      "item": "완성차",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 11
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-mbg"
+  }
+ ],
+ "business": [
+  "승용차: 메르세데스-벤츠·AMG·마이바흐",
+  "밴: 상용 밴",
+  "금융 서비스"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

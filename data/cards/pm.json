@@ -1,0 +1,69 @@
+{
+ "v": 2,
+ "id": "pm",
+ "name": "필립모리스",
+ "country": "US",
+ "codes": [
+  {
+   "code": "PM",
+   "label": "티커"
+  }
+ ],
+ "market": "미국 상장",
+ "eyebrow": "뷰티·식품·소비재 사슬",
+ "summary": "미국 밖 담배를 파는 세계 최대 담배 회사. 아이코스(가열담배)와 ZYN(니코틴 파우치)으로 무연 제품 비중을 늘렸다. KT&G와 해외 협력한다.",
+ "role": "담배·전자담배",
+ "info": "미국 코네티컷 스탬퍼드 · 2008년 알트리아에서 분사 · 뉴욕증권거래소",
+ "chain": {
+  "groups": [
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "KT&G",
+      "id": "ktg",
+      "item": "해외 판매 15년 계약",
+      "note": "2023년. 전자담배 '릴' 포함",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "KT&G",
+      "id": "ktg",
+      "item": "담배",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-pm"
+  }
+ ],
+ "business": [
+  "궐련: 말보로 등",
+  "무연 제품: 아이코스·ZYN. 성장의 중심",
+  "웰니스: 일부 헬스케어"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

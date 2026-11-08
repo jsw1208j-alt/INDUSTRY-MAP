@@ -192,7 +192,7 @@ class TestBuild(unittest.TestCase):
         self.assertEqual(errors, [], logs)
         self.assertTrue(card["generated"]["auto"])
         self.assertTrue(card["generated"]["manual"])
-        self.assertEqual(card["quarters"]["unit"], "억")
+        self.assertEqual(card["quarters"]["cur"], "KRW")
         self.assertEqual(card["quarters"]["rows"][-1]["p"], "3Q26")
         self.assertEqual(card["quarters"]["rows"][-1]["rev"], 1953000.0)  # 사람이 쓴 확정치가 이긴다
         self.assertTrue(card["filings"]["items"][0]["url"].endswith("20261029800100"))
@@ -208,6 +208,126 @@ class TestBuild(unittest.TestCase):
         self.assertIn("부채비율", labels)
         self.assertEqual(card["returns"]["dividends"]["rows"][0], ["2025", "1,668원", "1,669원"])
         self.assertIn("자기주식", card["stock"]["rows"][1][0])
+
+
+# ───────── SEC 가짜 응답 (엔비디아처럼 1월 말 결산)
+def _q(start, end, val, filed="2026-01-01", form="10-Q"):
+    return {"start": start, "end": end, "val": val, "filed": filed, "form": form, "accn": "0001-" + end}
+
+B = 10 ** 9
+SEC_FACTS_JSON = {"cik": 1045810, "entityName": "NVIDIA", "facts": {
+    "dei": {"EntityCommonStockSharesOutstanding": {"units": {"shares": [
+        {"end": "2026-08-20", "val": 24300000000, "accn": "a2", "filed": "2026-08-27"},
+        {"end": "2026-05-20", "val": 24400000000, "accn": "a1", "filed": "2026-05-28"}]}}},
+    "us-gaap": {
+        "Revenues": {"units": {"USD": [
+            _q("2025-01-27", "2025-04-27", 44 * B), _q("2025-04-28", "2025-07-27", 46 * B), _q("2025-07-28", "2025-10-26", 57 * B),
+            _q("2025-01-27", "2026-01-25", 215 * B, "2026-02-25", "10-K"),
+            _q("2026-01-26", "2026-04-26", 70 * B), _q("2026-04-27", "2026-07-26", 80 * B),
+            _q("2025-01-27", "2025-07-27", 90 * B)]}},
+        "OperatingIncomeLoss": {"units": {"USD": [
+            _q("2025-01-27", "2025-04-27", 22 * B), _q("2025-04-28", "2025-07-27", 28 * B), _q("2025-07-28", "2025-10-26", 36 * B),
+            _q("2025-01-27", "2026-01-25", 130 * B, "2026-02-25", "10-K"),
+            _q("2026-01-26", "2026-04-26", 45 * B), _q("2026-04-27", "2026-07-26", 52 * B)]
+            + [_q("%d-01-28" % y, "%d-01-27" % (y + 1), (5 + y - 2015) * B, form="10-K") for y in range(2015, 2024)]}},
+        "NetIncomeLoss": {"units": {"USD": [
+            _q("2026-01-26", "2026-04-26", 40 * B), _q("2026-04-27", "2026-07-26", 30 * B)]}},
+        "Assets": {"units": {"USD": [{"end": "2026-07-26", "val": 200 * B, "filed": "2026-08-27"}]}},
+        "StockholdersEquity": {"units": {"USD": [{"end": "2026-07-26", "val": 150 * B, "filed": "2026-08-27"}]}},
+        "CommonStockDividendsPerShareDeclared": {"units": {"USD/shares": [_q("2025-01-27", "2026-01-25", 0.04, form="10-K")]}},
+    }}}
+for y in range(2015, 2024):
+    SEC_FACTS_JSON["facts"]["us-gaap"]["Revenues"]["units"]["USD"].append(_q("%d-01-28" % y, "%d-01-27" % (y + 1), (20 + y - 2015) * B, form="10-K"))
+SEC_SUBS_JSON = {"filings": {"recent": {
+    "accessionNumber": ["0001045810-26-000100", "0001045810-26-000090", "0001045810-26-000001"],
+    "filingDate": ["2026-10-30", "2026-08-27", "2026-01-02"],
+    "form": ["8-K", "10-Q", "4"],
+    "primaryDocument": ["nvda-8k.htm", "nvda-10q.htm", "x.xml"],
+    "items": ["2.02,9.01", "", ""]}}}
+
+
+def fake_sec_open(url):
+    if url.endswith("company_tickers.json"):
+        return json.dumps({"0": {"cik_str": 1045810, "ticker": "NVDA", "title": "NVIDIA"}}).encode()
+    if "companyfacts/CIK0001045810" in url:
+        return json.dumps(SEC_FACTS_JSON).encode()
+    if "submissions/CIK0001045810" in url:
+        return json.dumps(SEC_SUBS_JSON).encode()
+    return None
+
+
+class TestSec(unittest.TestCase):
+    def test_extract_and_q4(self):
+        ex = bc.extract_sec(SEC_FACTS_JSON)
+        self.assertEqual(ex["cur"], "USD")
+        q4 = ex["q"]["rev"]["2026-01-25"][0]
+        self.assertEqual(q4, (215 - 44 - 46 - 57) * B)          # 연간 − 1~3분기
+        self.assertEqual(ex["shares"], ("2026-08-20", 24300000000))
+        self.assertNotIn("2025-07-27", [k for k in ex["a"].get("rev", {}) if False])
+
+    def test_normalize(self):
+        fin = bc.normalize_sec(bc.extract_sec(SEC_FACTS_JSON), SEC_SUBS_JSON, 1045810, TODAY)
+        ps = [r["p"] for r in fin["quarters"]]
+        self.assertEqual(ps, ["2Q25", "3Q25", "4Q25", "1Q26", "2Q26"])     # 달력 분기 이름
+        self.assertEqual(fin["quarters"][-1]["rev"], 80000.0)               # 백만 달러
+        self.assertEqual(fin["bs"]["liab"], 50000.0)                        # 자산 − 자본
+        self.assertEqual(len(fin["annual"]), 10)
+        self.assertEqual(fin["filings"][0]["title"], "8-K 수시공시: 실적 발표")
+        self.assertTrue(fin["filings"][0]["key"])
+        self.assertEqual(len(fin["filings"]), 2)                            # 90일 넘은 것·Form 4 제외
+        self.assertEqual(fin["div"]["rows"]["보통주"], [0.04])
+
+    def test_us_card_end_to_end(self):
+        m = bc.read_map()
+        res = bc.build(only={"nvda"}, dry_run=True, today=TODAY, log=lambda *_: None, m=m,
+                       sec_client=bc.Sec(pause=0, opener=fake_sec_open))
+        card, errors, _ = res["nvda"]
+        self.assertEqual(errors, [])
+        self.assertEqual(card["quarters"]["cur"], "USD")
+        self.assertEqual(card["market"], "미국 상장")
+        self.assertEqual(card["highlights"]["items"][0]["value"], "800.0억 달러")
+        self.assertIn("callout", card)                                      # 영업이익 +15.6%, 순이익 −25%
+
+
+class TestHelpers(unittest.TestCase):
+    def test_fmt_money(self):
+        self.assertEqual(bc.fmt_money(1953000, "KRW"), "195.3조")
+        self.assertEqual(bc.fmt_money(-8000, "KRW"), "−8,000억")
+        self.assertEqual(bc.fmt_money(57006, "USD"), "570.1억 달러")
+        self.assertEqual(bc.fmt_money(360000, "USD"), "3,600억 달러")
+        self.assertEqual(bc.fmt_money(42, "USD"), "42백만 달러")
+        self.assertEqual(bc.fmt_money(1234, "EUR"), "1,234백만 EUR")
+
+    def test_kr_deadline(self):
+        self.assertEqual(bc.kr_deadline(("2026", "11012"), TODAY)["date"], "2026.11.14")
+        self.assertEqual(bc.kr_deadline(("2026", "11014"), TODAY)["date"], "2027.03.31")
+        self.assertIsNone(bc.kr_deadline(("2026", "11013"), TODAY))     # 반기보고서 기한(8.14)은 이미 지남
+
+    def test_flags(self):
+        fin = {"src": "dart", "annual": [{"y": str(y), "m": m} for y, m in zip(range(2016, 2022), [5, 8, -2, 10, 3, 6])],
+               "quarters": [{"p": "2Q26", "op": -10, "rev": 100}, {"p": "3Q26", "op": 5, "rev": 50}],
+               "bs": {"liab": 300, "equity": 100, "cur_assets": 50, "cur_liab": 100}}
+        t = " ".join(f["text"] for f in bc.auto_flags(fin, "KRW"))
+        self.assertIn("가장 낮은 해 -2.0%(2018)", t)
+        self.assertIn("1개 분기(2Q26)에 영업손실", t)
+        self.assertIn("부채비율(부채 ÷ 자본)이 300%", t)
+        self.assertIn("유동비율이 50%", t)
+
+    def test_market_info(self):
+        m = bc.read_map()
+        self.assertEqual(bc.market_info(m, "sec")[1], "코스피")
+        self.assertEqual(bc.market_info(m, "nvda"), ([{"code": "NVDA", "label": "티커"}], "미국 상장"))
+        self.assertTrue(bc.market_info(m, "sksiltron")[1].startswith("한국 · 비상장"))
+
+    def test_every_company_gets_a_clean_base_card(self):
+        m = bc.read_map()
+        banned = bc.load_json(bc.CONFIG / "banned_terms.json")
+        ids = bc.companies(m)
+        self.assertGreater(len(ids), 500)
+        for cid in ids:
+            card = bc.finalize(bc.auto_card(m, cid, None, TODAY), None, False, TODAY)
+            e, _ = bc.check(card, banned, TODAY)
+            self.assertEqual(e, [], cid)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,76 @@
+{
+ "v": 2,
+ "id": "bridgestone",
+ "name": "브리지스톤",
+ "country": "JP",
+ "codes": [
+  {
+   "code": "5108",
+   "label": "종목코드"
+  }
+ ],
+ "market": "일본 상장",
+ "eyebrow": "특수화학·소재 · 자동차 사슬",
+ "summary": "세계 1위권 타이어 회사. 승용·트럭·광산 타이어와 솔루션 사업을 한다.",
+ "role": "타이어 1위권",
+ "info": "일본 도쿄 · 1931년 설립 · 도쿄증권거래소",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "토요타",
+      "id": "toyota",
+      "item": "신차용 타이어",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "한국타이어앤테크놀로지",
+      "id": "hankook",
+      "item": "타이어",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "미쉐린",
+      "id": "michelin",
+      "item": "타이어",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 2
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-bridgestone"
+  }
+ ],
+ "business": [
+  "승용·소형 트럭 타이어",
+  "트럭·버스 타이어",
+  "광산·항공 특수 타이어"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

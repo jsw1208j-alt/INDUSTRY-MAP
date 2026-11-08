@@ -1,0 +1,97 @@
+{
+ "v": 2,
+ "id": "nflx",
+ "name": "넷플릭스",
+ "country": "US",
+ "codes": [
+  {
+   "code": "NFLX",
+   "label": "티커"
+  }
+ ],
+ "market": "미국 상장",
+ "eyebrow": "엔터·콘텐츠 사슬",
+ "summary": "세계 최대 동영상 스트리밍 회사. 구독료와 광고 요금제로 돈을 벌고 한국 드라마·예능에 많이 투자한다.",
+ "role": "OTT 1위",
+ "info": "미국 캘리포니아 로스가토스 · 1997년 설립 · 나스닥",
+ "chain": {
+  "groups": [
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "SBS",
+      "id": "sbs",
+      "item": "드라마·예능 공급",
+      "note": "넷플릭스 장기 제휴",
+      "ev": "확인"
+     },
+     {
+      "name": "스튜디오드래곤",
+      "id": "dragon",
+      "item": "드라마 판권",
+      "note": "",
+      "ev": "일반"
+     },
+     {
+      "name": "웹툰 엔터테인먼트",
+      "id": "wbtn",
+      "item": "웹툰 원작 판권",
+      "note": "원작 웹툰이 OTT 드라마가 된다",
+      "ev": "일반"
+     }
+    ],
+    "total": 3
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "CJ ENM",
+      "id": "cjenm",
+      "item": "영상·OTT",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "스튜디오드래곤",
+      "id": "dragon",
+      "item": "영상·OTT",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "디즈니",
+      "id": "dis",
+      "item": "영상·OTT",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 3
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-nflx"
+  }
+ ],
+ "business": [
+  "구독: 전 세계 3억 명 이상 가입",
+  "광고: 광고 요금제",
+  "콘텐츠: 오리지널·라이선스, 라이브 스포츠"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

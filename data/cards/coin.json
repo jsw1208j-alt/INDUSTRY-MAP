@@ -1,0 +1,104 @@
+{
+ "v": 2,
+ "id": "coin",
+ "name": "코인베이스",
+ "country": "US",
+ "codes": [
+  {
+   "code": "COIN",
+   "label": "티커"
+  }
+ ],
+ "market": "미국 상장",
+ "eyebrow": "금융·지배구조 사슬",
+ "summary": "미국 최대 가상자산 거래소. 거래 수수료와 서클 USDC 이자 수익 배분, 보관(커스터디)으로 돈을 번다.",
+ "role": "미국 가상자산 거래소",
+ "info": "미국(본사 없는 원격 회사) · 2012년 설립 · 나스닥",
+ "chain": {
+  "groups": [
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "서클",
+      "id": "crcl",
+      "item": "USDC 이자 수익 배분",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "카카오페이",
+      "id": "kakaopay",
+      "item": "결제·가상자산",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "카카오뱅크",
+      "id": "kakaobank",
+      "item": "결제·가상자산",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "두나무",
+      "id": "dunamu",
+      "item": "결제·가상자산",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "비자",
+      "id": "v",
+      "item": "결제·가상자산",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "마스터카드",
+      "id": "ma",
+      "item": "결제·가상자산",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "서클",
+      "id": "crcl",
+      "item": "결제·가상자산",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 6
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-coin"
+  }
+ ],
+ "business": [
+  "거래: 개인·기관 거래 수수료",
+  "구독·서비스: USDC 이자 수익 배분, 스테이킹, 커스터디(ETF 보관)",
+  "기타: 베이스(블록체인), 파생상품(데리비트 인수)"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

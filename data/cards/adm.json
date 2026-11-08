@@ -1,0 +1,89 @@
+{
+ "v": 2,
+ "id": "adm",
+ "name": "ADM",
+ "country": "US",
+ "codes": [
+  {
+   "code": "ADM",
+   "label": "티커"
+  }
+ ],
+ "market": "미국 상장",
+ "eyebrow": "식량·농업·식품 사슬",
+ "summary": "곡물 유통·가공 메이저.",
+ "role": "곡물 메이저",
+ "info": "미국 시카고 · 1902년 설립 · 뉴욕증권거래소",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "대상",
+      "id": "daesang",
+      "item": "옥수수(전분당 원료)",
+      "note": "",
+      "ev": "일반"
+     },
+     {
+      "name": "하림",
+      "id": "harim",
+      "item": "사료 곡물",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 2
+   },
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "미국 농가",
+      "id": "usfarm",
+      "item": "옥수수·대두",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "뉴트리엔",
+      "id": "ntr",
+      "item": "곡물·비료",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-adm"
+  }
+ ],
+ "business": [
+  "곡물 유통",
+  "가공: 대두·옥수수",
+  "영양"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:28+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

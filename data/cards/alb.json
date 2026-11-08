@@ -1,0 +1,76 @@
+{
+ "v": 2,
+ "id": "alb",
+ "name": "앨버말",
+ "country": "US",
+ "codes": [
+  {
+   "code": "ALB",
+   "label": "티커"
+  }
+ ],
+ "market": "미국 상장",
+ "eyebrow": "핵심광물·희토류 · 배터리·ESS 사슬",
+ "summary": "세계 최대 리튬 회사. 칠레 염호·호주 광산에서 리튬을 뽑아 배터리 소재로 팔고, 브로민·촉매도 한다.",
+ "role": "리튬 1위권",
+ "info": "미국 노스캐롤라이나 샬럿 · 1994년 설립 · 뉴욕증권거래소",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "LG화학",
+      "id": "lgchem",
+      "item": "수산화리튬",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "포스코홀딩스",
+      "id": "posco",
+      "item": "리튬",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "리오틴토",
+      "id": "rio",
+      "item": "리튬",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 2
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-alb"
+  }
+ ],
+ "business": [
+  "에너지 저장: 리튬 화합물",
+  "특수 화학: 브로민",
+  "촉매: 정유 촉매(케첸)"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

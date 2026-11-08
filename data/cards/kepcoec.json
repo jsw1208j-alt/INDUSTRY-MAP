@@ -1,0 +1,69 @@
+{
+ "v": 2,
+ "id": "kepcoec",
+ "name": "한전기술",
+ "country": "KR",
+ "codes": [
+  {
+   "code": "052690",
+   "label": "보통주"
+  }
+ ],
+ "market": "코스피",
+ "eyebrow": "원전·SMR 사슬",
+ "summary": "원전 설계 회사. 원전의 종합 설계와 원자로 계통 설계를 국내에서 사실상 혼자 맡는다.",
+ "role": "원전 설계",
+ "info": "경북 김천 · 1975년 설립 · 한전 자회사",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "한국수력원자력",
+      "id": "khnp",
+      "item": "원전 설계",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "한국전력",
+      "id": "kepco",
+      "item": "최대주주",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-kepcoec"
+  }
+ ],
+ "business": [
+  "원자력 설계: 원전 종합 설계(건물·계통)",
+  "원자로 설계: 원자로 계통(NSSS) 설계",
+  "해외: 체코 두코바니 등 수출 원전 설계, SMR(i-SMR) 설계"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

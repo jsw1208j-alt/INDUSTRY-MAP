@@ -1,0 +1,103 @@
+{
+ "v": 2,
+ "id": "vfc",
+ "name": "VF코퍼레이션",
+ "country": "US",
+ "codes": [
+  {
+   "code": "VFC",
+   "label": "티커"
+  }
+ ],
+ "market": "미국 상장",
+ "eyebrow": "패션·의류 OEM 사슬",
+ "summary": "아웃도어·라이프스타일 브랜드 그룹.",
+ "role": "노스페이스 모회사",
+ "info": "미국 콜로라도 덴버 · 1899년 설립 · 뉴욕증권거래소",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "미국 소비자",
+      "id": "uscons",
+      "item": "아웃도어 의류",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "영원무역",
+      "id": "youngone",
+      "item": "노스페이스 의류 OEM",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "나이키",
+      "id": "nke",
+      "item": "스포츠 브랜드",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "아디다스",
+      "id": "adidas",
+      "item": "스포츠 브랜드",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "룰루레몬",
+      "id": "lulu",
+      "item": "스포츠 브랜드",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "F&F",
+      "id": "fnf",
+      "item": "스포츠 브랜드",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 4
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-vfc"
+  }
+ ],
+ "business": [
+  "노스페이스",
+  "반스",
+  "팀버랜드"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:28+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

@@ -1,0 +1,56 @@
+{
+ "v": 2,
+ "id": "mobileye",
+ "name": "모빌아이",
+ "country": "IL",
+ "codes": [
+  {
+   "code": "MBLY",
+   "label": "종목코드"
+  }
+ ],
+ "market": "이스라엘 상장",
+ "eyebrow": "자동차 사슬",
+ "summary": "운전보조(ADAS)와 자율주행 칩·소프트웨어 회사.",
+ "role": "운전보조·자율주행 칩",
+ "info": "이스라엘 예루살렘 · 1999년 설립 · 나스닥(인텔 자회사)",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "폭스바겐",
+      "id": "vw",
+      "item": "운전보조·자율주행 칩",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-mobileye"
+  }
+ ],
+ "business": [
+  "EyeQ 칩: ADAS",
+  "슈퍼비전·쇼퍼: 고급 자율주행",
+  "로보택시: 폭스바겐 ID.버즈"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

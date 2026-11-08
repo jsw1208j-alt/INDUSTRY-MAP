@@ -1,0 +1,96 @@
+{
+ "v": 2,
+ "id": "crm",
+ "name": "세일즈포스",
+ "country": "US",
+ "codes": [
+  {
+   "code": "CRM",
+   "label": "티커"
+  }
+ ],
+ "market": "미국 상장",
+ "eyebrow": "소프트웨어·보안 사슬",
+ "summary": "고객관리(CRM) 클라우드 1위.",
+ "role": "CRM·AI 에이전트",
+ "info": "미국 샌프란시스코 · 1999년 설립 · 뉴욕증권거래소",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "기업·개인 고객",
+      "id": "enterprises",
+      "item": "CRM·에이전트포스",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "오픈AI",
+      "id": "openai",
+      "item": "GPT 모델 연동",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "서비스나우",
+      "id": "now",
+      "item": "업무 소프트웨어",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "SAP",
+      "id": "sap",
+      "item": "업무 소프트웨어",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "더존비즈온",
+      "id": "douzone",
+      "item": "업무 소프트웨어",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 3
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-crm"
+  }
+ ],
+ "business": [
+  "세일즈·서비스 클라우드",
+  "데이터·슬랙",
+  "에이전트포스"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

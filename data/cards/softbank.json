@@ -1,0 +1,83 @@
+{
+ "v": 2,
+ "id": "softbank",
+ "name": "소프트뱅크그룹",
+ "country": "JP",
+ "codes": [
+  {
+   "code": "9984",
+   "label": "종목코드"
+  }
+ ],
+ "market": "일본 상장",
+ "eyebrow": "AI 돈의 순환 · AI 가속기·서버 · 로봇 사슬",
+ "summary": "투자 지주회사. ARM 약 90%, 오픈AI 지분, 비전펀드를 갖고 있고 스타게이트 AI 데이터센터를 주도한다. 2025년 ABB 로봇 사업 인수에 합의했다.",
+ "role": "오픈AI·ARM 투자",
+ "info": "일본 도쿄 · 1981년 손정의 창업 · 도쿄증권거래소",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "LY코퍼레이션",
+      "id": "lyh",
+      "item": "A홀딩스 50%",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "ABB",
+      "id": "abb",
+      "item": "로봇 사업 매각",
+      "note": "54억 달러(2025년 10월)",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "오픈AI",
+      "id": "openai",
+      "item": "최대 400억 달러 투자 주도",
+      "note": "스타게이트 공동 추진",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-softbank"
+  }
+ ],
+ "business": [
+  "지분: ARM, 오픈AI, 소프트뱅크(통신), T모바일 등",
+  "비전펀드: 비상장 기술 기업 투자",
+  "AI 인프라: 스타게이트, 앰피어(칩) 인수",
+  "로봇: ABB 로봇 사업 인수 합의"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

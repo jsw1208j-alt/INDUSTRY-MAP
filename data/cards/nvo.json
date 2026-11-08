@@ -1,0 +1,131 @@
+{
+ "v": 2,
+ "id": "nvo",
+ "name": "노보노디스크",
+ "country": "DK",
+ "codes": [
+  {
+   "code": "NVO",
+   "label": "종목코드"
+  }
+ ],
+ "market": "덴마크 상장",
+ "eyebrow": "제약·바이오 사슬",
+ "summary": "비만·당뇨약 회사. 오젬픽·위고비로 GLP-1 비만약 시장을 열었다. 모회사 노보홀딩스가 카탈렌트를 인수했다.",
+ "role": "위고비·오젬픽",
+ "info": "덴마크 박스베르 · 1923년 설립 · 코펜하겐·뉴욕증권거래소",
+ "chain": {
+  "groups": [
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "카탈렌트",
+      "id": "catalent",
+      "item": "주사제 충전·포장",
+      "note": "공장 3곳이 노보노디스크로",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "미국 정부",
+      "id": "usgov",
+      "item": "GLP-1 약가 협상",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "유한양행",
+      "id": "yuhan",
+      "item": "신약",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "한미약품",
+      "id": "hanmipharm",
+      "item": "신약",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "SK바이오팜",
+      "id": "skbp",
+      "item": "신약",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "HLB",
+      "id": "hlb",
+      "item": "신약",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "에이비엘바이오",
+      "id": "abl",
+      "item": "신약",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "리가켐바이오",
+      "id": "ligachem",
+      "item": "신약",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "머크(MSD)",
+      "id": "mrk",
+      "item": "신약",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "일라이릴리",
+      "id": "lly",
+      "item": "신약",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 14
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-nvo"
+  }
+ ],
+ "business": [
+  "당뇨·비만: 오젬픽·위고비·인슐린",
+  "희귀질환: 혈우병 등",
+  "생산: 카탈렌트 공장 편입"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

@@ -1,0 +1,117 @@
+{
+ "v": 2,
+ "id": "semco",
+ "name": "삼성전기",
+ "country": "KR",
+ "codes": [
+  {
+   "code": "009150",
+   "label": "보통주"
+  }
+ ],
+ "market": "코스피",
+ "eyebrow": "AI 가속기·서버 · 자동차 · 스마트폰·PC·가전 사슬",
+ "summary": "MLCC(적층세라믹콘덴서) 세계 2위 회사. 카메라 모듈과 고성능 패키지 기판(FC-BGA)도 만든다.",
+ "role": "FC-BGA 기판·MLCC",
+ "info": "경기 수원 · 1973년 설립 · 삼성그룹",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "AMD",
+      "id": "amd",
+      "item": "FC-BGA 기판",
+      "note": "서버 CPU·가속기용",
+      "ev": "보도"
+     },
+     {
+      "name": "테슬라",
+      "id": "tsla",
+      "item": "전장 카메라 모듈",
+      "note": "2023년 4~5조 원 규모 공급 보도, 로보택시용 포함",
+      "ev": "보도"
+     },
+     {
+      "name": "엔비디아",
+      "id": "nvda",
+      "item": "MLCC",
+      "note": "서버 ODM을 거쳐 AI 서버에 들어간다",
+      "ev": "일반"
+     }
+    ],
+    "total": 3
+   },
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "아지노모토",
+      "id": "ajinomoto",
+      "item": "ABF 절연 필름",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "대덕전자",
+      "id": "daeduck",
+      "item": "패키지 기판",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "LG이노텍",
+      "id": "lginnotek",
+      "item": "패키지 기판",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "이비덴",
+      "id": "ibiden",
+      "item": "패키지 기판",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "유니마이크론",
+      "id": "unimicron",
+      "item": "패키지 기판",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 4
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-semco"
+  }
+ ],
+ "business": [
+  "컴포넌트: MLCC. IT·전장·AI 서버용. 이익의 중심",
+  "광학통신: 스마트폰·전장 카메라 모듈",
+  "패키지: FC-BGA·BGA 기판, 유리기판 개발"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

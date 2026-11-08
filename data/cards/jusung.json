@@ -1,0 +1,111 @@
+{
+ "v": 2,
+ "id": "jusung",
+ "name": "주성엔지니어링",
+ "country": "KR",
+ "codes": [
+  {
+   "code": "036930",
+   "label": "보통주"
+  }
+ ],
+ "market": "코스닥",
+ "eyebrow": "반도체 장비·소재 사슬",
+ "summary": "ALD·CVD 증착 장비 회사. 원자층 단위로 막을 쌓는 ALD를 국내에서 가장 먼저 상용화했고, 반도체·디스플레이·태양광 장비를 모두 한다.",
+ "role": "ALD 장비",
+ "info": "경기 광주 · 1993년 황철주 창업",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "SK하이닉스",
+      "id": "skh",
+      "item": "ALD 장비",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "원익IPS",
+      "id": "wonik",
+      "item": "증착·식각 장비",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "유진테크",
+      "id": "eugene",
+      "item": "증착·식각 장비",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "피에스케이",
+      "id": "psk",
+      "item": "증착·식각 장비",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "세메스",
+      "id": "semes",
+      "item": "증착·식각 장비",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "어플라이드 머티어리얼즈",
+      "id": "amat",
+      "item": "증착·식각 장비",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "램리서치",
+      "id": "lam",
+      "item": "증착·식각 장비",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "도쿄일렉트론",
+      "id": "tel",
+      "item": "증착·식각 장비",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 7
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-jusung"
+  }
+ ],
+ "business": [
+  "반도체: ALD·공간분할 ALD(SD)·CVD 장비. SK하이닉스와 중국 메모리·파운드리 고객 비중이 크다",
+  "디스플레이: OLED 박막 봉지(TFE) 장비",
+  "태양광: 이종접합(HJT) 셀 장비"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

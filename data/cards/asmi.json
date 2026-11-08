@@ -1,0 +1,55 @@
+{
+ "v": 2,
+ "id": "asmi",
+ "name": "ASM 인터내셔널",
+ "country": "NL",
+ "codes": [
+  {
+   "code": "ASM",
+   "label": "종목코드"
+  }
+ ],
+ "market": "네덜란드 상장",
+ "eyebrow": "반도체 장비·소재 사슬",
+ "summary": "원자층증착(ALD)·에피택시 장비 회사. ASMPT 지분 일부를 보유.",
+ "role": "ALD 장비 1위",
+ "info": "네덜란드 알메러 · 1968년 설립 · 유로넥스트 암스테르담",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "TSMC",
+      "id": "tsmc",
+      "item": "ALD·에피 장비",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-asmi"
+  }
+ ],
+ "business": [
+  "증착 장비: 싱글웨이퍼 ALD·에피택시",
+  "PECVD·수직로"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

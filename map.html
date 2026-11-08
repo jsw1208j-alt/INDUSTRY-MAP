@@ -906,10 +906,13 @@ const DESC = {"wonik":["원익그룹 · 경기 평택 · 2016년 원익홀딩스
     if (listed) sub.push('<span class="code">' + esc(c[1]) + "</span>");
     else if (!ent && c[1] !== "비상장") sub.push('<span class="code">' + esc(c[1]) + "</span>");
     if (sub.length) top += '<p class="meta">' + sub.join("") + "</p>";
-    if (listed) {
-      var iv = invLink(id);
-      top += '<div class="acts">' + (CARDS[id] ? '<a class="act main" href="company.html?id=' + encodeURIComponent(id) + '">기업 카드</a>' : "") + '<a class="act' + (CARDS[id] ? "" : " main") + '" href="' + esc(iv.u) + '" target="_blank" rel="noopener">' + (iv.direct ? "investing.com 종목 페이지" : "investing.com에서 찾기") + ' <span aria-hidden="true">↗</span></a>';
-      if (kr) top += '<a class="act" href="https://finance.naver.com/item/main.naver?code=' + esc(c[1]) + '" target="_blank" rel="noopener">네이버 증권 <span aria-hidden="true">↗</span></a>';
+    if (listed || CARDS[id]) {
+      top += '<div class="acts">' + (CARDS[id] ? '<a class="act main" href="company.html?id=' + encodeURIComponent(id) + '">기업 카드</a>' : "");
+      if (listed) {
+        var iv = invLink(id);
+        top += '<a class="act' + (CARDS[id] ? "" : " main") + '" href="' + esc(iv.u) + '" target="_blank" rel="noopener">' + (iv.direct ? "investing.com 종목 페이지" : "investing.com에서 찾기") + ' <span aria-hidden="true">↗</span></a>';
+        if (kr) top += '<a class="act" href="https://finance.naver.com/item/main.naver?code=' + esc(c[1]) + '" target="_blank" rel="noopener">네이버 증권 <span aria-hidden="true">↗</span></a>';
+      }
       top += "</div>";
     }
     top += "</div>";

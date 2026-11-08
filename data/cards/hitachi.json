@@ -1,0 +1,111 @@
+{
+ "v": 2,
+ "id": "hitachi",
+ "name": "히타치(히타치 에너지)",
+ "country": "JP",
+ "codes": [
+  {
+   "code": "6501",
+   "label": "종목코드"
+  }
+ ],
+ "market": "일본 상장",
+ "eyebrow": "데이터센터 전력 사슬",
+ "summary": "전력망·디지털 회사로 변신한 히타치. 히타치 에너지는 변압기·HVDC 세계 1위권이다.",
+ "role": "변압기·HVDC 1위",
+ "info": "일본 도쿄 · 1910년 설립 · 도쿄증권거래소",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "미국 유틸리티",
+      "id": "usutil",
+      "item": "변압기·HVDC",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "HD현대일렉트릭",
+      "id": "hde",
+      "item": "변압기",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "효성중공업",
+      "id": "hyosung",
+      "item": "변압기",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "일진전기",
+      "id": "iljin",
+      "item": "변압기",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "산일전기",
+      "id": "sanil",
+      "item": "변압기",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "제룡전기",
+      "id": "jeryong",
+      "item": "변압기",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "지멘스 에너지",
+      "id": "siemense",
+      "item": "변압기",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "GE 버노바",
+      "id": "gev",
+      "item": "변압기",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 7
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-hitachi"
+  }
+ ],
+ "business": [
+  "그린에너지·모빌리티: 히타치 에너지(변압기·HVDC), 히타치 레일",
+  "디지털 시스템: 루마다 IT 서비스",
+  "커넥티브 인더스트리: 산업 기기·빌딩"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

@@ -1,0 +1,82 @@
+{
+ "v": 2,
+ "id": "daehan",
+ "name": "대한조선",
+ "country": "KR",
+ "codes": [
+  {
+   "code": "439260",
+   "label": "보통주"
+  }
+ ],
+ "market": "코스피",
+ "eyebrow": "조선·해운 사슬",
+ "summary": "중대형 유조선·셔틀탱커·컨테이너선을 짓는 중형 조선소.",
+ "role": "중형 탱커 조선소",
+ "info": "전남 해남 · 1987년 설립(신영조선공업) · 2025년 코스피",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "글로벌 선주·해운사",
+      "id": "owners",
+      "item": "중형 탱커",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "포스코홀딩스",
+      "id": "posco",
+      "item": "후판",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "HJ중공업",
+      "id": "hj",
+      "item": "중형 조선",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-daehan"
+  }
+ ],
+ "business": [
+  "탱커: 수에즈막스·아프라막스",
+  "셔틀탱커",
+  "컨테이너선"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

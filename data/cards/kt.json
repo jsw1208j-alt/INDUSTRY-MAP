@@ -1,0 +1,152 @@
+{
+ "v": 2,
+ "id": "kt",
+ "name": "KT",
+ "country": "KR",
+ "codes": [
+  {
+   "code": "030200",
+   "label": "보통주"
+  }
+ ],
+ "market": "코스피",
+ "eyebrow": "AI 가속기·서버 · 네트워크·통신 사슬",
+ "summary": "국내 최대 유선 통신 회사이자 이동통신 2위. 통신 외에 클라우드·데이터센터, 미디어, 금융(BC카드·케이뱅크 지분), 부동산을 거느린다.",
+ "role": "통신·클라우드",
+ "info": "경기 성남(분당) · 1981년 한국전기통신공사, 2002년 민영화",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "기업·개인 고객",
+      "id": "enterprises",
+      "item": "클라우드·데이터센터",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "리벨리온",
+      "id": "rebellions",
+      "item": "AI 추론 칩",
+      "note": "KT가 주주이자 KT클라우드 고객",
+      "ev": "확인"
+     },
+     {
+      "name": "대한광통신",
+      "id": "dhlight",
+      "item": "광케이블",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 2
+   },
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "마이크로소프트",
+      "id": "msft",
+      "item": "AI·클라우드 5년 협력",
+      "note": "2024년 9월",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "NAVER",
+      "id": "naver",
+      "item": "클라우드·IT 서비스",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "삼성에스디에스",
+      "id": "sds",
+      "item": "클라우드·IT 서비스",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "LG CNS",
+      "id": "lgcns",
+      "item": "클라우드·IT 서비스",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "마이크로소프트",
+      "id": "msft",
+      "item": "클라우드·IT 서비스",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "아마존(AWS)",
+      "id": "amzn",
+      "item": "클라우드·IT 서비스",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "오라클",
+      "id": "orcl",
+      "item": "클라우드·IT 서비스",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "SK텔레콤",
+      "id": "sktel",
+      "item": "통신사",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "LG유플러스",
+      "id": "lguplus",
+      "item": "통신사",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 9
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-kt"
+  }
+ ],
+ "business": [
+  "유무선 통신: 인터넷·이동통신·기업 회선",
+  "미디어: IPTV·스카이라이프·콘텐츠",
+  "클라우드·IDC: KT클라우드, 마이크로소프트와 AI·클라우드 협력",
+  "금융·부동산: BC카드, 케이뱅크 지분, 사옥·부지 개발"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

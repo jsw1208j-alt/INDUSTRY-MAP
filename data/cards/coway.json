@@ -1,0 +1,98 @@
+{
+ "v": 2,
+ "id": "coway",
+ "name": "코웨이",
+ "country": "KR",
+ "codes": [
+  {
+   "code": "021240",
+   "label": "보통주"
+  }
+ ],
+ "market": "코스피",
+ "eyebrow": "스마트폰·PC·가전 사슬",
+ "summary": "국내 1위 렌탈 가전 회사. 정수기·공기청정기·비데·매트리스를 빌려주고 관리해 주는 사업으로 매달 꾸준한 매출을 낸다. 말레이시아에서도 1위다.",
+ "role": "정수기 렌털",
+ "info": "서울 · 1989년 설립 · 2020년 넷마블 인수",
+ "chain": {
+  "groups": [
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "넷마블",
+      "id": "netmarble",
+      "item": "최대주주",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "삼성전자",
+      "id": "sec",
+      "item": "가전·TV",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "LG전자",
+      "id": "lge",
+      "item": "가전·TV",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "월풀",
+      "id": "whirlpool",
+      "item": "가전·TV",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "하이얼",
+      "id": "haier",
+      "item": "가전·TV",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "소니",
+      "id": "sony",
+      "item": "가전·TV",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 5
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-coway"
+  }
+ ],
+ "business": [
+  "환경가전 렌탈: 정수기·공기청정기·비데. 매출의 중심",
+  "슬립·헬스케어: 매트리스·안마의자",
+  "해외: 말레이시아(1위)·태국·미국",
+  "관리: 코디(방문 관리) 조직"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

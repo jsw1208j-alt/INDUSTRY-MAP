@@ -1,0 +1,55 @@
+{
+ "v": 2,
+ "id": "fabrinet",
+ "name": "패브리넷",
+ "country": "US",
+ "codes": [
+  {
+   "code": "FN",
+   "label": "티커"
+  }
+ ],
+ "market": "미국 상장",
+ "eyebrow": "네트워크·통신 사슬",
+ "summary": "광트랜시버·레이저 부품 위탁생산 회사.",
+ "role": "광모듈 위탁생산",
+ "info": "케이맨제도(태국 생산) · 2000년 설립 · 뉴욕증권거래소",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "엔비디아",
+      "id": "nvda",
+      "item": "광모듈 위탁생산",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-fabrinet"
+  }
+ ],
+ "business": [
+  "광통신: 데이터센터 트랜시버",
+  "자동차·산업 레이저"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

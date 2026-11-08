@@ -1,0 +1,56 @@
+{
+ "v": 2,
+ "id": "skiet",
+ "name": "SKIET",
+ "country": "KR",
+ "codes": [
+  {
+   "code": "361610",
+   "label": "보통주"
+  }
+ ],
+ "market": "코스피",
+ "eyebrow": "배터리·ESS 사슬",
+ "summary": "리튬이온 배터리 분리막 회사. 양극과 음극을 갈라놓는 습식 분리막을 만들어 주로 SK온에 공급한다.",
+ "role": "분리막",
+ "info": "충북 증평·청주, 폴란드 · 2019년 SK이노베이션에서 분할 · SK그룹",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "SK온",
+      "id": "skon",
+      "item": "분리막",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-skiet"
+  }
+ ],
+ "business": [
+  "분리막: 습식 분리막. 매출 거의 전부",
+  "생산: 한국·중국·폴란드",
+  "고객: SK온 중심, 해외 셀 업체"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

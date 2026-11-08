@@ -1,0 +1,57 @@
+{
+ "v": 2,
+ "id": "gsh",
+ "name": "GS",
+ "country": "KR",
+ "codes": [
+  {
+   "code": "078930",
+   "label": "보통주"
+  }
+ ],
+ "market": "코스피",
+ "eyebrow": "정유·화학·가스 사슬",
+ "summary": "GS그룹 지주회사. 가치의 핵심은 GS에너지를 통해 50%를 가진 GS칼텍스(정유)이고, GS리테일·GS E&R·GS EPS 등 발전·유통 자회사를 둔다.",
+ "role": "GS칼텍스 지주",
+ "info": "서울 강남 · 2004년 LG그룹에서 분리 · GS그룹 지주회사",
+ "chain": {
+  "groups": [
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "GS칼텍스",
+      "id": "gscaltex",
+      "item": "지분 50%(GS에너지)",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-gsh"
+  }
+ ],
+ "business": [
+  "GS에너지: GS칼텍스 50%, 발전·LNG·수소",
+  "GS리테일: 편의점(GS25)·슈퍼·홈쇼핑",
+  "발전: GS E&R·GS EPS",
+  "기타: GS글로벌(무역)"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

@@ -1,0 +1,85 @@
+{
+ "v": 2,
+ "id": "xom",
+ "name": "엑슨모빌",
+ "country": "US",
+ "codes": [
+  {
+   "code": "XOM",
+   "label": "티커"
+  }
+ ],
+ "market": "미국 상장",
+ "eyebrow": "정유·화학·가스 사슬",
+ "summary": "미국 최대 석유 회사. 원유·가스 생산, 정유·화학, LNG를 하고 카타르 노스필드 LNG에 지분이 있다.",
+ "role": "석유 메이저",
+ "info": "미국 텍사스 스프링 · 1999년 엑슨·모빌 합병 · 뉴욕증권거래소",
+ "chain": {
+  "groups": [
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "카타르에너지",
+      "id": "qatar",
+      "item": "노스필드 LNG 합작 지분",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "SK이노베이션",
+      "id": "skinno",
+      "item": "정유",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "S-Oil",
+      "id": "soil",
+      "item": "정유",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "셰브런",
+      "id": "cvx",
+      "item": "정유",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 3
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-xom"
+  }
+ ],
+ "business": [
+  "업스트림: 원유·가스 생산(퍼미안·가이아나)",
+  "에너지 제품: 정유",
+  "화학: 석유화학",
+  "저탄소: 탄소 포집·수소",
+  "LNG: 카타르·파푸아뉴기니·미국"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

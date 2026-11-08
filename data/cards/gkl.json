@@ -1,0 +1,81 @@
+{
+ "v": 2,
+ "id": "gkl",
+ "name": "GKL",
+ "country": "KR",
+ "codes": [
+  {
+   "code": "114090",
+   "label": "보통주"
+  }
+ ],
+ "market": "코스피",
+ "eyebrow": "여행·면세·카지노 사슬",
+ "summary": "외국인 전용 카지노(세븐럭)를 운영하는 공기업.",
+ "role": "공기업 카지노",
+ "info": "서울 · 2005년 설립 · 코스피",
+ "chain": {
+  "groups": [
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "방한 외국인 관광객",
+      "id": "inbound",
+      "item": "외국인 카지노",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "파라다이스",
+      "id": "paradise",
+      "item": "카지노",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "강원랜드",
+      "id": "kangwon",
+      "item": "카지노",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "롯데관광개발",
+      "id": "lottetour",
+      "item": "카지노",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 3
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-gkl"
+  }
+ ],
+ "business": [
+  "카지노: 서울 2곳·부산"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:28+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

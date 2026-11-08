@@ -1,0 +1,119 @@
+{
+ "v": 2,
+ "id": "lam",
+ "name": "램리서치",
+ "country": "US",
+ "codes": [
+  {
+   "code": "LRCX",
+   "label": "티커"
+  }
+ ],
+ "market": "미국 상장",
+ "eyebrow": "HBM·메모리 · 반도체 장비·소재 사슬",
+ "summary": "식각 장비 1위 회사. 3D 낸드 고단 적층에 필요한 식각·증착 장비에서 특히 강하다.",
+ "role": "식각 장비 강자",
+ "info": "미국 캘리포니아 프리몬트 · 1980년 설립 · 나스닥",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "SK하이닉스",
+      "id": "skh",
+      "item": "식각·증착 장비",
+      "note": "메모리 설비투자에 연동",
+      "ev": "일반"
+     },
+     {
+      "name": "삼성전자",
+      "id": "sec",
+      "item": "식각·증착 장비",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 2
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "원익IPS",
+      "id": "wonik",
+      "item": "증착·식각 장비",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "주성엔지니어링",
+      "id": "jusung",
+      "item": "증착·식각 장비",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "유진테크",
+      "id": "eugene",
+      "item": "증착·식각 장비",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "피에스케이",
+      "id": "psk",
+      "item": "증착·식각 장비",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "세메스",
+      "id": "semes",
+      "item": "증착·식각 장비",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "어플라이드 머티어리얼즈",
+      "id": "amat",
+      "item": "증착·식각 장비",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "도쿄일렉트론",
+      "id": "tel",
+      "item": "증착·식각 장비",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 7
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-lam"
+  }
+ ],
+ "business": [
+  "식각: 도체·유전체 식각. 매출의 중심",
+  "증착: ALD·CVD(텅스텐·유전막)",
+  "세정",
+  "서비스(CSBG): 부품·업그레이드"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

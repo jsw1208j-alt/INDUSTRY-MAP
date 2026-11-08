@@ -1,0 +1,151 @@
+{
+ "v": 2,
+ "id": "mrk",
+ "name": "머크(MSD)",
+ "country": "US",
+ "codes": [
+  {
+   "code": "MRK",
+   "label": "티커"
+  }
+ ],
+ "market": "미국 상장",
+ "eyebrow": "제약·바이오 사슬",
+ "summary": "세계 상위 제약사. 면역항암제 키트루다가 매출의 큰 비중이고 알테오젠 기술로 피하주사형을 냈다.",
+ "role": "키트루다",
+ "info": "미국 뉴저지 라웨이 · 1891년 설립 · 뉴욕증권거래소",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "환자·의료기관",
+      "id": "patients",
+      "item": "키트루다 → SC 제형 전환",
+      "note": "2028년 특허 만료 전에 SC로 갈아타 수명을 늘린다",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "알테오젠",
+      "id": "alteogen",
+      "item": "SC 제형 효소 ALT-B4",
+      "note": "키트루다 큐렉스 2026년 상반기 매출 약 5.9억 달러. 판매 마일스톤 첫 344억 원, 로열티율 약 2%",
+      "ev": "확인"
+     },
+     {
+      "name": "할로자임",
+      "id": "halo",
+      "item": "SC 제형 특허 분쟁",
+      "note": "미 특허심판원이 할로자임 특허 핵심 권리 대부분을 무효로 판단",
+      "ev": "확인"
+     }
+    ],
+    "total": 2
+   },
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "한미약품",
+      "id": "hanmipharm",
+      "item": "MASH 치료제 기술수출",
+      "note": "에피노페그듀타이드",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "유한양행",
+      "id": "yuhan",
+      "item": "신약",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "한미약품",
+      "id": "hanmipharm",
+      "item": "신약",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "SK바이오팜",
+      "id": "skbp",
+      "item": "신약",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "HLB",
+      "id": "hlb",
+      "item": "신약",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "에이비엘바이오",
+      "id": "abl",
+      "item": "신약",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "리가켐바이오",
+      "id": "ligachem",
+      "item": "신약",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "일라이릴리",
+      "id": "lly",
+      "item": "신약",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "노보노디스크",
+      "id": "nvo",
+      "item": "신약",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 14
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-mrk"
+  }
+ ],
+ "business": [
+  "제약: 키트루다·가다실·당뇨약",
+  "동물 건강",
+  "파이프라인: 심혈관·항암 신약"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

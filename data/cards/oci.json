@@ -1,0 +1,76 @@
+{
+ "v": 2,
+ "id": "oci",
+ "name": "OCI홀딩스",
+ "country": "KR",
+ "codes": [
+  {
+   "code": "010060",
+   "label": "보통주"
+  }
+ ],
+ "market": "코스피",
+ "eyebrow": "신재생·수소 사슬",
+ "summary": "말레이시아 폴리실리콘과 미국 태양광 발전 개발.",
+ "role": "비중국 폴리실리콘",
+ "info": "서울 · 1959년 설립(동양화학) · 2023년 지주 전환 코스피",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "한화큐셀",
+      "id": "hqcells",
+      "item": "비중국 폴리실리콘",
+      "note": "",
+      "ev": "보도"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "한화큐셀",
+      "id": "hqcells",
+      "item": "태양광",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "퍼스트솔라",
+      "id": "fslr",
+      "item": "태양광",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 2
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-oci"
+  }
+ ],
+ "business": [
+  "폴리실리콘: OCI테라솔라(말레이시아)",
+  "미국 태양광 개발",
+  "도시개발"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

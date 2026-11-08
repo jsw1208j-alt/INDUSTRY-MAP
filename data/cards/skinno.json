@@ -1,0 +1,153 @@
+{
+ "v": 2,
+ "id": "skinno",
+ "name": "SK이노베이션",
+ "country": "KR",
+ "codes": [
+  {
+   "code": "096770",
+   "label": "보통주"
+  }
+ ],
+ "market": "코스피",
+ "eyebrow": "원전·SMR · 정유·화학·가스 · 배터리·ESS 사슬",
+ "summary": "국내 최대 정유사이자 배터리(SK온)·화학·윤활유·LNG를 거느린 에너지 회사. 2024년 SK E&S를 합병해 LNG·발전까지 하게 됐다.",
+ "role": "정유·SK온 모회사",
+ "info": "서울 종로 · 1962년 대한석유공사(유공)로 출발, 1980년 선경 인수 · SK그룹",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "SK온",
+      "id": "skon",
+      "item": "모회사",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "호르무즈 해협",
+      "id": "hormuz",
+      "item": "원유 도입",
+      "note": "정유 4사 원유의 대부분이 이 길로 들어온다",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "테라파워",
+      "id": "terrapower",
+      "item": "투자(SK와 공동 2억 5천만 달러)",
+      "note": "2022년",
+      "ev": "확인"
+     },
+     {
+      "name": "SK",
+      "id": "sk",
+      "item": "최대주주",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 2
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "두산에너빌리티",
+      "id": "doosan",
+      "item": "SMR에 돈을 댄 한국 기업",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "삼성물산",
+      "id": "samsungcnt",
+      "item": "SMR에 돈을 댄 한국 기업",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "GS건설",
+      "id": "gsenc",
+      "item": "SMR에 돈을 댄 한국 기업",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "HD한국조선해양",
+      "id": "ksoe",
+      "item": "SMR에 돈을 댄 한국 기업",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "뉴스케일",
+      "id": "smr",
+      "item": "SMR에 돈을 댄 한국 기업",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "X-에너지",
+      "id": "xenergy",
+      "item": "SMR에 돈을 댄 한국 기업",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "테라파워",
+      "id": "terrapower",
+      "item": "SMR에 돈을 댄 한국 기업",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "S-Oil",
+      "id": "soil",
+      "item": "정유",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 10
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-skinno"
+  }
+ ],
+ "business": [
+  "정유: SK에너지. 석유제품 생산·판매",
+  "화학: SK지오센트릭",
+  "윤활유: SK엔무브",
+  "배터리: SK온(EV 배터리, 미국 포드·현대차 합작)",
+  "LNG·전력: 옛 SK E&S. LNG 도입·발전·수소"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

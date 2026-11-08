@@ -1,0 +1,77 @@
+{
+ "v": 2,
+ "id": "saab",
+ "name": "사브",
+ "country": "SE",
+ "codes": [
+  {
+   "code": "SAAB-B",
+   "label": "종목코드"
+  }
+ ],
+ "market": "스웨덴 상장",
+ "eyebrow": "방산 사슬",
+ "summary": "전투기·대전차무기·레이더·잠수함을 만드는 방산 회사.",
+ "role": "스웨덴 방산",
+ "info": "스웨덴 스톡홀름 · 1937년 설립 · 나스닥 스톡홀름",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "유럽 기타 국가",
+      "id": "europe",
+      "item": "전투기·대전차무기",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "탈레스",
+      "id": "thales",
+      "item": "유럽 방산",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "레오나르도",
+      "id": "leonardo",
+      "item": "유럽 방산",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 2
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-saab"
+  }
+ ],
+ "business": [
+  "항공: 그리펜",
+  "무기: 칼구스타프·NLAW",
+  "센서: 기린 레이더",
+  "해양: 잠수함"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

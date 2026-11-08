@@ -1,0 +1,56 @@
+{
+ "v": 2,
+ "id": "wm",
+ "name": "웨이스트매니지먼트",
+ "country": "US",
+ "codes": [
+  {
+   "code": "WM",
+   "label": "티커"
+  }
+ ],
+ "market": "미국 상장",
+ "eyebrow": "환경·재활용 사슬",
+ "summary": "미국 최대 폐기물 수거·매립 회사.",
+ "role": "미국 폐기물 1위",
+ "info": "미국 텍사스 휴스턴 · 1968년 설립 · 뉴욕증권거래소",
+ "chain": {
+  "groups": [
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "미국 소비자",
+      "id": "uscons",
+      "item": "폐기물 수거료",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-wm"
+  }
+ ],
+ "business": [
+  "수거·매립",
+  "재활용",
+  "의료폐기물"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

@@ -1,0 +1,118 @@
+{
+ "v": 2,
+ "id": "gsk",
+ "name": "GSK",
+ "country": "GB",
+ "codes": [
+  {
+   "code": "GSK",
+   "label": "종목코드"
+  }
+ ],
+ "market": "영국 상장",
+ "eyebrow": "제약·바이오 사슬",
+ "summary": "대형 제약사. 백신(싱그릭스)·HIV(비브)·호흡기·항암을 하고, 에이비엘바이오 그랩바디 플랫폼을 들여왔다.",
+ "role": "빅파마",
+ "info": "영국 런던 · 2000년 글락소웰컴·스미스클라인비첨 합병 · 런던·뉴욕증권거래소",
+ "chain": {
+  "groups": [
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "에이비엘바이오",
+      "id": "abl",
+      "item": "뇌혈관장벽 셔틀 플랫폼",
+      "note": "2025년 4월 기술수출",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "유한양행",
+      "id": "yuhan",
+      "item": "신약",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "한미약품",
+      "id": "hanmipharm",
+      "item": "신약",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "SK바이오팜",
+      "id": "skbp",
+      "item": "신약",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "HLB",
+      "id": "hlb",
+      "item": "신약",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "에이비엘바이오",
+      "id": "abl",
+      "item": "신약",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "리가켐바이오",
+      "id": "ligachem",
+      "item": "신약",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "머크(MSD)",
+      "id": "mrk",
+      "item": "신약",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "일라이릴리",
+      "id": "lly",
+      "item": "신약",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 14
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-gsk"
+  }
+ ],
+ "business": [
+  "백신: 대상포진·RSV·수막구균",
+  "특수의약: HIV(비브), 항암·면역",
+  "일반의약: 호흡기"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

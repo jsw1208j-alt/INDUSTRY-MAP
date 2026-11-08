@@ -1,0 +1,97 @@
+{
+ "v": 2,
+ "id": "ibk",
+ "name": "기업은행",
+ "country": "KR",
+ "codes": [
+  {
+   "code": "024110",
+   "label": "보통주"
+  }
+ ],
+ "market": "코스피",
+ "eyebrow": "금융·지배구조 사슬",
+ "summary": "중소기업 대출 1위 국책은행. 정부가 최대주주이고 중소기업 정책금융 역할을 한다.",
+ "role": "중소기업 은행",
+ "info": "서울 중구 · 1961년 설립 · 최대주주 기획재정부",
+ "chain": {
+  "groups": [
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "한국 정부·국회",
+      "id": "korgov",
+      "item": "최대주주(기획재정부)",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "KB금융",
+      "id": "kbfg",
+      "item": "은행",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "신한지주",
+      "id": "shinhan",
+      "item": "은행",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "하나금융지주",
+      "id": "hana",
+      "item": "은행",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "우리금융지주",
+      "id": "woori",
+      "item": "은행",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "JP모건",
+      "id": "jpm",
+      "item": "은행",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 5
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-ibk"
+  }
+ ],
+ "business": [
+  "은행: 중소기업 대출(시장점유율 1위)",
+  "비은행: IBK투자증권·IBK캐피탈 등",
+  "배당: 정부 배당 정책에 연동"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

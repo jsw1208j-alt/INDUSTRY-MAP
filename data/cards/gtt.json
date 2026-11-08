@@ -1,0 +1,70 @@
+{
+ "v": 2,
+ "id": "gtt",
+ "name": "GTT",
+ "country": "FR",
+ "codes": [
+  {
+   "code": "GTT",
+   "label": "종목코드"
+  }
+ ],
+ "market": "프랑스 상장",
+ "eyebrow": "조선·해운 사슬",
+ "summary": "LNG선 화물창 설계 기술 회사. 세계 LNG선 대부분이 GTT 멤브레인 기술을 쓰고, 조선소가 배를 지을 때마다 기술료를 받는다.",
+ "role": "LNG 화물창 기술",
+ "info": "프랑스 생레미레슈브뢰즈 · 1994년 가즈트랑스포르·테크니가즈 합병 · 유로넥스트",
+ "chain": {
+  "groups": [
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "HD현대중공업",
+      "id": "hhi",
+      "item": "LNG 화물창 기술 라이선스",
+      "note": "LNG선 한 척마다 로열티",
+      "ev": "일반"
+     },
+     {
+      "name": "삼성중공업",
+      "id": "shi",
+      "item": "LNG 화물창 기술 라이선스",
+      "note": "",
+      "ev": "일반"
+     },
+     {
+      "name": "한화오션",
+      "id": "hanwhaocean",
+      "item": "LNG 화물창 기술 라이선스",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 3
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-gtt"
+  }
+ ],
+ "business": [
+  "로열티: 신조 LNG선·FSRU·저장탱크 화물창 기술료. 매출 대부분",
+  "서비스: 운항 선박 기술 지원",
+  "디지털: 선박 성능 관리"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

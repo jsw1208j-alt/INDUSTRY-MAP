@@ -1,0 +1,111 @@
+{
+ "v": 2,
+ "id": "pana",
+ "name": "파나소닉",
+ "country": "JP",
+ "codes": [
+  {
+   "code": "6752",
+   "label": "종목코드"
+  }
+ ],
+ "market": "일본 상장",
+ "eyebrow": "환경·재활용 · 배터리·ESS 사슬",
+ "summary": "가전·전자부품·배터리 회사. 테슬라 원통형 배터리의 주요 공급사로 미국 네바다·캔자스에 공장이 있다.",
+ "role": "테슬라 원통형 셀",
+ "info": "일본 오사카 가도마 · 1918년 마쓰시타 고노스케 창업 · 도쿄증권거래소",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "테슬라",
+      "id": "tsla",
+      "item": "원통형 셀",
+      "note": "네바다·캔자스",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "레드우드 머티리얼즈",
+      "id": "redwood",
+      "item": "재생 소재",
+      "note": "네바다 공장 스크랩을 받아 다시 공급",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "LG에너지솔루션",
+      "id": "lgensol",
+      "item": "셀",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "삼성SDI",
+      "id": "sdi",
+      "item": "셀",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "SK온",
+      "id": "skon",
+      "item": "셀",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "CATL",
+      "id": "catl",
+      "item": "셀",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "BYD",
+      "id": "byd",
+      "item": "셀",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 5
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-pana"
+  }
+ ],
+ "business": [
+  "에너지: 원통형 EV 배터리(테슬라)",
+  "라이프스타일: 가전·공조",
+  "커넥트: 항공기 엔터테인먼트·공급망 소프트웨어",
+  "인더스트리: 전자부품"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

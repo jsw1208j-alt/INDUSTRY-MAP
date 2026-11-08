@@ -1,0 +1,91 @@
+{
+ "v": 2,
+ "id": "fcx",
+ "name": "프리포트",
+ "country": "US",
+ "codes": [
+  {
+   "code": "FCX",
+   "label": "티커"
+  }
+ ],
+ "market": "미국 상장",
+ "eyebrow": "철강·비철·건설기계 · 핵심광물·희토류 사슬",
+ "summary": "세계 최대급 구리 광산 회사. 인도네시아 그라스베르그와 미국·페루 광산에서 구리·금·몰리브덴을 캔다.",
+ "role": "구리",
+ "info": "미국 애리조나 피닉스 · 1987년 설립 · 뉴욕증권거래소",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "풍산",
+      "id": "poongsan",
+      "item": "구리 정광",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "고려아연",
+      "id": "krzinc",
+      "item": "비철·광물",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "영풍",
+      "id": "youngpoong",
+      "item": "비철·광물",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "풍산",
+      "id": "poongsan",
+      "item": "비철·광물",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "글렌코어",
+      "id": "glencore",
+      "item": "비철·광물",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 4
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-fcx"
+  }
+ ],
+ "business": [
+  "구리: 매출의 중심",
+  "금: 그라스베르그 부산물",
+  "몰리브덴",
+  "지역: 인도네시아·미국·페루"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

@@ -1,0 +1,146 @@
+{
+ "v": 2,
+ "id": "siemense",
+ "name": "지멘스 에너지",
+ "country": "DE",
+ "codes": [
+  {
+   "code": "ENR",
+   "label": "종목코드"
+  }
+ ],
+ "market": "독일 상장",
+ "eyebrow": "데이터센터 전력 · 신재생·수소 사슬",
+ "summary": "가스터빈·송전 장비 회사. 가스터빈과 변압기·HVDC는 주문이 넘치지만 풍력(지멘스 가메사)은 적자다.",
+ "role": "가스터빈·송전",
+ "info": "독일 뮌헨 · 2020년 지멘스에서 분사 · 프랑크푸르트증권거래소",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "하이퍼스케일러",
+      "id": "hyperscalers",
+      "item": "가스터빈·송전 장비",
+      "note": "",
+      "ev": "일반"
+     },
+     {
+      "name": "미국 유틸리티",
+      "id": "usutil",
+      "item": "가스터빈·송전 장비",
+      "note": "",
+      "ev": "일반"
+     },
+     {
+      "name": "오스테드",
+      "id": "orsted",
+      "item": "해상 풍력 터빈",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 3
+   },
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "씨에스윈드",
+      "id": "cswind",
+      "item": "풍력 타워",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "HD현대일렉트릭",
+      "id": "hde",
+      "item": "변압기",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "효성중공업",
+      "id": "hyosung",
+      "item": "변압기",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "일진전기",
+      "id": "iljin",
+      "item": "변압기",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "산일전기",
+      "id": "sanil",
+      "item": "변압기",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "제룡전기",
+      "id": "jeryong",
+      "item": "변압기",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "히타치(히타치 에너지)",
+      "id": "hitachi",
+      "item": "변압기",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "GE 버노바",
+      "id": "gev",
+      "item": "변압기",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "두산에너빌리티",
+      "id": "doosan",
+      "item": "가스터빈",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 12
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-siemense"
+  }
+ ],
+ "business": [
+  "가스 서비스: 가스터빈·서비스",
+  "그리드 테크놀로지: 변압기·HVDC·변전소",
+  "산업 전환: 산업용 증기터빈·전기분해",
+  "지멘스 가메사: 풍력 터빈"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

@@ -1,0 +1,75 @@
+{
+ "v": 2,
+ "id": "jinair",
+ "name": "진에어",
+ "country": "KR",
+ "codes": [
+  {
+   "code": "272450",
+   "label": "보통주"
+  }
+ ],
+ "market": "코스피",
+ "eyebrow": "항공·우주 · 여행·면세·카지노 사슬",
+ "summary": "대한항공 계열 저비용항공사.",
+ "role": "대한항공 계열 LCC",
+ "info": "서울 강서 · 2008년 설립 · 2017년 코스피",
+ "chain": {
+  "groups": [
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "대한항공",
+      "id": "kal",
+      "item": "자회사",
+      "note": "대한항공 지분 약 55%",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "대한항공",
+      "id": "kal",
+      "item": "항공",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "제주항공",
+      "id": "jeju",
+      "item": "항공",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 2
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-jinair"
+  }
+ ],
+ "business": [
+  "여객: 일본·동남아·중장거리",
+  "화물"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

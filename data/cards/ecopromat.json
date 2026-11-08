@@ -1,0 +1,68 @@
+{
+ "v": 2,
+ "id": "ecopromat",
+ "name": "에코프로머티리얼즈",
+ "country": "KR",
+ "codes": [
+  {
+   "code": "450080",
+   "label": "보통주"
+  }
+ ],
+ "market": "코스피",
+ "eyebrow": "환경·재활용 · 배터리·ESS 사슬",
+ "summary": "양극재의 전 단계인 전구체를 만든다.",
+ "role": "양극재 전구체",
+ "info": "경북 포항 · 2017년 설립 · 2023년 코스피",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "에코프로비엠",
+      "id": "ecoprobm",
+      "item": "양극재 전구체",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "에코프로",
+      "id": "ecopro",
+      "item": "지분(모회사)",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-ecopromat"
+  }
+ ],
+ "business": [
+  "전구체: 하이니켈 NCM",
+  "원료: 니켈 정제"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

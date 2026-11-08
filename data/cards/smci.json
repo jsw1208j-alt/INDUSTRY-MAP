@@ -1,0 +1,68 @@
+{
+ "v": 2,
+ "id": "smci",
+ "name": "슈퍼마이크로",
+ "country": "US",
+ "codes": [
+  {
+   "code": "SMCI",
+   "label": "티커"
+  }
+ ],
+ "market": "미국 상장",
+ "eyebrow": "AI 가속기·서버 사슬",
+ "summary": "AI 서버·랙 회사. 엔비디아 GPU 서버를 빨리 설계해 내놓고 액체냉각 랙에 강하다.",
+ "role": "AI 서버",
+ "info": "미국 캘리포니아 새너제이 · 1993년 찰스 리앙 창업 · 나스닥",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "스페이스X(xAI 포함)",
+      "id": "spacex",
+      "item": "AI 서버",
+      "note": "xAI 데이터센터",
+      "ev": "보도"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "엔비디아",
+      "id": "nvda",
+      "item": "GPU·보드",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-smci"
+  }
+ ],
+ "business": [
+  "서버·스토리지: GPU 서버, 액체냉각 랙 단위 시스템. 매출 대부분",
+  "고객: xAI 등 AI 클라우드·데이터센터"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

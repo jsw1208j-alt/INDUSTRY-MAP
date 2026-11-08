@@ -1,0 +1,97 @@
+{
+ "v": 2,
+ "id": "nxp",
+ "name": "NXP",
+ "country": "NL",
+ "codes": [
+  {
+   "code": "NXPI",
+   "label": "종목코드"
+  }
+ ],
+ "market": "네덜란드 상장",
+ "eyebrow": "반도체 장비·소재 · 자동차 사슬",
+ "summary": "차량·산업·IoT용 프로세서와 통신 칩 회사.",
+ "role": "차량용 프로세서·레이더",
+ "info": "네덜란드 에인트호번 · 2006년 필립스에서 분사 · 나스닥",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "현대차",
+      "id": "hmc",
+      "item": "차량 MCU·레이더 칩",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "DB하이텍",
+      "id": "dbhitek",
+      "item": "아날로그·전력 칩",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "인피니언",
+      "id": "infineon",
+      "item": "아날로그·전력 칩",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "텍사스인스트루먼트",
+      "id": "txn",
+      "item": "아날로그·전력 칩",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "온세미",
+      "id": "onsemi",
+      "item": "아날로그·전력 칩",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "르네사스",
+      "id": "renesas",
+      "item": "아날로그·전력 칩",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 5
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-nxp"
+  }
+ ],
+ "business": [
+  "자동차: MCU·레이더·배터리 관리",
+  "산업·IoT",
+  "모바일: NFC·보안"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

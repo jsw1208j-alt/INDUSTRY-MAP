@@ -1,0 +1,90 @@
+{
+ "v": 2,
+ "id": "dongwon",
+ "name": "동원산업",
+ "country": "KR",
+ "codes": [
+  {
+   "code": "006040",
+   "label": "보통주"
+  }
+ ],
+ "market": "코스피",
+ "eyebrow": "식량·농업·식품 사슬",
+ "summary": "원양어업·수산 가공·스타키스트(미국 참치캔).",
+ "role": "수산·참치(스타키스트)",
+ "info": "서울 · 1969년 설립 · 코스피",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "월마트",
+      "id": "wmt",
+      "item": "스타키스트 참치캔",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "CJ제일제당",
+      "id": "cjcj",
+      "item": "식품",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "대상",
+      "id": "daesang",
+      "item": "식품",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "오뚜기",
+      "id": "ottogi",
+      "item": "식품",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "하림",
+      "id": "harim",
+      "item": "식품",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 4
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-dongwon"
+  }
+ ],
+ "business": [
+  "수산",
+  "스타키스트",
+  "물류(동원로엑스)"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:28+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

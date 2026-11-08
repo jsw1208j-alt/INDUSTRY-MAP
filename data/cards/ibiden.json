@@ -1,0 +1,102 @@
+{
+ "v": 2,
+ "id": "ibiden",
+ "name": "이비덴",
+ "country": "JP",
+ "codes": [
+  {
+   "code": "4062",
+   "label": "종목코드"
+  }
+ ],
+ "market": "일본 상장",
+ "eyebrow": "AI 가속기·서버 사슬",
+ "summary": "고성능 패키지 기판(FC-BGA) 회사. 인텔·엔비디아 등 서버·AI 칩 기판을 만든다.",
+ "role": "ABF 기판",
+ "info": "일본 기후현 오가키 · 1912년 설립 · 도쿄증권거래소",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "엔비디아",
+      "id": "nvda",
+      "item": "ABF 패키지 기판",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "아지노모토",
+      "id": "ajinomoto",
+      "item": "ABF 절연 필름",
+      "note": "기판 업체 대부분이 이 필름을 쓴다",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "삼성전기",
+      "id": "semco",
+      "item": "패키지 기판",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "대덕전자",
+      "id": "daeduck",
+      "item": "패키지 기판",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "LG이노텍",
+      "id": "lginnotek",
+      "item": "패키지 기판",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "유니마이크론",
+      "id": "unimicron",
+      "item": "패키지 기판",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 4
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-ibiden"
+  }
+ ],
+ "business": [
+  "전자: FC-BGA 패키지 기판. 이익의 중심",
+  "세라믹: 디젤 배기 필터·특수 탄소"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

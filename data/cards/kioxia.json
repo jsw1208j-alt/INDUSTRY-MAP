@@ -1,0 +1,90 @@
+{
+ "v": 2,
+ "id": "kioxia",
+ "name": "키옥시아",
+ "country": "JP",
+ "codes": [
+  {
+   "code": "285A",
+   "label": "종목코드"
+  }
+ ],
+ "market": "일본 상장",
+ "eyebrow": "HBM·메모리 사슬",
+ "summary": "세계 상위 낸드 회사. 샌디스크와 일본 요카이치·기타카미 공장을 공동 운영하고, SK하이닉스가 간접 지분을 갖고 있다.",
+ "role": "낸드 2위권",
+ "info": "일본 도쿄 · 2018년 도시바 메모리 분사 · 2024년 도쿄증권거래소 상장",
+ "chain": {
+  "groups": [
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "SK하이닉스",
+      "id": "skh",
+      "item": "간접 지분(베인 컨소시엄)",
+      "note": "",
+      "ev": "확인"
+     },
+     {
+      "name": "샌디스크",
+      "id": "sndk",
+      "item": "낸드 공장 공동 운영",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 2
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "삼성전자",
+      "id": "sec",
+      "item": "낸드·SSD",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "SK하이닉스",
+      "id": "skh",
+      "item": "낸드·SSD",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "샌디스크",
+      "id": "sndk",
+      "item": "낸드·SSD",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 3
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-kioxia"
+  }
+ ],
+ "business": [
+  "SSD·스토리지: 데이터센터·PC용",
+  "스마트 디바이스: 스마트폰 낸드",
+  "기술: BiCS 3D 낸드"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

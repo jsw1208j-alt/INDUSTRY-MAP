@@ -1,0 +1,111 @@
+{
+ "v": 2,
+ "id": "catl",
+ "name": "CATL",
+ "country": "CN",
+ "codes": [
+  {
+   "code": "300750",
+   "label": "종목코드"
+  }
+ ],
+ "market": "중국 상장",
+ "eyebrow": "배터리·ESS 사슬",
+ "summary": "세계 1위 배터리 회사. 전기차·ESS 배터리 모두 1위이고 나트륨이온 배터리도 먼저 양산했다.",
+ "role": "배터리 1위",
+ "info": "중국 푸젠성 닝더 · 2011년 쩡위췬 창업 · 선전·홍콩증권거래소",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "테슬라",
+      "id": "tsla",
+      "item": "LFP 셀",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "포드",
+      "id": "ford",
+      "item": "LFP 기술 라이선스",
+      "note": "미시간 공장",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "LG에너지솔루션",
+      "id": "lgensol",
+      "item": "셀",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "삼성SDI",
+      "id": "sdi",
+      "item": "셀",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "SK온",
+      "id": "skon",
+      "item": "셀",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "BYD",
+      "id": "byd",
+      "item": "셀",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "파나소닉",
+      "id": "pana",
+      "item": "셀",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 5
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-catl"
+  }
+ ],
+ "business": [
+  "EV 배터리: LFP·NCM. 테슬라·BMW·폭스바겐 등",
+  "ESS 배터리: 세계 1위",
+  "신기술: 나트륨이온·고속충전",
+  "해외: 헝가리·독일·스페인(스텔란티스 합작)"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

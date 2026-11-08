@@ -1,0 +1,82 @@
+{
+ "v": 2,
+ "id": "sap",
+ "name": "SAP",
+ "country": "DE",
+ "codes": [
+  {
+   "code": "SAP",
+   "label": "종목코드"
+  }
+ ],
+ "market": "독일 상장",
+ "eyebrow": "소프트웨어·보안 사슬",
+ "summary": "ERP 소프트웨어 세계 1위.",
+ "role": "ERP 1위",
+ "info": "독일 발도르프 · 1972년 설립 · 프랑크푸르트·뉴욕",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "기업·개인 고객",
+      "id": "enterprises",
+      "item": "ERP",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "세일즈포스",
+      "id": "crm",
+      "item": "업무 소프트웨어",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "서비스나우",
+      "id": "now",
+      "item": "업무 소프트웨어",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "더존비즈온",
+      "id": "douzone",
+      "item": "업무 소프트웨어",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 3
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-sap"
+  }
+ ],
+ "business": [
+  "클라우드 ERP",
+  "비즈니스 AI"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

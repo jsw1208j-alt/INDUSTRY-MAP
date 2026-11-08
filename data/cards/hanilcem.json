@@ -1,0 +1,68 @@
+{
+ "v": 2,
+ "id": "hanilcem",
+ "name": "한일시멘트",
+ "country": "KR",
+ "codes": [
+  {
+   "code": "300720",
+   "label": "보통주"
+  }
+ ],
+ "market": "코스피",
+ "eyebrow": "건설·건자재 사슬",
+ "summary": "시멘트·레미탈 회사.",
+ "role": "시멘트·레미탈",
+ "info": "서울 · 1961년 설립 · 코스피",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "GS건설",
+      "id": "gsenc",
+      "item": "시멘트·레미탈",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "쌍용C&E",
+      "id": "sscne",
+      "item": "시멘트",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-hanilcem"
+  }
+ ],
+ "business": [
+  "시멘트",
+  "레미탈"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

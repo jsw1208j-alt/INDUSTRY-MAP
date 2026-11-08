@@ -1,0 +1,98 @@
+{
+ "v": 2,
+ "id": "kumho",
+ "name": "금호석유화학",
+ "country": "KR",
+ "codes": [
+  {
+   "code": "011780",
+   "label": "보통주"
+  }
+ ],
+ "market": "코스피",
+ "eyebrow": "정유·화학·가스 · 특수화학·소재 · 자동차 사슬",
+ "summary": "합성고무 세계적 회사. 타이어용 합성고무와 의료용 장갑 원료(NB라텍스)가 주력이고, 페놀·에너지 사업도 한다.",
+ "role": "합성고무",
+ "info": "서울 중구 · 1976년 설립 · 금호석유화학그룹",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "한국타이어앤테크놀로지",
+      "id": "hankook",
+      "item": "합성고무",
+      "note": "타이어 원료",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "LG화학",
+      "id": "lgchem",
+      "item": "석유화학",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "롯데케미칼",
+      "id": "lotte",
+      "item": "석유화학",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "한화솔루션",
+      "id": "hsol",
+      "item": "석유화학",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "다우",
+      "id": "dow",
+      "item": "석유화학",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "시노펙",
+      "id": "sinopec",
+      "item": "석유화학",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 5
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-kumho"
+  }
+ ],
+ "business": [
+  "합성고무: SBR·BR(타이어용), NB라텍스(니트릴 장갑용, 세계 1위권)",
+  "합성수지: ABS·PS",
+  "페놀유도체: 금호피앤비화학",
+  "에너지: 열병합 발전"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

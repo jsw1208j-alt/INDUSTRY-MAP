@@ -1,0 +1,68 @@
+{
+ "v": 2,
+ "id": "bwxt",
+ "name": "BWXT",
+ "country": "US",
+ "codes": [
+  {
+   "code": "BWXT",
+   "label": "티커"
+  }
+ ],
+ "market": "미국 상장",
+ "eyebrow": "원전·SMR 사슬",
+ "summary": "미 해군 원자로를 독점 제작하는 회사. 핵추진 잠수함·항공모함 원자로와 원전 부품·연료, 의료용 동위원소를 만든다.",
+ "role": "원자로 부품·핵연료",
+ "info": "미국 버지니아 린치버그 · 2015년 밥콕앤윌콕스에서 분사 · 뉴욕증권거래소",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "미 해군",
+      "id": "usnavy",
+      "item": "해군 원자로",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "두산에너빌리티",
+      "id": "doosan",
+      "item": "원전 기자재",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-bwxt"
+  }
+ ],
+ "business": [
+  "정부 운영: 해군 원자로·핵연료, 국방 프로그램",
+  "상업 운영: 캐나다 원전 부품, SMR 부품, 의료 동위원소"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

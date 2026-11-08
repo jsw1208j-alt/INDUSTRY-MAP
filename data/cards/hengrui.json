@@ -1,0 +1,56 @@
+{
+ "v": 2,
+ "id": "hengrui",
+ "name": "항서제약",
+ "country": "CN",
+ "codes": [
+  {
+   "code": "600276",
+   "label": "종목코드"
+  }
+ ],
+ "market": "중국 상장",
+ "eyebrow": "제약·바이오 사슬",
+ "summary": "중국 1위 제약사. 항암 신약과 기술수출(해외 라이선스 아웃)을 늘리고 있고 HLB와 간암 병용요법을 개발한다.",
+ "role": "중국 제약 1위",
+ "info": "중국 장쑤성 롄윈강 · 1970년 설립 · 상하이·홍콩증권거래소",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "HLB",
+      "id": "hlb",
+      "item": "간암 병용 파트너",
+      "note": "캄렐리주맙",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-hengrui"
+  }
+ ],
+ "business": [
+  "항암: PD-1 캄렐리주맙 등",
+  "기술수출: 비만·항암 후보물질 해외 계약",
+  "기타: 마취·조영제"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

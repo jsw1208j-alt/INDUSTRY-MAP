@@ -1,0 +1,83 @@
+{
+ "v": 2,
+ "id": "lynas",
+ "name": "라이너스",
+ "country": "AU",
+ "codes": [
+  {
+   "code": "LYC",
+   "label": "종목코드"
+  }
+ ],
+ "market": "호주 상장",
+ "eyebrow": "핵심광물·희토류 사슬",
+ "summary": "중국 밖 최대 희토류 생산·분리 회사.",
+ "role": "중국 밖 희토류 1위",
+ "info": "호주 퍼스 · 1983년 설립 · 호주증권거래소",
+ "chain": {
+  "groups": [
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "미 국방부",
+      "id": "dod",
+      "item": "텍사스 중희토 분리 공장",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "MP머티리얼즈",
+      "id": "mp",
+      "item": "희토류",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "북방희토",
+      "id": "northrare",
+      "item": "희토류",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "성림첨단산업",
+      "id": "sungrim",
+      "item": "희토류",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 3
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-lynas"
+  }
+ ],
+ "business": [
+  "광산: 마운트웰드",
+  "분리: 말레이시아 콴탄·호주 칼굴리",
+  "미국 텍사스 중희토(계획)"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

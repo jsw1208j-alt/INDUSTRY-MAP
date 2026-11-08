@@ -1,0 +1,76 @@
+{
+ "v": 2,
+ "id": "deere",
+ "name": "디어",
+ "country": "US",
+ "codes": [
+  {
+   "code": "DE",
+   "label": "티커"
+  }
+ ],
+ "market": "미국 상장",
+ "eyebrow": "기계·철도·농기계 사슬",
+ "summary": "농기계 세계 1위(존디어).",
+ "role": "농기계 1위",
+ "info": "미국 일리노이 몰린 · 1837년 설립 · 뉴욕증권거래소",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "미국 농가",
+      "id": "usfarm",
+      "item": "트랙터·콤바인",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "대동",
+      "id": "daedong",
+      "item": "농기계",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "TYM",
+      "id": "tym",
+      "item": "농기계",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 2
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-deere"
+  }
+ ],
+ "business": [
+  "농기계",
+  "건설·임업",
+  "금융"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

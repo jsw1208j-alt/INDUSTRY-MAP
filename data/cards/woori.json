@@ -1,0 +1,97 @@
+{
+ "v": 2,
+ "id": "woori",
+ "name": "우리금융지주",
+ "country": "KR",
+ "codes": [
+  {
+   "code": "316140",
+   "label": "보통주"
+  }
+ ],
+ "market": "코스피",
+ "eyebrow": "금융·지배구조 사슬",
+ "summary": "우리은행 중심 금융지주. 2024년 증권사(우리투자증권)를 출범시켰고 2025년 동양생명·ABL생명을 인수해 보험을 붙였다.",
+ "role": "은행·보험 확장",
+ "info": "서울 중구 · 2019년 금융지주 재출범",
+ "chain": {
+  "groups": [
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "국민연금",
+      "id": "nps",
+      "item": "주요 주주",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "KB금융",
+      "id": "kbfg",
+      "item": "은행",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "신한지주",
+      "id": "shinhan",
+      "item": "은행",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "하나금융지주",
+      "id": "hana",
+      "item": "은행",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "기업은행",
+      "id": "ibk",
+      "item": "은행",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "JP모건",
+      "id": "jpm",
+      "item": "은행",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 5
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-woori"
+  }
+ ],
+ "business": [
+  "은행: 우리은행. 이익 대부분",
+  "비은행: 우리카드, 우리투자증권, 동양생명·ABL생명(2025 인수)",
+  "주주환원: 배당·자사주"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

@@ -1,0 +1,95 @@
+{
+ "v": 2,
+ "id": "northrare",
+ "name": "북방희토",
+ "country": "CN",
+ "codes": [
+  {
+   "code": "600111",
+   "label": "종목코드"
+  }
+ ],
+ "market": "중국 상장",
+ "eyebrow": "핵심광물·희토류 사슬",
+ "summary": "세계 최대 경희토 생산사(국영).",
+ "role": "중국 희토류 1위",
+ "info": "중국 내몽골 바오터우 · 1961년 설립 · 상하이증권거래소",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "성림첨단산업",
+      "id": "sungrim",
+      "item": "희토류 원료",
+      "note": "",
+      "ev": "보도"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "중국 정부",
+      "id": "chinagov",
+      "item": "국영·생산 쿼터",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "MP머티리얼즈",
+      "id": "mp",
+      "item": "희토류",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "라이너스",
+      "id": "lynas",
+      "item": "희토류",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "성림첨단산업",
+      "id": "sungrim",
+      "item": "희토류",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 3
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-northrare"
+  }
+ ],
+ "business": [
+  "희토 정광·산화물",
+  "금속·자석 소재"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

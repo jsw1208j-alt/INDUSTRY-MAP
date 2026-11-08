@@ -1,0 +1,98 @@
+{
+ "v": 2,
+ "id": "infineon",
+ "name": "인피니언",
+ "country": "DE",
+ "codes": [
+  {
+   "code": "IFX",
+   "label": "종목코드"
+  }
+ ],
+ "market": "독일 상장",
+ "eyebrow": "반도체 장비·소재 · 자동차 사슬",
+ "summary": "자동차·산업·전력용 반도체 회사. MCU·전력 MOSFET·IGBT·SiC를 만든다.",
+ "role": "차량용·전력반도체 1위",
+ "info": "독일 노이비베르크 · 1999년 지멘스에서 분사 · 프랑크푸르트",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "현대차",
+      "id": "hmc",
+      "item": "SiC·IGBT 전력반도체",
+      "note": "현대차·기아 장기공급 계약",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "DB하이텍",
+      "id": "dbhitek",
+      "item": "아날로그·전력 칩",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "텍사스인스트루먼트",
+      "id": "txn",
+      "item": "아날로그·전력 칩",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "온세미",
+      "id": "onsemi",
+      "item": "아날로그·전력 칩",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "NXP",
+      "id": "nxp",
+      "item": "아날로그·전력 칩",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "르네사스",
+      "id": "renesas",
+      "item": "아날로그·전력 칩",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 5
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-infineon"
+  }
+ ],
+ "business": [
+  "자동차: MCU·전력반도체",
+  "산업 전력",
+  "전력·센서: AI 서버 전원",
+  "보안 칩"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

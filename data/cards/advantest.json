@@ -1,0 +1,97 @@
+{
+ "v": 2,
+ "id": "advantest",
+ "name": "어드밴테스트",
+ "country": "JP",
+ "codes": [
+  {
+   "code": "6857",
+   "label": "종목코드"
+  }
+ ],
+ "market": "일본 상장",
+ "eyebrow": "HBM·메모리 · 반도체 장비·소재 사슬",
+ "summary": "반도체 테스트 장비 1위 회사. 엔비디아 GPU 등 AI 칩 테스트 장비(SoC 테스터)를 사실상 독점 공급하고 메모리 테스터도 강하다.",
+ "role": "테스트 장비 1위",
+ "info": "일본 도쿄 · 1954년 설립 · 도쿄증권거래소",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "TSMC",
+      "id": "tsmc",
+      "item": "AI 칩 테스트 장비",
+      "note": "엔비디아 물량 테스트",
+      "ev": "일반"
+     },
+     {
+      "name": "SK하이닉스",
+      "id": "skh",
+      "item": "메모리 테스터",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 2
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "ISC",
+      "id": "isc",
+      "item": "테스트 장비·소켓",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "리노공업",
+      "id": "leeno",
+      "item": "테스트 장비·소켓",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "테크윙",
+      "id": "techwing",
+      "item": "테스트 장비·소켓",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "테라다인",
+      "id": "teradyne",
+      "item": "테스트 장비·소켓",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 4
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-advantest"
+  }
+ ],
+ "business": [
+  "SoC 테스터: V93000. AI·HPC 칩 테스트",
+  "메모리 테스터: DRAM·HBM",
+  "핸들러·서비스: 테스트 셀 솔루션"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

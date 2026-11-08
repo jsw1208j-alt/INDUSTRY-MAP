@@ -1,0 +1,104 @@
+{
+ "v": 2,
+ "id": "abbv",
+ "name": "애브비",
+ "country": "US",
+ "codes": [
+  {
+   "code": "ABBV",
+   "label": "티커"
+  }
+ ],
+ "market": "미국 상장",
+ "eyebrow": "제약·바이오 사슬",
+ "summary": "대형 제약사. 면역(스카이리치·린보크)과 미용(보톡스·쥬비덤), 신경과학을 한다.",
+ "role": "보톡스",
+ "info": "미국 일리노이 노스시카고 · 2013년 애보트에서 분사 · 뉴욕증권거래소",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "환자·의료기관",
+      "id": "patients",
+      "item": "보톡스",
+      "note": "미국 미용 톡신 1위",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "휴젤",
+      "id": "hugel",
+      "item": "톡신·미용의료",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "대웅제약",
+      "id": "daewoong",
+      "item": "톡신·미용의료",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "클래시스",
+      "id": "classys",
+      "item": "톡신·미용의료",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "파마리서치",
+      "id": "pharmaresearch",
+      "item": "톡신·미용의료",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "갈더마",
+      "id": "galderma",
+      "item": "톡신·미용의료",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "에볼루스",
+      "id": "evolus",
+      "item": "톡신·미용의료",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 6
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-abbv"
+  }
+ ],
+ "business": [
+  "면역: 스카이리치·린보크(휴미라 후속)",
+  "미용: 보톡스·쥬비덤(앨러간)",
+  "신경과학·항암"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

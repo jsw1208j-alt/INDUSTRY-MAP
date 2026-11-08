@@ -1,0 +1,104 @@
+{
+ "v": 2,
+ "id": "ncsoft",
+ "name": "엔씨소프트",
+ "country": "KR",
+ "codes": [
+  {
+   "code": "036570",
+   "label": "보통주"
+  }
+ ],
+ "market": "코스피",
+ "eyebrow": "인터넷·게임 사슬",
+ "summary": "MMORPG 리니지 시리즈로 성장한 게임 회사. 리니지 매출이 줄면서 구조조정을 했고, 아이온2 등 신작으로 반등을 노린다.",
+ "role": "리니지",
+ "info": "경기 성남(판교) · 1997년 김택진 창업",
+ "chain": {
+  "groups": [
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "알파벳(구글)",
+      "id": "googl",
+      "item": "구글플레이 수수료",
+      "note": "모바일 게임 매출의 약 30%가 앱 마켓으로",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "크래프톤",
+      "id": "krafton",
+      "item": "게임",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "넷마블",
+      "id": "netmarble",
+      "item": "게임",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "시프트업",
+      "id": "shiftup",
+      "item": "게임",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "텐센트",
+      "id": "tcehy",
+      "item": "게임",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "소니",
+      "id": "sony",
+      "item": "게임",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "닌텐도",
+      "id": "nintendo",
+      "item": "게임",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 6
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-ncsoft"
+  }
+ ],
+ "business": [
+  "리니지 시리즈: 리니지M·2M·W. 매출의 중심",
+  "신작: 아이온2, 슈팅·전략 장르 신작",
+  "퍼블리싱: 해외 퍼블리싱·투자"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

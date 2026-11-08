@@ -1,0 +1,55 @@
+{
+ "v": 2,
+ "id": "mcnex",
+ "name": "엠씨넥스",
+ "country": "KR",
+ "codes": [
+  {
+   "code": "097520",
+   "label": "보통주"
+  }
+ ],
+ "market": "코스닥",
+ "eyebrow": "스마트폰·PC·가전 사슬",
+ "summary": "스마트폰과 자동차 카메라 모듈.",
+ "role": "모바일·차량 카메라",
+ "info": "인천 · 2004년 설립 · 2012년 코스닥",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "삼성전자",
+      "id": "sec",
+      "item": "카메라 모듈",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-mcnex"
+  }
+ ],
+ "business": [
+  "모바일 카메라",
+  "차량 카메라: 전후방·서라운드"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

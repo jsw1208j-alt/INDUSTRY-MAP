@@ -1,0 +1,56 @@
+{
+ "v": 2,
+ "id": "regn",
+ "name": "리제네론",
+ "country": "US",
+ "codes": [
+  {
+   "code": "REGN",
+   "label": "티커"
+  }
+ ],
+ "market": "미국 상장",
+ "eyebrow": "제약·바이오 사슬",
+ "summary": "바이오 신약사.",
+ "role": "아일리아·듀피젠트",
+ "info": "미국 뉴욕 태리타운 · 1988년 설립 · 나스닥",
+ "chain": {
+  "groups": [
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "사노피",
+      "id": "sny",
+      "item": "듀피젠트 공동 개발·판매",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-regn"
+  }
+ ],
+ "business": [
+  "안과: 아일리아",
+  "면역: 듀피젠트(사노피 공동)",
+  "항암"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

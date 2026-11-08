@@ -1,0 +1,117 @@
+{
+ "v": 2,
+ "id": "lgd",
+ "name": "LG디스플레이",
+ "country": "KR",
+ "codes": [
+  {
+   "code": "034220",
+   "label": "보통주"
+  }
+ ],
+ "market": "코스피",
+ "eyebrow": "디스플레이 · 스마트폰·PC·가전 사슬",
+ "summary": "대형 OLED를 사실상 혼자 만드는 디스플레이 회사. TV·모니터용 대형 OLED, 아이폰·맥용 중소형 OLED, 차량용 디스플레이를 만든다.",
+ "role": "OLED",
+ "info": "서울 영등포(공장 경기 파주·경북 구미) · 1999년 LG·필립스 합작으로 출발 · LG그룹",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "LG전자",
+      "id": "lge",
+      "item": "TV용 OLED 패널",
+      "note": "",
+      "ev": "확인"
+     },
+     {
+      "name": "애플",
+      "id": "aapl",
+      "item": "아이폰 OLED",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 2
+   },
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "LX세미콘",
+      "id": "lxsemi",
+      "item": "디스플레이 구동칩",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "LG전자",
+      "id": "lge",
+      "item": "최대주주(약 38%)",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "삼성디스플레이",
+      "id": "sdc",
+      "item": "디스플레이",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "BOE",
+      "id": "boe",
+      "item": "디스플레이",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "TCL테크(CSOT)",
+      "id": "tcl",
+      "item": "패널",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 3
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-lgd"
+  }
+ ],
+ "business": [
+  "대형 OLED: TV·모니터 패널. LG전자·소니 등",
+  "중소형 OLED: 애플 아이폰·아이패드·맥북·워치",
+  "차량용: P-OLED·LCD, 차량용 디스플레이 세계 1위권",
+  "구조조정: 중국 LCD 공장 매각"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

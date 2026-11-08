@@ -1,0 +1,103 @@
+{
+ "v": 2,
+ "id": "boe",
+ "name": "BOE",
+ "country": "CN",
+ "codes": [
+  {
+   "code": "000725",
+   "label": "종목코드"
+  }
+ ],
+ "market": "중국 상장",
+ "eyebrow": "디스플레이 · 스마트폰·PC·가전 사슬",
+ "summary": "세계 1위 LCD 패널 회사이자 OLED 추격자. 아이폰 OLED 일부를 공급하고 8.6세대 IT OLED 라인을 짓는다.",
+ "role": "중국 디스플레이 1위",
+ "info": "중국 베이징 · 1993년 설립 · 선전증권거래소",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "애플",
+      "id": "aapl",
+      "item": "아이폰 OLED 일부",
+      "note": "",
+      "ev": "일반"
+     },
+     {
+      "name": "하이얼",
+      "id": "haier",
+      "item": "TV·가전 패널",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 2
+   },
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "선익시스템",
+      "id": "sunic",
+      "item": "8.6세대 증착기",
+      "note": "",
+      "ev": "보도"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "삼성디스플레이",
+      "id": "sdc",
+      "item": "디스플레이",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "LG디스플레이",
+      "id": "lgd",
+      "item": "디스플레이",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "TCL테크(CSOT)",
+      "id": "tcl",
+      "item": "패널",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 3
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-boe"
+  }
+ ],
+ "business": [
+  "LCD: TV·모니터·노트북 패널",
+  "OLED: 스마트폰·IT",
+  "기타: 센서·스마트 헬스"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

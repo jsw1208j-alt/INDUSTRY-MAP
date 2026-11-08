@@ -1,0 +1,105 @@
+{
+ "v": 2,
+ "id": "met",
+ "name": "메트라이프",
+ "country": "US",
+ "codes": [
+  {
+   "code": "MET",
+   "label": "티커"
+  }
+ ],
+ "market": "미국 상장",
+ "eyebrow": "금융·지배구조 사슬",
+ "summary": "미국 최대 생명보험사 중 하나. 단체보험·연금·자산운용을 하고 한국·일본 등 아시아 사업이 크다.",
+ "role": "미국 생명보험",
+ "info": "미국 뉴욕 · 1868년 설립 · 뉴욕증권거래소",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "미국 소비자",
+      "id": "uscons",
+      "item": "생명보험",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "삼성생명",
+      "id": "samlife",
+      "item": "보험",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "삼성화재",
+      "id": "samfire",
+      "item": "보험",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "메리츠금융지주",
+      "id": "meritz",
+      "item": "보험",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "DB손해보험",
+      "id": "dbins",
+      "item": "보험",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "한화생명",
+      "id": "hanwhalife",
+      "item": "보험",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "현대해상",
+      "id": "hyundaimarine",
+      "item": "보험",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 6
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-met"
+  }
+ ],
+ "business": [
+  "그룹 혜택: 단체 생명·치과·장애 보험",
+  "퇴직·소득 솔루션: 연금",
+  "아시아: 일본·한국 등",
+  "자산운용: 메트라이프 인베스트먼트"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

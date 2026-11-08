@@ -1,0 +1,139 @@
+{
+ "v": 2,
+ "id": "sony",
+ "name": "소니",
+ "country": "JP",
+ "codes": [
+  {
+   "code": "SONY",
+   "label": "종목코드"
+  }
+ ],
+ "market": "일본 상장",
+ "eyebrow": "스마트폰·PC·가전 · 인터넷·게임 사슬",
+ "summary": "게임·음악·영화·이미지센서 회사. 플레이스테이션과 세계 1위 이미지센서를 갖고 있다. 금융 자회사는 2025년 분리 상장했다.",
+ "role": "게임·이미지센서",
+ "info": "일본 도쿄 · 1946년 설립 · 도쿄·뉴욕증권거래소",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "애플",
+      "id": "aapl",
+      "item": "이미지센서",
+      "note": "",
+      "ev": "확인"
+     },
+     {
+      "name": "시프트업",
+      "id": "shiftup",
+      "item": "스텔라 블레이드 PS5 퍼블리싱",
+      "note": "2024년",
+      "ev": "확인"
+     }
+    ],
+    "total": 2
+   },
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "펄어비스",
+      "id": "pearl",
+      "item": "콘솔 게임 유통",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "삼성전자",
+      "id": "sec",
+      "item": "가전·TV",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "LG전자",
+      "id": "lge",
+      "item": "가전·TV",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "코웨이",
+      "id": "coway",
+      "item": "가전·TV",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "월풀",
+      "id": "whirlpool",
+      "item": "가전·TV",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "하이얼",
+      "id": "haier",
+      "item": "가전·TV",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "크래프톤",
+      "id": "krafton",
+      "item": "게임",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "엔씨소프트",
+      "id": "ncsoft",
+      "item": "게임",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "넷마블",
+      "id": "netmarble",
+      "item": "게임",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 11
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-sony"
+  }
+ ],
+ "business": [
+  "게임: 플레이스테이션·게임 소프트",
+  "음악: 소니뮤직",
+  "영화: 소니 픽처스",
+  "이미징·센싱: 이미지센서(애플 공급)"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

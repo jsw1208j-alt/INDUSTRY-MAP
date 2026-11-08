@@ -1,0 +1,75 @@
+{
+ "v": 2,
+ "id": "schneider",
+ "name": "슈나이더 일렉트릭",
+ "country": "FR",
+ "codes": [
+  {
+   "code": "SU",
+   "label": "종목코드"
+  }
+ ],
+ "market": "프랑스 상장",
+ "eyebrow": "데이터센터 전력 사슬",
+ "summary": "에너지 관리·자동화 회사. 배전·UPS(APC)·데이터센터 냉각(모티베어 인수)과 산업 자동화 소프트웨어(아베바)를 한다.",
+ "role": "배전·UPS·냉각",
+ "info": "프랑스 뤼에유말메종 · 1836년 설립 · 유로넥스트",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "하이퍼스케일러",
+      "id": "hyperscalers",
+      "item": "배전·UPS·냉각",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "LS일렉트릭",
+      "id": "lselec",
+      "item": "배전·전력관리",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "이튼",
+      "id": "eaton",
+      "item": "배전·전력관리",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 2
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-schneider"
+  }
+ ],
+ "business": [
+  "에너지 관리: 배전·UPS·데이터센터 냉각. 매출 대부분",
+  "산업 자동화: PLC·드라이브·아베바 소프트웨어"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

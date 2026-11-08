@@ -1,0 +1,82 @@
+{
+ "v": 2,
+ "id": "sumco",
+ "name": "섬코",
+ "country": "JP",
+ "codes": [
+  {
+   "code": "3436",
+   "label": "종목코드"
+  }
+ ],
+ "market": "일본 상장",
+ "eyebrow": "반도체 장비·소재 사슬",
+ "summary": "세계 2위 실리콘 웨이퍼 회사. 300mm 웨이퍼를 메모리·로직 고객에 판다.",
+ "role": "웨이퍼 2위",
+ "info": "일본 도쿄 · 1999년 스미토모·미쓰비시 웨이퍼 사업 통합 · 도쿄증권거래소",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "SK하이닉스",
+      "id": "skh",
+      "item": "실리콘 웨이퍼",
+      "note": "",
+      "ev": "일반"
+     },
+     {
+      "name": "삼성전자",
+      "id": "sec",
+      "item": "실리콘 웨이퍼",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 2
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "SK실트론",
+      "id": "sksiltron",
+      "item": "웨이퍼",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "신에쓰화학",
+      "id": "shinetsu",
+      "item": "웨이퍼",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 2
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-sumco"
+  }
+ ],
+ "business": [
+  "300mm 웨이퍼: 첨단 로직·메모리",
+  "200mm 이하: 전력·아날로그 반도체"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

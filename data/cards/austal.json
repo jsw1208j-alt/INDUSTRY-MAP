@@ -1,0 +1,83 @@
+{
+ "v": 2,
+ "id": "austal",
+ "name": "오스탈",
+ "country": "AU",
+ "codes": [
+  {
+   "code": "ASB",
+   "label": "종목코드"
+  }
+ ],
+ "market": "호주 상장",
+ "eyebrow": "조선·해운 사슬",
+ "summary": "함정 조선사. 호주와 미국 앨라배마 모빌 조선소에서 미 해군 함정과 잠수함 모듈을 만든다. 한화가 지분 9.9%를 샀다.",
+ "role": "미 해군 함정 조선",
+ "info": "호주 헨더슨 · 1988년 설립 · 호주증권거래소",
+ "chain": {
+  "groups": [
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "한화오션",
+      "id": "hanwhaocean",
+      "item": "지분 9.9% + 오스탈USA 인수 제안",
+      "note": "한화그룹. 2026년 8월 약 12억 달러 제안, 실사 중. 미국 심사는 6개월 이상",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "한화오션",
+      "id": "hanwhaocean",
+      "item": "미 해군 함정",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "HD현대중공업",
+      "id": "hhi",
+      "item": "미 해군 함정",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "헌팅턴 잉걸스",
+      "id": "hii",
+      "item": "미 해군 함정",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 3
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-austal"
+  }
+ ],
+ "business": [
+  "미국: 미 해군 함정·잠수함 모듈·해안경비대 함정",
+  "호주: 경비함·상륙정",
+  "서비스: 함정 유지보수"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

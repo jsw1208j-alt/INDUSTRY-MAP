@@ -1,0 +1,97 @@
+{
+ "v": 2,
+ "id": "lignex1",
+ "name": "LIG넥스원",
+ "country": "KR",
+ "codes": [
+  {
+   "code": "079550",
+   "label": "보통주"
+  }
+ ],
+ "market": "코스피",
+ "eyebrow": "방산 사슬",
+ "summary": "유도무기 전문 방산 회사. 천궁-II 지대공 미사일을 중동에 대규모 수출했고, 레이더·전자전·지휘통제 장비도 만든다.",
+ "role": "유도무기·방공",
+ "info": "경기 성남(판교) · 1976년 금성정밀공업으로 출발 · LIG그룹",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "중동(사우디·UAE·이라크)",
+      "id": "mideast",
+      "item": "천궁-II 방공 체계",
+      "note": "사우디·이라크·UAE",
+      "ev": "확인"
+     },
+     {
+      "name": "한국 방위사업청",
+      "id": "dapa",
+      "item": "유도무기",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 2
+   },
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "퍼스텍",
+      "id": "firstec",
+      "item": "유도무기 구성품",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "RTX",
+      "id": "rtx",
+      "item": "유도무기·방공",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "록히드마틴",
+      "id": "lmt",
+      "item": "유도무기·방공",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 2
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-lignex1"
+  }
+ ],
+ "business": [
+  "정밀타격: 천궁-II·신궁·해성 등 미사일. 매출의 중심",
+  "감시정찰: 레이더·전자광학",
+  "지휘통제·통신: 전술 통신",
+  "항공전자: 항공기 전자장비"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

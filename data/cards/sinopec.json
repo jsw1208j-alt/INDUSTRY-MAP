@@ -1,0 +1,98 @@
+{
+ "v": 2,
+ "id": "sinopec",
+ "name": "시노펙",
+ "country": "CN",
+ "codes": [
+  {
+   "code": "600028",
+   "label": "종목코드"
+  }
+ ],
+ "market": "중국 상장",
+ "eyebrow": "정유·화학·가스 사슬",
+ "summary": "세계 최대 정유 능력을 가진 중국 국영 석유회사. 석유화학과 주유소를 운영한다.",
+ "role": "중국 정유·화학 1위",
+ "info": "중국 베이징 · 2000년 설립 · 상하이·홍콩증권거래소",
+ "chain": {
+  "groups": [
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "사우디 아람코",
+      "id": "aramco",
+      "item": "원유",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "LG화학",
+      "id": "lgchem",
+      "item": "석유화학",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "롯데케미칼",
+      "id": "lotte",
+      "item": "석유화학",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "한화솔루션",
+      "id": "hsol",
+      "item": "석유화학",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "금호석유화학",
+      "id": "kumho",
+      "item": "석유화학",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "다우",
+      "id": "dow",
+      "item": "석유화학",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 5
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-sinopec"
+  }
+ ],
+ "business": [
+  "정유: 석유제품",
+  "화학: 에틸렌·합성수지",
+  "마케팅: 주유소 3만여 개",
+  "업스트림: 원유·가스"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

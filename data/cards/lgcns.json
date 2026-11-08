@@ -1,0 +1,117 @@
+{
+ "v": 2,
+ "id": "lgcns",
+ "name": "LG CNS",
+ "country": "KR",
+ "codes": [
+  {
+   "code": "064400",
+   "label": "보통주"
+  }
+ ],
+ "market": "코스피",
+ "eyebrow": "AI 가속기·서버 · 소프트웨어·보안 사슬",
+ "summary": "LG그룹의 IT 서비스 회사. 클라우드·AI 전환, 스마트 팩토리·물류 자동화, 금융·공공 시스템 구축을 한다.",
+ "role": "LG IT·AI 전환",
+ "info": "서울 강서(마곡) · 1987년 설립 · LG그룹 · 2025년 코스피 상장",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "기업·개인 고객",
+      "id": "enterprises",
+      "item": "데이터센터 구축·AI 전환",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "LG",
+      "id": "lg",
+      "item": "최대주주",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "NAVER",
+      "id": "naver",
+      "item": "클라우드·IT 서비스",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "삼성에스디에스",
+      "id": "sds",
+      "item": "클라우드·IT 서비스",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "KT",
+      "id": "kt",
+      "item": "클라우드·IT 서비스",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "마이크로소프트",
+      "id": "msft",
+      "item": "클라우드·IT 서비스",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "아마존(AWS)",
+      "id": "amzn",
+      "item": "클라우드·IT 서비스",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "오라클",
+      "id": "orcl",
+      "item": "클라우드·IT 서비스",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 6
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-lgcns"
+  }
+ ],
+ "business": [
+  "클라우드·AI: 기업 클라우드 이전·운영, AI 에이전트 사업",
+  "스마트 엔지니어링: 공장·물류 자동화",
+  "디지털 비즈니스: 금융·공공 SI"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

@@ -1,0 +1,96 @@
+{
+ "v": 2,
+ "id": "renesas",
+ "name": "르네사스",
+ "country": "JP",
+ "codes": [
+  {
+   "code": "6723",
+   "label": "종목코드"
+  }
+ ],
+ "market": "일본 상장",
+ "eyebrow": "반도체 장비·소재 · 자동차 사슬",
+ "summary": "자동차·산업용 MCU와 아날로그·전원 칩 회사.",
+ "role": "차량용 MCU 1위권",
+ "info": "일본 도쿄 · 2010년 합병 설립 · 도쿄증권거래소",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "토요타",
+      "id": "toyota",
+      "item": "차량 MCU",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "DB하이텍",
+      "id": "dbhitek",
+      "item": "아날로그·전력 칩",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "인피니언",
+      "id": "infineon",
+      "item": "아날로그·전력 칩",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "텍사스인스트루먼트",
+      "id": "txn",
+      "item": "아날로그·전력 칩",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "온세미",
+      "id": "onsemi",
+      "item": "아날로그·전력 칩",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "NXP",
+      "id": "nxp",
+      "item": "아날로그·전력 칩",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 5
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-renesas"
+  }
+ ],
+ "business": [
+  "자동차: MCU·SoC",
+  "산업·인프라·IoT: MCU·전원(다이얼로그 인수)"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

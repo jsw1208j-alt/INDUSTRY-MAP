@@ -34,6 +34,8 @@ a:focus-visible, summary:focus-visible, button:focus-visible, input:focus-visibl
 .tabs { display: inline-flex; background: var(--surface-2); border-radius: 999px; padding: 3px; gap: 2px; margin-right: auto; }
 .tabs a { text-decoration: none; color: var(--muted); font-weight: 700; font-size: 14px; padding: 4px 13px; border-radius: 999px; }
 .tabs a[aria-current] { color: var(--ink); background: var(--surface); }
+button.pill { font: inherit; cursor: pointer; }
+button.pill[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .pill { text-decoration: none; color: var(--ink); border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 5px 12px; font-size: 13.5px; font-weight: 500; white-space: nowrap; }
 main { max-width: 920px; margin: 0 auto; padding: 24px 16px 48px; display: flex; flex-direction: column; gap: 32px; }
 .eyebrow { margin: 0; font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .08em; color: var(--muted); }
@@ -138,7 +140,7 @@ details summary { cursor: pointer; color: var(--accent); font-weight: 500; font-
 .state { padding: 48px 0; text-align: center; color: var(--muted); }
 .idx-search { width: 100%; font: inherit; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
 .idx-list a { display: flex; justify-content: space-between; gap: 12px; text-decoration: none; color: var(--ink); }
-@media (max-width: 520px) { h1 { font-size: 30px; } .ev-row { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { h1 { font-size: 30px; } .ev-row { grid-template-columns: 1fr; } .tile .v { font-size: 20px; } }
 </style>
 </head>
 <body>
@@ -237,9 +239,15 @@ details summary { cursor: pointer; color: var(--accent); font-weight: 500; font-
   }
 
   // ── 단위: 카드 숫자는 억 원
-  function unitOf(rows) {
+  // 원화는 억 원, 그 밖의 통화는 백만 단위로 들어온다
+  function unitOf(rows, cur) {
     var mx = 0; rows.forEach(function (r) { ["rev", "op"].forEach(function (f) { if (r[f] != null) mx = Math.max(mx, Math.abs(r[f])); }); });
-    return mx >= 10000 ? { d: 10000, n: "조 원", f: function (v) { return minus(num(v / 10000, 1)); } } : { d: 1, n: "억 원", f: function (v) { return minus(Math.round(v).toLocaleString("ko-KR")); } };
+    function intf(d) { return function (v) { return minus(Math.round(v / d).toLocaleString("ko-KR")); }; }
+    function decf(d) { return function (v) { return minus(num(v / d, 1)); }; }
+    cur = cur || "KRW";
+    if (cur === "KRW") return mx >= 10000 ? { d: 10000, n: "조 원", f: decf(10000) } : { d: 1, n: "억 원", f: intf(1) };
+    if (cur === "USD") return mx >= 100000 ? { d: 100, n: "억 달러", f: intf(100) } : (mx >= 100 ? { d: 100, n: "억 달러", f: decf(100) } : { d: 1, n: "백만 달러", f: intf(1) });
+    return { d: 1, n: "백만 " + cur, f: intf(1) };
   }
 
   // ── 섹션들
@@ -252,13 +260,16 @@ details summary { cursor: pointer; color: var(--accent); font-weight: 500; font-
     if (g.ai_assisted) bs.push(badge("AI 보조 작성 · 숫자는 원문 그대로"));
     if (g.auto) bs.push(badge("DART 자동 수집"));
     return '<header class="top"><p class="eyebrow">기업 카드' + (c.eyebrow ? " · " + esc(c.eyebrow) : "") + "</p>" +
-      '<div class="title-row"><h1>' + esc(c.name) + "</h1>" + (codes ? '<span class="codes">' + codes + (c.market ? " · " + esc(c.market) : "") + "</span>" : "") + "</div>" +
+      '<div class="title-row"><h1>' + esc(c.name) + "</h1>" + ((codes || c.market) ? '<span class="codes">' + [codes, esc(c.market || "")].filter(Boolean).join(" · ") + "</span>" : "") + "</div>" +
       (c.summary ? '<p class="lead">' + esc(c.summary) + "</p>" : "") +
+      ((c.info || c.role) ? '<p class="cap" style="font-size:13px">' + esc([c.info, c.role ? "지도 속 역할: " + c.role : ""].filter(Boolean).join(" · ")) + "</p>" : "") +
       '<div class="badges">' + bs.join("") + "</div></header>";
   }
   function sPrice(c) {
-    var code = (c.codes || [{}])[0].code;
-    var links = code ? '시세는 <a href="https://finance.naver.com/item/main.naver?code=' + esc(code) + '" target="_blank" rel="noopener">네이버 증권</a>·<a href="https://finance.daum.net/quotes/A' + esc(code) + '" target="_blank" rel="noopener">다음 금융</a>에서 확인하세요.' : "";
+    var code = ((c.codes || [])[0] || {}).code, links = "";
+    if (code && c.country === "US") links = '시세는 <a href="https://finance.yahoo.com/quote/' + encodeURIComponent(code) + '" target="_blank" rel="noopener">야후 파이낸스</a>·<a href="https://www.investing.com/search/?q=' + encodeURIComponent(code) + '" target="_blank" rel="noopener">investing.com</a>에서 확인하세요.';
+    else if (code && (c.country === "KR" || !c.country)) links = '시세는 <a href="https://finance.naver.com/item/main.naver?code=' + esc(code) + '" target="_blank" rel="noopener">네이버 증권</a>·<a href="https://finance.daum.net/quotes/A' + esc(code) + '" target="_blank" rel="noopener">다음 금융</a>에서 확인하세요.';
+    else if (code) links = '시세는 <a href="https://www.investing.com/search/?q=' + encodeURIComponent(c.name) + '" target="_blank" rel="noopener">investing.com</a>에서 확인하세요.';
     var p = c.price;
     if (!p) return links ? '<section class="card pad dashed" aria-label="시세"><p class="cap" style="font-size:13.5px">' + links + "</p></section>" : "";
     return '<section class="card pad dashed price" aria-label="시세" style="display:flex;flex-direction:column;gap:10px">' +
@@ -283,20 +294,20 @@ details summary { cursor: pointer; color: var(--accent); font-weight: 500; font-
   function sFilings(c) {
     var f = c.filings; if (!f || !(f.items || []).length) return "";
     return section("filings", "최근 공시", '<ul class="list card">' + f.items.map(function (x) {
-      return '<li class="ev-row"><span class="d">' + esc(String(x.date).slice(5)) + '</span><a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.title) + "</a></li>";
+      return '<li class="ev-row"><span class="d">' + esc(String(x.date).slice(5)) + '</span><span class="t"><a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.title) + "</a>" + (x.key ? '<span class="meta">' + badge("주요", "acc") + "</span>" : "") + "</span></li>";
     }).join("") + "</ul>" + cap(f.note));
   }
   function sNewsSlot() { return '<div id="news-slot"></div>'; }
   function sQuarters(c) {
     var q = c.quarters; if (!q || !(q.rows || []).length) return "";
-    var rows = q.rows, u = unitOf(rows);
+    var rows = q.rows, u = unitOf(rows, q.cur);
     var hasNi = rows.some(function (r) { return r.ni != null; });
     var chart = barChart({
       title: "최근 분기 매출과 영업이익, 단위 " + u.n,
       cats: rows.map(function (r) { return r.p; }),
       series: [{ name: "매출", cls: "c1", vals: rows.map(function (r) { return r.rev == null ? null : r.rev / u.d; }) },
                { name: "영업이익", cls: "c2", vals: rows.map(function (r) { return r.op == null ? null : r.op / u.d; }) }],
-      fmt: function (v) { return u.d > 1 ? minus(num(v, 1)) : minus(Math.round(v).toLocaleString("ko-KR")); },
+      fmt: function (v) { return u.f(v * u.d); },
       labelIdx: [rows.length - 1],
       sub: rows.map(function (r) { return r.margin != null ? "이익률 " + num(r.margin, 1) + "%" : ""; })
     });
@@ -327,6 +338,13 @@ details summary { cursor: pointer; color: var(--accent); font-weight: 500; font-
         barChart({ W: 320, left: 8, top: 18, plotB: 118, cls: "small", title: s.trend.title, cats: s.trend.labels, series: [{ name: "", cls: "c1", vals: s.trend.values }], labelIdx: s.trend.values.map(function (_, i) { return i; }), fmt: function (v) { return minus(num(v, 1)); }, tick: function () { return ""; } }) + "</div>";
     }
     return section("seg", "어디서 버나", t + (two ? '<div class="grid g-two">' + two + "</div>" : "") + cap(s.note, s.src));
+  }
+  function sBusiness(c) {
+    if (c.segments || !(c.business || []).length) return "";
+    return section("seg", "사업 구조", '<ul class="list card">' + c.business.map(function (x) {
+      var i = x.indexOf(":");
+      return "<li>" + (i > 0 ? "<b>" + esc(x.slice(0, i).trim()) + "</b> " + esc(x.slice(i + 1).trim()) : esc(x)) + "</li>";
+    }).join("") + "</ul>" + cap("지도에 정리한 회사 소개.", "map"));
   }
   function sAnnual(c) {
     var a = c.annual_margin; if (!a || !(a.rows || []).length) return "";
@@ -398,9 +416,9 @@ details summary { cursor: pointer; color: var(--accent); font-weight: 500; font-
   }
   function sRisks(c) {
     if (!(c.risks || []).length) return "";
-    return section("risk", "위험 요인", '<ul class="list card">' + c.risks.map(function (r) {
+    return section("risk", c.risks_title || "위험 요인", '<ul class="list card">' + c.risks.map(function (r) {
       return '<li class="risk"><span>' + esc(r.text) + '</span><span class="meta">' + evBadge(r.ev) + refs(r.src) + "</span></li>";
-    }).join("") + "</ul>", "회사 발표와 보도에서 확인한 내용이다.");
+    }).join("") + "</ul>", c.risks_lead || "회사 발표와 보도에서 확인한 내용이다.");
   }
   function sCalendar(c) {
     if (!(c.calendar || []).length) return "";
@@ -420,7 +438,7 @@ details summary { cursor: pointer; color: var(--accent); font-weight: 500; font-
       }).join("") + "</ol></section>";
   }
   function toc(c) {
-    var t = [["now", "한눈에", c.highlights], ["news-ev", "최근 일", (c.events || []).length], ["filings", "공시", c.filings], ["trend", "실적 추이", c.quarters], ["seg", "사업부", c.segments], ["cycle", "이익률", c.annual_margin], ["fin", "재무", c.finance], ["ret", c.returns && c.returns.plan ? "주주환원" : "배당", c.returns], ["stock", "주식 정보", c.stock], ["plan", "회사 계획", c.plans], ["watch", "같이 볼 숫자", c.watch], ["chain", "공급망", c.chain && c.chain.groups && c.chain.groups.length], ["risk", "위험 요인", (c.risks || []).length], ["cal", "일정", (c.calendar || []).length], ["terms", "용어", true], ["sources", "출처", true]];
+    var t = [["now", "한눈에", c.highlights], ["news-ev", "최근 일", (c.events || []).length], ["filings", "공시", c.filings], ["trend", "실적 추이", c.quarters], ["seg", c.segments ? "사업부" : "사업 구조", c.segments || (c.business || []).length], ["cycle", "이익률", c.annual_margin], ["fin", "재무", c.finance], ["ret", c.returns && c.returns.plan ? "주주환원" : "배당", c.returns], ["stock", "주식 정보", c.stock], ["plan", "회사 계획", c.plans], ["watch", "같이 볼 숫자", c.watch], ["chain", "공급망", c.chain && c.chain.groups && c.chain.groups.length], ["risk", c.risks_title ? "점검 항목" : "위험 요인", (c.risks || []).length], ["cal", "일정", (c.calendar || []).length], ["terms", "용어", true], ["sources", "출처", true]];
     return '<nav class="toc" aria-label="이 페이지 목차">' + t.filter(function (x) { return x[2]; }).map(function (x) { return '<a href="#' + x[0] + '">' + esc(x[1]) + "</a>"; }).join("") + "</nav>";
   }
 
@@ -451,7 +469,7 @@ details summary { cursor: pointer; color: var(--accent); font-weight: 500; font-
   function render(c) {
     document.title = c.name + " · 기업 카드";
     SRC = {}; (c.sources || []).forEach(function (s, i) { SRC[s.id] = i + 1; });
-    app.innerHTML = [sHeader(c), toc(c), sPrice(c), sHighlights(c), sEvents(c), sFilings(c), sNewsSlot(), sQuarters(c), sSegments(c), sAnnual(c), sFinance(c), sReturns(c), sStock(c), sPlans(c), sWatch(c), sChain(c), sRisks(c), sCalendar(c), sTerms(), sSources(c),
+    app.innerHTML = [sHeader(c), toc(c), sPrice(c), sHighlights(c), sEvents(c), sFilings(c), sNewsSlot(), sQuarters(c), sSegments(c), sBusiness(c), sAnnual(c), sFinance(c), sReturns(c), sStock(c), sPlans(c), sWatch(c), sChain(c), sRisks(c), sCalendar(c), sTerms(), sSources(c),
       '<footer class="foot"><p>' + esc(c.disclaimer) + "</p><p>" + (REPORT_URL ? '틀린 내용이 있나요? <a href="' + esc(REPORT_URL) + '" target="_blank" rel="noopener">오류 신고하기</a> · ' : "") + "만든 시각 " + esc(((c.generated || {}).built_at || "").slice(0, 16).replace("T", " ")) + "</p></footer>"].join("");
     // 좁은 화면에서 가로로 넘기는 그래프는 최신 쪽(오른쪽)을 먼저 보여 준다
     Array.prototype.forEach.call(document.querySelectorAll(".scroll"), function (el) { if (el.querySelector("svg.wide")) el.scrollLeft = el.scrollWidth; });
@@ -462,17 +480,27 @@ details summary { cursor: pointer; color: var(--accent); font-weight: 500; font-
   function renderIndex(ix) {
     document.title = "기업 카드 목록";
     var cards = (ix && ix.cards) || {}, ids = Object.keys(cards);
-    ids.sort(function (a, b) { return (cards[b].manual ? 1 : 0) - (cards[a].manual ? 1 : 0) || cards[a].name.localeCompare(cards[b].name, "ko"); });
-    app.innerHTML = '<header class="top"><p class="eyebrow">기업 카드</p><h1>기업 카드 목록</h1><p class="lead">공시와 공개 자료로 정리한 회사별 사실 요약. ' + ids.length + "곳.</p></header>" +
+    function grp(x) { return x.country === "KR" ? "kr" : (x.country === "US" ? "us" : "etc"); }
+    ids.sort(function (a, b) { var x = cards[a], y = cards[b]; return (y.manual ? 1 : 0) - (x.manual ? 1 : 0) || (y.auto ? 1 : 0) - (x.auto ? 1 : 0) || x.name.localeCompare(y.name, "ko"); });
+    var n = { all: ids.length, kr: 0, us: 0, etc: 0, num: 0 };
+    ids.forEach(function (k) { n[grp(cards[k])]++; if (cards[k].auto) n.num++; });
+    var tabs = [["all", "전체"], ["kr", "한국"], ["us", "미국"], ["etc", "그 밖"]];
+    app.innerHTML = '<header class="top"><p class="eyebrow">기업 카드</p><h1>기업 카드 목록</h1><p class="lead">지도에 있는 모든 회사의 사실 요약. ' + n.all + "곳 중 " + n.num + "곳은 공시 숫자까지 매일 자동으로 채운다.</p></header>" +
+      '<div class="toc" role="group" aria-label="나라">' + tabs.map(function (t, i) { return '<button type="button" class="pill" data-g="' + t[0] + '" aria-pressed="' + (i ? "false" : "true") + '">' + t[1] + " " + n[t[0]] + "</button>"; }).join("") + "</div>" +
       '<input class="idx-search" id="q" type="search" placeholder="회사 이름이나 종목코드" aria-label="회사 찾기">' +
       '<ul class="list card idx-list" id="idx">' + ids.map(function (k) {
         var x = cards[k];
-        return '<li data-k="' + esc((x.name + " " + x.code).toLowerCase()) + '"><a href="company.html?id=' + encodeURIComponent(k) + '"><span>' + esc(x.name) + ' <span class="codes">' + esc(x.code) + "</span></span><span>" + (x.reviewed ? badge("검수 완료", "acc") : x.manual ? badge("작성 · 검수 전") : badge("자동")) + "</span></a></li>";
+        return '<li data-g="' + grp(x) + '" data-k="' + esc((x.name + " " + x.code).toLowerCase()) + '"><a href="company.html?id=' + encodeURIComponent(k) + '"><span>' + esc(x.name) + ' <span class="codes">' + esc([x.code, x.market].filter(Boolean).join(" · ")) + "</span></span><span>" + (x.reviewed ? badge("검수 완료", "acc") : x.manual ? badge("작성 · 검수 전") : x.auto ? badge("공시 숫자", "acc") : badge("기본")) + "</span></a></li>";
       }).join("") + "</ul>";
-    var q = document.getElementById("q");
-    q.addEventListener("input", function () {
+    var q = document.getElementById("q"), g = "all";
+    function apply() {
       var v = q.value.trim().toLowerCase();
-      document.querySelectorAll("#idx li").forEach(function (li) { li.hidden = v && li.getAttribute("data-k").indexOf(v) < 0; });
+      Array.prototype.forEach.call(document.querySelectorAll("#idx li"), function (li) { li.hidden = (v && li.getAttribute("data-k").indexOf(v) < 0) || (g !== "all" && li.getAttribute("data-g") !== g); });
+    }
+    q.addEventListener("input", apply);
+    Array.prototype.forEach.call(document.querySelectorAll("[data-g]"), function (b) {
+      if (b.tagName !== "BUTTON") return;
+      b.addEventListener("click", function () { g = b.getAttribute("data-g"); Array.prototype.forEach.call(document.querySelectorAll("button[data-g]"), function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); apply(); });
     });
   }
 
@@ -485,7 +513,7 @@ details summary { cursor: pointer; color: var(--accent); font-weight: 500; font-
   } else if (!/^[a-z0-9_-]+$/i.test(id)) {
     fail("잘못된 주소입니다.");
   } else {
-    fetch("data/cards/" + id + ".json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(render).catch(function () { fail("이 회사의 기업 카드는 아직 없습니다."); });
+    fetch("data/cards/" + id + ".json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (c) { try { render(c); } catch (e) { console.error(e); fail("카드를 그리다 문제가 생겼습니다."); } }, function () { fail("이 회사의 기업 카드는 아직 없습니다."); });
   }
 })();
 </script>

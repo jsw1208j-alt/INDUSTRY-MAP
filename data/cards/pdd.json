@@ -1,0 +1,82 @@
+{
+ "v": 2,
+ "id": "pdd",
+ "name": "PDD(테무)",
+ "country": "CN",
+ "codes": [
+  {
+   "code": "PDD",
+   "label": "종목코드"
+  }
+ ],
+ "market": "중국 상장",
+ "eyebrow": "인터넷·게임 · 유통·물류 사슬",
+ "summary": "중국 핀둬둬와 해외 직구 앱 테무를 운영한다.",
+ "role": "테무·핀둬둬",
+ "info": "아일랜드 더블린(중국 상하이 운영) · 2015년 설립 · 나스닥",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "한국 소비자",
+      "id": "krcons",
+      "item": "테무 해외직구",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "쿠팡",
+      "id": "cpng",
+      "item": "이커머스",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "NAVER",
+      "id": "naver",
+      "item": "이커머스",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "알리바바",
+      "id": "baba",
+      "item": "이커머스",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 3
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-pdd"
+  }
+ ],
+ "business": [
+  "핀둬둬",
+  "테무: 미국·유럽·한국 직구"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

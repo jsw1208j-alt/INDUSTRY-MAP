@@ -1,0 +1,90 @@
+{
+ "v": 2,
+ "id": "michelin",
+ "name": "미쉐린",
+ "country": "FR",
+ "codes": [
+  {
+   "code": "ML",
+   "label": "종목코드"
+  }
+ ],
+ "market": "프랑스 상장",
+ "eyebrow": "특수화학·소재 · 자동차 사슬",
+ "summary": "세계 1~2위 타이어 회사. 승용·트럭 타이어와 광산·항공 특수 타이어를 만든다.",
+ "role": "타이어 1위권",
+ "info": "프랑스 클레르몽페랑 · 1889년 설립 · 유로넥스트",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "메르세데스-벤츠",
+      "id": "mbg",
+      "item": "신차용 타이어",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "코오롱인더스트리",
+      "id": "kolon",
+      "item": "타이어코드·아라미드",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "한국타이어앤테크놀로지",
+      "id": "hankook",
+      "item": "타이어",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "브리지스톤",
+      "id": "bridgestone",
+      "item": "타이어",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 2
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-michelin"
+  }
+ ],
+ "business": [
+  "승용 타이어",
+  "트럭 타이어",
+  "특수 타이어: 광산·항공·농업",
+  "기타: 미쉐린 가이드"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

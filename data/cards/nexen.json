@@ -1,0 +1,56 @@
+{
+ "v": 2,
+ "id": "nexen",
+ "name": "넥센타이어",
+ "country": "KR",
+ "codes": [
+  {
+   "code": "002350",
+   "label": "보통주"
+  }
+ ],
+ "market": "코스피",
+ "eyebrow": "자동차 사슬",
+ "summary": "승용·SUV 타이어 회사. 한국·중국·체코 공장.",
+ "role": "타이어",
+ "info": "경남 양산 · 1942년 설립(흥아타이어) · 코스피",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "현대차",
+      "id": "hmc",
+      "item": "신차용 타이어",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-nexen"
+  }
+ ],
+ "business": [
+  "교체용 타이어",
+  "신차용(OE)",
+  "유럽 체코 공장"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

@@ -1,0 +1,98 @@
+{
+ "v": 2,
+ "id": "jpm",
+ "name": "JP모건",
+ "country": "US",
+ "codes": [
+  {
+   "code": "JPM",
+   "label": "티커"
+  }
+ ],
+ "market": "미국 상장",
+ "eyebrow": "AI 돈의 순환 · 금융·지배구조 사슬",
+ "summary": "미국 최대 은행. 소매·기업금융, 투자은행, 트레이딩, 자산관리를 모두 하고, AI 데이터센터 자금 조달을 주선한다.",
+ "role": "미국 은행 1위",
+ "info": "미국 뉴욕 · 2000년 체이스맨해튼·JP모건 합병 · 뉴욕증권거래소",
+ "chain": {
+  "groups": [
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "하이퍼스케일러",
+      "id": "hyperscalers",
+      "item": "채권 인수 수수료",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "KB금융",
+      "id": "kbfg",
+      "item": "은행",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "신한지주",
+      "id": "shinhan",
+      "item": "은행",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "하나금융지주",
+      "id": "hana",
+      "item": "은행",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "우리금융지주",
+      "id": "woori",
+      "item": "은행",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "기업은행",
+      "id": "ibk",
+      "item": "은행",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 5
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-jpm"
+  }
+ ],
+ "business": [
+  "소비자·커뮤니티 뱅킹: 예금·대출·카드",
+  "기업·투자은행: 인수합병 자문·채권·주식 인수, 트레이딩",
+  "자산·자산관리: 기관·고액자산가 운용",
+  "상업은행: 중견기업 금융"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

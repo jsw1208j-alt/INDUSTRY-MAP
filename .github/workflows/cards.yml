@@ -1,8 +1,9 @@
 name: 기업 카드
 
-# 매일 아침 6시 43분(한국 시각)에 DART 공시·실적으로 기업 카드를 다시 만든다.
-# 저장소 Settings → Secrets and variables → Actions 에 DART_API_KEY 를 넣으면 상장사 전체,
-# 없으면 config/cards/ 에 사람이 쓴 카드만 만든다.
+# 매일 아침 6시 43분(한국 시각)에 지도에 있는 모든 회사의 기업 카드를 다시 만든다.
+#   한국 상장사 숫자: DART (저장소 Secret DART_API_KEY 가 있어야 함)
+#   미국 상장사 숫자: SEC EDGAR (키 필요 없음. Secret SEC_USER_AGENT 에 "이름 이메일"을 넣으면 SEC 가 막을 일이 적다)
+#   그 밖의 회사: 지도 내용(소개·공급망·경쟁사)과 관련 뉴스만
 on:
   schedule:
     - cron: "43 21 * * *"
@@ -40,8 +41,9 @@ jobs:
       - name: 카드 만들기
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
-        # 수동 저장(push)으로 돌 때는 DART 를 부르지 않고 사람이 고친 카드만 다시 만든다
-        run: python build_cards.py ${{ github.event_name == 'push' && '--no-dart' || '' }}
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        # 코드·수동 카드를 고쳐 저장(push)했을 때는 인터넷에서 받지 않고 지난번 숫자로 다시 만든다
+        run: python build_cards.py ${{ github.event_name == 'push' && '--offline' || '' }}
 
       - name: 결과 저장
         if: always()

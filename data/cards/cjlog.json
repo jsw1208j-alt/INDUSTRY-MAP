@@ -1,0 +1,63 @@
+{
+ "v": 2,
+ "id": "cjlog",
+ "name": "CJ대한통운",
+ "country": "KR",
+ "codes": [
+  {
+   "code": "000120",
+   "label": "보통주"
+  }
+ ],
+ "market": "코스피",
+ "eyebrow": "유통·물류 사슬",
+ "summary": "국내 1위 택배·물류 회사.",
+ "role": "택배·물류 1위",
+ "info": "서울 · 1930년 설립 · 코스피",
+ "chain": {
+  "groups": [
+   {
+    "title": "파는 곳 (고객)",
+    "rows": [
+     {
+      "name": "NAVER",
+      "id": "naver",
+      "item": "도착보장 배송",
+      "note": "",
+      "ev": "확인"
+     },
+     {
+      "name": "알리바바",
+      "id": "baba",
+      "item": "알리익스프레스 택배",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 2
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-cjlog"
+  }
+ ],
+ "business": [
+  "택배·이커머스: 도착보장",
+  "계약물류",
+  "글로벌"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:28+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

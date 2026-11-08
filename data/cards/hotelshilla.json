@@ -1,0 +1,75 @@
+{
+ "v": 2,
+ "id": "hotelshilla",
+ "name": "호텔신라",
+ "country": "KR",
+ "codes": [
+  {
+   "code": "008770",
+   "label": "보통주"
+  }
+ ],
+ "market": "코스피",
+ "eyebrow": "여행·면세·카지노 사슬",
+ "summary": "면세점과 호텔 운영.",
+ "role": "면세점·호텔",
+ "info": "서울 중구 · 1973년 설립 · 코스피",
+ "chain": {
+  "groups": [
+   {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "중국 단체관광객",
+      "id": "cntour",
+      "item": "면세 쇼핑",
+      "note": "",
+      "ev": "일반"
+     }
+    ],
+    "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "신세계",
+      "id": "shinsegae",
+      "item": "면세",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "현대백화점",
+      "id": "hyundaidept",
+      "item": "면세",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 2
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "map",
+   "title": "공급망 지도 · 관계와 근거 표시",
+   "publisher": "이 사이트",
+   "url": "map.html#co-hotelshilla"
+  }
+ ],
+ "business": [
+  "면세: 신라면세점(시내·공항)",
+  "호텔·레저"
+ ],
+ "as_of": "2026-11-08",
+ "generated": {
+  "auto": false,
+  "manual": false,
+  "reviewed": false,
+  "ai_assisted": false,
+  "built_at": "2026-11-08T17:27:27+09:00"
+ },
+ "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
+}

@@ -47,7 +47,12 @@ const FORBIDDEN_TEXT = ["news.google.com"];                       // 구글 뉴�
 const EDITION = {
   id: "public",
   news: "data/public_news.json",
-  note: "출시판 뉴스는 공시와 정부 보도자료처럼 이용이 허락된 자료만 모읍니다. 종목 칩은 제목에 그 회사 이름이 나온 경우에만 붙습니다. 투자 권유가 아닙니다.",
+  note: "출시판 뉴스는 이용 조건이 확인된 자료만 모읍니다. 지도에 있는 한국 상장사의 주요 공시(금융감독원 DART)와, 정해 둔 해외 언론의 영어 기사 제목·링크(GDELT Project 색인)입니다. 기사 본문은 싣지 않습니다. 종목 칩은 제목에 그 회사 이름이 나온 경우에만 붙습니다. 투자 권유가 아닙니다.",
+  // 자료 출처. GDELT 는 출처 표시와 링크가 이용 조건이다. 화면 아래에 링크로 나온다.
+  credits: [
+    { name: "금융감독원 전자공시시스템(DART)", url: "https://dart.fss.or.kr" },
+    { name: "GDELT Project", url: "https://www.gdeltproject.org/" },
+  ],
 };
 
 function fail(msg) {

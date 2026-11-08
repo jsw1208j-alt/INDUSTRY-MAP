@@ -511,6 +511,21 @@ footer li { overflow-wrap: anywhere; }
 <aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden></aside>
 
 <script src="edition.js"></script>
+<script>
+  // 출시판이면 뉴스 자료 출처를 아래에 링크로 붙인다 (GDELT 는 출처 표시와 링크가 이용 조건)
+  (function () {
+    var E = window.EDITION, f = document.querySelector("footer.wrap");
+    if (!E || !E.credits || !E.credits.length || !f) return;
+    var p = document.createElement("p");
+    p.appendChild(document.createTextNode("뉴스 자료: "));
+    E.credits.forEach(function (c, i) {
+      if (i) p.appendChild(document.createTextNode(" · "));
+      var a = document.createElement("a"); a.href = c.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = c.name;
+      p.appendChild(a);
+    });
+    f.appendChild(p);
+  })();
+</script>
 <script src="newsfilter.js"></script>
 <script>
 // [이름, 코드, 국가, 한 줄 역할, 설명]   코드 "—" = 기업이 아닌 정부·시장·고객군

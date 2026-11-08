@@ -1,0 +1,30 @@
+# 임시 시험용: public-news 브랜치에 올릴 때만 돈다. 합치기 전에 지운다.
+name: 출시판 수집 시험 (임시)
+
+on:
+  push:
+    branches: [public-news]
+
+permissions:
+  contents: read
+
+jobs:
+  trial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 테스트
+        run: python -m unittest -q test_collect_public.py test_collect.py
+      - name: 시험 수집 (저장 안 함, 모든 산업 검색)
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+        run: time python collect_public.py --dry-run --gdelt-all
+      - name: 산업통상부 보도자료 사이트 확인 (다음 단계용)
+        run: |
+          UA="Mozilla/5.0 (compatible; supply-news-collector/1.0)"
+          echo "── robots.txt"; curl -sS -m 20 -A "$UA" https://www.motir.go.kr/robots.txt | head -40 || true
+          echo "── 목록 링크"; curl -sS -m 20 -A "$UA" "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c" | grep -o 'ATCL3f49a5a8c/[0-9]*/view[^"]*' | head -8 || true

@@ -15,12 +15,12 @@ SUF = {"JP": ".T", "HK": ".HK", "TW": ".TW", "DE": ".DE", "FR": ".PA", "NL": ".A
        "MX": ".MX", "LU": ".AS", "AR": ".BA", "ZA": ".JO"}
 
 
-def get(url, ua=UA, tries=2):
+def get(url, ua=UA, tries=2, timeout=25):
     last = None
     for _ in range(tries):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": ua, "Accept": "application/json"})
-            with urllib.request.urlopen(req, timeout=25) as r:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
                 return r.read()
         except Exception as e:
             last = e
@@ -30,7 +30,7 @@ def get(url, ua=UA, tries=2):
 
 def yahoo(sym):
     try:
-        d = json.loads(get("https://query1.finance.yahoo.com/v8/finance/chart/%s?range=5d&interval=1d" % urllib.parse.quote(sym)))
+        d = json.loads(get("https://query1.finance.yahoo.com/v8/finance/chart/%s?range=5d&interval=1d" % urllib.parse.quote(sym), tries=1, timeout=8))
         r = (d.get("chart", {}).get("result") or [None])[0]
         if not r:
             return None
@@ -122,17 +122,27 @@ def main():
                     res["sec"].setdefault(k, {})[t] = idx[t.upper()]
     except Exception as e:
         res["errors"].append("SEC: %s" % e)
-    for k, (name, code, cc, eng) in rows.items():
-        if code.startswith("비상장") or "상장" in code and not re.search(r"\d|[A-Z]{2}", code):
-            continue
+    os.makedirs("audit", exist_ok=True)
+    json.dump(res, open("audit/result.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+    print("dart/sec saved", len(res["dart"]), len(res["sec"]), res["errors"], flush=True)
+    from concurrent.futures import ThreadPoolExecutor
+
+    def one(item):
+        k, (name, code, cc, eng) = item
+        if code.startswith("비상장") or not re.search(r"\d{4}|[A-Z]{1,6}", code):
+            return k, None
         out = {}
         for sym in ysyms(code, cc):
             out[sym] = yahoo(sym)
-            time.sleep(0.25)
-            if cc == "KR" and out[sym] and out[sym].get("longName") or out[sym] and out[sym].get("shortName"):
-                if cc == "KR":
-                    break
-        res["yahoo"][k] = out
+            if cc == "KR" and out[sym] and out[sym].get("shortName"):
+                break
+        return k, out
+    t0 = time.time()
+    with ThreadPoolExecutor(6) as ex:
+        for k, out in ex.map(one, list(rows.items())):
+            if out is not None:
+                res["yahoo"][k] = out
+    print("yahoo done %.0fs" % (time.time() - t0), flush=True)
     os.makedirs("audit", exist_ok=True)
     json.dump(res, open("audit/result.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     print("done", len(rows), "rows; dart", len(res["dart"]), "sec", len(res["sec"]), "errors", res["errors"])

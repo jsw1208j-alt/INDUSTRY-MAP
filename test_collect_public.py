@@ -298,6 +298,30 @@ class TestPress(unittest.TestCase):
         out = P.press_items(rows, PRESS_SRC, CHAINS, C.Tagger(COMPANIES), NOW, PCFG["press_terms"])
         self.assertEqual(list(out), ["robot"])
 
+    def test_parse_rss(self):
+        """과기정통부 RSS 모양 (2026-11-09 실제 응답을 줄인 것)"""
+        raw = """<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<channel><title>보도자료</title>
+<item><title><![CDATA[한-네덜란드, 첫 과학기술공동위 개최 첨단 과학기술 협력 본격화]]></title>
+<link><![CDATA[https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3187932]]></link>
+<content:encoded><![CDATA[]]></content:encoded><pubDate><![CDATA[2026.11.06]]></pubDate></item>
+<item><title><![CDATA[과기정통부, 자율형 인공지능 이용 환경 인증 안내서 발간]]></title>
+<link><![CDATA[https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3187929]]></link>
+<pubDate><![CDATA[2026.11.5]]></pubDate></item>
+</channel></rss>""".encode()
+        src = {"name": "과학기술정보통신부", "type": "rss", "list_url": "https://www.msit.go.kr/user/rss/rss.do?bbsSeqNo=94",
+               "site": "https://www.msit.go.kr", "license": "공공누리 제1유형"}
+        rows = P.parse_press_rss(raw, src)
+        self.assertEqual([r["id"] for r in rows], ["3187932", "3187929"])
+        self.assertEqual(rows[1]["date"], "2026-11-05")
+        self.assertTrue(rows[0]["link"].startswith("https://www.msit.go.kr/bbs/view.do"))
+        f = FakeFetcher(press=raw)
+        f.__class__ = type("F", (FakeFetcher,), {"__call__": lambda self, url: raw})
+        res, errors, used = P.collect_press([src], CHAINS + [{"id": "software", "title": "소프트웨어", "companies": []}],
+                                            C.Tagger(COMPANIES), NOW, f, lambda *a: None, {"software": ["인공지능"]})
+        self.assertEqual(errors, [])
+        self.assertEqual([i["title"] for i in res["software"]], ["과기정통부, 자율형 인공지능 이용 환경 인증 안내서 발간"])
+
     def test_layout_change_is_reported(self):
         f = FakeFetcher(press=b"<html><body>\xec\xa0\x90\xea\xb2\x80</body></html>")
         res, errors, used = P.collect_press([PRESS_SRC], CHAINS, C.Tagger(COMPANIES), NOW, f, lambda *a: None,
@@ -458,7 +482,8 @@ class TestConfig(unittest.TestCase):
         for terms in cfg["gdelt"]["queries"].values():
             self.assertTrue(all(len(t) >= 3 for t in terms), terms)
         for p in cfg.get("press", []):
-            self.assertTrue({"name", "list_url", "board", "site", "license"} <= set(p), p)
+            need = {"name", "list_url", "site", "license"} | (set() if p.get("type") == "rss" else {"board"})
+            self.assertTrue(need <= set(p), p)
             self.assertIn("공공누리 제1유형", p["license"])
 
     def test_english_names_from_map(self):

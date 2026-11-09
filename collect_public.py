@@ -4,7 +4,8 @@
 
   1. 공시: 금융감독원 전자공시(DART). 지도에 있는 한국 상장사의 주요 공시.
   1-1. 미국 공시: SEC EDGAR 의 8-K(수시공시)·6-K(해외 발행사 보고). 기업 카드가 SEC 에서 확인한 회사만.
-  2. 보도자료: 정부 부처 보도자료 중 공공누리 제1유형(출처 표시하면 상업 이용 가능)인 것. 지금은 산업통상부.
+  2. 보도자료: 정부 부처 보도자료 중 공공누리 제1유형(출처 표시하면 상업 이용 가능)인 것.
+     지금은 산업통상부(목록 화면)와 과학기술정보통신부(RSS).
   3. 해외 기사: GDELT Project 의 기사 색인. 정해 둔 해외 언론의 영어 기사 제목과 링크만.
      (GitHub Actions 서버에서는 대부분 막혀서 설정에서 꺼 둠)
 
@@ -371,6 +372,22 @@ def html_text(s):
     return re.sub(r"\s+", " ", html.unescape(TAG.sub(" ", s or ""))).strip()
 
 
+def parse_press_rss(raw, src):
+    """부처 보도자료 RSS -> [{id, title, link, date, dept}]. 과기정통부 RSS 기준 (날짜는 2026.11.06 모양)."""
+    root = ET.fromstring(raw)
+    out = []
+    for it in root.iter("item"):
+        title = html_text(it.findtext("title") or "")
+        link = (it.findtext("link") or "").strip()
+        m = re.search(r"(\d{4})[.\-/](\d{1,2})[.\-/](\d{1,2})", it.findtext("pubDate") or "")
+        if not title or not link.startswith("http") or not m:
+            continue
+        no = re.search(r"(?:nttSeqNo|seq|id)=(\d+)", link)
+        out.append({"id": no.group(1) if no else link, "title": title, "link": link,
+                    "date": "%s-%02d-%02d" % (m.group(1), int(m.group(2)), int(m.group(3))), "dept": ""})
+    return out
+
+
 def press_published(date, now):
     try:
         d = datetime.strptime(date, "%Y-%m-%d")
@@ -406,7 +423,8 @@ def collect_press(sources, chains, tagger, now, fetcher, log, terms_by_chain=Non
     results, errors, used = {}, [], []
     for src in sources:
         try:
-            rows = parse_press_list(fetcher(src["list_url"]), src)
+            parse = parse_press_rss if src.get("type") == "rss" else parse_press_list
+            rows = parse(fetcher(src["list_url"]), src)
         except Exception as e:
             errors.append({"source": "press", "name": src.get("name"), "error": str(e)[:200]})
             log("  ! 보도자료 %s 실패: %s" % (src.get("name"), e))
@@ -653,7 +671,8 @@ def run(chains, companies, filters, pcfg, now, fetcher=None, log=functools.parti
                 n["tier"] = tiers(n["source"], n["source_url"])
             results[cid].extend(items)
         stats["press"] = len({n["link"] for v in pr.values() for n in v})
-        credits += [{"name": "%s 보도자료 (%s)" % (p["name"], p["license"]), "url": p["list_url"]} for p in used]
+        credits += [{"name": "%s 보도자료 (%s)" % (p["name"], p["license"]), "url": p.get("home_url") or p["list_url"]}
+                    for p in used]
 
     tagger = english_tagger(names if names is not None else english_names(),
                             pcfg.get("en_aliases", {}), set(pcfg.get("en_skip", [])))

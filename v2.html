@@ -259,6 +259,51 @@ details.mon[open] > summary .p { display: none; }
 .ind .facts { border: 0; border-radius: 0; border-top: 1px solid var(--line); }
 .ind .more { display: block; padding: 10px 16px; font-size: 14px; font-weight: 600; color: var(--accent); text-decoration: none; border-top: 1px solid var(--line); }
 .ind-list { display: grid; gap: 14px; }
+.kp { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border-top: 1px solid var(--line); }
+.kt { background: var(--surface); padding: 10px 14px; min-width: 0; }
+.kt .kk { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.35; }
+.kt .kv { margin: 3px 0 0; font-size: 17px; font-weight: 800; letter-spacing: -0.01em; font-family: var(--font-mono, inherit); word-break: keep-all; }
+.kt .kd { margin: 2px 0 0; font-size: 12px; color: var(--muted); line-height: 1.35; }
+.sp { display: flex; align-items: flex-end; gap: 8px; margin-top: 6px; height: 50px; }
+.sb { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.sb .bar { width: 22px; background: var(--accent); border-radius: 3px 3px 0 0; opacity: .8; }
+.sb .sl { font-size: 10px; color: var(--muted); white-space: nowrap; }
+details.rip { margin-top: 8px; border: 1px dashed var(--line); border-radius: 10px; padding: 0 10px; }
+details.rip > summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--accent); padding: 7px 0; list-style: none; }
+details.rip > summary::-webkit-details-marker { display: none; }
+details.rip > summary::before { content: "↳ "; }
+.rp { padding: 4px 0 8px; border-top: 1px solid var(--line); }
+.rp .rh { margin: 6px 0 2px; font-size: 13px; font-weight: 700; }
+.rp .rl { margin: 6px 0 4px; font-size: 12px; color: var(--muted); }
+.rcs { display: flex; flex-wrap: wrap; gap: 6px; }
+.rc { display: inline-flex; flex-direction: column; gap: 1px; }
+.rc small { font-size: 11px; color: var(--muted); padding-left: 4px; max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.more-n { font-size: 12px; color: var(--muted); align-self: center; }
+.rn { margin: 4px 0 8px; font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+.chip.ent { opacity: .75; }
+.ea { display: grid; }
+.er { padding: 10px 14px; border-top: 1px solid var(--line); }
+.er:first-child { border-top: 0; }
+.er .et { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.er .et a { font-size: 15px; font-weight: 700; color: var(--ink); text-decoration: none; }
+.cg, .sv { font-size: 12px; font-weight: 700; padding: 1px 7px; border-radius: 6px; background: var(--surface-2); color: var(--muted); }
+.cg.up, .sv.up { color: #1a8f5a; background: rgba(26,143,90,.12); }
+.cg.dn, .sv.dn { color: #d0473b; background: rgba(208,71,59,.12); }
+.er .en { margin: 4px 0 0; font-size: 13.5px; font-family: var(--font-mono, inherit); }
+.er .em { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+.er .em a { color: inherit; }
+.cal { display: grid; }
+.cal .cr { display: flex; gap: 10px; padding: 9px 14px; border-top: 1px solid var(--line); font-size: 14px; }
+.cal .cr:first-child { border-top: 0; }
+.cal .cd { flex: none; width: 54px; font-family: var(--font-mono, inherit); font-weight: 700; color: var(--accent); }
+.box { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--surface); }
+.box + .box { margin-top: 12px; }
+.box > .bh { padding: 10px 14px; background: var(--surface-2); font-size: 14px; font-weight: 700; display: flex; justify-content: space-between; }
+.box > .bh span { font-weight: 400; color: var(--muted); font-size: 13px; }
+details.box > summary { list-style: none; cursor: pointer; }
+details.box > summary::-webkit-details-marker { display: none; }
+.colinks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.colinks a { font-size: 13px; padding: 5px 11px; border: 1px solid var(--line); border-radius: 8px; text-decoration: none; color: var(--ink); background: var(--surface); }
 .mon-div { padding: 6px 14px; font-size: 12px; font-weight: 700; color: var(--accent); background: var(--accent-soft); border-top: 1px solid var(--line); }
 .facts > .mon-div:first-child { border-top: 0; }
 details.mon .facts { border: 0; border-top: 1px solid var(--line); border-radius: 0; }
@@ -287,7 +332,7 @@ details.mon .facts { border: 0; border-top: 1px solid var(--line); border-radius
 (function () {
   "use strict";
   var view = document.getElementById("view");
-  var CHAINS = [], CH = {}, ORDER = [], CO = {}, DIG = null, MON = null, BRF = null, AUX = null, STATE = "loading";
+  var CHAINS = [], CH = {}, ORDER = [], CO = {}, DIG = null, MON = null, BRF = null, GR = null, EA = null, MET = null, OUTS = {}, INS = {}, AUX = null, STATE = "loading";
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function safeUrl(u) { return /^https?:\/\//i.test(u || "") ? u : ""; }
@@ -299,8 +344,14 @@ details.mon .facts { border: 0; border-top: 1px solid var(--line); border-radius
     if (!isFinite(m)) return ""; if (m < 1) return "방금"; if (m < 60) return m + "분 전";
     var h = Math.floor(m / 60); return h < 24 ? h + "시간 전" : Math.floor(h / 24) + "일 전";
   }
+  function coInfo(id) {
+    if (CO[id]) return CO[id];
+    var g = GR && GR.names[id]; if (!g) return null;
+    return { name: g[0], code: g[1], country: g[2], role: g[3], ent: g[1] === "—" };
+  }
   function chip(id) {
-    var c = CO[id]; if (!c) return "";
+    var c = coInfo(id); if (!c) return "";
+    if (c.ent) return '<span class="chip ent">' + esc(c.name) + "</span>";
     var code = c.country === "KR" ? c.code : c.code + " " + c.country;
     return '<a class="chip' + (c.country === "KR" ? " kr" : "") + '" href="#co-' + encodeURIComponent(id) + '">' + esc(c.name) + ' <span class="code">' + esc(code) + "</span></a>";
   }
@@ -322,8 +373,82 @@ details.mon .facts { border: 0; border-top: 1px solid var(--line); border-radius
   function fKey(f) { return f.date || (f.window_to ? new Date(new Date(f.window_to).getTime() + 9 * 36e5).toISOString().slice(0, 10) : ""); }
   function allFacts(id) {
     var seen = {}, out = [];
-    facts(id).concat(mon(id)).forEach(function (f) { if (!seen[f.id]) { seen[f.id] = 1; out.push(f); } });
+    facts(id).concat(mon(id)).forEach(function (f) { if (!seen[f.id]) { seen[f.id] = 1; out.push(Object.assign({ chain: id }, f)); } });
     return out.sort(function (a, b) { return fKey(b).localeCompare(fKey(a)); });
+  }
+  function buildGraph() {
+    OUTS = {}; INS = {};
+    if (!GR) return;
+    GR.edges.forEach(function (e) {
+      (OUTS[e[0]] = OUTS[e[0]] || []).push(e);
+      (INS[e[1]] = INS[e[1]] || []).push(e);
+    });
+  }
+  function relType(w) {
+    if (/대금|요금|수수료|회사채|채권|자금|구독|광고비|약가|이자|비용|결정/.test(w)) return "money";
+    if (/최대주주|주주|지분|자회사|계열|투자|인수/.test(w)) return "stake";
+    if (/라이선스|기술|옵션|IP|협력|공동|합작|협약|컨소시엄|의향서/.test(w)) return "tech";
+    return "trade";
+  }
+  function rel(co, ch, types) {
+    types = types || ["trade"];
+    function pick(list, idx) {
+      var typed = (list || []).filter(function (e) { return types.indexOf(relType(e[2])) >= 0; });
+      var inCh = typed.filter(function (e) { return !ch || e[3].indexOf(ch) >= 0; });
+      if (!inCh.length) inCh = typed;
+      var seen = {}, out = [];
+      inCh.forEach(function (e) { var o = e[idx]; if (seen[o] || !coInfo(o)) return; seen[o] = 1; out.push([o, e[2]]); });
+      return out.sort(function (a, b) { var ka = coInfo(a[0]).country === "KR" ? 0 : 1, kb = coInfo(b[0]).country === "KR" ? 0 : 1; return ka - kb; });
+    }
+    return { sup: pick(INS[co], 0), cust: pick(OUTS[co], 1) };
+  }
+  function relChips(list, n) {
+    return list.slice(0, n).map(function (x) { return '<span class="rc">' + chip(x[0]) + '<small>' + esc(x[1]) + "</small></span>"; }).join("") + (list.length > n ? '<span class="more-n">외 ' + (list.length - n) + "곳</span>" : "");
+  }
+  function ripple(f) {
+    var cos = (f.companies || []).filter(function (c) { return coInfo(c); }).slice(0, 2);
+    if (!GR || !cos.length) return "";
+    var body = "", total = 0;
+    cos.forEach(function (c) {
+      var r = rel(c, f.chain); if (!r.sup.length && !r.cust.length) return;
+      total += r.sup.length + r.cust.length;
+      body += '<div class="rp"><p class="rh">' + esc(coInfo(c).name) + "</p>" +
+        (r.cust.length ? '<p class="rl">팔고 있는 곳 (고객)</p><div class="rcs">' + relChips(r.cust, 6) + "</div>" : "") +
+        (r.sup.length ? '<p class="rl">사 오는 곳 (공급사)</p><div class="rcs">' + relChips(r.sup, 6) + "</div>" : "") + "</div>";
+    });
+    if (!body) return "";
+    return '<details class="rip"><summary>공급망으로 번지는 곳 ' + total + '곳</summary>' + body + '<p class="rn">공급망 지도에 정리된 거래 관계입니다. 이 사실이 이 회사들에 영향을 줄 수 있다는 뜻이지, 투자 추천이 아닙니다.</p></details>';
+  }
+  function eaRows(rows) {
+    return '<div class="ea">' + rows.map(function (r) {
+      var sur = r.surprise ? '<span class="sv ' + (r.surprise.charAt(0) === "-" ? "dn" : "up") + '">예상 대비 ' + esc(r.surprise) + "</span>" : "";
+      var chg = r.chg ? '<span class="cg ' + (/^-|감소|적자/.test(r.chg) && !/흑자/.test(r.chg) ? "dn" : (/^\+|증가|흑자|최대|배/.test(r.chg) ? "up" : "")) + '">' + esc(r.chg) + "</span>" : "";
+      var nums = [r.rev ? "매출 " + r.rev : "", r.op ? (/^순이익/.test(r.op) ? r.op : "영업이익 " + r.op) : "", r.est ? "예상 " + r.est : ""].filter(Boolean).join(" · ");
+      return '<div class="er"><div class="et"><a href="#co-' + esc(r.id) + '">' + esc(r.name) + "</a>" + chg + sur + "</div>" +
+        (nums ? '<p class="en">' + esc(nums) + "</p>" : "") + '<p class="em">' + esc(ymd(r.date)) + (CH[r.chain] ? ' · <a href="#' + esc(r.chain) + '">' + esc(CH[r.chain].title) + "</a>" : "") + (r.note ? " · " + esc(r.note) : "") + "</p></div>";
+    }).join("") + "</div>";
+  }
+  function eaFor(pred) { return ((EA && EA.rows) || []).filter(pred); }
+  function amt(v) {
+    var x = String(v).replace(/,/g, ""), t = 0, m, any = false;
+    var re = /(-?\d+(?:\.\d+)?)\s*(조|억|만)?/g;
+    while ((m = re.exec(x))) { any = true; t += parseFloat(m[1]) * ({ "조": 1e12, "억": 1e8, "만": 1e4 }[m[2]] || 1); if (!m[2]) break; }
+    return any ? t : NaN;
+  }
+  function spark(series) {
+    var v = series.map(function (x) { return amt(x[1]); });
+    if (v.some(isNaN)) return "";
+    var mx = Math.max.apply(null, v.map(Math.abs)) || 1;
+    return '<div class="sp">' + series.map(function (x, i) {
+      return '<div class="sb"><span class="bar" style="height:' + Math.max(6, Math.round(Math.abs(v[i]) / mx * 34)) + 'px"></span><span class="sl">' + esc(x[0]) + "</span></div>";
+    }).join("") + "</div>";
+  }
+  function kpis(id) {
+    var l = (MET && MET.chains && MET.chains[id]) || [];
+    if (!l.length) return "";
+    return '<div class="kp">' + l.map(function (t) {
+      return '<div class="kt"><p class="kk">' + esc(t.k) + '</p><p class="kv">' + esc(t.v) + "</p>" + (t.d ? '<p class="kd">' + esc(t.d) + "</p>" : "") + (t.series ? spark(t.series) : "") + "</div>";
+    }).join("") + "</div>";
   }
   function brief(id) { return (BRF && BRF.chains && BRF.chains[id]) || null; }
   function briefBox(id, full) {
@@ -344,7 +469,7 @@ details.mon .facts { border: 0; border-top: 1px solid var(--line); border-radius
     var src = (f.sources || []).map(function (s) { var u = safeUrl(s.url); return u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(s.name) + "</a>" : esc(s.name); }).join("");
     return '<div class="fact"><p class="tx">' + esc(f.text) + '</p><div class="pair">' + st + '<span class="tm">' + esc(win) + "</span></div>" +
       ((f.companies || []).length ? '<div class="chips sm">' + f.companies.map(chip).join("") + "</div>" : "") +
-      (src ? '<p class="src">출처 ' + src + "</p>" : "") + "</div>";
+      (src ? '<p class="src">출처 ' + src + "</p>" : "") + ripple(f) + "</div>";
   }
   function auxRows(list) {
     return '<div class="aux">' + list.map(function (it) {
@@ -357,6 +482,21 @@ details.mon .facts { border: 0; border-top: 1px solid var(--line); border-radius
   }
   function byTime(a, b) { return new Date(b.published) - new Date(a.published); }
 
+  function scorecard() {
+    if (!EA) return "";
+    var today = new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10);
+    var cal = (EA.calendar || []).filter(function (c) { return c.date >= today; }).sort(function (a, b) { return a.date.localeCompare(b.date); });
+    var surp = eaFor(function (r) { return r.est || r.surprise; });
+    var all = eaFor(function () { return true; }).sort(function (a, b) { return ORDER.indexOf(a.chain) - ORDER.indexOf(b.chain) || b.date.localeCompare(a.date); });
+    var h = '<section class="sec" id="earnings"><h2>실적 성적표 · ' + esc(EA.quarter || "") + '</h2><p class="sec-sub">발표된 실적을 한눈에. 초록은 늘어난 것, 빨강은 줄어든 것. 예상치가 알려진 곳은 예상 대비 차이를 붙였습니다.</p>';
+    if (cal.length) h += '<div class="box"><div class="bh">다가오는 일정<span>' + cal.length + '건</span></div><div class="cal">' + cal.map(function (c) {
+      var d = c.date.slice(5).replace("-", ".").replace(/^0/, "").replace(".0", ".");
+      return '<div class="cr"><span class="cd">' + esc(d) + "</span><span>" + (CH[c.chain] ? '<a href="#' + esc(c.chain) + '" style="color:inherit">' + esc(c.what) + "</a>" : esc(c.what)) + "</span></div>";
+    }).join("") + "</div></div>";
+    if (surp.length) h += '<div class="box"><div class="bh">예상과 비교<span>' + surp.length + '곳</span></div>' + eaRows(surp) + "</div>";
+    h += '<details class="box"><summary class="bh">3분기 실적 전체<span>' + all.length + '곳 ▾</span></summary>' + eaRows(all) + "</details>";
+    return h + "</section>";
+  }
   function renderHome() {
     var withF = ORDER.filter(function (id) { return allFacts(id).length || brief(id); });
     var total = ORDER.reduce(function (n, id) { return n + allFacts(id).length; }, 0);
@@ -368,10 +508,11 @@ details.mon .facts { border: 0; border-top: 1px solid var(--line); border-radius
       var k = allFacts(id).length;
       return '<a href="#' + esc(id) + '"' + (k ? ' class="has"' : "") + ">" + esc(CH[id].title) + (k ? '<span class="n">' + k + "</span>" : "") + "</a>";
     }).join("") + "</div></section>";
+    h += scorecard();
     h += '<section class="sec" id="month"><h2>산업별 핵심 흐름</h2><p class="sec-sub">공급망 순서. 굵은 줄이 지금 이 산업의 한 줄 요약, 그 아래가 최근 사실입니다. ‘확인 n곳’은 출처로 적은 언론 수, ‘단독 보도’는 한 곳만 쓴 내용입니다.</p><div class="ind-list">' +
       withF.map(function (id) {
         var l = allFacts(id);
-        return '<div class="ind"><div class="ih"><a href="#' + esc(id) + '">' + esc(CH[id].title) + "</a><span>사실 " + l.length + "건</span></div>" + briefBox(id, false) +
+        return '<div class="ind"><div class="ih"><a href="#' + esc(id) + '">' + esc(CH[id].title) + "</a><span>사실 " + l.length + "건</span></div>" + briefBox(id, false) + kpis(id) +
           (l.length ? '<div class="facts">' + l.slice(0, 3).map(factRow).join("") + "</div>" : "") +
           '<a class="more" href="#' + esc(id) + '">' + esc(CH[id].title) + " 전체 보기 →</a></div>";
       }).join("") + "</div></section>";
@@ -403,17 +544,22 @@ details.mon .facts { border: 0; border-top: 1px solid var(--line); border-radius
     return Object.keys(n).map(function (k) { return [k, n[k]]; }).sort(function (a, b) { return b[1] - a[1] || CO[a[0]].name.localeCompare(CO[b[0]].name, "ko"); });
   }
   function renderCompany(cid) {
-    var c = CO[cid], list = coFacts(cid);
-    var code = c.country === "KR" ? c.code : c.code + " " + c.country;
+    var c = coInfo(cid), list = coFacts(cid).sort(function (a, b) { return fKey(b).localeCompare(fKey(a)); });
+    var kr = c.country === "KR", code = c.ent ? "" : (kr ? c.code : c.code + " " + c.country);
     var h = '<div class="crumbs"><p class="eyebrow"><a href="#" style="color:inherit">요약 홈</a> · 기업</p></div>';
-    h += '<header class="ch-head"><h1>' + esc(c.name) + ' <span class="v2tag">' + esc(code) + '</span></h1><p class="sub">이 기업 이름이 나온 사실 ' + list.length + '건 (최근 요약 + 9월 이후 주요 사실)</p></header>';
-    if (!list.length) return h + '<div class="empty"><b>아직 이 기업이 나온 사실이 없습니다.</b></div>';
-    var by = {};
-    list.forEach(function (f) { (by[f.chain] = by[f.chain] || []).push(f); });
-    h += '<section class="sec"><h2>산업별 사실</h2><div class="facts-wrap">' + ORDER.filter(function (ch) { return by[ch]; }).map(function (ch) {
-      var l = by[ch].sort(function (a, b) { return (b.date || (b.window_to || "").slice(0, 10)).localeCompare(a.date || (a.window_to || "").slice(0, 10)); });
-      return '<div class="facts"><div class="facts-h"><a href="#' + esc(ch) + '">' + esc(CH[ch].title) + "</a><span>" + l.length + "건</span></div>" + l.map(factRow).join("") + "</div>";
-    }).join("") + "</div></section>";
+    h += '<header class="ch-head"><h1>' + esc(c.name) + (code ? ' <span class="v2tag">' + esc(code) + "</span>" : "") + "</h1>" +
+      (GR && GR.names[cid] && GR.names[cid][3] ? '<p class="sub">' + esc(GR.names[cid][3]) + "</p>" : "") +
+      '<div class="colinks"><a href="map2.html#co-' + encodeURIComponent(cid) + '">공급망 지도에서 보기 →</a>' +
+      (kr && /^\d{6}$/.test(c.code || "") ? '<a href="https://finance.naver.com/item/main.naver?code=' + esc(c.code) + '" target="_blank" rel="noopener">네이버 증권 ↗</a>' : "") + "</div></header>";
+    var er = eaFor(function (r) { return r.id === cid; });
+    if (er.length) h += '<section class="sec"><h2>실적 · ' + esc(EA.quarter || "") + '</h2><div class="box">' + eaRows(er) + "</div></section>";
+    var r = rel(cid, null);
+    if (r.sup.length || r.cust.length) h += '<section class="sec"><h2>공급망 연결</h2><p class="sec-sub">공급망 지도에 정리된 거래 관계. 이 회사 소식이 번지는 길입니다.</p><div class="box"><div class="rp" style="padding:4px 14px 12px;border:0">' +
+      (r.cust.length ? '<p class="rl">팔고 있는 곳 (고객) ' + r.cust.length + '곳</p><div class="rcs">' + relChips(r.cust, 10) + "</div>" : "") +
+      (r.sup.length ? '<p class="rl">사 오는 곳 (공급사) ' + r.sup.length + '곳</p><div class="rcs">' + relChips(r.sup, 10) + "</div>" : "") + "</div></div></section>";
+    var o = rel(cid, null, ["stake", "tech", "money"]), other = o.sup.concat(o.cust);
+    if (other.length) h += '<section class="sec"><h2>지분·기술·자금 관계</h2><div class="box"><div class="rp" style="padding:4px 14px 12px;border:0"><div class="rcs">' + relChips(other, 12) + "</div></div></div></section>";
+    h += '<section class="sec"><h2>사건 타임라인 · ' + list.length + '건</h2>' + (list.length ? '<p class="sec-sub">이 기업 이름이 나온 사실, 최신순.</p><div class="facts">' + monRows(list.map(function (f) { return Object.assign({}, f, { text: (CH[f.chain] ? "[" + CH[f.chain].title + "] " : "") + f.text }); })) + "</div>" : '<div class="empty"><b>아직 이 기업이 나온 사실이 없습니다.</b></div>') + "</section>";
     return h;
   }
 
@@ -423,6 +569,9 @@ details.mon .facts { border: 0; border-top: 1px solid var(--line); border-radius
     var h = '<div class="crumbs"><p class="eyebrow"><a href="#" style="color:inherit">요약 홈</a> · ' + esc(c.group || "") + " · " + (i + 1) + " / " + ORDER.length + "</p>" + pager + "</div>";
     h += '<header class="ch-head"><h1>' + esc(c.title) + '</h1><p class="sub">' + esc(c.sub || "") + '</p><div class="pager"><a href="map2.html#' + esc(id) + '">지도에서 보기 →</a></div></header>';
     if (brief(id)) h += '<section class="sec"><h2>핵심 흐름</h2><div class="ind">' + briefBox(id, true) + "</div></section>";
+    if (kpis(id)) h += '<section class="sec"><h2>핵심 숫자</h2><div class="ind">' + kpis(id) + "</div></section>";
+    var er = eaFor(function (r) { return r.chain === id; });
+    if (er.length) h += '<section class="sec"><h2>이 산업 실적 · ' + esc(EA.quarter || "") + '</h2><div class="box">' + eaRows(er) + "</div></section>";
     var f = allFacts(id);
     h += '<section class="sec"><h2>사실 ' + f.length + '건</h2><p class="sec-sub">날짜 최신순, 월별로 나눴습니다.</p>' + (f.length ? '<div class="facts">' + monRows(f) + "</div>" : '<div class="empty"><b>아직 확인된 사실이 없습니다.</b><span>다음 요약 때 채워집니다.</span></div>') + "</section>";
     var a = aux(id).slice().sort(byTime);
@@ -435,7 +584,7 @@ details.mon .facts { border: 0; border-top: 1px solid var(--line); border-radius
   function render() {
     if (STATE !== "ready") return;
     var x = hashKey();
-    if (x.indexOf("co-") === 0 && CO[x.slice(3)]) view.innerHTML = renderCompany(x.slice(3));
+    if (x.indexOf("co-") === 0 && coInfo(x.slice(3))) view.innerHTML = renderCompany(x.slice(3));
     else if (CH[x]) view.innerHTML = renderChain(x);
     else { view.innerHTML = renderHome(); if (x === "month") { var el = document.getElementById("month"); if (el) el.scrollIntoView(); } }
   }
@@ -444,10 +593,10 @@ details.mon .facts { border: 0; border-top: 1px solid var(--line); border-radius
   function getJSON(p) { return fetch(p + "?t=" + Date.now(), { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(p); return r.json(); }); }
   function load() {
     return Promise.all([getJSON("config/chains.json"), getJSON("config/companies.json"),
-      getJSON("data/digest.json").catch(function () { return null; }), getJSON("data/public_news.json").catch(function () { return null; }), getJSON("data/digest_month.json").catch(function () { return null; }), getJSON("data/brief.json").catch(function () { return null; })])
+      getJSON("data/digest.json").catch(function () { return null; }), getJSON("data/public_news.json").catch(function () { return null; }), getJSON("data/digest_month.json").catch(function () { return null; }), getJSON("data/brief.json").catch(function () { return null; }), getJSON("data/graph.json").catch(function () { return null; }), getJSON("data/earnings.json").catch(function () { return null; }), getJSON("data/metrics.json").catch(function () { return null; })])
       .then(function (r) {
         CHAINS = r[0].chains; CH = {}; ORDER = []; CHAINS.forEach(function (c) { CH[c.id] = c; ORDER.push(c.id); });
-        CO = r[1]; DIG = r[2]; AUX = r[3]; MON = r[4]; BRF = r[5]; STATE = "ready"; render();
+        CO = r[1]; DIG = r[2]; AUX = r[3]; MON = r[4]; BRF = r[5]; GR = r[6]; EA = r[7]; MET = r[8]; buildGraph(); STATE = "ready"; render();
       })
       .catch(function () { view.innerHTML = '<div class="empty"><b>파일을 불러오지 못했습니다.</b><span>잠시 뒤 다시 열어 보세요.</span></div>'; });
   }

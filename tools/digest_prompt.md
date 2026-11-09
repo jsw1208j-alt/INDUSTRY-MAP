@@ -35,7 +35,10 @@
    - 이번에 사실이 들어간 산업만 본다. `line`(한 줄 요약)과 `points`(요점 2~4개), `watch`(볼 것 1~3개)를 지금 흐름에 맞게 다시 쓴다. 바뀐 게 없으면 손대지 않는다.
    - 요점은 이미 검증된 사실(data/digest.json, data/digest_month.json)을 묶어 정리한 것이어야 한다. 새 주장이나 전망을 지어내지 않는다.
    - 숫자는 같은 산업의 사실 문장에 있는 숫자만 쓴다. `python tools/brief_check.py --touch` 가 통과해야 한다.
-9. `python -m unittest -q test_digest.py` 통과를 확인하고, `data/digest.json`·`data/digest_month.json`·`data/brief.json` 만 커밋해 `main` 에 올린다. 메시지: `팩트 요약 HH:MM`.
+   - 새 실적 발표가 사실로 들어왔으면 `data/earnings.json` 의 rows 에 한 줄 추가한다 (id·chain·date·name·rev·op·chg, 예상치가 기사에 있으면 est·surprise). 지난 일정은 calendar 에서 빼고, 기사에 나온 새 일정(실적 발표일, 회담, 시한)은 넣는다.
+   - 산업 핵심 숫자(`data/metrics.json`)가 새 사실로 바뀌었으면 값(v)·설명(d)을 고치고, 시계열(series)이 있으면 새 값을 뒤에 붙인다.
+   - `python tools/insights_check.py` 가 통과해야 한다 (숫자는 사실 문장이나 그 행의 ev 에 있어야 함).
+9. `python -m unittest -q test_digest.py` 통과를 확인하고, `data/digest.json`·`data/digest_month.json`·`data/brief.json`·`data/earnings.json`·`data/metrics.json` 만 커밋해 `main` 에 올린다. 메시지: `팩트 요약 HH:MM`.
    - 수집기도 매시간 main 에 커밋하므로 올리기 전에 `git pull --rebase origin main` 을 한다. 밀리면 한 번 더 받고 다시 올린다.
    - 통과한 사실이 0개면 커밋하지 않는다.
 10. 끝나면 산업별로 몇 개를 올렸는지, 검사에서 몇 개가 떨어졌는지 한두 줄로 남긴다.

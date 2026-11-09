@@ -7,6 +7,11 @@
   2) (Claude): 재료의 기사를 열어 읽고, 사실만 골라 work/digest_draft.json 에 쓴다
   3) check   : 초안을 검사한다. 통과한 사실만 data/digest.json 에 싣는다 (--publish)
 
+월간 요약 (--store month)
+  2시간 요약은 48시간 뒤 사라진다. 한 달 동안 남길 섹터·기업별 주요 사실은 따로
+  data/digest_month.json 에 둔다. 웹 검색으로 찾은 기사도 쓸 수 있어서 news.json 묶음과
+  연결이 없어도 되지만, 대신 모든 출처에 근거 구절이 있어야 하고 사실마다 날짜(date)가 있어야 한다.
+
 검사에서 떨어지는 것
   - 출처가 없거나, 출처 링크가 http(s) 가 아닌 사실
   - 문장에 나온 숫자가 근거(원문에서 옮겨 적은 짧은 구절)나 기사 제목에 없는 사실  → 지어낸 숫자 차단
@@ -18,6 +23,7 @@ data/digest.json 은 구글 뉴스 재료로 만든 것이라 개인판 전용�
 
   python digest.py prep  [--hours 2] [--per-chain 8] [--chains ai-chip,hbm]
   python digest.py check [--draft work/digest_draft.json] [--publish]
+  python digest.py check --store month [--draft work/month_draft.json] [--publish]
 """
 import argparse
 import datetime as dt
@@ -35,6 +41,10 @@ WORK = os.path.join(ROOT, "work")
 INPUT = os.path.join(WORK, "digest_input.json")
 DRAFT = os.path.join(WORK, "digest_draft.json")
 OUT = os.path.join(ROOT, "data", "digest.json")
+MONTH_DRAFT = os.path.join(WORK, "month_draft.json")
+MONTH_OUT = os.path.join(ROOT, "data", "digest_month.json")
+MONTH_KEEP_DAYS = 45
+MONTH_MAX_PER_CHAIN = 12
 
 KEEP_HOURS = 48          # 화면에 남겨 두는 기간
 MAX_PER_CHAIN = 8        # 산업별 최대 사실 수
@@ -125,8 +135,12 @@ def fact_id(chain, text):
     return hashlib.sha1((chain + "|" + text).encode("utf-8")).hexdigest()[:12]
 
 
-def check(draft, news, chains, companies):
-    """초안을 검사해 (통과한 사실 목록, 오류 목록) 을 돌려준다."""
+DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def check(draft, news, chains, companies, monthly=False):
+    """초안을 검사해 (통과한 사실 목록, 오류 목록) 을 돌려준다.
+    monthly=True 이면 news.json 묶음 연결 대신 출처마다 근거 구절과 사실 날짜를 요구한다."""
     known_chain = {c["id"] for c in chains["chains"]}
     clusters = {}
     for cid, items in news.get("chains", {}).items():
@@ -157,7 +171,12 @@ def check(draft, news, chains, companies):
                 if co not in companies:
                     errs.append(f"모르는 종목 id: {co}")
             linked = [clusters[x] for x in (f.get("cluster_ids") or []) if x in clusters]
-            if not linked:
+            if monthly:
+                if not DATE.match(f.get("date") or ""):
+                    errs.append("날짜(date, YYYY-MM-DD) 없음")
+                if any(len((s.get("evidence") or "").strip()) < 4 for s in srcs):
+                    errs.append("근거 구절이 없는 출처가 있음")
+            elif not linked:
                 errs.append("news.json 의 기사 묶음과 연결 안 됨 (cluster_ids)")
             # 근거 = 원문에서 옮겨 적은 구절 + 연결된 기사 제목들
             titles = [a.get("title") or "" for c in linked for a in (c.get("articles") or [{"title": c.get("title")}])]
@@ -177,7 +196,7 @@ def check(draft, news, chains, companies):
             # '확인됨'은 이 사실의 출처로 직접 적은 언론이 둘 이상일 때만. 묶음에 있던 다른 기사는 세지 않는다
             names = {(s.get("name") or "").strip() for s in srcs}
             names.discard("")
-            ok.append({
+            row = {
                 "chain": chain,
                 "id": fact_id(chain, text),
                 "text": text,
@@ -185,7 +204,10 @@ def check(draft, news, chains, companies):
                 "status": "confirmed" if len(names) >= 2 else "single",
                 "outlets": len(names),
                 "sources": [{"name": s["name"].strip(), "url": s["url"]} for s in srcs],
-            })
+            }
+            if f.get("date"):
+                row["date"] = f["date"]
+            ok.append(row)
     return ok, errors
 
 
@@ -215,6 +237,33 @@ def publish(ok, window, prev=None, now=None):
     }
 
 
+def publish_month(ok, prev=None, now=None):
+    """월간 요약: 날짜 기준으로 45일 남기고, 산업별 최신 12개."""
+    now = now or dt.datetime.now(dt.timezone.utc)
+    keep_from = (now - dt.timedelta(days=MONTH_KEEP_DAYS)).strftime("%Y-%m-%d")
+    chains = {}
+    for chain, facts in ((prev or {}).get("chains") or {}).items():
+        chains[chain] = [f for f in facts if f.get("date", "") >= keep_from]
+    fresh = {}
+    for f in ok:
+        row = {k: v for k, v in f.items() if k != "chain"}
+        fresh.setdefault(f["chain"], []).append(row)
+    for chain, rows in fresh.items():
+        new_ids = {r["id"] for r in rows}
+        chains[chain] = rows + [x for x in chains.get(chain, []) if x["id"] not in new_ids]
+    for chain in list(chains):
+        # 날짜 최신순. 같은 날짜 안에서는 초안에 적은 순서(중요한 것 먼저)를 지킨다
+        chains[chain] = sorted(chains[chain], key=lambda x: x.get("date", ""), reverse=True)[:MONTH_MAX_PER_CHAIN]
+        if not chains[chain]:
+            del chains[chain]
+    return {
+        "updated": iso(now),
+        "keep_days": MONTH_KEEP_DAYS,
+        "note": "섹터·기업별 주요 사실. 기사를 Claude 가 읽고 사실만 골라 다시 쓴 요약. 개인판 전용.",
+        "chains": chains,
+    }
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -223,7 +272,8 @@ def main(argv=None):
     p.add_argument("--per-chain", type=int, default=8)
     p.add_argument("--chains", default="")
     c = sub.add_parser("check")
-    c.add_argument("--draft", default=DRAFT)
+    c.add_argument("--draft", default=None)
+    c.add_argument("--store", choices=["recent", "month"], default="recent")
     c.add_argument("--publish", action="store_true")
     a = ap.parse_args(argv)
 
@@ -235,11 +285,17 @@ def main(argv=None):
         print(f"재료: {len(res['chains'])}개 산업, 기사 묶음 {n}개 → {os.path.relpath(INPUT, ROOT)}")
         return 0
 
-    draft = load(a.draft)
-    ok, errors = check(draft, load(NEWS), load(CHAINS), load(COMPANIES))
+    monthly = a.store == "month"
+    draft = load(a.draft or (MONTH_DRAFT if monthly else DRAFT))
+    ok, errors = check(draft, load(NEWS), load(CHAINS), load(COMPANIES), monthly=monthly)
     for e in errors:
         print("✗", e)
     print(f"통과 {len(ok)}개, 탈락 {len({e.split(' ')[0] for e in errors})}개")
+    if a.publish and monthly:
+        prev = load(MONTH_OUT) if os.path.exists(MONTH_OUT) else None
+        save(MONTH_OUT, publish_month(ok, prev))
+        print(f"저장 → {os.path.relpath(MONTH_OUT, ROOT)}")
+        return 0
     if a.publish:
         window = draft.get("window") or {}
         if not window.get("from") or not window.get("to"):

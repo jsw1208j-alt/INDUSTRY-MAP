@@ -11,7 +11,7 @@
    ```json
    {"window": <digest_input.json 의 window 그대로>,
     "chains": {"<산업 id>": [
-      {"text": "사실 한두 문장", "companies": ["종목 id"], "cluster_ids": ["묶음 id"],
+      {"text": "사실 한두 문장", "date": "기사 날짜 YYYY-MM-DD (한국 시간)", "companies": ["종목 id"], "cluster_ids": ["묶음 id"],
        "sources": [{"name": "언론 이름", "url": "기사 링크", "evidence": "원문에서 옮겨 적은 짧은 구절"}]}
     ]}}
    ```
@@ -29,7 +29,8 @@
    - 이미 data/digest.json 에 있는 사실과 같은 내용은 다시 쓰지 않는다. 새로 바뀐 점이 있을 때만 쓴다.
 6. `python digest.py check` 로 검사하고, 떨어진 항목은 고치거나 지운다. 지어서 통과시키지 않는다.
 7. `python digest.py check --publish` → `data/digest.json` 갱신.
-8. `python -m unittest -q test_digest.py` 통과를 확인하고, `data/digest.json` 만 커밋해 `main` 에 올린다. 메시지: `팩트 요약 HH:MM`.
+   - 이어서 `python digest.py check --draft work/digest_draft.json --store month --publish` → `data/digest_month.json`(이번 달 주요 사실, 45일 보관)에도 쌓는다. 실적·수주·정책·사고처럼 한 달 뒤에도 의미가 있는 사실만 남기고 싶으면, 그 사실만 담은 초안을 따로 써서 넣어도 된다. 여기서 떨어진 것(날짜·근거 없음)은 고치거나 뺀다.
+8. `python -m unittest -q test_digest.py` 통과를 확인하고, `data/digest.json`·`data/digest_month.json` 만 커밋해 `main` 에 올린다. 메시지: `팩트 요약 HH:MM`.
    - 수집기도 매시간 main 에 커밋하므로 올리기 전에 `git pull --rebase origin main` 을 한다. 밀리면 한 번 더 받고 다시 올린다.
    - 통과한 사실이 0개면 커밋하지 않는다.
 9. 끝나면 산업별로 몇 개를 올렸는지, 검사에서 몇 개가 떨어졌는지 한두 줄로 남긴다.

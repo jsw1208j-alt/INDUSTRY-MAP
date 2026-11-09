@@ -237,6 +237,24 @@ footer p { max-width: 70ch; }
 .sec.aux-sec > h2 { font-size: 16px; color: var(--muted); }
 .v2tag { font-family: var(--font-mono); font-size: 11px; color: var(--accent); border: 1px solid var(--accent-line); border-radius: 6px; padding: 1px 6px; margin-left: 6px; vertical-align: middle; }
 a.chip { text-decoration: none; color: var(--ink); }
+details.mon { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow: hidden; }
+details.mon > summary { list-style: none; cursor: pointer; display: grid; gap: 3px; padding: 11px 14px; background: var(--surface-2); }
+details.mon > summary::-webkit-details-marker { display: none; }
+details.mon > summary .t { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; font-weight: 600; }
+details.mon > summary .t .n { font-weight: 400; color: var(--muted); font-size: 13px; }
+details.mon > summary .t .n::after { content: " ▾"; }
+details.mon[open] > summary .t .n::after { content: " ▴"; }
+details.mon > summary .p { font-size: 13px; color: var(--muted); line-height: 1.45; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; }
+details.mon[open] > summary .p { display: none; }
+details.mon .facts { border: 0; border-top: 1px solid var(--line); border-radius: 0; }
+.mon-list { display: grid; gap: 8px; }
+.co-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+.co-grid a { font-size: 13px; text-decoration: none; color: var(--ink); border: 1px solid var(--line); background: var(--surface); padding: 4px 10px; border-radius: 8px; }
+.co-grid a .n { font-family: var(--font-mono); font-size: 11px; color: var(--accent); margin-left: 4px; }
+.fact .tm { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; margin-bottom: 4px; }
+.seg a { font-size: 13px; padding: 5px 12px; text-decoration: none; color: var(--ink); background: var(--surface); }
+.seg a[aria-current] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
 </style>
 </head>
 <body>
@@ -248,13 +266,13 @@ a.chip { text-decoration: none; color: var(--ink); }
 <main class="wrap" id="view"><div class="empty"><b>요약을 불러오는 중입니다.</b></div></main>
 <footer class="wrap">
   <h2>이 화면에 대해</h2>
-  <p>개인판 2. 2시간마다 모인 기사를 Claude가 읽고, 기사에서 확인되는 사실만 골라 다시 쓴 요약이 메인입니다. 숫자는 원문과 대조를 통과한 것만 싣고, 한 곳만 쓴 내용은 ‘단독 보도’로 표시합니다. 공시(DART)와 정부 보도자료는 보조로 아래에 붙입니다. 개인용이며 투자 권유가 아닙니다.</p>
+  <p>개인판 2. ‘이번 달 주요 사실’은 11월 1일 이후 기사·실적 발표를 검색해 정리한 것으로, 같은 규칙(근거 대조, 숫자 확인)을 거쳤습니다. 2시간마다 모인 기사를 Claude가 읽고, 기사에서 확인되는 사실만 골라 다시 쓴 요약이 메인입니다. 숫자는 원문과 대조를 통과한 것만 싣고, 한 곳만 쓴 내용은 ‘단독 보도’로 표시합니다. 공시(DART)와 정부 보도자료는 보조로 아래에 붙입니다. 개인용이며 투자 권유가 아닙니다.</p>
 </footer>
 <script>
 (function () {
   "use strict";
   var view = document.getElementById("view");
-  var CHAINS = [], CH = {}, ORDER = [], CO = {}, DIG = null, AUX = null, STATE = "loading";
+  var CHAINS = [], CH = {}, ORDER = [], CO = {}, DIG = null, MON = null, AUX = null, STATE = "loading";
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function safeUrl(u) { return /^https?:\/\//i.test(u || "") ? u : ""; }
@@ -269,16 +287,20 @@ a.chip { text-decoration: none; color: var(--ink); }
   function chip(id) {
     var c = CO[id]; if (!c) return "";
     var code = c.country === "KR" ? c.code : c.code + " " + c.country;
-    return '<a class="chip' + (c.country === "KR" ? " kr" : "") + '" href="company.html?id=' + encodeURIComponent(id) + '">' + esc(c.name) + ' <span class="code">' + esc(code) + "</span></a>";
+    return '<a class="chip' + (c.country === "KR" ? " kr" : "") + '" href="#co-' + encodeURIComponent(id) + '">' + esc(c.name) + ' <span class="code">' + esc(code) + "</span></a>";
   }
   function facts(id) { return (DIG && DIG.chains && DIG.chains[id]) || []; }
+  function mon(id) { return (MON && MON.chains && MON.chains[id]) || []; }
+  function monOnly(id) { var seen = {}; facts(id).forEach(function (f) { seen[f.id] = 1; }); return mon(id).filter(function (f) { return !seen[f.id]; }); }
+  function totalMon() { return ORDER.reduce(function (n, id) { return n + mon(id).length; }, 0); }
+  function ymd(d) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || ""); return m ? (+m[2]) + "." + (+m[3]) : ""; }
   function aux(id) { return (AUX && AUX.chains && AUX.chains[id]) || []; }
   function totalFacts() { return ORDER.reduce(function (n, id) { return n + facts(id).length; }, 0); }
 
   function factRow(f) {
     var st = f.status === "confirmed" ? '<span class="badge ok" title="출처로 적은 언론 수">확인 ' + (f.outlets || 2) + "곳</span>" : '<span class="badge one" title="한 곳만 보도">단독 보도</span>';
-    var win = "";
-    if (f.window_from && f.window_to) {
+    var win = f.date ? ymd(f.date) : "";
+    if (!win && f.window_from && f.window_to) {
       var span = new Date(f.window_to) - new Date(f.window_from);
       win = span > 864e5 ? md(f.window_from) + "~" + md(f.window_to) + " 기사" : md(f.window_to) + " " + hm(f.window_from) + "~" + hm(f.window_to) + " 기사";
     }
@@ -302,7 +324,7 @@ a.chip { text-decoration: none; color: var(--ink); }
     var n = totalFacts(), withF = ORDER.filter(function (id) { return facts(id).length; });
     var h = '<header class="hero"><p class="eyebrow">개인판 2 · 팩트 요약</p><h1>공급망 팩트 요약</h1>' +
       '<p class="lead">공급망 지도의 ' + ORDER.length + "개 산업 기사를 2시간마다 읽고, 확인되는 사실만 남겼습니다. 기사 제목이 아니라 사실 한두 문장으로 봅니다.</p>" +
-      '<p class="stats"><span><b>' + n + "</b>개 사실</span><span><b>" + withF.length + "</b>개 산업</span><span>" +
+      '<p class="stats"><span><b>' + n + "</b>개 최근 사실</span><span><a href=\"#month\" style=\"color:inherit\"><b>" + totalMon() + "</b>개 이번 달 사실</a></span><span><b>" + withF.length + "</b>개 산업</span><span>" +
       (DIG && DIG.updated ? "마지막 요약 " + esc(hm(DIG.updated)) + " (" + esc(ago(DIG.updated)) + ")" : "아직 요약 전") + "</span></p></header>";
     h += '<section class="sec"><h2>산업 바로 가기</h2><div class="toc2">' + ORDER.map(function (id) {
       var k = facts(id).length;
@@ -316,9 +338,54 @@ a.chip { text-decoration: none; color: var(--ink); }
           return '<div class="facts"><div class="facts-h"><a href="#' + esc(id) + '">' + esc(CH[id].title) + "</a><span>" + facts(id).length + "건</span></div>" + facts(id).map(factRow).join("") + "</div>";
         }).join("") + "</div></section>";
     }
+    var withM = ORDER.filter(function (id) { return mon(id).length; });
+    if (withM.length) {
+      h += '<section class="sec" id="month"><h2>이번 달 주요 사실</h2><p class="sec-sub">11월 1일 이후 기사와 실적 발표에서 확인한 산업별 큰 흐름. ' + totalMon() + '건, 날짜 최신순. 산업을 눌러 펼칩니다.</p><div class="mon-list">' +
+        withM.map(function (id) {
+          var m = mon(id);
+          return '<details class="mon"><summary><span class="t"><span>' + esc(CH[id].title) + '</span><span class="n">' + m.length + '건</span></span><span class="p">' + esc(ymd(m[0].date) + " · " + m[0].text) + '</span></summary><div class="facts">' + m.map(factRow).join("") +
+            '<div class="facts-h"><a href="#' + esc(id) + '">' + esc(CH[id].title) + ' 화면으로 →</a></div></div></details>';
+        }).join("") + "</div></section>";
+    }
+    var cos = coCounts();
+    if (cos.length) h += '<section class="sec"><h2>기업별로 보기</h2><p class="sec-sub">사실에 이름이 나온 기업. 숫자는 이번 달 사실 수.</p><div class="co-grid">' +
+      cos.map(function (x) { return '<a href="#co-' + esc(x[0]) + '">' + esc(CO[x[0]].name) + '<span class="n">' + x[1] + "</span></a>"; }).join("") + "</div></section>";
     var all = [], seen = {};
     ORDER.forEach(function (id) { aux(id).forEach(function (it) { if (!seen[it.id]) { seen[it.id] = 1; all.push(Object.assign({ chain: id }, it)); } }); });
     if (all.length) h += '<section class="sec aux-sec"><h2>보조 · 최근 공시와 보도자료</h2><p class="sec-sub">회사가 낸 공시(DART)와 정부 보도자료. 최신순 12건.</p>' + auxRows(all.sort(byTime).slice(0, 12)) + "</section>";
+    return h;
+  }
+
+  function coFacts(cid) {
+    var out = [], seen = {};
+    ORDER.forEach(function (ch) {
+      facts(ch).concat(mon(ch)).forEach(function (f) {
+        if (seen[f.id] || (f.companies || []).indexOf(cid) < 0) return;
+        seen[f.id] = 1; out.push(Object.assign({ chain: ch }, f));
+      });
+    });
+    return out;
+  }
+  function coCounts() {
+    var n = {};
+    ORDER.forEach(function (ch) {
+      var seen = {};
+      facts(ch).concat(mon(ch)).forEach(function (f) { if (seen[f.id]) return; seen[f.id] = 1; (f.companies || []).forEach(function (c) { if (CO[c]) n[c] = (n[c] || 0) + 1; }); });
+    });
+    return Object.keys(n).map(function (k) { return [k, n[k]]; }).sort(function (a, b) { return b[1] - a[1] || CO[a[0]].name.localeCompare(CO[b[0]].name, "ko"); });
+  }
+  function renderCompany(cid) {
+    var c = CO[cid], list = coFacts(cid);
+    var code = c.country === "KR" ? c.code : c.code + " " + c.country;
+    var h = '<div class="crumbs"><p class="eyebrow"><a href="#" style="color:inherit">요약 홈</a> · 기업</p></div>';
+    h += '<header class="ch-head"><h1>' + esc(c.name) + ' <span class="v2tag">' + esc(code) + '</span></h1><p class="sub">이 기업 이름이 나온 사실 ' + list.length + '건 (최근 요약 + 이번 달 주요 사실)</p><div class="pager"><a href="company.html?id=' + encodeURIComponent(cid) + '">기업 화면(기사·공시) →</a></div></header>';
+    if (!list.length) return h + '<div class="empty"><b>아직 이 기업이 나온 사실이 없습니다.</b></div>';
+    var by = {};
+    list.forEach(function (f) { (by[f.chain] = by[f.chain] || []).push(f); });
+    h += '<section class="sec"><h2>산업별 사실</h2><div class="facts-wrap">' + ORDER.filter(function (ch) { return by[ch]; }).map(function (ch) {
+      var l = by[ch].sort(function (a, b) { return (b.date || (b.window_to || "").slice(0, 10)).localeCompare(a.date || (a.window_to || "").slice(0, 10)); });
+      return '<div class="facts"><div class="facts-h"><a href="#' + esc(ch) + '">' + esc(CH[ch].title) + "</a><span>" + l.length + "건</span></div>" + l.map(factRow).join("") + "</div>";
+    }).join("") + "</div></section>";
     return h;
   }
 
@@ -329,27 +396,31 @@ a.chip { text-decoration: none; color: var(--ink); }
     h += '<header class="ch-head"><h1>' + esc(c.title) + '</h1><p class="sub">' + esc(c.sub || "") + '</p><div class="pager"><a href="index.html#' + esc(id) + '">이 산업 기사 전체 →</a><a href="map.html#' + esc(id) + '">지도에서 보기 →</a></div></header>';
     var f = facts(id);
     h += '<section class="sec"><h2>사실 요약</h2>' + (f.length ? '<div class="facts">' + f.map(factRow).join("") + "</div>" : '<div class="empty"><b>이번 2시간에는 확인된 사실이 없습니다.</b><span>기사가 적었거나, 확인할 수 없는 내용뿐이었습니다.</span></div>') + "</section>";
+    var m = monOnly(id);
+    if (m.length) h += '<section class="sec"><h2>이번 달 주요 사실</h2><p class="sec-sub">11월 1일 이후, 날짜 최신순. 위 최근 요약과 겹치는 건 뺐습니다.</p><div class="facts">' + m.map(factRow).join("") + "</div></section>";
     var a = aux(id).slice().sort(byTime);
     h += '<section class="sec aux-sec"><h2>보조 · 공시와 보도자료</h2>' + (a.length ? auxRows(a.slice(0, 15)) : '<p class="sec-sub">최근 공시·보도자료가 없습니다.</p>') + "</section>";
     h += '<div class="pager pager-bottom">' + (prev ? '<a href="#' + esc(prev) + '">← ' + esc(CH[prev].title) + "</a>" : "<span></span>") + (next ? '<a href="#' + esc(next) + '">' + esc(CH[next].title) + " →</a>" : "") + "</div>";
     return h;
   }
 
-  function currentId() { var x = decodeURIComponent((location.hash || "").replace(/^#/, "")); return CH[x] ? x : null; }
+  function hashKey() { return decodeURIComponent((location.hash || "").replace(/^#/, "")); }
   function render() {
     if (STATE !== "ready") return;
-    var id = currentId();
-    view.innerHTML = id ? renderChain(id) : renderHome();
+    var x = hashKey();
+    if (x.indexOf("co-") === 0 && CO[x.slice(3)]) view.innerHTML = renderCompany(x.slice(3));
+    else if (CH[x]) view.innerHTML = renderChain(x);
+    else { view.innerHTML = renderHome(); if (x === "month") { var el = document.getElementById("month"); if (el) el.scrollIntoView(); } }
   }
   window.addEventListener("hashchange", function () { render(); window.scrollTo(0, 0); });
 
   function getJSON(p) { return fetch(p + "?t=" + Date.now(), { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(p); return r.json(); }); }
   function load() {
     return Promise.all([getJSON("config/chains.json"), getJSON("config/companies.json"),
-      getJSON("data/digest.json").catch(function () { return null; }), getJSON("data/public_news.json").catch(function () { return null; })])
+      getJSON("data/digest.json").catch(function () { return null; }), getJSON("data/public_news.json").catch(function () { return null; }), getJSON("data/digest_month.json").catch(function () { return null; })])
       .then(function (r) {
         CHAINS = r[0].chains; CH = {}; ORDER = []; CHAINS.forEach(function (c) { CH[c.id] = c; ORDER.push(c.id); });
-        CO = r[1]; DIG = r[2]; AUX = r[3]; STATE = "ready"; render();
+        CO = r[1]; DIG = r[2]; AUX = r[3]; MON = r[4]; STATE = "ready"; render();
       })
       .catch(function () { view.innerHTML = '<div class="empty"><b>파일을 불러오지 못했습니다.</b><span>잠시 뒤 다시 열어 보세요.</span></div>'; });
   }

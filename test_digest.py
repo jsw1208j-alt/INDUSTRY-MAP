@@ -102,5 +102,36 @@ class Publish(unittest.TestCase):
         self.assertEqual(sum(1 for f in again["chains"]["hbm"] if f["id"] == ok[0]["id"]), 1)
 
 
+class Month(unittest.TestCase):
+    def mfact(self, **kw):
+        f = {"text": "SK하이닉스의 3분기 영업이익이 10조원을 넘었다.", "companies": ["skh"], "date": "2026-11-03",
+             "sources": [{"name": "연합뉴스", "url": "https://example.com/m", "evidence": "3분기 영업이익 10조 돌파"}]}
+        f.update(kw)
+        return D.check({"chains": {"hbm": [f]}}, NEWS, CHAINS, COS, monthly=True)
+
+    def test_search_fact_without_cluster_ok(self):
+        ok, err = self.mfact()
+        self.assertEqual(err, [])
+        self.assertEqual(ok[0]["date"], "2026-11-03")
+
+    def test_needs_date_and_evidence(self):
+        self.assertEqual(self.mfact(date="")[0], [])
+        self.assertEqual(self.mfact(sources=[{"name": "x", "url": "https://e.com", "evidence": ""}])[0], [])
+
+    def test_made_up_number_still_caught(self):
+        self.assertEqual(self.mfact(text="SK하이닉스의 3분기 영업이익이 15조원을 넘었다.")[0], [])
+
+    def test_publish_month_keeps_45_days(self):
+        now = dt.datetime(2026, 11, 9, tzinfo=dt.timezone.utc)
+        ok, _ = self.mfact()
+        prev = {"chains": {"hbm": [{"id": "old", "text": "x", "date": "2026-09-01"},
+                                   {"id": "keep", "text": "y", "date": "2026-10-20"}]}}
+        out = D.publish_month(ok, prev, now)
+        ids = [f["id"] for f in out["chains"]["hbm"]]
+        self.assertEqual(ids[0], ok[0]["id"])
+        self.assertIn("keep", ids)
+        self.assertNotIn("old", ids)
+
+
 if __name__ == "__main__":
     unittest.main()

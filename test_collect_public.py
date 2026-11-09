@@ -322,6 +322,13 @@ class TestPress(unittest.TestCase):
         self.assertEqual(errors, [])
         self.assertEqual([i["title"] for i in res["software"]], ["과기정통부, 자율형 인공지능 이용 환경 인증 안내서 발간"])
 
+    def test_company_name_does_not_spread_release(self):
+        """종목 이름은 칩으로만: 삼성전자가 hbm·auto 두 산업에 있어도 '메모리'가 있는 hbm 에만 들어간다."""
+        rows = [{"id": "1", "title": "삼성전자와 차세대 메모리 공동연구", "date": "2026-11-08", "link": "https://x/1"}]
+        out = P.press_items(rows, PRESS_SRC, CHAINS, C.Tagger(COMPANIES), NOW, PCFG["press_terms"])
+        self.assertEqual(list(out), ["hbm"])
+        self.assertEqual(out["hbm"][0]["companies"], ["sec"])
+
     def test_layout_change_is_reported(self):
         f = FakeFetcher(press=b"<html><body>\xec\xa0\x90\xea\xb2\x80</body></html>")
         res, errors, used = P.collect_press([PRESS_SRC], CHAINS, C.Tagger(COMPANIES), NOW, f, lambda *a: None,

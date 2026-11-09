@@ -399,7 +399,9 @@ def press_published(date, now):
 
 
 def press_items(rows, src, chains, tagger, now, terms_by_chain, keep_days=7):
-    """보도자료 -> 산업별 기사. 제목에 그 산업의 보도자료용 말(press_terms)이나 종목 이름이 있는 산업에만 넣는다."""
+    """보도자료 -> 산업별 기사. 제목에 그 산업의 보도자료용 말(press_terms)이 있는 산업에만 넣는다.
+    종목 이름은 칩으로만 붙이고 산업을 정하는 데는 쓰지 않는다 (AMD 처럼 여러 산업에 걸친 회사가 나오면
+    보도자료 하나가 대여섯 산업에 퍼지기 때문, 2026-11-09 과기정통부 실제 사례)."""
     out = {}
     for r in rows:
         pub = press_published(r["date"], now)
@@ -408,7 +410,7 @@ def press_items(rows, src, chains, tagger, now, terms_by_chain, keep_days=7):
         tags = tagger.tag(r["title"])
         for ch in chains:
             terms = terms_by_chain.get(ch["id"], [])
-            if not C.title_matches_chain(r["title"], terms, tags, set(ch.get("companies", []))):
+            if not C.title_matches_chain(r["title"], terms, [], set()):
                 continue
             out.setdefault(ch["id"], []).append({
                 "title": r["title"], "link": r["link"], "published": pub,

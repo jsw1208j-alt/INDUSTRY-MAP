@@ -20,7 +20,7 @@ jobs:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
         run: |
-          python -u collect_public.py --dry-run | head -5
+          python -u collect_public.py --dry-run > dry.log; head -6 dry.log
           python -u - <<'PY'
           import collect as C, collect_public as P
           from datetime import datetime, timezone

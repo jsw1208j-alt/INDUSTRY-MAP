@@ -467,6 +467,26 @@ details summary { cursor: pointer; color: var(--accent); font-weight: 500; font-
     }).catch(function () {});
   }
 
+  // ── 4시간 팩트 요약 중 이 회사 이야기 (개인판만. 판 설정에 digest 가 없으면 아무것도 안 한다)
+  function loadFacts(c) {
+    var path = (window.EDITION || {}).digest; if (!path) return;
+    fetch(path + "?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      if (!d || !d.chains) return;
+      var seen = {}, list = [];
+      Object.keys(d.chains).forEach(function (ch) { (d.chains[ch] || []).forEach(function (f) { if (!seen[f.id] && (f.companies || []).indexOf(c.id) >= 0) { seen[f.id] = 1; list.push(f); } }); });
+      if (!list.length) return;
+      list.sort(function (a, z) { return new Date(z.window_to) - new Date(a.window_to); });
+      var html = section("co-facts", "최근 확인된 사실", '<ul class="list card">' + list.slice(0, 6).map(function (f) {
+        var src = (f.sources || []).map(function (s) { var u = /^https?:\/\//i.test(s.url || "") ? s.url : ""; return u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener" style="font-weight:400">' + esc(s.name) + "</a>" : esc(s.name); }).join(" · ");
+        return '<li class="news-row"><p class="nm"><span>' + (f.status === "confirmed" ? "확인 " + (f.outlets || 2) + "곳" : "단독 보도") + "</span><span>" + src + "</span></p><span>" + esc(f.text) + "</span></li>";
+      }).join("") + "</ul>" + cap("4시간마다 모인 기사를 Claude가 읽고 사실만 골라 다시 쓴 요약. 숫자는 원문과 대조를 통과한 것만 싣는다."));
+      var slot = document.getElementById("news-slot") || document.getElementById("co-news");
+      if (slot) slot.insertAdjacentHTML("beforebegin", html);
+      var tc = document.querySelector(".toc"), tr = tc && tc.querySelector('a[href="#trend"]');
+      if (tc) { var a = document.createElement("a"); a.href = "#co-facts"; a.textContent = "사실 요약"; tc.insertBefore(a, tr || null); }
+    }).catch(function () {});
+  }
+
   function render(c) {
     document.title = c.name + " · 기업 카드";
     SRC = {}; (c.sources || []).forEach(function (s, i) { SRC[s.id] = i + 1; });
@@ -477,6 +497,7 @@ details summary { cursor: pointer; color: var(--accent); font-weight: 500; font-
     Array.prototype.forEach.call(document.querySelectorAll(".scroll"), function (el) { if (el.querySelector("svg.wide")) el.scrollLeft = el.scrollWidth; });
     if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
     loadNews(c);
+    loadFacts(c);
   }
 
   function renderIndex(ix) {

@@ -1,0 +1,235 @@
+{
+ "updated": "2026-11-09T02:11:24Z",
+ "window": {
+  "from": "2026-11-08T19:44:30Z",
+  "to": "2026-11-08T23:44:30Z"
+ },
+ "note": "구글 뉴스로 모은 기사를 Claude 가 읽고 사실만 골라 다시 쓴 요약. 개인판 전용.",
+ "chains": {
+  "ai-chip": [
+   {
+    "id": "f64c9ccb5cc1",
+    "text": "엔비디아 이사회가 젠슨 황 CEO를 둘러싼 의혹을 따로 들여다볼 독립위원회를 꾸렸다.",
+    "companies": [
+     "nvda"
+    ],
+    "status": "confirmed",
+    "outlets": 3,
+    "sources": [
+     {
+      "name": "Chosunbiz",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNM1k3M3E4OVU5Z0hnemtBZDBvbUZzbXVFWHdaNUF4aFl4b1diMDVfMHZFTUxNMXdGYWZ0SFJhUTdSZlF3ZTF4cmZzY1FXVDlnZ2xsS0FGenppRGlsbkhkdURLX3M2Z0xpMHhpRnRXZ2pmR1ZIU2xsbWJwZ0k2OEFIU3RFYVhUTEt3SEpPV1g0T2dZbl91NU41aG5jWjBpQdIBsgFBVV95cUxQVWo0aW9mc3pfbUxQdkJmNFVhMkNwWWVWTFRPdzRMa2xpdXJNb1UwVlFUVzBfdjFrQjhic3NsMEdKOHVyT1paY2pIUkdMdTBGRVpVMTRBUlJOc19hZHFSY3hpdDlLNGtQWEtILUVkeWk3N1g2ZW1jRFNSZGZMMG1DWG96TGFod2I4VnhJMS1BaGp4bnpsNFh6Yk5CTHAxM19hazN1VXBlOTlJR3dwR0I5V2Z3?oc=5"
+     },
+     {
+      "name": "연합뉴스TV",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9VZDl3cjdrejRRenhmQTVpNXE0QlZLUktLUjFSNWFpcDViWW9PQmZZek1hUVBQbTM1akFSUWhPUGlaOU1teFhrRVZvY2hJWk94TnY1NFRPazV5T3FJdlV6SlJNQkdSY0k?oc=5"
+     },
+     {
+      "name": "쿠키뉴스",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBNaFNmQzdJeWVJSkVET3g1TTB0a2VnbWZaakVlR3p5dHBGRUY5QW9CTFQ1NDRMS1o4SllOQkVvUXB3aGhjRnd4dTdiQkFRQ2RXOUtFTDUzdjJERVJhTU5iN3BxVQ?oc=5"
+     }
+    ],
+    "window_from": "2026-11-08T19:44:30Z",
+    "window_to": "2026-11-08T23:44:30Z"
+   },
+   {
+    "id": "76a86e9f5c62",
+    "text": "미 하원 위원장 세 명이 황 CEO에게 11월 18일 비공개 브리핑을 요청하며 11일까지 답을 달라고 했다. 엔비디아는 통상적인 고객 접촉이었다는 입장이다.",
+    "companies": [
+     "nvda"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "Free Press Journal",
+      "url": "https://www.freepressjournal.in/tech/nvidia-ceo-jensen-huang-asked-to-brief-congress-over-reported-ties-to-alleged-chinese-spy"
+     },
+     {
+      "name": "IBTimes",
+      "url": "https://www.ibtimes.com/jensen-huang-kongress-kontakte-mutmassliche-china-spionin-3809506"
+     }
+    ],
+    "window_from": "2026-11-08T19:44:30Z",
+    "window_to": "2026-11-08T23:44:30Z"
+   },
+   {
+    "id": "154901ac1a5f",
+    "text": "디인포메이션은 6일 TSMC가 엔비디아의 요청을 받고 3D D램 생산 계획을 짜기 시작했다고 보도했다. 생산 시점은 정해지지 않았다.",
+    "companies": [
+     "tsmc",
+     "nvda"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "연합뉴스",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5qRGFpVDdQaVpLNVVWRkdMQ0ZLM1pfY0tHWkhEb3BDeUVzV3JvdFZESXozcHRvRzRQeXF2aFltcVBGbkRQOF9vUU1QQzZkX3lCN0VQVGxFek9IcTjSAWBBVV95cUxOOThxcmJkanUzZFNjY3FzdVA4RnJUZFA0ZjJxdzJJWXNEeDNDNDJZcHdab1kwYkN6SXhZYW1TcXBCUVhtbTNlajktNmZBekVtdW4tY0RkX01xcndLMGMzWDc?oc=5"
+     },
+     {
+      "name": "ShiftDelete",
+      "url": "https://shiftdelete.net/en/tsmc-3d-dram"
+     }
+    ],
+    "window_from": "2026-11-08T19:44:30Z",
+    "window_to": "2026-11-08T23:44:30Z"
+   },
+   {
+    "id": "78179c52910d",
+    "text": "TSMC는 이 보도를 공식 부인했고, 본업인 파운드리에 집중한다는 입장을 밝혔다.",
+    "companies": [
+     "tsmc"
+    ],
+    "status": "confirmed",
+    "outlets": 3,
+    "sources": [
+     {
+      "name": "알파경제",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE90Uk5CVGFqVTNHR1RlaEw0a1Jpc1VlbnNRYndHT1JZS2lXdmI3bGNnNi1XWDk4dlU1bnVkRHo1dHM3NkZndGhXbjNqb05ZVXN5MFFMNUV6OGo2TmtCWmlESVhhdHc1cllNbjQwSm9n?oc=5"
+     },
+     {
+      "name": "SBS Biz",
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5QWV9BdUxscUEwbVpkQmQtNGg5Y3EtakN6MXdSR09hcm8zSUxwMXhCLWtUeVpuYW8wdGZjZlNfaVNTMHZ0Y213VkxtX2JEbXB2Rnpj0gFYQVVfeXFMT3BBOE45LTd4c2VPX3J6bmgyaUFOUHNfUDNpaDNWLU9OejEtV2Z5OUJ5clBjTGo4eVd3TF9XNWpaWVlqU2hNMEJDaFJSWGlvR1lWakppLUplag?oc=5"
+     },
+     {
+      "name": "머니투데이",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5jQ0xid050WjJZVGlFQnpmWDdXY3MweVhhS09YRWNIMnd3NUhRQ0J3cm9odUNnQjZGNngzRlZOalJ6YmJVaGdKT3l1SkY2ZTBmYTRKTFRhZW9uQkkzZVJ4b3BXajdBb1U30gFuQVVfeXFMUDN2dFltUUIxOFBFQ3VXVUdyUUxEaXhHLW1NWGZZUldSZmF4MFNqZ0NfRkt4cmUweTN1VlRTUW8yUk9XNzM0dHBqd3F1NXZuRTNxVmxlMmozbGJTMWVfcEV6enZBcTVJcEw5bXBVSmc?oc=5"
+     }
+    ],
+    "window_from": "2026-11-08T19:44:30Z",
+    "window_to": "2026-11-08T23:44:30Z"
+   },
+   {
+    "id": "f792c5c8f1d6",
+    "text": "이데일리에 따르면 구글이 가진 퀄컴 지분은 7400억원어치로, AI 반도체 회사를 사들이는 과정에서 얻었다.",
+    "companies": [
+     "googl",
+     "qcom"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "이데일리",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNOW0wNlU5MDNjSGdlUXUwRVdEeHkwSl9QWTdMUWVDR25GZHR6ZjF2bGtJVVMzejA3ZmpNT0VTMmJoSXpJbmlaWXdHZDE1S3Exbl9kVzZhbk01c0dEUFRUeUFYWFVqd0FBSDFCSDFSVm91SWpjekgzWFlJN3B2VEVfOQ?oc=5"
+     }
+    ],
+    "window_from": "2026-11-08T19:44:30Z",
+    "window_to": "2026-11-08T23:44:30Z"
+   }
+  ],
+  "hbm": [
+   {
+    "id": "3cd79c9b90c0",
+    "text": "SK와 삼성이 고객 맞춤형 HBM 경쟁에 맞춰 기술 출신 임원에게 미국 사업을 맡기는 인사를 냈다.",
+    "companies": [
+     "skh",
+     "sec"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "연합뉴스",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9TNGZadXV1ZXJKcXVOZElYV3dmRURyYmoyeFVXc3Z1TExyWTFYMWg1aG5ER3dMNl91bnBjVWxtTlVRbmRZZlB1eFFudWI0YVo2TklrQnBVMnJSbkHSAWBBVV95cUxOMDRpaE5VMkVkX1pFRHh2YWRubmNzN1VwREdubGFoV3dXY0dYNzF0eFBic2Y5VUZLYi1xS0FqaFNvQmRJZlFkT3dId3JfYjVOQ1ljU0I1RjZjam5hSHdnX24?oc=5"
+     },
+     {
+      "name": "매일경제",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFA4M1FTTVhEczlOd2VxSzBjZ0U0LWNCTzFtcmZQbmxFQmlxUmVxWm9ycTVrRnE3UnJ1X1NVeEE3LWVSUDBidEhNOUVGV180X1NBMlE?oc=5"
+     }
+    ],
+    "window_from": "2026-11-08T19:44:30Z",
+    "window_to": "2026-11-08T23:44:30Z"
+   },
+   {
+    "id": "f03e50d9be3b",
+    "text": "IT조선은 생산라인이 HBM으로 몰리면서 일반 D램 물량이 모자라졌다고 보도했다.",
+    "companies": [],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "IT조선",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE83Y2xFRV9IQVV3N01KcmFDNWZFTDd3YWZHemptWE5lVkNPNFR0MGV0MFV6dDRmOER5YkxUTmM4TlJRclNGdzBCMjJmODNUY0tUV3lVc2VYTnNTSUhMMzVweF9qMHZoYnlYZktobEg2cmFsanVE0gF0QVVfeXFMTzdjbEVFX0hBVXc3TUpyYUM1ZkVMN3dhZkd6am1YTmVWQ080VHQwZXQwVXp0NGY4RHliTFROYzhOUlFyU0Z3MEIyMmY4M1RjS1RXeVVzZVhOc1NJSEwzNXB4X2owdmhieVhmS2hsSDZyYWxqdUQ?oc=5"
+     }
+    ],
+    "window_from": "2026-11-08T19:44:30Z",
+    "window_to": "2026-11-08T23:44:30Z"
+   },
+   {
+    "id": "6c1ef3a01499",
+    "text": "삼성전자와 SK하이닉스가 프리마켓에서 나란히 2%대 올랐다.",
+    "companies": [
+     "sec",
+     "skh"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "뉴시스",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBnc3AyaWV1aUluNm9RUEJDSWFFdnVkOUFZbmhjMk1lM0dqdE85ZUpRQzh1Q0JNYjhFWkdMdFNxZXJ6cU52enhzNW9OR21SaFViOUVNSi0xZWpobjNBd25MdNIBeEFVX3lxTFBpTnRpUnZWendSN01rSXFJQmFhc2dNeWZrYUI2a0pyel9GQXZkMFZWblJDM2pYdlNTejd2NnZ0T2ozWlRFbU1maXo5NXhkQjU1eXBJN2Jjd2hZSDdWaWNXY285Y1NRS2t1dnBVbWZ4LTVXSnFleDZDcA?oc=5"
+     },
+     {
+      "name": "국제뉴스",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5wTlVLSG8zNnQ3ZzlPNEJjZWtZZHNySHg1VXloNUJaaWtnX3YzdlpqamhiUm9GNk56Q2l2dzV6Z0FyTXpfOE5ZckRISGUwNkpBRG1UZDFZWjZHaTVLb0s0U0R6SU91TmQ0eENqNnBn?oc=5"
+     }
+    ],
+    "window_from": "2026-11-08T19:44:30Z",
+    "window_to": "2026-11-08T23:44:30Z"
+   }
+  ],
+  "battery": [
+   {
+    "id": "a6f72bc18db8",
+    "text": "뉴스핌 모닝 리포트에 따르면 증권가가 에코프로비엠 목표주가를 낮췄다. 미국 전기차 세액공제 종료가 이유로 꼽혔다.",
+    "companies": [
+     "ecoprobm"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "뉴스핌",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1zSkxGQVZQclBXcXJ3dDFMblZIT2tpTmRoV1U4eTZtb3RGS0pPanhCcFFFUTZLZkllOExBUXV3YlNqTXdFWTl1VF9HTXZVUktobWx3aGZFdjNjXzZE?oc=5"
+     }
+    ],
+    "window_from": "2026-11-08T19:44:30Z",
+    "window_to": "2026-11-08T23:44:30Z"
+   },
+   {
+    "id": "9cbfe95c6c2d",
+    "text": "같은 리포트에서 엘앤에프는 하이니켈·LFP 출하가 늘어 내년 이익이 나아질 것이라는 전망이 나왔다.",
+    "companies": [
+     "lnf"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "뉴스핌",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5QNEQ1SkdnRTBBMnA3Zi1Fak9ETHFUemZSaHdWa3UxSmROZmw3eEx6ejA0Q2YybXJOOFpzWDBBbW53SFRxYS16NWE0NkdSNTV5UnA0dU5zaXdMNFM3?oc=5"
+     }
+    ],
+    "window_from": "2026-11-08T19:44:30Z",
+    "window_to": "2026-11-08T23:44:30Z"
+   },
+   {
+    "id": "3b00843958c0",
+    "text": "중국 퉁허테크가 AI 연산과 ESS 사업을 키우려고 2050억 규모 투자에 나선다고 뉴스핌이 전했다.",
+    "companies": [],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "뉴스핌",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5fcjBkcWZnOFd0clRXZENiUFlxTmY3anB3ZElXZGR1QkY2emtjX2F4Y08xdThFWTUxMXhISjN6WXdKQWVXWjZkRG5uUkhjMjd3Sm43ZjUwWlJzYUI3?oc=5"
+     }
+    ],
+    "window_from": "2026-11-08T19:44:30Z",
+    "window_to": "2026-11-08T23:44:30Z"
+   }
+  ]
+ }
+}

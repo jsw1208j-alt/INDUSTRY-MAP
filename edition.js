@@ -9,5 +9,7 @@
 //     이 파일을 직접 고칠 필요는 없다.
 window.EDITION = {
   id: "personal",
-  news: "data/news.json"
+  news: "data/news.json",
+  // 4시간 팩트 요약 (digest.py). 구글 뉴스 재료라 개인판에만 있다. 출시판 설정에는 이 줄이 없다.
+  digest: "data/digest.json"
 };

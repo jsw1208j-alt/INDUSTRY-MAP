@@ -2,13 +2,22 @@
    언론사 등급은 config/sources.json, 고른 설정은 이 기기 브라우저에 저장된다. */
 (function () {
   "use strict";
-  var KEY = "supply-news.filter.v1";
-  var TIERS = [1, 2, 3, 4, 5];
-  var cfg = {
+  // 출시판(공시·보도자료)은 언론 등급 대신 '자료 종류'로 거른다. 같은 장치를 쓰고 이름과 나누는 기준만 바꾼다.
+  var PUB = (window.EDITION || {}).id === "public";
+  var KEY = PUB ? "supply-news.filter.public.v1" : "supply-news.filter.v1";
+  var TIERS = PUB ? [1, 2, 3] : [1, 2, 3, 4, 5];
+  var cfg = PUB ? {
+    default_tier: 3,
+    tier_names: { 1: "국내 공시", 2: "미국 공시", 3: "정부 보도자료" },
+    tier_short: { 1: "국내 공시", 2: "미국 공시", 3: "정부 보도자료" }
+  } : {
     default_tier: 5,
     tier_names: { 1: "통신사·주요 경제지", 2: "종합지·방송", 3: "산업 전문지", 4: "온라인 경제지·기타 일간", 5: "기타" },
     tier_short: { 1: "통신·경제지", 2: "종합지·방송", 3: "전문지", 4: "온라인·기타", 5: "기타" }
   };
+  var WORD = PUB
+    ? { filter: "자료 필터", bar: "자료 종류", pick: "출처 고르기", pickTitle: "볼 자료 고르기", all: "모든 자료", unit: "" }
+    : { filter: "언론 필터", bar: "언론 등급", pick: "언론사 고르기", pickTitle: "볼 언론 고르기", all: "모든 언론", unit: "등급" };
   var byName = {}, byDomain = [], listeners = [];
   var st = read();
 
@@ -38,7 +47,7 @@
     try { return new URL(u).hostname.replace(/^www\./, "").toLowerCase(); } catch (e) { return ""; }
   }
   function setConfig(c) {
-    if (!c || !c.tiers) return;
+    if (PUB || !c || !c.tiers) return;
     cfg.default_tier = Number(c.default_tier) || 5;
     if (c.tier_names) cfg.tier_names = c.tier_names;
     if (c.tier_short) cfg.tier_short = c.tier_short;
@@ -52,6 +61,11 @@
   }
   function tierOf(source, site) {
     var h = host(site);
+    if (PUB) {
+      if (h === "dart.fss.or.kr" || /DART/.test(source || "")) return 1;
+      if (h === "sec.gov" || /SEC/.test(source || "")) return 2;
+      return 3;
+    }
     if (h) {
       for (var i = 0; i < byDomain.length; i++) {
         var d = byDomain[i][0];
@@ -117,7 +131,11 @@
   function reset() { st = { hideTiers: [], hideSrc: [] }; changed(); }
   function active() { return st.hideTiers.length > 0 || st.hideSrc.length > 0; }
   function summary() {
-    if (!active()) return "모든 언론";
+    if (!active()) return WORD.all;
+    if (PUB) {
+      var onP = TIERS.filter(function (t) { return st.hideTiers.indexOf(t) < 0; });
+      return (onP.length ? onP.map(function (t) { return cfg.tier_short[t]; }).join("·") : "모두 끔") + (st.hideSrc.length ? " · " + st.hideSrc.length + "곳 제외" : "");
+    }
     var on = TIERS.filter(function (t) { return st.hideTiers.indexOf(t) < 0; });
     var s = !on.length ? "모든 등급 끔" : on.length === TIERS.length ? "모든 등급" : on.length === 1 ? on[0] + "등급만" : on.join("·") + "등급";
     if (st.hideSrc.length) s += " · " + st.hideSrc.length + "곳 제외";
@@ -127,28 +145,31 @@
   // ── 화면 조각
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function barHtml() {
-    return '<div class="nf-bar" role="group" aria-label="언론 필터"><span class="nf-lbl">언론 등급</span><div class="nf-tiers">' +
+    return '<div class="nf-bar" role="group" aria-label="' + WORD.filter + '"><span class="nf-lbl">' + WORD.bar + '</span><div class="nf-tiers">' +
       TIERS.map(function (t) {
-        return '<button type="button" class="nf-t" data-nf-tier="' + t + '" aria-pressed="' + (st.hideTiers.indexOf(t) < 0) + '" title="' + esc(cfg.tier_names[t] || "") + '"><b>' + t + "</b>" + esc(cfg.tier_short[t] || cfg.tier_names[t] || "") + "</button>";
-      }).join("") + '</div><button type="button" class="nf-open" data-nf-open>언론사 고르기' +
+        return '<button type="button" class="nf-t" data-nf-tier="' + t + '" aria-pressed="' + (st.hideTiers.indexOf(t) < 0) + '" title="' + esc(cfg.tier_names[t] || "") + '">' + (PUB ? "" : "<b>" + t + "</b>") + esc(cfg.tier_short[t] || cfg.tier_names[t] || "") + "</button>";
+      }).join("") + '</div><button type="button" class="nf-open" data-nf-open>' + WORD.pick +
       (st.hideSrc.length ? ' <span class="nf-n">' + st.hideSrc.length + "곳 제외</span>" : "") + "</button>" +
       (active() ? '<button type="button" class="nf-reset" data-nf-reset>모두 보기</button>' : "") + "</div>";
   }
   function panelHtml(chains) {
     var m = outlets(chains), groups = {};
     Object.keys(m).forEach(function (nm) { var o = m[nm]; (groups[o.tier] = groups[o.tier] || []).push(o); });
-    var h = '<div class="nf-panel"><p class="nf-help">등급을 끄면 그 등급 언론이 모두 숨고, 켜 둔 등급 안에서는 언론사를 하나씩 끌 수 있습니다. 비슷한 기사 묶음은 남은 언론 중 등급이 가장 높은 곳의 제목으로 바뀝니다. 설정은 이 기기에 저장되고 뉴스·지도 화면에 함께 적용됩니다.</p>' +
+    var h = PUB
+      ? '<div class="nf-panel"><p class="nf-help">종류를 끄면 그 종류 자료가 모두 숨고, 켜 둔 종류 안에서는 출처를 하나씩 끌 수 있습니다. 설정은 이 기기에 저장되고 뉴스·지도 화면에 함께 적용됩니다.</p>' +
+        '<div class="nf-presets"><button type="button" data-nf-reset>모두 보기</button></div>'
+      : '<div class="nf-panel"><p class="nf-help">등급을 끄면 그 등급 언론이 모두 숨고, 켜 둔 등급 안에서는 언론사를 하나씩 끌 수 있습니다. 비슷한 기사 묶음은 남은 언론 중 등급이 가장 높은 곳의 제목으로 바뀝니다. 설정은 이 기기에 저장되고 뉴스·지도 화면에 함께 적용됩니다.</p>' +
       '<div class="nf-presets"><button type="button" data-nf-preset="1">1등급만</button><button type="button" data-nf-preset="2">1~2등급</button><button type="button" data-nf-preset="3">1~3등급</button><button type="button" data-nf-preset="4">1~4등급</button><button type="button" data-nf-reset>모두 보기</button></div>';
     TIERS.forEach(function (t) {
       var list = (groups[t] || []).sort(function (a, b) { return b.n - a.n || a.name.localeCompare(b.name, "ko"); });
       var off = st.hideTiers.indexOf(t) >= 0;
-      h += '<section class="nf-g' + (off ? " off" : "") + '"><label class="nf-gh"><input type="checkbox" data-nf-tier="' + t + '"' + (off ? "" : " checked") + '><span><b>' + t + "등급</b> " + esc(cfg.tier_names[t] || "") + '</span><span class="nf-c">' + list.length + "곳</span></label>";
+      h += '<section class="nf-g' + (off ? " off" : "") + '"><label class="nf-gh"><input type="checkbox" data-nf-tier="' + t + '"' + (off ? "" : " checked") + '><span>' + (PUB ? "<b>" + esc(cfg.tier_names[t] || "") + "</b>" : "<b>" + t + "등급</b> " + esc(cfg.tier_names[t] || "")) + '</span><span class="nf-c">' + list.length + "곳</span></label>";
       h += list.length ? '<ul class="nf-list">' + list.map(function (o) {
         return '<li><label><input type="checkbox" data-nf-src="' + esc(o.name) + '"' + (st.hideSrc.indexOf(o.name) < 0 ? " checked" : "") + (off ? " disabled" : "") + "><span>" + esc(o.name) + '</span><span class="nf-c">' + o.n + "건</span></label></li>";
-      }).join("") + "</ul>" : '<p class="nf-none">지금 모인 기사 중엔 이 등급 언론이 없습니다.</p>';
+      }).join("") + "</ul>" : '<p class="nf-none">' + (PUB ? "지금 모인 자료 중엔 이 종류가 없습니다." : "지금 모인 기사 중엔 이 등급 언론이 없습니다.") + '</p>';
       h += "</section>";
     });
-    return h + '<p class="nf-help">등급표는 저장소의 config/sources.json 에서 고칠 수 있습니다.</p></div>';
+    return h + (PUB ? "</div>" : '<p class="nf-help">등급표는 저장소의 config/sources.json 에서 고칠 수 있습니다.</p></div>');
   }
   /* 창 안을 다시 그리되 스크롤 위치와 누르던 칸을 지킨다 */
   function rerender(box, html) {
@@ -218,6 +239,7 @@
     setConfig: setConfig, tierOf: tierOf, apply: apply, view: view, active: active, summary: summary,
     barHtml: barHtml, panelHtml: panelHtml, rerender: rerender, reset: reset,
     names: function () { return cfg.tier_names; },
+    word: WORD, isPublic: PUB,
     onChange: function (f) { listeners.push(f); }
   };
 })();

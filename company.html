@@ -259,7 +259,7 @@ details summary { cursor: pointer; color: var(--accent); font-weight: 500; font-
     list(c.badges).forEach(function (t) { bs.push(badge(t, "acc")); });
     bs.push(badge(g.reviewed ? "사람 검수 완료" : (g.manual ? "작성 · 검수 전" : "자동 생성 · 검수 전")));
     if (g.ai_assisted) bs.push(badge("AI 보조 작성 · 숫자는 원문 그대로"));
-    if (g.auto) bs.push(badge("DART 자동 수집"));
+    if (g.auto) bs.push(badge(((c._fin || {}).src === "sec" ? "SEC" : "DART") + " 자동 수집"));
     return '<header class="top"><p class="eyebrow">기업 카드' + (c.eyebrow ? " · " + esc(c.eyebrow) : "") + "</p>" +
       '<div class="title-row"><h1>' + esc(c.name) + "</h1>" + ((codes || c.market) ? '<span class="codes">' + [codes, esc(c.market || "")].filter(Boolean).join(" · ") + "</span>" : "") + "</div>" +
       (c.summary ? '<p class="lead">' + esc(c.summary) + "</p>" : "") +
@@ -471,7 +471,8 @@ details summary { cursor: pointer; color: var(--accent); font-weight: 500; font-
     document.title = c.name + " · 기업 카드";
     SRC = {}; (c.sources || []).forEach(function (s, i) { SRC[s.id] = i + 1; });
     app.innerHTML = [sHeader(c), toc(c), sPrice(c), sHighlights(c), sEvents(c), sFilings(c), sNewsSlot(), sQuarters(c), sSegments(c), sBusiness(c), sAnnual(c), sFinance(c), sReturns(c), sStock(c), sPlans(c), sWatch(c), sChain(c), sRisks(c), sCalendar(c), sTerms(), sSources(c),
-      '<footer class="foot"><p>' + esc(c.disclaimer) + "</p><p>" + (REPORT_URL ? '틀린 내용이 있나요? <a href="' + esc(REPORT_URL) + '" target="_blank" rel="noopener">오류 신고하기</a> · ' : "") + "만든 시각 " + esc(((c.generated || {}).built_at || "").slice(0, 16).replace("T", " ")) + "</p></footer>"].join("");
+      '<footer class="foot"><p>' + esc(c.disclaimer) + "</p><p>" + (REPORT_URL ? '틀린 내용이 있나요? <a href="' + esc(REPORT_URL) + '" target="_blank" rel="noopener">오류 신고하기</a> · ' : "") + "만든 시각 " + esc(((c.generated || {}).built_at || "").slice(0, 16).replace("T", " ")) + "</p>" +
+        ((window.EDITION || {}).ai_note ? "<p>" + esc(window.EDITION.ai_note) + "</p>" : "") + "</footer>"].join("");
     // 좁은 화면에서 가로로 넘기는 그래프는 최신 쪽(오른쪽)을 먼저 보여 준다
     Array.prototype.forEach.call(document.querySelectorAll(".scroll"), function (el) { if (el.querySelector("svg.wide")) el.scrollLeft = el.scrollWidth; });
     if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }

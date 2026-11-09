@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-09T02:56:27Z",
+ "updated": "2026-11-09T04:31:13Z",
  "keep_days": 120,
  "note": "섹터·기업별 주요 사실. 기사를 Claude 가 읽고 사실만 골라 다시 쓴 요약. 개인판 전용.",
  "chains": {
@@ -444,6 +444,24 @@
   ],
   "battery": [
    {
+    "id": "cb0ea6b63d1a",
+    "text": "SNE리서치 집계로 1~9월 세계 전기차 배터리에 실린 음극재는 120만2천t으로 전년 같은 기간보다 21.1% 늘었다. 중국을 뺀 시장은 29% 늘었다.",
+    "companies": [],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "연합뉴스",
+      "url": "https://www.newstong.co.kr/view3.aspx?seq=14802507"
+     },
+     {
+      "name": "매일경제 마켓",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1ZcUFLb1lxa3NyX2laY1c4Q0VfeWp0aG9Sd2ZLaXNYa2lPVWE2M183ZDVZRkFfZkg0Z0ZHY1RQMV9VZFB1V25FMW5MQkN0WXpBOUE?oc=5"
+     }
+    ],
+    "date": "2026-11-09"
+   },
+   {
     "id": "9cbfe95c6c2d",
     "text": "같은 리포트에서 엘앤에프는 하이니켈·LFP 출하가 늘어 내년 이익이 나아질 것이라는 전망이 나왔다.",
     "companies": [
@@ -875,6 +893,20 @@
   ],
   "semi": [
    {
+    "id": "97b83091ea79",
+    "text": "중국 노광장비 업체 SMEE가 자체 노광장비 핵심부품의 국산화율이 90%를 넘었다고 밝혔다. SSC800·SSB800 모델은 대량생산에 들어갔다고 했다.",
+    "companies": [],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "뉴스1",
+      "url": "https://www.news1.kr/world/northeast-asia/6347469"
+     }
+    ],
+    "date": "2026-11-09"
+   },
+   {
     "id": "1f18b7f9a7d1",
     "text": "이번 주 어플라이드 머티리얼즈, 코어위브, 시스코가 실적을 발표한다. 미국 10월 물가지표도 함께 나온다.",
     "companies": [
@@ -1116,6 +1148,27 @@
    }
   ],
   "nuclear": [
+   {
+    "id": "24cf9182607f",
+    "text": "대우건설 노조가 국회 기자회견에서, 한수원이 체코 원전 협상 결렬 발표 전부터 다른 대형 건설사와 접촉했다는 제보가 있다며 시공권 이관 의혹을 제기했다.",
+    "companies": [
+     "daewoo",
+     "khnp"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "파이낸셜뉴스",
+      "url": "https://www.fnnews.com/news/202611091142330520"
+     },
+     {
+      "name": "뉴스웨이",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9XSGlEOVpOeHU3b0EwcDFKQnk3aTlyTFR5STV6azZPYXoybUJBVTJJb1dhaW1VMnc5TW4yQjR6bldQdzd5eVNiamRCV2NDWEIxNzdrN25HV0Z6aEc4RVZQd0ZZNWw3amlSUUE?oc=5"
+     }
+    ],
+    "date": "2026-11-09"
+   },
    {
     "id": "c62da70af11b",
     "text": "서울경제는 공사비 1.3% 증액과 물량 25% 확대 요구가 체코 원전 협상 결렬의 배경이라고 전했다.",
@@ -1595,6 +1648,26 @@
   ],
   "steel": [
    {
+    "id": "d9343abd100c",
+    "text": "포스코 노조 조합원 투표에서 2026년 임금 잠정안이 반대 51.7%, 311표 차로 부결됐다. 노사는 다시 교섭하려고 실무 준비에 들어갔고 본교섭 날짜는 아직 안 잡혔다.",
+    "companies": [
+     "posco"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "뉴스1",
+      "url": "https://www.news1.kr/local/daegu-gyeongbuk/6347333"
+     },
+     {
+      "name": "MTN 머니투데이방송",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9WS1ZkX0EwbDE1MHpENko5dXZDYko1M2JZd05JSkV5Z3E2Z2FIbEpJcVgxX29rRml1N3NoLWJ6c2QzVnU0MndkNnhQMWU2d05LV3VwY21YcU5jR3htaXVN?oc=5"
+     }
+    ],
+    "date": "2026-11-09"
+   },
+   {
     "id": "be4d24ac901e",
     "text": "세아베스틸이 철강 공장에 맞춘 AI 안전 솔루션을 개발했다. 이투데이는 600만건의 데이터를 분석해 만들었다고 전했다.",
     "companies": [],
@@ -1692,6 +1765,38 @@
    }
   ],
   "defense": [
+   {
+    "id": "56944a8c8e7f",
+    "text": "LIG D&A의 3분기 영업이익이 전년 동기보다 24.6% 줄었고 증권가 예상치 934억원보다 27.6% 적었다. 실적 발표 뒤 주가는 장중 52주 최저로 밀렸다.",
+    "companies": [
+     "lignex1"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "연합뉴스",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5wR3VMZjJjdWNFRjFBZUMzVk9NTFM3MzllUEZIMXp1bGtibzhqX2h0Q0huS2I2S1ZOYWNrZmo4UjNzVThZenZIQUU1ZC1UMnRGdzFERUl0NFdkcknSAWBBVV95cUxPcFBsU3RGOGQwV1RvQ01IQ3puNVVjRW1SSjhZdHp1RnhwMHBKYUVjM18ySmpXSUI3dzI1c0RUbXRQMWZMb0tCLTVNeVZWckIwazVvRXNoVWE3UGFHTzdscEI?oc=5"
+     }
+    ],
+    "date": "2026-11-09"
+   },
+   {
+    "id": "70226bdefeab",
+    "text": "방위사업청이 KAIST·ETRI·LG AI연구원을 국방 AI 분야 선도연구기관으로 지정했다. 12월부터 이들 기관과 중소기업이 함께 무기체계 시제품을 개발·실증하는 국방혁신랩 사업을 시작한다.",
+    "companies": [
+     "lg"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "파이낸셜뉴스",
+      "url": "https://www.fnnews.com/news/202611090921395493"
+     }
+    ],
+    "date": "2026-11-09"
+   },
    {
     "id": "e6820b23c387",
     "text": "한화에어로스페이스가 미국 해상에서 '천무' 사격시험을 했고, 무인수상정에 싣는 방안을 추진한다.",
@@ -1815,6 +1920,43 @@
   ],
   "aero": [
    {
+    "id": "7e97b591007e",
+    "text": "호반 측과 조원태 회장 측의 한진칼 지분 경쟁이 이어지며 한진칼우와 대한항공우가 나란히 상한가를 찍었다. 이투데이에 따르면 조 회장 측 지분은 20.56%로 호반 측보다 0.13%p 적다.",
+    "companies": [
+     "kal"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "이투데이",
+      "url": "https://www.etoday.co.kr/news/view/2645646"
+     },
+     {
+      "name": "뉴시스",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBVNUE0WkVfZzVNb0ljNEVRQUxEQWRtSnhXbmNDcXBfclZsdGxKRWlOM0h6dWQ4Y1NnMkZGWHJITUZ6SUVERlpHWlZQRFZkazBMOGFUZ2pJN3NBM1NrdVJ5etIBeEFVX3lxTE8ycXJsMUdBTTZNcnBQZ2VXNjh0aXVydmZvMDRuSjlhZXJuc2M2YnROSEhtY2w4eEJHeE5jUzlLUTgzaUNpTHBXRmJ6cEQ4V0EyNkI3SEJfR1JjYXNqajRpLXlxZXZBTzhBRGxmdk9vZTd5VS10VG4ydw?oc=5"
+     }
+    ],
+    "date": "2026-11-09"
+   },
+   {
+    "id": "3a21fcef8a63",
+    "text": "진에어가 대한항공 미주지역본부장 출신 이진호 부사장을 새 대표로 내정했다. 진에어·에어부산·에어서울을 합친 통합 진에어는 내년 3월 17일 출범이 목표다.",
+    "companies": [
+     "jinair",
+     "kal"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "이투데이",
+      "url": "https://www.etoday.co.kr/news/view/2645679"
+     }
+    ],
+    "date": "2026-11-09"
+   },
+   {
     "id": "949c56a76bc0",
     "text": "토큰포스트에 따르면 스페이스X가 스타베이스에 발전·AI 시설을 추진하며, 초기 투자는 240억달러로 추정된다.",
     "companies": [
@@ -1865,6 +2007,27 @@
    }
   ],
   "auto": [
+   {
+    "id": "7327015fe33c",
+    "text": "금호타이어가 폭스바겐그룹 MQB 플랫폼 기반의 세아트 4세대 '레온'에 신차용 타이어를 공급한다.",
+    "companies": [
+     "kumhotire",
+     "vw"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "이투데이",
+      "url": "https://www.etoday.co.kr/news/view/2645582"
+     },
+     {
+      "name": "머니투데이",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBNR0pPdEZRZ2dnRGhwOW1GbDFhU0l0anRKbEktSzVzU0RncjJXMVdFeTJEa01BcjNWMHV1dDVyWUY4TjE1YTBTeVVoZFdGa2NKQTBPN1Y4azVvODVUSjRUdzBPV19ZSmVNanA1UTB1dGowQdIBckFVX3lxTFBNR0pPdEZRZ2dnRGhwOW1GbDFhU0l0anRKbEktSzVzU0RncjJXMVdFeTJEa01BcjNWMHV1dDVyWUY4TjE1YTBTeVVoZFdGa2NKQTBPN1Y4azVvODVUSjRUdzBPV19ZSmVNanA1UTB1dGowQQ?oc=5"
+     }
+    ],
+    "date": "2026-11-09"
+   },
    {
     "id": "1349d53bfd86",
     "text": "카카오모빌리티가 엔비디아와 레벨4 자율주행을 함께 개발하고, 기아 PBV에 싣는 것을 추진한다.",
@@ -2176,6 +2339,22 @@
    }
   ],
   "devices": [
+   {
+    "id": "789fa8095135",
+    "text": "FT를 인용한 한국경제 보도에 따르면 애플은 올해 싱가포르에 이익을 최대 500억달러까지 몰고 현지 세제 혜택을 써서 세금 27억달러를 줄였다.",
+    "companies": [
+     "aapl"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "한국경제",
+      "url": "https://www.hankyung.com/article/202611094063i"
+     }
+    ],
+    "date": "2026-11-09"
+   },
    {
     "id": "6cdd2de3c9a6",
     "text": "SBS Biz는 미국 민주당이 트럼프 정부와 가까운 애플·메타 등 기업을 조사할 채비를 하고 있다고 보도했다.",
@@ -2740,6 +2919,24 @@
    }
   ],
   "pharma": [
+   {
+    "id": "acb54149e1a5",
+    "text": "신테카바이오가 미국 암센터 MSK와 공동연구에서 AI로 신약 표적 2개의 유효물질을 찾았다. 하나는 MSK 연구진이 15년가량 유효물질을 찾지 못하던 표적이다.",
+    "companies": [],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "아시아경제",
+      "url": "https://view.asiae.co.kr/article/2026110909104479165"
+     },
+     {
+      "name": "머니투데이",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5ObFdOaXJoMW5janNlVS1LR0tQUFNwTWJrWjl4R3dsZWZyekhQUVZjcXRXQ2luVHdGT0ZaOVNERTkyMXA2b1lZTmdTNkdJWTNxQ3JYOXA1emR4OTZwaU1fLTJWSlprZy010gFuQVVfeXFMTU41YnNuX0t6ZnFoNjhMMG1XZ21iY1cxWXRuclBiOGFNNllERU4xcnUwT09ETklYT0I3Z0U0WUNGY2I5blJ6OFYwQ2VCdkx2Qld6eC1ETUV2VFV6cG84cnlsTFphQVRma1hiU2Rka1E?oc=5"
+     }
+    ],
+    "date": "2026-11-09"
+   },
    {
     "id": "f64e59111b4a",
     "text": "셀트리온 '스테키마'가 유럽에서 소아 크론병·대장염으로 쓰임새를 넓히는 승인 권고를 받았다.",
@@ -3456,6 +3653,27 @@
   ],
   "power": [
    {
+    "id": "0f1b98c10bc2",
+    "text": "LS머트리얼즈와 LS일렉트릭이 울트라캐패시터를 결합한 무효전력보상장치 '이스태콤'을 함께 개발·실증하기로 협약했다. 전압·주파수가 순간 흔들릴 때 빠르게 대응하는 장치다.",
+    "companies": [
+     "lsmat",
+     "lselec"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "헤럴드경제",
+      "url": "https://biz.heraldcorp.com/article/10930454"
+     },
+     {
+      "name": "이데일리",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQc3pKeU9PcWtlWnlqWEF3RkxtQVF3MGJDY01MRzBlTnNoVkNwVEh0YzZUSDZNMFBzcVNNWkFxM0tMMUtCYVQ4a0VyYmJUMjMyaDUzWEJrWnp1emNwYVlLYmxCT0pEWU5vdGZMekFEa2RuZlNMMGl5WGJEU0tEQkhPdQ?oc=5"
+     }
+    ],
+    "date": "2026-11-09"
+   },
+   {
     "id": "9bc87c8d2c71",
     "text": "효성중공업 중공업 부문의 3분기 신규 수주는 3조2331억원으로 122% 늘었고, 신규 수주의 68%가 미국 물량이었다.",
     "companies": [
@@ -3603,6 +3821,26 @@
    }
   ],
   "food": [
+   {
+    "id": "e68d3d74086a",
+    "text": "삼양식품의 3분기 순이익이 892억원으로 18.9% 줄어 증권가 예상(1366억원)에 못 미쳤다. 원화 강세에 따른 외화자산 평가손실 탓이며, 주가는 장 초반 약세였다.",
+    "companies": [
+     "samyang"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "메트로신문",
+      "url": "https://www.metroseoul.co.kr/article/20261109500132"
+     },
+     {
+      "name": "Chosunbiz",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNZUtweUY2M2dpRXhib0U3MXRDTjBod1hrdlhxUE5DYnNqalJGOXpnNDFMZXEwWmwwSzBCTHJpeUs0QTBuZzJEcWZ6OEJWZXc5cTExbUdnV1BUT21YaFZyelZFZDlVSENhWlA5SV9VYlVXd0NpUURKNzZhcVMwYWE2ZFZkdF9xeUN00gGcAUFVX3lxTFBQMlBFN0hFWndIWVhNbjNWUURYWHJNQUhjbFUzdHRMdTZ0NEFjZmpFdWYwVDQ0MjRlRk1ZZ2h3bnhqWVdpZFlsQnMtMlladG5sUlRpMFAyRzlEckpYZmJtdEVtX25KRWFfRjk4RlBBbG1xb2FEWDdub1BfOG1XbXZ2M1pOWUJiVXplOFlOZlFzaFhwWm1qT2VENzc4ZQ?oc=5"
+     }
+    ],
+    "date": "2026-11-09"
+   },
    {
     "id": "a63211ab23dc",
     "text": "삼양식품은 올해 3분기까지 한국 라면 수출액의 66%를 차지했다. 영업이익률 24.8%로 7개 분기 연속 20%대를 지켰다.",

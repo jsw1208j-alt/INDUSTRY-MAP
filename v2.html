@@ -200,7 +200,7 @@ a.wh:hover { color: var(--accent); text-decoration: underline; text-underline-of
 .hero .nf-bar, .ch-head .nf-bar { padding-top: 4px; }
 .lnk { border: 0; background: none; padding: 0; font: inherit; color: var(--accent); font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 button.badge { border: 0; cursor: pointer; font-family: inherit; }
-/* 4시간 팩트 요약 */
+/* 2시간 팩트 요약 */
 .facts { display: grid; gap: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
 .fact { display: grid; gap: 6px; padding: 12px 14px; border-top: 1px solid var(--line); }
 .fact:first-child { border-top: 0; }
@@ -248,7 +248,7 @@ a.chip { text-decoration: none; color: var(--ink); }
 <main class="wrap" id="view"><div class="empty"><b>요약을 불러오는 중입니다.</b></div></main>
 <footer class="wrap">
   <h2>이 화면에 대해</h2>
-  <p>개인판 2. 4시간마다 모인 기사를 Claude가 읽고, 기사에서 확인되는 사실만 골라 다시 쓴 요약이 메인입니다. 숫자는 원문과 대조를 통과한 것만 싣고, 한 곳만 쓴 내용은 ‘단독 보도’로 표시합니다. 공시(DART)와 정부 보도자료는 보조로 아래에 붙입니다. 개인용이며 투자 권유가 아닙니다.</p>
+  <p>개인판 2. 2시간마다 모인 기사를 Claude가 읽고, 기사에서 확인되는 사실만 골라 다시 쓴 요약이 메인입니다. 숫자는 원문과 대조를 통과한 것만 싣고, 한 곳만 쓴 내용은 ‘단독 보도’로 표시합니다. 공시(DART)와 정부 보도자료는 보조로 아래에 붙입니다. 개인용이며 투자 권유가 아닙니다.</p>
 </footer>
 <script>
 (function () {
@@ -297,7 +297,7 @@ a.chip { text-decoration: none; color: var(--ink); }
   function renderHome() {
     var n = totalFacts(), withF = ORDER.filter(function (id) { return facts(id).length; });
     var h = '<header class="hero"><p class="eyebrow">개인판 2 · 팩트 요약</p><h1>공급망 팩트 요약</h1>' +
-      '<p class="lead">공급망 지도의 ' + ORDER.length + "개 산업 기사를 4시간마다 읽고, 확인되는 사실만 남겼습니다. 기사 제목이 아니라 사실 한두 문장으로 봅니다.</p>" +
+      '<p class="lead">공급망 지도의 ' + ORDER.length + "개 산업 기사를 2시간마다 읽고, 확인되는 사실만 남겼습니다. 기사 제목이 아니라 사실 한두 문장으로 봅니다.</p>" +
       '<p class="stats"><span><b>' + n + "</b>개 사실</span><span><b>" + withF.length + "</b>개 산업</span><span>" +
       (DIG && DIG.updated ? "마지막 요약 " + esc(hm(DIG.updated)) + " (" + esc(ago(DIG.updated)) + ")" : "아직 요약 전") + "</span></p></header>";
     h += '<section class="sec"><h2>산업 바로 가기</h2><div class="toc2">' + ORDER.map(function (id) {
@@ -305,7 +305,7 @@ a.chip { text-decoration: none; color: var(--ink); }
       return '<a href="#' + esc(id) + '"' + (k ? ' class="has"' : "") + ">" + esc(CH[id].title) + (k ? '<span class="n">' + k + "</span>" : "") + "</a>";
     }).join("") + "</div></section>";
     if (!withF.length) {
-      h += '<div class="empty"><b>아직 요약이 없습니다.</b><span>다음 4시간 요약 때 채워집니다. 그동안은 ‘뉴스’ 탭에서 기사 제목을 볼 수 있습니다.</span></div>';
+      h += '<div class="empty"><b>아직 요약이 없습니다.</b><span>다음 2시간 요약 때 채워집니다. 그동안은 ‘뉴스’ 탭에서 기사 제목을 볼 수 있습니다.</span></div>';
     } else {
       h += '<section class="sec"><h2>산업별 사실</h2><p class="sec-sub">위에서부터 공급망 순서. ‘확인 n곳’은 출처로 적은 언론 수, ‘단독 보도’는 한 곳만 쓴 내용입니다.</p><div class="facts-wrap">' +
         withF.map(function (id) {
@@ -324,7 +324,7 @@ a.chip { text-decoration: none; color: var(--ink); }
     var h = '<div class="crumbs"><p class="eyebrow"><a href="#" style="color:inherit">요약 홈</a> · ' + esc(c.group || "") + " · " + (i + 1) + " / " + ORDER.length + "</p>" + pager + "</div>";
     h += '<header class="ch-head"><h1>' + esc(c.title) + '</h1><p class="sub">' + esc(c.sub || "") + '</p><div class="pager"><a href="index.html#' + esc(id) + '">이 산업 기사 전체 →</a><a href="map.html#' + esc(id) + '">지도에서 보기 →</a></div></header>';
     var f = facts(id);
-    h += '<section class="sec"><h2>사실 요약</h2>' + (f.length ? '<div class="facts">' + f.map(factRow).join("") + "</div>" : '<div class="empty"><b>이번 4시간에는 확인된 사실이 없습니다.</b><span>기사가 적었거나, 확인할 수 없는 내용뿐이었습니다.</span></div>') + "</section>";
+    h += '<section class="sec"><h2>사실 요약</h2>' + (f.length ? '<div class="facts">' + f.map(factRow).join("") + "</div>" : '<div class="empty"><b>이번 2시간에는 확인된 사실이 없습니다.</b><span>기사가 적었거나, 확인할 수 없는 내용뿐이었습니다.</span></div>') + "</section>";
     var a = aux(id).slice().sort(byTime);
     h += '<section class="sec aux-sec"><h2>보조 · 공시와 보도자료</h2>' + (a.length ? auxRows(a.slice(0, 15)) : '<p class="sec-sub">최근 공시·보도자료가 없습니다.</p>') + "</section>";
     h += '<div class="pager pager-bottom">' + (prev ? '<a href="#' + esc(prev) + '">← ' + esc(CH[prev].title) + "</a>" : "<span></span>") + (next ? '<a href="#' + esc(next) + '">' + esc(CH[next].title) + " →</a>" : "") + "</div>";

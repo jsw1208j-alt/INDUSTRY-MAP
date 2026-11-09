@@ -147,46 +147,6 @@
   ],
   "hbm": [
    {
-    "id": "afebaafe7dbc",
-    "text": "코스피가 하락 출발 뒤 장 초반 상승으로 돌아섰고, 삼성전자는 1.8%, SK하이닉스는 2.7% 올랐다.",
-    "companies": [
-     "sec",
-     "skh"
-    ],
-    "status": "confirmed",
-    "outlets": 2,
-    "sources": [
-     {
-      "name": "조선일보",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOc0hSelU1RFRpYnVfRWNaMmVHMFFIa001SjhQam5nMERiQXRFaXQ2YUpyVUVNRmZZNEZScnJqbHB5ZkJNWHAzSzFfMktkcG5vLUhjWTRISmpjb04zbDNlVmo3Zkk2SExLRVVTVDY2cGVTajdkZDBOUnhyaU9PekdneA?oc=5"
-     },
-     {
-      "name": "Chosunbiz",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNS280UXhKcmNKUU9tZFZsdjNGRVJ3U214Wl9tOGUzX0F3MWpnNGxCd2FlLVg5LW1WUENIVXpGOE45VC1wWXVCOHdkSkREajF6QW13NnpvWXV2aFl2SzNvR2dydHFSZTFDblhabjV0dEdxdVVRdEZpa05sQ01EMDJUTmZGdU1QdFd2ZmpWWHZyV0RYeUdKUmpxci1LX0TSAZwBQVVfeXFMTUtvNFF4SnJjSlFPbWRWbHYzRkVSd1NteFpfbThlM19BdzFqZzRsQndhZS1YOS1tVlBDSFV6RjhOOVQtcFl1Qjh3ZEpERGoxekFtdzZ6b1l1dmhZdkszb0dncnRxUmUxQ25YWm41dHRHcXVVUXRGaWtObENNRDAyVE5mRnVNUHRXdmZqVlh2cldEWHlHSlJqcXItS19E?oc=5"
-     }
-    ],
-    "window_from": "2026-11-02T02:23:24Z",
-    "window_to": "2026-11-09T02:23:24Z"
-   },
-   {
-    "id": "391410ad41aa",
-    "text": "이투데이에 따르면 전날 애프터마켓에서 SK하이닉스는 9.6%, 삼성전기는 14.8% 내렸다.",
-    "companies": [
-     "skh",
-     "semco"
-    ],
-    "status": "single",
-    "outlets": 1,
-    "sources": [
-     {
-      "name": "이투데이",
-      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE14YzVWTlNaTURPY1E3ekdWMWdMNWY2RWdfa1h3N3gzZ2dMMjhVTHpsNnFqUm5CYVhQRnN3YlZ0MmsxSTRWbjk5MnlycnBoRzlMU3hxc1VlS0VyRVQyZ3p4alJZSDdyeFBycFZ0NEgyaUdGbE5E?oc=5"
-     }
-    ],
-    "window_from": "2026-11-02T02:23:24Z",
-    "window_to": "2026-11-09T02:23:24Z"
-   },
-   {
     "id": "3cd79c9b90c0",
     "text": "SK와 삼성이 고객 맞춤형 HBM 경쟁에 맞춰 기술 출신 임원에게 미국 사업을 맡기는 인사를 냈다.",
     "companies": [
@@ -218,28 +178,6 @@
      {
       "name": "IT조선",
       "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE83Y2xFRV9IQVV3N01KcmFDNWZFTDd3YWZHemptWE5lVkNPNFR0MGV0MFV6dDRmOER5YkxUTmM4TlJRclNGdzBCMjJmODNUY0tUV3lVc2VYTnNTSUhMMzVweF9qMHZoYnlYZktobEg2cmFsanVE0gF0QVVfeXFMTzdjbEVFX0hBVXc3TUpyYUM1ZkVMN3dhZkd6am1YTmVWQ080VHQwZXQwVXp0NGY4RHliTFROYzhOUlFyU0Z3MEIyMmY4M1RjS1RXeVVzZVhOc1NJSEwzNXB4X2owdmhieVhmS2hsSDZyYWxqdUQ?oc=5"
-     }
-    ],
-    "window_from": "2026-11-08T19:44:30Z",
-    "window_to": "2026-11-08T23:44:30Z"
-   },
-   {
-    "id": "6c1ef3a01499",
-    "text": "삼성전자와 SK하이닉스가 프리마켓에서 나란히 2%대 올랐다.",
-    "companies": [
-     "sec",
-     "skh"
-    ],
-    "status": "confirmed",
-    "outlets": 2,
-    "sources": [
-     {
-      "name": "뉴시스",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBnc3AyaWV1aUluNm9RUEJDSWFFdnVkOUFZbmhjMk1lM0dqdE85ZUpRQzh1Q0JNYjhFWkdMdFNxZXJ6cU52enhzNW9OR21SaFViOUVNSi0xZWpobjNBd25MdNIBeEFVX3lxTFBpTnRpUnZWendSN01rSXFJQmFhc2dNeWZrYUI2a0pyel9GQXZkMFZWblJDM2pYdlNTejd2NnZ0T2ozWlRFbU1maXo5NXhkQjU1eXBJN2Jjd2hZSDdWaWNXY285Y1NRS2t1dnBVbWZ4LTVXSnFleDZDcA?oc=5"
-     },
-     {
-      "name": "국제뉴스",
-      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5wTlVLSG8zNnQ3ZzlPNEJjZWtZZHNySHg1VXloNUJaaWtnX3YzdlpqamhiUm9GNk56Q2l2dzV6Z0FyTXpfOE5ZckRISGUwNkpBRG1UZDFZWjZHaTVLb0s0U0R6SU91TmQ0eENqNnBn?oc=5"
      }
     ],
     "window_from": "2026-11-08T19:44:30Z",

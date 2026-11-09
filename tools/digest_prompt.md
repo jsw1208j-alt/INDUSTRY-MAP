@@ -24,13 +24,18 @@
    - 같은 일을 다룬 묶음이 여러 개면 하나의 사실로 합치고 cluster_ids 에 모두 적는다.
    - 같은 사실은 가장 맞는 산업 하나에만 쓴다. 다른 산업과 회사 화면에는 종목 칩으로 이어진다.
    - 사생활·소문은 회사 결정(이사회 조사, 공시, 당국 요청 등)으로 이어진 부분만 쓴다.
+   - **주가 등락은 쓰지 않는다.** 프리마켓·애프터마켓·장 초반 몇 % 같은 하루치 시세는 빼고, 실적·수주·계약·투자·정책·인사·사고처럼 한 달 뒤에도 의미 있는 것만 쓴다. (시장 전체가 크게 흔들린 날의 지수 급락·서킷브레이커는 예외)
    - 산업마다 많아야 5개. 쓸 만한 사실이 없으면 그 산업은 비운다.
    - 기사 묶음이 많으면 기사 수가 많은 묶음부터 본다. 한 번에 35개 산업을 다 못 보면 기사가 많은 산업부터 하고 나머지는 다음 회차로 넘긴다.
    - 이미 data/digest.json 에 있는 사실과 같은 내용은 다시 쓰지 않는다. 새로 바뀐 점이 있을 때만 쓴다.
 6. `python digest.py check` 로 검사하고, 떨어진 항목은 고치거나 지운다. 지어서 통과시키지 않는다.
 7. `python digest.py check --publish` → `data/digest.json` 갱신.
-   - 이어서 `python digest.py check --draft work/digest_draft.json --store month --publish` → `data/digest_month.json`(이번 달 주요 사실, 45일 보관)에도 쌓는다. 실적·수주·정책·사고처럼 한 달 뒤에도 의미가 있는 사실만 남기고 싶으면, 그 사실만 담은 초안을 따로 써서 넣어도 된다. 여기서 떨어진 것(날짜·근거 없음)은 고치거나 뺀다.
-8. `python -m unittest -q test_digest.py` 통과를 확인하고, `data/digest.json`·`data/digest_month.json` 만 커밋해 `main` 에 올린다. 메시지: `팩트 요약 HH:MM`.
+   - 이어서 `python digest.py check --draft work/digest_draft.json --store month --publish` → `data/digest_month.json`(9월 이후 주요 사실, 120일 보관)에도 쌓는다. 실적·수주·정책·사고처럼 한 달 뒤에도 의미가 있는 사실만 남기고 싶으면, 그 사실만 담은 초안을 따로 써서 넣어도 된다. 여기서 떨어진 것(날짜·근거 없음)은 고치거나 뺀다.
+8. 산업별 핵심 흐름(`data/brief.json`)을 새 사실에 맞게 고친다. 개인판 2 화면 맨 위에 보이는 산업 요약이다.
+   - 이번에 사실이 들어간 산업만 본다. `line`(한 줄 요약)과 `points`(요점 2~4개), `watch`(볼 것 1~3개)를 지금 흐름에 맞게 다시 쓴다. 바뀐 게 없으면 손대지 않는다.
+   - 요점은 이미 검증된 사실(data/digest.json, data/digest_month.json)을 묶어 정리한 것이어야 한다. 새 주장이나 전망을 지어내지 않는다.
+   - 숫자는 같은 산업의 사실 문장에 있는 숫자만 쓴다. `python tools/brief_check.py --touch` 가 통과해야 한다.
+9. `python -m unittest -q test_digest.py` 통과를 확인하고, `data/digest.json`·`data/digest_month.json`·`data/brief.json` 만 커밋해 `main` 에 올린다. 메시지: `팩트 요약 HH:MM`.
    - 수집기도 매시간 main 에 커밋하므로 올리기 전에 `git pull --rebase origin main` 을 한다. 밀리면 한 번 더 받고 다시 올린다.
    - 통과한 사실이 0개면 커밋하지 않는다.
-9. 끝나면 산업별로 몇 개를 올렸는지, 검사에서 몇 개가 떨어졌는지 한두 줄로 남긴다.
+10. 끝나면 산업별로 몇 개를 올렸는지, 검사에서 몇 개가 떨어졌는지 한두 줄로 남긴다.

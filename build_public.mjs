@@ -39,7 +39,7 @@ const OPTIONAL = [
 ];
 
 // ── 출시판에 있으면 안 되는 것 (넣는 목록을 잘못 고쳤을 때를 대비한 2차 검사)
-const FORBIDDEN_FILES = ["data/news.json", "data/status.json", "data/digest.json", "data/digest_month.json", "v2.html"];   // digest.json·v2.html: 구글 뉴스 기사로 만든 요약 (개인판 2)
+const FORBIDDEN_FILES = ["data/news.json", "data/status.json", "data/digest.json", "data/digest_month.json", "data/brief.json", "v2.html", "map2.html"];   // digest.json·v2.html: 구글 뉴스 기사로 만든 요약 (개인판 2)
 const FORBIDDEN_EXT = [".py", ".yml", ".yaml", ".md", ".txt"];   // robots.txt 는 아래에서 따로 만든다
 const FORBIDDEN_TEXT = ["news.google.com"];                       // 구글 뉴스 링크가 섞여 들어오면 멈춘다
 

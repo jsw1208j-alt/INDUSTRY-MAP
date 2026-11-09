@@ -524,6 +524,7 @@ footer li { overflow-wrap: anywhere; }
       p.appendChild(a);
     });
     f.appendChild(p);
+    if (E.ai_note) { var q = document.createElement("p"); q.textContent = E.ai_note; f.appendChild(q); }
   })();
 </script>
 <script src="newsfilter.js"></script>
@@ -1081,15 +1082,15 @@ const DESC = {"wonik":["원익그룹 · 경기 평택 · 2016년 원익홀딩스
   function newsSection(id) {
     if (!RAW_CH[id]) return "";
     var l = NEWSD.byChain[id] || [];
-    var head = '<section class="sec" id="s-news"><h2>최근 뉴스</h2><p class="sec-sub">이 사슬에서 최근 일어난 일. 흐름도 칸의 <span class="badge cross">뉴스 n</span>은 하루 동안 그 회사가 나온 기사 수입니다.</p>' + NF.barHtml();
-    if (!l.length) return head + '<div class="edges"><p class="empty">언론 필터(' + esc(NF.summary()) + ')에 맞는 뉴스가 이 사슬에는 없습니다.</p></div></section>';
+    var head = '<section class="sec" id="s-news"><h2>최근 뉴스</h2><p class="sec-sub">이 사슬에서 최근 일어난 일. 흐름도 칸의 <span class="badge cross">뉴스 n</span>은 하루 동안 그 회사가 나온 ' + (NF.isPublic ? "공시·보도자료" : "기사") + ' 수입니다.</p>' + NF.barHtml();
+    if (!l.length) return head + '<div class="edges"><p class="empty">' + NF.word.filter + '(' + esc(NF.summary()) + ')에 맞는 뉴스가 이 사슬에는 없습니다.</p></div></section>';
     return head + '<div class="news"><ul class="edges">' +
       l.slice(0, 4).map(function (it) { return newsRow(it, false); }).join("") + '</ul><a class="nmore" href="index.html#' + id + '">' + esc(CH[id].title) + " 뉴스 " + l.length + "건 모두 보기 →</a></div></section>";
   }
   function newsBlock(id) {
     if (!RAW_CO[id]) return "";
     var l = NEWSD.byCo[id] || [];
-    var head = '<section class="pblock"><h3>최근 뉴스<span class="n">' + l.length + '</span></h3><p class="hint">언론 필터: ' + esc(NF.summary()) + ' · <button type="button" class="lnk" data-nf-open>바꾸기</button></p>';
+    var head = '<section class="pblock"><h3>최근 뉴스<span class="n">' + l.length + '</span></h3><p class="hint">' + NF.word.filter + ': ' + esc(NF.summary()) + ' · <button type="button" class="lnk" data-nf-open>바꾸기</button></p>';
     if (!l.length) return head + '<p class="hint">필터에 맞는 기사가 없습니다.</p></section>';
     return head + '<div class="rels">' +
       l.slice(0, 5).map(function (it) { var u = nUrl(it.link); return '<div class="rel"><p class="nmeta"><span class="tm">' + esc(nTime(it.published)) + "</span><span>" + esc(nAgo(it.published)) + '</span><span class="badge gen">' + esc(it.source || "") + "</span></p>" + (u ? '<a class="ntitle" href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(it.title) + "</a>" : '<p class="ntitle">' + esc(it.title) + "</p>") + "</div>"; }).join("") +
@@ -1098,9 +1099,13 @@ const DESC = {"wonik":["원익그룹 · 경기 평택 · 2016년 원익홀딩스
   function newsTop() {
     if (!NEWSD.ok) return "";
     var cut = Date.now() - 864e5;
-    var top = NEWSD.all.filter(function (it) { return new Date(it.published) > cut && (it.count || 1) > 1; }).sort(function (a, z) { return (z.count || 1) - (a.count || 1) || new Date(z.published) - new Date(a.published); }).slice(0, 3);
-    var head = '<section class="sec"><h2>오늘 많이 보도된 공급망 뉴스</h2><p class="sec-sub">여러 언론이 함께 다룬 일. 산업 이름을 누르면 그 지도로, 회사 칸의 뉴스 표시를 누르면 회사 정보로 갑니다.</p>' + NF.barHtml();
-    if (!top.length) return NF.active() ? head + '<div class="edges"><p class="empty">언론 필터(' + esc(NF.summary()) + ')에 맞는, 여러 곳이 함께 다룬 뉴스가 오늘은 없습니다.</p></div></section>' : "";
+    var top = NF.isPublic
+      ? NEWSD.all.slice().sort(function (a, z) { return new Date(z.published) - new Date(a.published); }).slice(0, 3)
+      : NEWSD.all.filter(function (it) { return new Date(it.published) > cut && (it.count || 1) > 1; }).sort(function (a, z) { return (z.count || 1) - (a.count || 1) || new Date(z.published) - new Date(a.published); }).slice(0, 3);
+    var head = NF.isPublic
+      ? '<section class="sec"><h2>최근 공시·보도자료</h2><p class="sec-sub">지도에 있는 회사의 공시와 정부 보도자료. 산업 이름을 누르면 그 지도로, 회사 칸의 뉴스 표시를 누르면 회사 정보로 갑니다.</p>' + NF.barHtml()
+      : '<section class="sec"><h2>오늘 많이 보도된 공급망 뉴스</h2><p class="sec-sub">여러 언론이 함께 다룬 일. 산업 이름을 누르면 그 지도로, 회사 칸의 뉴스 표시를 누르면 회사 정보로 갑니다.</p>' + NF.barHtml();
+    if (!top.length) return NF.active() ? head + '<div class="edges"><p class="empty">' + NF.word.filter + '(' + esc(NF.summary()) + ')에 맞는, 여러 곳이 함께 다룬 뉴스가 오늘은 없습니다.</p></div></section>' : "";
     return head + '<div class="news"><ul class="edges">' +
       top.map(function (it) { return newsRow(it, true); }).join("") + '</ul><a class="nmore" href="index.html">뉴스 전체 보기 →</a></div></section>';
   }
@@ -1151,7 +1156,7 @@ const DESC = {"wonik":["원익그룹 · 경기 평택 · 2016년 원익홀딩스
 
   function filterSheet(trigger) {
     cur = { kind: "filter" };
-    openSheet('<div class="ttl"><p class="eyebrow">언론 필터</p><h2 id="sheet-title">볼 언론 고르기</h2><p class="meta" id="nf-sum">' + esc(NF.summary()) + "</p></div>", NF.panelHtml(NEWS_RAW), trigger);
+    openSheet('<div class="ttl"><p class="eyebrow">' + NF.word.filter + '</p><h2 id="sheet-title">' + NF.word.pickTitle + '</h2><p class="meta" id="nf-sum">' + esc(NF.summary()) + "</p></div>", NF.panelHtml(NEWS_RAW), trigger);
   }
   NF.onChange(function () {
     rebuildNews();

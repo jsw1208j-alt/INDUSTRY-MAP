@@ -1,0 +1,255 @@
+"""4시간 팩트 요약 (개인판 초안)
+
+구글 뉴스 RSS 로 모은 data/news.json 을 재료로, 산업·기업별로 '확인된 사실'만 짧게 정리한다.
+요약은 사람이 아니라 Claude 가 쓴다. 이 파일은 Claude 앞뒤의 기계 작업만 맡는다.
+
+  1) prep    : 지난 N시간 기사 묶음을 산업별로 골라 work/digest_input.json 에 쓴다 (Claude 가 읽을 재료)
+  2) (Claude): 재료의 기사를 열어 읽고, 사실만 골라 work/digest_draft.json 에 쓴다
+  3) check   : 초안을 검사한다. 통과한 사실만 data/digest.json 에 싣는다 (--publish)
+
+검사에서 떨어지는 것
+  - 출처가 없거나, 출처 링크가 http(s) 가 아닌 사실
+  - 문장에 나온 숫자가 근거(원문에서 옮겨 적은 짧은 구절)나 기사 제목에 없는 사실  → 지어낸 숫자 차단
+  - 근거나 제목과 20자 넘게 똑같이 이어지는 문장                                  → 기사 문장 베끼기 차단
+  - 모르는 산업 id, 모르는 종목 id
+근거(evidence)는 검사에만 쓰고 data/digest.json 에는 싣지 않는다.
+
+data/digest.json 은 구글 뉴스 재료로 만든 것이라 개인판 전용이다. 출시판 빌드에 들어가면 안 된다.
+
+  python digest.py prep  [--hours 4] [--per-chain 8] [--chains ai-chip,hbm]
+  python digest.py check [--draft work/digest_draft.json] [--publish]
+"""
+import argparse
+import datetime as dt
+import hashlib
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+NEWS = os.path.join(ROOT, "data", "news.json")
+CHAINS = os.path.join(ROOT, "config", "chains.json")
+COMPANIES = os.path.join(ROOT, "config", "companies.json")
+WORK = os.path.join(ROOT, "work")
+INPUT = os.path.join(WORK, "digest_input.json")
+DRAFT = os.path.join(WORK, "digest_draft.json")
+OUT = os.path.join(ROOT, "data", "digest.json")
+
+KEEP_HOURS = 48          # 화면에 남겨 두는 기간
+MAX_PER_CHAIN = 8        # 산업별 최대 사실 수
+TEXT_MIN, TEXT_MAX = 12, 140
+EVIDENCE_MAX = 160       # 근거 구절 최대 길이 (기사를 통째로 옮겨 오지 못하게)
+COPY_LIMIT = 20          # 이 글자 수 이상 똑같이 이어지면 베낀 것으로 본다
+MAX_TIER = 4             # 5등급(출처 불분명) 단독 기사는 재료로 안 쓴다
+
+
+def load(path):
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def save(path, obj):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(obj, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+    os.replace(tmp, path)
+
+
+def parse_ts(s):
+    return dt.datetime.fromisoformat(str(s).replace("Z", "+00:00"))
+
+
+def iso(t):
+    return t.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+# ── 1) 재료 고르기
+def pick(news, hours=4, per_chain=8, only=None, now=None):
+    now = now or parse_ts(news["updated"])
+    cut = now - dt.timedelta(hours=hours)
+    out = {}
+    for cid, items in news.get("chains", {}).items():
+        if only and cid not in only:
+            continue
+        fresh = [c for c in items if parse_ts(c["published"]) >= cut]
+        fresh = [c for c in fresh if (c.get("count") or 1) > 1 or (c.get("tier") or 5) <= MAX_TIER]
+        fresh.sort(key=lambda c: (-(c.get("count") or 1), c.get("tier") or 5, c["published"]))
+        if not fresh:
+            continue
+        out[cid] = [{
+            "cluster_id": c["id"],
+            "published": c["published"],
+            "count": c.get("count") or 1,
+            "companies": c.get("companies") or [],
+            "articles": [{"title": a.get("title"), "source": a.get("source"), "tier": a.get("tier"),
+                          "link": a.get("link"), "published": a.get("published")}
+                         for a in (c.get("articles") or [{"title": c["title"], "source": c.get("source"),
+                                                          "tier": c.get("tier"), "link": c.get("link"),
+                                                          "published": c["published"]}])],
+        } for c in fresh[:per_chain]]
+    return {"window": {"from": iso(cut), "to": iso(now)}, "hours": hours, "chains": out}
+
+
+# ── 3) 검사
+NUM = re.compile(r"\d+(?:[.,]\d+)*")
+
+
+def nums(s):
+    return [n.replace(",", "") for n in NUM.findall(s or "")]
+
+
+def longest_common(a, b):
+    """두 문자열이 똑같이 이어지는 가장 긴 길이 (공백은 무시)."""
+    a = re.sub(r"\s+", "", a or "")
+    b = re.sub(r"\s+", "", b or "")
+    if not a or not b:
+        return 0
+    best = 0
+    prev = [0] * (len(b) + 1)
+    for i in range(1, len(a) + 1):
+        cur = [0] * (len(b) + 1)
+        ai = a[i - 1]
+        for j in range(1, len(b) + 1):
+            if ai == b[j - 1]:
+                cur[j] = prev[j - 1] + 1
+                if cur[j] > best:
+                    best = cur[j]
+        prev = cur
+    return best
+
+
+def fact_id(chain, text):
+    return hashlib.sha1((chain + "|" + text).encode("utf-8")).hexdigest()[:12]
+
+
+def check(draft, news, chains, companies):
+    """초안을 검사해 (통과한 사실 목록, 오류 목록) 을 돌려준다."""
+    known_chain = {c["id"] for c in chains["chains"]}
+    clusters = {}
+    for cid, items in news.get("chains", {}).items():
+        for c in items:
+            clusters[c["id"]] = c
+    ok, errors = [], []
+    for chain, facts in (draft.get("chains") or {}).items():
+        if chain not in known_chain:
+            errors.append(f"{chain}: 모르는 산업 id")
+            continue
+        for i, f in enumerate(facts):
+            where = f"{chain}[{i}]"
+            text = (f.get("text") or "").strip()
+            errs = []
+            if not (TEXT_MIN <= len(text) <= TEXT_MAX):
+                errs.append(f"문장 길이 {len(text)}자 ({TEXT_MIN}~{TEXT_MAX}자)")
+            srcs = f.get("sources") or []
+            if not srcs:
+                errs.append("출처 없음")
+            for s in srcs:
+                if not re.match(r"^https?://", s.get("url") or ""):
+                    errs.append(f"출처 링크가 이상함: {s.get('url')!r}")
+                if not (s.get("name") or "").strip():
+                    errs.append("출처 이름 없음")
+                if len(s.get("evidence") or "") > EVIDENCE_MAX:
+                    errs.append(f"근거가 {EVIDENCE_MAX}자를 넘음 ({s.get('name')})")
+            for co in f.get("companies") or []:
+                if co not in companies:
+                    errs.append(f"모르는 종목 id: {co}")
+            linked = [clusters[x] for x in (f.get("cluster_ids") or []) if x in clusters]
+            if not linked:
+                errs.append("news.json 의 기사 묶음과 연결 안 됨 (cluster_ids)")
+            # 근거 = 원문에서 옮겨 적은 구절 + 연결된 기사 제목들
+            titles = [a.get("title") or "" for c in linked for a in (c.get("articles") or [{"title": c.get("title")}])]
+            evid = [s.get("evidence") or "" for s in srcs]
+            pool = " ".join(evid + titles)
+            have = set(nums(pool))
+            missing = [n for n in nums(text) if n not in have]
+            if missing:
+                errs.append("근거에 없는 숫자: " + ", ".join(missing))
+            for e in evid + titles:
+                if longest_common(text, e) >= COPY_LIMIT:
+                    errs.append(f"원문과 {COPY_LIMIT}자 넘게 같음: {e[:40]}…")
+                    break
+            if errs:
+                errors.extend(f"{where} {m}" for m in errs)
+                continue
+            # '확인됨'은 이 사실의 출처로 직접 적은 언론이 둘 이상일 때만. 묶음에 있던 다른 기사는 세지 않는다
+            names = {(s.get("name") or "").strip() for s in srcs}
+            names.discard("")
+            ok.append({
+                "chain": chain,
+                "id": fact_id(chain, text),
+                "text": text,
+                "companies": f.get("companies") or [],
+                "status": "confirmed" if len(names) >= 2 else "single",
+                "outlets": len(names),
+                "sources": [{"name": s["name"].strip(), "url": s["url"]} for s in srcs],
+            })
+    return ok, errors
+
+
+def publish(ok, window, prev=None, now=None):
+    now = now or dt.datetime.now(dt.timezone.utc)
+    keep_from = now - dt.timedelta(hours=KEEP_HOURS)
+    chains = {}
+    for chain, facts in ((prev or {}).get("chains") or {}).items():
+        chains[chain] = [f for f in facts if parse_ts(f["window_to"]) >= keep_from]
+    fresh = {}
+    for f in ok:                                   # 초안에 적은 순서(중요한 것 먼저)를 지킨다
+        row = {k: v for k, v in f.items() if k != "chain"}
+        row["window_from"], row["window_to"] = window["from"], window["to"]
+        fresh.setdefault(f["chain"], []).append(row)
+    for chain, rows in fresh.items():
+        new_ids = {r["id"] for r in rows}
+        chains[chain] = rows + [x for x in chains.get(chain, []) if x["id"] not in new_ids]
+    for chain in list(chains):
+        chains[chain] = sorted(chains[chain], key=lambda x: x["window_to"], reverse=True)[:MAX_PER_CHAIN]
+        if not chains[chain]:
+            del chains[chain]
+    return {
+        "updated": iso(now),
+        "window": window,
+        "note": "구글 뉴스로 모은 기사를 Claude 가 읽고 사실만 골라 다시 쓴 요약. 개인판 전용.",
+        "chains": chains,
+    }
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    p = sub.add_parser("prep")
+    p.add_argument("--hours", type=float, default=4)
+    p.add_argument("--per-chain", type=int, default=8)
+    p.add_argument("--chains", default="")
+    c = sub.add_parser("check")
+    c.add_argument("--draft", default=DRAFT)
+    c.add_argument("--publish", action="store_true")
+    a = ap.parse_args(argv)
+
+    if a.cmd == "prep":
+        only = {x for x in a.chains.split(",") if x} or None
+        res = pick(load(NEWS), a.hours, a.per_chain, only)
+        save(INPUT, res)
+        n = sum(len(v) for v in res["chains"].values())
+        print(f"재료: {len(res['chains'])}개 산업, 기사 묶음 {n}개 → {os.path.relpath(INPUT, ROOT)}")
+        return 0
+
+    draft = load(a.draft)
+    ok, errors = check(draft, load(NEWS), load(CHAINS), load(COMPANIES))
+    for e in errors:
+        print("✗", e)
+    print(f"통과 {len(ok)}개, 탈락 {len({e.split(' ')[0] for e in errors})}개")
+    if a.publish:
+        window = draft.get("window") or {}
+        if not window.get("from") or not window.get("to"):
+            print("✗ 초안에 window(from/to) 가 없음")
+            return 2
+        prev = load(OUT) if os.path.exists(OUT) else None
+        save(OUT, publish(ok, window, prev))
+        print(f"저장 → {os.path.relpath(OUT, ROOT)}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

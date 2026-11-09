@@ -246,6 +246,8 @@ details.mon > summary .t .n::after { content: " ▾"; }
 details.mon[open] > summary .t .n::after { content: " ▴"; }
 details.mon > summary .p { font-size: 13px; color: var(--muted); line-height: 1.45; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; }
 details.mon[open] > summary .p { display: none; }
+.mon-div { padding: 6px 14px; font-size: 12px; font-weight: 700; color: var(--accent); background: var(--accent-soft); border-top: 1px solid var(--line); }
+.facts > .mon-div:first-child { border-top: 0; }
 details.mon .facts { border: 0; border-top: 1px solid var(--line); border-radius: 0; }
 .mon-list { display: grid; gap: 8px; }
 .co-grid { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -266,7 +268,7 @@ details.mon .facts { border: 0; border-top: 1px solid var(--line); border-radius
 <main class="wrap" id="view"><div class="empty"><b>요약을 불러오는 중입니다.</b></div></main>
 <footer class="wrap">
   <h2>이 화면에 대해</h2>
-  <p>개인판 2. ‘이번 달 주요 사실’은 11월 1일 이후 기사·실적 발표를 검색해 정리한 것으로, 같은 규칙(근거 대조, 숫자 확인)을 거쳤습니다. 2시간마다 모인 기사를 Claude가 읽고, 기사에서 확인되는 사실만 골라 다시 쓴 요약이 메인입니다. 숫자는 원문과 대조를 통과한 것만 싣고, 한 곳만 쓴 내용은 ‘단독 보도’로 표시합니다. 공시(DART)와 정부 보도자료는 보조로 아래에 붙입니다. 개인용이며 투자 권유가 아닙니다.</p>
+  <p>개인판 2. ‘9월 이후 주요 사실’은 9월부터 나온 기사·실적 발표·정부 통계를 검색해 정리한 것으로, 같은 규칙(근거 대조, 숫자 확인)을 거쳤습니다. 2시간마다 모인 기사를 Claude가 읽고, 기사에서 확인되는 사실만 골라 다시 쓴 요약이 메인입니다. 숫자는 원문과 대조를 통과한 것만 싣고, 한 곳만 쓴 내용은 ‘단독 보도’로 표시합니다. 공시(DART)와 정부 보도자료는 보조로 아래에 붙입니다. 개인용이며 투자 권유가 아닙니다.</p>
 </footer>
 <script>
 (function () {
@@ -294,6 +296,16 @@ details.mon .facts { border: 0; border-top: 1px solid var(--line); border-radius
   function monOnly(id) { var seen = {}; facts(id).forEach(function (f) { seen[f.id] = 1; }); return mon(id).filter(function (f) { return !seen[f.id]; }); }
   function totalMon() { return ORDER.reduce(function (n, id) { return n + mon(id).length; }, 0); }
   function ymd(d) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || ""); return m ? (+m[2]) + "." + (+m[3]) : ""; }
+  function monRows(list) {
+    var last = "", out = "";
+    list.forEach(function (f) {
+      var m = /^\d{4}-(\d{2})/.exec(f.date || "");
+      var key = m ? (+m[1]) + "월" : "";
+      if (key && key !== last) { out += '<div class="mon-div">' + esc(key) + "</div>"; last = key; }
+      out += factRow(f);
+    });
+    return out;
+  }
   function aux(id) { return (AUX && AUX.chains && AUX.chains[id]) || []; }
   function totalFacts() { return ORDER.reduce(function (n, id) { return n + facts(id).length; }, 0); }
 
@@ -324,7 +336,7 @@ details.mon .facts { border: 0; border-top: 1px solid var(--line); border-radius
     var n = totalFacts(), withF = ORDER.filter(function (id) { return facts(id).length; });
     var h = '<header class="hero"><p class="eyebrow">개인판 2 · 팩트 요약</p><h1>공급망 팩트 요약</h1>' +
       '<p class="lead">공급망 지도의 ' + ORDER.length + "개 산업 기사를 2시간마다 읽고, 확인되는 사실만 남겼습니다. 기사 제목이 아니라 사실 한두 문장으로 봅니다.</p>" +
-      '<p class="stats"><span><b>' + n + "</b>개 최근 사실</span><span><a href=\"#month\" style=\"color:inherit\"><b>" + totalMon() + "</b>개 이번 달 사실</a></span><span><b>" + withF.length + "</b>개 산업</span><span>" +
+      '<p class="stats"><span><b>' + n + "</b>개 최근 사실</span><span><a href=\"#month\" style=\"color:inherit\"><b>" + totalMon() + "</b>개 9월 이후 사실</a></span><span><b>" + withF.length + "</b>개 산업</span><span>" +
       (DIG && DIG.updated ? "마지막 요약 " + esc(hm(DIG.updated)) + " (" + esc(ago(DIG.updated)) + ")" : "아직 요약 전") + "</span></p></header>";
     h += '<section class="sec"><h2>산업 바로 가기</h2><div class="toc2">' + ORDER.map(function (id) {
       var k = facts(id).length;
@@ -340,15 +352,15 @@ details.mon .facts { border: 0; border-top: 1px solid var(--line); border-radius
     }
     var withM = ORDER.filter(function (id) { return mon(id).length; });
     if (withM.length) {
-      h += '<section class="sec" id="month"><h2>이번 달 주요 사실</h2><p class="sec-sub">11월 1일 이후 기사와 실적 발표에서 확인한 산업별 큰 흐름. ' + totalMon() + '건, 날짜 최신순. 산업을 눌러 펼칩니다.</p><div class="mon-list">' +
+      h += '<section class="sec" id="month"><h2>9월 이후 주요 사실</h2><p class="sec-sub">9월부터 나온 기사·실적 발표·정부 통계에서 확인한 산업별 큰 흐름. ' + totalMon() + '건, 날짜 최신순. 산업을 눌러 펼칩니다.</p><div class="mon-list">' +
         withM.map(function (id) {
           var m = mon(id);
-          return '<details class="mon"><summary><span class="t"><span>' + esc(CH[id].title) + '</span><span class="n">' + m.length + '건</span></span><span class="p">' + esc(ymd(m[0].date) + " · " + m[0].text) + '</span></summary><div class="facts">' + m.map(factRow).join("") +
+          return '<details class="mon"><summary><span class="t"><span>' + esc(CH[id].title) + '</span><span class="n">' + m.length + '건</span></span><span class="p">' + esc(ymd(m[0].date) + " · " + m[0].text) + '</span></summary><div class="facts">' + monRows(m) +
             '<div class="facts-h"><a href="#' + esc(id) + '">' + esc(CH[id].title) + ' 화면으로 →</a></div></div></details>';
         }).join("") + "</div></section>";
     }
     var cos = coCounts();
-    if (cos.length) h += '<section class="sec"><h2>기업별로 보기</h2><p class="sec-sub">사실에 이름이 나온 기업. 숫자는 이번 달 사실 수.</p><div class="co-grid">' +
+    if (cos.length) h += '<section class="sec"><h2>기업별로 보기</h2><p class="sec-sub">사실에 이름이 나온 기업. 숫자는 최근·9월 이후 사실 수.</p><div class="co-grid">' +
       cos.map(function (x) { return '<a href="#co-' + esc(x[0]) + '">' + esc(CO[x[0]].name) + '<span class="n">' + x[1] + "</span></a>"; }).join("") + "</div></section>";
     var all = [], seen = {};
     ORDER.forEach(function (id) { aux(id).forEach(function (it) { if (!seen[it.id]) { seen[it.id] = 1; all.push(Object.assign({ chain: id }, it)); } }); });
@@ -378,7 +390,7 @@ details.mon .facts { border: 0; border-top: 1px solid var(--line); border-radius
     var c = CO[cid], list = coFacts(cid);
     var code = c.country === "KR" ? c.code : c.code + " " + c.country;
     var h = '<div class="crumbs"><p class="eyebrow"><a href="#" style="color:inherit">요약 홈</a> · 기업</p></div>';
-    h += '<header class="ch-head"><h1>' + esc(c.name) + ' <span class="v2tag">' + esc(code) + '</span></h1><p class="sub">이 기업 이름이 나온 사실 ' + list.length + '건 (최근 요약 + 이번 달 주요 사실)</p><div class="pager"><a href="company.html?id=' + encodeURIComponent(cid) + '">기업 화면(기사·공시) →</a></div></header>';
+    h += '<header class="ch-head"><h1>' + esc(c.name) + ' <span class="v2tag">' + esc(code) + '</span></h1><p class="sub">이 기업 이름이 나온 사실 ' + list.length + '건 (최근 요약 + 9월 이후 주요 사실)</p><div class="pager"><a href="company.html?id=' + encodeURIComponent(cid) + '">기업 화면(기사·공시) →</a></div></header>';
     if (!list.length) return h + '<div class="empty"><b>아직 이 기업이 나온 사실이 없습니다.</b></div>';
     var by = {};
     list.forEach(function (f) { (by[f.chain] = by[f.chain] || []).push(f); });
@@ -397,7 +409,7 @@ details.mon .facts { border: 0; border-top: 1px solid var(--line); border-radius
     var f = facts(id);
     h += '<section class="sec"><h2>사실 요약</h2>' + (f.length ? '<div class="facts">' + f.map(factRow).join("") + "</div>" : '<div class="empty"><b>이번 2시간에는 확인된 사실이 없습니다.</b><span>기사가 적었거나, 확인할 수 없는 내용뿐이었습니다.</span></div>') + "</section>";
     var m = monOnly(id);
-    if (m.length) h += '<section class="sec"><h2>이번 달 주요 사실</h2><p class="sec-sub">11월 1일 이후, 날짜 최신순. 위 최근 요약과 겹치는 건 뺐습니다.</p><div class="facts">' + m.map(factRow).join("") + "</div></section>";
+    if (m.length) h += '<section class="sec"><h2>9월 이후 주요 사실</h2><p class="sec-sub">날짜 최신순, 월별로 나눴습니다. 위 최근 요약과 겹치는 건 뺐습니다.</p><div class="facts">' + monRows(m) + "</div></section>";
     var a = aux(id).slice().sort(byTime);
     h += '<section class="sec aux-sec"><h2>보조 · 공시와 보도자료</h2>' + (a.length ? auxRows(a.slice(0, 15)) : '<p class="sec-sub">최근 공시·보도자료가 없습니다.</p>') + "</section>";
     h += '<div class="pager pager-bottom">' + (prev ? '<a href="#' + esc(prev) + '">← ' + esc(CH[prev].title) + "</a>" : "<span></span>") + (next ? '<a href="#' + esc(next) + '">' + esc(CH[next].title) + " →</a>" : "") + "</div>";

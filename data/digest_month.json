@@ -1,6 +1,6 @@
 {
- "updated": "2026-11-09T02:45:47Z",
- "keep_days": 45,
+ "updated": "2026-11-09T02:56:27Z",
+ "keep_days": 120,
  "note": "섹터·기업별 주요 사실. 기사를 Claude 가 읽고 사실만 골라 다시 쓴 요약. 개인판 전용.",
  "chains": {
   "ai-chip": [
@@ -113,6 +113,46 @@
      }
     ],
     "date": "2026-11-03"
+   },
+   {
+    "id": "88f6a21814c6",
+    "text": "TSMC 매출에서 2나노 공정 비중은 2분기 3%에서 3분기 8%로 올랐고, AI 가속기가 포함된 HPC가 매출의 68%를 차지했다.",
+    "companies": [
+     "tsmc"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "SBS",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008799885"
+     },
+     {
+      "name": "인포스탁데일리",
+      "url": "https://www.infostockdaily.co.kr/news/articleView.html?idxno=218419"
+     }
+    ],
+    "date": "2026-10-15"
+   },
+   {
+    "id": "cea81f8b58ad",
+    "text": "TSMC의 3분기 순이익은 7631억 대만달러로 68.7% 늘어 6분기 연속 최대였다. 매출은 1조4942억 대만달러로 50.9% 늘었다.",
+    "companies": [
+     "tsmc"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "머니투데이",
+      "url": "https://www.mt.co.kr/world/2026/10/15/2026101514465276965"
+     },
+     {
+      "name": "파이낸셜뉴스",
+      "url": "https://www.fnnews.com/news/202610151515090058"
+     }
+    ],
+    "date": "2026-10-15"
    }
   ],
   "hbm": [
@@ -230,6 +270,176 @@
      }
     ],
     "date": "2026-11-05"
+   },
+   {
+    "id": "77e6f0ba6f74",
+    "text": "10월 반도체 수출 가운데 메모리가 501억4000만달러(88.8%)였고, 작년 같은 달보다 360.5% 늘었다. SSD가 대부분인 컴퓨터 수출도 58억5000만달러로 496.6% 뛰었다.",
+    "companies": [
+     "sec",
+     "skh"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "파이낸셜뉴스",
+      "url": "https://www.fnnews.com/news/202611011817475807"
+     }
+    ],
+    "date": "2026-11-01"
+   },
+   {
+    "id": "9da98367d088",
+    "text": "삼성전자의 3분기 매출은 195.3조원, 영업이익은 107.4조원으로 분기 영업이익이 처음 100조원을 넘었다. 이 중 반도체(DS) 부문에서 매출 147.1조원과 영업이익 106.5조원이 나왔다.",
+    "companies": [
+     "sec"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "삼성전자 뉴스룸",
+      "url": "https://news.samsung.com/kr/%ec%82%bc%ec%84%b1%ec%a0%84%ec%9e%90-2026%eb%85%84-3%eb%b6%84%ea%b8%b0-%ec%8b%a4%ec%a0%81-%eb%b0%9c%ed%91%9c"
+     },
+     {
+      "name": "이투데이",
+      "url": "https://www.etoday.co.kr/news/view/2641362"
+     }
+    ],
+    "date": "2026-10-29"
+   },
+   {
+    "id": "ec9b007ca8e7",
+    "text": "SK하이닉스는 3분기 배당을 주당 2만원으로 정했다. 실적 배당 1만원에 키옥시아 투자 수익을 나누는 특별배당 1만원을 더했고, 올해 주주환원 규모는 약 100조원이다.",
+    "companies": [
+     "skh"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "SK하이닉스 뉴스룸",
+      "url": "https://news.skhynix.co.kr/q3-2026-business-results/"
+     }
+    ],
+    "date": "2026-10-28"
+   },
+   {
+    "id": "ea24e6c1d419",
+    "text": "SK하이닉스의 3분기 매출이 104조6155억원으로 처음 100조원을 넘었고, 영업이익은 83조3338억원이었다. 영업이익률은 80%로 6분기 연속 최대 실적이다.",
+    "companies": [
+     "skh"
+    ],
+    "status": "confirmed",
+    "outlets": 3,
+    "sources": [
+     {
+      "name": "SK하이닉스 뉴스룸",
+      "url": "https://news.skhynix.co.kr/q3-2026-business-results/"
+     },
+     {
+      "name": "대구MBC",
+      "url": "https://dgmbc.com/NewsArticle/869924"
+     },
+     {
+      "name": "ZDNet Korea",
+      "url": "https://zdnet.co.kr/view/?no=20261028080340"
+     }
+    ],
+    "date": "2026-10-28"
+   },
+   {
+    "id": "ac4aaa9a6366",
+    "text": "마이크론은 2027 회계연도 출하량의 75% 넘게 계약을 마쳤고, 내년 HBM 값을 크게 올려 일반 D램과의 이익률 차이를 줄인다고 밝혔다.",
+    "companies": [
+     "mu"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "TradingKey",
+      "url": "https://www.tradingkey.com/kr/news/transcripts/262195871-tradingkey"
+     }
+    ],
+    "date": "2026-10-01"
+   },
+   {
+    "id": "5774801ecb87",
+    "text": "마이크론의 회계 4분기(6~8월) 매출은 542억3000만달러로 작년 같은 기간보다 379% 늘었고, D램 매출이 398억달러로 73%를 차지했다. 다음 분기 매출 전망은 615억달러다.",
+    "companies": [
+     "mu"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "녹색경제신문",
+      "url": "https://www.greened.kr/news/articleView.html?idxno=351198"
+     },
+     {
+      "name": "아시아경제",
+      "url": "https://view.asiae.co.kr/article/2026100105502097221"
+     }
+    ],
+    "date": "2026-10-01"
+   },
+   {
+    "id": "9d0026f47373",
+    "text": "트렌드포스는 업체들이 서버용 D램으로 생산을 돌리면서 PC용 D램 공급이 줄 것으로 봤다. 낸드(128Gb MLC)는 30.6달러로 0.4% 오르는 데 그쳐 4분기 보합을 예상했다.",
+    "companies": [
+     "sec",
+     "skh"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "재경일보",
+      "url": "https://news.jkn.co.kr/post/1002800"
+     }
+    ],
+    "date": "2026-09-30"
+   },
+   {
+    "id": "6b6e76629122",
+    "text": "9월 PC용 D램(DDR4 8Gb) 평균 고정거래가격이 26달러로 4.0% 올라 월평균 최고치를 다시 썼다. 트렌드포스는 4분기 PC용 D램 값 상승 전망을 3~8%에서 13~18%로 올렸다.",
+    "companies": [
+     "sec",
+     "skh",
+     "mu"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "재경일보",
+      "url": "https://news.jkn.co.kr/post/1002800"
+     },
+     {
+      "name": "데일리매거진",
+      "url": "https://dailymagazine.co.kr/news/newsview.php?ncode=1065540341063945"
+     }
+    ],
+    "date": "2026-09-30"
+   },
+   {
+    "id": "e9b69cf5f7a4",
+    "text": "씨티는 HBM 비트 수요가 2027년 62%, 2028년 69% 늘고, 같은 기간 D램 공급 증가율은 19%, 22%에 그칠 것으로 내다봤다.",
+    "companies": [
+     "mu",
+     "skh",
+     "sec"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "글로벌이코노믹",
+      "url": "https://www.g-enews.com/article/Global-Biz/2026/09/202609262309033019a1f309431_1"
+     }
+    ],
+    "date": "2026-09-27"
    }
   ],
   "battery": [
@@ -324,6 +534,42 @@
     "date": "2026-11-09"
    },
    {
+    "id": "4b5b15128c61",
+    "text": "LG에너지솔루션이 약 2조원 규모, 1180MW짜리 3차 ESS 중앙계약시장 입찰에 참여하지 않았다. 값을 깎는 경쟁보다 기존 수주 물량에 집중하겠다는 설명이다.",
+    "companies": [
+     "lgensol"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "뉴스핌",
+      "url": "https://www.newspim.com/news/view/20261105001416"
+     },
+     {
+      "name": "디지털데일리",
+      "url": "https://www.ddaily.co.kr/page/view/2026110517542980003"
+     }
+    ],
+    "date": "2026-11-05"
+   },
+   {
+    "id": "1ab8447d9f92",
+    "text": "LG에너지솔루션은 지금 계획한 생산능력 기준으로 2028년까지 ESS 물량이 대부분 정해졌다고 밝혔다. 북미 ESS 생산능력은 올해 말 50GWh 이상, 내년 말 70GWh 수준으로 늘린다.",
+    "companies": [
+     "lgensol"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "글로벌이코노믹",
+      "url": "https://www.g-enews.com/article/Industry/2026/11/2026110311151580903084322ec9_1"
+     }
+    ],
+    "date": "2026-11-03"
+   },
+   {
     "id": "85f19544e31b",
     "text": "삼성SDI는 같은 분기 영업이익 4078억원으로 흑자 전환해 12분기 만에 최대를 냈고, SK온은 805억원 영업손실로 적자로 돌아섰다.",
     "companies": [
@@ -355,6 +601,48 @@
      }
     ],
     "date": "2026-11-03"
+   },
+   {
+    "id": "8d070d438133",
+    "text": "LG에너지솔루션이 국내 배터리 회사 가운데 유일하게 엔비디아의 배터리 저장장치(BESS) 파트너로 뽑혔다. 3분기에는 빅테크와 첫 BESS 직접 공급계약도 맺었다.",
+    "companies": [
+     "lgensol",
+     "nvda"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "글로벌이코노믹",
+      "url": "https://www.g-enews.com/article/Industry/2026/11/2026110311151580903084322ec9_1"
+     },
+     {
+      "name": "비즈니스플러스",
+      "url": "https://www.businessplus.kr/news/articleView.html?idxno=119382"
+     }
+    ],
+    "date": "2026-09-30"
+   },
+   {
+    "id": "5c03c90584e2",
+    "text": "기후에너지환경부가 ESS 중앙계약시장 3차 입찰(1180MW)을 공고했다. 육지 1100MW, 제주 80MW로 직전 2차 물량의 두 배가 넘는다.",
+    "companies": [
+     "lgensol",
+     "sdi"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "비즈니스플러스",
+      "url": "https://www.businessplus.kr/news/articleView.html?idxno=119382"
+     },
+     {
+      "name": "뉴스핌",
+      "url": "https://www.newspim.com/news/view/20261105001416"
+     }
+    ],
+    "date": "2026-09-22"
    }
   ],
   "money": [
@@ -449,6 +737,140 @@
      }
     ],
     "date": "2026-11-09"
+   },
+   {
+    "id": "3dddcb14b05f",
+    "text": "앤트로픽은 아마존·구글·마이크로소프트와 사용량에 관계없이 최소 2694억달러를 내는 컴퓨팅 계약을 맺었다. 상반기 매출의 약 48%가 이 3사 클라우드 마켓플레이스에서 나왔다.",
+    "companies": [
+     "anthropic",
+     "amzn",
+     "googl"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "시사저널e",
+      "url": "https://www.sisajournal-e.com/news/articleView.html?idxno=424587"
+     }
+    ],
+    "date": "2026-10-27"
+   },
+   {
+    "id": "fe323f42c414",
+    "text": "증권신고서에 따르면 앤트로픽의 상반기 매출은 162억8600만달러로 1년 새 14배가 됐고, 2분기에 처음 영업흑자(9억7400만달러)를 냈다. 순손실 807억달러 가운데 약 724억달러는 전환사채 재평가에 따른 회계상 손실이다.",
+    "companies": [
+     "anthropic"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "시사저널e",
+      "url": "https://www.sisajournal-e.com/news/articleView.html?idxno=424587"
+     }
+    ],
+    "date": "2026-10-27"
+   },
+   {
+    "id": "c278274674cb",
+    "text": "앤트로픽이 미 SEC에 나스닥 상장 증권신고서를 냈다. 종목코드는 ANT이고 골드만삭스·모건스탠리가 대표 주관사다. 로이터는 투자자들이 보는 기업가치가 2조달러에서 1조5000억달러 안팎으로 낮아졌다고 전했다.",
+    "companies": [
+     "anthropic"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "한국경제",
+      "url": "https://www.hankyung.com/article/202610276566i"
+     },
+     {
+      "name": "시사저널e",
+      "url": "https://www.sisajournal-e.com/news/articleView.html?idxno=424587"
+     }
+    ],
+    "date": "2026-10-27"
+   },
+   {
+    "id": "ee7d46f19fa5",
+    "text": "오픈AI가 300억달러 유치 막바지에 목표 몸값을 1조2500억달러로 내렸다. 처음 내건 값은 1조4000억달러였다. 투자자 수요가 기대에 못 미쳤다는 보도가 나왔다.",
+    "companies": [
+     "openai"
+    ],
+    "status": "confirmed",
+    "outlets": 3,
+    "sources": [
+     {
+      "name": "뉴데일리",
+      "url": "https://www.newdaily.co.kr/site/data/html/2026/10/23/2026102300071.html"
+     },
+     {
+      "name": "이투데이",
+      "url": "https://www.etoday.co.kr/news/view/2639361"
+     },
+     {
+      "name": "블루밍비트",
+      "url": "https://bloomingbit.io/feed/news/122771"
+     }
+    ],
+    "date": "2026-10-23"
+   },
+   {
+    "id": "f6619c8b023e",
+    "text": "블룸버그는 오픈AI가 최소 300억달러를 기업가치 1조4000억달러에 모으려 한다고 보도했다. 연환산 매출은 700억달러에 다가섰다고 전했다.",
+    "companies": [
+     "openai"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "전자신문",
+      "url": "https://www.etnews.com/20260930000012"
+     },
+     {
+      "name": "이투데이(다음)",
+      "url": "https://v.daum.net/v/20260930080706235"
+     }
+    ],
+    "date": "2026-09-30"
+   },
+   {
+    "id": "d4a142b761b1",
+    "text": "올트먼 오픈AI CEO는 AI 위험 우려를 이유로 상장 시점을 2027년 이후로 미루겠다고 밝혔다. 오픈AI는 6월 비공개로 상장예비심사를 신청한 상태였다.",
+    "companies": [
+     "openai"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "뉴스핌",
+      "url": "https://www.newspim.com/news/view/20260916000106"
+     },
+     {
+      "name": "전자신문",
+      "url": "https://www.etnews.com/20260930000012"
+     }
+    ],
+    "date": "2026-09-16"
+   },
+   {
+    "id": "53c88dd3a199",
+    "text": "FT는 오픈AI가 기업가치 1조2천억달러를 기준으로 추가 투자 유치를 초기 논의했다고 보도했다. 3월 투자 때 8천520억달러보다 40% 넘게 높은 수준이다.",
+    "companies": [
+     "openai"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "뉴스핌",
+      "url": "https://www.newspim.com/news/view/20260916000106"
+     }
+    ],
+    "date": "2026-09-16"
    }
   ],
   "semi": [
@@ -547,6 +969,66 @@
      }
     ],
     "date": "2026-11-05"
+   },
+   {
+    "id": "70758043c90f",
+    "text": "10월 수출은 1152억8000만달러로 93.7% 늘었고, 반도체가 564억4000만달러로 절반 가까이를 차지했다. 1~10월 누적 수출은 9300억달러로, 정부는 11월 중 연간 1조달러 달성을 예상했다.",
+    "companies": [
+     "sec",
+     "skh"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "뉴스핌",
+      "url": "https://www.newspim.com/news/view/20261031000112"
+     },
+     {
+      "name": "헤럴드경제",
+      "url": "https://biz.heraldcorp.com/article/10921621"
+     }
+    ],
+    "date": "2026-11-01"
+   },
+   {
+    "id": "105ca1599044",
+    "text": "한미반도체의 3분기 매출은 1810억원, 영업이익은 908억원으로 33.9% 늘었고 영업이익률은 50.2%였다. 일부 장비 매출이 4분기로 밀려 4분기 최대 매출을 예상했다.",
+    "companies": [],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "ZDNet Korea",
+      "url": "https://zdnet.co.kr/view/?no=20261030134010"
+     },
+     {
+      "name": "한국경제",
+      "url": "https://www.hankyung.com/article/202610305726i"
+     }
+    ],
+    "date": "2026-10-30"
+   },
+   {
+    "id": "e1c78225230b",
+    "text": "9월 반도체 수출이 603억달러로 262.8% 늘어 단일 품목 처음으로 600억달러를 넘었다. 전체 수출도 1209억4000만달러로 월간 최대였다.",
+    "companies": [
+     "sec",
+     "skh"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "산업통상부",
+      "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172254/view"
+     },
+     {
+      "name": "머니투데이",
+      "url": "https://www.mt.co.kr/economy/2026/10/01/2026100109004992929"
+     }
+    ],
+    "date": "2026-10-01"
    }
   ],
   "network": [
@@ -735,6 +1217,64 @@
      }
     ],
     "date": "2026-11-05"
+   },
+   {
+    "id": "eeb97747c37d",
+    "text": "두산에너빌리티 에너빌리티 부문의 3분기까지 누적 수주는 9조9990억원으로 연간 목표 13조3000억원의 75.2%다. 수주잔고는 26조5805억원으로 늘었다.",
+    "companies": [
+     "doosan"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "블로터",
+      "url": "https://www.bloter.net/news/articleView.html?idxno=677157"
+     },
+     {
+      "name": "글로벌이코노믹",
+      "url": "https://www.g-enews.com/article/Industry/2026/10/20261029171941181524debea800_1"
+     }
+    ],
+    "date": "2026-10-29"
+   },
+   {
+    "id": "491de1104efb",
+    "text": "두산에너빌리티의 3분기 영업이익은 2612억원으로 90.6% 늘었다. 원전·가스터빈 비중이 커지며 에너빌리티 부문 영업이익이 1211억원으로 약 9배가 됐다.",
+    "companies": [
+     "doosan"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "데일리안",
+      "url": "https://www.dailian.co.kr/news/view/1708295/%EB%91%90%EC%82%B0%EC%97%90%EB%84%88%EB%B9%8C%EB%A6%AC%ED%8B%B0-3%EB%B6%84%EA%B8%B0-%EC%98%81%EC%97%85%EC%9D%B5-91%EC%9B%90%EC%A0%84-2026"
+     },
+     {
+      "name": "SR타임스",
+      "url": "http://www.srtimes.kr/news/articleView.html?idxno=216251"
+     }
+    ],
+    "date": "2026-10-29"
+   },
+   {
+    "id": "290e7c1441e0",
+    "text": "미국 정부는 한국의 대미투자에 대형 원전 8기 건설이 들어간다며 오하이오·테네시 등 후보지까지 발표했다. 한국은 원전 8기 사업을 추후 협의 과제로 두고 있다.",
+    "companies": [],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "헤럴드경제",
+      "url": "https://biz.heraldcorp.com/article/10889653"
+     },
+     {
+      "name": "경향신문",
+      "url": "https://www.khan.co.kr/article/202609300657001"
+     }
+    ],
+    "date": "2026-10-01"
    }
   ],
   "refining": [
@@ -826,6 +1366,28 @@
      }
     ],
     "date": "2026-11-02"
+   },
+   {
+    "id": "c3f5e8931dcc",
+    "text": "트럼프 대통령이 백악관에서 한국의 2000억달러 대미투자 계획을 발표하며, 이 가운데 540억달러가 알래스카 LNG 가스관 건설에 쓰인다고 밝혔다. 한국 정부는 알래스카 사업 투자를 아직 확정하지 않았다는 입장이다.",
+    "companies": [],
+    "status": "confirmed",
+    "outlets": 3,
+    "sources": [
+     {
+      "name": "전자신문",
+      "url": "https://etnews.com/20261105000001"
+     },
+     {
+      "name": "데일리25",
+      "url": "https://daily25news.com/news/articleView.html?idxno=8528"
+     },
+     {
+      "name": "경향신문",
+      "url": "https://www.khan.co.kr/article/202609300657001"
+     }
+    ],
+    "date": "2026-10-01"
    }
   ],
   "ship": [
@@ -930,6 +1492,105 @@
      }
     ],
     "date": "2026-11-02"
+   },
+   {
+    "id": "dcb73cd7fcd2",
+    "text": "올해 수주는 HD한국조선해양 182척 201억9000만달러, 삼성중공업 124억달러, 한화오션 81억1000만달러다.",
+    "companies": [
+     "ksoe",
+     "shi",
+     "hanwhaocean"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "글로벌이코노믹",
+      "url": "https://www.g-enews.com/article/Industry/2026/10/20261030172247175724debea800_1"
+     }
+    ],
+    "date": "2026-10-30"
+   },
+   {
+    "id": "01d5be6f87dc",
+    "text": "조선 3사의 1~3분기 누적 영업이익은 7조477억원으로, 지난해 1년치 5조9343억원을 이미 넘었다.",
+    "companies": [
+     "ksoe",
+     "hanwhaocean",
+     "shi"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "글로벌이코노믹",
+      "url": "https://www.g-enews.com/article/Industry/2026/10/20261030172247175724debea800_1"
+     },
+     {
+      "name": "디지털데일리",
+      "url": "https://www.ddaily.co.kr/page/view/2026110111183639643"
+     }
+    ],
+    "date": "2026-10-30"
+   },
+   {
+    "id": "3676927ec454",
+    "text": "HD한국조선해양은 실적 설명회에서 중국 조선소가 올해 LNG선을 약 32척 수주했다고 밝혔다. 후둥중화와 장난조선이 한국과 직접 경쟁하는 수준이라고 봤다.",
+    "companies": [
+     "ksoe"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "디지털데일리",
+      "url": "https://www.ddaily.co.kr/page/view/2026110111183639643"
+     }
+    ],
+    "date": "2026-10-29"
+   },
+   {
+    "id": "361400a6cf02",
+    "text": "조선 3사의 3분기 영업이익은 합쳐서 2조2713억원으로 43.6% 늘었다. HD한국조선해양 1조4472억원, 한화오션 4857억원, 삼성중공업 3384억원이다.",
+    "companies": [
+     "ksoe",
+     "hanwhaocean",
+     "shi"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "아이뉴스24",
+      "url": "https://m.inews24.com/v/2020471"
+     },
+     {
+      "name": "뉴스인사이드",
+      "url": "https://www.newsinside.kr/news/articleView.html?idxno=5036151"
+     }
+    ],
+    "date": "2026-10-29"
+   },
+   {
+    "id": "4423fe6fa2ff",
+    "text": "HD한국조선해양이 HMM에서 1만3000TEU급 LNG 이중연료 컨테이너선 8척을 1조9196억원에 따냈다. 울산에서 2척, 영암에서 6척을 지어 2029년까지 넘긴다.",
+    "companies": [
+     "ksoe",
+     "hhi"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "ZDNet Korea",
+      "url": "https://zdnet.co.kr/view/?no=20261020111013"
+     },
+     {
+      "name": "뉴데일리",
+      "url": "https://biz.newdaily.co.kr/site/data/html/2026/10/20/2026102000299.html"
+     }
+    ],
+    "date": "2026-10-20"
    }
   ],
   "steel": [
@@ -972,6 +1633,46 @@
      }
     ],
     "date": "2026-11-09"
+   },
+   {
+    "id": "28e6df1483d1",
+    "text": "현대제철의 3분기 영업이익은 871억원으로 전 분기보다 51% 늘었다. 판매가격을 올리고 자동차강판 같은 고부가 제품 비중을 키운 덕이다.",
+    "companies": [
+     "hsteel"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "네이트(철강 빅2)",
+      "url": "https://m.news.nate.com/view/20261102n27300"
+     }
+    ],
+    "date": "2026-11-02"
+   },
+   {
+    "id": "e19e0f207d6a",
+    "text": "포스코홀딩스의 3분기 영업이익은 9450억원으로 47.9% 늘어 시장 전망을 15.6% 웃돌았다. 포스코 본체 영업이익은 4550억원으로 4개 분기 만에 4000억원대를 되찾았다.",
+    "companies": [
+     "posco"
+    ],
+    "status": "confirmed",
+    "outlets": 3,
+    "sources": [
+     {
+      "name": "네이트(서울경제)",
+      "url": "https://m.news.nate.com/view/20261102n27207"
+     },
+     {
+      "name": "인사이트",
+      "url": "https://www.insight.co.kr/news/580281"
+     },
+     {
+      "name": "네이트(철강 빅2)",
+      "url": "https://m.news.nate.com/view/20261102n27300"
+     }
+    ],
+    "date": "2026-11-02"
    },
    {
     "id": "e353cc605a2f",
@@ -1050,6 +1751,66 @@
      }
     ],
     "date": "2026-11-07"
+   },
+   {
+    "id": "ffee97d8ae59",
+    "text": "현대로템의 3분기 영업이익은 2471억원으로 11.1% 줄었다. 폴란드 K2 1차 물량 납품이 끝나 기저효과가 생겼고, 전체 수주잔고는 29조1420억원이다.",
+    "companies": [
+     "rotem"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "디지털데일리",
+      "url": "https://www.ddaily.co.kr/page/view/2026110711405301779"
+     },
+     {
+      "name": "스트레이트뉴스",
+      "url": "https://www.straightnews.co.kr/news/articleView.html?idxno=314303"
+     }
+    ],
+    "date": "2026-10-29"
+   },
+   {
+    "id": "2599fe3b0407",
+    "text": "한화시스템은 다기능레이다 등 방산 매출이 늘어 3분기 매출 8316억원, 영업이익 991억원을 냈다. 각각 30%, 60% 늘었다.",
+    "companies": [
+     "hanwha"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "ZDNet Korea",
+      "url": "https://zdnet.co.kr/view/?no=20261029153331"
+     },
+     {
+      "name": "데일리매거진",
+      "url": "https://dailymagazine.co.kr/news/newsview.php?ncode=1065579775605756"
+     }
+    ],
+    "date": "2026-10-29"
+   },
+   {
+    "id": "eac94f315bfa",
+    "text": "한화에어로스페이스의 3분기 영업이익은 4520억원으로 46% 줄었다. 폴란드 K9·천무 인도가 4분기로 몰리며 지상방산 영업이익이 217억원으로 떨어졌고, 대전사업장 사고 비용 약 300억원도 반영됐다.",
+    "companies": [
+     "hanwhaaero"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "ZDNet Korea",
+      "url": "https://zdnet.co.kr/view/?no=20261029153450"
+     },
+     {
+      "name": "아시아경제",
+      "url": "https://view.asiae.co.kr/article/2026102916295606069"
+     }
+    ],
+    "date": "2026-10-29"
    }
   ],
   "aero": [
@@ -1174,6 +1935,40 @@
     "date": "2026-11-09"
    },
    {
+    "id": "a92e2ffc8f74",
+    "text": "경총에 따르면 9월 말까지 노사분규는 88건으로 줄었지만 근로손실일수는 48만9190일로 45.2% 늘었다. 현대차·HD현대중공업·한화오션 등에서 파업이 반복된 영향이다.",
+    "companies": [
+     "hmc",
+     "hhi",
+     "hanwhaocean"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "데일리안",
+      "url": "https://www.dailian.co.kr/news/view/1712175/%EB%85%B8%EC%A1%B0-%ED%8C%8C%EC%97%85-%EC%A4%84%EC%97%88%EB%8A%94%EB%8D%B0-%EC%86%90%EC%8B%A4-%EB%8A%98%EC%97%88%EB%8B%A4%EA%B2%BD%EC%B4%9D-2026"
+     }
+    ],
+    "date": "2026-11-08"
+   },
+   {
+    "id": "03d3646b8e2b",
+    "text": "경총은 올해 현대차 파업으로 약 5만5200대, 매출 최소 2조3000억원의 생산 차질이 났다고 추산했다. 현대차는 8월 10년 만의 전면파업을 거쳐 그달 말 임금교섭을 마쳤다.",
+    "companies": [
+     "hmc"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "데일리안",
+      "url": "https://www.dailian.co.kr/news/view/1712175/%EB%85%B8%EC%A1%B0-%ED%8C%8C%EC%97%85-%EC%A4%84%EC%97%88%EB%8A%94%EB%8D%B0-%EC%86%90%EC%8B%A4-%EB%8A%98%EC%97%88%EB%8B%A4%EA%B2%BD%EC%B4%9D-2026"
+     }
+    ],
+    "date": "2026-11-08"
+   },
+   {
     "id": "08182cd20a05",
     "text": "미래에셋·하나·NH투자증권이 전기차 손익 부담을 이유로 기아 목표주가를 각각 18만원, 16만원, 15만원으로 낮췄다.",
     "companies": [
@@ -1226,6 +2021,90 @@
      }
     ],
     "date": "2026-11-02"
+   },
+   {
+    "id": "79c2fbf69239",
+    "text": "기아의 3분기 전동화차 판매는 30만대로 47.0% 늘어 전체의 36.2%가 됐다. 글로벌 점유율은 4.0%로 역대 최고였다.",
+    "companies": [
+     "kia"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "스타뉴스",
+      "url": "https://www.starnewskorea.com/business-life/2026/10/30/2026103017132630864"
+     }
+    ],
+    "date": "2026-10-30"
+   },
+   {
+    "id": "db57e6febc76",
+    "text": "기아는 미국 자동차 관세가 25%에서 15%로 내려가 약 5300억원의 기저효과를 봤다. 반면 전기차 인센티브와 가격 인하로 약 7270억원, 원자재 값 상승으로 약 3680억원의 부담이 생겼다.",
+    "companies": [
+     "kia"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "아시아경제",
+      "url": "https://view.asiae.co.kr/article/2026103014101377367"
+     }
+    ],
+    "date": "2026-10-30"
+   },
+   {
+    "id": "0d9ae2855d39",
+    "text": "기아의 3분기 매출은 31조5974억원으로 3분기 기준 최대였고 영업이익은 1조8183억원으로 24.3% 늘었다. 다만 시장 전망치 2조3313억원보다는 22% 낮았다.",
+    "companies": [
+     "kia"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "글로벌이코노믹",
+      "url": "https://www.g-enews.com/article/Industry/2026/10/202610301412162973112616b072_1"
+     }
+    ],
+    "date": "2026-10-30"
+   },
+   {
+    "id": "d2657e376447",
+    "text": "현대차는 올해 도매 판매 목표를 415만8300대에서 400만대로, 영업이익률 목표를 6.3~7.3%에서 5.5~6.5%로 내렸다. 자동차 투자 계획도 17조8000억원에서 16조원으로 줄였다.",
+    "companies": [
+     "hmc"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "서울경제TV",
+      "url": "https://www.sentv.co.kr/article/view/sentv202610290150"
+     }
+    ],
+    "date": "2026-10-29"
+   },
+   {
+    "id": "303e59bf93ff",
+    "text": "현대차의 3분기 매출은 45조1102억원으로 3.4% 줄었지만 영업이익은 2조6772억원으로 5.5% 늘었다. 파업 등 생산 차질로 판매는 11.3% 감소했다.",
+    "companies": [
+     "hmc"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "서울경제TV",
+      "url": "https://www.sentv.co.kr/article/view/sentv202610290150"
+     },
+     {
+      "name": "한국경제",
+      "url": "https://www.hankyung.com/article/202610293284Y"
+     }
+    ],
+    "date": "2026-10-29"
    }
   ],
   "robot": [
@@ -1246,6 +2125,54 @@
      }
     ],
     "date": "2026-11-09"
+   },
+   {
+    "id": "669454dfa8d5",
+    "text": "현대모비스가 곧 아틀라스용 액추에이터 시제품 생산에 들어간다. 현대차그룹은 2028년부터 조지아 메타플랜트에 아틀라스를 넣어 부품 분류 작업부터 맡긴다.",
+    "companies": [
+     "hmc"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "인사이트",
+      "url": "https://www.insight.co.kr/news/579921"
+     }
+    ],
+    "date": "2026-10-30"
+   },
+   {
+    "id": "4f8fdb857cdc",
+    "text": "보스턴다이나믹스는 아틀라스 한 대를 만드는 데 지금 약 하루가 걸리며, 내년에는 1시간으로 줄이겠다고 밝혔다. 본사 파일럿 라인은 연 최대 1000대 규모다.",
+    "companies": [
+     "hmc"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "인사이트",
+      "url": "https://www.insight.co.kr/news/577998"
+     }
+    ],
+    "date": "2026-10-16"
+   },
+   {
+    "id": "73f673b4e240",
+    "text": "보스턴다이나믹스가 아마존 로보틱스 출신 공급망 전문가를 아틀라스 글로벌 공급망 총괄로 데려왔다. 현대차그룹은 2028년까지 미국에 연 3만대 로봇 생산 능력을 갖출 계획이다.",
+    "companies": [
+     "hmc"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "파이낸셜뉴스",
+      "url": "https://www.fnnews.com/news/202610021945505031"
+     }
+    ],
+    "date": "2026-10-02"
    }
   ],
   "devices": [
@@ -1289,6 +2216,24 @@
      }
     ],
     "date": "2026-11-08"
+   },
+   {
+    "id": "0ae3e143682e",
+    "text": "LG전자의 3분기 매출은 23조8241억원, 영업이익은 7819억원으로 13.5% 늘었다. 전장은 3분기 기준 최대, TV는 흑자 전환했지만 생활가전 영업이익은 29.2% 줄었다.",
+    "companies": [],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "ZDNet Korea",
+      "url": "https://zdnet.co.kr/view/?no=20261028145637"
+     },
+     {
+      "name": "LG전자 뉴스룸",
+      "url": "https://www.lge.co.kr/story/newsroom/236225"
+     }
+    ],
+    "date": "2026-10-28"
    }
   ],
   "internet": [
@@ -1352,6 +2297,38 @@
      }
     ],
     "date": "2026-11-02"
+   },
+   {
+    "id": "e39b34e5d93c",
+    "text": "두나무 편입 거래를 끝내려면 공정위 기업결합 승인 외에 네이버파이낸셜 대주주 변경 승인, 두나무 대주주 변경 신고 수리 등이 필요하다.",
+    "companies": [
+     "naver"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "헤럴드경제",
+      "url": "https://biz.heraldcorp.com/article/10800376"
+     }
+    ],
+    "date": "2026-10-07"
+   },
+   {
+    "id": "09a8f652aaed",
+    "text": "네이버파이낸셜과 두나무의 주식교환 일정이 세 번째로 미뤄졌다. 새 일정은 주총 2027년 2월 26일, 주식교환 2027년 3월 31일이다.",
+    "companies": [
+     "naver"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "뉴스핌",
+      "url": "https://www.newspim.com/news/view/20261007001242"
+     }
+    ],
+    "date": "2026-10-07"
    }
   ],
   "content": [
@@ -1544,6 +2521,23 @@
   ],
   "finance": [
    {
+    "id": "31714b5cbcef",
+    "text": "외국인이 이달 2~6일 코스피 주식을 10조4427억원어치 순매도했다. 그사이 지수는 5059.69까지 11.7% 밀렸다.",
+    "companies": [
+     "sec",
+     "skh"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "서울신문",
+      "url": "https://seoul.co.kr/news/economy/securities/2026/11/09/20261109029002"
+     }
+    ],
+    "date": "2026-11-09"
+   },
+   {
     "id": "6e008a3b4e61",
     "text": "키움증권이 증시 부진으로 이익이 줄 수 있다며 한국금융지주 목표주가를 내렸다.",
     "companies": [
@@ -1590,6 +2584,159 @@
      }
     ],
     "date": "2026-11-06"
+   },
+   {
+    "id": "b0766dc4405b",
+    "text": "미 연준이 기준금리를 3.75~4.00%로 동결했다. 9월에 0.25%p 올린 뒤 쉬어 간 것이며, 위원 2명은 0.25%p 추가 인상을 주장하며 반대했다. 다음 회의는 12월 8~9일이다.",
+    "companies": [],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "파이낸셜뉴스",
+      "url": "https://www.fnnews.com/news/202610290325510172"
+     },
+     {
+      "name": "TILNOTE",
+      "url": "https://tilnote.io/en/pages/6aebdfddb57c090704ccebb6"
+     }
+    ],
+    "date": "2026-10-29"
+   },
+   {
+    "id": "2280d643aa2d",
+    "text": "우리금융은 2분기에 이어 3분기에도 순이익 1조원을 넘겨 그룹 출범 뒤 처음 두 분기 연속 1조원을 기록했다. 누적으로는 지난해 보험사 인수 일회성 이익 탓에 4.9% 줄었다.",
+    "companies": [
+     "woori"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "메트로서울",
+      "url": "https://www.metroseoul.co.kr/article/20261101500003"
+     }
+    ],
+    "date": "2026-10-29"
+   },
+   {
+    "id": "56782df9f6b9",
+    "text": "3분기만 보면 KB금융(1조9075억원)과 신한금융(1조5846억원)의 순이익이 전 분기보다 줄었다. 조달비용이 올라 은행 순이자마진이 일제히 낮아졌고 증시 거래대금 감소로 수수료이익도 줄었다.",
+    "companies": [
+     "kbfg",
+     "shinhan"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "우먼타임스",
+      "url": "https://www.womentimes.co.kr/news/articleView.html?idxno=107436"
+     }
+    ],
+    "date": "2026-10-29"
+   },
+   {
+    "id": "0f88106cb0cf",
+    "text": "4대 금융지주의 3분기까지 누적 순이익은 17조1019억원으로 8.2% 늘어 역대 최대였다. KB금융 5조7921억원, 신한 5조274억원, 하나 3조6243억원, 우리 2조6581억원이다.",
+    "companies": [
+     "kbfg",
+     "shinhan",
+     "hana",
+     "woori"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "글로벌이코노믹",
+      "url": "https://www.g-enews.com/article/Finance/2026/10/202610291711582184bb91c46fcd_1"
+     },
+     {
+      "name": "메트로서울",
+      "url": "https://www.metroseoul.co.kr/article/20261101500003"
+     }
+    ],
+    "date": "2026-10-29"
+   },
+   {
+    "id": "addabbd7bbcc",
+    "text": "한국은행이 기준금리를 연 3.00%로 만장일치 동결했다. 7월과 8월 잇따라 올린 뒤 쉬어 간 것으로, 결정문에는 추가 인상의 시기와 속도를 정하겠다는 문구가 남았다.",
+    "companies": [],
+    "status": "confirmed",
+    "outlets": 3,
+    "sources": [
+     {
+      "name": "한국금융신문",
+      "url": "https://www.fntimes.com/html/view.php?ud=202610220949143753179ad43907_18"
+     },
+     {
+      "name": "한국은행",
+      "url": "https://www.bok.or.kr/portal/main/main.do"
+     },
+     {
+      "name": "마켓로그",
+      "url": "https://marketlog.co.kr/rate-decision-calendar-2026/"
+     }
+    ],
+    "date": "2026-10-22"
+   },
+   {
+    "id": "2b3765427cfb",
+    "text": "미국 9월 소비자물가가 예상보다 높게 나오자 코스피가 하루 7.57% 급락해 5554.22로 마감했다.",
+    "companies": [],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "Investing.com",
+      "url": "https://kr.investing.com/indices/kospi-historical-data"
+     },
+     {
+      "name": "나무위키",
+      "url": "https://namu.wiki/w/%EC%BD%94%EC%8A%A4%ED%94%BC/%EC%97%AD%EC%82%AC/2026%EB%85%84"
+     }
+    ],
+    "date": "2026-10-15"
+   },
+   {
+    "id": "2270225ccecb",
+    "text": "외국인이 하루 2조194억원을 팔면서 코스피가 3.65% 내린 6384.24로 두 달여 만에 6400선 아래로 내려갔다. 증권가는 반도체 실적보다 외국인 수급이 더 큰 부담이라고 짚었다.",
+    "companies": [
+     "sec",
+     "skh"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "파이낸셜뉴스",
+      "url": "https://www.fnnews.com/news/202610121518291365"
+     }
+    ],
+    "date": "2026-10-12"
+   },
+   {
+    "id": "787eafac3a09",
+    "text": "미 연준이 2년여 만에 기준금리를 0.25%p 올려 3.75~4.00%로 만들었다. 당시 위원 전원이 인상에 찬성했다.",
+    "companies": [],
+    "status": "confirmed",
+    "outlets": 3,
+    "sources": [
+     {
+      "name": "파이낸셜뉴스",
+      "url": "https://www.fnnews.com/news/202610290325510172"
+     },
+     {
+      "name": "TILNOTE",
+      "url": "https://tilnote.io/en/pages/6aebdfddb57c090704ccebb6"
+     },
+     {
+      "name": "블루밍비트",
+      "url": "https://bloomingbit.io/feed/news/123095"
+     }
+    ],
+    "date": "2026-09-17"
    }
   ],
   "pharma": [
@@ -1698,6 +2845,46 @@
      }
     ],
     "date": "2026-11-05"
+   },
+   {
+    "id": "2b69b9f91431",
+    "text": "셀트리온의 3분기 매출은 1조5755억원, 영업이익은 5253억원으로 분기 최대였다. 신규 바이오시밀러 매출이 9058억원으로 바이오 제품 매출의 67%를 차지했다.",
+    "companies": [
+     "celltrion"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "헤럴드경제",
+      "url": "https://biz.heraldcorp.com/article/10915646"
+     },
+     {
+      "name": "ZDNet Korea",
+      "url": "https://zdnet.co.kr/view/?no=20261102112238"
+     }
+    ],
+    "date": "2026-10-27"
+   },
+   {
+    "id": "a0962af90331",
+    "text": "삼성바이오로직스의 3분기 매출은 1조4903억원으로 19% 늘었고 영업이익은 6401억원이었다. 5공장 가동 확대와 3월 인수한 미국 록빌 공장 매출이 반영됐다.",
+    "companies": [
+     "sbl"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "ZDNet Korea",
+      "url": "https://zdnet.co.kr/view/?no=20261102112238"
+     },
+     {
+      "name": "인더뉴스",
+      "url": "https://www.inthenews.co.kr/news/article.html?no=93550"
+     }
+    ],
+    "date": "2026-10-21"
    }
   ],
   "software": [
@@ -1724,6 +2911,42 @@
      }
     ],
     "date": "2026-11-09"
+   },
+   {
+    "id": "65c1879aec61",
+    "text": "LG CNS의 3분기 영업이익은 1382억원으로 15% 늘었다. 삼송 AI 데이터센터 등 AI·클라우드 매출이 9615억원으로 9.3%, 금융 차세대 시스템이 이끈 디지털 비즈니스 매출이 21.3% 늘었다.",
+    "companies": [],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "아시아경제",
+      "url": "https://view.asiae.co.kr/article/2026103009173001200"
+     },
+     {
+      "name": "딜사이트",
+      "url": "https://dealsite.co.kr/articles/171998"
+     }
+    ],
+    "date": "2026-10-30"
+   },
+   {
+    "id": "d72955d2b8b2",
+    "text": "삼성SDS의 3분기 매출은 3조7725억원, 영업이익은 2410억원이었다. 클라우드 매출이 7961억원으로 18% 늘었고, 2031년까지 AI 인프라 800MW로 연 1조원 넘는 매출을 낸다는 목표를 세웠다.",
+    "companies": [],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "디지털데일리",
+      "url": "https://www.ddaily.co.kr/page/view/2026110209120745206"
+     },
+     {
+      "name": "서울경제TV",
+      "url": "https://www.sentv.co.kr/article/view/sentv202610300201"
+     }
+    ],
+    "date": "2026-10-29"
    }
   ],
   "renew": [
@@ -1764,9 +2987,41 @@
      }
     ],
     "date": "2026-11-08"
+   },
+   {
+    "id": "5fe6987de674",
+    "text": "한화솔루션은 3분기 영업이익 905억원으로 흑자 전환했다. 미국 솔라허브 가동으로 신재생 부문이 1051억원을 벌었지만 케미칼 부문은 447억원 적자였다.",
+    "companies": [],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "마이데일리",
+      "url": "https://www.mydaily.co.kr/page/view/2026102916302893351"
+     },
+     {
+      "name": "EBN",
+      "url": "https://www.ebn.co.kr/news/articleView.html?idxno=1729728"
+     }
+    ],
+    "date": "2026-10-29"
    }
   ],
   "minerals": [
+   {
+    "id": "081d04faa4d5",
+    "text": "미국은 중국이 일본에 이트륨 수출을 제한하는 것도 문제 삼고 있다. 이트륨은 항공기 엔진과 미사일에 쓰이는 희토류로, 일본 기업이 이를 써서 만든 부품을 미국에 공급해 왔다.",
+    "companies": [],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "국민일보",
+      "url": "https://www.kmib.co.kr/article/20261108501181"
+     }
+    ],
+    "date": "2026-11-08"
+   },
    {
     "id": "1eaa815ec454",
     "text": "MBK가 고려아연 주식을 94만원에 샀는데 영풍 지분 콜옵션 가격은 77만원이라, 평균 매입단가를 낮출 수 있다는 분석이 나온다.",
@@ -1791,6 +3046,24 @@
      }
     ],
     "date": "2026-11-08"
+   },
+   {
+    "id": "04f19fa605f8",
+    "text": "미·중은 9월 워싱턴 정상회담에서 무역 휴전 시한을 2027년 1월 10일까지 다시 늘렸다. 휴전 동안 중국은 희토류 수출통제를 미루고 미국산 대두 구매를 재개하기로 했다.",
+    "companies": [],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "미주한국일보(연합뉴스)",
+      "url": "https://www.koreatimes.com/article/11630678"
+     },
+     {
+      "name": "뉴스핌",
+      "url": "https://www.newspim.com/news/view/20261107000013"
+     }
+    ],
+    "date": "2026-11-07"
    },
    {
     "id": "d16422d38cc4",
@@ -1918,6 +3191,38 @@
      }
     ],
     "date": "2026-11-09"
+   },
+   {
+    "id": "a2f2f899a1b6",
+    "text": "현대건설의 3분기 매출은 6조2406억원으로 20.3% 줄었지만 영업이익은 2217억원으로 114.2% 늘었다. 1~3분기 신규 수주는 28조8746억원으로 연간 목표의 86.5%이고 미국 전기로 제철소(5조4000억원)가 포함됐다.",
+    "companies": [],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "브릿지경제",
+      "url": "https://www.viva100.com/article/20261101500526"
+     }
+    ],
+    "date": "2026-11-01"
+   },
+   {
+    "id": "ff762de439c6",
+    "text": "삼성물산 건설부문의 3분기 영업이익은 2770억원으로 149.5% 늘었다. 평택 P5 같은 반도체 공장 공사가 본격화했고, 올해 수주 목표는 30조1000억원으로 높였다(기존 23조5000억원).",
+    "companies": [],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "머니투데이",
+      "url": "https://www.mt.co.kr/estate/2026/10/28/2026102816051913762"
+     },
+     {
+      "name": "파이낸셜뉴스",
+      "url": "https://www.fnnews.com/news/202610281617180222"
+     }
+    ],
+    "date": "2026-10-28"
    }
   ],
   "display": [
@@ -1953,6 +3258,22 @@
      }
     ],
     "date": "2026-11-08"
+   },
+   {
+    "id": "925d663d6d16",
+    "text": "삼성디스플레이는 3분기 매출 8조원, 영업이익 1.1조원을 냈다. 중소형은 고객사 신제품 공급이 늘었고 대형은 원가를 줄였다.",
+    "companies": [
+     "sec"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "삼성전자 뉴스룸",
+      "url": "https://news.samsung.com/kr/%ec%82%bc%ec%84%b1%ec%a0%84%ec%9e%90-2026%eb%85%84-3%eb%b6%84%ea%b8%b0-%ec%8b%a4%ec%a0%81-%eb%b0%9c%ed%91%9c"
+     }
+    ],
+    "date": "2026-10-29"
    }
   ],
   "retail": [
@@ -2063,6 +3384,38 @@
      }
     ],
     "date": "2026-11-09"
+   },
+   {
+    "id": "5ab752e9fffe",
+    "text": "한국투자증권은 9~10월 중국 보따리상(따이공) 수요가 11월 광군제를 앞두고도 회복되지 않았다고 봤다. 방한객은 늘었지만 개별 관광객 수요도 상반기 수준에 머문 것으로 추정했다.",
+    "companies": [],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "컨슈머치",
+      "url": "https://www.consumuch.com/news/articleView.html?idxno=79423"
+     }
+    ],
+    "date": "2026-10-29"
+   },
+   {
+    "id": "e5883fba6383",
+    "text": "호텔신라의 3분기 영업이익은 552억원으로 1년 전보다 약 4.8배가 됐다. 인천공항 DF1 구역을 접은 면세 부문이 273억원 흑자로 돌아섰고, 호텔·레저 이익(279억원)이 면세를 앞질렀다.",
+    "companies": [],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "파이낸셜투데이",
+      "url": "https://www.ftoday.co.kr/news/articleView.html?idxno=368355"
+     },
+     {
+      "name": "컨슈머치",
+      "url": "https://www.consumuch.com/news/articleView.html?idxno=79423"
+     }
+    ],
+    "date": "2026-10-28"
    }
   ],
   "medtech": [
@@ -2151,6 +3504,136 @@
      }
     ],
     "date": "2026-11-04"
+   },
+   {
+    "id": "5af333b222fc",
+    "text": "변압기와 전력케이블이 들어간 전기기기 10월 수출이 19억9000만달러로 74% 늘어 월간 최대를 기록했다.",
+    "companies": [
+     "hde",
+     "hyosung",
+     "lselec"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "파이낸셜뉴스",
+      "url": "https://www.fnnews.com/news/202611011817475807"
+     }
+    ],
+    "date": "2026-11-01"
+   },
+   {
+    "id": "8e094b633893",
+    "text": "삼성증권에 따르면 두산에너빌리티는 3분기에 가스터빈 1기와 스팀터빈 5기를 따냈고, 올해 누적 가스터빈 수주는 13기다.",
+    "companies": [
+     "doosan"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "이투데이",
+      "url": "https://www.etoday.co.kr/news/view/2642048"
+     }
+    ],
+    "date": "2026-10-30"
+   },
+   {
+    "id": "6f5b23d7ca7b",
+    "text": "LG전자는 3분기에만 2조4000억원 규모의 AI 데이터센터 냉각 설비 공급 계약을 따내 누적 수주 3조원을 넘겼다. 미국 생산능력에 2200억원을 더 투자한다.",
+    "companies": [],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "ZDNet Korea",
+      "url": "https://zdnet.co.kr/view/?no=20261028145637"
+     }
+    ],
+    "date": "2026-10-28"
+   }
+  ],
+  "chem": [
+   {
+    "id": "766af37865a6",
+    "text": "롯데케미칼은 3분기 영업손실 2814억원을 냈다. 비싸게 산 원료가 투입되는 사이 제품값이 떨어지는 역래깅이 겹쳤다.",
+    "companies": [],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "엠투데이",
+      "url": "https://www.autodaily.co.kr/news/articleView.html?idxno=601897"
+     }
+    ],
+    "date": "2026-11-06"
+   },
+   {
+    "id": "94f418924ea3",
+    "text": "LG화학의 3분기 영업이익은 5612억원으로 17.4% 줄었고, 석유화학 부문은 1756억원 적자로 돌아섰다. 회사는 연내 사업 재편안 제출을 목표로 GS칼텍스와 구조조정을 논의 중이다.",
+    "companies": [],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "머니투데이",
+      "url": "https://www.mt.co.kr/amp/industry/2026/11/05/2026110515224815737"
+     }
+    ],
+    "date": "2026-11-05"
+   },
+   {
+    "id": "49e25ebef0c7",
+    "text": "정부가 롯데케미칼 대산공장과 HD현대케미칼을 합치는 '대산 1호 프로젝트'를 승인하고 2조1000억원 지원을 정했다. 3분기 에틸렌 스프레드는 톤당 201.9달러로 손익분기선 아래였다.",
+    "companies": [],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "아시아타임즈",
+      "url": "https://www.asiatime.co.kr/article/20261028500288"
+     },
+     {
+      "name": "한국아이닷컴",
+      "url": "https://www.hankooki.com/news/articleView.html?idxno=346679"
+     }
+    ],
+    "date": "2026-10-28"
+   }
+  ],
+  "food": [
+   {
+    "id": "a63211ab23dc",
+    "text": "삼양식품은 올해 3분기까지 한국 라면 수출액의 66%를 차지했다. 영업이익률 24.8%로 7개 분기 연속 20%대를 지켰다.",
+    "companies": [],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "MTN",
+      "url": "https://news.mtn.co.kr/article/2026110616211092178"
+     }
+    ],
+    "date": "2026-11-06"
+   },
+   {
+    "id": "99a8eb6861a2",
+    "text": "삼양식품의 3분기 매출은 7918억원, 영업이익은 1962억원으로 분기 최대였다. 해외 매출이 6608억원으로 83.5%를 차지했고, 유럽 매출은 869억원으로 65.5% 늘었다.",
+    "companies": [],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "한국경제",
+      "url": "https://www.hankyung.com/article/202611061420i"
+     },
+     {
+      "name": "MTN",
+      "url": "https://news.mtn.co.kr/article/2026110616211092178"
+     }
+    ],
+    "date": "2026-11-06"
    }
   ]
  }

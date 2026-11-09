@@ -121,10 +121,10 @@ class Month(unittest.TestCase):
     def test_made_up_number_still_caught(self):
         self.assertEqual(self.mfact(text="SK하이닉스의 3분기 영업이익이 15조원을 넘었다.")[0], [])
 
-    def test_publish_month_keeps_45_days(self):
+    def test_publish_month_keeps_120_days(self):
         now = dt.datetime(2026, 11, 9, tzinfo=dt.timezone.utc)
         ok, _ = self.mfact()
-        prev = {"chains": {"hbm": [{"id": "old", "text": "x", "date": "2026-09-01"},
+        prev = {"chains": {"hbm": [{"id": "old", "text": "x", "date": "2026-07-01"},
                                    {"id": "keep", "text": "y", "date": "2026-10-20"}]}}
         out = D.publish_month(ok, prev, now)
         ids = [f["id"] for f in out["chains"]["hbm"]]

@@ -43,8 +43,8 @@ DRAFT = os.path.join(WORK, "digest_draft.json")
 OUT = os.path.join(ROOT, "data", "digest.json")
 MONTH_DRAFT = os.path.join(WORK, "month_draft.json")
 MONTH_OUT = os.path.join(ROOT, "data", "digest_month.json")
-MONTH_KEEP_DAYS = 45
-MONTH_MAX_PER_CHAIN = 12
+MONTH_KEEP_DAYS = 120
+MONTH_MAX_PER_CHAIN = 40
 
 KEEP_HOURS = 48          # 화면에 남겨 두는 기간
 MAX_PER_CHAIN = 8        # 산업별 최대 사실 수

@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>공급망 팩트 요약 (개인판 2)</title>
+<meta name="theme-color" content="#F3F5F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1311" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="공급망 뉴스">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A6A56'/%3E%3Cpath d='M16 20h32M16 32h22M16 44h28' stroke='white' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230A6A56'/%3E%3Cpath d='M16 20h32M16 32h22M16 44h28' stroke='white' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<style>
+/* 공급망 지도와 같은 공정 흐름도(PFD) 시트 감각. 한국 종목은 초록 바탕, 해외 종목은 흰 바탕. */
+:root {
+  --bg: #F3F5F1;
+  --surface: #FFFFFF;
+  --surface-2: #E8ECE6;
+  --ink: #141A18;
+  --muted: #55605A;
+  --line: #CDD4CC;
+  --accent: #0A6A56;
+  --accent-soft: #DCEDE5;
+  --accent-line: #8CC7B5;
+  --on-accent: #FFFFFF;
+  --cross-bg: #F6EAD2;
+  --cross-ink: #7A4B00;
+  --neg-bg: #F5E1DD;
+  --neg-ink: #8E2B1E;
+  --scrim: rgba(12, 18, 16, 0.42);
+  --shadow: 0 -8px 28px rgba(12, 18, 16, 0.14);
+  --shadow-side: -10px 0 30px rgba(12, 18, 16, 0.12);
+  --font-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E1311; --surface: #151C19; --surface-2: #1D2622; --ink: #E3EAE6; --muted: #9AA6A0;
+    --line: #2B3631; --accent: #52C4A5; --accent-soft: #15352D; --accent-line: #2D6E5D; --on-accent: #062019;
+    --cross-bg: #33280F; --cross-ink: #E9BE6A; --neg-bg: #3A1C17; --neg-ink: #F0A496;
+    --scrim: rgba(0, 0, 0, 0.55); --shadow: 0 -8px 28px rgba(0, 0, 0, 0.5); --shadow-side: -10px 0 30px rgba(0, 0, 0, 0.45); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E1311; --surface: #151C19; --surface-2: #1D2622; --ink: #E3EAE6; --muted: #9AA6A0;
+  --line: #2B3631; --accent: #52C4A5; --accent-soft: #15352D; --accent-line: #2D6E5D; --on-accent: #062019;
+  --cross-bg: #33280F; --cross-ink: #E9BE6A; --neg-bg: #3A1C17; --neg-ink: #F0A496;
+  --scrim: rgba(0, 0, 0, 0.55); --shadow: 0 -8px 28px rgba(0, 0, 0, 0.5); --shadow-side: -10px 0 30px rgba(0, 0, 0, 0.45); color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.6; -webkit-text-size-adjust: 100%; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
+.wrap { max-width: 860px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3, h4 { text-wrap: balance; margin: 0; }
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+a { color: var(--accent); }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.eyebrow { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+/* 상단 바 */
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); }
+.bar .wrap { display: flex; align-items: center; gap: 6px; min-height: 52px; }
+.brand { margin-right: auto; font-weight: 700; font-size: 15px; color: var(--ink); text-decoration: none; letter-spacing: -0.01em; white-space: nowrap; }
+.navbtn { flex: none; display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 6px 12px; font-size: 13.5px; font-weight: 500; cursor: pointer; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.navbtn:hover { border-color: var(--accent); }
+.navbtn svg { width: 15px; height: 15px; }
+@media (max-width: 390px) { .navbtn { padding: 6px 9px; font-size: 13px; gap: 4px; } .brand { font-size: 14px; } }
+
+main.wrap { padding-block: 22px 44px; display: grid; gap: 30px; }
+main.wrap > * { min-width: 0; }
+.sec { display: grid; gap: 12px; scroll-margin-top: 70px; }
+.sec > h2 { font-size: 19px; letter-spacing: -0.01em; }
+.sec > .sec-sub { color: var(--muted); font-size: 14px; max-width: 62ch; margin-top: -6px; }
+
+/* 머리말 */
+.hero { display: grid; gap: 12px; }
+.hero h1 { font-size: clamp(28px, 7vw, 38px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+.lead { color: var(--muted); max-width: 64ch; }
+.stats { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13.5px; color: var(--muted); }
+.stats b { color: var(--ink); font-family: var(--font-mono); font-weight: 500; font-size: 15px; margin-right: 3px; }
+.stale { color: var(--cross-ink); }
+
+/* 칩(한 줄 이름표) */
+.chip { display: inline-flex; align-items: baseline; gap: 6px; padding: 4px 9px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; font-size: 14px; font-weight: 500; line-height: 1.35; text-align: left; max-width: 100%; }
+.chip .code { font-family: var(--font-mono); font-size: 11px; color: var(--muted); font-weight: 400; white-space: nowrap; }
+.chip.kr { background: var(--accent-soft); border-color: var(--accent-line); }
+.chip:hover { border-color: var(--accent); }
+.chip[aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: 1px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips.sm .chip { font-size: 12.5px; padding: 2px 8px; }
+
+/* 산업 머리 */
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.pager { display: flex; gap: 6px; flex-wrap: wrap; }
+.pager a { font-size: 13px; text-decoration: none; color: var(--ink); border: 1px solid var(--line); background: var(--surface); padding: 5px 10px; border-radius: 8px; white-space: nowrap; }
+.pager a:hover { border-color: var(--accent); }
+.pager-bottom { justify-content: space-between; }
+.ch-head { display: grid; gap: 10px; }
+.ch-head h1 { font-size: clamp(26px, 6.4vw, 34px); letter-spacing: -0.02em; line-height: 1.2; }
+.ch-head .sub { color: var(--muted); font-size: 15.5px; }
+.qline { font-size: 13px; color: var(--muted); }
+.qline b { font-weight: 500; color: var(--ink); }
+
+/* 정렬 버튼 */
+.seg { display: flex; flex-wrap: wrap; gap: 4px; }
+.seg button { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 5px 11px; font-size: 13px; cursor: pointer; white-space: nowrap; }
+.seg button .n { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); margin-left: 4px; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.seg button[aria-pressed="true"] .n { color: inherit; opacity: 0.75; }
+
+/* 뉴스 목록 (지도의 관계 목록과 같은 틀) */
+.row-h { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+.row-h::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.day { display: grid; gap: 8px; }
+.edges { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); overflow: hidden; }
+.edge { display: grid; gap: 5px; padding: 11px 14px; border-top: 1px solid var(--line); }
+.edge:first-child { border-top: 0; }
+.pair { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
+.tm { font-family: var(--font-mono); font-size: 12.5px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.wh { font-weight: 600; font-size: 15.5px; line-height: 1.45; color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
+a.wh:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.badge { display: inline-block; font-size: 11px; font-weight: 500; border-radius: 6px; padding: 1px 7px; line-height: 1.6; white-space: nowrap; }
+.badge.cross { background: var(--cross-bg); color: var(--cross-ink); }
+.badge.gen { background: var(--surface-2); color: var(--muted); }
+.pill { display: inline-block; text-decoration: none; color: var(--ink); background: var(--surface-2); border-radius: 999px; padding: 1px 9px; font-size: 12.5px; font-weight: 600; }
+.pill:hover { background: var(--accent-soft); }
+.empty { padding: 16px; color: var(--muted); font-size: 14px; border: 1px dashed var(--line); border-radius: 14px; display: grid; gap: 4px; }
+.empty b { color: var(--ink); }
+.more { justify-self: start; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 6px 14px; font-size: 13.5px; cursor: pointer; }
+.more:hover { border-color: var(--accent); }
+.focusbar { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 60px); z-index: 15; display: flex; flex-wrap: nowrap; align-items: center; gap: 6px 12px; padding: 9px 12px; border-radius: 12px; background: var(--ink); color: var(--bg); font-size: 14px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18); }
+.focusbar b { font-weight: 600; }
+.focusbar span { flex: 1; min-width: 0; }
+.focusbar button { flex: none; margin-left: auto; border: 1px solid currentColor; background: transparent; color: inherit; border-radius: 999px; padding: 3px 11px; font-size: 13px; cursor: pointer; }
+
+/* 많이 보도된 뉴스 */
+.top .edge { grid-template-columns: 26px minmax(0, 1fr) auto; column-gap: 10px; align-items: start; }
+.top .rank { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: var(--bg); font: 500 12px var(--font-mono); margin-top: 1px; }
+.top .body { display: grid; gap: 4px; min-width: 0; }
+.top .cnt { font-family: var(--font-mono); font-size: 12px; font-weight: 500; color: var(--cross-ink); background: var(--cross-bg); border-radius: 6px; padding: 1px 7px; white-space: nowrap; margin-top: 2px; }
+
+/* 산업 카드 (지도 목록과 같은 틀) */
+.groups { display: grid; gap: 18px; }
+.group h3 { font-size: 12px; font-family: var(--font-mono); letter-spacing: 0.06em; color: var(--muted); font-weight: 500; margin-bottom: 8px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
+.card { display: grid; gap: 4px; align-content: start; text-decoration: none; color: inherit; padding: 11px 13px; border: 1px solid var(--line); background: var(--surface); border-radius: 12px; min-width: 0; }
+.card:hover { border-color: var(--accent); }
+.card b { font-size: 15px; }
+.card span { font-size: 13px; color: var(--muted); line-height: 1.45; overflow-wrap: anywhere; }
+.card .cnt { font-family: var(--font-mono); font-size: 11.5px; }
+.card .ln { color: var(--ink); }
+.card .ln i { font-style: normal; font-family: var(--font-mono); font-size: 11px; color: var(--muted); margin-right: 6px; }
+
+/* 시트 */
+.scrim { position: fixed; inset: 0; z-index: 40; background: var(--scrim); border: 0; padding: 0; }
+.sheet { position: fixed; z-index: 41; left: 0; right: 0; bottom: 0; margin: 0 auto; width: min(760px, 100%); max-height: min(88vh, 900px); display: flex; flex-direction: column; background: var(--surface); border-radius: 18px 18px 0 0; box-shadow: var(--shadow); animation: rise .18s ease-out; }
+.sheet-top { display: flex; align-items: flex-start; gap: 12px; padding-block: 16px 12px; padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(18px, env(safe-area-inset-right, 0px)); border-bottom: 1px solid var(--line); }
+.sheet-top .ttl { flex: 1; min-width: 0; display: grid; gap: 4px; }
+.sheet-top h2 { font-size: 20px; letter-spacing: -0.01em; line-height: 1.3; }
+.sheet-top input { width: 100%; font: inherit; font-size: 16px; padding: 10px 13px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+.x { flex: none; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; width: 34px; height: 34px; cursor: pointer; font-size: 18px; line-height: 1; }
+.sheet-body { overflow-y: auto; overscroll-behavior: contain; padding-block: 14px calc(24px + env(safe-area-inset-bottom, 0px)); padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(18px, env(safe-area-inset-right, 0px)); display: grid; gap: 18px; align-content: start; }
+.sheet-body h3 { font-size: 12px; font-family: var(--font-mono); letter-spacing: 0.06em; color: var(--muted); font-weight: 500; }
+.results { display: grid; gap: 2px; }
+.results button { width: 100%; text-align: left; background: none; border: 0; padding: 9px 10px; border-radius: 8px; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; }
+.results button:hover, .results button:focus-visible { background: var(--surface-2); }
+.results .r-sub { color: var(--muted); font-size: 12.5px; }
+.results .r-code { color: var(--muted); font-size: 12px; font-family: var(--font-mono); white-space: nowrap; grid-row: 1 / span 2; grid-column: 2; align-self: center; }
+.toc { display: grid; gap: 16px; }
+.toc h3 { margin-bottom: 2px; }
+.toc a { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 8px 10px; border-radius: 8px; text-decoration: none; color: var(--ink); }
+.toc a:hover { background: var(--surface-2); }
+.toc a[aria-current="page"] { background: var(--accent-soft); }
+.toc a .cnt { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes rise { from { transform: translateY(24px); opacity: 0.6; } to { transform: none; opacity: 1; } }
+  @keyframes slidein { from { transform: translateX(28px); opacity: 0.6; } to { transform: none; opacity: 1; } }
+}
+@media (prefers-reduced-motion: reduce) { .sheet { animation: none !important; } }
+@media (min-width: 900px) {
+  .sheet { top: 0; bottom: 0; right: 0; left: auto; margin: 0; width: min(480px, 100%); max-height: none; height: 100%; border-radius: 0; border-left: 1px solid var(--line); box-shadow: var(--shadow-side); padding-top: env(safe-area-inset-top, 0px); animation: slidein .2s ease-out; }
+  .sheet-top { padding-block: 18px 14px; }
+  .sheet-top h2 { font-size: 22px; }
+}
+
+.apptabs { display: inline-flex; margin-right: auto; background: var(--surface-2); border-radius: 999px; padding: 3px; gap: 2px; flex: none; }
+.apptabs a { text-decoration: none; color: var(--muted); font-weight: 700; font-size: 14px; padding: 4px 13px; border-radius: 999px; white-space: nowrap; letter-spacing: -0.01em; }
+.apptabs a[aria-current="page"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.10); }
+@media (max-width: 430px) { .navbtn svg { display: none; } .apptabs a { padding: 4px 10px; font-size: 13.5px; } .bar .wrap { gap: 5px; } }
+.badge.t1 { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.hero .nf-bar, .ch-head .nf-bar { padding-top: 4px; }
+.lnk { border: 0; background: none; padding: 0; font: inherit; color: var(--accent); font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+button.badge { border: 0; cursor: pointer; font-family: inherit; }
+/* 2시간 팩트 요약 */
+.facts { display: grid; gap: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.fact { display: grid; gap: 6px; padding: 12px 14px; border-top: 1px solid var(--line); }
+.fact:first-child { border-top: 0; }
+.fact .tx { margin: 0; font-size: 15px; line-height: 1.55; color: var(--ink); overflow-wrap: anywhere; }
+.fact .src { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 12.5px; color: var(--muted); }
+.fact .src a { color: var(--muted); }
+.badge.ok { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.badge.one { background: var(--cross-bg); color: var(--cross-ink); }
+.facts-h { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 10px 14px; background: var(--surface-2); font-size: 13px; }
+.facts-h a { color: var(--ink); font-weight: 600; text-decoration: none; }
+.facts-wrap { display: grid; gap: 12px; }
+button.badge.cross:hover { outline: 1px solid var(--cross-ink); }
+.focusbar a { flex: none; color: inherit; font-size: 13px; }
+.results a { width: 100%; text-align: left; text-decoration: none; color: var(--ink); padding: 9px 10px; border-radius: 8px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 12px; }
+.results a:hover, .results a:focus-visible { background: var(--surface-2); }
+.results a .src { font-weight: 600; font-size: 14px; }
+.results a .r-sub { color: var(--ink); font-size: 14px; line-height: 1.45; grid-column: 1 / -1; }
+.results a .r-code { color: var(--muted); font-size: 12px; font-family: var(--font-mono); white-space: nowrap; }
+.sheet-top .meta { font-size: 13px; color: var(--muted); }
+footer.wrap { padding-block: 22px 48px; display: grid; gap: 10px; color: var(--muted); font-size: 13.5px; border-top: 1px solid var(--line); }
+footer h2 { font-size: 14px; color: var(--ink); }
+footer p { max-width: 70ch; }
+/* 개인판 2 */
+.toc2 { display: flex; flex-wrap: wrap; gap: 6px; }
+.toc2 a { font-size: 13px; text-decoration: none; color: var(--ink); border: 1px solid var(--line); background: var(--surface); padding: 4px 10px; border-radius: 8px; }
+.toc2 a.has { border-color: var(--accent-line); background: var(--accent-soft); font-weight: 600; }
+.toc2 a .n { font-family: var(--font-mono); font-size: 11px; color: var(--accent); margin-left: 4px; }
+.aux { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow: hidden; }
+.aux .r { display: grid; gap: 3px; padding: 9px 14px; border-top: 1px solid var(--line); font-size: 13.5px; }
+.aux .r:first-child { border-top: 0; }
+.aux .r a { color: var(--ink); text-decoration: none; font-weight: 500; overflow-wrap: anywhere; }
+.aux .r a:hover { text-decoration: underline; }
+.aux .m { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12px; color: var(--muted); }
+.sec.aux-sec > h2 { font-size: 16px; color: var(--muted); }
+.v2tag { font-family: var(--font-mono); font-size: 11px; color: var(--accent); border: 1px solid var(--accent-line); border-radius: 6px; padding: 1px 6px; margin-left: 6px; vertical-align: middle; }
+a.chip { text-decoration: none; color: var(--ink); }
+</style>
+</head>
+<body>
+<nav class="bar" aria-label="주 메뉴">
+  <div class="wrap">
+    <nav class="apptabs" aria-label="화면 전환"><a href="v2.html" aria-current="page">요약</a><a href="index.html">뉴스</a><a href="map.html">지도</a></nav>
+  </div>
+</nav>
+<main class="wrap" id="view"><div class="empty"><b>요약을 불러오는 중입니다.</b></div></main>
+<footer class="wrap">
+  <h2>이 화면에 대해</h2>
+  <p>개인판 2. 2시간마다 모인 기사를 Claude가 읽고, 기사에서 확인되는 사실만 골라 다시 쓴 요약이 메인입니다. 숫자는 원문과 대조를 통과한 것만 싣고, 한 곳만 쓴 내용은 ‘단독 보도’로 표시합니다. 공시(DART)와 정부 보도자료는 보조로 아래에 붙입니다. 개인용이며 투자 권유가 아닙니다.</p>
+</footer>
+<script>
+(function () {
+  "use strict";
+  var view = document.getElementById("view");
+  var CHAINS = [], CH = {}, ORDER = [], CO = {}, DIG = null, AUX = null, STATE = "loading";
+
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function safeUrl(u) { return /^https?:\/\//i.test(u || "") ? u : ""; }
+  function kst(ts) { var d = new Date(ts); return isNaN(d) ? null : new Date(d.getTime() + 9 * 3600e3); }
+  function hm(ts) { var k = kst(ts); return k ? String(k.getUTCHours()).padStart(2, "0") + ":" + String(k.getUTCMinutes()).padStart(2, "0") : ""; }
+  function md(ts) { var k = kst(ts); return k ? (k.getUTCMonth() + 1) + "." + k.getUTCDate() : ""; }
+  function ago(ts) {
+    var m = Math.round((Date.now() - new Date(ts).getTime()) / 6e4);
+    if (!isFinite(m)) return ""; if (m < 1) return "방금"; if (m < 60) return m + "분 전";
+    var h = Math.floor(m / 60); return h < 24 ? h + "시간 전" : Math.floor(h / 24) + "일 전";
+  }
+  function chip(id) {
+    var c = CO[id]; if (!c) return "";
+    var code = c.country === "KR" ? c.code : c.code + " " + c.country;
+    return '<a class="chip' + (c.country === "KR" ? " kr" : "") + '" href="company.html?id=' + encodeURIComponent(id) + '">' + esc(c.name) + ' <span class="code">' + esc(code) + "</span></a>";
+  }
+  function facts(id) { return (DIG && DIG.chains && DIG.chains[id]) || []; }
+  function aux(id) { return (AUX && AUX.chains && AUX.chains[id]) || []; }
+  function totalFacts() { return ORDER.reduce(function (n, id) { return n + facts(id).length; }, 0); }
+
+  function factRow(f) {
+    var st = f.status === "confirmed" ? '<span class="badge ok" title="출처로 적은 언론 수">확인 ' + (f.outlets || 2) + "곳</span>" : '<span class="badge one" title="한 곳만 보도">단독 보도</span>';
+    var win = f.window_from && f.window_to ? md(f.window_to) + " " + hm(f.window_from) + "~" + hm(f.window_to) + " 기사" : "";
+    var src = (f.sources || []).map(function (s) { var u = safeUrl(s.url); return u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(s.name) + "</a>" : esc(s.name); }).join("");
+    return '<div class="fact"><p class="tx">' + esc(f.text) + '</p><div class="pair">' + st + '<span class="tm">' + esc(win) + "</span></div>" +
+      ((f.companies || []).length ? '<div class="chips sm">' + f.companies.map(chip).join("") + "</div>" : "") +
+      (src ? '<p class="src">출처 ' + src + "</p>" : "") + "</div>";
+  }
+  function auxRows(list) {
+    return '<div class="aux">' + list.map(function (it) {
+      var u = safeUrl(it.link);
+      return '<div class="r"><div class="m"><span>' + esc(md(it.published) + " " + hm(it.published)) + '</span><span class="badge gen">' + esc(it.kind || it.source || "") + "</span>" +
+        (it.chain && CH[it.chain] ? '<a class="pill" href="#' + esc(it.chain) + '">' + esc(CH[it.chain].title) + "</a>" : "") + "</div>" +
+        (u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(it.title) + "</a>" : "<span>" + esc(it.title) + "</span>") +
+        ((it.companies || []).length ? '<div class="chips sm">' + it.companies.map(chip).join("") + "</div>" : "") + "</div>";
+    }).join("") + "</div>";
+  }
+  function byTime(a, b) { return new Date(b.published) - new Date(a.published); }
+
+  function renderHome() {
+    var n = totalFacts(), withF = ORDER.filter(function (id) { return facts(id).length; });
+    var h = '<header class="hero"><p class="eyebrow">개인판 2 · 팩트 요약</p><h1>공급망 팩트 요약</h1>' +
+      '<p class="lead">공급망 지도의 ' + ORDER.length + "개 산업 기사를 2시간마다 읽고, 확인되는 사실만 남겼습니다. 기사 제목이 아니라 사실 한두 문장으로 봅니다.</p>" +
+      '<p class="stats"><span><b>' + n + "</b>개 사실</span><span><b>" + withF.length + "</b>개 산업</span><span>" +
+      (DIG && DIG.updated ? "마지막 요약 " + esc(hm(DIG.updated)) + " (" + esc(ago(DIG.updated)) + ")" : "아직 요약 전") + "</span></p></header>";
+    h += '<section class="sec"><h2>산업 바로 가기</h2><div class="toc2">' + ORDER.map(function (id) {
+      var k = facts(id).length;
+      return '<a href="#' + esc(id) + '"' + (k ? ' class="has"' : "") + ">" + esc(CH[id].title) + (k ? '<span class="n">' + k + "</span>" : "") + "</a>";
+    }).join("") + "</div></section>";
+    if (!withF.length) {
+      h += '<div class="empty"><b>아직 요약이 없습니다.</b><span>다음 2시간 요약 때 채워집니다. 그동안은 ‘뉴스’ 탭에서 기사 제목을 볼 수 있습니다.</span></div>';
+    } else {
+      h += '<section class="sec"><h2>산업별 사실</h2><p class="sec-sub">위에서부터 공급망 순서. ‘확인 n곳’은 출처로 적은 언론 수, ‘단독 보도’는 한 곳만 쓴 내용입니다.</p><div class="facts-wrap">' +
+        withF.map(function (id) {
+          return '<div class="facts"><div class="facts-h"><a href="#' + esc(id) + '">' + esc(CH[id].title) + "</a><span>" + facts(id).length + "건</span></div>" + facts(id).map(factRow).join("") + "</div>";
+        }).join("") + "</div></section>";
+    }
+    var all = [], seen = {};
+    ORDER.forEach(function (id) { aux(id).forEach(function (it) { if (!seen[it.id]) { seen[it.id] = 1; all.push(Object.assign({ chain: id }, it)); } }); });
+    if (all.length) h += '<section class="sec aux-sec"><h2>보조 · 최근 공시와 보도자료</h2><p class="sec-sub">회사가 낸 공시(DART)와 정부 보도자료. 최신순 12건.</p>' + auxRows(all.sort(byTime).slice(0, 12)) + "</section>";
+    return h;
+  }
+
+  function renderChain(id) {
+    var c = CH[id], i = ORDER.indexOf(id), prev = ORDER[i - 1], next = ORDER[i + 1];
+    var pager = '<div class="pager">' + (prev ? '<a href="#' + esc(prev) + '">← ' + esc(CH[prev].title) + "</a>" : "") + (next ? '<a href="#' + esc(next) + '">' + esc(CH[next].title) + " →</a>" : "") + "</div>";
+    var h = '<div class="crumbs"><p class="eyebrow"><a href="#" style="color:inherit">요약 홈</a> · ' + esc(c.group || "") + " · " + (i + 1) + " / " + ORDER.length + "</p>" + pager + "</div>";
+    h += '<header class="ch-head"><h1>' + esc(c.title) + '</h1><p class="sub">' + esc(c.sub || "") + '</p><div class="pager"><a href="index.html#' + esc(id) + '">이 산업 기사 전체 →</a><a href="map.html#' + esc(id) + '">지도에서 보기 →</a></div></header>';
+    var f = facts(id);
+    h += '<section class="sec"><h2>사실 요약</h2>' + (f.length ? '<div class="facts">' + f.map(factRow).join("") + "</div>" : '<div class="empty"><b>이번 2시간에는 확인된 사실이 없습니다.</b><span>기사가 적었거나, 확인할 수 없는 내용뿐이었습니다.</span></div>') + "</section>";
+    var a = aux(id).slice().sort(byTime);
+    h += '<section class="sec aux-sec"><h2>보조 · 공시와 보도자료</h2>' + (a.length ? auxRows(a.slice(0, 15)) : '<p class="sec-sub">최근 공시·보도자료가 없습니다.</p>') + "</section>";
+    h += '<div class="pager pager-bottom">' + (prev ? '<a href="#' + esc(prev) + '">← ' + esc(CH[prev].title) + "</a>" : "<span></span>") + (next ? '<a href="#' + esc(next) + '">' + esc(CH[next].title) + " →</a>" : "") + "</div>";
+    return h;
+  }
+
+  function currentId() { var x = decodeURIComponent((location.hash || "").replace(/^#/, "")); return CH[x] ? x : null; }
+  function render() {
+    if (STATE !== "ready") return;
+    var id = currentId();
+    view.innerHTML = id ? renderChain(id) : renderHome();
+  }
+  window.addEventListener("hashchange", function () { render(); window.scrollTo(0, 0); });
+
+  function getJSON(p) { return fetch(p + "?t=" + Date.now(), { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(p); return r.json(); }); }
+  function load() {
+    return Promise.all([getJSON("config/chains.json"), getJSON("config/companies.json"),
+      getJSON("data/digest.json").catch(function () { return null; }), getJSON("data/public_news.json").catch(function () { return null; })])
+      .then(function (r) {
+        CHAINS = r[0].chains; CH = {}; ORDER = []; CHAINS.forEach(function (c) { CH[c.id] = c; ORDER.push(c.id); });
+        CO = r[1]; DIG = r[2]; AUX = r[3]; STATE = "ready"; render();
+      })
+      .catch(function () { view.innerHTML = '<div class="empty"><b>파일을 불러오지 못했습니다.</b><span>잠시 뒤 다시 열어 보세요.</span></div>'; });
+  }
+  load();
+  setInterval(function () { if (!document.hidden) load(); }, 10 * 60e3);
+})();
+</script>
+</body>
+</html>

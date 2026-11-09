@@ -1,4 +1,4 @@
-"""4시간 팩트 요약 (개인판 초안)
+"""2시간 팩트 요약 (개인판 초안)
 
 구글 뉴스 RSS 로 모은 data/news.json 을 재료로, 산업·기업별로 '확인된 사실'만 짧게 정리한다.
 요약은 사람이 아니라 Claude 가 쓴다. 이 파일은 Claude 앞뒤의 기계 작업만 맡는다.
@@ -16,7 +16,7 @@
 
 data/digest.json 은 구글 뉴스 재료로 만든 것이라 개인판 전용이다. 출시판 빌드에 들어가면 안 된다.
 
-  python digest.py prep  [--hours 4] [--per-chain 8] [--chains ai-chip,hbm]
+  python digest.py prep  [--hours 2] [--per-chain 8] [--chains ai-chip,hbm]
   python digest.py check [--draft work/digest_draft.json] [--publish]
 """
 import argparse
@@ -219,7 +219,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("prep")
-    p.add_argument("--hours", type=float, default=4)
+    p.add_argument("--hours", type=float, default=2)
     p.add_argument("--per-chain", type=int, default=8)
     p.add_argument("--chains", default="")
     c = sub.add_parser("check")

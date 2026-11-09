@@ -277,7 +277,11 @@ a.chip { text-decoration: none; color: var(--ink); }
 
   function factRow(f) {
     var st = f.status === "confirmed" ? '<span class="badge ok" title="출처로 적은 언론 수">확인 ' + (f.outlets || 2) + "곳</span>" : '<span class="badge one" title="한 곳만 보도">단독 보도</span>';
-    var win = f.window_from && f.window_to ? md(f.window_to) + " " + hm(f.window_from) + "~" + hm(f.window_to) + " 기사" : "";
+    var win = "";
+    if (f.window_from && f.window_to) {
+      var span = new Date(f.window_to) - new Date(f.window_from);
+      win = span > 864e5 ? md(f.window_from) + "~" + md(f.window_to) + " 기사" : md(f.window_to) + " " + hm(f.window_from) + "~" + hm(f.window_to) + " 기사";
+    }
     var src = (f.sources || []).map(function (s) { var u = safeUrl(s.url); return u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(s.name) + "</a>" : esc(s.name); }).join("");
     return '<div class="fact"><p class="tx">' + esc(f.text) + '</p><div class="pair">' + st + '<span class="tm">' + esc(win) + "</span></div>" +
       ((f.companies || []).length ? '<div class="chips sm">' + f.companies.map(chip).join("") + "</div>" : "") +

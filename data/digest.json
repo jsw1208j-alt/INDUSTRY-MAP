@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-10T06:37:28Z",
+ "updated": "2026-11-10T08:28:49Z",
  "window": {
   "from": "2026-11-09T23:32:25Z",
   "to": "2026-11-10T01:32:25Z"
@@ -259,6 +259,26 @@
    }
   ],
   "battery": [
+   {
+    "id": "bc2e6bc785e6",
+    "text": "이차전지 조립장비 업체 엠플러스가 P-CBO 200억원과 신한은행 장기자금 150억원을 조달했다. 상반기 사모사채 200억원을 더해 550억원으로, 방산용 배터리 장비·전고체 조립장비·자율이동로봇 수주에 쓴다.",
+    "companies": [],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "디지털데일리",
+      "url": "https://www.ddaily.co.kr/page/view/2026111015463531052"
+     },
+     {
+      "name": "이투데이",
+      "url": "https://www.etoday.co.kr/news/view/2646053"
+     }
+    ],
+    "date": "2026-11-10",
+    "window_from": "2026-11-09T23:32:25Z",
+    "window_to": "2026-11-10T01:32:25Z"
+   },
    {
     "id": "96ae13d294b1",
     "text": "LG에너지솔루션은 폐배터리 진단 솔루션 '리.펄스'로, 삼성SDI는 데이터센터 UPS용 각형 배터리로 CES 2027 혁신상을 받았다. 리.펄스는 7시간 넘게 걸리던 진단을 10분 안으로 줄였다.",
@@ -720,6 +740,28 @@
   ],
   "network": [
    {
+    "id": "b222551f6958",
+    "text": "바이브컴퍼니가 LG유플러스와 컨소시엄을 꾸려 우리카드 AI 지식관리시스템(KMS) 재구축 사업을 따냈다. AI 검색·지식관리·비정형 문서 지식화·에이전트 플랫폼 등 솔루션 4종을 넣는다.",
+    "companies": [
+     "lguplus"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "헬로티",
+      "url": "https://www.hellot.net/news/article.html?no=116146"
+     },
+     {
+      "name": "디지털데일리",
+      "url": "https://www.ddaily.co.kr/page/view/2026111009523611721"
+     }
+    ],
+    "date": "2026-11-10",
+    "window_from": "2026-11-09T23:32:25Z",
+    "window_to": "2026-11-10T01:32:25Z"
+   },
+   {
     "id": "53f1c43400c9",
     "text": "LG유플러스가 TUV 라인란드에서 자동차 사이버보안 국제표준(ISO/SAE 21434) 기반 관리체계 3단계(ML3) 인증을 받았다. 국내 통신사로는 처음이며 유효기간은 3년이다.",
     "companies": [
@@ -1153,6 +1195,24 @@
   ],
   "steel": [
    {
+    "id": "0a03f1501391",
+    "text": "현대차증권은 현대제철 목표주가 3만6000원과 매수 의견을 유지했다. 루이지애나 제철소가 2029년 상반기 완공되면 해마다 약 3000억원의 지분법이익이 들어올 것으로 봤다.",
+    "companies": [
+     "hsteel"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "파이낸셜뉴스",
+      "url": "https://www.fnnews.com/news/202611100842516420"
+     }
+    ],
+    "date": "2026-11-10",
+    "window_from": "2026-11-09T23:32:25Z",
+    "window_to": "2026-11-10T01:32:25Z"
+   },
+   {
     "id": "bcfb02a4af48",
     "text": "튀르키예 서부 이즈미르의 한 철강공장에서 9일(현지시간) 천장 크레인이 전기로 안으로 떨어지며 폭발이 일어나 16명이 숨졌다.",
     "companies": [],
@@ -1256,6 +1316,28 @@
    }
   ],
   "defense": [
+   {
+    "id": "f2fe00312774",
+    "text": "파수AI가 '랩소디 에코'에 미국·캐나다 정부가 검증하는 CMVP 인증 암호모듈을 넣었다. 설계도면 같은 민감 자료를 해외 협력사와 주고받는 국내 방산기업의 북미 사업을 돕기 위해서다.",
+    "companies": [
+     "fasoo"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "파이낸셜뉴스",
+      "url": "https://www.fnnews.com/news/202611101003391320"
+     },
+     {
+      "name": "아이뉴스24",
+      "url": "https://m.inews24.com/v/2024379"
+     }
+    ],
+    "date": "2026-11-10",
+    "window_from": "2026-11-09T23:32:25Z",
+    "window_to": "2026-11-10T01:32:25Z"
+   },
    {
     "id": "2177a0c6f771",
     "text": "한화에어로스페이스가 한국선급(KR)에서 200kW급 선박용 수소연료전지 형식승인을 받았다. 국내에서 선급 형식승인을 받은 선박용 연료전지는 이번이 처음이며, 세계에선 다섯 번째다.",
@@ -2084,6 +2166,24 @@
   ],
   "consumer": [
    {
+    "id": "421262e73572",
+    "text": "메리츠증권이 펌텍코리아 적정주가를 8만6000원으로 8% 올렸다. 9월 6공장을 완공하고 이달 7공장을 착공하는 증설로, 올해 영업이익이 47.4% 늘어난 833억원에 이를 것으로 봤다.",
+    "companies": [
+     "pumtech"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "머니투데이",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1XWVVkVEF5ZWdYYzlFMnBGVDc5SFAyTm9pSXhMZ0ZQcXBUNEdTNnR4LVd1R1E5aWVtRmlSREg3SmhER094ZkdvTGRVcGVUeVJ5TVdnZzFFbGFOSkxjdUJDWmVZMVljOGZwT1luVkh30gFuQVVfeXFMTVdZVWRUQXllZ1hjOUUycEZUNzlIUDJOb2lJeExnRlBxcFQ0R1M2dHgtV3VHUTlpZW1GaVJESDdKaERHT3hmR29MZFVwZVR5UnlNV2dnMUVsYU5KTGN1QkNaZVkxWWM4ZnBPWW5WSHc?oc=5"
+     }
+    ],
+    "date": "2026-11-10",
+    "window_from": "2026-11-09T23:32:25Z",
+    "window_to": "2026-11-10T01:32:25Z"
+   },
+   {
     "id": "ac701fbbdd56",
     "text": "농심이 신라면 출시 40주년을 맞아 문화유산 40점을 봉지면 11종·큰사발 13종·컵 16종 포장에 담은 한정판을 10일부터 12월까지 판다.",
     "companies": [
@@ -2199,6 +2299,29 @@
    }
   ],
   "finance": [
+   {
+    "id": "d6c322052eb8",
+    "text": "리더스인덱스가 상장사 1992곳을 조사했더니 소액주주가 2024년 말보다 24.2% 늘어 8136만명을 넘었다. 삼성전자가 797만명으로 가장 많았고, SK하이닉스는 346만명으로 4.4배가 됐다.",
+    "companies": [
+     "sec",
+     "skh"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "중앙이코노미뉴스",
+      "url": "https://www.joongangenews.com/news/articleView.html?idxno=562494"
+     },
+     {
+      "name": "이투데이",
+      "url": "https://www.etoday.co.kr/news/view/2646052"
+     }
+    ],
+    "date": "2026-11-10",
+    "window_from": "2026-11-09T23:32:25Z",
+    "window_to": "2026-11-10T01:32:25Z"
+   },
    {
     "id": "1b56ce65c922",
     "text": "삼성화재가 영국 특수보험사 캐노피우스 지분 40.53%를 2조2646억원에 추가로 사들여 경영권을 확보한다. 거래가 끝나면 지분율은 80.56%가 되고, KKR과 한국투자공사(KIC)도 공동투자자로 참여한다.",
@@ -2331,6 +2454,46 @@
    }
   ],
   "pharma": [
+   {
+    "id": "1a949d6e2e01",
+    "text": "쓰리빌리언이 프랑스 AI 신약개발사 딥라이프와 '바이오 유럽 2026' 행사에서 표적 발굴·후보물질 공동연구 계약을 맺었다. 12만 건 넘는 환자 유전체 데이터와 딥라이프의 가상세포 플랫폼 '트윈셀'을 함께 쓴다.",
+    "companies": [],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "메디파나뉴스",
+      "url": "https://www.medipana.com/news/articleView.html?idxno=421398"
+     },
+     {
+      "name": "뉴스핌",
+      "url": "https://www.newspim.com/news/view/20261110000119"
+     }
+    ],
+    "date": "2026-11-10",
+    "window_from": "2026-11-09T23:32:25Z",
+    "window_to": "2026-11-10T01:32:25Z"
+   },
+   {
+    "id": "e29fc961f7bb",
+    "text": "프레스티지바이오파마IDC가 신테카바이오와 항체 신약 공동연구·사업화 MOU를 맺었다. 신테카바이오가 AI 플랫폼 'Ab-ARS'로 설계한 항체 후보를 IDC가 실험으로 검증한다.",
+    "companies": [],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "뉴스핌",
+      "url": "https://www.newspim.com/news/view/20261110000121"
+     },
+     {
+      "name": "알파경제",
+      "url": "https://www.alphabiz.co.kr/news/articleView.html?idxno=197149"
+     }
+    ],
+    "date": "2026-11-10",
+    "window_from": "2026-11-09T23:32:25Z",
+    "window_to": "2026-11-10T01:32:25Z"
+   },
    {
     "id": "ac0b988798c0",
     "text": "제일약품 P-CAB 신약 '자큐보'의 10월 원외처방액이 103억원으로, 출시 2년 만에 처음 월 100억원을 넘었다.",
@@ -2467,32 +2630,25 @@
     ],
     "window_from": "2026-11-02T02:23:24Z",
     "window_to": "2026-11-09T02:23:24Z"
-   },
-   {
-    "id": "5db5ccd11bcf",
-    "text": "제일약품이 'BIO-Europe 2026'에 참가해 당뇨·항암 신약 후보물질의 기술수출을 추진한다.",
-    "companies": [],
-    "status": "confirmed",
-    "outlets": 3,
-    "sources": [
-     {
-      "name": "MEDI:GATE NEWS",
-      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBGSmpPblRsOUs2U0p2VllJRTNCbWRwSGNHSVRCbkZKRktHMG9jUWhKTTg1RUZKM29pVjhPQjNXY2ZHeG9hM09RclpEWU5jQnAydC16R2dGSQ?oc=5"
-     },
-     {
-      "name": "메디코파마",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9sYlEwN1dKTU5yR1ZNMU9seUROdkNhVmswaFVhajhWM0hIbl90Nlh4cWZrWFNNQmdsWDlycGRka1Z6Um1Cbk9IZVQxT3FSdnU3Y3AwQ095UEdYZjNjYTI2U21RT2Jod1Zaa01ERkpCQzhLZw?oc=5"
-     },
-     {
-      "name": "뉴스핌",
-      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBuT2tSUUFTc0hUVnpoVFRlcmVhbnYtS1UwYnJlV1VhN2djSWRTMVY5V3pCWmRHRTFzNkFiMFlaOUU3eFVFbDYtN0lrMUFITzcwRjJEdkhUb2Jnd1Ff?oc=5"
-     }
-    ],
-    "window_from": "2026-11-02T02:23:24Z",
-    "window_to": "2026-11-09T02:23:24Z"
    }
   ],
   "software": [
+   {
+    "id": "f4a2c26a2e5c",
+    "text": "유니온바이오메트릭스의 얼굴·지문 생체인증 단말기 '라이브가드'가 CES 2027에서 사이버보안 분야 최고혁신상을 받았다. 사진·딥페이크와 실리콘 위조지문을 걸러내는 기능을 갖췄다.",
+    "companies": [],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "뉴스핌",
+      "url": "https://www.newspim.com/news/view/20261110000281"
+     }
+    ],
+    "date": "2026-11-10",
+    "window_from": "2026-11-09T23:32:25Z",
+    "window_to": "2026-11-10T01:32:25Z"
+   },
    {
     "id": "5968d707b59a",
     "text": "세일즈포스 업무용 AI 에이전트 '에이전트포스 코워커'의 사용자가 출시 약 3개월 만에 18만5000명을 넘었다. 이달 MS 팀즈와 iOS·맥·윈도용 앱을 정식으로 내고 구글 워크스페이스로도 넓힌다.",
@@ -2694,6 +2850,24 @@
   ],
   "build": [
    {
+    "id": "fb10e0c68c91",
+    "text": "DL이앤씨는 성수2지구 조합에 분담금 납부를 입주 후 최대 4년 미루고, 미분양이 나면 전량 대물로 떠안는 조건을 내걸었다. 공사비 물가 인상분 400억원도 시공사가 부담한다.",
+    "companies": [
+     "dlenc"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "인더스트리뉴스",
+      "url": "https://www.industrynews.co.kr/news/articleView.html?idxno=89240"
+     }
+    ],
+    "date": "2026-11-10",
+    "window_from": "2026-11-09T23:32:25Z",
+    "window_to": "2026-11-10T01:32:25Z"
+   },
+   {
     "id": "47a343cc1a7e",
     "text": "DL이앤씨가 성수2지구 재개발 수주를 위해 압구정역 인근에 '아크로 성수' 홍보관을 열었다. 총 공사비 2조137억원에 지하 6층~지상 62층 9개 동 2350가구를 제안했고, 조합은 21일 시공사를 고른다.",
     "companies": [
@@ -2870,6 +3044,28 @@
   ],
   "retail": [
    {
+    "id": "7670b4be0b1d",
+    "text": "JW생활건강이 이마트의 초저가 숍인숍 매장 '와우샵'에 건강기능식품 6종을 들였다. 원데이팩 4종과 코엔자임Q10, 테아닌·마그네슘으로 값은 모두 5000원이다.",
+    "companies": [
+     "emart"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "천지일보",
+      "url": "https://www.newscj.com/news/articleView.html?idxno=3447426"
+     },
+     {
+      "name": "인사이트코리아",
+      "url": "https://www.insightkorea.co.kr/news/articleView.html?idxno=258584"
+     }
+    ],
+    "date": "2026-11-10",
+    "window_from": "2026-11-09T23:32:25Z",
+    "window_to": "2026-11-10T01:32:25Z"
+   },
+   {
     "id": "4438414e61a8",
     "text": "백화점들이 겨울 세일에 들어간다. 롯데는 13~29일 400여 브랜드를 최대 50%, 현대는 13~29일 200여 브랜드를 최대 60%, 신세계는 12~29일 370여 브랜드를 최대 50% 깎아 판다.",
     "companies": [
@@ -2960,6 +3156,22 @@
    }
   ],
   "travel": [
+   {
+    "id": "ea7c996145e5",
+    "text": "제주 외국인 카지노 8곳의 지난해 매출은 6465억원으로 전년보다 40.8% 늘었다. 전병극 전 문체부 차관은 2030년 가을 문을 열 오사카 복합리조트에 대비해 차별화 전략이 필요하다고 했다.",
+    "companies": [],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "파이낸셜뉴스",
+      "url": "https://www.fnnews.com/news/202611100949589849"
+     }
+    ],
+    "date": "2026-11-10",
+    "window_from": "2026-11-09T23:32:25Z",
+    "window_to": "2026-11-10T01:32:25Z"
+   },
    {
     "id": "1bc7a59f2916",
     "text": "신영씨앤디가 약 741억원 규모의 강원랜드 제2카지노 영업장 공사와 약 620억원 규모의 용인 봉안당 신축 공사를 따냈다. 회사는 올해 누적 수주가 7000억원에 이를 것으로 내다봤다.",

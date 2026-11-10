@@ -5,6 +5,8 @@
 - 산업 지도: '최근 뉴스' → '사실 요약' (data/digest.json + data/digest_month.json)
 - 회사 시트: '최근 뉴스' → 그 회사가 나온 사실, '기업 카드' → v2.html#co-<id>
 - 흐름도 칸 배지: '뉴스 n' → '사실 n'
+- 사실 하나가 번지는 모습: map2.html#f-<산업>-<사실 id> 로 열면 흐름도 칸에 호재(초록)·악재(빨강)가
+  직접 → 1단계 → 2단계 순서로 켜진다. 계산은 spread.js (v2.html 과 같은 것)
 map.html 을 고친 뒤에는 `python tools/make_map2.py` 로 다시 만든다.
 """
 import re
@@ -33,7 +35,7 @@ def replace_func(s, name, body):
 
 s = src
 s = sub_once(r'<nav class="apptabs" aria-label="화면 전환">.*?</nav>',
-             '<nav class="apptabs" aria-label="화면 전환"><a href="v2.html">요약</a><a href="#overview" aria-current="page">지도</a></nav>', s)
+             '<nav class="apptabs" aria-label="화면 전환"><a href="v2.html">오늘</a><a href="v2.html#my">내 종목</a><a href="#overview" aria-current="page">지도</a></nav>', s)
 s = sub_once(r"<title>(.*?)</title>", r"<title>\1 · 개인판 2</title>", s)
 s = s.replace("href=\"company.html?id=' + encodeURIComponent(id) + '\">기업 카드</a>",
               "href=\"v2.html#co-' + encodeURIComponent(id) + '\">사실 모아 보기</a>")
@@ -52,7 +54,49 @@ FD = r'''
     var src = (f.sources || []).slice(0, 3).map(function (x) { var u = nUrl(x.url); return u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(x.name) + "</a>" : esc(x.name); }).join(" · ");
     return '<li class="edge"><p class="nmeta"><span class="tm">' + esc(fDate(f)) + "</span>" + st +
       (withChain && CH[f.chain] ? '<a class="pill" href="#' + f.chain + '">' + esc(CH[f.chain].title) + "</a>" : "") + "</p>" +
-      '<p class="ntitle">' + esc(f.text) + "</p>" + (src ? '<p class="nmeta">출처 ' + src + "</p>" : "") + "</li>";
+      '<p class="ntitle">' + esc(f.text) + "</p>" + (f.why ? '<p class="nmeta" style="white-space:normal">' + esc(f.why) + "</p>" : "") + (src ? '<p class="nmeta">출처 ' + src + "</p>" : "") +
+      (!withChain && (f.impact || []).length && f.chain === state.route ? '<button type="button" class="nmore" data-fact="' + esc(f.id) + '">지도에서 번지는 곳 보기 ↓</button>' : "") + "</li>";
+  }
+
+  // ── 개인판 2: 사실 하나가 공급망으로 번지는 모습. 계산은 spread.js (v2.html 과 같은 것)
+  var FXID = null, FX = null, FXG = null, pendingFact = null, fxPending = false;
+  var FX_T = { up: "호재", down: "악재", mixed: "엇갈림" };
+  function fxGraph() {
+    if (!FXG) FXG = SPREAD.build(E.map(function (e) { return [e[0], e[1], e[2], [].concat(e[4] || [])]; }), PEERS, function (id) { return !!C[id] && isEnt(id); });
+    return FXG;
+  }
+  function fxCompute(chain) {
+    FX = null;
+    if (!FXID || state.focus || typeof SPREAD === "undefined") return;
+    var f = null;
+    for (var i = 0; i < FD.all.length; i++) if (FD.all[i].id === FXID) { f = FD.all[i]; break; }
+    if (!f) { if (FD.ok) FXID = null; return; }                 // 아직 못 받았으면 기다리고, 받았는데 없으면 끈다
+    if (f.chain !== chain) { FXID = null; return; }
+    FX = { fact: f, by: {} };
+    SPREAD.spread(fxGraph(), f).forEach(function (r) { if (C[r.id]) FX.by[r.id] = r; });
+  }
+  function fxCls(id) {
+    if (!FX) return "";
+    var r = FX.by[id];
+    return r ? " fx fx-" + (r.dir || "none") + " fx-l" + r.lv : " dim";
+  }
+  function fxTag(id) {
+    var r = FX && FX.by[id];
+    if (!r) return "";
+    var t = r.lv === 0 ? (FX_T[r.dir] || "언급") : FX_T[r.dir] + (r.dir === "mixed" ? "" : " 가능");
+    return '<span class="fxt">' + (r.lv === 0 ? "직접 · " : r.lv + "단계 · ") + t + "</span>";
+  }
+  function fxBar(id) {
+    var f = FX.fact, n = [0, 0, 0], off = 0;
+    Object.keys(FX.by).forEach(function (k) { if (stageNodes[id].has(k)) n[FX.by[k].lv]++; else off++; });
+    return '<div class="factbar" id="s-fx" role="status"><p class="fb-t">' + (FX_T[f.tone] ? '<span class="fxt fxt-' + f.tone + '">' + FX_T[f.tone] + "</span> " : "") + esc(f.text) + "</p>" +
+      (f.why ? '<p class="fb-w">' + esc(f.why) + "</p>" : "") +
+      '<p class="fb-l"><span class="k up">초록 = 호재</span><span class="k down">빨강 = 악재</span><span>이 지도에서 직접 ' + n[0] + "곳 → 1단계 " + n[1] + "곳 → 2단계 " + n[2] + "곳" + (off ? " · 지도 밖 " + off + "곳" : "") + "</span></p>" +
+      '<div class="fb-a"><a href="v2.html#f-' + esc(f.id) + '">단계별로 자세히 →</a><button type="button" data-unfact>해제</button></div></div>';
+  }
+  function fxJump() {
+    if (!FXID || !fxPending || !document.getElementById("s-fx")) return false;
+    fxPending = false; scrollToId("s-fx"); return true;
   }
 '''
 s = s.replace("\n  // ── 뉴스 연동", FD + "\n  // ── 뉴스 연동", 1)
@@ -100,13 +144,75 @@ s = replace_func(s, "loadNews", r'''  function loadNews() {
       Object.keys(byCo).forEach(function (k) { srt(byCo[k]); });
       srt(all);
       FD = { byChain: byChain, byCo: byCo, all: all, ok: true, brief: brief };
-      var y = window.pageYOffset; draw(); window.scrollTo(0, y);
+      var y = window.pageYOffset; draw(); if (!fxJump()) window.scrollTo(0, y);
       if (newsFirst && cur && cur.kind === "company" && !sheet.hidden) companySheet(cur.id, null, true);
       newsFirst = false;
     });
   }''')
-if "index.html" in s.replace('href="index.html"', "X"):
-    pass
+# ── 사실 하나가 번지는 모습 (흐름도 칸에 호재·악재 켜기)
+def exact_once(a, b, s):
+    if s.count(a) != 1:
+        sys.exit("문자열이 %d번 나옴: %s" % (s.count(a), a[:60]))
+    return s.replace(a, b)
+
+
+FX_CSS = """/* 개인판 2: 사실 하나가 번지는 모습 */
+.tile.fx { animation: fxin .5s ease both; }
+.tile.fx-l1 { animation-delay: .35s; }
+.tile.fx-l2 { animation-delay: .8s; border-style: dashed; }
+.tile.fx-up { border-color: #1a8f5a; background: rgba(26, 143, 90, .14); }
+.tile.fx-down { border-color: #d0473b; background: rgba(208, 71, 59, .14); }
+.tile.fx-mixed, .tile.fx-none { border-color: var(--ink); background: var(--surface-2); }
+.tile.fx-l0 { box-shadow: inset 0 0 0 1.5px var(--ink); }
+.tile.fx-l0.fx-up { box-shadow: inset 0 0 0 1.5px #1a8f5a; }
+.tile.fx-l0.fx-down { box-shadow: inset 0 0 0 1.5px #d0473b; }
+.fxt { justify-self: start; display: inline-block; margin-top: 5px; font-size: 11px; font-weight: 700; border-radius: 6px; padding: 0 6px; line-height: 1.7; color: var(--ink); background: var(--surface-2); }
+.fx-up .fxt, .fxt.fxt-up { color: #1a8f5a; background: rgba(26, 143, 90, .16); }
+.fx-down .fxt, .fxt.fxt-down { color: #d0473b; background: rgba(208, 71, 59, .16); }
+@keyframes fxin { from { opacity: .1; transform: scale(.92); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .tile.fx { animation: none; } }
+.factbar { display: grid; gap: 7px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--ink); background: var(--surface); }
+.factbar p { margin: 0; }
+.factbar .fb-t { font-size: 15px; font-weight: 600; line-height: 1.5; overflow-wrap: anywhere; }
+.factbar .fb-t .fxt { margin: 0 2px 0 0; vertical-align: 1px; }
+.factbar .fb-w { font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+.factbar .fb-l { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 12.5px; color: var(--muted); }
+.factbar .fb-l .k { font-weight: 700; }
+.factbar .fb-l .k.up { color: #1a8f5a; }
+.factbar .fb-l .k.down { color: #d0473b; }
+.factbar .fb-a { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 13.5px; }
+.factbar .fb-a a { font-weight: 600; color: var(--accent); text-decoration: none; }
+.factbar .fb-a button { margin-left: auto; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 3px 12px; font-size: 13px; cursor: pointer; }
+"""
+s = exact_once('<script src="newsfilter.js"></script>', '<script src="newsfilter.js"></script>\n<script src="spread.js"></script>', s)
+i = s.index("</style>")
+s = s[:i] + FX_CSS + s[i:]
+s = exact_once('    if (fset) cls += id === state.focus ? " on" : (fset.has(id) ? "" : " dim");',
+               '    if (fset) cls += id === state.focus ? " on" : (fset.has(id) ? "" : " dim");\n    else cls += fxCls(id);', s)
+s = exact_once("(nn ? '<span class=\"nw\">사실 ' + nn + \"</span>\" : \"\") + \"</button>\";",
+               "(nn ? '<span class=\"nw\">사실 ' + nn + \"</span>\" : \"\") + (fset ? \"\" : fxTag(id)) + \"</button>\";", s)
+s = exact_once('    var fset = state.focus ? neighbors(state.focus) : null;\n    var h = "";\n    h += \'<div class="crumbs">',
+               '    var fset = state.focus ? neighbors(state.focus) : null;\n    fxCompute(id);\n    var h = "";\n    h += \'<div class="crumbs">', s)
+s = exact_once("    h += '<section class=\"sec\" id=\"s-flow\"><h2>흐름도</h2>",
+               "    if (FX) h += fxBar(id);\n    h += '<section class=\"sec\" id=\"s-flow\"><h2>흐름도</h2>", s)
+s = exact_once('  function draw() {\n    if (CH[state.route]) renderChain(state.route);',
+               '  function draw() {\n    if (!CH[state.route]) FX = null;\n    if (CH[state.route]) renderChain(state.route);', s)
+s = exact_once('    var coHit = h.match(/^co-(.+)$/), openCo = null;',
+               '    var coHit = h.match(/^co-(.+)$/), openCo = null;\n'
+               '    var fxHit = h.match(/^f-(.+)-([0-9a-f]{12})$/);\n'
+               '    if (fxHit && CH[fxHit[1]]) { pendingFact = fxHit[2]; h = fxHit[1]; try { history.replaceState(null, "", "#" + h); } catch (e) {} }', s)
+s = exact_once('    if (changed) { state.focus = null; state.filter = "all"; }',
+               '    if (changed) { state.focus = null; state.filter = "all"; FXID = null; }\n'
+               '    if (pendingFact && CH[r]) { FXID = pendingFact; fxPending = true; state.focus = null; }\n'
+               '    pendingFact = null;', s)
+s = exact_once('    if ((changed || state.focus) && !pendingJumpUsed) {\n      if (state.focus) scrollToId("s-flow"); else window.scrollTo(0, 0);\n    }',
+               '    if (fxJump()) { /* 번지는 모습으로 이동했다 */ }\n'
+               '    else if ((changed || state.focus) && !pendingJumpUsed) {\n      if (state.focus) scrollToId("s-flow"); else window.scrollTo(0, 0);\n    }', s)
+s = exact_once('    if (t.hasAttribute("data-unfocus")) {',
+               '    if (t.hasAttribute("data-unfact")) { FXID = null; var yf = window.pageYOffset; draw(); window.scrollTo(0, yf); return; }\n'
+               '    if (t.hasAttribute("data-fact")) { FXID = t.getAttribute("data-fact"); fxPending = true; state.focus = null; draw(); fxJump(); return; }\n'
+               '    if (t.hasAttribute("data-unfocus")) {', s)
+
 left = [m.start() for m in re.finditer(r"index\.html|company\.html", s)]
 if left:
     sys.exit("남은 뉴스 링크: %d곳" % len(left))

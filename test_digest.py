@@ -133,5 +133,49 @@ class Month(unittest.TestCase):
         self.assertNotIn("old", ids)
 
 
+class Impact(unittest.TestCase):
+    """호재·악재 표시 (tone · impact · why)"""
+
+    def test_marks_pass_through(self):
+        ok, err = run(fact(tone="up", why="분기 실적이 늘어 장비 발주가 이어진다",
+                           impact=[{"co": "skh", "dir": "up", "sup": "up"}]))
+        self.assertEqual(err, [])
+        self.assertEqual(ok[0]["tone"], "up")
+        self.assertEqual(ok[0]["impact"], [{"co": "skh", "dir": "up", "sup": "up"}])
+        self.assertEqual(ok[0]["why"], "분기 실적이 늘어 장비 발주가 이어진다")
+
+    def test_no_marks_is_fine(self):
+        ok, err = run(fact())
+        self.assertEqual(err, [])
+        self.assertNotIn("tone", ok[0])
+        self.assertNotIn("impact", ok[0])
+
+    def test_bad_values_rejected(self):
+        self.assertEqual(run(fact(tone="good", why="이유"))[0], [])
+        self.assertEqual(run(fact(why="이유", impact=[{"co": "skh", "dir": "strong"}]))[0], [])
+        self.assertEqual(run(fact(why="이유", impact=[{"co": "skh", "dir": "up", "sup": "mixed"}]))[0], [])
+
+    def test_impact_company_must_be_named(self):
+        ok, err = run(fact(why="이유", impact=[{"co": "sec", "dir": "up"}]))
+        self.assertEqual(ok, [])
+        self.assertTrue(any("companies" in e for e in err))
+
+    def test_why_is_required_and_checked(self):
+        self.assertEqual(run(fact(tone="up"))[0], [])                                  # 이유 없음
+        self.assertEqual(run(fact(why="이유만 있음"))[0], [])                           # 표시 없이 이유만
+        self.assertEqual(run(fact(tone="up", why="가" * 81))[0], [])                    # 너무 김
+        self.assertEqual(run(fact(tone="up", why="영업이익이 25% 늘었다"))[0], [])       # 사실 문장에 없는 숫자
+        self.assertEqual(run(fact(tone="up", why="실적이 좋아 매수 추천"))[0], [])       # 투자 권유로 읽힐 말
+        self.assertEqual(len(run(fact(tone="up", why="3분기 영업이익이 10조원을 넘었다"))[0]), 1)
+
+    def test_marks_survive_publish(self):
+        now = dt.datetime(2026, 11, 9, 0, 0, tzinfo=dt.timezone.utc)
+        ok, _ = run(fact(tone="down", why="이유", impact=[{"co": "skh", "dir": "down", "cust": "down"}]))
+        out = D.publish(ok, {"from": "2026-11-08T20:00:00Z", "to": "2026-11-09T00:00:00Z"}, None, now)
+        row = out["chains"]["hbm"][0]
+        self.assertEqual(row["impact"][0]["cust"], "down")
+        self.assertEqual(row["tone"], "down")
+
+
 if __name__ == "__main__":
     unittest.main()

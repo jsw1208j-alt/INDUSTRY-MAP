@@ -134,6 +134,29 @@
 - 화면 아래 "자료:" 줄은 그 실행에서 실제로 쓴 자료만 적는다(공공누리·GDELT 는 출처 표시가 조건).
 - 시험: `python -m unittest test_collect_public.py`, `python collect_public.py --dry-run` (인터넷 필요). `--dart-date 20261106` 으로 지난 날 공시를 받아 볼 수 있다.
 
+## 개인판 2 (`v2.html` · `map2.html`)
+
+구글 뉴스 재료로 Claude 가 쓴 사실 요약이 메인인 판이다. 개인용이고 출시판에는 들어가지 않는다 (`build_public.mjs` 금지 목록).
+사실마다 호재·악재를 표시하고, 그 표시를 공급망 지도의 거래 관계·경쟁 묶음에 얹어 옆 회사로 번지는 곳을 계산한다.
+
+| 화면 | 주소 | 무엇을 |
+|---|---|---|
+| 오늘 | `v2.html` | 내 종목 레이더 · 해외 소식 → 한국 종목 · 숨은 수혜주·피해주 · 다음 차례 · 사건으로 종목 찾기, 그 아래 산업별 핵심 흐름 |
+| 내 종목 | `v2.html#my` | 관심종목(이 기기에만 저장)과 그 고객사·공급사·경쟁사 소식. 옆 회사의 일이 번져 오면 '레이더' |
+| 찾기 | `v2.html#find=낱말` | 낱말이 들어간 사실을 찾고, 호재·악재가 걸린 종목을 공급망까지 따라가 모음 |
+| 숨은 수혜주·피해주 | `v2.html#hidden` | 기사에 이름은 없지만 공급망으로 바로 이어진 회사 (최근 7일) |
+| 해외 → 한국 | `v2.html#us` | 해외 회사만 나온 사실과 거기에 이어진 한국 종목 (최근 3일) |
+| 다음 차례 | `v2.html#next` | 고객사·공급사·경쟁사는 실적을 냈는데 아직 실적이 확인되지 않은 회사 |
+| 번지는 곳 | `v2.html#f-<사실 id>` | 사실 하나가 직접 → 1단계 → 2단계로 번지는 곳 |
+| 지도에서 번지는 모습 | `map2.html#f-<산업>-<사실 id>` | 흐름도 칸에 초록(호재)·빨강(악재)이 단계별로 켜짐 |
+
+- 표시 형식과 검사: `digest.py` 의 `clean_impact` (`tone`·`impact`·`why`). 붙이는 기준은 `tools/digest_prompt.md` 6번.
+- 번지는 계산: `spread.js` (요약과 지도가 같이 씀). 지도의 거래 관계에는 매출 비중이 없어서 영향의 크기는 알 수 없다.
+- 경쟁 묶음: `python tools/export_graph.py` 가 `map.html` 의 `PEERS` 를 `data/graph.json` 에 같이 뽑는다. `map.html` 을 고치면 `tools/make_map2.py` 와 함께 다시 돌린다.
+- 다음 차례 자료: `python tools/reported.py` → `data/reported.json` (기업 카드의 마지막 분기 + 공시 목록의 실적 공시). 공시 목록에 안 잡힌 지난 발표는 '아직'으로 남을 수 있다.
+- 이미 실린 사실에 표시를 붙이거나 고칠 때: `python tools/impact_backfill.py` (파일 머리말 참고).
+- 시험: `python -m unittest test_digest.py test_reported.py`
+
 ## 다음 단계
 
 1. ~~매시간 검색·분류~~ ← 지금 여기

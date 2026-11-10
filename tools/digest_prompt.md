@@ -12,9 +12,12 @@
    {"window": <digest_input.json 의 window 그대로>,
     "chains": {"<산업 id>": [
       {"text": "사실 한두 문장", "date": "기사 날짜 YYYY-MM-DD (한국 시간)", "companies": ["종목 id"], "cluster_ids": ["묶음 id"],
-       "sources": [{"name": "언론 이름", "url": "기사 링크", "evidence": "원문에서 옮겨 적은 짧은 구절"}]}
+       "sources": [{"name": "언론 이름", "url": "기사 링크", "evidence": "원문에서 옮겨 적은 짧은 구절"}],
+       "tone": "up", "why": "그렇게 본 이유 한 줄",
+       "impact": [{"co": "종목 id", "dir": "up", "sup": "up", "cust": "down", "peer": "up"}]}
     ]}}
    ```
+   `tone`·`why`·`impact` 는 호재·악재 표시다 (아래 6번). 판단이 안 서면 셋 다 빼도 된다.
 5. 쓰는 규칙
    - **사실만.** 누가·언제·무엇을 했는지, 숫자. 기자의 해석·전망·형용사는 뺀다. 증권사 전망은 "~라는 전망이 나왔다"처럼 누구의 말인지 밝힌다.
    - **내 문장으로.** 기사 문장을 이어 붙이지 않는다 (검사기가 20자 넘게 같으면 떨어뜨린다).
@@ -28,17 +31,30 @@
    - 산업마다 많아야 5개. 쓸 만한 사실이 없으면 그 산업은 비운다.
    - 기사 묶음이 많으면 기사 수가 많은 묶음부터 본다. 한 번에 35개 산업을 다 못 보면 기사가 많은 산업부터 하고 나머지는 다음 회차로 넘긴다.
    - 이미 data/digest.json 에 있는 사실과 같은 내용은 다시 쓰지 않는다. 새로 바뀐 점이 있을 때만 쓴다.
-6. `python digest.py check` 로 검사하고, 떨어진 항목은 고치거나 지운다. 지어서 통과시키지 않는다.
-7. `python digest.py check --publish` → `data/digest.json` 갱신.
+6. 호재·악재 표시. 화면이 이 표시를 공급망 지도에 얹어 '숨은 수혜주·피해주', '내 종목 레이더', '지도에서 번지는 모습'을 계산한다. 틀린 표시는 엉뚱한 회사까지 번지므로 **확실할 때만** 붙인다.
+   - 기준은 **그 회사의 사업·실적**이다. 주가가 오를지 내릴지가 아니다.
+   - `tone`: 이 사실이 그 산업에 호재(`up`)·악재(`down`)·엇갈림(`mixed`)인지. 단순 일정·인사·행사처럼 방향이 없으면 뺀다.
+   - `impact`: 문장에 이름이 나온 회사(`companies` 안의 id)마다 한 줄. `dir` 은 그 회사에 `up`·`down`·`mixed`. 방향이 분명하지 않은 회사는 넣지 않는다.
+   - 옆 회사로 번지는 방향은 **이치가 분명할 때만** 적는다. 없으면 그 키를 뺀다.
+     - `sup`(그 회사에 납품하는 공급사): 주문이 늘 일(수주, 증설, 투자 확대, 판매 호조, 큰 이익으로 투자 여력 확대)이면 `up`, 줄 일(감산, 투자 축소, 파업·가동 중단, 판매 부진)이면 `down`.
+     - `cust`(그 회사 제품을 사는 고객사): 값 인상·공급 차질이면 `down`, 값 인하·공급 확대면 `up`.
+     - `peer`(같은 일을 하는 경쟁사): 경쟁사의 사고·탈락으로 반사이익이면 `up`, 점유율을 뺏기면 `down`. 업계 전체 가격이 같이 오르는 일이면 `up`.
+     - 실적 숫자만 전하는 사실, 증권사 의견, 소송·규제, 주주환원은 보통 옆으로 번지지 않는다. `dir` 만 적는다.
+   - `why`: 그렇게 본 이유를 내 말로 한 줄(80자 이하). 숫자는 그 사실 문장에 있는 것만 쓴다. '매수·매도·추천' 같은 말은 쓰지 않는다 (검사에서 떨어진다).
+   - 문장에 회사 이름이 나오면 `companies` 에 그 종목 id 를 빠뜨리지 않는다. 내 종목 피드와 레이더가 이것으로 사실을 찾는다.
+   - 이미 실린 사실의 표시를 고치려면 `tools/impact_backfill.py` 를 쓴다 (파일 머리말 참고).
+7. `python digest.py check` 로 검사하고, 떨어진 항목은 고치거나 지운다. 지어서 통과시키지 않는다.
+8. `python digest.py check --publish` → `data/digest.json` 갱신.
    - 이어서 `python digest.py check --draft work/digest_draft.json --store month --publish` → `data/digest_month.json`(9월 이후 주요 사실, 120일 보관)에도 쌓는다. 실적·수주·정책·사고처럼 한 달 뒤에도 의미가 있는 사실만 남기고 싶으면, 그 사실만 담은 초안을 따로 써서 넣어도 된다. 여기서 떨어진 것(날짜·근거 없음)은 고치거나 뺀다.
-8. 산업별 핵심 흐름(`data/brief.json`)을 새 사실에 맞게 고친다. 개인판 2 화면 맨 위에 보이는 산업 요약이다.
+9. 산업별 핵심 흐름(`data/brief.json`)을 새 사실에 맞게 고친다. 개인판 2 화면 맨 위에 보이는 산업 요약이다.
    - 이번에 사실이 들어간 산업만 본다. `line`(한 줄 요약)과 `points`(요점 2~4개), `watch`(볼 것 1~3개)를 지금 흐름에 맞게 다시 쓴다. 바뀐 게 없으면 손대지 않는다.
    - 요점은 이미 검증된 사실(data/digest.json, data/digest_month.json)을 묶어 정리한 것이어야 한다. 새 주장이나 전망을 지어내지 않는다.
    - 숫자는 같은 산업의 사실 문장에 있는 숫자만 쓴다. `python tools/brief_check.py --touch` 가 통과해야 한다.
    - 새 실적 발표가 사실로 들어왔으면 `data/earnings.json` 의 rows 에 한 줄 추가한다 (id·chain·date·name·rev·op·chg, 예상치가 기사에 있으면 est·surprise). 지난 일정은 calendar 에서 빼고, 기사에 나온 새 일정(실적 발표일, 회담, 시한)은 넣는다.
    - 산업 핵심 숫자(`data/metrics.json`)가 새 사실로 바뀌었으면 값(v)·설명(d)을 고치고, 시계열(series)이 있으면 새 값을 뒤에 붙인다.
    - `python tools/insights_check.py` 가 통과해야 한다 (숫자는 사실 문장이나 그 행의 ev 에 있어야 함).
-9. `python -m unittest -q test_digest.py` 통과를 확인하고, `data/digest.json`·`data/digest_month.json`·`data/brief.json`·`data/earnings.json`·`data/metrics.json` 만 커밋해 `main` 에 올린다. 메시지: `팩트 요약 HH:MM`.
+   - 끝으로 `python tools/reported.py` 를 돌려 `data/reported.json`('다음 차례' 화면: 이번 분기 실적이 나온 회사와 아직인 회사)을 새로 만든다. 분기가 바뀌면 `data/earnings.json` 의 `quarter` 를 먼저 고친다.
+10. `python -m unittest -q test_digest.py test_reported.py` 통과를 확인하고, `data/digest.json`·`data/digest_month.json`·`data/brief.json`·`data/earnings.json`·`data/metrics.json`·`data/reported.json` 만 커밋해 `main` 에 올린다. 메시지: `팩트 요약 HH:MM`.
    - 수집기도 매시간 main 에 커밋하므로 올리기 전에 `git pull --rebase origin main` 을 한다. 밀리면 한 번 더 받고 다시 올린다.
    - 통과한 사실이 0개면 커밋하지 않는다.
-10. 끝나면 산업별로 몇 개를 올렸는지, 검사에서 몇 개가 떨어졌는지 한두 줄로 남긴다.
+11. 끝나면 산업별로 몇 개를 올렸는지, 검사에서 몇 개가 떨어졌는지 한두 줄로 남긴다.

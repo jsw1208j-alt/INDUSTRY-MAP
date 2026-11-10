@@ -19,6 +19,13 @@
   - 모르는 산업 id, 모르는 종목 id
 근거(evidence)는 검사에만 쓰고 data/digest.json 에는 싣지 않는다.
 
+호재·악재 표시 (선택)
+  사실마다 tone(산업 전체에 호재 up / 악재 down / 엇갈림 mixed), impact(이름이 나온 회사별 방향),
+  why(그렇게 본 이유 한 줄)를 붙일 수 있다. 화면은 이것과 공급망 지도를 엮어 고객사·공급사·경쟁사로
+  번지는 곳을 계산한다. 형식이 틀리면 그 사실은 떨어진다.
+    impact: [{"co": 종목 id(그 사실의 companies 안), "dir": up|down|mixed,
+              "sup": 공급사에 주는 영향 up|down, "cust": 고객사에 주는 영향, "peer": 경쟁사에 주는 영향}]
+
 data/digest.json 은 구글 뉴스 재료로 만든 것이라 개인판 전용이다. 출시판 빌드에 들어가면 안 된다.
 
   python digest.py prep  [--hours 2] [--per-chain 8] [--chains ai-chip,hbm]
@@ -52,6 +59,11 @@ TEXT_MIN, TEXT_MAX = 12, 140
 EVIDENCE_MAX = 160       # 근거 구절 최대 길이 (기사를 통째로 옮겨 오지 못하게)
 COPY_LIMIT = 20          # 이 글자 수 이상 똑같이 이어지면 베낀 것으로 본다
 MAX_TIER = 4             # 5등급(출처 불분명) 단독 기사는 재료로 안 쓴다
+DIRS = ("up", "down", "mixed")          # 호재 · 악재 · 엇갈림
+SPREAD_DIRS = ("up", "down")            # 공급사·고객사·경쟁사로 번지는 방향
+SPREAD_KEYS = ("sup", "cust", "peer")
+WHY_MAX = 80             # 이유 한 줄 최대 길이
+WHY_BANNED = ("매수", "매도", "추천")   # 이유는 사업에 주는 영향만 쓴다. 투자 권유로 읽힐 말은 안 쓴다
 
 
 def load(path):
@@ -138,6 +150,72 @@ def fact_id(chain, text):
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
+def clean_impact(f, companies=None):
+    """사실 하나의 호재·악재 표시를 검사한다. (정리된 표시 dict, 오류 목록) 을 돌려준다.
+    표시가 하나도 없으면 ({}, []) 이다. companies 를 주면 종목 id 도 확인한다."""
+    errs, out = [], {}
+    text = (f.get("text") or "")
+    named = f.get("companies") or []
+    tone = f.get("tone") or ""
+    if tone:
+        if tone in DIRS:
+            out["tone"] = tone
+        else:
+            errs.append(f"tone 값이 이상함: {tone!r} (up·down·mixed)")
+    raw = f.get("impact") or []
+    if not isinstance(raw, list):
+        errs.append("impact 는 목록이어야 함")
+        raw = []
+    rows, seen = [], set()
+    for e in raw:
+        if not isinstance(e, dict):
+            errs.append("impact 항목이 이상함")
+            continue
+        co = e.get("co") or ""
+        if co not in named:
+            errs.append(f"impact 의 종목이 companies 에 없음: {co!r}")
+            continue
+        if companies is not None and co not in companies:
+            errs.append(f"impact 의 모르는 종목 id: {co}")
+            continue
+        if co in seen:
+            errs.append(f"impact 에 같은 종목이 두 번: {co}")
+            continue
+        seen.add(co)
+        if e.get("dir") not in DIRS:
+            errs.append(f"impact dir 값이 이상함 ({co}): {e.get('dir')!r}")
+            continue
+        row = {"co": co, "dir": e["dir"]}
+        for k in SPREAD_KEYS:
+            v = e.get(k) or ""
+            if not v:
+                continue
+            if v not in SPREAD_DIRS:
+                errs.append(f"impact {k} 값이 이상함 ({co}): {v!r} (up·down)")
+                continue
+            row[k] = v
+        rows.append(row)
+    if rows:
+        out["impact"] = rows
+    why = (f.get("why") or "").strip()
+    if out and not why:
+        errs.append("호재·악재 표시에 이유(why)가 없음")
+    if why:
+        if not out:
+            errs.append("이유(why)만 있고 tone·impact 가 없음")
+        if len(why) > WHY_MAX:
+            errs.append(f"이유(why)가 {WHY_MAX}자를 넘음 ({len(why)}자)")
+        have = set(nums(text))
+        miss = [n for n in nums(why) if n not in have]
+        if miss:
+            errs.append("이유(why)에 사실 문장에 없는 숫자: " + ", ".join(miss))
+        bad = [w for w in WHY_BANNED if w in why]
+        if bad:
+            errs.append("이유(why)에 쓰면 안 되는 말: " + ", ".join(bad))
+        out["why"] = why
+    return (out if not errs else {}), errs
+
+
 def check(draft, news, chains, companies, monthly=False):
     """초안을 검사해 (통과한 사실 목록, 오류 목록) 을 돌려준다.
     monthly=True 이면 news.json 묶음 연결 대신 출처마다 근거 구절과 사실 날짜를 요구한다."""
@@ -190,6 +268,8 @@ def check(draft, news, chains, companies, monthly=False):
                 if longest_common(text, e) >= COPY_LIMIT:
                     errs.append(f"원문과 {COPY_LIMIT}자 넘게 같음: {e[:40]}…")
                     break
+            marks, mark_errs = clean_impact(f, companies)
+            errs.extend(mark_errs)
             if errs:
                 errors.extend(f"{where} {m}" for m in errs)
                 continue
@@ -207,6 +287,7 @@ def check(draft, news, chains, companies, monthly=False):
             }
             if f.get("date"):
                 row["date"] = f["date"]
+            row.update(marks)
             ok.append(row)
     return ok, errors
 
@@ -238,7 +319,7 @@ def publish(ok, window, prev=None, now=None):
 
 
 def publish_month(ok, prev=None, now=None):
-    """월간 요약: 날짜 기준으로 45일 남기고, 산업별 최신 12개."""
+    """월간 요약: 날짜 기준으로 MONTH_KEEP_DAYS 일 남기고, 산업별 최신 MONTH_MAX_PER_CHAIN 개."""
     now = now or dt.datetime.now(dt.timezone.utc)
     keep_from = (now - dt.timedelta(days=MONTH_KEEP_DAYS)).strftime("%Y-%m-%d")
     chains = {}

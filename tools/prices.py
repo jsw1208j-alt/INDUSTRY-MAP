@@ -137,7 +137,7 @@ def summary(days, closes):
             "hi": max(win), "lo": min(win)}
 
 
-def get(url, tries=3, timeout=20):
+def get(url, tries=2, timeout=12):
     last = None
     for i in range(tries):
         try:
@@ -185,6 +185,9 @@ def markets():
     return m
 
 
+YAHOO_OK = [True]
+
+
 def one(item, known, rng):
     """한 종목 받기 → (id, 심볼, 통화, rows, 메모)"""
     cid, c, market = item
@@ -192,7 +195,7 @@ def one(item, known, rng):
     cands = candidates(c.get("code"), cc, market)
     if known.get(cid) in cands:
         cands = [known[cid]] + [x for x in cands if x != known[cid]]
-    for sym in cands:
+    for sym in (cands if YAHOO_OK[0] else []):
         try:
             cur, rows = fetch_yahoo(sym, rng)
             if len(rows) >= 5:
@@ -227,9 +230,19 @@ def main(argv):
     items = [(k, v, mk.get(k, "")) for k, v in cos.items()
              if (not only or k in only) and candidates(v.get("code"), v.get("country") or "", mk.get(k, ""))]
     t0 = time.time()
+    try:                                       # 야후가 막혔으면 처음부터 네이버(한국 종목)만 쓴다
+        YAHOO_OK[0] = len(fetch_yahoo("MSFT", "5d")[1]) > 0
+    except Exception as e:  # noqa: BLE001
+        YAHOO_OK[0] = False
+        print("야후 시험 실패:", e)
+    print("야후 %s · 종목 %d개" % ("사용" if YAHOO_OK[0] else "건너뜀", len(items)), flush=True)
     ok, fail, via = 0, [], {"yahoo": 0, "naver": 0}
-    with ThreadPoolExecutor(3) as ex:
+    done = 0
+    with ThreadPoolExecutor(4) as ex:
         for cid, sym, cur, rows, how in ex.map(lambda it: one(it, known, rng), items):
+            done += 1
+            if done % 100 == 0:
+                print("  %d/%d · 성공 %d · %.0f초" % (done, len(items), ok, time.time() - t0), flush=True)
             if not sym:
                 fail.append(cid)
                 continue

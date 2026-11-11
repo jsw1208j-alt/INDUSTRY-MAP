@@ -1,9 +1,156 @@
 {
- "updated": "2026-11-10T08:28:49Z",
+ "updated": "2026-11-11T09:19:10Z",
  "keep_days": 120,
  "note": "섹터·기업별 주요 사실. 기사를 Claude 가 읽고 사실만 골라 다시 쓴 요약. 개인판 전용.",
  "chains": {
   "ai-chip": [
+   {
+    "id": "360f684c8d12",
+    "text": "미국 블랙리스트에 올라 있는 중국의 군 연계 대학이 엔비디아 H200 칩을 사들였다고 로이터가 보도했다.",
+    "companies": [
+     "nvda"
+    ],
+    "status": "confirmed",
+    "outlets": 4,
+    "sources": [
+     {
+      "name": "이데일리",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPTGtyamF0NDJTaTE4OWU5TnRQZTdBVnE4c2FvcExxZ2UyMlI0cVBieWRHVmdTdm9BMm1SSnByN1ppeWNvZ0lUNGF0NUlRdGt0UEFWTUw1ZE85ajZRdkxnR1hrRHl1ZUpTUV95aEhBZmZ1dnhVeExTdm44ekhCUFhTbQ?oc=5"
+     },
+     {
+      "name": "머니투데이",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFA4RndPUmIzbzJOM3VZcERaWThXeTBjMVVHQkk5YkpFMHQ3QUVIeHp4NzlmM054T0xyOTdyaEJ5a2NpNDBsRmN3NDg4NGhLSXVZVE5SYTZOaE5nZHZ6d2NXRlJ4ODFpelJy0gFuQVVfeXFMTmNXRE4xcDNKOGJTZ2JIV2NFSFJEeXlCUHFCekZ0MEprRFdEQjFkYm9UVnU0SVFpYVgzRnRhZTZ0eVV0dHQ1MGszeXNFWFJ0azhtNmJOZHY5RDNzUEh2cDdOQ0tpVk80RldnZ0RScXc?oc=5"
+     },
+     {
+      "name": "SBS Biz",
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5MdVNaRm1fYm5udmxNTFp4dS1jVnFIUU1JM1E5amEyeUNjX3BYYTc1dlNIdFpETnZUendGZmRPQnZ0ZEhic3BENFl4QVBqTlRaMlhR0gFYQVVfeXFMTXlvMXN1aXRGSk5ldU9IRkNBNGIzSWV3WWRuOTBPOV9SV1pxeFIwRXg1cldsbVNQdnZVVC1nbVJZYS1fRFQ5TXFiZGQyTWdtRjRNLWVsUDBsMw?oc=5"
+     },
+     {
+      "name": "KBS 뉴스",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1ET0dmbXVUSVdLYWJpTk10NzE2Njg0R3NWYVFBZWxUa2FhUVZ3RDg5RGo5QnF3ck5YOTJsVnE0RlNtenVlWFdLbklEUWU0bFo1WENNUW9ualB0MEE?oc=5"
+     }
+    ],
+    "date": "2026-11-11",
+    "tone": "down",
+    "impact": [
+     {
+      "co": "nvda",
+      "dir": "down"
+     }
+    ],
+    "why": "수출 통제의 허점이 드러나 엔비디아 칩의 중국 판매 심사가 까다로워질 수 있다"
+   },
+   {
+    "id": "d9d0bb102d39",
+    "text": "미국 당국이 10조원어치 엔비디아 AI 칩이 중국으로 넘어간 경위를 조사하고 있다고 한국경제가 보도했다.",
+    "companies": [
+     "nvda"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "한국경제",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE96RGEtMXRTR1VsU2J1RmcwNlFhNS1mYUc1QlJmTzcxa3g2SFV3OXBCOEhXeXhmNFUzNW05V3U1QlVzWFB2U3BFZHB5X1FFallPVEdfdlB1Z3phdw?oc=5"
+     }
+    ],
+    "date": "2026-11-11",
+    "tone": "down",
+    "impact": [
+     {
+      "co": "nvda",
+      "dir": "down"
+     }
+    ],
+    "why": "칩 반출 조사가 넓어지면 엔비디아의 수출 규제 부담이 커진다"
+   },
+   {
+    "id": "7a43829c073f",
+    "text": "엔비디아 다음 수장 후보로 리사 수 AMD CEO도 거론된다는 보도가 나왔다. 엔비디아는 젠슨 황 CEO 퇴진설을 일축했다.",
+    "companies": [
+     "nvda",
+     "amd"
+    ],
+    "status": "confirmed",
+    "outlets": 4,
+    "sources": [
+     {
+      "name": "연합뉴스",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5ENV9nTGozVXMySVFlei1aZzAwTkpjdU5wR0FJT2xFSkpoVElXX2loWjZBZU5Zc1FxLXVWMmx2dy03VjR5dU4wc1dJTDk2enZjczBNVzdPTHRfU0k?oc=5"
+     },
+     {
+      "name": "파이낸셜뉴스",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE82NHdTeGtud08zakZ4TFhUeXFlaFg1SmpDWHhRcnFCUWtuaEZ4UmJlcDFxT1RwUy13cWVCQ0YwSDczTW11ZW1tOE1yeWdoOUgzWU9fbjRJZHktZw?oc=5"
+     },
+     {
+      "name": "YTN",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBLVzNva1dQbDJSVFJKMXdDUC0yOVphb0k4RkZ6bEUxMTNvLUd5U0tTMElObDVqUE14akFxb3g5LTM4ZXNodG15SzRLTGsxczN5RDNFcjBlVG5TYmNlZlE?oc=5"
+     },
+     {
+      "name": "한국경제",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1DaUotTUJEV29GRkFJNFJsRUZReVlxYnB2N3psMkRLMENMNG5vTXJkbzdxZ0FSdlRNamswbUF6TEw3akZPRlVnMzlpNkxFOGs2Rk1qWElPZmFBZw?oc=5"
+     }
+    ],
+    "date": "2026-11-11",
+    "tone": "down",
+    "impact": [
+     {
+      "co": "nvda",
+      "dir": "down"
+     }
+    ],
+    "why": "회사가 부인해도 후계 논의가 공개적으로 나올 만큼 리더십 불확실성이 이어진다"
+   },
+   {
+    "id": "5f58d6a84b82",
+    "text": "TSMC가 일본 구마모토 2단계 공장에서 3나노 공정 칩을 만들겠다고 밝혔다.",
+    "companies": [
+     "tsmc"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "파이낸셜뉴스",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBaLVZMNWQ2WndfdTE0X2RwQ1VCVjdiSzRIYlNaLXZmRGk2Y2ZQUzFjT2JRQVZkbHg0amduUzVpSG5oV2tOdW0wX1RyelZEOHMzSTVPbzQ1WWhjZw?oc=5"
+     }
+    ],
+    "date": "2026-11-11",
+    "tone": "up",
+    "impact": [
+     {
+      "co": "tsmc",
+      "dir": "up",
+      "sup": "up"
+     }
+    ],
+    "why": "일본 공장을 첨단 공정으로 올리면 장비·소재 발주가 늘어난다"
+   },
+   {
+    "id": "f2daee97fbd7",
+    "text": "TSMC가 역대 최대 매출을 올렸고 55조원 규모 투자에 나선다고 머니투데이가 전했다.",
+    "companies": [
+     "tsmc"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "머니투데이",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5lbTh4TkJLMUtXUlFuMWp4Q3hWTTRiLWFHb1doU0ZMM000NGpxa3hwRTRkeFR6QnJxeGk5OGROVG9GSUNJTzVKUmh5aTc3VkRGeTlnMnZTZVFTQ2ZVc2hFX2wzSFRUYmF5dDZ3RnNIbndjZ9IBckFVX3lxTE5lbTh4TkJLMUtXUlFuMWp4Q3hWTTRiLWFHb1doU0ZMM000NGpxa3hwRTRkeFR6QnJxeGk5OGROVG9GSUNJTzVKUmh5aTc3VkRGeTlnMnZTZVFTQ2ZVc2hFX2wzSFRUYmF5dDZ3RnNIbndjZw?oc=5"
+     }
+    ],
+    "date": "2026-11-11",
+    "tone": "up",
+    "impact": [
+     {
+      "co": "tsmc",
+      "dir": "up",
+      "sup": "up"
+     }
+    ],
+    "why": "큰 투자가 이어져 장비·소재와 메모리 주문이 늘어난다"
+   },
    {
     "id": "06809652aecc",
     "text": "엔비디아 주주들이 9일(현지시간) 미 캘리포니아 북부 연방지법에 회사와 젠슨 황 CEO를 상대로 집단소송을 냈다. 위험을 숨겨 주가 급락 손실을 봤다며 증권법 위반 배상을 청구했다.",
@@ -237,6 +384,63 @@
    }
   ],
   "hbm": [
+   {
+    "id": "9058b13d7f4c",
+    "text": "SK하이닉스가 용인 공장 가동을 앞두고 생산직 채용을 시작했다. 이번 채용부터 학력 제한을 없앴다.",
+    "companies": [
+     "skh"
+    ],
+    "status": "confirmed",
+    "outlets": 3,
+    "sources": [
+     {
+      "name": "뉴스핌",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE45SlpnTlZXaWREUXMtM0M1RXp0d3JIR2hDMG01ZjdtQXR2X2J0cUxfV0dMeVI4S0JsUjhKc1I4X2tFdVluQThUUWZKbVFkNlRjMElWb2xGdDB6NTdG?oc=5"
+     },
+     {
+      "name": "한경매거진",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5GREprbkxDcGh0b0pQRFhHejRpRkFza0g3WkF6cWdjdnMzeVdPeHV1a0JVRk93VFM5dGFPbGFrd1NVRi1mWjNYSlBxSDNZR3pGc3FHeW5mUjJJVmpfVWV1MzFmb3RlMk0?oc=5"
+     },
+     {
+      "name": "www.ebn.co.kr",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1EdVk3eTZPaHVmX2pwUDZhMFJLdWNkQ0FjcmZjY2pSTFJlSVRUXzJUd1dMNG5jSElqd2RNOTA1ZllYWllUbks1SDdZRzdUTjdpZ2xWWGh4LXNPc0g4UnVaVXVPRzFlU1dj?oc=5"
+     }
+    ],
+    "date": "2026-11-11",
+    "tone": "up",
+    "impact": [
+     {
+      "co": "skh",
+      "dir": "up",
+      "sup": "up"
+     }
+    ],
+    "why": "용인 새 공장의 가동 준비가 진행돼 장비·소재 발주가 이어진다"
+   },
+   {
+    "id": "2da8ec78ea30",
+    "text": "LG화학이 HBM 접합 소재 NCF에 이어 MR-MUF 소재 개발에 들어갔다고 전자신문이 보도했다. 일본 업체가 주도해 온 분야다.",
+    "companies": [
+     "lgchem"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "전자신문",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE83UFpKRGRGQ2FyVjRxYUlhc1Vtd0kxWDJ4MHA1ZGJsbzk4UlNtOTQ3WTlXTDE1TkE0eG9mZlVzalptOXF6OHFzZWVXRjlyZw?oc=5"
+     }
+    ],
+    "date": "2026-11-11",
+    "tone": "up",
+    "impact": [
+     {
+      "co": "lgchem",
+      "dir": "up"
+     }
+    ],
+    "why": "일본이 쥐고 있던 HBM 접합 소재를 국산으로 넓히는 움직임이다"
+   },
    {
     "id": "f7d4a88d11f7",
     "text": "쎄크가 마이크론 싱가포르 법인에 HBM용 X-ray 검사장비 'NF120 시리즈'를 공급한다. 계약액은 약 58억원으로 지난해 매출의 9.84%다.",
@@ -639,6 +843,36 @@
   ],
   "battery": [
    {
+    "id": "9a92b06e5041",
+    "text": "BMW가 삼성SDI, LG에너지솔루션과 배터리 셀 공급 계약을 맺었고 유럽과 미국 물량에 쓴다고 스포츠경향이 전했다.",
+    "companies": [
+     "sdi",
+     "lgensol",
+     "bmw"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "스포츠경향",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBDOWxNZExLTEM4eWVKTUxkRVBiZzY0YUdFODdzTTNrLWhRX01FNms3UENQdV9Pd1l6dUl0T001M19TMDRFRlVtb3lCVlVXTE1pay1DcndYRndwaXRzVGfSAWNBVV95cUxObWhCc3NZVVd3cHRMaWtOd2ZaRkhFMGZYc19UYjhWS3FzN3RqSDFJY0lOVklhZ0NoYUpXS01vdlRsTDljSXFWSGN5T3JNY2xMbDZiR0VTQndVTEVPd01GajFVamc?oc=5"
+     }
+    ],
+    "date": "2026-11-11",
+    "tone": "up",
+    "impact": [
+     {
+      "co": "sdi",
+      "dir": "up"
+     },
+     {
+      "co": "lgensol",
+      "dir": "up"
+     }
+    ],
+    "why": "유럽 완성차 업체에 셀을 대는 계약으로 판매처가 넓어진다"
+   },
+   {
     "id": "bc2e6bc785e6",
     "text": "이차전지 조립장비 업체 엠플러스가 P-CBO 200억원과 신한은행 장기자금 150억원을 조달했다. 상반기 사모사채 200억원을 더해 550억원으로, 방산용 배터리 장비·전고체 조립장비·자율이동로봇 수주에 쓴다.",
     "companies": [],
@@ -988,6 +1222,86 @@
    }
   ],
   "money": [
+   {
+    "id": "631b46761507",
+    "text": "TSMC가 앤트로픽과 오픈AI에 각각 최대 5억달러를 투자하기로 했다. 지분을 확보해 제휴 관계를 만들려는 것으로 전해졌다.",
+    "companies": [
+     "tsmc",
+     "anthropic",
+     "openai"
+    ],
+    "status": "confirmed",
+    "outlets": 3,
+    "sources": [
+     {
+      "name": "연합뉴스",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBsNFZwZmtiTDl1Q2lkWjU3VGNBbXBwYjZzVTdLN2VPOU9fS08zVS1rdnlKa0tfT2FYNHFXWnZhN1RDWHAzS3FIWGZLZHl0QVpiZEpUdVkzS0ptekXSAWBBVV95cUxNejVIQlJ4MGdUeGh2cTNKeXhzRF9iWS01NUxYWjg1bmprdEZzajVtM1B1Q1Z5Q1Z3dUNUSHhaN1UxNlFOXzVaTGppbTVhejZ0NG1MeWltMU5xY1F5cGhmcmQ?oc=5"
+     },
+     {
+      "name": "서울경제",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFA4NllSOWR5TDlkcDltaFoyRWlUdmdLajdIeElsNzJKMmxOSHRyTVFVNFBNR05YMzJhR3pzMUtkbkJmTkg0Y3BCOE1sNUVaYko2MXfSAVNBVV95cUxQLW5DZl9YRXRpMHU0S2FfMEpPcklSenh6aEtWTkpjU1dZNE4wRlppd24xTEp5S3lzMFZmdEljSU5XRUtFZnBOUjhlWmxkaml0V3phUQ?oc=5"
+     },
+     {
+      "name": "Chosunbiz",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNNGhQM3ZTbXFBTXVwd2pSbXdtUWx5RGNnM054NGhiNlhmNF9seXR4XzlKd0FVdlhJdi1STjBFWkd5QWpCa01mbDBTVDUzUEFKTl9tam9BRDdQVmdmbHpKOUF2a3JNcTBJbjNVYk9HWTFoT2c0MFFzdmNQajdzd2Jlakxn?oc=5"
+     }
+    ],
+    "date": "2026-11-11",
+    "tone": "up",
+    "impact": [
+     {
+      "co": "anthropic",
+      "dir": "up"
+     },
+     {
+      "co": "openai",
+      "dir": "up"
+     }
+    ],
+    "why": "칩을 만드는 TSMC가 주주로 들어와 두 회사의 자금과 칩 조달 기반이 넓어진다"
+   },
+   {
+    "id": "4be2e63c8f8b",
+    "text": "앤트로픽이 공모가를 올리는 방안을 검토하고 있으며, 기업가치 전망이 1.4조달러에서 1.5조달러로 높아졌다고 머니투데이가 보도했다.",
+    "companies": [
+     "anthropic"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "머니투데이",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE56b0NtRmROY2RWT3hIV18xbUR3LVZDaWEtYnVnb3pPNWl0RUtVT2tBQnI1YVA4akRXSUNHWUhuZU40VDBnVnBWbnFSd256Wjd5akpXZXJwYzRWR1I2eEs4VFhhWktlM3pQ0gFuQVVfeXFMUFJwdEIxenFlQkpwOS1zdk8zb2tjeUVrUnNaRlNPQ3l5bmFJaU5STE11Q0lpdTdTQlV6SDZHQ0JYYXN1aWhsanJBZGNNZHgzZFIwSkhHRk5vYlktM1B1SHRjdVYzVVY5YjdvTVF2UkE?oc=5"
+     }
+    ],
+    "date": "2026-11-11",
+    "tone": "up",
+    "impact": [
+     {
+      "co": "anthropic",
+      "dir": "up",
+      "sup": "up"
+     }
+    ],
+    "why": "공모가가 오르면 상장으로 조달하는 돈이 늘어 컴퓨팅 투자 여력이 커진다"
+   },
+   {
+    "id": "fba19b2061f9",
+    "text": "코어위브 최고경영자가 엔비디아와의 협력 관계가 달라질 이유는 없다고 말했다.",
+    "companies": [
+     "crwv",
+     "nvda"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "이데일리",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPTkFGQmZudllaRy1hQl9RS3ByVHBDeEFZaXVUbGxJU1AyMC03U0psejJORzlReDhnbFVteDZtWGg2VVlxRWQ1MUxjT09mVHhDQVZXYkE5UkRLZF9ad3dwRXFuajk5WWoxdXlnZmlNYjVZT1liSzhyV1drTVFCVWZYRA?oc=5"
+     }
+    ],
+    "date": "2026-11-11"
+   },
    {
     "id": "b78963e18487",
     "text": "WSJ에 따르면 앤트로픽은 이달 19일이나 20일 나스닥 상장(종목 코드 ANT)을 노린다. 시장은 기업가치를 1조2천500억달러에서 1조7천500억달러 사이로 보고, 800억~1천억달러 조달이 예상된다.",
@@ -1430,6 +1744,54 @@
    }
   ],
   "semi": [
+   {
+    "id": "931d5b6634db",
+    "text": "LG화학이 여수공장의 반도체 소재 IPA 생산시설을 늘리는 방안을 검토하고 있다. 여수시는 적극 협력하겠다고 밝혔다.",
+    "companies": [
+     "lgchem"
+    ],
+    "status": "confirmed",
+    "outlets": 3,
+    "sources": [
+     {
+      "name": "연합뉴스",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5XazQtZnNNLUNKcVZMbFQ2Y192VS1IR05qNzA4c0YzU3hfc1VXMjhXdkJQdFNpLVAtTWhZRkRzVmRnb1Y4eTFSdHp0ZTlvVExYNjdBWld4OXpoQ2h4ZXpqedIBYEFVX3lxTE5XazQtZnNNLUNKcVZMbFQ2Y192VS1IR05qNzA4c0YzU3hfc1VXMjhXdkJQdFNpLVAtTWhZRkRzVmRnb1Y4eTFSdHp0ZTlvVExYNjdBWld4OXpoQ2h4ZXpqeQ?oc=5"
+     },
+     {
+      "name": "뉴스1",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE4xRDJkeUhHN2FXWXZhdjYzdXpZNzlpU0dGSVhlY01iRVhOczB0X09wWFFJaUVLWFVuWWNwaXBKZzZ4VTRSeWwxS0xBUXJ2dUZYWlNQVHNzVUcwc2p1T09N?oc=5"
+     },
+     {
+      "name": "오늘경제",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE43RE4zdUNIMWVaVjF6dTFEQ0dvLUpTQ3hFdkxHQ0ZmVUtMbldQQWttWFcwcUNnLXdEdXQzY2RsUUZXakhNSHBaZDNGcmxtTkZKRGFlSjhvMWtCaTFGcnZhTFVyNXdSa1pTeGp3RHJXM3R3TnM?oc=5"
+     }
+    ],
+    "date": "2026-11-11",
+    "tone": "up",
+    "impact": [
+     {
+      "co": "lgchem",
+      "dir": "up"
+     }
+    ],
+    "why": "범용 석유화학 대신 반도체 소재로 사업 무게를 옮기고 있다"
+   },
+   {
+    "id": "67e5aff60269",
+    "text": "11월 초순 수출이 335억달러로 지난해 같은 기간보다 111.9% 늘었다. 반도체 장비와 기계류 수입도 두 자릿수로 증가했다.",
+    "companies": [],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "기계신문",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5XMjBMWVYtN0RFUTBFMHFsRWtJTFdRVUpjbFRFbmxyWGtZcldvSjczUkdtR0dEWmRidEMxSDVDcVlJSldwWUxUN2tzelBMUEZOX0JKS0JKNlBXRnpXdUtQdEtkLVlUUQ?oc=5"
+     }
+    ],
+    "date": "2026-11-11",
+    "tone": "up",
+    "why": "수출이 크게 늘었고 반도체 장비 수입 증가는 설비 투자가 이어진다는 신호다"
+   },
    {
     "id": "2c0762e674ba",
     "text": "AP시스템의 올해 반도체 장비 신규 수주가 1000억원을 넘었다. 연간 기준으로 1000억원을 넘긴 것은 처음이며, 주력인 급속열처리(RTP) 장비와 레이저 기반 신규 장비 주문이 늘었다.",
@@ -1913,6 +2275,42 @@
   ],
   "nuclear": [
    {
+    "id": "06c0e1326fad",
+    "text": "두산에너빌리티가 체코 원전 기자재 분야에서 현지 기업 4곳과 협력을 넓히기로 하고, 현지를 찾아 공급망을 점검했다.",
+    "companies": [
+     "doosan"
+    ],
+    "status": "confirmed",
+    "outlets": 4,
+    "sources": [
+     {
+      "name": "머니투데이",
+      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFA0cWtNZjJpakV1ZDk0dnF1bVUwVVVCNXBNVWZicXpvNU9SWkZFNFNIYkZzOUJuTjFXdVFpLVN2VHpFZ2IxRzdkZVFsZTZTSDNoLXpnMHlEMy1QcDVnRkgyNUo5bDN5RkhaQ2x5NWpqVTNFektsMy1RVmZn0gF_QVVfeXFMTUZIQ3lMSEZ2QlRsaVpMQUxLWWVvYWhwMDEyZ0pCZ2d0Rjd5RnBZTlhuUFlOUzRRTmFDWDVuMmR2cmJTaTNQd1BURldsakw5aW1pZ25yVldMRnM5bVcxaWRYb04tVlBZMEp0cDNLamVHdDZVaUFncVF4QU5jNWtPWQ?oc=5"
+     },
+     {
+      "name": "파이낸셜뉴스",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1MRm1vb0J5b29vSEVaT2NlNXFmYkhTOU1EMjk2NW5BenVRamxCQ210ajdsWTdxdEVjRkRxZHRLRmRyR2cyR3hib19VeWVnTG4xTFRXcVFvYk5oZw?oc=5"
+     },
+     {
+      "name": "이데일리",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQMlYtcWI3TmNRUXk2bHc5eG1PMkttQlZNQ0RkVFZic1JWc1hEb3Iwb3pEN0U0VnEtUF9yZE1UWUZuV19wWGd4bTZheHg0bDJQNGItZVg4YUpsU3FvMXhCeTZNa21vQ1dwbWhXbTZUUWVkaHBTenVjMUVES2dQeFZ0eg?oc=5"
+     },
+     {
+      "name": "전자신문",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBfZEk1RXVzYnFxQXZMcHlja1RNVDZ5OG1mSHd4REJ4Wl9BaVlCVHhfRFJfQlBEaFZBZWhRMzBkQ0JhN255dnBrMEI2dzdBUQ?oc=5"
+     }
+    ],
+    "date": "2026-11-11",
+    "tone": "up",
+    "impact": [
+     {
+      "co": "doosan",
+      "dir": "up"
+     }
+    ],
+    "why": "시공 협상은 깨졌지만 기자재 공급 준비는 계속 진행하고 있다"
+   },
+   {
     "id": "2f50729cdb19",
     "text": "한전KPS의 3분기 영업이익은 117억원으로 전년 동기보다 75.2% 줄었고 매출은 16.1% 감소한 3305억원이었다. 원전 계획예방정비가 길어진 탓으로, LS증권(5만8000원) 등 증권사들이 목표주가를 내렸다.",
     "companies": [
@@ -2242,6 +2640,22 @@
   ],
   "refining": [
    {
+    "id": "cff6304daa57",
+    "text": "미국이 이란 군사작전의 강도를 낮추면서 국제유가가 8월 이후 가장 낮은 수준으로 내려갔다.",
+    "companies": [],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "아시아경제",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5pNTIzblFBSFJWYXpWczZZaDVHYkhNV0EyNnA4NVlQYUx5d2s1NzZZbU1XQ0dVdDF6NVNLajRZdHRBaW42S3dkS0R1ZnJmZ0I3RGZQMGlReDRDcmZqOEFlTg?oc=5"
+     }
+    ],
+    "date": "2026-11-11",
+    "tone": "mixed",
+    "why": "유가 하락은 정유사에 재고 손실 요인이고, 화학·항공에는 원가 부담을 줄인다"
+   },
+   {
     "id": "ebd5040908cf",
     "text": "중동 긴장이 누그러지며 브렌트유 선물이 5.85% 내린 배럴당 92.57달러, WTI는 3.98% 내린 86.85달러로 장을 마쳤다. 원·달러 환율도 1340원대로 내려왔다.",
     "companies": [],
@@ -2388,6 +2802,79 @@
    }
   ],
   "ship": [
+   {
+    "id": "12146d2ceb3c",
+    "text": "한화오션이 미국 DHT홀딩스에서 초대형 원유운반선(VLCC) 1척을 추가로 수주했다.",
+    "companies": [
+     "hanwhaocean"
+    ],
+    "status": "confirmed",
+    "outlets": 3,
+    "sources": [
+     {
+      "name": "해사신문",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9qeEF3ZzAzRzl5U21LYUtEeEg4STh1elk3eDEwSGVCTlowZnZ5c3NHVXRhU1ZkS0hKR1pSRzdRSGNDdXdtX0JRV29MMldqQk95a1VFNmp1NVl2eTN5anBWanZ5NE9SUFpmUzhV?oc=5"
+     },
+     {
+      "name": "더트래커",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE56a1hMOHZLX2R0MkRtc1NYbWhqX056ZlBZcHBBcnZxZFhrWkFzcXZhbko3VlprQl9yaE56RE1nQkc4amI0WFR5QXlPM0MyLTR5Vm95UWo4d3o?oc=5"
+     },
+     {
+      "name": "해양통신",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE40MlVLbTJHaGl0UENkLUtnUnJINjZONjVqUVhHNExFZ3RaMEd1THBfeHM0VGVCbFhGbU1oX0xpUmstb1h1X2p5VElpVUdFeFp0TS1semgxcUFJbFJFYkE0?oc=5"
+     }
+    ],
+    "date": "2026-11-10",
+    "tone": "up",
+    "impact": [
+     {
+      "co": "hanwhaocean",
+      "dir": "up",
+      "sup": "up"
+     }
+    ],
+    "why": "같은 선주의 추가 발주로 일감이 늘어 기자재 발주도 는다"
+   },
+   {
+    "id": "c0da27906393",
+    "text": "포스코인터내셔널이 광양에 두 번째 LNG 터미널을 짓는다. 난방 에너지 40일분을 담을 수 있는 규모다.",
+    "companies": [
+     "poscoint"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "연합뉴스",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9GbEhWb1VnalFoblpPRjMyNlBqVEtPS3J0N0VXSklzcG41aGZqMDU5aTNiZnRYZHV5QnRvSVNyZmVoTGVmOWJqVmF4N0V4MTRNemxoRHlkTFJkbThqV3B3btIBYEFVX3lxTE9GbEhWb1VnalFoblpPRjMyNlBqVEtPS3J0N0VXSklzcG41aGZqMDU5aTNiZnRYZHV5QnRvSVNyZmVoTGVmOWJqVmF4N0V4MTRNemxoRHlkTFJkbThqV3B3bg?oc=5"
+     }
+    ],
+    "date": "2026-11-10",
+    "tone": "up",
+    "impact": [
+     {
+      "co": "poscoint",
+      "dir": "up"
+     }
+    ],
+    "why": "LNG 저장 능력이 늘어 가스 사업 기반이 커진다"
+   },
+   {
+    "id": "f0328412f98b",
+    "text": "호르무즈 해협을 지나는 LNG 운반선 통항량이 이란 전쟁 이후 가장 많은 수준으로 늘었다.",
+    "companies": [],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "이데일리",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPVWI0MmFPMXJmMWVJbi1HcV8ya09XdmdNS3hkd3p4V3BOR1h6bk5MRy1aaVVHbDMzQVhjMXdkLTBKRGxqYU9jR1lyb3h0YS1OVWMzRW5YZlJjaFM1RlRGenhKZndNa0hyWWZiVTZhZEJmNzI2aWlGdkhDUXd5WUFYLQ?oc=5"
+     }
+    ],
+    "date": "2026-11-10",
+    "tone": "up",
+    "why": "막혔던 해협의 LNG 운송이 회복되고 있다"
+   },
    {
     "id": "90180073551a",
     "text": "HD현대중공업이 아프리카 선사로부터 LNG 운반선 2척을 6629억원에 수주했다. 최근 매출의 3.77% 규모다.",
@@ -2679,6 +3166,75 @@
   ],
   "steel": [
    {
+    "id": "6adba1e1fc6b",
+    "text": "포스코와 GS그룹이 AI 데이터센터 사업에서 협력하기로 했다. 포스코는 설계 단계부터 맞춤형 철강재를 대고, 두 회사는 해외 시장도 함께 찾는다.",
+    "companies": [
+     "posco",
+     "gsh"
+    ],
+    "status": "confirmed",
+    "outlets": 4,
+    "sources": [
+     {
+      "name": "연합뉴스",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9TV1Q1ZjU0bFR6R09IWlVvc1VHejJQVnptV2hrUzBEUnRmSUY0U29VY0RZQUdpdHBvREhXS3lISXhGWm82dkt5QVZ6dWV3STdvcFlZLWFEbFJ1SWvSAWBBVV95cUxOUVp1WEJjUEp3UktFb1l2S2duVVhTTjlUSGJGWFRhb2hwRm42MnNSeHoxZEQwRmZvLTllTEJBc2ZjTGZ4dmFka1BUbEJwbUQ1N2F1QThmeHUyQzAtSWJnZC0?oc=5"
+     },
+     {
+      "name": "이데일리",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOVmhSR01GYWVheGxRdW9HTHJxZEVJS285WDNsQ2hCZEtVX042eERyS0lhcnA3ZDBkVGRYeVo1OUdNdWFaNlE0cEhXc3RySzI4UHdfdUZ5MDZGQlVwMTBfZUhuVTRnMVdOTmU5blZpd3d4UzhrdXkxVWhLdU9HaEhBZA?oc=5"
+     },
+     {
+      "name": "동아일보",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBpdWdHcTlDWHpOX3Ezby1FWUlYanVOTFNNdk1NcVZRZVNzcjhxLUJuTDNOYThWenBjeDc2cVRBRGdkc2NhVzZBM205MDBwRTh2UU02ck9VSUMzSXFES3hXeDZMdWNuSFZKYkhUMFZ6YllodHVrM3fSAWZBVV95cUxOUzRJNFpVX2E2U0IyR1Q2cTRnX2o1ZHZ5QVZBclRoRTkyc000OTA4TFB5RVQyODNoOFg5ZkNQSTJPUlZ2U1ZtaVI5RkJXZ1V2TEFpbE55U3B4QTFjR29xeGs2QWZMemc?oc=5"
+     },
+     {
+      "name": "Chosunbiz",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNbWNES2VCZjh4bVNYQlM1V3lIMUpVRVo5eHpCUTNTUW55STNWWncxQ2YzdmRKc2d3RExfT1d4SjB1UjBNX0FMSGdULW02NGNrbjVXb1JPbUpjOXI1eDEtaW1UM3laVUhDSEQ3MWJGVmxXdmdHOWRlZS11aFRMdUI5Y2d2X3PSAZgBQVVfeXFMUHZGNFNUT295VlJJakNRZ3hwU2NJMHFqeXRnQl9xWnZiemZBZ2Yzc01taHJkZTN3ZGI1U0poSlNrMjRBdUUyRzF1MTNMVFJJclFraW9ncTZsREFJZVdrYU5HcFROWjdMbXhpZk96bFp5ZmJCQm9mTWJBQ3AyRF94LXVSTlIwVDRsUXlMZmtBa05GMXJxRl9fS1U?oc=5"
+     }
+    ],
+    "date": "2026-11-11",
+    "tone": "up",
+    "impact": [
+     {
+      "co": "posco",
+      "dir": "up"
+     }
+    ],
+    "why": "데이터센터 건설이라는 새 철강 수요처를 확보한다"
+   },
+   {
+    "id": "7ee622611356",
+    "text": "포스코 노사의 임단협 재교섭이 22분 만에 끝났다. 노조는 17일 서울 본사 앞 상경투쟁을 예고했다.",
+    "companies": [
+     "posco"
+    ],
+    "status": "confirmed",
+    "outlets": 3,
+    "sources": [
+     {
+      "name": "더팩트",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5rQjc0WDliT3FRdkFLaE5WRDl0MFlreElObVR5dlVDdVJRdUczRk9GVmZpSG92V0UwM3BLUjI0WFQ1Y01rd2RFYUlCdTduLXJ2bU1JMkhkNVRQZ9IBVEFVX3lxTE5laEZlZnNGZHNtSUtYY2V6emNMUEl4b2VPaDJhb2h3dFc1Z0VqU2NjUTh3c1A1X1FJM3dlRWJ2UnE5SFAzeTlRZk01U0w1RWp2bzVfTQ?oc=5"
+     },
+     {
+      "name": "FETV",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5UelRzcnhnXzFSMXg1YjdqRGtLd0RoMEF4T0pwTjBIT3J4TEhNVXlwUTlMSnNNbVhsaTlzSVRyUUVYWXFnbDMyNktQOGZnaXp1bDVCc0J3UUJvNmFZZEI3c1loYVB6ZEVr?oc=5"
+     },
+     {
+      "name": "뉴시스",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1POUpidjF6Q29qTkVEOGFiTVRPdGptUTJ3RC1PczVKbDZlMXBWTTMwVVQ2Q0hBVDhoUWhTZjNlQVhTNTFsWldCekVxeldYcUZWbi05eDhwT0VSMXo2Y2VEQtIBeEFVX3lxTE9hU2c5NzRORVFkTnIwRm1keTZIRmxaRDQ1YzBZTFZXU2JyYmJ3VWEyVmVjbW1EeV9iSV84OXFDaVl2eGxrQWNkSHBxQ2g1Yi1WNm5rTXZyMmZHTTBrRWdpTy1VaXhBb1NNRUhxaXpSbmJReUs3VE5CMQ?oc=5"
+     }
+    ],
+    "date": "2026-11-11",
+    "tone": "down",
+    "impact": [
+     {
+      "co": "posco",
+      "dir": "down"
+     }
+    ],
+    "why": "교섭이 다시 깨져 노사 갈등이 길어지고 생산 차질 위험이 커졌다"
+   },
+   {
     "id": "0a03f1501391",
     "text": "현대차증권은 현대제철 목표주가 3만6000원과 매수 의견을 유지했다. 루이지애나 제철소가 2029년 상반기 완공되면 해마다 약 3000억원의 지분법이익이 들어올 것으로 봤다.",
     "companies": [
@@ -2890,6 +3446,38 @@
    }
   ],
   "defense": [
+   {
+    "id": "e30d7ee956ef",
+    "text": "방위사업청과 인도네시아 국방부가 자카르타에서 제12차 방산협력위원회를 열었다. KF-21 수출 계약은 해를 넘길 전망이라고 연합뉴스가 전했다.",
+    "companies": [
+     "kai"
+    ],
+    "status": "confirmed",
+    "outlets": 3,
+    "sources": [
+     {
+      "name": "연합뉴스",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5Scm1KblRVYklMby1QeFFLdUd3N0VZYmRsV1NaZzJ3OC10aFFlZ3dDWXNuMnh3eUc1UW43R1BTM3JfdElmR3IySDZLeG9QTTE5NXYyQ09GT2RwVExMNko5Z9IBYEFVX3lxTE5Scm1KblRVYklMby1QeFFLdUd3N0VZYmRsV1NaZzJ3OC10aFFlZ3dDWXNuMnh3eUc1UW43R1BTM3JfdElmR3IySDZLeG9QTTE5NXYyQ09GT2RwVExMNko5Zw?oc=5"
+     },
+     {
+      "name": "뉴스1",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5uVUdCWng4enZWdDJTcUFBSjNyb2Z2eF90MnE0amtXWVNwVmVBYlRmRlhsNlVLME40LVd3NU1oVjlaRjNuT0YyLWEweUVyODB1VnFxSW1UblhSN1Q4T0R0NVdnMTRHS0E?oc=5"
+     },
+     {
+      "name": "뉴시스",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9YaXlJU1dFbDBkd3A2M0ZyTy04aVAxSVdwd1c4aUhTUnhZdThteWN3WlBwUnJoQ3lpNXV0T0M1cE5MM21pZEQ3amViOTJyekNkamw0Qk9NaHJaaGVtVTAxTdIBeEFVX3lxTFBramVPbG9rd19hRzZjcy1YR255c0RWU0J2SENHcHpqcXRCQV82TlNab05sdEoxNTlILU56ZGctUkkxZFVuMGpQTTlyOGRZNzRLVzU0Mi1hZnQ4bjBxaXQ0OGwteVR4cnVlc05mMVZiUklQQnk0MjlyNg?oc=5"
+     }
+    ],
+    "date": "2026-11-11",
+    "tone": "down",
+    "impact": [
+     {
+      "co": "kai",
+      "dir": "down"
+     }
+    ],
+    "why": "수출 계약 체결이 내년으로 밀리면 수주 인식도 늦어진다"
+   },
    {
     "id": "f2fe00312774",
     "text": "파수AI가 '랩소디 에코'에 미국·캐나다 정부가 검증하는 CMVP 인증 암호모듈을 넣었다. 설계도면 같은 민감 자료를 해외 협력사와 주고받는 국내 방산기업의 북미 사업을 돕기 위해서다.",
@@ -3180,6 +3768,48 @@
   ],
   "aero": [
    {
+    "id": "2fb2a663b134",
+    "text": "대한항공 계정 10.7만개가 해킹으로 유출됐고, 계정 차단 뒤 27일이 지나서야 대한항공에 통보된 것으로 전해졌다.",
+    "companies": [
+     "kal"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "뉴스1",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFA4Vm9WVk01cnNvSTFWTWh4dGNDRUVod3JINUVSa291UkxfdHBBZXY2b1R3bFdFU09OMklLbEVrck9pbWZVekdvYnJoVTVRZHhHNzIwYXFPNkcxd2FBTkN6TnpKLWY?oc=5"
+     }
+    ],
+    "date": "2026-11-11",
+    "tone": "down",
+    "impact": [
+     {
+      "co": "kal",
+      "dir": "down"
+     }
+    ],
+    "why": "대규모 계정 유출로 보상과 평판 부담이 생겼다"
+   },
+   {
+    "id": "37ac19c3d13b",
+    "text": "스페이스X가 텍사스에 32조원 규모 AI 데이터센터를 짓고, 전기를 댈 가스발전소도 직접 건설한다.",
+    "companies": [
+     "spacex"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "이데일리",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQMEZ5X1FlM3hKY1ZNYmdvWkxPVFdaeDNPYk9JMVBKcmV1eWZkMFMtOFl3bTJHMlFkZlk1ZVFVSm5YT2diUVJMRGVQeTJubnNkczhoZGdJellaUjdQd09YSlIxN2ZqS1RSRWpwRGJ6djJMX3Z4cUVmZllGRFRvRVBDQg?oc=5"
+     }
+    ],
+    "date": "2026-11-11",
+    "tone": "up",
+    "why": "AI 데이터센터와 자체 발전소에 큰 투자가 이어진다"
+   },
+   {
     "id": "82f95c1c4051",
     "text": "NH투자증권은 아시아나항공 통합 효과가 내년부터 실적에 본격 반영될 것으로 보고 대한항공 목표주가를 4만1000원(기존 3만4000원)으로 21% 올렸다.",
     "companies": [
@@ -3313,6 +3943,50 @@
    }
   ],
   "auto": [
+   {
+    "id": "9383a09aff6e",
+    "text": "혼다가 미국 오하이오주에 새 완성차 공장을 짓기로 했다. 하이브리드 차 공급을 늘리려는 것이다.",
+    "companies": [
+     "honda"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "매일경제 마켓",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9rVHJoaDM1dWRjcndxanR0cFNCbGlhTTlMUzNSVlhsa0ZfdHNlY2xac05Ba2xpNGI5djAxaFllUlBXYVFaUDl3RS1sekxwZGlYQkE?oc=5"
+     },
+     {
+      "name": "SBS Biz",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9kb1NENkVTOGxPMlctTml6b3dxcU9VUVFNdldINzQ0eTRvU1duVnBYaTZfc0NfUnZhUld2NkxtbExENDNXaTk2RnF4XzRWekVQLXdsSm9BQmvSAVhBVV95cUxPZG9TRDZFUzhsTzJXLU5pem93cXFPVVFRTXZXSDc0NHk0b1NXblZwWGk2X3NDX1J2YVJXdjZMbWxMRDQzV2k5NkZxeF80VnpFUC13bEpvQUJr?oc=5"
+     }
+    ],
+    "date": "2026-11-11"
+   },
+   {
+    "id": "972b0a91058e",
+    "text": "삼성과 현대차가 전고체 배터리 기술에서 손잡고 협력을 강화하기로 했다고 이데일리가 보도했다.",
+    "companies": [
+     "hmc"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "이데일리",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNMW0ySEE4WUYwRndjTXNLN0Z1c3RRZ1htT2x2M0hWazJWeE1wb2tDREljeE9fT1NLckJ2Vmw0Ymlya0NGVUo2ekZNYUNuREFNNFo5N3RGd0RmLURFR3FKNzVQOVBHMElfbEJXbml1S1M3WGtuVjF2V0trbFYzaDVZRA?oc=5"
+     }
+    ],
+    "date": "2026-11-11",
+    "tone": "up",
+    "impact": [
+     {
+      "co": "hmc",
+      "dir": "up"
+     }
+    ],
+    "why": "차세대 배터리 기술을 함께 확보하는 움직임이다"
+   },
    {
     "id": "68b32d67516a",
     "text": "한화투자증권이 수익성 저하가 길어진다며 현대차·기아 목표주가를 내렸다. 현대차는 49만원으로 낮췄고, 올해 판매량이 회사 목표 416만대를 크게 밑돌 것으로 봤다.",
@@ -3721,6 +4395,50 @@
   ],
   "robot": [
    {
+    "id": "3d9c2d48f58e",
+    "text": "정부가 로봇 구동기를 2029년 양산한다는 목표로 개발을 추진하고, 휴머노이드용 배터리도 함께 개발하기로 했다.",
+    "companies": [],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "아주경제",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBPSlJNcFZya2ZWY2E1dWN5VEtITWtMS2VCamhmQ0t0cG5zSnNuanFhbHRVdktfN3dBLVl1ZERFOFlZd05RVllxV0YzZmJIMmxwY1FCMWhnblHSAVhBVV95cUxQT0pSTXBWcmtmVmNhNXVjeVRLSE1rTEtlQmpoZkNLdHBuc0pzbmpxYWx0VXZLXzd3QS1ZdWRERThZWXdOUVZZcVdGM2ZiSDJscGNRQjFoZ25R?oc=5"
+     }
+    ],
+    "date": "2026-11-11",
+    "tone": "up",
+    "why": "핵심 부품 국산화에 정부 지원이 붙는다"
+   },
+   {
+    "id": "7e7d20a7e908",
+    "text": "티로보틱스의 3분기 별도 영업이익이 26억원으로 지난해보다 293% 늘었다. 진공로봇과 북미 ESS 사업이 커졌다.",
+    "companies": [
+     "trobotics"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "매일경제 마켓",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1jOHk2LWgzYXlpaTNnS3FTWE5vV1lVRUgtSlhUWHAtX1NtT2FZaHZoMWhZOHh0MzREWk1tbEs2c2g1eHJPMF9xNGZEWlZ4N1RmUGc?oc=5"
+     },
+     {
+      "name": "파이낸셜뉴스",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBnd3pvODRHT1JmeFBUZVIxcDV2TlpEUGxCVnBUSXBrckU0VEhNaUwydzh2S1lCOVNHRk9uVjZnVngwdE41ekpWTzE1MFYyTG41RlZ4aEpTcVpOZw?oc=5"
+     }
+    ],
+    "date": "2026-11-11",
+    "tone": "up",
+    "impact": [
+     {
+      "co": "trobotics",
+      "dir": "up"
+     }
+    ],
+    "why": "진공로봇과 북미 ESS 사업이 커져 이익이 크게 늘었다"
+   },
+   {
     "id": "f8b6fea366c7",
     "text": "보스턴다이내믹스가 9일(현지시간) 발목에 바퀴를 단 아틀라스가 360도 회전 점프를 하는 연구 영상을 공개했다. 모터와 전신 제어가 한계에 가까운 조건에서도 버티는지 시험하는 용도로, 판매 계획은 없다.",
     "companies": [
@@ -3841,6 +4559,28 @@
    }
   ],
   "devices": [
+   {
+    "id": "3ab50106aef2",
+    "text": "삼성디스플레이의 핵심 기술을 중국으로 빼돌리려 한 솔루션업체 임직원 7명이 재판에 넘겨졌다.",
+    "companies": [
+     "sdc"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "Chosunbiz",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQRTRrclV2YkFFN1BDSEJIYkdyZDU2MTFfUHBDbTdGWUUzeGFYTEJGSkdzRVcwajJBQ2tVNkVfaXRtY0ZDQkF3aVZDTnh0SXhRem1IZzMxWkRzZEFhdG9XQWY1VldRTV9BUmFwbUhxOVU2NlExU3dzUXNpaFZDRnF5bldnUzF5S3F6a2fSAZ4BQVVfeXFMTkRudTBEV3JjWGZzZ3h5X3g1ZUoycDJUYS1BbTNkYnpJNHM5QzNSTGY0U29uejhEX0pzQWM1N1g4aGJsTXNOLWVST1oyYldNZjRZblAzc1lFUWRrOG1acXVpTVp5bE84ZWF3ZjZEM0ZRVW1maW1EazlUdzlIbk9FbnlaNXhhVjNPemZYT3VVeENfdWxITERjbHNqcFdLYWc?oc=5"
+     },
+     {
+      "name": "아시아투데이",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBmd2FlNEY0Q0Y2TTVLNXk2LUFFQm5PcDRJeXlXd1lxQjExMzVtOTU3MHZaeFhqQjBnMm5SS1VvdjFqVE05bzJMczJMcVhQOC1YM0NaNDVqWFZzLWN4WV9zQ1hoNjUxRThRY1ZKdHVR?oc=5"
+     }
+    ],
+    "date": "2026-11-11",
+    "tone": "down",
+    "why": "디스플레이 핵심 기술을 중국으로 빼내려는 시도가 이어진다"
+   },
    {
     "id": "25aca09986e9",
     "text": "LG전자가 CES 2027 혁신상 8개를 받았다. 투명·무선 TV 'LG 시그니처 올레드 T'가 최고 혁신상을 받아, LG OLED TV는 2023년부터 5년 연속 최고 혁신상을 이어갔다.",
@@ -3989,6 +4729,60 @@
   ],
   "internet": [
    {
+    "id": "c200900453c2",
+    "text": "카카오 경영진이 기업분할을 앞두고 홍콩과 싱가포르를 찾아 해외 주주 설득에 나섰다. 카카오의 외국인 지분은 29%다.",
+    "companies": [
+     "kakao"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "이데일리",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxONFRqeGF1Y3dtYmdBZVVLU0NLUDlYbDBiVWFWME1MSGlKMHJVbVlKR1RxZEdNbWZVR0E4cXBISUVtNk1hOG1rMnJid01IeDM2Z3FqcFJ5WEkwZjlRbW5UYmgwYk8taGI4R3B4Y1NxUVRRMC1idGFybzZPQ3VKZWQxeA?oc=5"
+     },
+     {
+      "name": "매일경제",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1hYWN2aEl4ZzJnSDN1NzZvM2hJcUFvQ2JYTWlidWw2QVpZdFFUVi1IOTFrajlCb2NMcDF4dGhXOTNkbnpKcm15bGV2dExYLUxsdDUwekln?oc=5"
+     }
+    ],
+    "date": "2026-11-11"
+   },
+   {
+    "id": "90679ce05413",
+    "text": "게임사 실적에서 넥슨이 1위를 되찾았고 엔씨소프트는 반등했으며 넷마블은 주춤했다고 머니투데이가 전했다.",
+    "companies": [
+     "nexon",
+     "ncsoft",
+     "netmarble"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "머니투데이",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9mSVBnbW9nS3Z6Q2t0NldBQmtYQUd4UUFneVZQeDJRT1NEVGV2Mkc1RjNTZzB1QldSanJuSWxud2xfTTdEel9nREo0VFBuaEQzRk10OVdNUHFkZTM0MkkwbHVaX0ZqRlNBYU9YRmVhVWwxWFlr0gF6QVVfeXFMTjNtREUwQy15R1hKSzJzRVNCdElXclBXd2JEYTRCSWhuVllaM2FnaWZFTFI0d0hwajdBM2xnM0FBel8zbW1Qd0pEUm5wbldUb3ZlelpzVmI4dGRfNDZ5OEJNcWJ2R2ZZM0pNNmEyN2Q2N0piWlJzRjUxSWc?oc=5"
+     }
+    ],
+    "date": "2026-11-11",
+    "tone": "mixed",
+    "impact": [
+     {
+      "co": "nexon",
+      "dir": "up"
+     },
+     {
+      "co": "ncsoft",
+      "dir": "up"
+     },
+     {
+      "co": "netmarble",
+      "dir": "down"
+     }
+    ],
+    "why": "게임사마다 신작 성과에 따라 실적이 갈렸다"
+   },
+   {
     "id": "be5ecf358954",
     "text": "카카오가 오픈AI와 함께 만든 라이언의 첫 AI 단편 애니메이션 '그래도, 라이언'을 11일 공개한다. 챗GPT 이미지 기능으로 초안을 뽑고 사람이 손봐 완성한 약 5분 분량 작품이다.",
     "companies": [
@@ -4122,6 +4916,38 @@
    }
   ],
   "content": [
+   {
+    "id": "390f81b5b5fc",
+    "text": "JYP엔터테인먼트의 3분기 매출이 2675억원으로 역대 최대였고, 영업이익은 480억원으로 지난해보다 17.6% 늘었다.",
+    "companies": [
+     "jyp"
+    ],
+    "status": "confirmed",
+    "outlets": 3,
+    "sources": [
+     {
+      "name": "연합뉴스",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBkRVJqQnVHSklyQmg0RVRjd09QdmFHUmYxZzBZRUY4Si1WV3dDM1JUd01HVzJDbWdfTkU0RnBJTkFnUGZuOUFMT0JyNm5FNEdaSkxuazJ3WGhuSFnSAWBBVV95cUxPYXNUTzB6S3VhMnNsc3NOR0oxWVVmQnJvS3dzZGlaY0p4aWFKRU41VUpUQWNhdVN5VHptZFlsOXF5OERhY0daOG1adzBvTDRjOVBGRXljZlNsemV5QUdDZlQ?oc=5"
+     },
+     {
+      "name": "이데일리",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNMThLM0l6YWpqV3FoYk9ZM3RXRTJ2QVNVME55OE1sNXRxSjlsWm01SUxYMHAwR0NER0tSai1aOFJ5cVBjRGRHQWJJN0RWQ3RlbEdyV1B6WWg5aFBhdmRxTUFQY1B4Njl2WHdTaDdrT0c4V2g0cXlIeGZvaGZqZnM3QQ?oc=5"
+     },
+     {
+      "name": "아시아경제",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1zWV9sd2hyUzIzNDNyZzlzNDdlM2g4a21qUDNGZlBfYXVhTVgtOVVkZkg5ZHhMejB4U3l3amZ4T1BnUmF4eVBjOVRBUFdBdkF4d3QyekVUSTA3UG1fcWczYw?oc=5"
+     }
+    ],
+    "date": "2026-11-11",
+    "tone": "up",
+    "impact": [
+     {
+      "co": "jyp",
+      "dir": "up"
+     }
+    ],
+    "why": "분기 매출이 가장 컸고 이익도 함께 늘었다"
+   },
    {
     "id": "af0b33a25d49",
     "text": "전자신문은 딜라이브가 엠넷을 포함한 CJ ENM 채널 4개의 송출을 끊는 방안을 추진한다고 단독 보도했다. 케이블업계는 CJ ENM이 채널 종료 책임을 떠넘긴다고 반발했다.",
@@ -4326,6 +5152,67 @@
   ],
   "consumer": [
    {
+    "id": "1c2f0888edc7",
+    "text": "삼양식품이 2186억원을 들여 베트남에 건면 생산 공장을 짓는다. 중국에 이은 두 번째 해외 공장이다.",
+    "companies": [
+     "samyang"
+    ],
+    "status": "confirmed",
+    "outlets": 4,
+    "sources": [
+     {
+      "name": "연합뉴스",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE51TGhvenJ0TXI3MS1MUmRDY1Z3YjN5UEt3MC1HME12Y0Jvcjg4YUlkRXNLU1BFbnI2TzVZN2tyS2RvYm1jU2FYdzJOTFVxLUhIUjV6YmhwaHBTU1HSAWBBVV95cUxQMnpoMEUwM1d6Q2JwbHJ4X19ibDF4UGtIbGxieEk1LW5PeDR0MTdEVC1lVGVyVy0wUU0yOHhRWk93aFpYMXJ5cWJfTFNvcW1Cazg5WmU3cGl0V29EekxQVzI?oc=5"
+     },
+     {
+      "name": "한겨레",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5IT1cyRVY3WlNGUENoRWw5SmtTMGVwUnFxVk9EVl9oaHhOcFpEUk9vY1AxRVV5MDZqdWMzcVJJQlFHc0JHWG55NlU4ZlZpRHdqbTN5N1pVVjdqVkI0RTljZ0tHMGx4S2tNYVE?oc=5"
+     },
+     {
+      "name": "아시아경제",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBMNUZvN0N4SEQxeFJqSVY4TmdBLWtzUVp4U1J5MjlkSUN1MVF0R2pDcDNnazAzclM0cDU1RjUwbVJWdmIxZFJteklFMjR5ZDJpOWVlbVZ4TWFROTl6XzFrcg?oc=5"
+     },
+     {
+      "name": "Chosunbiz",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPaTZ2SDRJY3hYdUNDS3ZaNTc2akMyaXBxXzl1dmY4UkVPdllNNjh5RHRiakZuaE43bUhGa2lMYkhtN2hXWkdYVm9URUwzYi1EOXNvdktEOWI2Q1hqaWgwdHNCR3ZCV2JWbjhxb3dFX3l3a3VmMk1HX0FNbVpwWTBQTEhFZEtXZ9IBmgFBVV95cUxOa0k5TjBCUFJfUWx2UmRETWdLcGhVTFRrLTYtY29uLVppMkxJcGNtS2pQZWVsZUxVTTZhXzZTanNsVTZObXAzWFhtajF2dTUzN3lQb3VadldPelpzTWREZjJ4MWxNdFptcmhRTXV0XzZNTXBJSUxiQm9vWHRmYmRhQUl0YlVOeEg5Q0dRLUM5UkQ5OHVFQXdIeHpB?oc=5"
+     }
+    ],
+    "date": "2026-11-11",
+    "tone": "up",
+    "impact": [
+     {
+      "co": "samyang",
+      "dir": "up",
+      "sup": "up"
+     }
+    ],
+    "why": "해외 생산 거점을 늘려 공급 능력이 커지고 설비·원재료 발주도 는다"
+   },
+   {
+    "id": "657b258203a1",
+    "text": "코스맥스의 영업이익이 약 2배로 늘었다. K뷰티 브랜드의 주문이 몰린 영향이라고 한국경제가 전했다.",
+    "companies": [
+     "cosmax"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "한국경제",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE8xbzcxak0yRTBvYkVsMl8yUTRQX3AzeF9CX1hLNGFybTZrRWMzWEgzQ0RxVG43ZFhTRnR0cXNlckk0eGQ4UVNFcGJRd3JkS1hSR0FmWWozRkZEdw?oc=5"
+     }
+    ],
+    "date": "2026-11-11",
+    "tone": "up",
+    "impact": [
+     {
+      "co": "cosmax",
+      "dir": "up"
+     }
+    ],
+    "why": "화장품 브랜드의 생산 주문이 늘어 이익이 크게 증가했다"
+   },
+   {
     "id": "421262e73572",
     "text": "메리츠증권이 펌텍코리아 적정주가를 8만6000원으로 8% 올렸다. 9월 6공장을 완공하고 이달 7공장을 착공하는 증설로, 올해 영업이익이 47.4% 늘어난 833억원에 이를 것으로 봤다.",
     "companies": [
@@ -4449,6 +5336,73 @@
    }
   ],
   "finance": [
+   {
+    "id": "5e0d51f5430e",
+    "text": "메리츠금융지주의 3분기 영업이익이 5천199억원으로 지난해보다 39.7% 줄었다. 3분기 누적 순이익은 1.9조원으로 7.6% 감소했다.",
+    "companies": [
+     "meritz"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "연합뉴스",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFA2cWZpclJ5ZF9XWFREejVDdC1rczREY3Z5UjhEVUYzRURZNWgzZGpTd21pb214NG5GZTNhWDV2MmlFZ3JyWnBjcjJXejhZaDJFajNrM2NGVWlKaGxFWFBFQdIBYEFVX3lxTFA2cWZpclJ5ZF9XWFREejVDdC1rczREY3Z5UjhEVUYzRURZNWgzZGpTd21pb214NG5GZTNhWDV2MmlFZ3JyWnBjcjJXejhZaDJFajNrM2NGVWlKaGxFWFBFQQ?oc=5"
+     },
+     {
+      "name": "이데일리",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQOVd3SFUyeU5yTVlSQ2JpRXA1M29FTl9CVThTQTEzYzJidVVPYW9uc2xwbjhLa2FMRzFaMVgtZEctMHBvWWo0NHJYZVVtbzNLRm5pZnFWVXBYajdJMnRYY2RLcmlJV01OYUFGY09jTmNLcHl2UmpVXzlUeW8xeEN6dA?oc=5"
+     }
+    ],
+    "date": "2026-11-11",
+    "tone": "down",
+    "impact": [
+     {
+      "co": "meritz",
+      "dir": "down"
+     }
+    ],
+    "why": "증시 침체로 이익이 크게 줄었다"
+   },
+   {
+    "id": "be88f40e8747",
+    "text": "공정거래위원회가 국고채 입찰에서 담합한 은행과 증권사들에 과징금 1조6266억원을 물렸다. 역대 가장 큰 과징금이다.",
+    "companies": [],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "경향신문",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1GX3MyYVlfN1VLV1pjVEJQZGVNOFJ3dTR5VXBNQjlDcmJBNUtEZUdMWHFjejZkSDBNa3p0TS1PZjIwejc5Q0N4MnVWdzU5SGhBbE5HaFlHcEwyQdIBX0FVX3lxTE9hN2hUMzVWMnNQVjRWN1hhZ2NvSVFmTkJ3NU85SmotaDg0WlQzYUhfZ0gyOERwOXV0b2lrT2pZMGJnSEUzazJ1Q1lfSksyVkhTNks1RXBFN0U4TU1jM3Aw?oc=5"
+     }
+    ],
+    "date": "2026-11-11",
+    "tone": "down",
+    "why": "은행과 증권사들이 큰 과징금을 비용으로 떠안게 됐다"
+   },
+   {
+    "id": "694f3be08726",
+    "text": "코스피가 2.60% 올라 5,375선에서 마감했다. 삼성전자와 SK하이닉스가 반등을 이끌었다.",
+    "companies": [
+     "sec",
+     "skh"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "M이코노미뉴스",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1lSDViOXNEY2YybzItNVd3ZkhLNjNfTFl0eVR1cmlXSV9CQ2xRTW1GU1M3THBZSlN6UFd1Y19jNlB4bk1SaDhkdDB0Zl84TVpJQk5ZZzcxNU5DY21NbDl3Q3E4dHpKbjg?oc=5"
+     },
+     {
+      "name": "포커스온경제",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5scnA4RXNLS0xhbWs2RDFOOVAxX3B6a0RadlVNZE5WdFRLMHh6a3I1ZVIxXzFJeXc3dEFZZW9JUVlBbnREbWkyaDAxdUhzQVNoNEhtZVpJNEpmc2pWQ0E?oc=5"
+     }
+    ],
+    "date": "2026-11-11",
+    "tone": "up",
+    "why": "급락했던 지수가 대형 반도체주를 중심으로 회복했다"
+   },
    {
     "id": "d6c322052eb8",
     "text": "리더스인덱스가 상장사 1992곳을 조사했더니 소액주주가 2024년 말보다 24.2% 늘어 8136만명을 넘었다. 삼성전자가 797만명으로 가장 많았고, SK하이닉스는 346만명으로 4.4배가 됐다.",
@@ -4802,6 +5756,30 @@
   ],
   "pharma": [
    {
+    "id": "2ba91d464411",
+    "text": "삼성바이오로직스 유상증자에서 구주주와 우리사주 청약률이 97%를 기록했다.",
+    "companies": [
+     "sbl"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "한국경제",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9KbzdtdGtBcEs0TTNmNElIMlRZQUg2U044V29xdlRTWU0wRWRtUV91eFVUZmpnanBYR0RqdElYYmFlaFlsMUdKWDB5eTlBSHBEcjJoOTg4WExuZw?oc=5"
+     }
+    ],
+    "date": "2026-11-11",
+    "tone": "up",
+    "impact": [
+     {
+      "co": "sbl",
+      "dir": "up"
+     }
+    ],
+    "why": "증자 물량이 대부분 채워져 투자 재원 마련이 순조롭다"
+   },
+   {
     "id": "1a949d6e2e01",
     "text": "쓰리빌리언이 프랑스 AI 신약개발사 딥라이프와 '바이오 유럽 2026' 행사에서 표적 발굴·후보물질 공동연구 계약을 맺었다. 12만 건 넘는 환자 유전체 데이터와 딥라이프의 가상세포 플랫폼 '트윈셀'을 함께 쓴다.",
     "companies": [],
@@ -5109,6 +6087,26 @@
   ],
   "software": [
    {
+    "id": "8215694c86d0",
+    "text": "금융보안원이 해킹을 당했고, 경찰은 금융권 해킹 사건을 국제 공조로 수사하겠다고 밝혔다.",
+    "companies": [],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "연합뉴스",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5YNWt0dUZoVVN3YUpseEpHeXpsaGpoc3Y1RU52VzJKR1I4aGZiaERuLUdaR18xems4SV9GWDY4eUM4bmtVbUgtalY1UVlscVJ5Sk5QMUUzU2FMbmZ5M212WdIBYEFVX3lxTE5YNWt0dUZoVVN3YUpseEpHeXpsaGpoc3Y1RU52VzJKR1I4aGZiaERuLUdaR18xems4SV9GWDY4eUM4bmtVbUgtalY1UVlscVJ5Sk5QMUUzU2FMbmZ5M212WQ?oc=5"
+     },
+     {
+      "name": "머니투데이",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBZc25QaXh4eWIyVEpranU3TThRenZtTGljQVJiTmZiOUlaT2xHejBkbTQtRlhObmtIZnhOWHo4b2xRSWxxWU1tWkkwNERRZXRLWUZmWkxFMGF5dWNqR0llcUNrdUp5MGl1SUlj0gFwQVVfeXFMT2NXMnJpWHcyYnRSaVc2WkdoSGllZTN0VEd5YlhnOUFNNWVabG5kbXA4XzJMc2ZuUWpZV25HSEhIRHBEcDg4UnN0UXpGVHhqaUZOODlYR2tFaWx1d3NueGMzcjg1TUNEZWpteWJ4NVNldg?oc=5"
+     }
+    ],
+    "date": "2026-11-11",
+    "tone": "up",
+    "why": "보안 사고가 잇따라 보안 제품과 서비스 수요가 커진다"
+   },
+   {
     "id": "f4a2c26a2e5c",
     "text": "유니온바이오메트릭스의 얼굴·지문 생체인증 단말기 '라이브가드'가 CES 2027에서 사이버보안 분야 최고혁신상을 받았다. 사진·딥페이크와 실리콘 위조지문을 걸러내는 기능을 갖췄다.",
     "companies": [],
@@ -5305,6 +6303,48 @@
   ],
   "minerals": [
    {
+    "id": "75ac27e8a1e7",
+    "text": "트럼프 행정부가 희토류 확보와 무역 확대를 목표로 한 미얀마 전략을 마련했다.",
+    "companies": [],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "연합뉴스",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5xNlQzM3ROdEluWVdrTE1SREJPd0Z6cFhsaTdaUVlPTWxlTzRHY3RZRG4wSmdOWDVYRDItWEpxc2ZiX2FPdld6b05JM1FmN2VUNHAwQmZNSjd3RkZsQnBmatIBYEFVX3lxTE5xNlQzM3ROdEluWVdrTE1SREJPd0Z6cFhsaTdaUVlPTWxlTzRHY3RZRG4wSmdOWDVYRDItWEpxc2ZiX2FPdld6b05JM1FmN2VUNHAwQmZNSjd3RkZsQnBmag?oc=5"
+     },
+     {
+      "name": "쿠키뉴스",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9RTmJMLW5LUkQxemx4MklOX0t2NTRTeW81XzQwN2E4bEY1UFNVTEVXYUQ4TkZHa0RzQmFGczZ5ZTNuQUVrWnJ0aEtKUzVyR0RUSjY4Tm1PVmJzNHdBZ2J3eGZBSQ?oc=5"
+     }
+    ],
+    "date": "2026-11-10"
+   },
+   {
+    "id": "84eab62ff4d1",
+    "text": "LS가 다음 달 중국산이 아닌 사마륨을 처음으로 양산한다고 서울경제가 보도했다.",
+    "companies": [
+     "ls"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "서울경제",
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1fbEhYMVRJSmpWZ05hUEEwQXFyWjFRaElUb1JxWTl1N2h6ZV8xVDhrbWxSZlNzRGhpOWdLQUlRRDlfYlU2ZVFyNXJiSUNEQkJpTV9J0gFTQVVfeXFMTV9sSFgxVElKalZnTmFQQTBBcXJaMVFoSVRvUnFZOXU3aHplXzFUOGttbFJmU3NEaGk5Z0tBSVFEOV9iVTZlUXI1cmJJQ0RCQmlNX0k?oc=5"
+     }
+    ],
+    "date": "2026-11-10",
+    "tone": "up",
+    "impact": [
+     {
+      "co": "ls",
+      "dir": "up"
+     }
+    ],
+    "why": "미국의 희토류 규제로 중국 밖 공급처가 주목받는 가운데 양산을 시작한다"
+   },
+   {
     "id": "3795f6367cce",
     "text": "이재명 대통령이 탄질라 나르바예바 우즈베키스탄 상원의장을 접견하고, 핵심광물 공급망 등 정상회담 합의가 이행되도록 의회가 입법으로 뒷받침해 달라고 당부했다.",
     "companies": [],
@@ -5464,6 +6504,38 @@
    }
   ],
   "build": [
+   {
+    "id": "922ee7e5086d",
+    "text": "과학기술정보통신부가 GS건설 해킹 사고를 직권으로 조사하기로 했다. 심의위원회 결정으로 직권조사에 들어가는 첫 사례다.",
+    "companies": [
+     "gsenc"
+    ],
+    "status": "confirmed",
+    "outlets": 3,
+    "sources": [
+     {
+      "name": "KBS 뉴스",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1kSjB4d3Nwa0tXOEZvSHN5TkJOQ3d6WFFmVXA1Tk82eTljTEVWZ1JManN3WlQ4THp3bzhVd2ozMkhuYVR2UXdzSzQ4dnp4S21TWWl2a3doNENwQ2c?oc=5"
+     },
+     {
+      "name": "조선일보",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOa25fVEl5M2tmd1dwT3JtY09QS1ZJTFVSekxMRllwbE1BdjVRZDR4T1VKZVZJZjc4NGJKWDEtVmQ1a1VLd0pOMktKTklONms5dVhHem1jWElHQjNrUUtfek8zdUhPWTZlQjJPbkRDUUZaeGdwYW96T3ZmSkJqSGYtMTFrbw?oc=5"
+     },
+     {
+      "name": "아주경제",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5UdDB4UURJR3hnSVQzRkNJTlRrTnVYVmh5LW9zSW5xWC1yY0dHbTNQb3BXMURKVmR0bDFwSkNJMk1PbUFJblRhSmJuYXNiS0Nuc05ubXJoSjFCZ9IBWEFVX3lxTE4tNEpYMXlsUGJ0UEtLY29RLXRRbXA5ZHBSaUlKel9INFZ3c1lqTGh0WEtGUExsSVloRGxfaTdBSXJKTV9DWWZiaW5YbVJ1bGZYWjZhdlFqRzM?oc=5"
+     }
+    ],
+    "date": "2026-11-11",
+    "tone": "down",
+    "impact": [
+     {
+      "co": "gsenc",
+      "dir": "down"
+     }
+    ],
+    "why": "해킹 사고로 정부 조사를 받게 돼 제재와 평판 부담이 생겼다"
+   },
    {
     "id": "fb10e0c68c91",
     "text": "DL이앤씨는 성수2지구 조합에 분담금 납부를 입주 후 최대 4년 미루고, 미분양이 나면 전량 대물로 떠안는 조건을 내걸었다. 공사비 물가 인상분 400억원도 시공사가 부담한다.",
@@ -5670,6 +6742,36 @@
   ],
   "display": [
    {
+    "id": "3e8458c666c6",
+    "text": "올해 스마트폰 OLED 패널 출하량이 지난해보다 3% 줄 것이라는 전망이 나왔다. 폴더블용은 23% 늘고 삼성디스플레이가 1위를 지킬 것으로 예상됐다.",
+    "companies": [
+     "sdc"
+    ],
+    "status": "confirmed",
+    "outlets": 4,
+    "sources": [
+     {
+      "name": "뉴시스",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBmNkttTURnNDNhbzdpaktBeHVKb3FjV21lYmF6OFVxTEdiRGhoOVpBQlJ3NXlYaEZVT3djQ0N3NFJTd2ZRZFlWcHJpcUhOOVo1cmYwdXRmeDlFTzd4VDRoY9IBeEFVX3lxTFBTQmRsYW1WWXFDR1ZJdFdQVGlrV0RicWVlZE1nT0FhNkp2aUg5bFV0WXZGbFlRNHVveHlIc00tOUlSazZjMnFFQ3l0RmxRbmh4VkUzZjFJZ1NfeU56N0Z1UTZVR2pxajZVenpjVmlCWGhkc1ljME05Xw?oc=5"
+     },
+     {
+      "name": "디일렉",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE90OEwtbVRDMHZBajl5Zmk5Vkx6RldHVzNjc2VWOUVUNEJwbVJGRnFmYURqbFZoMmVOQ2RORV81T0Q2S0RoUTktZHIwa184TTVGTVFpdEoxWXFqa3E0NWphd1hNNGhlQQ?oc=5"
+     },
+     {
+      "name": "이투데이",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBsNHBGWU9KdU45eEhmYldVYmFVb3YzTGl5cUJqeE94azJiMFRMVGNzRlBBeWhLdW9KUVBxN0hWV0p0ZDgxNExHUDVoYXV0UmFlQ0Zadg?oc=5"
+     },
+     {
+      "name": "Chosunbiz",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPLUlJX3dfTnQ5M2NPYl9nV0ZYUHB0QzdlLVgzcmtRU2dpM05keUZSQ1FKNWtnU3hOdkFoc0lmM21DcC1lMGNxYmE0TG5td1R6ZTZvZm1RbHVvT3UyOFJFLWtiVHBCQ1ZqWGZseGVRM1NnOWF4NEM1RVEtN1B5eTh6RlN3?oc=5"
+     }
+    ],
+    "date": "2026-11-10",
+    "tone": "mixed",
+    "why": "전체 출하는 줄지만 값이 비싼 폴더블 패널은 늘어난다"
+   },
+   {
     "id": "b708aab3cfdd",
     "text": "KPI뉴스에 따르면 가속시험을 거친 LG디스플레이 WOLED TV 16대 가운데 14대에서 화면 가장자리 손상이 나타났다.",
     "companies": [
@@ -5798,6 +6900,75 @@
   ],
   "retail": [
    {
+    "id": "78bb89c67c51",
+    "text": "이마트의 3분기 매출이 처음으로 5조원을 넘고 트레이더스가 최대 실적을 냈지만, 스타벅스가 453억원 적자를 내 연결 영업이익은 70% 줄었다.",
+    "companies": [
+     "emart"
+    ],
+    "status": "confirmed",
+    "outlets": 3,
+    "sources": [
+     {
+      "name": "한국경제",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBwaGRkaDhnVjZiOEhYYVZuX24zMThyVWVMZ2NaUFVobjVnYWxadUVpUnAtRUY5VkZ6UVQxTkRJMnZjTWxSUmtsbGFHM3dIekdfaUlJa0k3TXRidw?oc=5"
+     },
+     {
+      "name": "연합뉴스TV",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1qM3ZROEp2ZXFyeDJGUUhvWTR0OXhqLWlQWmxfTW1ESGlpTkdRLTBiTVZWZFhOME9xYzAxWGlYSUlDUmJFN09sbnBoUzc4MkpfSUktVDVuclBNZFFYOWttS2htT3dLcWM?oc=5"
+     },
+     {
+      "name": "경향신문",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPeWZEeHUzY0tUTkROYkxGTW15WlhxN0d3TDhEanE1Y0gyeWpsaTRjQ05jRVR4VkVPLS1FX3h3cV9xRncteGRtcndQY0NqNU9jallwSnVLTGpBclNoOWFnQVFBU1N6VExrdFdmNE5OTGhRWEJMM3dfaUdnbjJYeUI2SmVzM2dMeEh1SlpWcmxncnYwazZ1RHpyd2dnaDFVX3FrLWppTXNidEcwZ9IBX0FVX3lxTFA1S0haTVV0N05PVGNZckdBOTlwOW1rSTFwZmk4Q1g5UFlpSC1pSjJjS21uWkdZOUNwQlZiNndMbDY3bmtQWE9QbWlYQnZZb2V5TENoQWI3Z2syN3NkeW5j?oc=5"
+     }
+    ],
+    "date": "2026-11-11",
+    "tone": "mixed",
+    "impact": [
+     {
+      "co": "emart",
+      "dir": "mixed"
+     }
+    ],
+    "why": "마트 본업은 좋아졌지만 자회사 적자가 전체 이익을 깎았다"
+   },
+   {
+    "id": "c1a6c3ed01a8",
+    "text": "이마트와 롯데마트의 3분기 마트 본업 실적이 나란히 늘었다. 경영난을 겪는 홈플러스의 빈자리를 채운 영향이다.",
+    "companies": [
+     "emart",
+     "lotteshop"
+    ],
+    "status": "confirmed",
+    "outlets": 3,
+    "sources": [
+     {
+      "name": "연합뉴스",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5KQ3RVOU9XRUJKTjl3SWJUX1pDZXBvNjV1RFJXeTJiZnNNMV9LbUU5RW10eHBnSm10aEtKeFZvZXpHU1kzY0xzY2RaUW44S2ktVEk3dXgxbHlocG_SAWBBVV95cUxNUDJtc190TkdqOWZZel9aM0dpRGpWTkZZWnBqSm1jRmNpcWxvRGJoU3l5ZWxXMDVUQVREVUJVeTJJX2NSbmlSNFhuVFhkLUhlWkFYZk9kUEdrenR3YjFlbFE?oc=5"
+     },
+     {
+      "name": "뉴스1",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5NZjd4c3lvRDh3Y3Zucm43RVpBblVwWHpDelY2NWozVDZELThvVjlCMWhkeVRMTUNrQW5sUGJSUEdNQ2Vha2tyLXVUYndqaFl5MjdaOWdtRnBVRWI4Mmh3?oc=5"
+     },
+     {
+      "name": "Chosunbiz",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxORmd1em8tSGQ0TEdsTzJVbDJkeGdjbFdIZFNiYXhEZG5JYTdfaEd4NjlCVS1FUUo5dHZNYTlrSEVzM3cxal9pTTRVa0h6THY4eGJBZkswNm04WmRmb1owcnZnV2NrUG93TGpmRnhNNHo0YVpEa3pLbFNIdnR1YVBNWnNmVUJORV9BYnfSAZ4BQVVfeXFMUG5qZGFYSkVNXzlObEgtU1JYWjZiTGwtNVlsYW8tRmlmbUlSNlV1cXpTckZ4d1Njb1lsWlVVdnRvREtDNUdaR2F2NW1zSDNLY19fUl9aZDF0VEZOR1hicnBMa3JnXzRmUXV4czNWT25pUjkzclRoLWZfUm55bWliS1lQOWZmUHJYMEVUOTRUWFpqWTI2cHQ4NVFGWkhoenc?oc=5"
+     }
+    ],
+    "date": "2026-11-11",
+    "tone": "up",
+    "impact": [
+     {
+      "co": "emart",
+      "dir": "up"
+     },
+     {
+      "co": "lotteshop",
+      "dir": "up"
+     }
+    ],
+    "why": "경쟁사의 경영난으로 남은 대형마트 두 곳에 손님이 몰렸다"
+   },
+   {
     "id": "ac7802c8a45d",
     "text": "롯데쇼핑의 3분기 영업이익이 백화점 호조로 35% 늘었지만, 키움증권과 NH투자증권은 목표주가를 낮췄다.",
     "companies": [
@@ -5883,6 +7054,43 @@
    }
   ],
   "travel": [
+   {
+    "id": "205682915586",
+    "text": "파라다이스가 3분기에 시장 예상을 크게 웃도는 실적을 냈다. GKL은 홀드율과 비용 탓에 부진해 카지노 두 곳의 실적이 갈렸다.",
+    "companies": [
+     "paradise",
+     "gkl"
+    ],
+    "status": "confirmed",
+    "outlets": 3,
+    "sources": [
+     {
+      "name": "Chosunbiz",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNU1FoN2h1cHdEUFlDZ2pMdmpXRVg2d2VYSEhvUjBtYzdqTGVIRmd4SHlfZEVnWTBQeDBIR25TTzFFMHBxLWpGM0ptR0RuNE5BZjY0Vl80N2VkM1FRYjFuel9WaGZsVUVEYWItbzZ0TXV3TjVSaGlyQ0JGX1oyWFY3MTBBVEw1VVFH0gGcAUFVX3lxTE95R21DdGloSEV0cTZkUUtxTmdpaHpuTmVHRFdKd3pOM2ItMnZGdGYtRnZaMm9lLW90YlB2cHk4TFNoUTBTR090RTViMFlobHhyRlRvZTY4QkMyVTBITjZGdlltQl9XeHQ1RW5JMDdnZVFVQjdGaGswUlROUDhhTXh3S2ZQS1dTM1ZLQjlvTElndUhqZkxjSVBaemQ4cQ?oc=5"
+     },
+     {
+      "name": "이데일리",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1jenVtdGRfOF9DWlBnaDlyMHhKMnExTDFOSmZQd1M3M25xZ2FSYklPa1BXM0M5c2oxWG5tVDVhd0g1Y3M4UHBaVkFXLVIyUVhwZE1VTzk0Y2ktbXh0NHRkSVl2OFVRODRFa09yaDJ2bkY3dk9qSGxjcw?oc=5"
+     },
+     {
+      "name": "뉴시스",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBVTEozOGFtMnFXMkhpZTByUFZaTGdTcU0tRFhybGhQMG9qZVVjTHRnM184ZzJCWV95TWYzM3U2MVd0QlJXRkM4Ny1wVzVUeGw4dHA1ZmhlTXFZZTB0SXoyX0hzeE1WN2hERVQ0c1dXNEkwZHI0ODlHLdIBeEFVX3lxTFBVTEozOGFtMnFXMkhpZTByUFZaTGdTcU0tRFhybGhQMG9qZVVjTHRnM184ZzJCWV95TWYzM3U2MVd0QlJXRkM4Ny1wVzVUeGw4dHA1ZmhlTXFZZTB0SXoyX0hzeE1WN2hERVQ0c1dXNEkwZHI0ODlHLQ?oc=5"
+     }
+    ],
+    "date": "2026-11-11",
+    "tone": "mixed",
+    "impact": [
+     {
+      "co": "paradise",
+      "dir": "up"
+     },
+     {
+      "co": "gkl",
+      "dir": "down"
+     }
+    ],
+    "why": "같은 카지노 업종 안에서 홀드율과 비용 관리에 따라 실적이 갈렸다"
+   },
    {
     "id": "ea7c996145e5",
     "text": "제주 외국인 카지노 8곳의 지난해 매출은 6465억원으로 전년보다 40.8% 늘었다. 전병극 전 문체부 차관은 2030년 가을 문을 열 오사카 복합리조트에 대비해 차별화 전략이 필요하다고 했다.",
@@ -6050,6 +7258,54 @@
   ],
   "medtech": [
    {
+    "id": "ad0b94caa81d",
+    "text": "공공병원을 잇는 '공공의료 AI 고속도로'가 강원에서 처음 개통됐다. 올해 8곳에서 시범 운영하고 2029년 전국 72개 공공병원으로 넓힌다.",
+    "companies": [],
+    "status": "confirmed",
+    "outlets": 4,
+    "sources": [
+     {
+      "name": "매일경제 마켓",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9FVTVhd2c0LVMtN2FzcjBGYkkzd2tRaC1QMkpyR3pMSlZ5Y09hLUU1ZTR6U0NIQU1vZWdUMVRNaWo4c0pPRm1TVTNoVVFsd1BrZ1E?oc=5"
+     },
+     {
+      "name": "뉴스1",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9raDA3NHJPdmdrdVdrdk9kQXR4b3gwUjNpSC01TkVZZEhLOUJQWjQwRGFhSmZTQnNya1Q2dlhuWDRoZVNtbDdrN3g4TXpfZ0ZfTGtWSUhYcDZmTkNQ?oc=5"
+     },
+     {
+      "name": "머니투데이",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9Vc0tSMHFOR3RtV1pYMUlBMHN3R2NxRURvSEs4aks1QmlYb0JPci1MYnVLUUFtdzJhSk9XdmxESEI4RE56Rm01TElXWTg0N3FhX1JOX0lxT2VTb01lZnc2VnRjOTQweXY3VGNhUkJGU25tS3c1dWRn0gF8QVVfeXFMT2lwLUJOS2VnRHFBYnJrZzJUby1rZk56ZW8zSGJzaDd5NUVPUnhhTFQtbER5ZjFMRE9BVll5VHBHNXAwOHBMYkZoMFh5R3hkV0lYQ0lIdU1LNTBjRFh0aEN4STlUOXpNTHdKaVdteGpsekExUE8wY0ZMandVdw?oc=5"
+     },
+     {
+      "name": "라포르시안",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5nTVVrM3JoR3JvSHM1bkVWS3dwemFkRmVMM0FCcjJIMzZjUXJwZHdybXNGVi1oUWg0aDZ5Wll2S3c0RVVINXdNVTViWXdPVHIxcjM5dnVrdjJENE1fck00QVFIWDlkY3pZZ2U3dQ?oc=5"
+     }
+    ],
+    "date": "2026-11-11",
+    "tone": "up",
+    "why": "공공병원에 의료 AI를 까는 정부 사업이 시작돼 관련 수요가 생긴다"
+   },
+   {
+    "id": "636dc52037ce",
+    "text": "HLB파나진의 HPV 분자진단 제품이 멕시코에서 2등급 의료기기 허가를 받았다.",
+    "companies": [],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "바이오스펙테이터",
+      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9Dd3FlX1FDdFV4aHhaamNWbk43c3VrQWwyMVNENFVNbVg0YVFpbUpEenhQaG4zY2U3Qi1kbVhTcDg2aUFmRGNkWW5ZUGdUTlUzZGlHSjV4Yw?oc=5"
+     },
+     {
+      "name": "팍스경제TV",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5nUVNlSk05aGtrTmpIaTdqamVNTGREUTJTOTc3QnZXcEdPbWFNd1E0cFdWMUg4SEhSY0dTbVpKSGNOUW1oWmdoSEF3TE9QTHlOb3cwdFEycVAzc3dSZDZlUzZrSmtEMmM?oc=5"
+     }
+    ],
+    "date": "2026-11-11",
+    "tone": "up",
+    "why": "멕시코 판매 허가로 해외 판로가 열렸다"
+   },
+   {
     "id": "d69d1570e563",
     "text": "루닛이 사우디텔레콤 계열 '솔루션즈 바이 stc'를 통해 사우디 국가방위부 산하 의료조직(MNGHA)에 흉부 엑스레이·유방촬영 AI 영상분석 솔루션을 공급한다. 기존 PACS와 연동해 쓴다.",
     "companies": [
@@ -6117,6 +7373,34 @@
    }
   ],
   "power": [
+   {
+    "id": "91424b5ef3e1",
+    "text": "김성환 기후에너지환경부 장관이 호남 반도체 산단에 쓸 변압기를 새로 발주하겠다고 밝혔다. 다른 지역 변압기를 돌려쓰는 방안은 접었다.",
+    "companies": [],
+    "status": "confirmed",
+    "outlets": 4,
+    "sources": [
+     {
+      "name": "연합뉴스",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5iNXRXMy16dmJEWEplbjVCV0lmU3Y3QXdSV21acldPRGJEZXlaMzJlNy0zWW5ySTFPRTEwVU1HVDVnNGRQWEc4TE1oYy1fTU5keUduQVNPT3A5aGvSAWBBVV95cUxQVTFoS0haTmtMMmFPelNCektWNGxkSmIwMnBCa0hHdTg0NVhfRERmLUJ3aFZxWXFKTTF0aWpVc0NPWXY0a3NBc0NwQWNpM2Nub01KTW5ieUxjRGdHWUZoWEQ?oc=5"
+     },
+     {
+      "name": "국제신문",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOaXkzTDNlRkZqY0pFU1FrblE4dFRDVjdOSHBteV81SHpQRFEtamw1YjlRU1lDRE9jN2wzQUstbjlKb0NydjE3N0hIdEFBMGo0N3NQT3lLUlA0TGlBRWMwVW5RU3V5SngwcV9Sbk9qSmE0SldOejdEY0VZdGROdzg5TFJNZGFUQnFPYUNFV3AwV0lza0tpTm9mSQ?oc=5"
+     },
+     {
+      "name": "매일경제 마켓",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBXR2w1c3pCbmY4amFmVFhSODB2UGRaVjJfMWFEMzRoQWYweTZKWXFJRUlvd2h1cS00Vk5ITV95YUEyYW9YcnhhVFY5U0JZX3hmQ0E?oc=5"
+     },
+     {
+      "name": "알파경제",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBZbFp6M3NFQ0NDenRXek5taS10TWdDNW5hY3lHaDRqUHg2OEN2cGxJeEFqS2hoaWFyZ1BoUzZ0V05lYzBwZ18yRS1KVVpobjI2M25qdm91YWJoSVowWFl3dFZIdWExLUFOelRUMEZ3?oc=5"
+     }
+    ],
+    "date": "2026-11-11",
+    "tone": "up",
+    "why": "변압기를 새로 발주하면 전력기기 업체의 일감이 늘어난다"
+   },
    {
     "id": "0f1b98c10bc2",
     "text": "LS머트리얼즈와 LS일렉트릭이 울트라캐패시터를 결합한 무효전력보상장치 '이스태콤'을 함께 개발·실증하기로 협약했다. 전압·주파수가 순간 흔들릴 때 빠르게 대응하는 장치다.",
@@ -6311,6 +7595,82 @@
   ],
   "chem": [
    {
+    "id": "525314d4d1b6",
+    "text": "코오롱인더스트리의 3분기 영업이익이 402억원으로 지난해보다 66% 늘었다. CPI 필름과 화학 부문이 실적을 이끌었다.",
+    "companies": [
+     "kolon"
+    ],
+    "status": "confirmed",
+    "outlets": 4,
+    "sources": [
+     {
+      "name": "뉴시스",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFB3VWZoUm1PTE55UG5FUEI3TDNKX2JqbEhtZEtKc25rSktDRnlzY0Q0c2hmUFBaRUFqbG1OR3FydnBRZTg5MHFHZVRldmQ0TWpPM0lWYTh6ZzM2T1VId3FRNdIBeEFVX3lxTE9KSmNPZmhPVjUzdnRLb05iXzNzQmgyR1ZIdHgyN0dXcGVLU0hqR0RFN0FhRkF4WldJSUptaUtQUGxENk5jTjlYeHFGVkR0ZWdsRTVYdHAxMXpKRkNqMDIxcXdoZjhCVVpkdkJPZXZOckVoTXZvZU4xQw?oc=5"
+     },
+     {
+      "name": "뉴스1",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5nb3RXME9nMGxsQnd3dHNSaDBFV0FQRmFoZk9UOURPY3pVR1BsQm84TFI0NU1USjJkdXhEUVRoQ1NlVVBMekhwZmZIYU9vWk1Sd3ZrcF9ZSlZpd29SeHVjQUJMbkU?oc=5"
+     },
+     {
+      "name": "Chosunbiz",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQN0ViWGE0TmVZM2dfRVlWc014eE9IUThjMXhjaDc2Q1NwS2dSUFJlbnU4a09pUC1pS29uZXdKdmJoVEZtMWI5bkdRcUlzS3NVYWNwLUdLdFNrXzBrbnhjUUpTY1hKd3BxVDJvM3p2WXJ5dk5ScURiM0UtdlRTNk10MXdoYzREY18xelhCUHZEbHFHSDJWSlVyZNIBmAFBVV95cUxQN0ViWGE0TmVZM2dfRVlWc014eE9IUThjMXhjaDc2Q1NwS2dSUFJlbnU4a09pUC1pS29uZXdKdmJoVEZtMWI5bkdRcUlzS3NVYWNwLUdLdFNrXzBrbnhjUUpTY1hKd3BxVDJvM3p2WXJ5dk5ScURiM0UtdlRTNk10MXdoYzREY18xelhCUHZEbHFHSDJWSlVyZA?oc=5"
+     },
+     {
+      "name": "연합뉴스",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1OUGVLWVhYQzNDLXFoQk5uZTN2YUhGc1RQaU1TQWI3VE1ONDlhTzc2Sk8yZWJQd3hRR1l0MkNqQ1R6Y1htcG1uSTNPc0RrWktnUE0xSm04RXMyNUHSAWBBVV95cUxPazhkQXZaQ3hhRWJqVkU5NHZWc0kxSFN0cFBqUWY0clFxekVWaGFrWHNBNXZ6alh2VzMtekNielBLQkRQa2ZzdTAxZ2ZCb1ZGVENVY1pjSnNrWEpuWTFEcTA?oc=5"
+     }
+    ],
+    "date": "2026-11-11",
+    "tone": "up",
+    "impact": [
+     {
+      "co": "kolon",
+      "dir": "up"
+     }
+    ],
+    "why": "고부가 제품 중심으로 사업을 바꾼 효과로 이익이 늘었다"
+   },
+   {
+    "id": "af6112351f39",
+    "text": "금호석유화학이 특수가스 자회사 케이앤에이치특수가스를 흡수합병하는 절차를 마쳤다.",
+    "companies": [
+     "kumho"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "디지털투데이",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFB4VWxTN241WmwxRG96TnhlVHUxMG5vRzc0X3A0ZjJPb3Q2LUwwTUVoeG00THlRa2dSTnQtOFM0cUVHWTZialNCenJSektRbGVqSTNLWm9GZ2EwdU1tQ0k4ekNQOGZ4clhHOFZhUWtNaEdoQWplMmRNVTU5cw?oc=5"
+     },
+     {
+      "name": "아이뉴스24",
+      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE4wQWJGbVVTaGdzYVlFTDg5dGdZSGRHejhPMkFaVFhSMzQ5eDdzbWhrZ1NtY3Y2M1RpQ2N6N2cxVHZfdHRzVE41Yw?oc=5"
+     }
+    ],
+    "date": "2026-11-10"
+   },
+   {
+    "id": "219ae7832e77",
+    "text": "노르웨이중앙은행이 효성티앤씨 지분을 5.02%에서 6.12%로 늘렸다.",
+    "companies": [
+     "hystnc"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "아이뉴스24",
+      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFB0dERtVkM2cHN3UUpvdTJjNGVfLTZ4eDloZDJxS0lQZm9Ld0pLVGlrc3RMdHB6TXgzODNPY0k5cHZCUlowSklkckxWUQ?oc=5"
+     },
+     {
+      "name": "데이터투자",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9GT2JXVEJ5WDhMZktEX3M5R0hsalJBVFk5X3BHTFFtRGJXMUU5eGhNYnhJZGVyVTR4QV8xbWc3aW9FNEpDS20yaXNEOTktaExsdmp4WmVuRGtCN21zM0Z6RjZOUmZqTS1GbmZWNExuYW5OclU?oc=5"
+     }
+    ],
+    "date": "2026-11-10"
+   },
+   {
     "id": "766af37865a6",
     "text": "롯데케미칼은 3분기 영업손실 2814억원을 냈다. 비싸게 산 원료가 투입되는 사이 제품값이 떨어지는 역래깅이 겹쳤다.",
     "companies": [
@@ -6389,6 +7749,22 @@
    }
   ],
   "food": [
+   {
+    "id": "ef211e72d6ab",
+    "text": "하이트진로가 4년 만에 희망퇴직을 받는다. 15년 이상 일한 임직원이 대상이다.",
+    "companies": [
+     "hitejinro"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "지디넷코리아",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE0xdVJuQmJIOUJHT000OFJxLWNnWmUxalJYS3RRVVgtcURyNDBMaEZzS2dCWGNFYW0tVF9CT29WZFN5S25UT0lieW9qZ1JRNGdubVJ4MTBR?oc=5"
+     }
+    ],
+    "date": "2026-11-11"
+   },
    {
     "id": "6e32111be3db",
     "text": "CJ제일제당의 3분기 연결 영업이익은 3090억원으로 전년 동기보다 10.8% 줄었다. CJ대한통운을 빼면 2030억원으로 6.9% 늘었고, 식품 매출은 2조5744억원으로 3.8% 증가했다.",
@@ -6563,6 +7939,30 @@
   ],
   "reit": [
    {
+    "id": "f69d9870468d",
+    "text": "금융감독원이 제이알글로벌리츠에 대한 회계감리에 들어갔다고 서울경제가 보도했다.",
+    "companies": [
+     "jrglobal"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "서울경제",
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5walprUnR4bGVpeXlNcHdpLWEwWWpWWXMzcXlmSEp6bUlsTVZfYnJTdllGLXRRQWdXeHNNcmYtZVZqNUk4MHlaUHFhOFNLcEJIOUs40gFTQVVfeXFMTnBqWmtSdHhsZWl5eU1wd2ktYTBZalZZczNxeWZISnptSWxNVl9iclN2WUYtdFFBZ1d4c01yZi1lVmo1STgweVpQcWE4U0twQkg5Szg?oc=5"
+     }
+    ],
+    "date": "2026-11-10",
+    "tone": "down",
+    "impact": [
+     {
+      "co": "jrglobal",
+      "dir": "down"
+     }
+    ],
+    "why": "자산 평가를 둘러싼 논란으로 당국의 회계 점검을 받게 됐다"
+   },
+   {
     "id": "1e7d42865a86",
     "text": "현대차증권은 한국 리츠·인프라가 국내 금리 인상기에 연율 -11.9% 수익률을 냈다며, 금리 인상이 끝나는지 확인한 뒤 골라 담으라고 조언했다.",
     "companies": [],
@@ -6637,6 +8037,72 @@
     "date": "2026-11-03",
     "tone": "down",
     "why": "대출을 더 높은 금리로 갈아타야 해 배당 여력이 줄어든다"
+   }
+  ],
+  "fashion": [
+   {
+    "id": "cd68a334a320",
+    "text": "F&F의 3분기 영업이익이 1084억원으로 지난해보다 15.3% 줄었다. 중국으로 보내는 물량을 조절한 영향이다.",
+    "companies": [
+     "fnf"
+    ],
+    "status": "confirmed",
+    "outlets": 4,
+    "sources": [
+     {
+      "name": "연합뉴스",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE85dDM1aGhsYkxudVhScmJyampFME55SVA0Z3NTRTFMbkxPTmNjb0hPVmkxMFdxb0xibjd2bmN5RDdidjhWaW5JTld0akJmcUZ0OVZKVVo5TmdvNWllV0lTMtIBYEFVX3lxTE85dDM1aGhsYkxudVhScmJyampFME55SVA0Z3NTRTFMbkxPTmNjb0hPVmkxMFdxb0xibjd2bmN5RDdidjhWaW5JTld0akJmcUZ0OVZKVVo5TmdvNWllV0lTMg?oc=5"
+     },
+     {
+      "name": "뉴스1",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE41dW5EOWEydVdwQkxEaUZBTlFJNldFbWpWYmdPZmRNSkNTbUY3MEo2dkVNdHlqUjVmelBYQThIbEhjaEJDdm9qR3BZRGxkUzR4UDA0QTJMeUhIMThFMG9v?oc=5"
+     },
+     {
+      "name": "이데일리",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQTjFTanp1Z1lCSWpxUVEwS1lUdGJFMnRETnBlbG5uOElZTUFKZVh6OWZ2OXpDT0J5RnVSUFZSYlVpZHkybExqTXd3eU5wVzlZV1Fja01QcHdxcXVocFJSQlMyb2lIZEZlV21lcllwMGxfYzVzRVRFWm5nX21yQWJLeg?oc=5"
+     },
+     {
+      "name": "뉴시스",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9WNGhTalRWUG9IVzhFa0stSElBQkRvU1BKU1Jlb0dRR0pvS211VzJ2M2JhMHBKZlhnYzZFR1hPVzJqSHdvRDRsR2ZzMW5qM2JTYWxSNkhwZUs4VUtOZlpFR1NOSUJiNF9OVEVaTzJSWkNaeU41UXdPcNIBeEFVX3lxTE9WNGhTalRWUG9IVzhFa0stSElBQkRvU1BKU1Jlb0dRR0pvS211VzJ2M2JhMHBKZlhnYzZFR1hPVzJqSHdvRDRsR2ZzMW5qM2JTYWxSNkhwZUs4VUtOZlpFR1NOSUJiNF9OVEVaTzJSWkNaeU41UXdPcA?oc=5"
+     }
+    ],
+    "date": "2026-11-10",
+    "tone": "down",
+    "impact": [
+     {
+      "co": "fnf",
+      "dir": "down"
+     }
+    ],
+    "why": "중국 출고를 줄이면서 이익이 감소했다"
+   },
+   {
+    "id": "c1312834b803",
+    "text": "영원무역이 787억원어치 자기주식 108만6684주를 소각하기로 결정했다.",
+    "companies": [
+     "youngone"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "데이터투자",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5rMnlzbk1abWd0X19KVFFPWEZPSXFaeG9ZTnF1b0RRV3NjdHhodXFuWExGbk13dy1RZHdqeXRscTBidUlsdzFLLVhZTk53SVVzcGVBZEVYVDNiVnBEQ3JuOFUyNU1wbGlTZGUxUUZWWHNiWGc?oc=5"
+     },
+     {
+      "name": "디지털투데이",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFA1QmhZVFhQc0dNRU9rWTR0aGlfMHJMRFMwR1dWcGVLdTdQTkExWEtQSUV1S0FuaVRUbHA2elY1QXNXa3NOamJlSjFDWm1vVFd0dnVXT3ZwdnBodVpvVmEydmhzc3NsUUFYVDRGMk02MmtrazBlMkdkM3UyYw?oc=5"
+     }
+    ],
+    "date": "2026-11-10",
+    "tone": "up",
+    "impact": [
+     {
+      "co": "youngone",
+      "dir": "up"
+     }
+    ],
+    "why": "자사주를 없애 주주환원을 늘렸다"
    }
   ]
  }

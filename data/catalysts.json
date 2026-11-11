@@ -1,45 +1,7 @@
 {
- "updated": "2026-11-10T12:30:00Z",
+ "updated": "2026-11-11T09:22:15Z",
  "note": "다가오는 일정과 결과별 시나리오. 시나리오는 Claude가 세운 것이며 예측이 아니다 (tools/events_check.py 로 검사).",
  "events": [
-  {
-   "id": "posco-talks",
-   "date": "2026-11-11",
-   "what": "포스코 임단협 본교섭 재개",
-   "chain": "steel",
-   "companies": [
-    "posco"
-   ],
-   "issue": "posco-labor",
-   "scenarios": [
-    {
-     "case": "good",
-     "label": "임금안 타결",
-     "tone": "up",
-     "why": "노사 갈등이 풀려 생산 차질 걱정이 사라진다",
-     "impact": [
-      {
-       "co": "posco",
-       "dir": "up"
-      }
-     ]
-    },
-    {
-     "case": "bad",
-     "label": "교섭 결렬·파업 확대",
-     "tone": "down",
-     "why": "생산이 막히면 강판을 사는 쪽은 공급 걱정이 생기고, 경쟁사는 반사이익을 본다",
-     "impact": [
-      {
-       "co": "posco",
-       "dir": "down",
-       "cust": "down",
-       "peer": "up"
-      }
-     ]
-    }
-   ]
-  },
   {
    "id": "nvda-reply",
    "date": "2026-11-11",
@@ -80,6 +42,51 @@
       {
        "co": "naver",
        "dir": "down"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wcpec",
+   "date": "2026-11-15",
+   "what": "세계태양광총회 개막 (대전, 국내 첫 개최)",
+   "chain": "renew",
+   "companies": []
+  },
+  {
+   "id": "posco-rally",
+   "date": "2026-11-17",
+   "what": "포스코 노조 서울 본사 상경투쟁",
+   "chain": "steel",
+   "companies": [
+    "posco"
+   ],
+   "issue": "posco-labor",
+   "scenarios": [
+    {
+     "case": "good",
+     "label": "집회 전에 임금안 타결",
+     "tone": "up",
+     "why": "노사 갈등이 풀려 생산 차질 걱정이 사라진다",
+     "impact": [
+      {
+       "co": "posco",
+       "dir": "up"
+      }
+     ]
+    },
+    {
+     "case": "bad",
+     "label": "파업으로 확대",
+     "tone": "down",
+     "why": "생산이 막히면 강판을 사는 쪽은 공급 걱정이 생기고, 경쟁사는 반사이익을 본다",
+     "impact": [
+      {
+       "co": "posco",
+       "dir": "down",
+       "cust": "down",
+       "peer": "up"
       }
      ]
     }

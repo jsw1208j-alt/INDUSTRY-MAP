@@ -1,0 +1,12 @@
+name: 주가 출처 시험 (임시)
+on:
+  push:
+    branches: [deep-tools]
+    paths: [tools/price_probe.py]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python tools/price_probe.py

@@ -1,0 +1,283 @@
+"""주가 수집 → data/prices/ (개인판 2의 반응 괴리·주가 차트용)
+
+  data/prices/c/<종목 id>.json   {"id", "s": 야후 심볼, "u": 통화, "b": 비교 지수 키, "d": [날짜], "c": [종가]}  최근 260거래일
+  data/prices/c/_<지수 키>.json   비교 지수 (KOSPI·KOSDAQ·S&P500 등)
+  data/prices/index.json        종목별 마지막 종가와 1·5·20·60거래일 등락률, 52주 고가·저가
+  data/prices/symbols.json      찾아 둔 심볼 (다음 실행에서 다시 찾지 않는다)
+
+야후 차트 API를 쓰고, 한국 종목은 야후가 안 되면 네이버 차트로 받는다.
+받지 못한 종목은 이전 파일을 그대로 둔다. GitHub Actions에서 돈다 (이 작업 공간에서는 바깥 사이트가 막혀 있다).
+
+  python tools/prices.py [--only id,id] [--range 1y]
+"""
+import datetime as dt
+import glob
+import json
+import os
+import re
+import sys
+import time
+import urllib.parse
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "data/prices"
+KEEP = 260
+UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
+SUF = {"JP": ".T", "HK": ".HK", "TW": ".TW", "DE": ".DE", "FR": ".PA", "NL": ".AS", "GB": ".L", "CH": ".SW",
+       "DK": ".CO", "SE": ".ST", "IT": ".MI", "FI": ".HE", "AU": ".AX", "CA": ".TO", "BE": ".BR", "SA": ".SR",
+       "ES": ".MC", "NO": ".OL", "IN": ".NS", "SG": ".SI", "IL": ".TA", "BR": ".SA", "AT": ".VI", "PL": ".WA"}
+# 비교 지수: 심볼 끝(거래소)으로 고른다
+BENCH = {"KOSPI": ("^KS11", "코스피"), "KOSDAQ": ("^KQ11", "코스닥"), "SPX": ("^GSPC", "S&P 500"), "N225": ("^N225", "닛케이 225"),
+         "TWII": ("^TWII", "대만 가권"), "HSI": ("^HSI", "항셍"), "CSI300": ("000300.SS", "CSI 300"), "DAX": ("^GDAXI", "DAX"),
+         "CAC": ("^FCHI", "CAC 40"), "FTSE": ("^FTSE", "FTSE 100"), "AEX": ("^AEX", "AEX"), "SMI": ("^SSMI", "SMI")}
+BENCH_BY_SUF = {".KS": "KOSPI", ".KQ": "KOSDAQ", ".T": "N225", ".TW": "TWII", ".TWO": "TWII", ".HK": "HSI", ".SS": "CSI300",
+                ".SZ": "CSI300", ".DE": "DAX", ".PA": "CAC", ".L": "FTSE", ".AS": "AEX", ".SW": "SMI"}
+
+
+def bench_of(sym):
+    m = re.search(r"(\.[A-Z]{1,3})$", sym or "")
+    return BENCH_BY_SUF.get(m.group(1), "SPX") if m else "SPX"
+
+
+def candidates(code, cc, market=""):
+    """회사 코드 → 야후 심볼 후보 (앞의 것부터 시도)"""
+    parts = [p.strip() for p in str(code or "").split("·")]
+    home = parts[0]
+    if not home or home.startswith("비상장") or home == "—":
+        return []
+    out = []
+    if cc == "KR":
+        if not re.fullmatch(r"\d{6}|\d{5}[A-Z0-9]", home):
+            return []
+        return [home + ".KQ", home + ".KS"] if "코스닥" in (market or "") else [home + ".KS", home + ".KQ"]
+    if cc == "CN" and re.fullmatch(r"\d{6}", home):
+        out.append(home + (".SS" if home.startswith(("6", "9")) else ".SZ"))
+    elif cc == "HK" or (cc == "CN" and re.fullmatch(r"\d{4,5}", home)):
+        out.append(home.lstrip("0").zfill(4) + ".HK")
+    elif cc in SUF and cc != "US":
+        out.append(home + SUF[cc])
+    if re.fullmatch(r"[A-Z][A-Z.\-]{0,6}", home):
+        out.append(home.replace(".", "-"))
+    for e in parts[1:]:
+        if re.fullmatch(r"[A-Z][A-Z.\-]{0,6}", e):
+            out.append(e.replace(".", "-"))
+    seen = []
+    for s in out:
+        if s not in seen:
+            seen.append(s)
+    return seen
+
+
+def parse_yahoo(body):
+    """야후 차트 응답 → (통화, [(날짜, 종가)])"""
+    d = json.loads(body)
+    r = ((d.get("chart") or {}).get("result") or [None])[0]
+    if not r:
+        return None, []
+    meta = r.get("meta") or {}
+    off = int(meta.get("gmtoffset") or 0)
+    ts = r.get("timestamp") or []
+    q = ((r.get("indicators") or {}).get("quote") or [{}])[0]
+    closes = q.get("close") or []
+    rows = {}
+    for t, c in zip(ts, closes):
+        if c is None or not isinstance(c, (int, float)) or c <= 0:
+            continue
+        day = dt.datetime.fromtimestamp(t + off, dt.timezone.utc).date().isoformat()
+        rows[day] = float(c)
+    return meta.get("currency") or "", sorted(rows.items())
+
+
+def parse_naver(body):
+    """네이버 차트(XML) → [(날짜, 종가)]  item data="YYYYMMDD|시가|고가|저가|종가|거래량" """
+    text = body.decode("euc-kr", "ignore") if isinstance(body, bytes) else body
+    rows = {}
+    for m in re.finditer(r'data="(\d{8})\|[^|]*\|[^|]*\|[^|]*\|([\d.]+)\|', text):
+        d, c = m.group(1), float(m.group(2))
+        if c > 0:
+            rows["%s-%s-%s" % (d[:4], d[4:6], d[6:])] = c
+    return sorted(rows.items())
+
+
+def merge(old_d, old_c, rows, keep=KEEP):
+    """이전 시계열과 새로 받은 것을 날짜로 합친다 (새 값 우선)"""
+    m = dict(zip(old_d or [], old_c or []))
+    for d, c in rows:
+        m[d] = c
+    days = sorted(m)[-keep:]
+    return days, [m[d] for d in days]
+
+
+def rnd(x):
+    """가격 반올림: 큰 값은 소수점 없이, 작은 값은 유효숫자 5자리"""
+    if x >= 1000:
+        return round(x)
+    if x >= 1:
+        return round(x, 2 if x < 100 else 1)
+    return float("%.5g" % x)
+
+
+def pct(a, b):
+    return round((a / b - 1) * 100, 2) if a and b else None
+
+
+def summary(days, closes):
+    """종가 시계열 → 등락률 요약"""
+    if not closes:
+        return None
+    last = closes[-1]
+
+    def back(n):
+        return pct(last, closes[-1 - n]) if len(closes) > n else None
+    win = closes[-252:]
+    return {"c": last, "dt": days[-1], "r1": back(1), "r5": back(5), "r20": back(20), "r60": back(60),
+            "hi": max(win), "lo": min(win)}
+
+
+def get(url, tries=3, timeout=20):
+    last = None
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read()
+        except Exception as e:  # noqa: BLE001
+            last = e
+            code = getattr(e, "code", 0)
+            if code == 404:
+                break
+            time.sleep(4 if code == 429 else 1.2 * (i + 1))
+    raise RuntimeError(str(last)[:120])
+
+
+def fetch_yahoo(sym, rng):
+    body = get("https://query1.finance.yahoo.com/v8/finance/chart/%s?range=%s&interval=1d" % (urllib.parse.quote(sym), rng))
+    return parse_yahoo(body)
+
+
+def fetch_naver(code):
+    body = get("https://fchart.stock.naver.com/sise.nhn?symbol=%s&timeframe=day&count=%d&requestType=0" % (code, KEEP))
+    return "KRW", parse_naver(body)
+
+
+def load(p, default=None):
+    try:
+        return json.loads(Path(p).read_text(encoding="utf-8"))
+    except (FileNotFoundError, ValueError):
+        return default
+
+
+def save(p, obj):
+    Path(p).write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+
+
+def markets():
+    m = {}
+    for p in glob.glob(str(ROOT / "data/cards/*.json")):
+        if p.endswith("index.json"):
+            continue
+        c = load(p, {}) or {}
+        if c.get("id"):
+            m[c["id"]] = c.get("market") or ""
+    return m
+
+
+def one(item, known, rng):
+    """한 종목 받기 → (id, 심볼, 통화, rows, 메모)"""
+    cid, c, market = item
+    cc = c.get("country") or ""
+    cands = candidates(c.get("code"), cc, market)
+    if known.get(cid) in cands:
+        cands = [known[cid]] + [x for x in cands if x != known[cid]]
+    for sym in cands:
+        try:
+            cur, rows = fetch_yahoo(sym, rng)
+            if len(rows) >= 5:
+                return cid, sym, cur, rows, "yahoo"
+        except Exception:  # noqa: BLE001
+            pass
+        time.sleep(0.15)
+    if cc == "KR" and cands:
+        code = cands[0].split(".")[0]
+        try:
+            cur, rows = fetch_naver(code)
+            if len(rows) >= 5:
+                sym = known.get(cid) if known.get(cid) in cands else cands[0]
+                return cid, sym, cur, rows, "naver"
+        except Exception:  # noqa: BLE001
+            pass
+    return cid, None, None, [], "실패"
+
+
+def main(argv):
+    only = set()
+    rng = "1y"
+    for i, a in enumerate(argv):
+        if a == "--only" and i + 1 < len(argv):
+            only = set(argv[i + 1].split(","))
+        if a == "--range" and i + 1 < len(argv):
+            rng = argv[i + 1]
+    (OUT / "c").mkdir(parents=True, exist_ok=True)
+    cos = load(ROOT / "config/companies.json", {})
+    mk = markets()
+    known = load(OUT / "symbols.json", {}) or {}
+    items = [(k, v, mk.get(k, "")) for k, v in cos.items()
+             if (not only or k in only) and candidates(v.get("code"), v.get("country") or "", mk.get(k, ""))]
+    t0 = time.time()
+    ok, fail, via = 0, [], {"yahoo": 0, "naver": 0}
+    with ThreadPoolExecutor(3) as ex:
+        for cid, sym, cur, rows, how in ex.map(lambda it: one(it, known, rng), items):
+            if not sym:
+                fail.append(cid)
+                continue
+            p = OUT / "c" / ("%s.json" % cid)
+            old = load(p, {}) or {}
+            if old.get("s") and old["s"] != sym:
+                old = {}
+            days, closes = merge(old.get("d"), old.get("c"), [(d, rnd(c)) for d, c in rows])
+            save(p, {"id": cid, "s": sym, "u": cur or old.get("u", ""), "b": bench_of(sym), "d": days, "c": closes})
+            known[cid] = sym
+            ok += 1
+            via[how] = via.get(how, 0) + 1
+    for key, (sym, name) in BENCH.items():
+        try:
+            cur, rows = fetch_yahoo(sym, rng)
+            p = OUT / "c" / ("_%s.json" % key)
+            old = load(p, {}) or {}
+            days, closes = merge(old.get("d"), old.get("c"), [(d, round(c, 2)) for d, c in rows])
+            save(p, {"id": "_" + key, "s": sym, "n": name, "u": cur, "d": days, "c": closes})
+        except Exception as e:  # noqa: BLE001
+            print("지수 실패", key, e)
+    save(OUT / "symbols.json", dict(sorted(known.items())))
+    write_index()
+    print("주가: 성공 %d (야후 %d · 네이버 %d) · 실패 %d · %.0f초" % (ok, via.get("yahoo", 0), via.get("naver", 0), len(fail), time.time() - t0))
+    if fail:
+        print("실패:", ",".join(fail[:60]) + (" …" if len(fail) > 60 else ""))
+    if items and ok < len(items) * 0.3:
+        print("✗ 성공이 30% 미만: 사이트가 막혔을 수 있음")
+        return 1
+    return 0
+
+
+def write_index():
+    idx = {"updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "cos": {}, "bench": {}}
+    for p in sorted(glob.glob(str(OUT / "c" / "*.json"))):
+        s = load(p, {}) or {}
+        sm = summary(s.get("d") or [], s.get("c") or [])
+        if not sm:
+            continue
+        if s["id"].startswith("_"):
+            sm.update({"n": s.get("n", ""), "s": s.get("s", "")})
+            idx["bench"][s["id"][1:]] = sm
+        else:
+            sm.update({"u": s.get("u", ""), "b": s.get("b", "")})
+            idx["cos"][s["id"]] = sm
+    save(OUT / "index.json", idx)
+    return idx
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

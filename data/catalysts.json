@@ -1,0 +1,424 @@
+{
+ "updated": "2026-11-10T12:30:00Z",
+ "note": "다가오는 일정과 결과별 시나리오. 시나리오는 Claude가 세운 것이며 예측이 아니다 (tools/events_check.py 로 검사).",
+ "events": [
+  {
+   "id": "posco-talks",
+   "date": "2026-11-11",
+   "what": "포스코 임단협 본교섭 재개",
+   "chain": "steel",
+   "companies": [
+    "posco"
+   ],
+   "issue": "posco-labor",
+   "scenarios": [
+    {
+     "case": "good",
+     "label": "임금안 타결",
+     "tone": "up",
+     "why": "노사 갈등이 풀려 생산 차질 걱정이 사라진다",
+     "impact": [
+      {
+       "co": "posco",
+       "dir": "up"
+      }
+     ]
+    },
+    {
+     "case": "bad",
+     "label": "교섭 결렬·파업 확대",
+     "tone": "down",
+     "why": "생산이 막히면 강판을 사는 쪽은 공급 걱정이 생기고, 경쟁사는 반사이익을 본다",
+     "impact": [
+      {
+       "co": "posco",
+       "dir": "down",
+       "cust": "down",
+       "peer": "up"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nvda-reply",
+   "date": "2026-11-11",
+   "what": "엔비디아, 하원 브리핑 요청 답변 시한",
+   "chain": "ai-chip",
+   "companies": [
+    "nvda"
+   ],
+   "issue": "nvda-probe"
+  },
+  {
+   "id": "naver-q3",
+   "date": "2026-11-12",
+   "what": "네이버 3분기 실적 발표",
+   "chain": "internet",
+   "companies": [
+    "naver"
+   ],
+   "scenarios": [
+    {
+     "case": "good",
+     "label": "예상 영업이익 4976억원을 웃돎",
+     "tone": "up",
+     "why": "본업 수익성이 예상보다 낫다는 게 확인된다",
+     "impact": [
+      {
+       "co": "naver",
+       "dir": "up"
+      }
+     ]
+    },
+    {
+     "case": "bad",
+     "label": "예상을 밑돎",
+     "tone": "down",
+     "why": "이익 감소 폭이 예상보다 커진다",
+     "impact": [
+      {
+       "co": "naver",
+       "dir": "down"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "us-china-summit",
+   "date": "2026-11-18",
+   "what": "미중 정상회담 (APEC, 중국 선전)",
+   "chain": "minerals",
+   "companies": [
+    "mp"
+   ],
+   "issue": "us-china",
+   "scenarios": [
+    {
+     "case": "good",
+     "label": "희토류 공급 약속 이행 확인",
+     "tone": "up",
+     "why": "희토류 수급 불안이 줄어 자석·부품을 쓰는 산업의 걱정이 던다"
+    },
+    {
+     "case": "bad",
+     "label": "합의 이행 불발·수출통제 강화",
+     "tone": "down",
+     "why": "희토류 공급 차질 걱정이 커지고, 중국 밖 공급처가 주목받는다",
+     "impact": [
+      {
+       "co": "mp",
+       "dir": "up"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nvda-briefing",
+   "date": "2026-11-18",
+   "what": "젠슨 황 의회 비공개 브리핑 요청일",
+   "chain": "ai-chip",
+   "companies": [
+    "nvda"
+   ],
+   "issue": "nvda-probe",
+   "scenarios": [
+    {
+     "case": "good",
+     "label": "브리핑 뒤 조사 일단락",
+     "tone": "up",
+     "why": "CEO를 둘러싼 경영 불확실성이 걷힌다",
+     "impact": [
+      {
+       "co": "nvda",
+       "dir": "up"
+      }
+     ]
+    },
+    {
+     "case": "bad",
+     "label": "조사 확대",
+     "tone": "down",
+     "why": "CEO를 둘러싼 불확실성이 길어진다",
+     "impact": [
+      {
+       "co": "nvda",
+       "dir": "down"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hwaseung-q3",
+   "date": "2026-11-18",
+   "what": "화승엔터프라이즈 3분기 실적",
+   "chain": "fashion",
+   "companies": [
+    "hwaseung"
+   ]
+  },
+  {
+   "id": "anthropic-listing",
+   "date": "2026-11-19",
+   "what": "앤트로픽 나스닥 상장 목표일 (19일 또는 20일)",
+   "chain": "money",
+   "companies": [
+    "anthropic"
+   ],
+   "issue": "anthropic-ipo",
+   "scenarios": [
+    {
+     "case": "good",
+     "label": "예정대로 상장",
+     "tone": "up",
+     "why": "상장으로 모은 돈이 컴퓨팅 투자로 이어져 클라우드·칩 공급사 주문이 는다",
+     "impact": [
+      {
+       "co": "anthropic",
+       "dir": "up",
+       "sup": "up"
+      }
+     ]
+    },
+    {
+     "case": "bad",
+     "label": "상장 연기·몸값 크게 낮아짐",
+     "tone": "down",
+     "why": "자금 조달이 늦어지면 컴퓨팅 투자 속도도 늦어질 수 있다",
+     "impact": [
+      {
+       "co": "anthropic",
+       "dir": "down",
+       "sup": "down"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "seongsu2",
+   "date": "2026-11-21",
+   "what": "성수2지구 시공사 선정 총회",
+   "chain": "build",
+   "companies": [
+    "dlenc"
+   ],
+   "scenarios": [
+    {
+     "case": "good",
+     "label": "DL이앤씨 선정",
+     "why": "큰 재개발 일감을 따내고, 경쟁 건설사는 기회를 놓친다",
+     "impact": [
+      {
+       "co": "dlenc",
+       "dir": "up",
+       "peer": "down"
+      }
+     ]
+    },
+    {
+     "case": "bad",
+     "label": "다른 건설사 선정",
+     "why": "홍보관과 조건 제시에 들인 비용만 남는다",
+     "impact": [
+      {
+       "co": "dlenc",
+       "dir": "down"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fomc-dec",
+   "date": "2026-12-08",
+   "what": "미 연준 FOMC (12월 8~9일)",
+   "chain": "finance",
+   "companies": [
+    "skreit",
+    "lottereit",
+    "hanwhareit",
+    "shinhanalpha"
+   ],
+   "issue": "rates",
+   "scenarios": [
+    {
+     "case": "good",
+     "label": "동결·인하 신호",
+     "tone": "up",
+     "why": "금리 부담이 줄면 대출을 갈아타야 하는 리츠의 이자 걱정이 던다",
+     "impact": [
+      {
+       "co": "skreit",
+       "dir": "up"
+      },
+      {
+       "co": "lottereit",
+       "dir": "up"
+      },
+      {
+       "co": "hanwhareit",
+       "dir": "up"
+      },
+      {
+       "co": "shinhanalpha",
+       "dir": "up"
+      }
+     ]
+    },
+    {
+     "case": "bad",
+     "label": "추가 인상",
+     "tone": "down",
+     "why": "대출을 더 높은 금리로 갈아타야 해 배당 여력이 줄어든다",
+     "impact": [
+      {
+       "co": "skreit",
+       "dir": "down"
+      },
+      {
+       "co": "lottereit",
+       "dir": "down"
+      },
+      {
+       "co": "hanwhareit",
+       "dir": "down"
+      },
+      {
+       "co": "shinhanalpha",
+       "dir": "down"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "truce-deadline",
+   "date": "2027-01-10",
+   "what": "미중 무역 휴전 시한",
+   "chain": "minerals",
+   "companies": [
+    "mp"
+   ],
+   "issue": "us-china",
+   "scenarios": [
+    {
+     "case": "good",
+     "label": "휴전 연장",
+     "tone": "up",
+     "why": "관세·수출통제가 다시 돌아올 걱정이 미뤄진다"
+    },
+    {
+     "case": "bad",
+     "label": "휴전 종료",
+     "tone": "down",
+     "why": "수출통제가 돌아오면 희토류 공급 차질 걱정이 커지고, 중국 밖 공급처가 주목받는다",
+     "impact": [
+      {
+       "co": "mp",
+       "dir": "up"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "naver-dunamu-agm",
+   "date": "2027-02-26",
+   "what": "네이버파이낸셜·두나무 주식교환 주총",
+   "chain": "internet",
+   "companies": [
+    "naver",
+    "dunamu"
+   ],
+   "issue": "naver-dunamu",
+   "scenarios": [
+    {
+     "case": "good",
+     "label": "예정대로 승인",
+     "tone": "up",
+     "why": "편입 거래가 마무리 단계로 들어가 불확실성이 걷힌다",
+     "impact": [
+      {
+       "co": "naver",
+       "dir": "up"
+      },
+      {
+       "co": "dunamu",
+       "dir": "up"
+      }
+     ]
+    },
+    {
+     "case": "bad",
+     "label": "또 연기",
+     "tone": "down",
+     "why": "거래 종결이 다시 늦어져 불확실성이 길어진다",
+     "impact": [
+      {
+       "co": "naver",
+       "dir": "down"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "czech-retender",
+   "date": "2027-04-01",
+   "approx": "month",
+   "what": "체코 원전 재입찰 공고 목표",
+   "chain": "nuclear",
+   "companies": [
+    "khnp",
+    "daewoo",
+    "doosan"
+   ],
+   "issue": "czech-nuclear"
+  },
+  {
+   "id": "czech-award",
+   "date": "2027-07-01",
+   "approx": "month",
+   "what": "체코 원전 새 시공사 선정 목표",
+   "chain": "nuclear",
+   "companies": [
+    "daewoo",
+    "doosan"
+   ],
+   "issue": "czech-nuclear",
+   "scenarios": [
+    {
+     "case": "good",
+     "label": "대우건설·두산 컨소시엄 다시 선정",
+     "why": "멈췄던 체코 원전 시공 일감을 다시 확보한다",
+     "impact": [
+      {
+       "co": "daewoo",
+       "dir": "up"
+      },
+      {
+       "co": "doosan",
+       "dir": "up"
+      }
+     ]
+    },
+    {
+     "case": "bad",
+     "label": "다른 시공사 선정",
+     "why": "체코 원전 시공 일감을 잃고, 다른 건설사가 기회를 얻는다",
+     "impact": [
+      {
+       "co": "daewoo",
+       "dir": "down",
+       "peer": "up"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

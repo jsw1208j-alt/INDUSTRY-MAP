@@ -53,8 +53,11 @@
    - 새 실적 발표가 사실로 들어왔으면 `data/earnings.json` 의 rows 에 한 줄 추가한다 (id·chain·date·name·rev·op·chg, 예상치가 기사에 있으면 est·surprise). 지난 일정은 calendar 에서 빼고, 기사에 나온 새 일정(실적 발표일, 회담, 시한)은 넣는다.
    - 산업 핵심 숫자(`data/metrics.json`)가 새 사실로 바뀌었으면 값(v)·설명(d)을 고치고, 시계열(series)이 있으면 새 값을 뒤에 붙인다.
    - `python tools/insights_check.py` 가 통과해야 한다 (숫자는 사실 문장이나 그 행의 ev 에 있어야 함).
+   - 이슈(`data/issues.json`): 새 사실이 이미 있는 이슈와 같은 사안이면 그 이슈의 `facts` 에 id 를 붙이고, 상황이 바뀌었으면 `line` 을 고친다 (숫자는 묶인 사실에 있는 것만). 같은 사안의 사실이 둘 이상 새로 쌓이면 이슈를 새로 만든다. 끝난 사안은 `status` 를 `closed` 로. 형식은 `tools/events_check.py` 머리말.
+   - 다가오는 일정(`data/catalysts.json`): 사실에 날짜가 정해진 앞일(실적 발표, 협상, 시한, 총회, 상장, 회의)이 나오면 넣는다. 결과에 따라 누가 웃고 우는지가 분명하면 `scenarios` 에 좋게 풀릴 때(`good`)와 나쁘게 풀릴 때(`bad`)를 적는다. 표시 규칙은 6번과 같고, 어느 쪽이 될지 예측하지 않는다. 지난 일정은 지운다. `data/earnings.json` 의 `calendar` 에도 같은 날짜·산업으로 적어 둔다.
+   - `python tools/events_check.py` 가 통과해야 한다.
    - 끝으로 `python tools/reported.py` 를 돌려 `data/reported.json`('다음 차례' 화면: 이번 분기 실적이 나온 회사와 아직인 회사)을 새로 만든다. 분기가 바뀌면 `data/earnings.json` 의 `quarter` 를 먼저 고친다.
-10. `python -m unittest -q test_digest.py test_reported.py` 통과를 확인하고, `data/digest.json`·`data/digest_month.json`·`data/brief.json`·`data/earnings.json`·`data/metrics.json`·`data/reported.json` 만 커밋해 `main` 에 올린다. 메시지: `팩트 요약 HH:MM`.
+10. `python -m unittest -q test_digest.py test_reported.py test_events.py` 통과를 확인하고, `data/digest.json`·`data/digest_month.json`·`data/brief.json`·`data/earnings.json`·`data/metrics.json`·`data/reported.json`·`data/issues.json`·`data/catalysts.json` 만 커밋해 `main` 에 올린다. 메시지: `팩트 요약 HH:MM`.
    - 수집기도 매시간 main 에 커밋하므로 올리기 전에 `git pull --rebase origin main` 을 한다. 밀리면 한 번 더 받고 다시 올린다.
    - 통과한 사실이 0개면 커밋하지 않는다.
 11. 끝나면 산업별로 몇 개를 올렸는지, 검사에서 몇 개가 떨어졌는지 한두 줄로 남긴다.

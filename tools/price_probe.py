@@ -1,22 +1,27 @@
-import urllib.request, sys
+import urllib.request, urllib.parse
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
 urls = [
- "https://fchart.stock.naver.com/sise.nhn?symbol=KOSPI&timeframe=day&count=5&requestType=0",
- "https://fchart.stock.naver.com/sise.nhn?symbol=KOSDAQ&timeframe=day&count=5&requestType=0",
- "https://stooq.com/q/d/l/?s=nvda.us&i=d",
- "https://stooq.com/q/d/l/?s=^spx&i=d",
- "https://stooq.com/q/d/l/?s=7203.jp&i=d",
- "https://api.stock.naver.com/chart/foreign/item/NVDA.O?periodType=dayCandle",
- "https://api.stock.naver.com/chart/foreign/index/.INX?periodType=dayCandle",
- "https://api.stock.naver.com/stock/NVDA.O/basic",
- "https://query2.finance.yahoo.com/v8/finance/chart/NVDA?range=5d&interval=1d",
- "https://www.alphavantage.co/query?function=TIME_SERIES_DAILY&symbol=IBM&apikey=demo",
- "https://financialmodelingprep.com/api/v3/historical-price-full/AAPL?apikey=demo",
+ "https://api.stock.naver.com/chart/foreign/item/NVDA.O/day?startDateTime=202511010000&endDateTime=202611112359",
+ "https://api.stock.naver.com/chart/foreign/item/NVDA.O?periodType=dayCandle&range=1y",
+ "https://api.stock.naver.com/chart/foreign/index/.N225/day?startDateTime=202511010000&endDateTime=202611112359",
+ "https://ac.stock.naver.com/ac?q=JPM&target=stock",
+ "https://ac.stock.naver.com/ac?q=2330&target=stock",
+ "https://ac.stock.naver.com/ac?q=ASML&target=stock",
+ "https://ac.stock.naver.com/ac?q=7203&target=stock",
+ "https://ac.stock.naver.com/ac?q=0700&target=stock",
+ "https://ac.stock.naver.com/ac?q=300750&target=stock",
+ "https://ac.stock.naver.com/ac?q=SIE&target=stock",
+ "https://api.stock.naver.com/chart/foreign/index/.TWII?periodType=dayCandle",
+ "https://api.stock.naver.com/chart/foreign/index/.HSI?periodType=dayCandle",
+ "https://api.stock.naver.com/chart/foreign/index/.GDAXI?periodType=dayCandle",
+ "https://api.stock.naver.com/chart/foreign/index/.CSI300?periodType=dayCandle",
+ "https://api.stock.naver.com/chart/foreign/index/.FTSE?periodType=dayCandle",
 ]
 for u in urls:
     try:
         r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": UA}), timeout=15)
-        b = r.read()
-        print("OK", r.status, u, len(b), b[:260].decode("utf-8", "ignore").replace("\n", " | "))
+        b = r.read().decode("utf-8", "ignore")
+        i = b.find('"localDate"')
+        print("OK", u, len(b), b[:330].replace("\n", " "), "| first", b[i:i+30] if i >= 0 else "", "| count", b.count('"localDate"'))
     except Exception as e:
         print("NO", u, str(e)[:120])

@@ -156,6 +156,17 @@
 | 다음 차례 | `v2.html#next` | 고객사·공급사·경쟁사는 실적을 냈는데 아직 실적이 확인되지 않은 회사 |
 | 번지는 곳 | `v2.html#f-<사실 id>` | 사실 하나가 직접 → 1단계 → 2단계로 번지는 곳 |
 | 지도에서 번지는 모습 | `map2.html#f-<산업>-<사실 id>` | 흐름도 칸에 초록(호재)·빨강(악재)이 단계별로 켜짐 |
+| 반응 괴리 | `v2.html#react` (`=my`) | 호재 표시인데 5거래일 동안 지수보다 3%p 넘게 못 오른 종목, 악재 표시인데 버틴 종목. 방향 표시의 성적 |
+| 주가와 사실 | 기업 화면 | 1년 종가 차트 위 사실 점, 지수 대비 크게 움직인 날과 그 무렵 사실('왜 움직였나') |
+| 2027 전망 추적 | `v2.html#outlook`, `#<산업>-outlook` | `data/outlook.json` 의 강세론·약세론에 Claude가 근거 사실을 붙인 줄다리기 (`data/outlook_track.json`) |
+| 거꾸로 찾기 | `v2.html#graph=<id>[,<id>][|kr]` | 품목별 공급사·고객, 두 회사의 공통 공급사·고객, 허브, 병목(공급사가 한 곳뿐인 거래) |
+| 수주·투자 | `v2.html#deals` (`=수주` 등) | DART 공급계약·시설투자·지분 투자 공시와 원문에서 읽은 금액, 매출 대비 비율 누적 |
+| 지분·자사주 | `v2.html#own` (`=buyback`·`stake`·`fund`·`div`) | 최대주주·자사주·전환사채·유상증자·배당 공시 |
+| 시끄러운 곳 | `v2.html#buzz` | 최근 24시간 기사 수가 평소 비중의 3배를 넘은 회사 |
+| 테마 | `v2.html#themes`, `#theme=<id>` | Claude가 고른 테마(`data/themes.json`)의 가치사슬·거래·사실, 자동으로 센 떠오르는 낱말 |
+| 두 종목 나란히 | `v2.html#vs=<id>,<id>` | 주가·실적·공시·재무 요약·1년 주가를 나란히. 기업 화면에는 재무 요약과 같은 단계 회사 비교 |
+| 지표 보드 | `v2.html#ind` (`=<산업>`) | 핵심 숫자 72개와 기준값 알림(이 기기에만 저장) |
+| 닮은 과거 | 사실 화면 | 문장·회사가 비슷한 지난 사실과 그 뒤 30일에 이어진 일, 주가 움직임 |
 
 - 표시 형식과 검사: `digest.py` 의 `clean_impact` (`tone`·`impact`·`why`). 붙이는 기준은 `tools/digest_prompt.md` 6번.
 - 번지는 계산: `spread.js` (요약과 지도가 같이 씀). 지도의 거래 관계에는 매출 비중이 없어서 영향의 크기는 알 수 없다.
@@ -163,7 +174,11 @@
 - 다음 차례 자료: `python tools/reported.py` → `data/reported.json` (기업 카드의 마지막 분기 + 공시 목록의 실적 공시). 공시 목록에 안 잡힌 지난 발표는 '아직'으로 남을 수 있다.
 - 이미 실린 사실에 표시를 붙이거나 고칠 때: `python tools/impact_backfill.py` (파일 머리말 참고).
 - 이슈·일정 검사: `python tools/events_check.py` (형식은 파일 머리말). 시나리오 표시는 사실과 같은 `clean_impact` 로 검사한다.
-- 시험: `python -m unittest test_digest.py test_reported.py test_events.py`
+- 주가: `.github/workflows/prices.yml` 이 평일 하루 두 번(한국·미국 장 마감 뒤) `tools/prices.py`(야후 차트, 한국 종목은 네이버로 보충) → `data/prices/c/<id>.json`·`index.json`, 이어서 `tools/reactions.py` → `data/prices/reactions.json`. 작업 공간에서는 주가 사이트가 막혀 있어 Actions 에서만 돈다.
+- 공시 갈래: `tools/filings.py` (매시간 수집 뒤, 주가 수집 뒤). 기업 카드·보조 공시의 공시 제목을 갈래로 나누고, DART 키가 있으면 수주·투자·자사주 원문을 한 번씩 읽어 금액을 적는다 → `data/deals.json`·`data/holdings.json`.
+- 시끄러운 곳·떠오르는 낱말: `tools/buzz.py` (매시간 수집 뒤) → `data/buzz.json`·`data/trends.json`, 날짜별 기록 `data/buzz_hist.json`. 처음 한 번은 `--backfill` 로 git 기록의 지난 뉴스 파일을 읽어 기준을 채운다.
+- Claude가 채우는 전망 근거·테마 검사: `python tools/deep_check.py [--drop]`.
+- 시험: `python -m unittest test_digest.py test_reported.py test_events.py test_prices.py test_signals.py`
 
 ## 다음 단계
 

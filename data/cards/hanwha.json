@@ -75,13 +75,6 @@
   "cur": "KRW",
   "rows": [
    {
-    "p": "2Q25",
-    "rev": 192422.4,
-    "op": 13348.4,
-    "ni": 2687.1,
-    "margin": 6.9
-   },
-   {
     "p": "3Q25",
     "rev": 177866.2,
     "op": 13442.1,
@@ -108,6 +101,13 @@
     "op": 24085.0,
     "ni": 18211.1,
     "margin": 8.4
+   },
+   {
+    "p": "3Q26",
+    "rev": 136010.8,
+    "op": 2849.4,
+    "ni": 2211.1,
+    "margin": 2.1
    }
   ],
   "note": "연결 기준. 분기 값은 누적 값의 차이로 계산했다.",
@@ -116,37 +116,32 @@
   ]
  },
  "highlights": {
-  "title": "2Q26 한눈에",
+  "title": "3Q26 한눈에",
   "items": [
    {
     "label": "매출",
-    "value": "28.6조",
-    "sub": "전분기 +33.5% · 전년 +48.8%"
+    "value": "13.6조",
+    "sub": "전분기 −52.5% · 전년 −23.5%"
    },
    {
     "label": "영업이익",
-    "value": "2.4조",
-    "sub": "이익률 8.4%"
+    "value": "2,849억",
+    "sub": "이익률 2.1%"
    },
    {
     "label": "순이익",
-    "value": "1.8조"
+    "value": "2,211억"
    },
    {
     "label": "부채비율",
-    "value": "458%",
+    "value": "471%",
     "sub": "부채 ÷ 자본"
    }
   ],
-  "caption": "2026년 반기보고서 (연결).",
+  "caption": "2026년 3분기보고서 (연결).",
   "src": [
    "dart"
   ]
- },
- "callout": {
-  "title": "영업이익과 순이익이 다르게 움직였다",
-  "text": "2Q26 영업이익은 전분기보다 +90.1%, 순이익은 +134.7% 바뀌었다.",
-  "note": "차이는 금융손익·지분법손익·법인세 같은 영업 밖 항목에서 생긴다. 원문 손익계산서에서 확인한다."
  },
  "annual_margin": {
   "rows": [
@@ -199,40 +194,40 @@
   "tiles": [
    {
     "label": "자산총계",
-    "value": "306.5조"
+    "value": "282.3조"
    },
    {
     "label": "자본총계",
-    "value": "54.9조"
+    "value": "49.4조"
    },
    {
     "label": "부채비율",
-    "value": "458%",
+    "value": "471%",
     "sub": "부채 ÷ 자본"
    },
    {
     "label": "유동비율",
-    "value": "125%",
+    "value": "128%",
     "sub": "유동자산 ÷ 유동부채"
    },
    {
     "label": "현금및현금성자산",
-    "value": "15.8조"
+    "value": "12.8조"
    }
   ],
-  "note": "2026년 반기보고서 (연결).",
+  "note": "2026년 3분기보고서 (연결).",
   "src": [
    "dart"
   ],
   "table": {
    "head": [
     "현금흐름",
-    "2026년 반기보고서 (연초부터 누적)"
+    "2026년 3분기보고서 (연초부터 누적)"
    ],
    "rows": [
     [
      "영업활동 현금흐름",
-     "2.4조"
+     "8,466억"
     ]
    ]
   }
@@ -265,6 +260,36 @@
  "filings": {
   "items": [
    {
+    "date": "2026.11.12",
+    "title": "주요사항보고서(자기주식취득결정)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112000498",
+    "key": true
+   },
+   {
+    "date": "2026.11.12",
+    "title": "주식소각결정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112800725",
+    "key": false
+   },
+   {
+    "date": "2026.11.12",
+    "title": "분기보고서 (2026.09)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112000446",
+    "key": false
+   },
+   {
+    "date": "2026.11.12",
+    "title": "[기재정정]특수관계인으로부터받은담보",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112000168",
+    "key": false
+   },
+   {
+    "date": "2026.11.11",
+    "title": "기업설명회(IR)개최(안내공시)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261111800469",
+    "key": false
+   },
+   {
     "date": "2026.11.04",
     "title": "영업(잠정)실적(공정공시)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261104800213",
@@ -293,36 +318,6 @@
     "title": "기업설명회(IR)개최(안내공시)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261016800024",
     "key": false
-   },
-   {
-    "date": "2026.09.22",
-    "title": "[기재정정]약관에의한금융거래시계열금융회사의거래상대방의공시",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260922000166",
-    "key": false
-   },
-   {
-    "date": "2026.09.10",
-    "title": "기업설명회(IR)개최(안내공시)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260910800279",
-    "key": false
-   },
-   {
-    "date": "2026.09.09",
-    "title": "[기재정정]중대재해발생(종속회사의주요경영사항)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260909800631",
-    "key": false
-   },
-   {
-    "date": "2026.09.02",
-    "title": "[기재정정]중대재해발생",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260902800377",
-    "key": false
-   },
-   {
-    "date": "2026.08.31",
-    "title": "[기재정정]반기보고서 (2026.06)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260831001249",
-    "key": false
    }
   ],
   "note": "최근 90일 공시(임원 지분 신고처럼 매일 반복되는 공시는 뺌). '주요'는 실적·계약·배당·자사주·증자 같은 공시. 눌러서 원문을 본다."
@@ -334,7 +329,12 @@
    "src": "dart"
   },
   {
-   "text": "부채비율(부채 ÷ 자본)이 458%다.",
+   "text": "3Q26 매출이 1년 전 같은 분기보다 23.5% 줄었다.",
+   "ev": "계산",
+   "src": "dart"
+  },
+  {
+   "text": "부채비율(부채 ÷ 자본)이 471%다.",
    "ev": "계산",
    "src": "dart"
   }
@@ -343,8 +343,8 @@
  "risks_lead": "공시 숫자에서 자동으로 계산한 사실이다. 좋고 나쁨을 판단하지 않는다.",
  "calendar": [
   {
-   "date": "2026.11.14",
-   "text": "2026년 3분기보고서 제출 기한",
+   "date": "2027.03.31",
+   "text": "2026년 사업보고서 제출 기한",
    "status": "법정 기한 · 12월 결산 기준"
   }
  ],
@@ -357,22 +357,15 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-12T20:16:58+09:00"
+  "built_at": "2026-11-12T20:32:01+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
   "src": "dart",
   "cur": "KRW",
   "fs_word": "연결",
-  "period_name": "2026년 반기보고서",
+  "period_name": "2026년 3분기보고서",
   "quarters": [
-   {
-    "p": "2Q25",
-    "rev": 192422.4,
-    "op": 13348.4,
-    "ni": 2687.1,
-    "margin": 6.9
-   },
    {
     "p": "3Q25",
     "rev": 177866.2,
@@ -400,6 +393,13 @@
     "op": 24085.0,
     "ni": 18211.1,
     "margin": 8.4
+   },
+   {
+    "p": "3Q26",
+    "rev": 136010.8,
+    "op": 2849.4,
+    "ni": 2211.1,
+    "margin": 2.1
    }
   ],
   "annual": [
@@ -445,19 +445,49 @@
    }
   ],
   "bs": {
-   "assets": 3065461.3,
-   "liab": 2516436.2,
-   "equity": 549025.1,
-   "cur_assets": 1176920.1,
-   "cur_liab": 940437.3,
-   "cash": 158119.5
+   "assets": 2823465.6,
+   "liab": 2329370.6,
+   "equity": 494095.0,
+   "cur_assets": 1047957.2,
+   "cur_liab": 821416.6,
+   "cash": 128344.7
   },
   "cf": {
-   "cfo": 24398.3,
+   "cfo": 8465.8,
    "capex": null,
-   "label": "2026년 반기보고서 (연초부터 누적)"
+   "label": "2026년 3분기보고서 (연초부터 누적)"
   },
   "filings": [
+   {
+    "date": "2026.11.12",
+    "title": "주요사항보고서(자기주식취득결정)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112000498",
+    "key": true
+   },
+   {
+    "date": "2026.11.12",
+    "title": "주식소각결정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112800725",
+    "key": false
+   },
+   {
+    "date": "2026.11.12",
+    "title": "분기보고서 (2026.09)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112000446",
+    "key": false
+   },
+   {
+    "date": "2026.11.12",
+    "title": "[기재정정]특수관계인으로부터받은담보",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112000168",
+    "key": false
+   },
+   {
+    "date": "2026.11.11",
+    "title": "기업설명회(IR)개최(안내공시)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261111800469",
+    "key": false
+   },
    {
     "date": "2026.11.04",
     "title": "영업(잠정)실적(공정공시)",
@@ -499,42 +529,12 @@
     "title": "기업설명회(IR)개최(안내공시)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260910800279",
     "key": false
-   },
-   {
-    "date": "2026.09.09",
-    "title": "[기재정정]중대재해발생(종속회사의주요경영사항)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260909800631",
-    "key": false
-   },
-   {
-    "date": "2026.09.02",
-    "title": "[기재정정]중대재해발생",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260902800377",
-    "key": false
-   },
-   {
-    "date": "2026.08.31",
-    "title": "[기재정정]반기보고서 (2026.06)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260831001249",
-    "key": false
-   },
-   {
-    "date": "2026.08.31",
-    "title": "대규모기업집단현황공시[분기별공시(대표회사용)]",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260831000453",
-    "key": false
-   },
-   {
-    "date": "2026.08.14",
-    "title": "반기보고서 (2026.06)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260814003062",
-    "key": false
    }
   ],
   "calendar": [
    {
-    "date": "2026.11.14",
-    "text": "2026년 3분기보고서 제출 기한",
+    "date": "2027.03.31",
+    "text": "2026년 사업보고서 제출 기한",
     "status": "법정 기한 · 12월 결산 기준"
    }
   ],

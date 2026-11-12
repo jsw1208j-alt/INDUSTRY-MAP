@@ -60,11 +60,6 @@
   "cur": "USD",
   "rows": [
    {
-    "p": "2Q25",
-    "rev": 1.2,
-    "ni": -99.4
-   },
-   {
     "p": "3Q25",
     "rev": 14.7,
     "ni": -122.9
@@ -83,6 +78,11 @@
     "p": "2Q26",
     "rev": 31.5,
     "ni": -230.9
+   },
+   {
+    "p": "3Q26",
+    "rev": 42.3,
+    "ni": -132.4
    }
   ],
   "note": "연결 기준. 분기 이름은 기간이 끝난 달력 분기다.",
@@ -91,24 +91,24 @@
   ]
  },
  "highlights": {
-  "title": "2Q26 한눈에",
+  "title": "3Q26 한눈에",
   "items": [
    {
     "label": "매출",
-    "value": "32백만 달러",
-    "sub": "전분기 +114.3% · 전년 +2525.0%"
+    "value": "42백만 달러",
+    "sub": "전분기 +34.3% · 전년 +187.8%"
    },
    {
     "label": "순이익",
-    "value": "−2.3억 달러"
+    "value": "−1.3억 달러"
    },
    {
     "label": "부채비율",
-    "value": "144%",
+    "value": "213%",
     "sub": "부채 ÷ 자본"
    }
   ],
-  "caption": "2026.06.30 기준 SEC 공시 (연결).",
+  "caption": "2026.09.30 기준 SEC 공시 (연결).",
   "src": [
    "sec"
   ]
@@ -117,28 +117,28 @@
   "tiles": [
    {
     "label": "자산총계",
-    "value": "58.5억 달러"
+    "value": "67.7억 달러"
    },
    {
     "label": "자본총계",
-    "value": "24.0억 달러"
+    "value": "21.6억 달러"
    },
    {
     "label": "부채비율",
-    "value": "144%",
+    "value": "213%",
     "sub": "부채 ÷ 자본"
    },
    {
     "label": "유동비율",
-    "value": "1306%",
+    "value": "1365%",
     "sub": "유동자산 ÷ 유동부채"
    },
    {
     "label": "현금및현금성자산",
-    "value": "22.9억 달러"
+    "value": "28.0억 달러"
    }
   ],
-  "note": "2026.06.30 기준 SEC 공시 (연결).",
+  "note": "2026.09.30 기준 SEC 공시 (연결).",
   "src": [
    "sec"
   ],
@@ -162,6 +162,24 @@
  "filings": {
   "items": [
    {
+    "date": "2026.11.10",
+    "title": "8-K 수시공시: 공정공시",
+    "url": "https://www.sec.gov/Archives/edgar/data/1780312/000149315226050865/form8-k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.11.09",
+    "title": "10-Q 분기보고서",
+    "url": "https://www.sec.gov/Archives/edgar/data/1780312/000119312526453759/asts-20260930.htm",
+    "key": true
+   },
+   {
+    "date": "2026.11.09",
+    "title": "8-K 수시공시: 실적 발표, 공정공시",
+    "url": "https://www.sec.gov/Archives/edgar/data/1780312/000119312526453758/asts-20261109.htm",
+    "key": true
+   },
+   {
     "date": "2026.11.06",
     "title": "8-K 수시공시: 공정공시",
     "url": "https://www.sec.gov/Archives/edgar/data/1780312/000149315226050513/form8-k.htm",
@@ -178,30 +196,23 @@
     "title": "8-K 수시공시: 임원·이사 변동",
     "url": "https://www.sec.gov/Archives/edgar/data/1780312/000149315226044647/form8-k.htm",
     "key": true
-   },
-   {
-    "date": "2026.08.10",
-    "title": "10-Q 분기보고서",
-    "url": "https://www.sec.gov/Archives/edgar/data/1780312/000119312526342550/asts-20260630.htm",
-    "key": true
-   },
-   {
-    "date": "2026.08.10",
-    "title": "8-K 수시공시: 실적 발표, 공정공시",
-    "url": "https://www.sec.gov/Archives/edgar/data/1780312/000119312526342540/asts-20260810.htm",
-    "key": true
    }
   ],
   "note": "최근 90일 공시(임원 지분 신고처럼 매일 반복되는 공시는 뺌). '주요'는 실적·계약·배당·자사주·증자 같은 공시. 눌러서 원문을 본다."
  },
  "risks": [
   {
-   "text": "최근 5개 분기 중 5개 분기(2Q25, 3Q25, 4Q25, 1Q26, 2Q26)에 순손실을 냈다.",
+   "text": "최근 5개 분기 중 5개 분기(3Q25, 4Q25, 1Q26, 2Q26, 3Q26)에 순손실을 냈다.",
    "ev": "계산",
    "src": "sec"
   },
   {
-   "text": "2Q26 매출이 1년 전 같은 분기보다 2525.0% 늘었다.",
+   "text": "3Q26 매출이 1년 전 같은 분기보다 187.8% 늘었다.",
+   "ev": "계산",
+   "src": "sec"
+  },
+  {
+   "text": "부채비율(부채 ÷ 자본)이 213%다.",
    "ev": "계산",
    "src": "sec"
   }
@@ -214,7 +225,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-12T20:17:00+09:00"
+  "built_at": "2026-11-12T20:32:04+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -222,11 +233,6 @@
   "cur": "USD",
   "fs_word": "연결",
   "quarters": [
-   {
-    "p": "2Q25",
-    "rev": 1.2,
-    "ni": -99.4
-   },
    {
     "p": "3Q25",
     "rev": 14.7,
@@ -246,6 +252,11 @@
     "p": "2Q26",
     "rev": 31.5,
     "ni": -230.9
+   },
+   {
+    "p": "3Q26",
+    "rev": 42.3,
+    "ni": -132.4
    }
   ],
   "annual": [
@@ -255,6 +266,24 @@
    }
   ],
   "filings": [
+   {
+    "date": "2026.11.10",
+    "title": "8-K 수시공시: 공정공시",
+    "url": "https://www.sec.gov/Archives/edgar/data/1780312/000149315226050865/form8-k.htm",
+    "key": false
+   },
+   {
+    "date": "2026.11.09",
+    "title": "10-Q 분기보고서",
+    "url": "https://www.sec.gov/Archives/edgar/data/1780312/000119312526453759/asts-20260930.htm",
+    "key": true
+   },
+   {
+    "date": "2026.11.09",
+    "title": "8-K 수시공시: 실적 발표, 공정공시",
+    "url": "https://www.sec.gov/Archives/edgar/data/1780312/000119312526453758/asts-20261109.htm",
+    "key": true
+   },
    {
     "date": "2026.11.06",
     "title": "8-K 수시공시: 공정공시",
@@ -272,29 +301,17 @@
     "title": "8-K 수시공시: 임원·이사 변동",
     "url": "https://www.sec.gov/Archives/edgar/data/1780312/000149315226044647/form8-k.htm",
     "key": true
-   },
-   {
-    "date": "2026.08.10",
-    "title": "10-Q 분기보고서",
-    "url": "https://www.sec.gov/Archives/edgar/data/1780312/000119312526342550/asts-20260630.htm",
-    "key": true
-   },
-   {
-    "date": "2026.08.10",
-    "title": "8-K 수시공시: 실적 발표, 공정공시",
-    "url": "https://www.sec.gov/Archives/edgar/data/1780312/000119312526342540/asts-20260810.htm",
-    "key": true
    }
   ],
   "bs": {
-   "assets": 5854.9,
-   "liab": 3457.3,
-   "equity": 2397.6,
-   "cur_assets": 2493.6,
-   "cur_liab": 191.0,
-   "cash": 2288.3
+   "assets": 6770.2,
+   "liab": 4607.7,
+   "equity": 2162.6,
+   "cur_assets": 3076.7,
+   "cur_liab": 225.4,
+   "cash": 2798.9
   },
-  "period_name": "2026.06.30 기준 SEC 공시",
+  "period_name": "2026.09.30 기준 SEC 공시",
   "cf": {
    "cfo": -71.5,
    "capex": 1064.7,

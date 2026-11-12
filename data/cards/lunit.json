@@ -74,13 +74,6 @@
   "cur": "KRW",
   "rows": [
    {
-    "p": "2Q25",
-    "rev": 178.7,
-    "op": -212.5,
-    "ni": -351.0,
-    "margin": -118.9
-   },
-   {
     "p": "3Q25",
     "rev": 195.8,
     "op": -215.6,
@@ -107,6 +100,13 @@
     "op": -153.7,
     "ni": -235.6,
     "margin": -70.5
+   },
+   {
+    "p": "3Q26",
+    "rev": 222.1,
+    "op": -106.9,
+    "ni": -291.3,
+    "margin": -48.1
    }
   ],
   "note": "연결 기준. 분기 값은 누적 값의 차이로 계산했다.",
@@ -115,29 +115,29 @@
   ]
  },
  "highlights": {
-  "title": "2Q26 한눈에",
+  "title": "3Q26 한눈에",
   "items": [
    {
     "label": "매출",
-    "value": "218억",
-    "sub": "전분기 −8.9% · 전년 +22.0%"
+    "value": "222억",
+    "sub": "전분기 +1.8% · 전년 +13.4%"
    },
    {
     "label": "영업이익",
-    "value": "−154억",
-    "sub": "이익률 -70.5%"
+    "value": "−107억",
+    "sub": "이익률 -48.1%"
    },
    {
     "label": "순이익",
-    "value": "−236억"
+    "value": "−291억"
    },
    {
     "label": "부채비율",
-    "value": "64%",
+    "value": "59%",
     "sub": "부채 ÷ 자본"
    }
   ],
-  "caption": "2026년 반기보고서 (연결).",
+  "caption": "2026년 3분기보고서 (연결).",
   "src": [
    "dart"
   ]
@@ -169,115 +169,104 @@
   "tiles": [
    {
     "label": "자산총계",
-    "value": "5,453억"
+    "value": "4,325억"
    },
    {
     "label": "자본총계",
-    "value": "3,316억"
+    "value": "2,719억"
    },
    {
     "label": "부채비율",
-    "value": "64%",
+    "value": "59%",
     "sub": "부채 ÷ 자본"
    },
    {
     "label": "유동비율",
-    "value": "110%",
+    "value": "98%",
     "sub": "유동자산 ÷ 유동부채"
    },
    {
     "label": "현금및현금성자산",
-    "value": "1,545억"
+    "value": "854억"
    }
   ],
-  "note": "2026년 반기보고서 (연결).",
+  "note": "2026년 3분기보고서 (연결).",
   "src": [
    "dart"
   ],
   "table": {
    "head": [
     "현금흐름",
-    "2026년 반기보고서 (연초부터 누적)"
+    "2026년 3분기보고서 (연초부터 누적)"
    ],
    "rows": [
     [
      "영업활동 현금흐름",
-     "−218억"
+     "−260억"
     ]
    ]
   }
  },
- "stock": {
-  "rows": [
-   [
-    "발행주식 수 (2026.06.30)",
-    "보통 74,458,180"
-   ]
-  ],
-  "src": [
-   "dart"
-  ]
- },
  "filings": {
   "items": [
    {
-    "date": "2026.11.04",
-    "title": "주요사항보고서(전환사채권발행결정)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261104000318",
-    "key": true
-   },
-   {
-    "date": "2026.11.03",
-    "title": "전환사채(해외전환사채포함)발행후만기전사채취득",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261103900508",
-    "key": true
-   },
-   {
-    "date": "2026.10.02",
-    "title": "전환사채(해외전환사채포함)발행후만기전사채취득",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261002900904",
-    "key": true
-   },
-   {
-    "date": "2026.10.01",
-    "title": "전환가액의조정",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261001900466",
+    "date": "2026.11.12",
+    "title": "[기재정정]주식매수선택권부여에관한신고",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112000466",
     "key": false
    },
    {
-    "date": "2026.09.28",
-    "title": "전환사채(해외전환사채포함)발행후만기전사채취득",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260928900615",
-    "key": true
-   },
-   {
-    "date": "2026.09.23",
-    "title": "전환사채(해외전환사채포함)발행후만기전사채취득",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260923900544",
-    "key": true
-   },
-   {
-    "date": "2026.09.04",
-    "title": "전환가액의조정",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260904900638",
+    "date": "2026.11.12",
+    "title": "[기재정정]주식매수선택권부여에관한신고",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112000463",
     "key": false
    },
    {
-    "date": "2026.08.31",
-    "title": "전환사채(해외전환사채포함)발행후만기전사채취득",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260831900522",
-    "key": true
-   },
-   {
-    "date": "2026.08.20",
-    "title": "주식매수선택권부여에관한신고",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260820000351",
+    "date": "2026.11.12",
+    "title": "[기재정정]주식매수선택권부여에관한신고",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112000460",
     "key": false
    },
    {
-    "date": "2026.08.11",
-    "title": "반기보고서 (2026.06)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260811000657",
+    "date": "2026.11.12",
+    "title": "[기재정정]주식매수선택권부여에관한신고",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112000458",
+    "key": false
+   },
+   {
+    "date": "2026.11.12",
+    "title": "[기재정정]주식매수선택권부여에관한신고",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112000451",
+    "key": false
+   },
+   {
+    "date": "2026.11.12",
+    "title": "[기재정정]주식매수선택권부여에관한신고",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112000447",
+    "key": false
+   },
+   {
+    "date": "2026.11.12",
+    "title": "[기재정정]주식매수선택권부여에관한신고",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112000444",
+    "key": false
+   },
+   {
+    "date": "2026.11.12",
+    "title": "[기재정정]주식매수선택권부여에관한신고",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112000443",
+    "key": false
+   },
+   {
+    "date": "2026.11.12",
+    "title": "본점소재지변경",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112900573",
+    "key": false
+   },
+   {
+    "date": "2026.11.12",
+    "title": "증권발행결과(자율공시)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112900548",
     "key": false
    }
   ],
@@ -285,12 +274,17 @@
  },
  "risks": [
   {
-   "text": "최근 5개 분기 중 5개 분기(2Q25, 3Q25, 4Q25, 1Q26, 2Q26)에 영업손실을 냈다.",
+   "text": "최근 5개 분기 중 5개 분기(3Q25, 4Q25, 1Q26, 2Q26, 3Q26)에 영업손실을 냈다.",
    "ev": "계산",
    "src": "dart"
   },
   {
-   "text": "최근 5개 분기 중 4개 분기(2Q25, 4Q25, 1Q26, 2Q26)에 순손실을 냈다.",
+   "text": "최근 5개 분기 중 4개 분기(4Q25, 1Q26, 2Q26, 3Q26)에 순손실을 냈다.",
+   "ev": "계산",
+   "src": "dart"
+  },
+  {
+   "text": "유동비율이 98%로, 1년 안에 갚을 부채가 1년 안에 현금화할 자산보다 많다.",
    "ev": "계산",
    "src": "dart"
   }
@@ -299,8 +293,8 @@
  "risks_lead": "공시 숫자에서 자동으로 계산한 사실이다. 좋고 나쁨을 판단하지 않는다.",
  "calendar": [
   {
-   "date": "2026.11.14",
-   "text": "2026년 3분기보고서 제출 기한",
+   "date": "2027.03.31",
+   "text": "2026년 사업보고서 제출 기한",
    "status": "법정 기한 · 12월 결산 기준"
   }
  ],
@@ -313,22 +307,15 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-12T20:16:59+09:00"
+  "built_at": "2026-11-12T20:32:03+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
   "src": "dart",
   "cur": "KRW",
   "fs_word": "연결",
-  "period_name": "2026년 반기보고서",
+  "period_name": "2026년 3분기보고서",
   "quarters": [
-   {
-    "p": "2Q25",
-    "rev": 178.7,
-    "op": -212.5,
-    "ni": -351.0,
-    "margin": -118.9
-   },
    {
     "p": "3Q25",
     "rev": 195.8,
@@ -356,6 +343,13 @@
     "op": -153.7,
     "ni": -235.6,
     "margin": -70.5
+   },
+   {
+    "p": "3Q26",
+    "rev": 222.1,
+    "op": -106.9,
+    "ni": -291.3,
+    "margin": -48.1
    }
   ],
   "annual": [
@@ -377,84 +371,96 @@
    }
   ],
   "bs": {
-   "assets": 5452.7,
-   "liab": 2136.3,
-   "equity": 3316.4,
-   "cur_assets": 2171.6,
-   "cur_liab": 1967.9,
-   "cash": 1545.3
+   "assets": 4324.8,
+   "liab": 1605.8,
+   "equity": 2718.9,
+   "cur_assets": 1418.4,
+   "cur_liab": 1447.5,
+   "cash": 854.3
   },
   "cf": {
-   "cfo": -218.3,
+   "cfo": -260.1,
    "capex": null,
-   "label": "2026년 반기보고서 (연초부터 누적)"
+   "label": "2026년 3분기보고서 (연초부터 누적)"
   },
   "filings": [
+   {
+    "date": "2026.11.12",
+    "title": "[기재정정]주식매수선택권부여에관한신고",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112000466",
+    "key": false
+   },
+   {
+    "date": "2026.11.12",
+    "title": "[기재정정]주식매수선택권부여에관한신고",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112000463",
+    "key": false
+   },
+   {
+    "date": "2026.11.12",
+    "title": "[기재정정]주식매수선택권부여에관한신고",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112000460",
+    "key": false
+   },
+   {
+    "date": "2026.11.12",
+    "title": "[기재정정]주식매수선택권부여에관한신고",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112000458",
+    "key": false
+   },
+   {
+    "date": "2026.11.12",
+    "title": "[기재정정]주식매수선택권부여에관한신고",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112000451",
+    "key": false
+   },
+   {
+    "date": "2026.11.12",
+    "title": "[기재정정]주식매수선택권부여에관한신고",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112000447",
+    "key": false
+   },
+   {
+    "date": "2026.11.12",
+    "title": "[기재정정]주식매수선택권부여에관한신고",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112000444",
+    "key": false
+   },
+   {
+    "date": "2026.11.12",
+    "title": "[기재정정]주식매수선택권부여에관한신고",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112000443",
+    "key": false
+   },
+   {
+    "date": "2026.11.12",
+    "title": "본점소재지변경",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112900573",
+    "key": false
+   },
+   {
+    "date": "2026.11.12",
+    "title": "증권발행결과(자율공시)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112900548",
+    "key": false
+   },
+   {
+    "date": "2026.11.12",
+    "title": "분기보고서 (2026.09)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112000294",
+    "key": false
+   },
    {
     "date": "2026.11.04",
     "title": "주요사항보고서(전환사채권발행결정)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261104000318",
     "key": true
-   },
-   {
-    "date": "2026.11.03",
-    "title": "전환사채(해외전환사채포함)발행후만기전사채취득",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261103900508",
-    "key": true
-   },
-   {
-    "date": "2026.10.02",
-    "title": "전환사채(해외전환사채포함)발행후만기전사채취득",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261002900904",
-    "key": true
-   },
-   {
-    "date": "2026.10.01",
-    "title": "전환가액의조정",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261001900466",
-    "key": false
-   },
-   {
-    "date": "2026.09.28",
-    "title": "전환사채(해외전환사채포함)발행후만기전사채취득",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260928900615",
-    "key": true
-   },
-   {
-    "date": "2026.09.23",
-    "title": "전환사채(해외전환사채포함)발행후만기전사채취득",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260923900544",
-    "key": true
-   },
-   {
-    "date": "2026.09.04",
-    "title": "전환가액의조정",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260904900638",
-    "key": false
-   },
-   {
-    "date": "2026.08.31",
-    "title": "전환사채(해외전환사채포함)발행후만기전사채취득",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260831900522",
-    "key": true
-   },
-   {
-    "date": "2026.08.20",
-    "title": "주식매수선택권부여에관한신고",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260820000351",
-    "key": false
-   },
-   {
-    "date": "2026.08.11",
-    "title": "반기보고서 (2026.06)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260811000657",
-    "key": false
    }
   ],
   "calendar": [
    {
-    "date": "2026.11.14",
-    "text": "2026년 3분기보고서 제출 기한",
+    "date": "2027.03.31",
+    "text": "2026년 사업보고서 제출 기한",
     "status": "법정 기한 · 12월 결산 기준"
    }
   ],
@@ -467,11 +473,6 @@
    "unit": "원",
    "rows": {}
   },
-  "stock_rows": [
-   [
-    "발행주식 수 (2026.06.30)",
-    "보통 74,458,180"
-   ]
-  ]
+  "stock_rows": []
  }
 }

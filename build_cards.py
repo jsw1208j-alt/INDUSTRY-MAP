@@ -116,11 +116,16 @@ def _as_list(v):
 # ───────────────────────── 지도 읽기
 
 def _grab(src, name):
-    m = re.search(r"(?:const|let|var)\s+" + name + r"\s*=\s*", src)
-    if not m:
-        return None
-    obj, _ = json.JSONDecoder().raw_decode(src[m.end():])
-    return obj
+    """map.html 의 `const 이름 = <JSON>` 값을 읽는다. 같은 이름의 다른 변수(화면 스크립트의 지역 변수 등)는 건너뛴다."""
+    for m in re.finditer(r"(?:const|let|var)\s+" + name + r"\s*=\s*", src):
+        if src[m.end():m.end() + 1] not in "[{":
+            continue
+        try:
+            obj, _ = json.JSONDecoder().raw_decode(src[m.end():])
+        except ValueError:
+            continue
+        return obj
+    return None
 
 
 def read_map(path=ROOT / "map.html"):

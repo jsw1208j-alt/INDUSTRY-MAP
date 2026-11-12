@@ -75,7 +75,10 @@ def build(facts, series_of, bench_of, now=None, win=WIN):
             s = series_of(e["co"])
             if not s:
                 continue
-            x = react(s, bench_of(s.get("b")), d0, win)
+            bs = bench_of(s.get("b"))
+            if not bs or not bs.get("d"):                # 비교 지수가 없으면 '지수 대비'를 잴 수 없으니 넣지 않는다
+                continue
+            x = react(s, bs, d0, win)
             if not x:
                 continue
             seen.add(key)

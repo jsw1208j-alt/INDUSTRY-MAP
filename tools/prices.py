@@ -35,6 +35,7 @@ SUF = {"JP": ".T", "HK": ".HK", "TW": ".TW", "DE": ".DE", "FR": ".PA", "NL": ".A
 BENCH = {"KOSPI": ("^KS11", "코스피"), "KOSDAQ": ("^KQ11", "코스닥"), "SPX": ("^GSPC", "S&P 500"), "N225": ("^N225", "닛케이 225"),
          "TWII": ("^TWII", "대만 가권"), "HSI": ("^HSI", "항셍"), "CSI300": ("000300.SS", "CSI 300"), "DAX": ("^GDAXI", "DAX"),
          "CAC": ("^FCHI", "CAC 40"), "FTSE": ("^FTSE", "FTSE 100"), "AEX": ("^AEX", "AEX"), "SMI": ("^SSMI", "SMI")}
+# 네이버에 없는 지수(SMI 등)는 받지 못하면 그 나라 회사도 '지수 대비'를 쓰지 않는다 (reactions.py 가 지수 0%로 두지 않고 건너뛴다)
 BENCH_BY_SUF = {".KS": "KOSPI", ".KQ": "KOSDAQ", ".T": "N225", ".TW": "TWII", ".TWO": "TWII", ".HK": "HSI", ".SS": "CSI300",
                 ".SZ": "CSI300", ".DE": "DAX", ".PA": "CAC", ".L": "FTSE", ".AS": "AEX", ".SW": "SMI"}
 
@@ -214,6 +215,37 @@ def naver_codes(code, cc):
     return out
 
 
+# 네이버 해외주식은 미국·일본·중국·홍콩만 다룬다. 유럽 등 회사 가운데 미국에도 상장(또는 예탁증서)된 것은 그 값을 쓴다 (달러, 비교 지수 S&P 500).
+# 같은 회사의 미국 상장이 확실한 것만 적는다 (티커만 같은 다른 회사로 잘못 받지 않도록 추측하지 않는다).
+US_LINE = {"arm": "ARM", "asml": "ASML", "nok": "NOK", "eric": "ERIC", "ccj": "CCJ", "shel": "SHEL", "bhp": "BHP", "rio": "RIO",
+           "vale": "VALE", "baba": "BABA", "tme": "TME", "spot": "SPOT", "nvo": "NVO", "azn": "AZN", "nvs": "NVS", "gsk": "GSK",
+           "sny": "SNY", "nxp": "NXPI", "mobileye": "MBLY", "pdd": "PDD", "celestica": "CLS", "magna": "MGA", "sony": "SONY"}
+
+
+def fetch_twse(code, months=13):
+    """대만 증권거래소(TWSE) 월별 일봉 → [(날짜, 종가)]  날짜는 민국 연도(115/11/12)"""
+    rows = {}
+    today = dt.date.today()
+    for k in range(months):
+        y, m = today.year, today.month - k
+        while m <= 0:
+            y, m = y - 1, m + 12
+        body = get("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=%d%02d01&stockNo=%s" % (y, m, code), tries=1)
+        d = json.loads(body)
+        for r in d.get("data") or []:
+            mm = re.fullmatch(r"(\d{2,3})/(\d{2})/(\d{2})", str(r[0]).strip())
+            try:
+                c = float(str(r[6]).replace(",", ""))
+            except (ValueError, IndexError):
+                continue
+            if mm and c > 0:
+                rows["%d-%s-%s" % (int(mm.group(1)) + 1911, mm.group(2), mm.group(3))] = c
+        time.sleep(0.4)
+        if k == 0 and not rows:
+            break
+    return sorted(rows.items())
+
+
 def foreign_guesses(code, cc):
     """자동완성에 없을 때 시도할 로이터 코드"""
     if cc == "US":
@@ -276,7 +308,8 @@ def one(item, known, rng):
             rcs += naver_codes(h, cc) if not rcs else []
         for h in homes:
             rcs += foreign_guesses(h, cc)
-        for e in homes[1:]:                          # "2330 · TSM" 처럼 미국 예탁증서가 같이 적힌 경우
+        us = homes[1:] + ([US_LINE[cid]] if cid in US_LINE else [])
+        for e in us:                                 # "2330 · TSM" 처럼 미국 예탁증서가 같이 적힌 경우, 미국에도 상장된 회사
             rcs += naver_codes(e, "US") + foreign_guesses(e, "US")
         for rc in rcs:
             if rc in tried:
@@ -285,12 +318,19 @@ def one(item, known, rng):
             try:
                 rows = fetch_naver_foreign(rc)
                 if len(rows) >= 5:
-                    ucc = "US" if rc in [x for e in homes[1:] for x in naver_codes(e, "US") + foreign_guesses(e, "US")] else cc
+                    ucc = "US" if rc in [x for e in us for x in foreign_guesses(e, "US")] or (us and rc.split(".")[0] in us) else cc
                     return cid, "n:" + rc, CUR.get(ucc, ""), rows, "naver"
             except Exception:  # noqa: BLE001
                 pass
-            if len(tried) >= 5:
+            if len(tried) >= 6:
                 break
+        if cc == "TW" and re.fullmatch(r"\d{4}", homes[0] if homes else ""):
+            try:
+                rows = fetch_twse(homes[0])
+                if len(rows) >= 5:
+                    return cid, "TWSE:" + homes[0], "TWD", rows, "twse"
+            except Exception:  # noqa: BLE001
+                pass
     for sym in (cands if YAHOO_OK[0] else []):
         try:
             cur, rows = fetch_yahoo(sym, rng)
@@ -371,7 +411,7 @@ def main(argv):
             print("지수 실패", key, e)
     save(OUT / "symbols.json", dict(sorted(known.items())))
     write_index()
-    print("주가: 성공 %d (야후 %d · 네이버 %d) · 실패 %d · %.0f초" % (ok, via.get("yahoo", 0), via.get("naver", 0), len(fail), time.time() - t0))
+    print("주가: 성공 %d (야후 %d · 네이버 %d · 대만거래소 %d) · 실패 %d · %.0f초" % (ok, via.get("yahoo", 0), via.get("naver", 0), via.get("twse", 0), len(fail), time.time() - t0))
     if fail:
         print("실패:", ",".join(fail[:60]) + (" …" if len(fail) > 60 else ""))
     if items and ok < len(items) * 0.3:

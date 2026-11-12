@@ -347,6 +347,7 @@ details.mon .facts { border: 0; border-top: 1px solid var(--line); border-radius
 .rw .due { font-size: 12px; color: var(--muted); font-family: var(--font-mono); }
 .box > .bf { display: block; padding: 10px 14px; font-size: 14px; font-weight: 600; color: var(--accent); text-decoration: none; border-top: 1px solid var(--line); }
 .box > .bn { margin: 0; padding: 10px 14px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+.ind > .bn { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.5; }
 .box > .bh2 { padding: 7px 14px; font-size: 12px; font-weight: 700; border-top: 1px solid var(--line); }
 .box > .bh2.up { color: var(--up); background: var(--up-bg); }
 .box > .bh2.down { color: var(--dn); background: var(--dn-bg); }
@@ -1577,6 +1578,7 @@ a.evw:hover { text-decoration: underline; text-underline-offset: 3px; }
     return u === "KRW" ? s + "원" : s + (u ? " " + u : "");
   }
   function dayMD(d) { return mdLabel(d); }
+  function dayY(d) { return String(d || "").slice(2, 4) + "." + mdLabel(d); }
   function inMy(cid) { return watch().indexOf(cid) >= 0; }
   function segLinks(base, cur, list) {
     return '<div class="seg">' + list.map(function (x) { return '<a href="#' + base + (x[0] ? "=" + x[0] : "") + '"' + (x[0] === cur ? ' aria-current="true"' : "") + ">" + esc(x[1]) + "</a>"; }).join("") + "</div>";
@@ -1653,7 +1655,7 @@ a.evw:hover { text-decoration: underline; text-underline-offset: 3px; }
       var col = m.dir === "up" ? "var(--up)" : m.dir === "down" ? "var(--dn)" : "var(--cross-ink)";
       return '<a href="#f-' + esc(m.id) + '"><circle cx="' + X(k).toFixed(1) + '" cy="' + Y(c[k]).toFixed(1) + '" r="4.5" fill="' + col + '" stroke="var(--surface)" stroke-width="1.5"><title>' + esc(dayMD(m.d) + " " + short(m.t, 60)) + "</title></circle></a>";
     }).join("");
-    var lab = '<text x="' + P + '" y="' + (H - 2) + '" font-size="11" fill="var(--muted)" font-family="var(--font-mono)">' + esc(dayMD(d[0])) + '</text><text x="' + (W - P) + '" y="' + (H - 2) + '" font-size="11" fill="var(--muted)" text-anchor="end" font-family="var(--font-mono)">' + esc(dayMD(d[n - 1])) + "</text>";
+    var lab = '<text x="' + P + '" y="' + (H - 2) + '" font-size="11" fill="var(--muted)" font-family="var(--font-mono)">' + esc(dayY(d[0])) + '</text><text x="' + (W - P) + '" y="' + (H - 2) + '" font-size="11" fill="var(--muted)" text-anchor="end" font-family="var(--font-mono)">' + esc(dayY(d[n - 1])) + "</text>";
     return '<svg class="pchart" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="최근 ' + n + '거래일 종가 차트">' +
       (bp ? '<path d="' + bp + '" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="3 3" opacity=".7"/>' : "") +
       '<path d="' + path + '" fill="none" stroke="var(--accent)" stroke-width="2"/>' + dots + lab + "</svg>";
@@ -1836,9 +1838,12 @@ a.evw:hover { text-decoration: underline; text-underline-offset: 3px; }
       (u ? '<a class="rs" href="' + esc(u) + '" target="_blank" rel="noopener">공시 원문 ↗' + (x.amt ? "" : " (금액은 원문에서)") + "</a>" : "") + "</div>";
   }
   function dealTotals(kind, days) {
-    var cut = addDays(today(0), -days), by = {};
+    var cut = addDays(today(0), -days), by = {}, seen = {};
     dealRows().forEach(function (r) {
-      if (r.date < cut || (kind && r.kind !== kind) || r.kind === "수주 해지") return;
+      // 정정 공시는 예전 계약의 금액·기간을 고친 것이 많아 합계에서 뺀다. 같은 계약이 두 번 실리면 한 번만 센다.
+      if (r.date < cut || r.fix || (kind && r.kind !== kind) || r.kind === "수주 해지") return;
+      var x = r.x || {}, k = r.co + "|" + (x.what || "") + "|" + (x.party || "") + "|" + (x.amt || r.id);
+      if (seen[k]) return; seen[k] = 1;
       var t = by[r.co] || (by[r.co] = { co: r.co, n: 0, amt: 0, ratio: 0, na: 0 });
       t.n++; if (r.x && r.x.amt) { t.amt += r.x.amt; t.na++; } if (r.x && r.x.ratio && r.kind === "수주") t.ratio += r.x.ratio;
     });
@@ -1852,7 +1857,7 @@ a.evw:hover { text-decoration: underline; text-underline-offset: 3px; }
     var tot = dealTotals(kind, 90);
     var byR = tot.filter(function (t) { return t.ratio > 0; }).sort(function (a, b) { return b.ratio - a.ratio; }).slice(0, 12);
     var byA = tot.filter(function (t) { return t.amt > 0; }).sort(function (a, b) { return b.amt - a.amt; }).slice(0, 12);
-    if (byR.length && (!kind || kind === "수주")) h += '<section class="sec"><h2>매출 대비 수주가 큰 곳 · 90일</h2><p class="sec-sub">90일 동안 낸 공급계약 금액을 최근 매출 대비 비율로 더했습니다. 100%면 한 해 매출만큼 일감을 받았다는 뜻입니다.</p><div class="box">' +
+    if (byR.length && (!kind || kind === "수주")) h += '<section class="sec"><h2>매출 대비 수주가 큰 곳 · 90일</h2><p class="sec-sub">90일 동안 새로 낸 공급계약(정정 공시 제외) 금액을 최근 매출 대비 비율로 더했습니다. 100%면 한 해 매출만큼의 일감입니다. 여러 해에 걸친 장기 계약은 비율이 크게 나옵니다.</p><div class="box">' +
       byR.map(function (t) { return '<div class="rw"><div class="rt">' + chip(t.co) + '<span class="tn up">매출의 ' + t.ratio.toFixed(1) + '%</span><span class="due">' + t.n + "건" + (t.amt ? " · " + esc(money(t.amt)) : "") + "</span></div></div>"; }).join("") + "</div></section>";
     if (byA.length) h += '<section class="sec"><h2>금액이 큰 곳 · 90일</h2><div class="box">' +
       byA.map(function (t) { return '<div class="rw"><div class="rt">' + chip(t.co) + "<b>" + esc(money(t.amt)) + '</b><span class="due">' + t.n + "건" + (t.na < t.n ? " (금액 읽은 것 " + t.na + "건)" : "") + "</span></div></div>"; }).join("") + "</div></section>";
@@ -1982,9 +1987,9 @@ a.evw:hover { text-decoration: underline; text-underline-offset: 3px; }
       var cur = (c.quarters.cur || "KRW") === "KRW" ? "억원" : c.quarters.cur;
       h += '<div class="hm-wrap" style="border:0;border-top:1px solid var(--line);border-radius:0"><table class="hm"><thead><tr><th scope="col">분기</th><th scope="col">매출</th><th scope="col">영업이익</th><th scope="col">이익률</th></tr></thead><tbody>' +
         q.slice(-5).map(function (r) { return '<tr><th scope="row">' + esc(r.p) + "</th><td>" + (r.rev == null ? "–" : Math.round(r.rev).toLocaleString("ko-KR")) + "</td><td>" + (r.op == null ? "–" : Math.round(r.op).toLocaleString("ko-KR")) + "</td><td>" + (r.margin == null ? "–" : r.margin + "%") + "</td></tr>"; }).join("") +
-        '</tbody></table></div><p class="bn">단위 ' + esc(cur) + ". " + esc((c.quarters.note || "")) + "</p>";
+        '</tbody></table></div><p class="bn" style="padding:8px 14px 0">단위 ' + esc(cur) + ". " + esc((c.quarters.note || "")) + "</p>";
     }
-    if (am.length >= 3) h += '<p class="bn">연간 영업이익률 ' + am.slice(-5).map(function (r) { return esc(r.y) + " " + r.m + "%"; }).join(" · ") + "</p>";
+    if (am.length >= 3) h += '<p class="bn" style="padding:4px 14px 0">연간 영업이익률 ' + am.slice(-5).map(function (r) { return esc(r.y) + " " + r.m + "%"; }).join(" · ") + "</p>";
     return h + '<a class="more" href="company.html?id=' + encodeURIComponent(cid) + '">기업 카드 전체 (공시·재무·주식) →</a></div></section>';
   }
   function peerGroups(cid) { return ((GR && GR.peers) || []).filter(function (p) { return (p.m || []).indexOf(cid) >= 0; }); }
@@ -2097,18 +2102,23 @@ a.evw:hover { text-decoration: underline; text-underline-offset: 3px; }
   }
 
   // ── 26 닮은 과거: 비슷한 옛 사실과 그 뒤에 일어난 일
+  function noNames(f) {                                   // 회사 이름은 빼고 비교한다 (이름만 같아도 비슷해 보이지 않게)
+    var t = f.text || "";
+    (f.companies || []).forEach(function (c) { var o = CO[c]; if (!o) return; [o.name].concat(o.aliases || []).forEach(function (n) { if (n && n.length > 1) t = t.split(n).join(" "); }); });
+    return t.replace(/[0-9.,]+(조|억|만)?(원|달러|%)?/g, " ");
+  }
   function similarPast(f) {
-    var bg = bigrams(f.text), me = fKey(f), cos = f.companies || [], out = [];
+    var bg = bigrams(noNames(f)), me = fKey(f), cos = f.companies || [], out = [];
     if (!me) return out;
     var cut = addDays(me, -3);
     ALLF.forEach(function (p) {
       if (p.id === f.id || fKey(p) > cut) return;
-      var pb = bigrams(p.text), n = shares(bg, pb), all = Object.keys(bg).length + Object.keys(pb).length - n;
+      var pb = bigrams(noNames(p)), n = shares(bg, pb), all = Object.keys(bg).length + Object.keys(pb).length - n;
       var jac = n / (all || 1), sc = (p.companies || []).filter(function (c) { return cos.indexOf(c) >= 0; }).length;
       var same = p.chain === f.chain;
       if (!sc && !same) return;
       var s = jac + (sc ? 0.12 : 0) + (same ? 0.05 : 0) + (p.tone && p.tone === f.tone ? 0.04 : 0);
-      if (jac >= 0.14 && s >= 0.24) out.push({ p: p, s: s });
+      if (sc ? jac >= 0.08 : jac >= 0.13) out.push({ p: p, s: s });
     });
     return out.sort(function (a, b) { return b.s - a.s; }).slice(0, 3).map(function (x) { return x.p; });
   }

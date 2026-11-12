@@ -65,6 +65,11 @@ class Parse(unittest.TestCase):
         self.assertEqual(P.rnd(12.345), 12.35)
         self.assertEqual(P.rnd(0.0123456), 0.012346)
 
+    def test_splits(self):
+        self.assertEqual(P.adjust_splits([7800, 7900, 2610, 2650], "TW"), [2600, 2633, 2610, 2650])
+        self.assertEqual(P.adjust_splits([100, 125, 100], "KR"), [100, 125, 100])     # 제한폭 안: 그대로
+        self.assertEqual(P.adjust_splits([100, 30], "US"), [100, 30])                 # 제한폭 없는 시장: 그대로
+
     def test_summary(self):
         s = P.summary(["a", "b", "c"], [100, 110, 99])
         self.assertEqual((s["c"], s["r1"], s["r5"], s["hi"], s["lo"]), (99, -10.0, None, 110, 99))

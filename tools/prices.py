@@ -128,6 +128,27 @@ def merge(old_d, old_c, rows, keep=KEEP):
     return days, [m[d] for d in days]
 
 
+LIMIT = {"KR": 0.3, "TW": 0.1, "CN": 0.2}   # 하루 가격 제한폭
+
+
+def adjust_splits(closes, cc):
+    """가격 제한폭이 있는 시장에서 제한폭을 크게 넘는 하루 변화는 액면분할·병합 같은 주식 수 변화로 보고
+    그 앞 종가들을 같은 비율로 맞춘다 (차트와 등락률이 가짜 급등락을 보이지 않게)"""
+    lim = LIMIT.get(cc)
+    if not lim or len(closes) < 2:
+        return closes
+    c = list(closes)
+    for i in range(len(c) - 1, 0, -1):
+        r = c[i] / c[i - 1]
+        if r > 1 + lim * 1.5 or r < 1 - min(0.9, lim * 1.5):
+            k = round(1 / r) if r < 1 else round(r)          # 보통 2:1, 3:1 같은 정수 비율
+            f = (1 / k if r < 1 else k) if k >= 2 else r
+            if not (1 - lim <= r / f <= 1 + lim):            # 정수 비율로 맞춰도 제한폭 밖이면 그날 변화를 통째로 맞춘다
+                f = r
+            c[:i] = [x * f for x in c[:i]]
+    return [rnd(x) for x in c]
+
+
 def rnd(x):
     """가격 반올림: 큰 값은 소수점 없이, 작은 값은 유효숫자 5자리"""
     if x >= 1000:
@@ -388,6 +409,7 @@ def main(argv):
                 old = {}
             days, closes = merge(old.get("d"), old.get("c"), [(d, rnd(c)) for d, c in rows])
             cc = cos[cid].get("country") or ""
+            closes = adjust_splits(closes, "US" if cur == "USD" else cc)
             b = "SPX" if cc != "KR" and cur == "USD" else bench_of(sym, cc, mk.get(cid, ""))
             save(p, {"id": cid, "s": sym, "u": cur or old.get("u", ""), "b": b, "d": days, "c": closes})
             known[cid] = sym

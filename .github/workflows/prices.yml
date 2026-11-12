@@ -6,9 +6,6 @@ on:
     - cron: "40 7 * * 1-5"
     - cron: "40 21 * * 1-5"
   workflow_dispatch:
-  push:
-    branches: [deep-tools]
-    paths: [tools/prices.py, tools/reactions.py, tools/filings.py, .github/workflows/prices.yml]
 
 permissions:
   contents: write
@@ -24,7 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.ref_name }}
+          ref: main
 
       - uses: actions/setup-python@v5
         with:
@@ -54,10 +51,10 @@ jobs:
             echo "바뀐 것 없음"
           else
             git commit -q -m "주가 수집 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')"
-            if ! git pull --rebase -X theirs origin "${{ github.ref_name }}"; then
+            if ! git pull --rebase -X theirs origin main; then
               git rebase --abort || true
               echo "다른 실행과 겹쳐 이번 저장은 건너뜀"
               exit 0
             fi
-            git push origin HEAD:"${{ github.ref_name }}"
+            git push origin HEAD:main
           fi

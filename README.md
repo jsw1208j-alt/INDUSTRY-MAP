@@ -174,7 +174,7 @@
 - 다음 차례 자료: `python tools/reported.py` → `data/reported.json` (기업 카드의 마지막 분기 + 공시 목록의 실적 공시). 공시 목록에 안 잡힌 지난 발표는 '아직'으로 남을 수 있다.
 - 이미 실린 사실에 표시를 붙이거나 고칠 때: `python tools/impact_backfill.py` (파일 머리말 참고).
 - 이슈·일정 검사: `python tools/events_check.py` (형식은 파일 머리말). 시나리오 표시는 사실과 같은 `clean_impact` 로 검사한다.
-- 주가: `.github/workflows/prices.yml` 이 평일 하루 두 번(한국·미국 장 마감 뒤) `tools/prices.py`(야후 차트, 한국 종목은 네이버로 보충) → `data/prices/c/<id>.json`·`index.json`, 이어서 `tools/reactions.py` → `data/prices/reactions.json`. 작업 공간에서는 주가 사이트가 막혀 있어 Actions 에서만 돈다.
+- 주가: `.github/workflows/prices.yml` 이 평일 하루 두 번(한국·미국 장 마감 뒤) `tools/prices.py`(야후 차트, 한국 종목은 네이버로 보충) → `data/prices/c/<id>.json`·`index.json` (한국·미국·일본·중국·홍콩은 네이버, 대만은 대만증권거래소, 유럽 회사는 미국 상장분이 있을 때만. 나머지 약 110곳은 주가 없음), 이어서 `tools/reactions.py` → `data/prices/reactions.json`. 작업 공간에서는 주가 사이트가 막혀 있어 Actions 에서만 돈다.
 - 공시 갈래: `tools/filings.py` (매시간 수집 뒤, 주가 수집 뒤). 기업 카드·보조 공시의 공시 제목을 갈래로 나누고, DART 키가 있으면 수주·투자·자사주 원문을 한 번씩 읽어 금액을 적는다 → `data/deals.json`·`data/holdings.json`.
 - 시끄러운 곳·떠오르는 낱말: `tools/buzz.py` (매시간 수집 뒤) → `data/buzz.json`·`data/trends.json`, 날짜별 기록 `data/buzz_hist.json`. 처음 한 번은 `--backfill` 로 git 기록의 지난 뉴스 파일을 읽어 기준을 채운다.
 - Claude가 채우는 전망 근거·테마 검사: `python tools/deep_check.py [--drop]`.

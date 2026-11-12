@@ -43,6 +43,14 @@ class Classify(unittest.TestCase):
         self.assertEqual(x["party"], "Acme Power Inc.")
         self.assertEqual((x["start"], x["end"]), ("2026-11-10", "2028-06-30"))
 
+    def test_clean(self):
+        x = F.clean_x("수주", {"amt": 450077619000, "sales": 3363905605791, "ratio": 319336219003, "party": "가나 조합 1. 발행회사"})
+        self.assertEqual(x["ratio"], 13.38)
+        self.assertEqual(x["party"], "가나 조합")
+        self.assertNotIn("amt", F.clean_x("자사주 소각", {"amt": 23100}))
+        self.assertEqual(F.clean_x("지분 투자", {"ratio": 5e9}), {})
+        self.assertEqual(F.clean_x("지분 투자", {"party": "HMG AI 팩토리 HMG AI 팩토리"})["party"], "HMG AI 팩토리")
+
     def test_parse_missing_is_blank(self):
         self.assertEqual(F.parse_doc("내용 없음", "수주"), {})
 

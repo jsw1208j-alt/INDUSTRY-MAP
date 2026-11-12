@@ -5,7 +5,9 @@
   data/prices/index.json        종목별 마지막 종가와 1·5·20·60거래일 등락률, 52주 고가·저가
   data/prices/symbols.json      찾아 둔 심볼 (다음 실행에서 다시 찾지 않는다)
 
-야후 차트 API를 쓰고, 한국 종목은 야후가 안 되면 네이버 차트로 받는다.
+한국 종목은 네이버 차트(fchart), 해외 종목은 네이버 해외주식 차트(api.stock.naver.com)로 받는다.
+해외 종목 코드(로이터 코드)는 네이버 자동완성으로 찾아 symbols.json 에 적어 둔다. 야후 차트는 열려 있을 때만 먼저 쓴다
+(GitHub Actions 에서는 야후가 429로 막히는 일이 많다).
 받지 못한 종목은 이전 파일을 그대로 둔다. GitHub Actions에서 돈다 (이 작업 공간에서는 바깥 사이트가 막혀 있다).
 
   python tools/prices.py [--only id,id] [--range 1y]
@@ -37,7 +39,21 @@ BENCH_BY_SUF = {".KS": "KOSPI", ".KQ": "KOSDAQ", ".T": "N225", ".TW": "TWII", ".
                 ".SZ": "CSI300", ".DE": "DAX", ".PA": "CAC", ".L": "FTSE", ".AS": "AEX", ".SW": "SMI"}
 
 
-def bench_of(sym):
+BENCH_BY_CC = {"US": "SPX", "JP": "N225", "TW": "TWII", "HK": "HSI", "CN": "CSI300", "DE": "DAX", "FR": "CAC", "GB": "FTSE",
+               "NL": "AEX", "CH": "SMI"}
+NAVER_IDX = {"SPX": ".INX", "N225": ".N225", "TWII": ".TWII", "HSI": ".HSI", "CSI300": ".CSI300", "DAX": ".GDAXI", "CAC": ".FCHI",
+             "FTSE": ".FTSE", "AEX": ".AEX", "SMI": ".SSMI"}
+NATION = {"US": "USA", "JP": "JPN", "TW": "TWN", "HK": "HKG", "CN": "CHN", "DE": "DEU", "FR": "FRA", "GB": "GBR", "NL": "NLD",
+          "CH": "CHE", "DK": "DNK", "SE": "SWE", "IT": "ITA", "FI": "FIN", "AU": "AUS", "CA": "CAN", "BE": "BEL", "ES": "ESP",
+          "NO": "NOR", "IN": "IND", "SG": "SGP", "IL": "ISR", "BR": "BRA", "SA": "SAU", "AT": "AUT"}
+
+
+def bench_of(sym, cc="", market=""):
+    """비교 지수: 한국은 코스피·코스닥, 해외는 나라별 대표 지수 (모르는 나라는 S&P 500)"""
+    if cc == "KR" or re.search(r"\.(KS|KQ)$", sym or ""):
+        return "KOSDAQ" if "코스닥" in (market or "") or (sym or "").endswith(".KQ") else "KOSPI"
+    if cc:
+        return BENCH_BY_CC.get(cc, "SPX")
     m = re.search(r"(\.[A-Z]{1,3})$", sym or "")
     return BENCH_BY_SUF.get(m.group(1), "SPX") if m else "SPX"
 
@@ -158,6 +174,61 @@ def fetch_yahoo(sym, rng):
     return parse_yahoo(body)
 
 
+def parse_naver_foreign(body):
+    """네이버 해외주식 일봉 → [(날짜, 종가)]"""
+    d = json.loads(body)
+    if isinstance(d, dict):
+        d = d.get("priceInfos") or []
+    rows = {}
+    for x in d or []:
+        ld, c = str(x.get("localDate") or ""), x.get("closePrice")
+        if re.fullmatch(r"\d{8}", ld) and isinstance(c, (int, float)) and c > 0:
+            rows["%s-%s-%s" % (ld[:4], ld[4:6], ld[6:])] = float(c)
+    return sorted(rows.items())
+
+
+def naver_range(days=380):
+    end = dt.datetime.now(dt.timezone.utc) + dt.timedelta(days=1)
+    start = end - dt.timedelta(days=days)
+    return start.strftime("%Y%m%d0000"), end.strftime("%Y%m%d2359")
+
+
+def fetch_naver_foreign(rc, kind="item"):
+    a, b = naver_range()
+    body = get("https://api.stock.naver.com/chart/foreign/%s/%s/day?startDateTime=%s&endDateTime=%s" % (kind, urllib.parse.quote(rc), a, b))
+    return parse_naver_foreign(body)
+
+
+def naver_codes(code, cc):
+    """네이버 자동완성으로 로이터 코드 찾기 (같은 나라, 같은 코드인 것)"""
+    try:
+        d = json.loads(get("https://ac.stock.naver.com/ac?" + urllib.parse.urlencode({"q": code, "target": "stock"}), tries=1))
+    except Exception:  # noqa: BLE001
+        return []
+    out = []
+    for it in d.get("items") or []:
+        if NATION.get(cc) and it.get("nationCode") != NATION[cc]:
+            continue
+        if str(it.get("code", "")).upper() == code.upper() and it.get("reutersCode"):
+            out.append(it["reutersCode"])
+    return out
+
+
+def foreign_guesses(code, cc):
+    """자동완성에 없을 때 시도할 로이터 코드"""
+    if cc == "US":
+        return [code + ".O", code, code + ".K"]
+    if cc == "JP":
+        return [code + ".T"]
+    if cc == "TW":
+        return [code + ".TW", code + ".TWO"]
+    if cc == "HK" or (cc == "CN" and re.fullmatch(r"\d{4,5}", code)):
+        return [code.lstrip("0").zfill(4) + ".HK"]
+    if cc == "CN":
+        return [code + (".SS" if code.startswith(("6", "9")) else ".SZ")]
+    return []
+
+
 def fetch_naver(code):
     body = get("https://fchart.stock.naver.com/sise.nhn?symbol=%s&timeframe=day&count=%d&requestType=0" % (code, KEEP))
     return "KRW", parse_naver(body)
@@ -186,6 +257,9 @@ def markets():
 
 
 YAHOO_OK = [True]
+CUR = {"US": "USD", "JP": "JPY", "TW": "TWD", "HK": "HKD", "CN": "CNY", "DE": "EUR", "FR": "EUR", "NL": "EUR", "IT": "EUR", "ES": "EUR",
+       "FI": "EUR", "BE": "EUR", "AT": "EUR", "GB": "GBP", "CH": "CHF", "DK": "DKK", "SE": "SEK", "NO": "NOK", "AU": "AUD", "CA": "CAD",
+       "IN": "INR", "SG": "SGD", "IL": "ILS", "BR": "BRL", "SA": "SAR"}
 
 
 def one(item, known, rng):
@@ -193,8 +267,30 @@ def one(item, known, rng):
     cid, c, market = item
     cc = c.get("country") or ""
     cands = candidates(c.get("code"), cc, market)
-    if known.get(cid) in cands:
-        cands = [known[cid]] + [x for x in cands if x != known[cid]]
+    if cc != "KR":                                   # 해외: 네이버 해외주식 (찾아 둔 코드 → 자동완성 → 추측)
+        tried = []
+        k = known.get(cid) or ""
+        homes = [p.strip() for p in str(c.get("code") or "").split("·") if p.strip()]
+        rcs = ([k[2:]] if k.startswith("n:") else [])
+        for h in homes:
+            rcs += naver_codes(h, cc) if not rcs else []
+        for h in homes:
+            rcs += foreign_guesses(h, cc)
+        for e in homes[1:]:                          # "2330 · TSM" 처럼 미국 예탁증서가 같이 적힌 경우
+            rcs += naver_codes(e, "US") + foreign_guesses(e, "US")
+        for rc in rcs:
+            if rc in tried:
+                continue
+            tried.append(rc)
+            try:
+                rows = fetch_naver_foreign(rc)
+                if len(rows) >= 5:
+                    ucc = "US" if rc in [x for e in homes[1:] for x in naver_codes(e, "US") + foreign_guesses(e, "US")] else cc
+                    return cid, "n:" + rc, CUR.get(ucc, ""), rows, "naver"
+            except Exception:  # noqa: BLE001
+                pass
+            if len(tried) >= 5:
+                break
     for sym in (cands if YAHOO_OK[0] else []):
         try:
             cur, rows = fetch_yahoo(sym, rng)
@@ -251,13 +347,22 @@ def main(argv):
             if old.get("s") and old["s"] != sym:
                 old = {}
             days, closes = merge(old.get("d"), old.get("c"), [(d, rnd(c)) for d, c in rows])
-            save(p, {"id": cid, "s": sym, "u": cur or old.get("u", ""), "b": bench_of(sym), "d": days, "c": closes})
+            cc = cos[cid].get("country") or ""
+            b = "SPX" if cc != "KR" and cur == "USD" else bench_of(sym, cc, mk.get(cid, ""))
+            save(p, {"id": cid, "s": sym, "u": cur or old.get("u", ""), "b": b, "d": days, "c": closes})
             known[cid] = sym
             ok += 1
             via[how] = via.get(how, 0) + 1
     for key, (sym, name) in BENCH.items():
         try:
-            cur, rows = fetch_yahoo(sym, rng)
+            if key in ("KOSPI", "KOSDAQ"):
+                cur, rows = fetch_naver(key)
+            elif key in NAVER_IDX:
+                cur, rows = "", fetch_naver_foreign(NAVER_IDX[key], "index")
+            else:
+                cur, rows = fetch_yahoo(sym, rng)
+            if len(rows) < 5:
+                raise RuntimeError("자료 없음")
             p = OUT / "c" / ("_%s.json" % key)
             old = load(p, {}) or {}
             days, closes = merge(old.get("d"), old.get("c"), [(d, round(c, 2)) for d, c in rows])

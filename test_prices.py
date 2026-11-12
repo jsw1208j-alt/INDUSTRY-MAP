@@ -23,6 +23,9 @@ class Symbols(unittest.TestCase):
         self.assertEqual(P.candidates("—", "KR"), [])
 
     def test_bench(self):
+        self.assertEqual(P.bench_of("KRX:042700", "KR", "코스닥"), "KOSDAQ")
+        self.assertEqual(P.bench_of("n:7203.T", "JP"), "N225")
+        self.assertEqual(P.bench_of("n:X", "ZZ"), "SPX")
         self.assertEqual(P.bench_of("005930.KS"), "KOSPI")
         self.assertEqual(P.bench_of("042700.KQ"), "KOSDAQ")
         self.assertEqual(P.bench_of("NVDA"), "SPX")
@@ -45,6 +48,15 @@ class Parse(unittest.TestCase):
     def test_naver(self):
         xml = '<chartdata><item data="20261110|100|110|90|105|1000" /><item data="20261111|105|120|100|118|2000" /></chartdata>'
         self.assertEqual(P.parse_naver(xml), [("2026-11-10", 105.0), ("2026-11-11", 118.0)])
+
+    def test_naver_foreign(self):
+        body = json.dumps([{"localDate": "20261110", "closePrice": 190.5}, {"localDate": "20261111", "closePrice": None},
+                           {"localDate": "20261112", "closePrice": 192}])
+        self.assertEqual(P.parse_naver_foreign(body), [("2026-11-10", 190.5), ("2026-11-12", 192.0)])
+        self.assertEqual(P.parse_naver_foreign(json.dumps({"priceInfos": [{"localDate": "20261110", "closePrice": 5}]})), [("2026-11-10", 5.0)])
+        self.assertEqual(P.foreign_guesses("NVDA", "US"), ["NVDA.O", "NVDA", "NVDA.K"])
+        self.assertEqual(P.foreign_guesses("0700", "HK"), ["0700.HK"])
+        self.assertEqual(P.foreign_guesses("600519", "CN"), ["600519.SS"])
 
     def test_merge_and_round(self):
         d, c = P.merge(["2026-11-09", "2026-11-10"], [1, 2], [("2026-11-10", 3), ("2026-11-11", 4)], keep=2)

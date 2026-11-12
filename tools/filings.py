@@ -145,6 +145,31 @@ def parse_doc(text, kind):
     return out
 
 
+TREASURY = ("자사주 매입", "자사주 신탁", "자사주 처분", "자사주 소각")
+
+
+def clean_x(kind, x):
+    """원문에서 읽은 값 다듬기: 엉뚱한 칸을 읽은 값은 버린다 (이미 받은 원문도 다시 받지 않고 고칠 수 있게 따로 둔다)"""
+    x = dict(x or {})
+    if x.get("amt") and x.get("sales"):              # 매출 대비 비율은 금액÷매출로 다시 계산해 맞춘다
+        x["ratio"] = round(x["amt"] / x["sales"] * 100, 2)
+    if x.get("ratio") is not None and not (0 < x["ratio"] < 100000):
+        del x["ratio"]
+    if kind in TREASURY and x.get("amt") and x["amt"] < 10000000:   # 1천만 원 미만은 1주 가격 같은 다른 칸
+        del x["amt"]
+    for k in ("party", "what", "why"):
+        if x.get(k):
+            v = re.split(r"\s+\d+\.\s", x[k])[0].strip(" :-")
+            h = len(v) // 2                          # "가 가" 처럼 같은 말이 두 번이면 하나로
+            if len(v) > 5 and v[:h].strip() == v[h:].strip():
+                v = v[:h].strip()
+            if v:
+                x[k] = v[:60]
+            else:
+                del x[k]
+    return x
+
+
 def fetch_doc(key, rcp):
     url = DOC + "?" + urllib.parse.urlencode({"crtfc_key": key, "rcept_no": rcp})
     req = urllib.request.Request(url, headers={"User-Agent": "industry-map/1.0"})
@@ -218,6 +243,8 @@ def build(old_deals, old_hold, raw, today, key=None, max_docs=200, sleep=0.25, f
                 errs.append("%s %s" % (k, str(e)[:80]))
                 if "020" in str(e) or "한도" in str(e):
                     key = None   # 하루 요청 한도 초과: 이번엔 그만
+        if "x" in r:
+            r["x"] = clean_x(kind, r["x"])
         (deals if g == "deal" else hold).append(r)
     for L in (deals, hold):
         L.sort(key=lambda r: (r["date"], r["id"]), reverse=True)

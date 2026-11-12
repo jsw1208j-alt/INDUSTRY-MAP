@@ -1625,7 +1625,7 @@ a.evw:hover { text-decoration: underline; text-underline-offset: 3px; }
     var w = rxPick("weak", mine, 60), s = rxPick("strong", mine, 60);
     h += '<section class="sec"><h2>호재인데 안 오른 종목 · ' + w.length + "</h2>" + (w.length ? '<div class="box">' + w.slice(0, 40).map(function (r) { return rxLine(r, true); }).join("") + "</div>" : '<div class="empty"><b>없습니다.</b></div>') + "</section>";
     h += '<section class="sec"><h2>악재인데 버틴 종목 · ' + s.length + "</h2>" + (s.length ? '<div class="box">' + s.slice(0, 40).map(function (r) { return rxLine(r, true); }).join("") + "</div>" : '<div class="empty"><b>없습니다.</b></div>') + "</section>";
-    h += noteP("지수 대비 ±" + (RX.edge || 3) + "%p를 넘은 것만 괴리로 봅니다. 사실 하나만으로 주가가 움직이지는 않으므로, 이 표는 ‘시장이 이 소식을 어떻게 받았나’를 보는 참고입니다. 주가 출처: Yahoo Finance(한국 종목은 네이버 금융으로 보충). 마지막 주가 " + esc(PIX.updated ? md(PIX.updated) + " " + hm(PIX.updated) : "") + ". " + NOT_ADVICE);
+    h += noteP("지수 대비 ±" + (RX.edge || 3) + "%p를 넘은 것만 괴리로 봅니다. 사실 하나만으로 주가가 움직이지는 않으므로, 이 표는 ‘시장이 이 소식을 어떻게 받았나’를 보는 참고입니다. 주가 출처: 네이버 금융(열려 있을 때는 Yahoo Finance). 마지막 주가 " + esc(PIX.updated ? md(PIX.updated) + " " + hm(PIX.updated) : "") + ". " + NOT_ADVICE);
     return h;
   }
 
@@ -1702,7 +1702,8 @@ a.evw:hover { text-decoration: underline; text-underline-offset: 3px; }
     }
     var rr = rxRows().filter(function (r) { return r.co === cid; });
     if (rr.length) h += '<div class="bh2">호재·악재 표시 뒤 5거래일</div>' + rr.slice(0, 6).map(function (r) { return rxLine(r, false); }).join("");
-    return h + '<p class="bn">주가 출처: ' + esc(s.s || "") + " (Yahoo Finance" + (isKRId(cid) ? "·네이버 금융" : "") + "). " + NOT_ADVICE + "</p></div></section>";
+    var src = String(s.s || "").replace(/^n:/, "");
+    return h + '<p class="bn">주가 출처: ' + (s.s && s.s.indexOf("n:") === 0 || isKRId(cid) ? "네이버 금융" : "Yahoo Finance") + " (" + esc(src) + "). 해외 종목은 그 나라 통화. " + NOT_ADVICE + "</p></div></section>";
   }
 
   // ── 19 전망 추적기: 2027 강세론 vs 약세론, 어느 쪽 근거가 쌓이나
@@ -2046,7 +2047,7 @@ a.evw:hover { text-decoration: underline; text-underline-offset: 3px; }
     }
     var gl = "#graph=" + ids.join(",");
     h += '<div class="colinks"><a href="' + gl + '">둘 다에 파는 곳·둘 다 사 가는 곳 →</a></div>';
-    return h + noteP("숫자는 각 화면과 같은 출처(주가 Yahoo Finance·네이버 금융, 실적 발표, DART 공시, Claude가 정리한 사실)입니다. " + NOT_ADVICE);
+    return h + noteP("숫자는 각 화면과 같은 출처(주가 네이버 금융, 실적 발표, DART 공시, Claude가 정리한 사실)입니다. " + NOT_ADVICE);
   }
 
   // ── 23 선행 지표 보드 + 알림 (알림 기준은 이 기기에만 저장)

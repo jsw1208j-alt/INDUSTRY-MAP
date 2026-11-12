@@ -1,50 +1,23 @@
 {
- "updated": "2026-11-11T09:22:15Z",
+ "updated": "2026-11-12T11:29:07Z",
  "note": "다가오는 일정과 결과별 시나리오. 시나리오는 Claude가 세운 것이며 예측이 아니다 (tools/events_check.py 로 검사).",
  "events": [
   {
-   "id": "nvda-reply",
-   "date": "2026-11-11",
-   "what": "엔비디아, 하원 브리핑 요청 답변 시한",
-   "chain": "ai-chip",
+   "id": "hyosung-strike",
+   "date": "2026-11-13",
+   "what": "효성중공업 사무기술직 노조 전면 파업 시작 (30일까지)",
+   "chain": "power",
    "companies": [
-    "nvda"
-   ],
-   "issue": "nvda-probe"
+    "hyosung"
+   ]
   },
   {
-   "id": "naver-q3",
-   "date": "2026-11-12",
-   "what": "네이버 3분기 실적 발표",
-   "chain": "internet",
+   "id": "sbl-vote",
+   "date": "2026-11-13",
+   "what": "삼성바이오로직스 노조 한국노총 가입 찬반 투표 시작",
+   "chain": "pharma",
    "companies": [
-    "naver"
-   ],
-   "scenarios": [
-    {
-     "case": "good",
-     "label": "예상 영업이익 4976억원을 웃돎",
-     "tone": "up",
-     "why": "본업 수익성이 예상보다 낫다는 게 확인된다",
-     "impact": [
-      {
-       "co": "naver",
-       "dir": "up"
-      }
-     ]
-    },
-    {
-     "case": "bad",
-     "label": "예상을 밑돎",
-     "tone": "down",
-     "why": "이익 감소 폭이 예상보다 커진다",
-     "impact": [
-      {
-       "co": "naver",
-       "dir": "down"
-      }
-     ]
-    }
+    "sbl"
    ]
   },
   {
@@ -200,6 +173,41 @@
        "co": "anthropic",
        "dir": "down",
        "sup": "down"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hyosung-talks",
+   "date": "2026-11-19",
+   "what": "효성중공업 노사 본교섭 (회사 제안일)",
+   "chain": "power",
+   "companies": [
+    "hyosung"
+   ],
+   "scenarios": [
+    {
+     "case": "good",
+     "label": "교섭 재개 뒤 타결",
+     "tone": "up",
+     "why": "파업이 끝나 설계·시험 인력 공백 걱정이 사라진다",
+     "impact": [
+      {
+       "co": "hyosung",
+       "dir": "up"
+      }
+     ]
+    },
+    {
+     "case": "bad",
+     "label": "교섭 결렬, 30일까지 파업",
+     "tone": "down",
+     "why": "설계·시험·품질 인력 공백이 길어져 납기 걱정이 커진다",
+     "impact": [
+      {
+       "co": "hyosung",
+       "dir": "down"
       }
      ]
     }
@@ -377,12 +385,10 @@
    "id": "czech-retender",
    "date": "2027-04-01",
    "approx": "month",
-   "what": "체코 원전 재입찰 공고 목표",
+   "what": "체코 원전 건설허가 신청 목표",
    "chain": "nuclear",
    "companies": [
-    "khnp",
-    "daewoo",
-    "doosan"
+    "khnp"
    ],
    "issue": "czech-nuclear"
   },

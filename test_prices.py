@@ -1,0 +1,120 @@
+"""tools/prices.py · tools/reactions.py 테스트 (인터넷 없이 돈다)"""
+import json
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / "tools"))
+import prices as P  # noqa: E402
+import reactions as R  # noqa: E402
+
+
+class Symbols(unittest.TestCase):
+    def test_candidates(self):
+        self.assertEqual(P.candidates("005930", "KR", "코스피"), ["005930.KS", "005930.KQ"])
+        self.assertEqual(P.candidates("042700", "KR", "코스닥"), ["042700.KQ", "042700.KS"])
+        self.assertEqual(P.candidates("NVDA", "US"), ["NVDA"])
+        self.assertEqual(P.candidates("BRK.B", "US"), ["BRK-B"])
+        self.assertEqual(P.candidates("2330 · TSM", "TW"), ["2330.TW", "TSM"])
+        self.assertEqual(P.candidates("0700", "HK"), ["0700.HK"])
+        self.assertEqual(P.candidates("300750", "CN"), ["300750.SZ"])
+        self.assertEqual(P.candidates("ASML", "NL"), ["ASML.AS", "ASML"])
+        self.assertEqual(P.candidates("비상장", "US"), [])
+        self.assertEqual(P.candidates("—", "KR"), [])
+
+    def test_bench(self):
+        self.assertEqual(P.bench_of("KRX:042700", "KR", "코스닥"), "KOSDAQ")
+        self.assertEqual(P.bench_of("n:7203.T", "JP"), "N225")
+        self.assertEqual(P.bench_of("n:X", "ZZ"), "SPX")
+        self.assertEqual(P.bench_of("005930.KS"), "KOSPI")
+        self.assertEqual(P.bench_of("042700.KQ"), "KOSDAQ")
+        self.assertEqual(P.bench_of("NVDA"), "SPX")
+        self.assertEqual(P.bench_of("2330.TW"), "TWII")
+
+
+class Parse(unittest.TestCase):
+    def test_yahoo(self):
+        body = json.dumps({"chart": {"result": [{"meta": {"currency": "KRW", "gmtoffset": 32400},
+                                                 "timestamp": [1762732800, 1762819200, 1762905600],
+                                                 "indicators": {"quote": [{"close": [100.0, None, 102.5]}]}}]}})
+        cur, rows = P.parse_yahoo(body)
+        self.assertEqual(cur, "KRW")
+        self.assertEqual([c for _, c in rows], [100.0, 102.5])
+        self.assertEqual(rows[0][0], "2025-11-10")       # 한국 시간 기준 날짜
+
+    def test_yahoo_empty(self):
+        self.assertEqual(P.parse_yahoo(json.dumps({"chart": {"result": None}})), (None, []))
+
+    def test_naver(self):
+        xml = '<chartdata><item data="20261110|100|110|90|105|1000" /><item data="20261111|105|120|100|118|2000" /></chartdata>'
+        self.assertEqual(P.parse_naver(xml), [("2026-11-10", 105.0), ("2026-11-11", 118.0)])
+
+    def test_naver_foreign(self):
+        body = json.dumps([{"localDate": "20261110", "closePrice": 190.5}, {"localDate": "20261111", "closePrice": None},
+                           {"localDate": "20261112", "closePrice": 192}])
+        self.assertEqual(P.parse_naver_foreign(body), [("2026-11-10", 190.5), ("2026-11-12", 192.0)])
+        self.assertEqual(P.parse_naver_foreign(json.dumps({"priceInfos": [{"localDate": "20261110", "closePrice": 5}]})), [("2026-11-10", 5.0)])
+        self.assertEqual(P.foreign_guesses("NVDA", "US"), ["NVDA.O", "NVDA", "NVDA.K"])
+        self.assertEqual(P.foreign_guesses("0700", "HK"), ["0700.HK"])
+        self.assertEqual(P.foreign_guesses("600519", "CN"), ["600519.SS"])
+
+    def test_merge_and_round(self):
+        d, c = P.merge(["2026-11-09", "2026-11-10"], [1, 2], [("2026-11-10", 3), ("2026-11-11", 4)], keep=2)
+        self.assertEqual((d, c), (["2026-11-10", "2026-11-11"], [3, 4]))
+        self.assertEqual(P.rnd(215500.4), 215500)
+        self.assertEqual(P.rnd(12.345), 12.35)
+        self.assertEqual(P.rnd(0.0123456), 0.012346)
+
+    def test_splits(self):
+        self.assertEqual(P.adjust_splits([7800, 7900, 2610, 2650], "TW"), [2600, 2633, 2610, 2650])
+        self.assertEqual(P.adjust_splits([100, 125, 100], "KR"), [100, 125, 100])     # 제한폭 안: 그대로
+        self.assertEqual(P.adjust_splits([100, 30], "US"), [100, 30])                 # 제한폭 없는 시장: 그대로
+
+    def test_summary(self):
+        s = P.summary(["a", "b", "c"], [100, 110, 99])
+        self.assertEqual((s["c"], s["r1"], s["r5"], s["hi"], s["lo"]), (99, -10.0, None, 110, 99))
+
+
+def ser(days, closes, b="KOSPI"):
+    return {"d": days, "c": closes, "b": b}
+
+
+DAYS = ["2026-11-0%d" % i for i in range(2, 10)]
+
+
+class Reactions(unittest.TestCase):
+    def test_react_uses_close_before_fact(self):
+        s = ser(DAYS, [100, 100, 100, 110, 110, 110, 110, 120])
+        b = ser(DAYS, [100] * 8)
+        x = R.react(s, b, "2026-11-05", win=5)       # 기준 11-04(100), 5거래일 뒤 11-09(120)
+        self.assertEqual((x["b"], x["e"], x["n"], x["r"], x["ex"]), ("2026-11-04", "2026-11-09", 5, 20.0, 20.0))
+
+    def test_bench_removed(self):
+        s = ser(DAYS, [100] * 3 + [105] * 5)
+        b = ser(DAYS, [100] * 3 + [110] * 5)
+        x = R.react(s, b, "2026-11-05", win=3)
+        self.assertEqual(x["ex"], -5.0)
+        self.assertEqual(R.kind("up", x["ex"]), "weak")
+        self.assertEqual(R.kind("down", 4.0), "strong")
+        self.assertEqual(R.kind("down", -4.0), "hit")
+        self.assertEqual(R.kind("up", 1.0), "flat")
+
+    def test_no_reaction_yet(self):
+        s = ser(DAYS, [100] * 8)
+        self.assertIsNone(R.react(s, None, "2026-11-10"))   # 사실 뒤 거래일이 없음
+        self.assertIsNone(R.react(s, None, "2026-11-01"))   # 사실 전 거래일이 없음
+
+    def test_build_dedupes_and_counts(self):
+        s = ser(DAYS, [100, 100, 100, 90, 90, 90, 90, 90])
+        b = ser(DAYS, [100] * 8)
+        facts = [{"id": "a", "date": "2026-11-05", "impact": [{"co": "x", "dir": "up"}, {"co": "y", "dir": "mixed"}]},
+                 {"id": "b", "date": "2026-11-05", "impact": [{"co": "x", "dir": "up"}]},
+                 {"id": "c", "date": "2026-11-05", "impact": [{"co": "z", "dir": "down"}]}]
+        res = R.build(facts, lambda c: s if c == "x" else None, lambda k: b, win=3)
+        self.assertEqual(len(res["rows"]), 1)
+        self.assertEqual(res["rows"][0]["k"], "weak")
+        self.assertEqual(res["stats"]["up"], {"n": 1, "agree": 0, "avg": -10.0})
+
+
+if __name__ == "__main__":
+    unittest.main()

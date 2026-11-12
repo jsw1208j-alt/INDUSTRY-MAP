@@ -56,8 +56,11 @@
    - 이슈(`data/issues.json`): 새 사실이 이미 있는 이슈와 같은 사안이면 그 이슈의 `facts` 에 id 를 붙이고, 상황이 바뀌었으면 `line` 을 고친다 (숫자는 묶인 사실에 있는 것만). 같은 사안의 사실이 둘 이상 새로 쌓이면 이슈를 새로 만든다. 끝난 사안은 `status` 를 `closed` 로. 형식은 `tools/events_check.py` 머리말.
    - 다가오는 일정(`data/catalysts.json`): 사실에 날짜가 정해진 앞일(실적 발표, 협상, 시한, 총회, 상장, 회의)이 나오면 넣는다. 결과에 따라 누가 웃고 우는지가 분명하면 `scenarios` 에 좋게 풀릴 때(`good`)와 나쁘게 풀릴 때(`bad`)를 적는다. 표시 규칙은 6번과 같고, 어느 쪽이 될지 예측하지 않는다. 지난 일정은 지운다. `data/earnings.json` 의 `calendar` 에도 같은 날짜·산업으로 적어 둔다.
    - `python tools/events_check.py` 가 통과해야 한다.
+   - 2027 전망 추적(`data/outlook_track.json`): 새 사실이 그 산업의 강세론(`data/outlook.json` 의 `out[산업].bull`) 근거면 `chains[산업].bull` 에, 약세론(`bear`) 근거면 `bear` 에 id 를 붙인다. 호재·악재 표시만 보고 넣지 않는다. 그 글에 적힌 논리(수요·가격·투자·규제·경쟁 등)와 직접 이어질 때만 넣고, 한 사실은 한쪽에만 둔다.
+   - 테마(`data/themes.json`): 여러 산업에 걸친 새 흐름이 사실 셋 이상으로 확인되면 테마를 만든다(`id`·`name`·`why`·`kw` 낱말·`roles` 단계별 회사 id). `why` 에는 숫자와 전망을 쓰지 않는다. `data/trends.json`(떠오르는 낱말, 자동)을 힌트로 볼 수 있다. 이미 있는 테마에 새 회사가 분명히 들어가면 그 단계에 더한다.
+   - `python tools/deep_check.py --drop` 이 통과해야 한다 (보관 기간이 지난 사실 id 는 지운다).
    - 끝으로 `python tools/reported.py` 를 돌려 `data/reported.json`('다음 차례' 화면: 이번 분기 실적이 나온 회사와 아직인 회사)을 새로 만든다. 분기가 바뀌면 `data/earnings.json` 의 `quarter` 를 먼저 고친다.
-10. `python -m unittest -q test_digest.py test_reported.py test_events.py` 통과를 확인하고, `data/digest.json`·`data/digest_month.json`·`data/brief.json`·`data/earnings.json`·`data/metrics.json`·`data/reported.json`·`data/issues.json`·`data/catalysts.json` 만 커밋해 `main` 에 올린다. 메시지: `팩트 요약 HH:MM`.
+10. `python -m unittest -q test_digest.py test_reported.py test_events.py test_signals.py` 통과를 확인하고, `data/digest.json`·`data/digest_month.json`·`data/brief.json`·`data/earnings.json`·`data/metrics.json`·`data/reported.json`·`data/issues.json`·`data/catalysts.json`·`data/outlook_track.json`·`data/themes.json` 만 커밋해 `main` 에 올린다. 메시지: `팩트 요약 HH:MM`.
    - 수집기도 매시간 main 에 커밋하므로 올리기 전에 `git pull --rebase origin main` 을 한다. 밀리면 한 번 더 받고 다시 올린다.
    - 통과한 사실이 0개면 커밋하지 않는다.
 11. 끝나면 산업별로 몇 개를 올렸는지, 검사에서 몇 개가 떨어졌는지 한두 줄로 남긴다.

@@ -1,0 +1,60 @@
+name: 주가 수집
+
+# 한국 장 마감 뒤(16:40)와 미국 장 마감 뒤(06:40) 하루 두 번. 손으로도 돌릴 수 있다.
+on:
+  schedule:
+    - cron: "40 7 * * 1-5"
+    - cron: "40 21 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: prices
+  cancel-in-progress: false
+
+jobs:
+  prices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 테스트
+        run: python -m unittest -q test_prices.py test_signals.py
+
+      - name: 주가 받기
+        run: python -u tools/prices.py
+
+      - name: 반응 계산
+        run: python tools/reactions.py
+
+      - name: 공시 원문 읽기 (수주·투자·자사주 금액)
+        continue-on-error: true
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+        run: python tools/filings.py --max-docs 250
+
+      - name: 결과 저장
+        run: |
+          git config user.name "price-bot"
+          git config user.email "price-bot@users.noreply.github.com"
+          git add data/prices data/deals.json data/holdings.json
+          if git diff --cached --quiet; then
+            echo "바뀐 것 없음"
+          else
+            git commit -q -m "주가 수집 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')"
+            if ! git pull --rebase -X theirs origin main; then
+              git rebase --abort || true
+              echo "다른 실행과 겹쳐 이번 저장은 건너뜀"
+              exit 0
+            fi
+            git push origin HEAD:main
+          fi

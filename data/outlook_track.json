@@ -1,0 +1,141 @@
+{
+ "_설명": "2027 전망(outlook.json)의 강세론·약세론에 근거가 되는 사실을 Claude가 고른 목록. 사실 id는 digest 저장소의 것. 2시간 요약 때 새 사실이 어느 쪽 근거인지 보고 덧붙이고, 저장소에서 빠진 id는 tools/outlook_check.py 가 알려 준다.",
+ "asof": "2026-11-11",
+ "chains": {
+  "money": {
+   "bull": [
+    "3dddcb14b05f",
+    "fe323f42c414",
+    "ca407113f9bb"
+   ],
+   "bear": [
+    "e9c11f1a8407",
+    "ee7d46f19fa5",
+    "631b46761507"
+   ]
+  },
+  "ai-chip": {
+   "bull": [
+    "f2daee97fbd7",
+    "627eece1322b",
+    "88f6a21814c6",
+    "cea81f8b58ad"
+   ],
+   "bear": []
+  },
+  "hbm": {
+   "bull": [
+    "f03e50d9be3b",
+    "77e6f0ba6f74",
+    "ea24e6c1d419",
+    "9da98367d088",
+    "ac4aaa9a6366",
+    "e9b69cf5f7a4",
+    "6b6e76629122"
+   ],
+   "bear": [
+    "ee43bd6b1dcf"
+   ]
+  },
+  "semi": {
+   "bull": [
+    "2c0762e674ba",
+    "67e5aff60269",
+    "105ca1599044",
+    "56b3af0d8927"
+   ],
+   "bear": [
+    "8596c644c764",
+    "97b83091ea79",
+    "eaede03cce46"
+   ]
+  },
+  "power": {
+   "bull": [
+    "91424b5ef3e1",
+    "9bc87c8d2c71",
+    "99f6cfa66c3c",
+    "be8962bae24a",
+    "5af333b222fc",
+    "8e094b633893",
+    "6f5b23d7ca7b"
+   ],
+   "bear": []
+  },
+  "nuclear": {
+   "bull": [
+    "06c0e1326fad",
+    "ae1976cea0af",
+    "eeb97747c37d"
+   ],
+   "bear": [
+    "d0347a5fd874",
+    "8d3cbf5e20d2",
+    "b19cd5f7b171"
+   ]
+  },
+  "ship": {
+   "bull": [
+    "f0328412f98b",
+    "2b6e881085a2",
+    "35d6d661b179",
+    "4423fe6fa2ff",
+    "12146d2ceb3c"
+   ],
+   "bear": [
+    "5763fd9a57d1",
+    "3676927ec454"
+   ]
+  },
+  "defense": {
+   "bull": [
+    "1b17d0c601a0",
+    "e6820b23c387",
+    "4a9c194afa79"
+   ],
+   "bear": [
+    "e30d7ee956ef",
+    "56944a8c8e7f",
+    "70835921e3b6"
+   ]
+  },
+  "battery": {
+   "bull": [
+    "1ab8447d9f92",
+    "61241668cc04",
+    "8d070d438133",
+    "9a92b06e5041"
+   ],
+   "bear": [
+    "9ebaf748ffe4"
+   ]
+  },
+  "steel": {
+   "bull": [
+    "6adba1e1fc6b",
+    "e19e0f207d6a"
+   ],
+   "bear": []
+  },
+  "auto": {
+   "bull": [
+    "a746520ad787",
+    "79c2fbf69239"
+   ],
+   "bear": [
+    "68b32d67516a",
+    "08182cd20a05",
+    "d2657e376447",
+    "03d3646b8e2b",
+    "db57e6febc76"
+   ]
+  },
+  "display": {
+   "bull": [
+    "3e8458c666c6",
+    "efe6de7e809f"
+   ],
+   "bear": []
+  }
+ }
+}

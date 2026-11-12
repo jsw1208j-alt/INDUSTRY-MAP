@@ -2,6 +2,58 @@
  "chains": {
   "money": [
    {
+    "id": "5dd56914af99",
+    "first_seen": "2026-11-12T18:57:38Z",
+    "companies": [
+     "nvda"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 미국 SEC EDGAR",
+    "articles": [
+     {
+      "title": "엔비디아 · 8-K 경영진·이사 변경",
+      "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/0001045810-26-000082-index.htm",
+      "source": "SEC EDGAR",
+      "site": "https://www.sec.gov",
+      "tier": 5,
+      "published": "2026-11-12T13:52:41Z"
+     }
+    ],
+    "title": "엔비디아 · 8-K 경영진·이사 변경",
+    "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/0001045810-26-000082-index.htm",
+    "source": "SEC EDGAR",
+    "tier": 5,
+    "published": "2026-11-12T13:52:41Z",
+    "also": []
+   },
+   {
+    "id": "e94049f8d663",
+    "first_seen": "2026-11-12T18:57:38Z",
+    "companies": [
+     "tsmc"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 미국 SEC EDGAR",
+    "articles": [
+     {
+      "title": "TSMC · 6-K 해외 발행사 보고",
+      "link": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000800/0001046179-26-000800-index.htm",
+      "source": "SEC EDGAR",
+      "site": "https://www.sec.gov",
+      "tier": 5,
+      "published": "2026-11-12T13:03:05Z"
+     }
+    ],
+    "title": "TSMC · 6-K 해외 발행사 보고",
+    "link": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000800/0001046179-26-000800-index.htm",
+    "source": "SEC EDGAR",
+    "tier": 5,
+    "published": "2026-11-12T13:03:05Z",
+    "also": []
+   },
+   {
     "id": "49208e746526",
     "first_seen": "2026-11-10T23:23:37Z",
     "companies": [
@@ -133,6 +185,110 @@
    }
   ],
   "ai-chip": [
+   {
+    "id": "b37ed2040626",
+    "first_seen": "2026-11-12T18:57:38Z",
+    "companies": [
+     "nbis"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 미국 SEC EDGAR",
+    "articles": [
+     {
+      "title": "네비우스 · 6-K 해외 발행사 보고",
+      "link": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/0001104659-26-126008-index.htm",
+      "source": "SEC EDGAR",
+      "site": "https://www.sec.gov",
+      "tier": 5,
+      "published": "2026-11-12T14:22:11Z"
+     }
+    ],
+    "title": "네비우스 · 6-K 해외 발행사 보고",
+    "link": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/0001104659-26-126008-index.htm",
+    "source": "SEC EDGAR",
+    "tier": 5,
+    "published": "2026-11-12T14:22:11Z",
+    "also": []
+   },
+   {
+    "id": "f712130e3206",
+    "first_seen": "2026-11-12T18:57:38Z",
+    "companies": [
+     "mrvl"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 미국 SEC EDGAR",
+    "articles": [
+     {
+      "title": "마벨 · 8-K 경영진·이사 변경",
+      "link": "https://www.sec.gov/Archives/edgar/data/1835632/000183563226000026/0001835632-26-000026-index.htm",
+      "source": "SEC EDGAR",
+      "site": "https://www.sec.gov",
+      "tier": 5,
+      "published": "2026-11-12T14:11:22Z"
+     }
+    ],
+    "title": "마벨 · 8-K 경영진·이사 변경",
+    "link": "https://www.sec.gov/Archives/edgar/data/1835632/000183563226000026/0001835632-26-000026-index.htm",
+    "source": "SEC EDGAR",
+    "tier": 5,
+    "published": "2026-11-12T14:11:22Z",
+    "also": []
+   },
+   {
+    "id": "5dd56914af99",
+    "first_seen": "2026-11-12T18:57:38Z",
+    "companies": [
+     "nvda"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 미국 SEC EDGAR",
+    "articles": [
+     {
+      "title": "엔비디아 · 8-K 경영진·이사 변경",
+      "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/0001045810-26-000082-index.htm",
+      "source": "SEC EDGAR",
+      "site": "https://www.sec.gov",
+      "tier": 5,
+      "published": "2026-11-12T13:52:41Z"
+     }
+    ],
+    "title": "엔비디아 · 8-K 경영진·이사 변경",
+    "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/0001045810-26-000082-index.htm",
+    "source": "SEC EDGAR",
+    "tier": 5,
+    "published": "2026-11-12T13:52:41Z",
+    "also": []
+   },
+   {
+    "id": "e94049f8d663",
+    "first_seen": "2026-11-12T18:57:38Z",
+    "companies": [
+     "tsmc"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 미국 SEC EDGAR",
+    "articles": [
+     {
+      "title": "TSMC · 6-K 해외 발행사 보고",
+      "link": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000800/0001046179-26-000800-index.htm",
+      "source": "SEC EDGAR",
+      "site": "https://www.sec.gov",
+      "tier": 5,
+      "published": "2026-11-12T13:03:05Z"
+     }
+    ],
+    "title": "TSMC · 6-K 해외 발행사 보고",
+    "link": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000800/0001046179-26-000800-index.htm",
+    "source": "SEC EDGAR",
+    "tier": 5,
+    "published": "2026-11-12T13:03:05Z",
+    "also": []
+   },
    {
     "id": "68668e1d5604",
     "first_seen": "2026-11-12T11:13:26Z",
@@ -524,6 +680,58 @@
   ],
   "hbm": [
    {
+    "id": "5dd56914af99",
+    "first_seen": "2026-11-12T18:57:38Z",
+    "companies": [
+     "nvda"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 미국 SEC EDGAR",
+    "articles": [
+     {
+      "title": "엔비디아 · 8-K 경영진·이사 변경",
+      "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/0001045810-26-000082-index.htm",
+      "source": "SEC EDGAR",
+      "site": "https://www.sec.gov",
+      "tier": 5,
+      "published": "2026-11-12T13:52:41Z"
+     }
+    ],
+    "title": "엔비디아 · 8-K 경영진·이사 변경",
+    "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/0001045810-26-000082-index.htm",
+    "source": "SEC EDGAR",
+    "tier": 5,
+    "published": "2026-11-12T13:52:41Z",
+    "also": []
+   },
+   {
+    "id": "e94049f8d663",
+    "first_seen": "2026-11-12T18:57:38Z",
+    "companies": [
+     "tsmc"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 미국 SEC EDGAR",
+    "articles": [
+     {
+      "title": "TSMC · 6-K 해외 발행사 보고",
+      "link": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000800/0001046179-26-000800-index.htm",
+      "source": "SEC EDGAR",
+      "site": "https://www.sec.gov",
+      "tier": 5,
+      "published": "2026-11-12T13:03:05Z"
+     }
+    ],
+    "title": "TSMC · 6-K 해외 발행사 보고",
+    "link": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000800/0001046179-26-000800-index.htm",
+    "source": "SEC EDGAR",
+    "tier": 5,
+    "published": "2026-11-12T13:03:05Z",
+    "also": []
+   },
+   {
     "id": "59efae32993e",
     "first_seen": "2026-11-12T11:13:26Z",
     "companies": [
@@ -707,6 +915,58 @@
    }
   ],
   "semi": [
+   {
+    "id": "5dd56914af99",
+    "first_seen": "2026-11-12T18:57:38Z",
+    "companies": [
+     "nvda"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 미국 SEC EDGAR",
+    "articles": [
+     {
+      "title": "엔비디아 · 8-K 경영진·이사 변경",
+      "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/0001045810-26-000082-index.htm",
+      "source": "SEC EDGAR",
+      "site": "https://www.sec.gov",
+      "tier": 5,
+      "published": "2026-11-12T13:52:41Z"
+     }
+    ],
+    "title": "엔비디아 · 8-K 경영진·이사 변경",
+    "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/0001045810-26-000082-index.htm",
+    "source": "SEC EDGAR",
+    "tier": 5,
+    "published": "2026-11-12T13:52:41Z",
+    "also": []
+   },
+   {
+    "id": "e94049f8d663",
+    "first_seen": "2026-11-12T18:57:38Z",
+    "companies": [
+     "tsmc"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 미국 SEC EDGAR",
+    "articles": [
+     {
+      "title": "TSMC · 6-K 해외 발행사 보고",
+      "link": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000800/0001046179-26-000800-index.htm",
+      "source": "SEC EDGAR",
+      "site": "https://www.sec.gov",
+      "tier": 5,
+      "published": "2026-11-12T13:03:05Z"
+     }
+    ],
+    "title": "TSMC · 6-K 해외 발행사 보고",
+    "link": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000800/0001046179-26-000800-index.htm",
+    "source": "SEC EDGAR",
+    "tier": 5,
+    "published": "2026-11-12T13:03:05Z",
+    "also": []
+   },
    {
     "id": "4d98e557f62f",
     "first_seen": "2026-11-12T11:13:26Z",
@@ -1384,6 +1644,58 @@
   ],
   "network": [
    {
+    "id": "f712130e3206",
+    "first_seen": "2026-11-12T18:57:38Z",
+    "companies": [
+     "mrvl"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 미국 SEC EDGAR",
+    "articles": [
+     {
+      "title": "마벨 · 8-K 경영진·이사 변경",
+      "link": "https://www.sec.gov/Archives/edgar/data/1835632/000183563226000026/0001835632-26-000026-index.htm",
+      "source": "SEC EDGAR",
+      "site": "https://www.sec.gov",
+      "tier": 5,
+      "published": "2026-11-12T14:11:22Z"
+     }
+    ],
+    "title": "마벨 · 8-K 경영진·이사 변경",
+    "link": "https://www.sec.gov/Archives/edgar/data/1835632/000183563226000026/0001835632-26-000026-index.htm",
+    "source": "SEC EDGAR",
+    "tier": 5,
+    "published": "2026-11-12T14:11:22Z",
+    "also": []
+   },
+   {
+    "id": "5dd56914af99",
+    "first_seen": "2026-11-12T18:57:38Z",
+    "companies": [
+     "nvda"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 미국 SEC EDGAR",
+    "articles": [
+     {
+      "title": "엔비디아 · 8-K 경영진·이사 변경",
+      "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/0001045810-26-000082-index.htm",
+      "source": "SEC EDGAR",
+      "site": "https://www.sec.gov",
+      "tier": 5,
+      "published": "2026-11-12T13:52:41Z"
+     }
+    ],
+    "title": "엔비디아 · 8-K 경영진·이사 변경",
+    "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/0001045810-26-000082-index.htm",
+    "source": "SEC EDGAR",
+    "tier": 5,
+    "published": "2026-11-12T13:52:41Z",
+    "also": []
+   },
+   {
     "id": "c18d88122147",
     "first_seen": "2026-11-11T06:23:23Z",
     "companies": [
@@ -1619,6 +1931,32 @@
    }
   ],
   "power": [
+   {
+    "id": "54e2e7b85b30",
+    "first_seen": "2026-11-12T18:57:38Z",
+    "companies": [
+     "tln"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 미국 SEC EDGAR",
+    "articles": [
+     {
+      "title": "탈렌 에너지 · 8-K 기타 주요 사항",
+      "link": "https://www.sec.gov/Archives/edgar/data/1622536/000162253626000088/0001622536-26-000088-index.htm",
+      "source": "SEC EDGAR",
+      "site": "https://www.sec.gov",
+      "tier": 5,
+      "published": "2026-11-12T13:30:23Z"
+     }
+    ],
+    "title": "탈렌 에너지 · 8-K 기타 주요 사항",
+    "link": "https://www.sec.gov/Archives/edgar/data/1622536/000162253626000088/0001622536-26-000088-index.htm",
+    "source": "SEC EDGAR",
+    "tier": 5,
+    "published": "2026-11-12T13:30:23Z",
+    "also": []
+   },
    {
     "id": "104e9d744375",
     "first_seen": "2026-11-12T11:13:26Z",
@@ -2037,6 +2375,58 @@
    }
   ],
   "nuclear": [
+   {
+    "id": "2faa24c57f6b",
+    "first_seen": "2026-11-12T18:57:38Z",
+    "companies": [
+     "leu"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 미국 SEC EDGAR",
+    "articles": [
+     {
+      "title": "센트러스 · 8-K 기타 주요 사항",
+      "link": "https://www.sec.gov/Archives/edgar/data/1065059/000162828026073175/0001628280-26-073175-index.htm",
+      "source": "SEC EDGAR",
+      "site": "https://www.sec.gov",
+      "tier": 5,
+      "published": "2026-11-12T14:09:08Z"
+     }
+    ],
+    "title": "센트러스 · 8-K 기타 주요 사항",
+    "link": "https://www.sec.gov/Archives/edgar/data/1065059/000162828026073175/0001628280-26-073175-index.htm",
+    "source": "SEC EDGAR",
+    "tier": 5,
+    "published": "2026-11-12T14:09:08Z",
+    "also": []
+   },
+   {
+    "id": "54e2e7b85b30",
+    "first_seen": "2026-11-12T18:57:38Z",
+    "companies": [
+     "tln"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 미국 SEC EDGAR",
+    "articles": [
+     {
+      "title": "탈렌 에너지 · 8-K 기타 주요 사항",
+      "link": "https://www.sec.gov/Archives/edgar/data/1622536/000162253626000088/0001622536-26-000088-index.htm",
+      "source": "SEC EDGAR",
+      "site": "https://www.sec.gov",
+      "tier": 5,
+      "published": "2026-11-12T13:30:23Z"
+     }
+    ],
+    "title": "탈렌 에너지 · 8-K 기타 주요 사항",
+    "link": "https://www.sec.gov/Archives/edgar/data/1622536/000162253626000088/0001622536-26-000088-index.htm",
+    "source": "SEC EDGAR",
+    "tier": 5,
+    "published": "2026-11-12T13:30:23Z",
+    "also": []
+   },
    {
     "id": "30333bcf5259",
     "first_seen": "2026-11-12T11:13:26Z",
@@ -5044,6 +5434,32 @@
   ],
   "chem": [
    {
+    "id": "e94049f8d663",
+    "first_seen": "2026-11-12T18:57:38Z",
+    "companies": [
+     "tsmc"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 미국 SEC EDGAR",
+    "articles": [
+     {
+      "title": "TSMC · 6-K 해외 발행사 보고",
+      "link": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000800/0001046179-26-000800-index.htm",
+      "source": "SEC EDGAR",
+      "site": "https://www.sec.gov",
+      "tier": 5,
+      "published": "2026-11-12T13:03:05Z"
+     }
+    ],
+    "title": "TSMC · 6-K 해외 발행사 보고",
+    "link": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000800/0001046179-26-000800-index.htm",
+    "source": "SEC EDGAR",
+    "tier": 5,
+    "published": "2026-11-12T13:03:05Z",
+    "also": []
+   },
+   {
     "id": "4a93d7cd0f70",
     "first_seen": "2026-11-12T11:13:26Z",
     "companies": [
@@ -6014,6 +6430,58 @@
   ],
   "auto": [
    {
+    "id": "5dd56914af99",
+    "first_seen": "2026-11-12T18:57:38Z",
+    "companies": [
+     "nvda"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 미국 SEC EDGAR",
+    "articles": [
+     {
+      "title": "엔비디아 · 8-K 경영진·이사 변경",
+      "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/0001045810-26-000082-index.htm",
+      "source": "SEC EDGAR",
+      "site": "https://www.sec.gov",
+      "tier": 5,
+      "published": "2026-11-12T13:52:41Z"
+     }
+    ],
+    "title": "엔비디아 · 8-K 경영진·이사 변경",
+    "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/0001045810-26-000082-index.htm",
+    "source": "SEC EDGAR",
+    "tier": 5,
+    "published": "2026-11-12T13:52:41Z",
+    "also": []
+   },
+   {
+    "id": "628cdd8d5108",
+    "first_seen": "2026-11-12T18:57:38Z",
+    "companies": [
+     "bwa"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 미국 SEC EDGAR",
+    "articles": [
+     {
+      "title": "보그워너 · 8-K 투자자 안내(Reg FD)",
+      "link": "https://www.sec.gov/Archives/edgar/data/908255/000090825526000065/0000908255-26-000065-index.htm",
+      "source": "SEC EDGAR",
+      "site": "https://www.sec.gov",
+      "tier": 5,
+      "published": "2026-11-12T13:47:36Z"
+     }
+    ],
+    "title": "보그워너 · 8-K 투자자 안내(Reg FD)",
+    "link": "https://www.sec.gov/Archives/edgar/data/908255/000090825526000065/0000908255-26-000065-index.htm",
+    "source": "SEC EDGAR",
+    "tier": 5,
+    "published": "2026-11-12T13:47:36Z",
+    "also": []
+   },
+   {
     "id": "4e7c3ac5463e",
     "first_seen": "2026-11-12T11:13:26Z",
     "companies": [
@@ -6744,6 +7212,32 @@
   ],
   "robot": [
    {
+    "id": "5dd56914af99",
+    "first_seen": "2026-11-12T18:57:38Z",
+    "companies": [
+     "nvda"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 미국 SEC EDGAR",
+    "articles": [
+     {
+      "title": "엔비디아 · 8-K 경영진·이사 변경",
+      "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/0001045810-26-000082-index.htm",
+      "source": "SEC EDGAR",
+      "site": "https://www.sec.gov",
+      "tier": 5,
+      "published": "2026-11-12T13:52:41Z"
+     }
+    ],
+    "title": "엔비디아 · 8-K 경영진·이사 변경",
+    "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/0001045810-26-000082-index.htm",
+    "source": "SEC EDGAR",
+    "tier": 5,
+    "published": "2026-11-12T13:52:41Z",
+    "also": []
+   },
+   {
     "id": "231b36177faa",
     "first_seen": "2026-11-12T03:00:08Z",
     "companies": [
@@ -6903,6 +7397,58 @@
    }
   ],
   "devices": [
+   {
+    "id": "8a50e7b919bd",
+    "first_seen": "2026-11-12T18:57:38Z",
+    "companies": [
+     "sony"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 미국 SEC EDGAR",
+    "articles": [
+     {
+      "title": "소니 · 6-K 해외 발행사 보고",
+      "link": "https://www.sec.gov/Archives/edgar/data/313838/000110465926125990/0001104659-26-125990-index.htm",
+      "source": "SEC EDGAR",
+      "site": "https://www.sec.gov",
+      "tier": 5,
+      "published": "2026-11-12T14:06:44Z"
+     }
+    ],
+    "title": "소니 · 6-K 해외 발행사 보고",
+    "link": "https://www.sec.gov/Archives/edgar/data/313838/000110465926125990/0001104659-26-125990-index.htm",
+    "source": "SEC EDGAR",
+    "tier": 5,
+    "published": "2026-11-12T14:06:44Z",
+    "also": []
+   },
+   {
+    "id": "e94049f8d663",
+    "first_seen": "2026-11-12T18:57:38Z",
+    "companies": [
+     "tsmc"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 미국 SEC EDGAR",
+    "articles": [
+     {
+      "title": "TSMC · 6-K 해외 발행사 보고",
+      "link": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000800/0001046179-26-000800-index.htm",
+      "source": "SEC EDGAR",
+      "site": "https://www.sec.gov",
+      "tier": 5,
+      "published": "2026-11-12T13:03:05Z"
+     }
+    ],
+    "title": "TSMC · 6-K 해외 발행사 보고",
+    "link": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000800/0001046179-26-000800-index.htm",
+    "source": "SEC EDGAR",
+    "tier": 5,
+    "published": "2026-11-12T13:03:05Z",
+    "also": []
+   },
    {
     "id": "68668e1d5604",
     "first_seen": "2026-11-12T11:13:26Z",
@@ -7087,6 +7633,58 @@
    }
   ],
   "internet": [
+   {
+    "id": "8a50e7b919bd",
+    "first_seen": "2026-11-12T18:57:38Z",
+    "companies": [
+     "sony"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 미국 SEC EDGAR",
+    "articles": [
+     {
+      "title": "소니 · 6-K 해외 발행사 보고",
+      "link": "https://www.sec.gov/Archives/edgar/data/313838/000110465926125990/0001104659-26-125990-index.htm",
+      "source": "SEC EDGAR",
+      "site": "https://www.sec.gov",
+      "tier": 5,
+      "published": "2026-11-12T14:06:44Z"
+     }
+    ],
+    "title": "소니 · 6-K 해외 발행사 보고",
+    "link": "https://www.sec.gov/Archives/edgar/data/313838/000110465926125990/0001104659-26-125990-index.htm",
+    "source": "SEC EDGAR",
+    "tier": 5,
+    "published": "2026-11-12T14:06:44Z",
+    "also": []
+   },
+   {
+    "id": "5dd56914af99",
+    "first_seen": "2026-11-12T18:57:38Z",
+    "companies": [
+     "nvda"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 미국 SEC EDGAR",
+    "articles": [
+     {
+      "title": "엔비디아 · 8-K 경영진·이사 변경",
+      "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/0001045810-26-000082-index.htm",
+      "source": "SEC EDGAR",
+      "site": "https://www.sec.gov",
+      "tier": 5,
+      "published": "2026-11-12T13:52:41Z"
+     }
+    ],
+    "title": "엔비디아 · 8-K 경영진·이사 변경",
+    "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/0001045810-26-000082-index.htm",
+    "source": "SEC EDGAR",
+    "tier": 5,
+    "published": "2026-11-12T13:52:41Z",
+    "also": []
+   },
    {
     "id": "3b470dd15f31",
     "first_seen": "2026-11-12T11:13:26Z",
@@ -9824,6 +10422,32 @@
   ],
   "food": [
    {
+    "id": "d3b9818d665f",
+    "first_seen": "2026-11-12T18:57:38Z",
+    "companies": [
+     "ctva"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 미국 SEC EDGAR",
+    "articles": [
+     {
+      "title": "코르테바 · 8-K 실적 발표",
+      "link": "https://www.sec.gov/Archives/edgar/data/1755672/000175567226000031/0001755672-26-000031-index.htm",
+      "source": "SEC EDGAR",
+      "site": "https://www.sec.gov",
+      "tier": 5,
+      "published": "2026-11-12T13:34:57Z"
+     }
+    ],
+    "title": "코르테바 · 8-K 실적 발표",
+    "link": "https://www.sec.gov/Archives/edgar/data/1755672/000175567226000031/0001755672-26-000031-index.htm",
+    "source": "SEC EDGAR",
+    "tier": 5,
+    "published": "2026-11-12T13:34:57Z",
+    "also": []
+   },
+   {
     "id": "789695335b65",
     "first_seen": "2026-11-12T11:13:26Z",
     "companies": [
@@ -11598,6 +12222,32 @@
   ],
   "pharma": [
    {
+    "id": "26e42a0fe2d1",
+    "first_seen": "2026-11-12T18:57:38Z",
+    "companies": [
+     "gsk"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 미국 SEC EDGAR",
+    "articles": [
+     {
+      "title": "GSK · 6-K 해외 발행사 보고",
+      "link": "https://www.sec.gov/Archives/edgar/data/1131399/000165495426009712/0001654954-26-009712-index.htm",
+      "source": "SEC EDGAR",
+      "site": "https://www.sec.gov",
+      "tier": 5,
+      "published": "2026-11-12T15:34:37Z"
+     }
+    ],
+    "title": "GSK · 6-K 해외 발행사 보고",
+    "link": "https://www.sec.gov/Archives/edgar/data/1131399/000165495426009712/0001654954-26-009712-index.htm",
+    "source": "SEC EDGAR",
+    "tier": 5,
+    "published": "2026-11-12T15:34:37Z",
+    "also": []
+   },
+   {
     "id": "81cbece50a18",
     "first_seen": "2026-11-12T11:13:26Z",
     "companies": [
@@ -12511,7 +13161,7 @@
    }
   ]
  },
- "updated": "2026-11-12T11:13:26Z",
+ "updated": "2026-11-12T18:57:38Z",
  "chain_titles": {
   "money": "AI 돈의 순환",
   "ai-chip": "AI 가속기·서버",

@@ -5,7 +5,8 @@
     rel   관계: 공급사·고객 (품목, 공시로 확인된 거래 비중), 경쟁 묶음, 지분·기술·자금 관계
     num   숫자: 최근 실적 요약, 분기 실적, 최근 1년 수주·투자 공시 합계 (주가는 매일 바뀌어 화면이 따로 읽는다)
     ev    사건: 이 회사가 나온 사실(종류·방향 포함, 최근 12건), 최근 공시, 다가오는 일정
-    view  해석: 리스크, 계획, 속한 산업의 2027 전망 한 줄
+    view  해석: 리스크, 계획, 속한 산업의 2027 전망 한 줄, 세 갈래 미래(기업 카드의 futures)
+    whatif 기업별 만약에 (기업 카드의 whatif)
 data/kb/index.json 에는 이름·별명 → 종목 id, 산업 낱말, 사실 종류를 묻는 낱말을 모은다 (config/ask_words.json).
 
     python tools/kb.py
@@ -115,7 +116,8 @@ def build(cos, chains, graph, weights, facts, deals, holds, earnings, cal, theme
         ea = max(ea, key=lambda r: r.get("date") or "") if ea else None
         evs = [e for e in (cal or {}).get("events") or [] if cid in (e.get("companies") or []) and (e.get("date") or "") >= today]
         evs += [e for e in (earnings or {}).get("calendar") or [] if e.get("id") == cid and (e.get("date") or "") >= today]
-        ol = next((dict(chain=ch, title=ch_title.get(ch), tone=out_ch[ch].get("toneText"), line=out_ch[ch].get("line")) for ch in chs if ch in out_ch), None)
+        main_chs = sorted(chs, key=lambda ch: -sum(1 for e in es if ch in (e[3] or [])))   # 거래가 가장 많은 산업 먼저
+        ol = next((dict(chain=ch, title=ch_title.get(ch), tone=out_ch[ch].get("toneText"), line=out_ch[ch].get("line")) for ch in main_chs if ch in out_ch), None)
         hl = (card.get("highlights") or {})
         q = (card.get("quarters") or {})
         kb[cid] = {
@@ -130,6 +132,12 @@ def build(cos, chains, graph, weights, facts, deals, holds, earnings, cal, theme
                 "country": c.get("country"),
                 "aliases": c.get("aliases") or [],
                 "business": card.get("business") or [],
+                "define": (card.get("dict") or {}).get("define") or "",
+                "products": [{k: p.get(k) for k in ("name", "what", "share") if p.get(k)} for p in (card.get("dict") or {}).get("products") or []],
+                "rivals": ((card.get("dict") or {}).get("rivals") or {}).get("text") or "",
+                "owners": ((card.get("dict") or {}).get("owners") or {}).get("text") or "",
+                "terms": (card.get("dict") or {}).get("terms") or [],
+                "history": (card.get("dict") or {}).get("history") or [],
                 "chains": [{"id": ch, "title": ch_title.get(ch, ch)} for ch in chs],
                 "themes": th_of.get(cid, []),
             },
@@ -155,7 +163,9 @@ def build(cos, chains, graph, weights, facts, deals, holds, earnings, cal, theme
                 "risks": [r.get("text") if isinstance(r, dict) else r for r in card.get("risks") or []][:6],
                 "plans": ((card.get("plans") or {}).get("items") or [])[:6],
                 "outlook": ol,
+                "futures": {k: (card.get("futures") or {}).get(k) for k in ("asof", "branch", "looked", "dropped", "items")} if card.get("futures") else None,
             },
+            "whatif": card.get("whatif") or [],
         }
 
     idx_names = {}

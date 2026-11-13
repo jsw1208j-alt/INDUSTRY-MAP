@@ -177,6 +177,24 @@ a.chip:hover { background: var(--line-2); }
 .more-n { font-size: 12.5px; color: var(--muted); align-self: center; }
 .rc small:has(.wm) { max-width: 230px; }
 .rc.mine .chip { box-shadow: 0 0 0 2px var(--accent); }
+.dict { padding: 14px 16px; display: grid; gap: 10px; font-size: 14.5px; line-height: 1.6; }
+.dict p { margin: 0; }
+.dd-def { font-weight: 600; font-size: 15.5px; }
+.dd-row { display: grid; grid-template-columns: 52px 1fr; gap: 8px; }
+.dd-k { font-size: 12.5px; color: var(--muted); font-weight: 600; padding-top: 2px; }
+.dd-n { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+.dd-terms summary { font-size: 13px; color: var(--accent); font-weight: 600; cursor: pointer; }
+.dd-terms p { margin-top: 6px; font-size: 13.5px; }
+.fut { padding: 14px 16px; display: grid; gap: 6px; }
+.fut.on { box-shadow: inset 0 0 0 2px var(--accent); }
+.fut-h { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 15.5px; }
+.fut-id { width: 22px; height: 22px; border-radius: 7px; background: var(--ink); color: var(--bg); display: inline-grid; place-items: center; font-size: 12px; font-weight: 700; }
+.fut-s { margin: 0; font-size: 14.5px; line-height: 1.6; }
+.fut-steps { margin: 2px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; border-left: 2px solid var(--line); padding-left: 10px; }
+.fut-steps li { font-size: 13.5px; } .fut-steps span { font-weight: 600; color: var(--muted); margin-right: 6px; }
+.fut-k { margin: 6px 0 0; font-size: 12.5px; color: var(--muted); font-weight: 600; }
+.fut-signs { margin: 0; padding-left: 18px; font-size: 13.5px; } .fut-b { margin: 0; font-size: 13.5px; }
+.fut-now { padding: 12px 16px; } .fut-now p { margin: 0; font-size: 14px; }
 .ask-a { padding: 14px 16px; display: grid; gap: 8px; font-size: 15px; line-height: 1.65; }
 .ask-a p { margin: 0; }
 .ask-h { font-size: 14px; color: var(--muted); font-weight: 600; margin: 6px 0 -4px; }
@@ -1140,8 +1158,8 @@ details.dx > .rw:first-of-type { border-top: 0; }
       '<div class="colinks">' + watchBtn(cid) + '<a href="map2.html#co-' + encodeURIComponent(cid) + '">지도에서 보기</a>' + (c.ent ? "" : '<a href="#whatif=' + encodeURIComponent(cid) + '">만약에</a><a href="#link=' + encodeURIComponent(cid) + '">다른 회사와 잇기</a>') +
       (kr && /^\d{6}$/.test(c.code || "") ? '<a href="https://finance.naver.com/item/main.naver?code=' + esc(c.code) + '" target="_blank" rel="noopener">네이버 증권</a>' : "") + "</div></header>";
     var tlRows = list.map(function (f) { return Object.assign({}, f, { _opt: { prefix: CH[f.chain] ? "[" + CH[f.chain].title + "] " : "" } }); });
-    h += buzzFlag(cid) + priceSection(cid) + '<section class="sec"><h2>최근 사실 · ' + list.length + "건</h2>" + (list.length ? '<div class="facts">' + monRows(tlRows.slice(0, 5)) + "</div>" +
-      (list.length > 5 ? '<details class="box"><summary class="bh">나머지 ' + (list.length - 5) + '건 더 보기<span>▾</span></summary><div class="facts">' + monRows(tlRows.slice(5)) + "</div></details>" : "") : '<div class="empty"><b>아직 이 기업이 나온 사실이 없습니다.</b></div>') + "</section>" + flowSection(cid);
+    h += dictSection(cid) + buzzFlag(cid) + priceSection(cid) + '<section class="sec"><h2>최근 사실 · ' + list.length + "건</h2>" + (list.length ? '<div class="facts">' + monRows(tlRows.slice(0, 5)) + "</div>" +
+      (list.length > 5 ? '<details class="box"><summary class="bh">나머지 ' + (list.length - 5) + '건 더 보기<span>▾</span></summary><div class="facts">' + monRows(tlRows.slice(5)) + "</div></details>" : "") : '<div class="empty"><b>아직 이 기업이 나온 사실이 없습니다.</b></div>') + "</section>" + futuresSection(cid) + flowSection(cid);
     var er = eaFor(function (r) { return r.id === cid; });
     if (er.length) h += '<section class="sec"><h2>실적 · ' + esc(EA.quarter || "") + '</h2><div class="box">' + er.map(function (r) { return seasonCard(r, true); }).join("") + "</div></section>";
     h += cardSection(cid) + peerSection(cid) + contractSection(cid) + dealsSection(cid);
@@ -2405,6 +2423,57 @@ details.dx > .rw:first-of-type { border-top: 0; }
   }
 
   // ── 22 기업 카드 합치기, 같은 단계 비교, 두 종목 나란히
+  // ── 기업 카드의 사전 · 세 갈래 미래 (config/cards/<id>.json 의 dict·futures, 예약 작업이 하루 열 곳씩 채운다)
+  function dictSection(cid) {
+    var c = cardOf(cid); if (!c || !c.dict) return "";
+    var d = c.dict, h = '<section class="sec"><h2>사전</h2><div class="box dict">';
+    if (d.define) h += '<p class="dd-def">' + esc(d.define) + "</p>";
+    if ((d.products || []).length) h += '<div class="dd-row"><span class="dd-k">하는 일</span><div>' + d.products.map(function (p) { return "<p><b>" + esc(p.name) + "</b> " + esc(p.what) + (p.share ? ' <span class="dd-n">' + esc(p.share) + "</span>" : "") + "</p>"; }).join("") + "</div></div>";
+    if (d.rivals && d.rivals.text) h += '<div class="dd-row"><span class="dd-k">경쟁</span><p>' + esc(d.rivals.text) + "</p></div>";
+    if (d.owners && d.owners.text) h += '<div class="dd-row"><span class="dd-k">주주</span><p>' + esc(d.owners.text) + "</p></div>";
+    if ((d.history || []).length) h += '<div class="dd-row"><span class="dd-k">발자취</span><div>' + d.history.map(function (x) { return "<p>" + esc(x) + "</p>"; }).join("") + "</div></div>";
+    if ((d.terms || []).length) h += '<details class="dd-terms"><summary>낱말 풀이 ' + d.terms.length + "개</summary>" + d.terms.map(function (t) { return "<p><b>" + esc(t.t) + "</b> " + esc(t.d) + "</p>"; }).join("") + "</details>";
+    return h + "</div></section>";
+  }
+  // 신호: 최근 90일 사실 가운데 이 회사가 나오고, 신호 낱말(kw 가운데 하나)이 들어 있는 것
+  function signHits(cid, kw) {
+    var nm = String(nameOf(cid) || "").toLowerCase();
+    var from = addDays(today(0), -90), low = (kw || []).map(function (k) { return String(k).toLowerCase(); }).filter(Boolean);
+    if (!low.length) return [];
+    return ALLF.filter(function (f) {
+      var t = String(f.text || "").toLowerCase();
+      if (f._repeat || fKey(f) < from || !((f.companies || []).indexOf(cid) >= 0 || (nm && t.indexOf(nm) >= 0))) return false;
+      return low.some(function (k) { return t.indexOf(k) >= 0; });
+    });
+  }
+  function futureHits(cid, it) {
+    var seen = {}, all = [];
+    (it.signs || []).forEach(function (s) { signHits(cid, s.kw).forEach(function (f) { if (!seen[f.id]) { seen[f.id] = 1; all.push(f); } }); });
+    return all.sort(function (a, b) { return fKey(b).localeCompare(fKey(a)); });
+  }
+  function futuresSection(cid) {
+    var c = cardOf(cid); if (!c || !c.futures || !(c.futures.items || []).length) return "";
+    var F = c.futures, items = F.items, hits = items.map(function (it) { return futureHits(cid, it); });
+    var best = -1;
+    hits.forEach(function (x, i) { if (x.length && (best < 0 || x.length > hits[best].length)) best = i; });
+    var h = '<section class="sec" id="futures"><h2>세 갈래 미래</h2><p class="sec-sub">이 회사 앞에 놓인 갈래를 ' + esc(String(F.looked || "")) + "개 살펴보고, 이 회사에만 해당하는 셋을 남겼습니다. 갈림길은 <b>" + esc(F.branch || "") + "</b></p>";
+    if (best >= 0) h += '<div class="box fut-now"><p>최근 90일 사실로 보면 <b>‘' + esc(items[best].name) + "’</b> 쪽 신호가 가장 많습니다 (" + hits[best].length + "건).</p></div>";
+    h += items.map(function (it, i) {
+      var hs = hits[i];
+      return '<div class="box fut' + (i === best ? " on" : "") + '"><div class="fut-h"><span class="fut-id">' + esc(String(it.id || "").toUpperCase()) + '</span><b>' + esc(it.name) + "</b>" + tone(it.dir) + (hs.length ? '<span class="tn kind">신호 ' + hs.length + "</span>" : "") + "</div>" +
+        '<p class="fut-s">' + esc(it.story) + "</p>" +
+        '<ol class="fut-steps">' + (it.steps || []).map(function (s) { return "<li><span>" + esc(s.when) + "</span>" + esc(s.what) + "</li>"; }).join("") + "</ol>" +
+        '<p class="fut-k">이게 보이면 이쪽</p><ul class="fut-signs">' + (it.signs || []).map(function (s) { var n = signHits(cid, s.kw).length; return "<li>" + esc(s.t) + (n ? ' <span class="tn new">' + n + "건</span>" : "") + "</li>"; }).join("") + "</ul>" +
+        '<p class="fut-k">이게 보이면 멀어짐</p><p class="fut-b">' + esc(it.breaks || "") + "</p>" +
+        ((it.watch || []).length ? '<p class="fut-k">볼 숫자</p><p class="fut-b">' + it.watch.map(esc).join(" · ") + "</p>" : "") +
+        (hs.length ? '<div class="facts">' + factRow(hs[0], { prefix: "최근 신호 · " }) + "</div>" : "") +
+        '<div class="colinks" style="margin:8px 0 0"><a href="#whatif=' + esc(cid) + "|f-" + esc(it.id) + '">이 미래가 오면 번지는 곳</a></div></div>';
+    }).join("");
+    if ((F.dropped || []).length) h += '<details class="box"><summary class="bh">살펴봤지만 버린 갈래 ' + F.dropped.length + "개<span>▾</span></summary><div class=\"ask-a\">" + F.dropped.map(function (d) { return "<p><b>" + esc(d.name) + "</b> — " + esc(d.why) + "</p>"; }).join("") + "</div></details>";
+    h += '<p class="rn">Claude가 회사 발표·공시·보도를 근거로 갈래를 나눠 본 것이고(' + esc(F.asof || "") + ' 기준), 어느 미래가 온다는 예측이 아닙니다. 신호 수는 최근 사실에 신호 낱말이 나온 횟수입니다. 투자 추천이 아닙니다.</p>';
+    return h + "</section>";
+  }
+
   function cardOf(cid) { return need("data/cards/" + cid + ".json"); }
   function cardSection(cid) {
     var c = cardOf(cid);
@@ -2828,11 +2897,17 @@ details.dx > .rw:first-of-type { border-top: 0; }
     { k: "invest", t: "증설·대규모 투자", d: "up", sup: "up", peer: "down", why: "장비·자재 주문이 늘고, 공급이 늘어 경쟁사에는 값 압박이 됩니다." }
   ];
   function renderWhatif(arg) {
-    var p = (arg || "").split("|"), co = coInfo(p[0]) && !isEntId(p[0]) ? p[0] : "", sc = WHATIF.filter(function (w) { return w.k === p[1]; })[0] || WHATIF[0];
+    var p = (arg || "").split("|"), co = coInfo(p[0]) && !isEntId(p[0]) ? p[0] : "";
+    var card = co ? cardOf(co) : null, own = [];
+    ((card && card.whatif) || []).forEach(function (w) { own.push({ k: "x-" + w.k, t: w.t, d: w.d, sup: w.sup, cust: w.cust, peer: w.peer, why: w.why }); });
+    ((card && card.futures && card.futures.items) || []).forEach(function (it) { var im = it.impact || {}; own.push({ k: "f-" + it.id, t: "미래 " + String(it.id).toUpperCase() + " · " + it.name, d: it.dir, sup: im.sup, cust: im.cust, peer: im.peer, why: it.story }); });
+    var allSc = own.concat(WHATIF), sc = allSc.filter(function (w) { return w.k === p[1]; })[0] || allSc[0];
     var h = crumbs("만약에") + '<header class="ch-head"><h1>만약에</h1><p class="sub">회사 하나에 일이 생겼다고 치면, 공급망 지도의 거래 관계로 어느 회사에 어느 쪽으로 번지는지 미리 봅니다. 실제 기사의 ‘번지는 곳’과 같은 계산입니다.</p></header>';
     h += pickBox("wi", co ? [co] : [], 1, function () { return "whatif"; }, "회사 이름 · 종목 코드 (예: SK하이닉스)");
     if (!co) return h + '<div class="empty"><b>회사를 하나 골라 주세요.</b><span>기업 화면의 ‘만약에’를 눌러도 됩니다.</span></div>';
-    h += '<nav class="seg" aria-label="상황 고르기" style="margin-top:12px">' + WHATIF.map(function (w) { return '<a href="#whatif=' + esc(co) + "|" + w.k + '"' + (w === sc ? ' aria-current="true"' : "") + ">" + esc(w.t) + "</a>"; }).join("") + "</nav>";
+    function segOf(list) { return '<nav class="seg" aria-label="상황 고르기" style="margin-top:8px">' + list.map(function (w) { return '<a href="#whatif=' + esc(co) + "|" + esc(w.k) + '"' + (w === sc ? ' aria-current="true"' : "") + ">" + esc(w.t) + "</a>"; }).join("") + "</nav>"; }
+    if (own.length) h += '<p class="rn" style="margin:14px 0 0">' + esc(nameOf(co)) + "에만 있는 상황</p>" + segOf(own) + '<p class="rn" style="margin:10px 0 0">어느 회사에나 있는 상황</p>';
+    h += segOf(WHATIF);
     var f = { chain: null, companies: [co], impact: [{ co: co, dir: sc.d, sup: sc.sup || "", cust: sc.cust || "", peer: sc.peer || "" }] };
     var s = G ? SPREAD.spread(G, f) : [], W = watch(), mine = {};
     W.forEach(function (w) { mine[w] = 1; });
@@ -2948,7 +3023,8 @@ details.dx > .rw:first-of-type { border-top: 0; }
     ["earn", /실적|매출|영업 ?이익|순이익|이익률|분기|돈.*(벌|잘)|흑자|적자 ?(야|냐|인가)/],
     ["price", /주가|얼마(야|냐|임|\?|$)|시세|올랐|떨어|빠졌|급등|급락|왜 ?(올|내|빠|떨)|52주|시총/],
     ["risk", /리스크|위험|약점|걱정|불안|문제점/],
-    ["plan", /계획|앞으로|전망|목표|어떻게 ?될/],
+    ["future", /미래|시나리오|앞날|갈래|어떻게 ?(될|되)/],
+    ["plan", /계획|앞으로|전망|목표/],
     ["cal", /일정|언제|발표일|예정/],
     ["deal", /공시|수주|계약/],
     ["theme", /테마|관련주/],
@@ -3030,11 +3106,14 @@ details.dx > .rw:first-of-type { border-top: 0; }
     function intro(full) {
       if (wait) { out.say.push(nm + " 기업 정보를 불러오는 중입니다…"); return; }
       var r = GR && GR.names[co] && GR.names[co][3];
+      if (who.define) out.say.push(jo(nm, "은", "는") + " " + who.define.replace(/\.$/, "") + "입니다.");
       if (who.summary) { out.say.push(who.summary); src.push("기업 카드"); }
+      if (full && (who.products || []).length) out.body += '<h3 class="ask-h">하는 일</h3><div class="box ask-a">' + who.products.map(function (p) { return "<p><b>" + esc(p.name) + "</b> " + esc(p.what) + (p.share ? " (" + esc(p.share) + ")" : "") + "</p>"; }).join("") + "</div>";
+      if (full && who.rivals) out.say.push("경쟁: " + who.rivals);
       else if (r) out.say.push(jo(nm, "은", "는") + " 공급망 지도에서 ‘" + r + "’로 정리돼 있습니다.");
       var meta = [who.market, who.info].filter(Boolean).join(" · ");
       if (meta) out.say.push(meta + ".");
-      if (full && who.business && who.business.length) out.body += '<h3 class="ask-h">사업 구조</h3><div class="box ask-a">' + who.business.map(function (b) { return "<p>· " + esc(b) + "</p>"; }).join("") + "</div>";
+      if (full && !(who.products || []).length && who.business && who.business.length) out.body += '<h3 class="ask-h">사업 구조</h3><div class="box ask-a">' + who.business.map(function (b) { return "<p>· " + esc(b) + "</p>"; }).join("") + "</div>";
       var chs = (who.chains || []).map(function (c) { return c.title; });
       if (full && chs.length) out.say.push("들어 있는 산업 지도: " + chs.slice(0, 5).join(", ") + ".");
       if (full) {
@@ -3106,6 +3185,23 @@ details.dx > .rw:first-of-type { border-top: 0; }
       var ol = view.outlook, chm = ol && ol.chain;
       if (chm && CH[chm]) { out.say.push(CH[chm].title + " 2027 전망" + (ol.tone ? "(" + ol.tone + ")" : "") + ": " + ol.line); src.push("산업 전망"); out.more.push(["#" + chm + "-outlook", CH[chm].title + " 전망"]); }
       if (!pl.length && !chm && !wait) out.say.push(nm + "의 계획·전망 정리는 아직 앱에 없습니다.");
+    } else if (what === "future") {
+      var FU = view.futures;
+      if (wait) out.say.push("자료를 불러오는 중입니다…");
+      else if (FU && (FU.items || []).length) {
+        out.say.push(nm + " 앞에 놓인 갈래 " + (FU.looked || "") + "개 가운데 이 회사에만 해당하는 셋입니다. 갈림길은 " + FU.branch + ".");
+        var bh = -1, hc = FU.items.map(function (it) { return futureHits(co, it).length; });
+        hc.forEach(function (n, i) { if (n && (bh < 0 || n > hc[bh])) bh = i; });
+        FU.items.forEach(function (it, i) { out.say.push(String(it.id).toUpperCase() + ". " + it.name + " (" + (DIRT[it.dir] || "") + (hc[i] ? " · 최근 신호 " + hc[i] + "건" : "") + "): " + it.story); });
+        if (bh >= 0) out.say.push("최근 90일 사실로는 ‘" + FU.items[bh].name + "’ 쪽 신호가 가장 많습니다.");
+        src.push("기업 카드 세 갈래 미래(" + (FU.asof || "") + ")");
+        out.more.push(["#co-" + co, "세 갈래 미래 자세히"]);
+        FU.items.forEach(function (it) { out.more.push(["#whatif=" + co + "|f-" + it.id, String(it.id).toUpperCase() + "가 오면 번지는 곳"]); });
+      } else {
+        out.say.push(nm + "의 세 갈래 미래는 아직 정리 전입니다. 기업 카드가 채워지면 답할 수 있습니다.");
+        var ol2 = view.outlook;
+        if (ol2 && ol2.line) { out.say.push("대신 " + ol2.title + " 2027 전망: " + ol2.line); src.push("산업 전망"); }
+      }
     } else if (what === "cal") {
       var ce = calItems().filter(function (ev) { return ev.cos.indexOf(co) >= 0 || (ev.due && ev.due.indexOf(co) >= 0); });
       if (ce.length) { out.say.push(nm + "의 다가오는 일정 " + ce.length + "건이 있습니다."); out.body += '<div class="box">' + ce.slice(0, 4).map(function (ev) { return evBox(ev, true); }).join("") + "</div>"; src.push("일정"); }
@@ -3150,8 +3246,10 @@ details.dx > .rw:first-of-type { border-top: 0; }
       return out;
     }
     var co = cos[0];
-    if (co && ev && (iff || (!what && !kq))) {                                    // 회사 + 가정한 일 → 만약에
-      var sc = WHATIF.filter(function (w) { return w.k === ev.k; })[0];
+    var KC = co && iff ? need("data/kb/co/" + co + ".json") : null;
+    var cw = ((KC && KC.whatif) || []).filter(function (w) { return String(w.t).split(/[\s·]/).filter(function (t) { return t.length >= 2; }).some(function (t) { return q.indexOf(t) >= 0; }); })[0];
+    if (co && (cw || (ev && (iff || (!what && !kq))))) {                       // 회사 + 가정한 일 → 만약에 (그 회사만의 상황이 맞으면 그것으로)
+      var sc = cw || WHATIF.filter(function (w) { return w.k === ev.k; })[0];
       var s = G ? SPREAD.spread(G, { chain: null, companies: [co], impact: [{ co: co, dir: sc.d, sup: sc.sup || "", cust: sc.cust || "", peer: sc.peer || "" }] }) : [];
       var l1 = s.filter(function (x) { return x.lv === 1 && !isEntId(x.id); });
       out.say.push(nameOf(co) + "에 ‘" + sc.t + "’ 같은 일이 생기면 지도에서 바로 이어진 " + l1.length + "곳에 번질 수 있습니다.");
@@ -3163,11 +3261,11 @@ details.dx > .rw:first-of-type { border-top: 0; }
       var my = s.filter(function (x) { return x.lv > 0 && mine[x.id]; });
       if (my.length) out.say.push("내 종목 중에는 " + my.map(function (x) { return nameOf(x.id) + "(" + (DIRT[x.dir] || "") + (x.dir && x.dir !== "mixed" ? " 가능" : "") + ")"; }).join(", ") + "에 닿습니다.");
       out.say.push("가정: " + sc.why);
-      var past = askCoFacts(co).filter(function (f) { return ev.rx.test(f.text || ""); });
+      var past = ev ? askCoFacts(co).filter(function (f) { return ev.rx.test(f.text || ""); }) : [];
       if (past.length) out.body += '<h3 class="ask-h">' + esc(nameOf(co)) + "에 실제로 있었던 비슷한 일</h3>" + askFactList(past, 3);
       out.src.push("공급망 지도");
       out.co = co;
-      out.more.push(["#whatif=" + co + "|" + sc.k, "번지는 곳 전부 보기"]);
+      out.more.push(["#whatif=" + co + "|" + (cw ? "x-" + cw.k : sc.k), "번지는 곳 전부 보기"]);
       return out;
     }
     if (co) { askCompany(co, what, q, out, kq); return out; }

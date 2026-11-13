@@ -464,15 +464,34 @@ footer h2 { font-size: 14px; color: var(--ink); }
 footer p { max-width: 70ch; }
 footer ul { display: grid; gap: 4px; }
 footer li { overflow-wrap: anywhere; }
+
+/* 한다리(v2.html)와 같은 생김새: 같은 색·같은 글꼴, 한글에 고정폭 글꼴을 쓰지 않는다(글자가 옆으로 벌어져 보임) */
+:root { --bg: #F3F5F4; --surface-2: #ECEFED; --ink: #16201C; --muted: #67736D; --line: #E6EAE7; --font-mono: var(--font-body); }
+body { font-variant-numeric: tabular-nums; }
+.eyebrow { font-family: var(--font-body); letter-spacing: 0; text-transform: none; font-size: 13px; font-weight: 600; }
+.row-h, .group h3, .sheet-body h3 { letter-spacing: 0; font-weight: 600; }
+.bar { border-bottom: 0; box-shadow: 0 1px 0 var(--line); }
+.bar .wrap { min-height: 56px; gap: 6px; flex-wrap: nowrap; }
+.hback { flex: none; display: inline-grid; place-items: center; width: 40px; height: 40px; margin-left: -10px; border-radius: 12px; color: var(--ink); text-decoration: none; }
+.hback:hover { background: var(--surface-2); }
+.hback svg { width: 24px; height: 24px; }
+.hmark { flex: 1; min-width: 0; display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 16px; letter-spacing: -0.02em; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.hmark i { flex: none; width: 22px; height: 22px; border-radius: 7px; background: #0A6A56; display: grid; place-items: center; }
+.hmark i svg { width: 14px; height: 14px; }
+.navbtn { border: 0; box-shadow: inset 0 0 0 1px #D2D9D5; height: 34px; padding: 0 11px; font-weight: 600; }
+.navbtn:hover { box-shadow: inset 0 0 0 1px var(--accent); }
+@media (max-width: 430px) { .navbtn { padding: 0 10px; font-size: 13px; } }
+@media (max-width: 340px) { .hmark { font-size: 15px; } .navbtn { padding: 0 8px; } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0D1311; --line: #2B3631; } .navbtn { box-shadow: inset 0 0 0 1px #2B3631; } }
 </style>
 
 <nav class="bar" aria-label="주 메뉴">
   <div class="wrap">
-    <nav class="apptabs" aria-label="화면 전환"><a href="v2.html">오늘</a><a href="v2.html#my">내 종목</a><a href="#overview" aria-current="page">지도</a></nav>
+    <a class="hback" href="v2.html" aria-label="한다리로 돌아가기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><a class="hmark" href="#overview"><i><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M4 9.4C4 4.6 10 4.6 10 9.4" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/><circle cx="4" cy="9.4" r="1.8" fill="#fff"/><circle cx="10" cy="9.4" r="1.8" fill="#FFD43B"/></svg></i>지도</a>
     <button class="navbtn" type="button" data-open="toc" aria-haspopup="dialog">
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2.5 4h11M2.5 8h11M2.5 12h11"/></svg>지도 목록
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2.5 4h11M2.5 8h11M2.5 12h11"/></svg>목록
     </button>
-    <a class="navbtn" href="#index" id="nav-index">종목 색인</a>
+    <a class="navbtn" href="#index" id="nav-index">색인</a>
     <button class="navbtn" type="button" data-open="search" aria-haspopup="dialog" aria-label="종목 검색">
       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg>검색
     </button>

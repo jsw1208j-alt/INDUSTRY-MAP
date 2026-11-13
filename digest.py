@@ -28,6 +28,10 @@
 
 data/digest.json 은 구글 뉴스 재료로 만든 것이라 개인판 전용이다. 출시판 빌드에 들어가면 안 된다.
 
+싣고 나면 (--publish)
+  - 같은 id 의 사실이 다른 호재·악재 표시로 다시 실리면 data/corrections.json 에 남는다 (tools/fixes.py)
+  - 재료(기사 제목)와 실린 사실·표시를 data/train/YYYY-MM.jsonl 에 한 줄씩 쌓는다 (근거 구절은 넣지 않는다)
+
   python digest.py prep  [--hours 2] [--per-chain 8] [--chains ai-chip,hbm]
   python digest.py check [--draft work/digest_draft.json] [--publish]
   python digest.py check --store month [--draft work/month_draft.json] [--publish]
@@ -50,6 +54,7 @@ DRAFT = os.path.join(WORK, "digest_draft.json")
 OUT = os.path.join(ROOT, "data", "digest.json")
 MONTH_DRAFT = os.path.join(WORK, "month_draft.json")
 MONTH_OUT = os.path.join(ROOT, "data", "digest_month.json")
+TRAIN_DIR = os.path.join(ROOT, "data", "train")
 MONTH_KEEP_DAYS = 120
 MONTH_MAX_PER_CHAIN = 40
 
@@ -345,6 +350,60 @@ def publish_month(ok, prev=None, now=None):
     }
 
 
+# ── 학습 기록: 재료(기사 제목) → 실린 사실·표시 한 줄씩. data/train/YYYY-MM.jsonl 에 쌓는다.
+# 나중에 표시 정확도를 재고(정정 기록·공시와 맞춰 보기), 요약 규칙을 고칠 때 쓴다. 근거 구절(evidence)은 넣지 않는다.
+def train_rows(draft, ok, news, store, now=None):
+    now = now or dt.datetime.now(dt.timezone.utc)
+    clusters = {c["id"]: c for items in (news or {}).get("chains", {}).values() for c in items}
+    want = {f["id"]: f for f in ok}
+    rows = []
+    for chain, facts in (draft.get("chains") or {}).items():
+        for d in facts:
+            fid = fact_id(chain, (d.get("text") or "").strip())
+            f = want.pop(fid, None)
+            if not f:
+                continue
+            inp = []
+            for cid in d.get("cluster_ids") or []:
+                c = clusters.get(cid)
+                if not c:
+                    continue
+                for a in (c.get("articles") or [{"title": c.get("title"), "source": c.get("source"), "tier": c.get("tier")}])[:4]:
+                    inp.append({"title": a.get("title"), "source": a.get("source"), "tier": a.get("tier")})
+            out = {k: f[k] for k in ("text", "date", "companies", "tone", "impact", "why", "status", "outlets") if f.get(k) not in (None, "", [])}
+            out["sources"] = [x["name"] for x in f.get("sources") or []]
+            rows.append({"at": iso(now), "store": store, "id": fid, "chain": chain, "input": inp, "fact": out})
+    return rows
+
+
+def train_log(rows, now=None, folder=TRAIN_DIR):
+    if not rows:
+        return 0
+    now = now or dt.datetime.now(dt.timezone.utc)
+    path = os.path.join(folder, now.astimezone(dt.timezone(dt.timedelta(hours=9))).strftime("%Y-%m") + ".jsonl")
+    os.makedirs(folder, exist_ok=True)
+    seen = set()
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as fh:
+            for line in fh:
+                try:
+                    seen.add(json.loads(line)["id"])
+                except (ValueError, KeyError):
+                    pass
+    new = [r for r in rows if r["id"] not in seen]
+    with open(path, "a", encoding="utf-8") as fh:
+        for r in new:
+            fh.write(json.dumps(r, ensure_ascii=False, separators=(",", ":")) + "\n")
+    return len(new)
+
+
+def note_changes(prev, new, store):
+    """같은 사실을 다른 호재·악재 표시로 다시 실으면 정정 기록(data/corrections.json)에 남긴다."""
+    sys.path.insert(0, os.path.join(ROOT, "tools"))
+    import fixes  # noqa: E402  (tools/fixes.py 가 digest 를 읽으므로 여기서 부른다)
+    return fixes.append(fixes.mark_changes(prev, new, "다시 실으면서 표시를 바꿈", "digest " + store))
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -374,8 +433,12 @@ def main(argv=None):
     print(f"통과 {len(ok)}개, 탈락 {len({e.split(' ')[0] for e in errors})}개")
     if a.publish and monthly:
         prev = load(MONTH_OUT) if os.path.exists(MONTH_OUT) else None
-        save(MONTH_OUT, publish_month(ok, prev))
+        new = publish_month(ok, prev)
+        save(MONTH_OUT, new)
         print(f"저장 → {os.path.relpath(MONTH_OUT, ROOT)}")
+        n = note_changes(prev, new, "month")
+        t = train_log(train_rows(draft, ok, load(NEWS) if os.path.exists(NEWS) else {}, "month"))
+        print(f"정정 기록 {n}건 · 학습 기록 {t}줄")
         return 0
     if a.publish:
         window = draft.get("window") or {}
@@ -383,8 +446,12 @@ def main(argv=None):
             print("✗ 초안에 window(from/to) 가 없음")
             return 2
         prev = load(OUT) if os.path.exists(OUT) else None
-        save(OUT, publish(ok, window, prev))
+        new = publish(ok, window, prev)
+        save(OUT, new)
         print(f"저장 → {os.path.relpath(OUT, ROOT)}")
+        n = note_changes(prev, new, "recent")
+        t = train_log(train_rows(draft, ok, load(NEWS), "recent"))
+        print(f"정정 기록 {n}건 · 학습 기록 {t}줄")
     return 0
 
 

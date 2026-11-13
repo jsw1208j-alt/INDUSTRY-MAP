@@ -739,6 +739,152 @@ details.dx > .rw:first-of-type { border-top: 0; }
     if (!c.n) return "";
     return '<section class="sec">' + secHead("공시보다 먼저 짚은 기록", "#lead", "기록 보기") + '<div class="box"><div class="rw"><p class="rs">수주 공시 ' + c.n + "건을 판정해 상대방까지 짚은 것 <b>" + c.same + "건</b>, 공급망으로 짚은 것 <b>" + c.chain + "건</b>, 호재로 나왔던 곳 <b>" + c.direct + "건</b></p></div></div></section>";
   }
+  // ── 내 종목 겹침 지도: 담은 종목끼리 얼마나 같이 움직이나
+  //    ① 주가로 본 겹침: 최근 1년 주간 수익률 상관 (한국·미국은 장 시간이 달라 일간 대신 주간)
+  //    ② 공급망으로 본 겹침: 직접 거래, 경쟁, 같은 고객·공급사, 같은 산업 (지도 + 공시 계약 비중)
+  //    ③ 같은 사실에 함께 걸린 횟수: 최근 30일 사실이 같은 방향으로 둘 다에 번진 횟수
+  //    사실상 몇 종목만큼 나눠 담았나 = n ÷ (1 + (n−1) × 평균 상관)
+  var OV_COL = ["#0A6A56", "#D2382B", "#1F5FC6", "#8A6A14", "#7A3FB0", "#C2410C"];
+  function ovIds(arg) {
+    var ids = arg ? String(arg).split(",") : watch(), seen = {};
+    return ids.filter(function (id) { if (seen[id] || !coInfo(id) || isEntId(id)) return false; seen[id] = 1; return true; }).slice(0, 16);
+  }
+  function ovWeekly(s) {                                   // 주 → 그 주 마지막 종가
+    var out = {};
+    if (!s || !s.d || !s.c) return out;
+    for (var i = Math.max(0, s.d.length - 260); i < s.d.length; i++) {
+      var t = Date.parse(s.d[i] + "T00:00:00Z"); if (isNaN(t) || !(s.c[i] > 0)) continue;
+      var dow = (new Date(t).getUTCDay() + 6) % 7;
+      out[new Date(t - dow * 864e5).toISOString().slice(0, 10)] = s.c[i];
+    }
+    return out;
+  }
+  function ovRets(s) {
+    var w = ovWeekly(s), ks = Object.keys(w).sort(), r = {};
+    for (var i = 1; i < ks.length; i++) r[ks[i]] = Math.log(w[ks[i]] / w[ks[i - 1]]);
+    return r;
+  }
+  function ovCorr(a, b) {
+    var xs = [], ys = [];
+    Object.keys(a).forEach(function (k) { if (Object.prototype.hasOwnProperty.call(b, k)) { xs.push(a[k]); ys.push(b[k]); } });
+    var n = xs.length; if (n < 20) return null;
+    var mx = 0, my = 0, i; for (i = 0; i < n; i++) { mx += xs[i]; my += ys[i]; } mx /= n; my /= n;
+    var sxy = 0, sxx = 0, syy = 0;
+    for (i = 0; i < n; i++) { var dx = xs[i] - mx, dy = ys[i] - my; sxy += dx * dy; sxx += dx * dx; syy += dy * dy; }
+    return sxx > 0 && syy > 0 ? { r: sxy / Math.sqrt(sxx * syy), n: n } : null;
+  }
+  function ovTrade(list, idx) { var o = {}; (list || []).forEach(function (e) { if (relType(e[2]) === "trade") o[e[idx]] = e[2] || ""; }); return o; }
+  function ovChains(id) { var o = {}; (OUTS[id] || []).concat(INS[id] || []).forEach(function (e) { (e[3] || []).forEach(function (c) { if (CH[c]) o[c] = (o[c] || 0) + 1; }); }); return o; }
+  function ovNames(ids, n) { return ids.slice(0, n).map(nameOf).join("·") + (ids.length > n ? " 외 " + (ids.length - n) : ""); }
+  function ovLinks(a, b) {
+    var out = [], ca = ovTrade(OUTS[a], 1), cb = ovTrade(OUTS[b], 1), sa = ovTrade(INS[a], 0), sb = ovTrade(INS[b], 0);
+    if (Object.prototype.hasOwnProperty.call(ca, b)) out.push({ k: "trade", t: nameOf(a) + " → " + nameOf(b) + (ca[b] ? " · " + ca[b] : ""), p: wPair(a, b) });
+    if (Object.prototype.hasOwnProperty.call(cb, a)) out.push({ k: "trade", t: nameOf(b) + " → " + nameOf(a) + (cb[a] ? " · " + cb[a] : ""), p: wPair(b, a) });
+    if (G && SPREAD.rivals(G, a, null).some(function (x) { return x.id === b; })) out.push({ k: "peer", t: "경쟁" });
+    var sc = Object.keys(ca).filter(function (k) { return k !== a && k !== b && Object.prototype.hasOwnProperty.call(cb, k) && coInfo(k); });
+    if (sc.length) out.push({ k: "cust", t: "같은 고객 " + ovNames(sc, 2) });
+    var ss = Object.keys(sa).filter(function (k) { return k !== a && k !== b && Object.prototype.hasOwnProperty.call(sb, k) && coInfo(k); });
+    if (ss.length) out.push({ k: "sup", t: "같은 공급사 " + ovNames(ss, 2) });
+    var cha = ovChains(a), chb = ovChains(b), ch = Object.keys(cha).filter(function (c) { return chb[c]; });
+    if (ch.length) out.push({ k: "chain", t: "같은 산업 " + ch.slice(0, 2).map(function (c) { return CH[c].title; }).join("·") });
+    return out;
+  }
+  function ovData(ids) {
+    var R = {}, loading = 0;
+    ids.forEach(function (id) {
+      if (!pxOf(id)) { R[id] = null; return; }
+      var s = need("data/prices/c/" + id + ".json");
+      if (s === undefined) { loading++; R[id] = null; } else R[id] = s ? ovRets(s) : null;
+    });
+    var set = {}; ids.forEach(function (id) { set[id] = 1; });
+    var co = {}, coF = {}, from = today(-30);
+    ALLF.forEach(function (f) {
+      if (f._repeat || fKey(f) < from) return;
+      var hit = {};
+      sp(f).forEach(function (r) { if (r.lv <= 1 && set[r.id] && (r.dir === "up" || r.dir === "down")) hit[r.id] = r.dir; });
+      var hs = Object.keys(hit);
+      for (var i = 0; i < hs.length; i++) for (var j = i + 1; j < hs.length; j++) if (hit[hs[i]] === hit[hs[j]]) {
+        var k = [hs[i], hs[j]].sort().join("|"); co[k] = (co[k] || 0) + 1; if (!coF[k]) coF[k] = f;
+      }
+    });
+    var pairs = [];
+    for (var i = 0; i < ids.length; i++) for (var j = i + 1; j < ids.length; j++) {
+      var a = ids[i], b = ids[j], c = R[a] && R[b] ? ovCorr(R[a], R[b]) : null, k = [a, b].sort().join("|");
+      pairs.push({ a: a, b: b, r: c ? c.r : null, n: c ? c.n : 0, links: ovLinks(a, b), co: co[k] || 0, coF: coF[k] || null });
+    }
+    // 한 묶음: 많이 같이 움직였거나(0.6 이상), 직접 거래·경쟁 사이면서 어느 정도 같이 움직인(0.4 이상, 주가 없으면 관계만으로) 짝
+    var up = {}; ids.forEach(function (id) { up[id] = id; });
+    function root(x) { while (up[x] !== x) x = up[x] = up[up[x]]; return x; }
+    pairs.forEach(function (p) {
+      var tie = p.links.some(function (l) { return l.k === "trade" || l.k === "peer"; });
+      if ((p.r != null && p.r >= 0.6) || (tie && (p.r == null || p.r >= 0.4))) up[root(p.a)] = root(p.b);
+    });
+    var gm = {}; ids.forEach(function (id) { (gm[root(id)] = gm[root(id)] || []).push(id); });
+    var groups = Object.keys(gm).map(function (k) { return gm[k]; }).filter(function (g) { return g.length > 1; }).sort(function (x, y) { return y.length - x.length; });
+    var gOf = {}; groups.forEach(function (g, i) { g.forEach(function (id) { gOf[id] = i; }); });
+    var rs = pairs.filter(function (p) { return p.r != null; }).map(function (p) { return p.r; });
+    var avg = rs.length ? rs.reduce(function (x, y) { return x + y; }, 0) / rs.length : null, n = ids.length;
+    var eff = avg != null ? n / (1 + (n - 1) * Math.max(0, avg)) : null;
+    var lone = ids.filter(function (id) { return !pairs.some(function (p) { return (p.a === id || p.b === id) && ((p.r != null && p.r >= 0.3) || p.links.some(function (l) { return l.k === "trade" || l.k === "peer"; })); }); });
+    var chn = {}; ids.forEach(function (id) { var c = ovChains(id), best = Object.keys(c).sort(function (x, y) { return c[y] - c[x]; })[0]; if (best) (chn[best] = chn[best] || []).push(id); });
+    return { ids: ids, pairs: pairs, groups: groups, gOf: gOf, avg: avg, eff: eff, lone: lone, loading: loading, noPx: ids.filter(function (id) { return !pxOf(id); }), chains: chn };
+  }
+  function ovSvg(d) {
+    var n = d.ids.length, W = 340, H = 300, cx = W / 2, cy = H / 2 + 4, rad = n <= 2 ? 80 : 112, pos = {};
+    d.ids.forEach(function (id, i) { var t = -Math.PI / 2 + 2 * Math.PI * i / n; pos[id] = [cx + rad * Math.cos(t), cy + rad * Math.sin(t)]; });
+    var e = d.pairs.map(function (p) {
+      var A = pos[p.a], B = pos[p.b], tie = p.links.some(function (l) { return l.k === "trade" || l.k === "peer"; });
+      if (p.r != null && p.r >= 0.3) return '<line x1="' + A[0].toFixed(1) + '" y1="' + A[1].toFixed(1) + '" x2="' + B[0].toFixed(1) + '" y2="' + B[1].toFixed(1) + '" stroke="var(--accent)" stroke-opacity="' + (0.25 + 0.75 * Math.min(1, (p.r - 0.3) / 0.5)).toFixed(2) + '" stroke-width="' + (1.5 + 9 * Math.min(1, (p.r - 0.3) / 0.6)).toFixed(1) + '" stroke-linecap="round"/>';
+      if (tie) return '<line x1="' + A[0].toFixed(1) + '" y1="' + A[1].toFixed(1) + '" x2="' + B[0].toFixed(1) + '" y2="' + B[1].toFixed(1) + '" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 4"/>';
+      return "";
+    }).join("");
+    var v = d.ids.map(function (id) {
+      var P = pos[id], g = d.gOf[id], col = g != null ? OV_COL[g % OV_COL.length] : "var(--muted)", below = P[1] >= cy - 4;
+      return '<a href="#co-' + encodeURIComponent(id) + '"><circle cx="' + P[0].toFixed(1) + '" cy="' + P[1].toFixed(1) + '" r="9" fill="' + col + '" stroke="var(--surface)" stroke-width="3"/>' +
+        '<text x="' + P[0].toFixed(1) + '" y="' + (P[1] + (below ? 24 : -15)).toFixed(1) + '" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">' + esc(short(nameOf(id), 8)) + "</text></a>";
+    }).join("");
+    return '<svg viewBox="0 0 ' + W + " " + H + '" width="100%" role="img" aria-label="내 종목 겹침 지도: 굵은 선일수록 주가가 많이 같이 움직임, 점선은 거래·경쟁 관계">' + e + v + "</svg>";
+  }
+  function ovPairLine(p) {
+    var rr = p.r == null ? '<span class="tn kind">주가 비교 불가</span>' : '<span class="tn ' + (p.r >= 0.6 ? "acc" : "kind") + '">같이 움직임 ' + p.r.toFixed(2) + "</span>";
+    var tags = p.links.map(function (l) { return '<span class="due">' + esc(l.t) + "</span>" + (l.p && l.p.n ? wMark(l.p) : ""); }).join(" · ");
+    return '<div class="rw"><div class="rt">' + chip(p.a) + chip(p.b) + rr + (p.co ? '<span class="tn kind">같은 사실 ' + p.co + "번</span>" : "") + "</div>" +
+      (tags ? '<p class="rs">' + tags + "</p>" : "") +
+      (p.coF ? '<a class="rs" href="#f-' + esc(p.coF.id) + '">최근 함께 걸린 사실 · ' + esc(short(p.coF.text, 60)) + "</a>" : "") + "</div>";
+  }
+  function overlapCard() {
+    var ids = ovIds();
+    if (ids.length < 2) return "";
+    var d = ovData(ids);
+    var t = d.eff != null ? "관심종목 " + ids.length + "개 · 사실상 " + d.eff.toFixed(1) + "개만큼 나눠 담은 셈" : "관심종목 " + ids.length + "개 · 주가를 불러오는 중";
+    return '<section class="sec">' + secHead("내 종목 겹침 지도", "#overlap", "자세히") + '<a class="box" href="#overlap" style="display:block;text-decoration:none;color:inherit"><div class="rw"><p class="rs"><b>' + esc(t) + "</b></p>" +
+      (d.groups.length ? '<p class="rs">한 묶음으로 움직이는 종목: ' + d.groups.map(function (g) { return esc(ovNames(g, 4)); }).join(" / ") + "</p>" : "") + "</div></a></section>";
+  }
+  function renderOverlap(arg) {
+    var ids = ovIds(arg);
+    var h = '<header class="ch-head"><h1>내 종목 겹침 지도</h1><p class="sub">담은 종목끼리 얼마나 같이 움직이는지 봅니다. 비슷한 종목을 여럿 담으면 한쪽에 악재가 올 때 같이 떨어집니다.</p></header>';
+    if (ids.length < 2) return h + '<div class="empty"><b>관심종목을 두 개 이상 담아 주세요.</b><span><a href="#my">내 종목</a>에서 담을 수 있습니다.</span></div>';
+    var d = ovData(ids);
+    h += '<section class="sec"><div class="box"><div class="rw"><div class="rt"><b>' + ids.length + "개 종목</b>" +
+      (d.eff != null ? '<span class="tn ' + (d.eff < ids.length / 2 ? "down" : "acc") + '">사실상 ' + d.eff.toFixed(1) + "개만큼 분산</span>" + '<span class="due">평균 상관 ' + d.avg.toFixed(2) + "</span>" : '<span class="due">주가를 불러오는 중…</span>') + "</div>" +
+      '<p class="rs">서로 전혀 안 닮은 종목이면 개수만큼, 똑같이 움직이는 종목이면 1개만큼으로 셉니다 (최근 1년 주간 수익률 기준).</p></div>' +
+      '<div style="padding:4px 10px 6px">' + ovSvg(d) + '</div><p class="rs" style="padding:0 14px 12px">굵은 초록 선 = 주가가 많이 같이 움직임 · 점선 = 거래·경쟁 관계 · 같은 색 점 = 한 묶음</p></div></section>';
+    if (d.groups.length) h += '<section class="sec"><h2>한 묶음으로 움직이는 종목</h2><div class="box">' + d.groups.map(function (g, i) {
+      return '<div class="rw"><div class="rt"><span class="tn" style="color:#fff;background:' + OV_COL[i % OV_COL.length] + '">묶음 ' + (i + 1) + "</span>" + g.map(function (id) { return chip(id); }).join("") + "</div>" +
+        '<p class="rs">이 종목들은 같은 악재에 함께 흔들리기 쉽습니다. 사실상 한 종목처럼 보고 비중을 생각해 보세요.</p></div>';
+    }).join("") + "</div></section>";
+    var ps = d.pairs.slice().sort(function (x, y) { return (y.r == null ? -9 : y.r) - (x.r == null ? -9 : x.r) || y.links.length - x.links.length; });
+    h += '<section class="sec"><h2>짝별로 보기</h2><div class="box">' + ps.slice(0, 30).map(ovPairLine).join("") + "</div></section>";
+    if (d.lone.length) h += '<section class="sec"><h2>따로 움직이는 종목</h2><div class="box"><div class="rw"><div class="rt">' + d.lone.map(function (id) { return chip(id); }).join("") + '</div><p class="rs">다른 내 종목과 주가 상관이 낮고 거래·경쟁 관계도 없는 종목입니다.</p></div></div></section>';
+    var cs = Object.keys(d.chains).sort(function (x, y) { return d.chains[y].length - d.chains[x].length; });
+    if (cs.length) h += '<section class="sec"><h2>산업별로 보면</h2><div class="box">' + cs.map(function (c) {
+      return '<div class="rw"><div class="rt"><a class="pill" href="#' + esc(c) + '">' + esc(CH[c].title) + '</a><span class="due">' + d.chains[c].length + "개 · " + esc(ovNames(d.chains[c], 4)) + "</span></div></div>";
+    }).join("") + "</div></section>";
+    var note = "주가 상관은 최근 1년 주간 수익률로 계산했고(한국·미국은 장이 열리는 시간이 달라 주 단위로 맞춤), 과거에 같이 움직였다는 뜻이지 앞으로도 그렇다는 보장은 아닙니다. 공급망 관계는 지도와 최근 1년 공급계약 공시, 함께 걸린 사실은 최근 30일 사실이 같은 방향으로 둘 다에 번진 횟수입니다.";
+    if (d.noPx.length) note += " 주가가 없어 비교하지 못한 종목: " + esc(ovNames(d.noPx, 5)) + ".";
+    return h + noteP(note + " 투자 추천이 아닙니다.");
+  }
+
   // ── 고친 기록 (data/corrections.json · tools/fixes.py). 지우지 않고 모두 보여 준다.
   var FIX_ACT = { retract: "내림", edit: "고침", marks: "표시 고침" };
   function marksTxt(m) {
@@ -1156,7 +1302,7 @@ details.dx > .rw:first-of-type { border-top: 0; }
     }
     h += "</div></div></section>";
     if (!W.length) return h + '<div class="empty"><b>관심종목을 담으면 여기에 내 피드가 생깁니다.</b><span>관심종목은 이 기기(브라우저)에만 저장됩니다.</span></div>';
-    h += alertCard();
+    h += alertCard() + overlapCard();
     var me = calItems().filter(function (ev) { return ev.mine; });
     if (me.length) h += '<section class="sec">' + secHead("내 종목 일정", me.length > 3 ? "#cal" : "", "전체 일정") + '<div class="box">' + me.slice(0, 3).map(function (ev) { return evBox(ev, false); }).join("") + "</div></section>";
     var n = { direct: 0, radar: 0, near: 0 };
@@ -2664,6 +2810,7 @@ details.dx > .rw:first-of-type { border-top: 0; }
     if (x.indexOf("vs=") === 0) return [renderVs(x.slice(3)), "나란히 보기", null];
     if (x === "hidden") return [renderHidden(), "숨은 수혜·피해주", null];
     if (x === "am") return [renderAm(), "아침 브리핑", "home"];
+    if (x === "overlap" || x.indexOf("overlap=") === 0) return [renderOverlap(x.slice(8)), "내 종목 겹침 지도", "my"];
     if (x === "fixes" || x.indexOf("fixes=") === 0) return [renderFixes(x.slice(6)), "고친 기록", "home"];
     if (x === "lead" || x.indexOf("lead=") === 0) return [renderLead(x.slice(5)), "공시보다 먼저", "find"];
     if (x === "quiet" || x.indexOf("quiet=") === 0) return [renderQuiet(x.slice(6)), "아직 조용한 연결 종목", "find"];

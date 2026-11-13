@@ -46,6 +46,8 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+from kinds import KINDS, guess as kinds_guess  # noqa: E402
 NEWS = os.path.join(ROOT, "data", "news.json")
 CHAINS = os.path.join(ROOT, "config", "chains.json")
 COMPANIES = os.path.join(ROOT, "config", "companies.json")
@@ -343,6 +345,8 @@ def check(draft, news, chains, companies, monthly=False):
                     break
             marks, mark_errs = clean_impact(f, companies)
             errs.extend(mark_errs)
+            if f.get("kind") and f["kind"] not in KINDS:
+                errs.append(f"kind 는 {', '.join(KINDS)} 중 하나: {f['kind']!r}")
             if errs:
                 errors.extend(f"{where} {m}" for m in errs)
                 continue
@@ -360,6 +364,9 @@ def check(draft, news, chains, companies, monthly=False):
             }
             if f.get("date"):
                 row["date"] = f["date"]
+            row["kind"] = f.get("kind") if f.get("kind") in KINDS else kinds_guess(text)   # 무엇에 관한 사실인가 (tools/kinds.py)
+            if not row["kind"]:
+                del row["kind"]
             row.update(marks)
             ok.append(row)
     return ok, errors
@@ -445,11 +452,13 @@ def train_rows(draft, ok, news, store, now=None):
 
 
 def refresh_radar():
-    """한 다리 알림 재료(data/radar.json)를 새 요약에 맞춰 다시 만든다. 실패해도 요약 저장에는 영향 없음."""
+    """한 다리 알림 재료(data/radar.json)와 회사별 정리본(data/kb)을 새 요약에 맞춰 다시 만든다. 실패해도 요약 저장에는 영향 없음."""
     try:
         sys.path.insert(0, os.path.join(ROOT, "tools"))
         import radar
         radar.main([])
+        import kb
+        kb.main([])
     except Exception as e:  # noqa: BLE001
         print("한 다리 알림 재료 만들기 실패:", e)
 

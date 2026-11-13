@@ -14,11 +14,12 @@
     "chains": {"<산업 id>": [
       {"text": "사실 한두 문장", "date": "기사 날짜 YYYY-MM-DD (한국 시간)", "companies": ["종목 id"], "cluster_ids": ["묶음 id"],
        "sources": [{"name": "언론 이름", "url": "기사 링크", "evidence": "원문에서 옮겨 적은 짧은 구절"}],
-       "tone": "up", "why": "그렇게 본 이유 한 줄",
+       "kind": "order", "tone": "up", "why": "그렇게 본 이유 한 줄",
        "impact": [{"co": "종목 id", "dir": "up", "sup": "up", "cust": "down", "peer": "up"}]}
     ]}}
    ```
    `tone`·`why`·`impact` 는 호재·악재 표시다 (아래 6번). 판단이 안 서면 셋 다 빼도 된다.
+   `kind` 는 무엇에 관한 사실인지다. 하나만 고른다: `order` 수주·공급계약, `earn` 실적, `invest` 투자·증설, `deal` 인수·합병·지분, `partner` 협력·제휴, `labor` 노사·파업, `legal` 소송·제재·조사, `people` 인사·경영진, `policy` 정책·규제, `product` 제품·기술·임상, `return` 배당·자사주, `fund` 자금·상장, `accident` 사고·유출, `view` 전망·증권사 의견, `market` 가격·판매·시장. 빼면 `tools/kinds.py` 규칙으로 짐작하지만 틀릴 수 있으니 직접 적는다. '한다리에게 묻기'가 "요즘 파업 난 회사", "삼성 최근 수주" 같은 질문을 이것으로 찾는다.
 5. 쓰는 규칙
    - **사실만.** 누가·언제·무엇을 했는지, 숫자. 기자의 해석·전망·형용사는 뺀다. 증권사 전망은 "~라는 전망이 나왔다"처럼 누구의 말인지 밝힌다.
    - **내 문장으로.** 기사 문장을 이어 붙이지 않는다 (검사기가 20자 넘게 같으면 떨어뜨린다).
@@ -62,7 +63,7 @@
    - 테마(`data/themes.json`): 여러 산업에 걸친 새 흐름이 사실 셋 이상으로 확인되면 테마를 만든다(`id`·`name`·`why`·`kw` 낱말·`roles` 단계별 회사 id). `why` 에는 숫자와 전망을 쓰지 않는다. `data/trends.json`(떠오르는 낱말, 자동)을 힌트로 볼 수 있다. 이미 있는 테마에 새 회사가 분명히 들어가면 그 단계에 더한다.
    - `python tools/deep_check.py --drop` 이 통과해야 한다 (보관 기간이 지난 사실 id 는 지운다).
    - 끝으로 `python tools/reported.py` 를 돌려 `data/reported.json`('다음 차례' 화면: 이번 분기 실적이 나온 회사와 아직인 회사)을 새로 만든다. 분기가 바뀌면 `data/earnings.json` 의 `quarter` 를 먼저 고친다.
-10. `python -m unittest -q test_digest.py test_fixes.py test_reported.py test_events.py test_signals.py` 통과를 확인하고, `data/digest.json`·`data/digest_month.json`·`data/brief.json`·`data/earnings.json`·`data/metrics.json`·`data/reported.json`·`data/issues.json`·`data/catalysts.json`·`data/outlook_track.json`·`data/themes.json`·`data/corrections.json`·`data/radar.json`·`data/train/` 만 커밋해 `main` 에 올린다. (`data/train/YYYY-MM.jsonl` 은 `--publish` 가 재료 제목과 실린 사실을 쌓는 학습 기록이고, `data/radar.json` 은 `--publish` 가 다시 만드는 휴대폰 '한 다리 알림' 재료다.) 메시지: `팩트 요약 HH:MM`.
+10. `python -m unittest -q test_digest.py test_fixes.py test_reported.py test_events.py test_signals.py` 통과를 확인하고, `data/digest.json`·`data/digest_month.json`·`data/brief.json`·`data/earnings.json`·`data/metrics.json`·`data/reported.json`·`data/issues.json`·`data/catalysts.json`·`data/outlook_track.json`·`data/themes.json`·`data/corrections.json`·`data/radar.json`·`data/kb/`·`data/train/` 만 커밋해 `main` 에 올린다. (`data/train/YYYY-MM.jsonl` 은 `--publish` 가 재료 제목과 실린 사실을 쌓는 학습 기록이고, `data/radar.json` 과 `data/kb/` 는 `--publish` 가 다시 만드는 휴대폰 '한 다리 알림' 재료와 회사별 정리본이다.) 메시지: `팩트 요약 HH:MM`.
    - 수집기도 매시간 main 에 커밋하므로 올리기 전에 `git pull --rebase origin main` 을 한다. 밀리면 한 번 더 받고 다시 올린다.
    - 통과한 사실이 0개면 커밋하지 않는다.
 11. 끝나면 산업별로 몇 개를 올렸는지, 검사에서 몇 개가 떨어졌는지 한두 줄로 남긴다.

@@ -695,6 +695,48 @@ details.dx > .rw:first-of-type { border-top: 0; }
     if (rest.length) h += '<p class="rs" style="padding:8px 14px 12px">' + (b && b.n ? "이 회사가 1년 동안 낸 공급계약 " + b.n + "건 가운데 " : "") + esc(rest.join(" · ")) + "</p>";
     return h + "</div></section>";
   }
+  // ── 공시보다 먼저 짚은 기록 (data/lead.json · tools/lead.py). 며칠 먼저였는지만, 주가 수익률은 보이지 않는다.
+  var LEAD_KIND = { same: "상대방까지 짚음", chain: "공급망으로 짚음", direct: "호재로 나왔던 곳" };
+  function leadKind(r) { return r.same ? "same" : r.kind === "공급망" ? "chain" : "direct"; }
+  function leadRows() {
+    var R = (LEAD && LEAD.rows) || {};
+    return Object.keys(R).map(function (k) { return Object.assign({ id: k }, R[k]); }).filter(function (r) { return coInfo(r.co); });
+  }
+  function leadLine(r) {
+    var k = leadKind(r), f = FBY[r.fact];
+    var how = r.kind === "공급망" ? esc(nameOf(r.via)) + "의 " + (r.rel === "sup" ? "공급사" : "고객사") + "로 번진 호재" : "기사에 호재로 나옴";
+    return '<div class="rw"><div class="rt"><span class="evd">' + esc(dayMD(r.date)) + "</span>" + chip(r.co) +
+      '<span class="tn ' + (k === "direct" ? "kind" : "acc") + '">' + r.days + "일 먼저</span>" + '<span class="due">' + esc(LEAD_KIND[k]) + "</span></div>" +
+      '<p class="rs"><b>공시</b> 수주' + (r.party ? " · 상대 " + esc(r.party) : "") + (r.ratio ? " · 매출의 " + esc(wPct(r.ratio)) : "") + "</p>" +
+      (f ? '<a class="rs" href="#f-' + esc(r.fact) + '">' : '<p class="rs">') + "<b>" + esc(wDay(r.shown)) + "</b> " + how + " · " + esc(r.text || "") + (f ? "</a>" : "</p>") +
+      '<a class="rs" href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=' + esc(r.id) + '" target="_blank" rel="noopener">공시 원문 ↗</a></div>';
+  }
+  function leadCounts() {
+    var all = leadRows(), c = { n: all.length, same: 0, chain: 0, direct: 0 };
+    all.forEach(function (r) { if (r.hit) c[leadKind(r)]++; });
+    return c;
+  }
+  function renderLead(kind) {
+    kind = LEAD_KIND[kind] ? kind : "";
+    var h = '<header class="ch-head"><h1>공시보다 먼저 짚은 기록</h1><p class="sub">새 수주 공시가 나올 때마다, 그 회사가 공시 전날까지 이 화면에 호재 가능으로 나왔는지 확인해 남깁니다. 못 짚은 공시도 함께 셉니다.</p></header>';
+    if (!LEAD || !LEAD.rows) return h + '<div class="empty"><b>아직 기록이 없습니다.</b></div>';
+    var c = leadCounts();
+    h += '<section class="sec"><div class="box"><div class="rw"><div class="rt"><b>판정한 수주 공시 ' + c.n + "건</b>" + (LEAD.since ? '<span class="due">' + esc(wDay(LEAD.since)) + " 공시부터</span>" : "") + "</div>" +
+      '<p class="rs">상대방까지 짚음 <b>' + c.same + "건</b> · 공급망으로 짚음 <b>" + c.chain + "건</b> · 호재로 나왔던 곳 <b>" + c.direct + "건</b> · 못 짚음 " + (c.n - c.same - c.chain - c.direct) + "건</p></div></div></section>";
+    h += segLinks("lead", kind, [["", "전체"], ["same", "상대방까지"], ["chain", "공급망"], ["direct", "호재로 나온 곳"]]);
+    var L = leadRows().filter(function (r) { return r.hit && (!kind || leadKind(r) === kind); }).sort(function (a, b) {
+      var o = { same: 0, chain: 1, direct: 2 };
+      return o[leadKind(a)] - o[leadKind(b)] || b.date.localeCompare(a.date);
+    });
+    h += L.length ? '<section class="sec"><div class="box">' + L.map(leadLine).join("") + "</div></section>" : '<div class="empty"><b>해당하는 기록이 없습니다.</b></div>';
+    return h + noteP("공급망으로 짚음: 공시 회사는 기사에 이름이 없었지만 이름이 나온 회사의 호재가 공급망 지도의 공급사·고객사 관계로 번져 화면에 나왔던 경우. 상대방까지 짚음: 그 출발 회사가 공시의 계약 상대방인 경우. 경쟁사로 번진 것은 넣지 않습니다. 화면에 나온 날은 그 사실을 담은 요약 구간의 끝이며 공시일보다 하루 이상 앞선 것만, 공시 " + (LEAD.lookback || 30) + "일 전까지만 봅니다. 한 번 판정한 공시는 고치지 않습니다. 주가 수익률은 계산하지 않으며 투자 추천이 아닙니다.");
+  }
+  function leadStrip() {
+    if (!LEAD || !LEAD.rows) return "";
+    var c = leadCounts();
+    if (!c.n) return "";
+    return '<section class="sec">' + secHead("공시보다 먼저 짚은 기록", "#lead", "기록 보기") + '<div class="box"><div class="rw"><p class="rs">수주 공시 ' + c.n + "건을 판정해 상대방까지 짚은 것 <b>" + c.same + "건</b>, 공급망으로 짚은 것 <b>" + c.chain + "건</b>, 호재로 나왔던 곳 <b>" + c.direct + "건</b></p></div></div></section>";
+  }
   function newPairsSection(n) {
     var L = ((WT && WT.new_pairs) || []).map(function (k) { return WT.pairs[k]; }).filter(function (p) { return p && coInfo(p.sup) && coInfo(p.cust); });
     if (!L.length) return "";
@@ -1636,7 +1678,7 @@ details.dx > .rw:first-of-type { border-top: 0; }
   }
 
   // ══ 개인판 2 · 반응 괴리 / 주가와 사실 / 전망 추적 / 거꾸로 찾기 / 수주·투자 / 기업 비교 / 지표 알림 / 지분·자사주 / 시끄러운 곳 / 테마 / 닮은 과거 ══
-  var PIX = null, RX = null, DEALS = null, HOLD = null, BUZZ = null, TRN = null, THM = null, OTR = null, OUTL = null, WT = null;
+  var PIX = null, RX = null, DEALS = null, HOLD = null, BUZZ = null, TRN = null, THM = null, OTR = null, OUTL = null, WT = null, LEAD = null;
   var LZ = {}, LZP = {};
   // 무거운 파일(종목별 주가, 기업 카드)은 화면이 필요할 때 한 번만 받는다. 받기 전에는 undefined, 없으면 null.
   function need(p) {
@@ -1942,7 +1984,7 @@ details.dx > .rw:first-of-type { border-top: 0; }
       byR.map(function (t) { return '<div class="rw"><div class="rt">' + chip(t.co) + '<span class="tn up">매출의 ' + t.ratio.toFixed(1) + '%</span><span class="due">' + t.n + "건" + (t.amt ? " · " + esc(money(t.amt)) : "") + "</span></div></div>"; }).join("") + "</div></section>";
     if (byA.length) h += '<section class="sec"><h2>금액이 큰 곳 · 90일</h2><div class="box">' +
       byA.map(function (t) { return '<div class="rw"><div class="rt">' + chip(t.co) + "<b>" + esc(money(t.amt)) + '</b><span class="due">' + t.n + "건" + (t.na < t.n ? " (금액 읽은 것 " + t.na + "건)" : "") + "</span></div></div>"; }).join("") + "</div></section>";
-    if (!kind || kind === "수주") h += newPairsSection(12);
+    if (!kind || kind === "수주") h += leadStrip() + newPairsSection(12);
     var list = dealRows().filter(function (r) { return !kind || r.kind === kind || (kind === "수주" && r.kind === "수주 해지"); });
     h += '<section class="sec"><h2>최근 공시 · ' + list.length + '건</h2><div class="box">' + list.slice(0, 60).map(function (r) { return dealLine(r, true); }).join("") + "</div></section>";
     return h + noteP("출처: 금융감독원 전자공시(DART). 공시 목록은 기업 카드(최근 3개월)와 보조 공시에서 모으고 120일 보관합니다. 계약 금액은 공시 당시 값이며 이후 정정·해지될 수 있습니다. 마지막 정리 " + esc(DEALS.updated ? md(DEALS.updated) + " " + hm(DEALS.updated) : "") + ".");
@@ -2224,6 +2266,7 @@ details.dx > .rw:first-of-type { border-top: 0; }
   var IC = {
     search: '<circle cx="11" cy="11" r="6.3"/><path d="M19.8 19.8l-4.3-4.3"/>',
     react: '<path d="M4 18l5-6 4 3 7-9"/><path d="M15 6h5v5"/>',
+    lead: '<path d="M4 12h11"/><path d="M11 7l5 5-5 5"/><path d="M19.5 5v14"/>',
     quiet: '<circle cx="6" cy="12" r="2.4"/><path d="M8.4 12h4.2"/><circle cx="17" cy="12" r="4.2"/><path d="M15.4 12h3.2"/>',
     buzz: '<path d="M3.5 12h3l2.5-6 5 12 2.5-6h4"/>',
     hidden: '<circle cx="6.5" cy="12" r="2.6"/><circle cx="17.5" cy="6.5" r="2.6"/><circle cx="17.5" cy="17.5" r="2.6"/><path d="M8.9 10.8l6.2-3.1M8.9 13.2l6.2 3.1"/>',
@@ -2376,7 +2419,7 @@ details.dx > .rw:first-of-type { border-top: 0; }
   var FIND_MENU = [
     ["시장 반응", [["react", "반응 괴리", "호재인데 안 오른 종목, 악재인데 버틴 종목", "react"], ["buzz", "시끄러운 곳", "기사가 평소보다 크게 늘어난 회사", "buzz"]]],
     ["공급망으로 찾기", [["quiet", "아직 조용한 연결 종목", "공급망으로 소식이 이어졌는데 기사도 주가도 조용한 곳", "quiet"], ["hidden", "숨은 수혜·피해주", "기사에 이름 없이 공급망으로 이어진 종목", "hidden"], ["us", "해외 소식 → 한국", "해외 회사 소식에 이어진 한국 종목", "us"], ["graph", "거꾸로 찾기", "누가 누구에게 파나, 허브와 병목", "graph"]]],
-    ["공시", [["deals", "수주·투자", "공급계약·시설투자 금액 누적", "deals"], ["own", "지분·자사주", "최대주주·자사주·전환사채·배당", "own"], ["aux", "최근 공시·보도자료", "DART 공시와 정부 보도자료", "aux"]]]
+    ["공시", [["deals", "수주·투자", "공급계약·시설투자 금액 누적", "deals"], ["lead", "공시보다 먼저 짚은 기록", "수주 공시 전에 이 화면이 먼저 가리켰는지", "lead"], ["own", "지분·자사주", "최대주주·자사주·전환사채·배당", "own"], ["aux", "최근 공시·보도자료", "DART 공시와 정부 보도자료", "aux"]]]
   ];
   function coMatches(q) {
     q = String(q || "").trim().toLowerCase();
@@ -2444,6 +2487,7 @@ details.dx > .rw:first-of-type { border-top: 0; }
     if (x.indexOf("f-") === 0) return [renderFact(x.slice(2)), "번지는 곳", null];
     if (x.indexOf("vs=") === 0) return [renderVs(x.slice(3)), "나란히 보기", null];
     if (x === "hidden") return [renderHidden(), "숨은 수혜·피해주", null];
+    if (x === "lead" || x.indexOf("lead=") === 0) return [renderLead(x.slice(5)), "공시보다 먼저", "find"];
     if (x === "quiet" || x.indexOf("quiet=") === 0) return [renderQuiet(x.slice(6)), "아직 조용한 연결 종목", "find"];
     if (x === "us") return [renderUS(), "해외 → 한국", null];
     if (x === "buzz") return [renderBuzz(), "시끄러운 곳", null];
@@ -2605,7 +2649,7 @@ details.dx > .rw:first-of-type { border-top: 0; }
   function load(first) {
     return Promise.all([getJSON("config/chains.json"), getJSON("config/companies.json"),
       opt("data/digest.json"), opt("data/public_news.json"), opt("data/digest_month.json"), opt("data/brief.json"), opt("data/graph.json"), opt("data/earnings.json"), opt("data/metrics.json"), opt("data/reported.json"), opt("data/issues.json"), opt("data/catalysts.json"),
-      opt("data/prices/index.json"), opt("data/prices/reactions.json"), opt("data/deals.json"), opt("data/holdings.json"), opt("data/buzz.json"), opt("data/trends.json"), opt("data/themes.json"), opt("data/outlook_track.json"), opt("data/outlook.json"), opt("data/weights.json")])
+      opt("data/prices/index.json"), opt("data/prices/reactions.json"), opt("data/deals.json"), opt("data/holdings.json"), opt("data/buzz.json"), opt("data/trends.json"), opt("data/themes.json"), opt("data/outlook_track.json"), opt("data/outlook.json"), opt("data/weights.json"), opt("data/lead.json")])
       .then(function (r) {
         // 10분마다 다시 받되, 바뀐 것이 없거나 입력 중이면 화면을 건드리지 않는다
         var sig = r.slice(2).map(function (d) { return d && d.updated ? d.updated : (d ? "1" : "0"); }).join("|") + "|" + r[0].chains.length + "|" + Object.keys(r[1]).length;
@@ -2614,7 +2658,7 @@ details.dx > .rw:first-of-type { border-top: 0; }
         CHAINS = r[0].chains; CH = {}; ORDER = []; CHAINS.forEach(function (c) { CH[c.id] = c; ORDER.push(c.id); });
         CO = r[1]; DIG = r[2]; AUX = r[3]; MON = r[4]; BRF = r[5]; GR = r[6]; EA = r[7]; MET = r[8]; REP = r[9]; ISS = r[10]; CAT = r[11]; SCC = {};
         if (PIX && r[12] && PIX.updated !== r[12].updated) { LZ = {}; LZP = {}; }   // 주가가 새로 받아지면 종목별 주가 파일도 다시 받는다
-        PIX = r[12]; RX = r[13]; DEALS = r[14]; HOLD = r[15]; BUZZ = r[16]; TRN = r[17]; THM = r[18]; OTR = r[19]; OUTL = r[20]; WT = r[21];
+        PIX = r[12]; RX = r[13]; DEALS = r[14]; HOLD = r[15]; BUZZ = r[16]; TRN = r[17]; THM = r[18]; OTR = r[19]; OUTL = r[20]; WT = r[21]; LEAD = r[22];
         buildGraph();
         G = GR && window.SPREAD ? SPREAD.build(GR.edges, GR.peers || [], function (id) { var g = GR.names[id]; return !!g && g[1] === "—"; }) : null;
         indexFacts();

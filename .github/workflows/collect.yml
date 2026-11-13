@@ -58,7 +58,7 @@ jobs:
           exit "$personal"
 
       # 개인판 2: 시끄러운 곳·떠오르는 낱말(뉴스 기사 수), 공시 갈래(수주·투자·지분),
-      # 공시 계약 장부와 거래 가중치(누가 누구에게 얼마나 파는지). 실패해도 수집 결과는 저장된다
+      # 공시 계약 장부와 거래 가중치(누가 누구에게 얼마나 파는지), 공시보다 먼저 짚은 기록. 실패해도 수집 결과는 저장된다
       - name: 신호 계산
         continue-on-error: true
         env:
@@ -67,6 +67,7 @@ jobs:
           python tools/buzz.py
           python tools/filings.py --max-docs 60
           python -m unittest -q test_weights.py && python tools/weights.py
+          python -m unittest -q test_lead.py && python tools/lead.py
 
       - name: 결과 저장
         if: always()

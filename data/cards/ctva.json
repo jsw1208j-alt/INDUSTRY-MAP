@@ -53,11 +53,6 @@
   "cur": "USD",
   "rows": [
    {
-    "p": "2Q25",
-    "rev": 6456.0,
-    "ni": 1314.0
-   },
-   {
     "p": "3Q25",
     "rev": 2618.0,
     "ni": -320.0
@@ -76,6 +71,11 @@
     "p": "2Q26",
     "rev": 6379.0,
     "ni": 1161.0
+   },
+   {
+    "p": "3Q26",
+    "rev": 2458.0,
+    "ni": -570.0
    }
   ],
   "note": "연결 기준. 분기 이름은 기간이 끝난 달력 분기다.",
@@ -84,24 +84,24 @@
   ]
  },
  "highlights": {
-  "title": "2Q26 한눈에",
+  "title": "3Q26 한눈에",
   "items": [
    {
     "label": "매출",
-    "value": "63.8억 달러",
-    "sub": "전분기 +30.1% · 전년 −1.2%"
+    "value": "24.6억 달러",
+    "sub": "전분기 −61.5% · 전년 −6.1%"
    },
    {
     "label": "순이익",
-    "value": "11.6억 달러"
+    "value": "−5.7억 달러"
    },
    {
     "label": "부채비율",
-    "value": "66%",
+    "value": "76%",
     "sub": "부채 ÷ 자본"
    }
   ],
-  "caption": "2026.06.30 기준 SEC 공시 (연결).",
+  "caption": "2026.09.30 기준 SEC 공시 (연결).",
   "src": [
    "sec"
   ]
@@ -110,28 +110,28 @@
   "tiles": [
    {
     "label": "자산총계",
-    "value": "416.4억 달러"
+    "value": "430.3억 달러"
    },
    {
     "label": "자본총계",
-    "value": "251.6억 달러"
+    "value": "244.9억 달러"
    },
    {
     "label": "부채비율",
-    "value": "66%",
+    "value": "76%",
     "sub": "부채 ÷ 자본"
    },
    {
     "label": "유동비율",
-    "value": "152%",
+    "value": "156%",
     "sub": "유동자산 ÷ 유동부채"
    },
    {
     "label": "현금및현금성자산",
-    "value": "23.6억 달러"
+    "value": "39.3억 달러"
    }
   ],
-  "note": "2026.06.30 기준 SEC 공시 (연결).",
+  "note": "2026.09.30 기준 SEC 공시 (연결).",
   "src": [
    "sec"
   ],
@@ -176,8 +176,8 @@
  "stock": {
   "rows": [
    [
-    "발행주식 수 (2026.07.24)",
-    "667,196,000주"
+    "발행주식 수 (2026.11.05)",
+    "667,323,000주"
    ]
   ],
   "src": [
@@ -186,6 +186,24 @@
  },
  "filings": {
   "items": [
+   {
+    "date": "2026.11.12",
+    "title": "8-K 수시공시",
+    "url": "https://www.sec.gov/Archives/edgar/data/1755672/000175567226000037/ctva-20261112.htm",
+    "key": false
+   },
+   {
+    "date": "2026.11.12",
+    "title": "10-Q 분기보고서",
+    "url": "https://www.sec.gov/Archives/edgar/data/1755672/000175567226000035/ctva-20260930.htm",
+    "key": true
+   },
+   {
+    "date": "2026.11.12",
+    "title": "8-K 수시공시: 실적 발표",
+    "url": "https://www.sec.gov/Archives/edgar/data/1755672/000175567226000031/ctva-20261111.htm",
+    "key": true
+   },
    {
     "date": "2026.10.13",
     "title": "8-K 수시공시: 기타 사건",
@@ -227,44 +245,26 @@
     "title": "8-K 수시공시: 기타 사건",
     "url": "https://www.sec.gov/Archives/edgar/data/1755672/000119312526409840/d35475d8k.htm",
     "key": false
-   },
-   {
-    "date": "2026.10.01",
-    "title": "8-K 수시공시: 기타 사건",
-    "url": "https://www.sec.gov/Archives/edgar/data/1755672/000119312526409549/d23835d8k.htm",
-    "key": false
-   },
-   {
-    "date": "2026.09.30",
-    "title": "8-K 수시공시: 기타 사건",
-    "url": "https://www.sec.gov/Archives/edgar/data/1755672/000119312526408740/d37534d8k.htm",
-    "key": false
-   },
-   {
-    "date": "2026.09.25",
-    "title": "8-K 수시공시: 기타 사건",
-    "url": "https://www.sec.gov/Archives/edgar/data/1755672/000119312526401618/d181849d8k.htm",
-    "key": false
    }
   ],
   "note": "최근 90일 공시(임원 지분 신고처럼 매일 반복되는 공시는 뺌). '주요'는 실적·계약·배당·자사주·증자 같은 공시. 눌러서 원문을 본다."
  },
  "risks": [
   {
-   "text": "최근 5개 분기 중 2개 분기(3Q25, 4Q25)에 순손실을 냈다.",
+   "text": "최근 5개 분기 중 3개 분기(3Q25, 4Q25, 3Q26)에 순손실을 냈다.",
    "ev": "계산",
    "src": "sec"
   }
  ],
  "risks_title": "숫자로 본 점검 항목",
  "risks_lead": "공시 숫자에서 자동으로 계산한 사실이다. 좋고 나쁨을 판단하지 않는다.",
- "as_of": "2026-11-12",
+ "as_of": "2026-11-13",
  "generated": {
   "auto": true,
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-12T20:32:04+09:00"
+  "built_at": "2026-11-13T11:37:16+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -272,11 +272,6 @@
   "cur": "USD",
   "fs_word": "연결",
   "quarters": [
-   {
-    "p": "2Q25",
-    "rev": 6456.0,
-    "ni": 1314.0
-   },
    {
     "p": "3Q25",
     "rev": 2618.0,
@@ -296,10 +291,33 @@
     "p": "2Q26",
     "rev": 6379.0,
     "ni": 1161.0
+   },
+   {
+    "p": "3Q26",
+    "rev": 2458.0,
+    "ni": -570.0
    }
   ],
   "annual": [],
   "filings": [
+   {
+    "date": "2026.11.12",
+    "title": "8-K 수시공시",
+    "url": "https://www.sec.gov/Archives/edgar/data/1755672/000175567226000037/ctva-20261112.htm",
+    "key": false
+   },
+   {
+    "date": "2026.11.12",
+    "title": "10-Q 분기보고서",
+    "url": "https://www.sec.gov/Archives/edgar/data/1755672/000175567226000035/ctva-20260930.htm",
+    "key": true
+   },
+   {
+    "date": "2026.11.12",
+    "title": "8-K 수시공시: 실적 발표",
+    "url": "https://www.sec.gov/Archives/edgar/data/1755672/000175567226000031/ctva-20261111.htm",
+    "key": true
+   },
    {
     "date": "2026.10.13",
     "title": "8-K 수시공시: 기타 사건",
@@ -353,35 +371,17 @@
     "title": "8-K 수시공시: 기타 사건",
     "url": "https://www.sec.gov/Archives/edgar/data/1755672/000119312526408740/d37534d8k.htm",
     "key": false
-   },
-   {
-    "date": "2026.09.25",
-    "title": "8-K 수시공시: 기타 사건",
-    "url": "https://www.sec.gov/Archives/edgar/data/1755672/000119312526401618/d181849d8k.htm",
-    "key": false
-   },
-   {
-    "date": "2026.09.24",
-    "title": "8-K 수시공시: 기타 사건",
-    "url": "https://www.sec.gov/Archives/edgar/data/1755672/000119312526401156/d170896d8k.htm",
-    "key": false
-   },
-   {
-    "date": "2026.09.21",
-    "title": "8-K 수시공시: 공정공시",
-    "url": "https://www.sec.gov/Archives/edgar/data/1755672/000119312526396123/d144225d8k.htm",
-    "key": false
    }
   ],
   "bs": {
-   "assets": 41642.0,
-   "liab": 16483.0,
-   "equity": 25159.0,
-   "cur_assets": 16357.0,
-   "cur_liab": 10789.0,
-   "cash": 2365.0
+   "assets": 43031.0,
+   "liab": 18538.0,
+   "equity": 24493.0,
+   "cur_assets": 17886.0,
+   "cur_liab": 11450.0,
+   "cash": 3932.0
   },
-  "period_name": "2026.06.30 기준 SEC 공시",
+  "period_name": "2026.09.30 기준 SEC 공시",
   "cf": {
    "cfo": 3406.0,
    "capex": null,
@@ -404,8 +404,8 @@
   },
   "stock_rows": [
    [
-    "발행주식 수 (2026.07.24)",
-    "667,196,000주"
+    "발행주식 수 (2026.11.05)",
+    "667,323,000주"
    ]
   ],
   "sec_name": "Corteva, Inc."

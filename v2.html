@@ -180,6 +180,7 @@ a.chip:hover { background: var(--line-2); }
 .ask-a { padding: 14px 16px; display: grid; gap: 8px; font-size: 15px; line-height: 1.65; }
 .ask-a p { margin: 0; }
 .ask-h { font-size: 14px; color: var(--muted); font-weight: 600; margin: 6px 0 -4px; }
+.ask-src { font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 8px; margin-top: 2px !important; }
 .lk { padding: 12px 14px; display: grid; gap: 0; }
 .lk-node { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .lk-node .lnk { font-size: 12px; color: var(--muted); }
@@ -2928,32 +2929,57 @@ details.dx > .rw:first-of-type { border-top: 0; }
     return h;
   }
 
-  // ── 한다리에게 묻기: 질문에서 회사·상황을 알아듣고, 지도·사실·공시에서만 골라 답한다 (지어낸 문장 없음, 근거마다 출처)
+  // ── 한다리에게 묻기: 질문에서 회사·산업·테마·상황과 '무엇을 묻는지'를 알아듣고, 앱 안의 자료(기업 카드·공급망 지도·사실·공시·주가·일정·전망)에서 답을 찾는다.
+  // 언어 모델을 쓰지 않는다. 답의 문장은 자료를 정해진 틀에 채운 것이고, 근거를 함께 보여 준다.
+  var ASK_NICK = { "삼전": "sec", "삼성": "sec", "삼성전자": "sec", "하닉": "skh", "하이닉스": "skh", "엔솔": "lgensol", "엘지엔솔": "lgensol", "현차": "hmc", "현대자동차": "hmc", "포스코": "posco", "포홀": "posco",
+    "엔비": "nvda", "엔비디아": "nvda", "테슬라": "tsla", "삼바": "sbl", "셀트": "celltrion", "카뱅": "kakaobank", "두빌": "doosan", "두산에너빌": "doosan", "한화에어로": "hanwhaaero", "한에어": "hanwhaaero",
+    "현중": "hhi", "현대중공업": "hhi", "삼중": "shi", "삼성중": "shi", "한오": "hanwhaocean", "에코비엠": "ecoprobm", "애플": "aapl", "구글": "googl", "마소": "msft", "아마존": "amzn", "티에스엠씨": "tsmc", "tsmc": "tsmc", "모비스": "mobis", "현대일렉": "hde" };
+  var ASK_CH = { "반도체": "semi", "메모리": "hbm", "디램": "hbm", "d램": "hbm", "hbm": "hbm", "조선": "ship", "해운": "ship", "배터리": "battery", "2차전지": "battery", "이차전지": "battery", "ess": "battery", "방산": "defense", "원전": "nuclear", "smr": "nuclear",
+    "자동차": "auto", "완성차": "auto", "로봇": "robot", "철강": "steel", "바이오": "pharma", "제약": "pharma", "전력": "power", "정유": "refining", "석유화학": "refining", "화학": "chem", "게임": "internet", "인터넷": "internet",
+    "화장품": "consumer", "뷰티": "consumer", "식품": "food", "건설": "build", "항공": "aero", "우주": "aero", "통신": "network", "디스플레이": "display", "스마트폰": "devices", "가전": "devices", "엔터": "content", "유통": "retail", "면세": "travel", "카지노": "travel", "여행": "travel",
+    "은행": "finance", "증권": "finance", "보험": "finance", "리츠": "reit", "희토류": "minerals", "광물": "minerals", "신재생": "renew", "태양광": "renew", "수소": "renew", "풍력": "renew", "의료기기": "medtech", "소프트웨어": "software", "보안": "software", "ai칩": "ai-chip", "gpu": "ai-chip", "기계": "machine", "재활용": "recycle", "의류": "fashion", "패션": "fashion" };
   var ASK_EV = [
     { k: "stop", rx: /파업|사고|화재|폭발|멈추|멈춘|멈췄|중단|셧다운|가동 ?중지|정전|리콜/ },
-    { k: "order", rx: /수주|계약|따내|따면|따오|납품 ?늘|판매 ?(늘|증가|호조)|대박/ },
+    { k: "order", rx: /수주|계약|따내|따면|따오|판매 ?(늘|증가|호조)|대박/ },
     { k: "slump", rx: /감산|부진|판매 ?(줄|감소)|적자|망하|어려워|수요 ?(꺾|줄)|줄이면/ },
     { k: "price", rx: /가격 ?(인상|올)|값 ?(인상|올)|인상하|올리면/ },
     { k: "invest", rx: /증설|투자|공장 ?(짓|세우|늘)|캐파|생산 ?능력/ }
   ];
+  var ASK_IF = /하면|되면|생기면|나면|다면|한다면|경우|터지면|따면|올리면|줄이면|멈추면/;
+  var ASK_Q = [                                                       // 무엇을 묻나 (위에서부터 먼저)
+    ["sup", /누가.*(납품|공급|팔아|대)|공급사|협력사|어디서.*(사|받)|부품.*누가|소재.*누가/],
+    ["cust", /고객|누구(한테|에게).*팔|어디(에|로|에다).*팔|매출처|납품처|누가.*사 ?가/],
+    ["peer", /경쟁|라이벌|비슷한 ?회사|같은 ?업종|동종|대체/],
+    ["earn", /실적|매출|영업 ?이익|순이익|이익률|분기|돈.*(벌|잘)|흑자|적자 ?(야|냐|인가)/],
+    ["price", /주가|얼마(야|냐|임|\?|$)|시세|올랐|떨어|빠졌|급등|급락|왜 ?(올|내|빠|떨)|52주|시총/],
+    ["risk", /리스크|위험|약점|걱정|불안|문제점/],
+    ["plan", /계획|앞으로|전망|목표|어떻게 ?될/],
+    ["cal", /일정|언제|발표일|예정/],
+    ["deal", /공시|수주|계약/],
+    ["theme", /테마|관련주/],
+    ["intro", /뭐 ?하는|무슨 ?회사|어떤 ?(회사|곳|기업)|뭐 ?만드|뭘 ?만드|소개|사업|주력|뭐 ?파는|뭘 ?팔|정체|알려 ?줘|누구(야|임|냐)/],
+    ["news", /최근|요즘|소식|뉴스|무슨 ?일|이슈|근황/]
+  ];
   var ASK_NAMES = null;
+  function askNorm(s) { return String(s || "").toLowerCase().replace(/엘지/g, "lg").replace(/에스케이/g, "sk").replace(/씨제이/g, "cj").replace(/케이티/g, "kt").replace(/\s+/g, ""); }
   function askNames() {
     if (ASK_NAMES) return ASK_NAMES;
     ASK_NAMES = [];
     Object.keys(CO).forEach(function (id) {
       var c = CO[id];
       [c.name].concat(c.aliases || []).forEach(function (n) {
-        n = String(n || "").trim();
-        if (n.length < 2 || (/^[A-Za-z0-9 .&-]+$/.test(n) && n.length < 3)) return;   // 'LG'·'SK' 같은 짧은 영문은 너무 많이 걸린다
-        ASK_NAMES.push([n.toLowerCase(), id]);
+        n = askNorm(n);
+        if (n.length < 2 || (/^[a-z0-9.&-]+$/.test(n) && n.length < 3)) return;   // 'lg'·'sk' 같은 짧은 영문은 너무 많이 걸린다
+        ASK_NAMES.push([n, id]);
       });
     });
+    Object.keys(ASK_NICK).forEach(function (n) { if (CO[ASK_NICK[n]]) ASK_NAMES.push([askNorm(n), ASK_NICK[n]]); });
     ASK_NAMES.sort(function (a, b) { return b[0].length - a[0].length; });
     return ASK_NAMES;
   }
-  function askCos(q) {
-    var low = q.toLowerCase(), used = [], out = [];
-    askNames().forEach(function (x) {
+  function askFind(q, list) {                                         // 겹치지 않게, 긴 이름부터, 질문에 나온 순서대로
+    var low = askNorm(q), used = [], out = [];
+    list.forEach(function (x) {
       var i = low.indexOf(x[0]);
       while (i >= 0) {
         var j = i + x[0].length, hit = used.some(function (u) { return i < u[1] && j > u[0]; });
@@ -2961,9 +2987,20 @@ details.dx > .rw:first-of-type { border-top: 0; }
         i = low.indexOf(x[0], j);
       }
     });
-    return out.sort(function (a, b) { return a.at - b.at; }).map(function (o) { return o.id; });
+    return { ids: out.sort(function (a, b) { return a.at - b.at; }).map(function (o) { return o.id; }), used: used };
   }
-  function jo(w, a, b) {                                    // 받침 있으면 a(이·과·은), 없으면 b(가·와·는)
+  function askCos(q) { return askFind(q, askNames()).ids; }
+  function askChains(q) {
+    var list = Object.keys(ASK_CH).map(function (k) { return [askNorm(k), ASK_CH[k]]; });
+    ORDER.forEach(function (id) { CH[id].title.split(/[·\s]/).forEach(function (w) { if (w.length >= 2) list.push([askNorm(w), id]); }); list.push([askNorm(CH[id].title), id]); });
+    list.sort(function (a, b) { return b[0].length - a[0].length; });
+    return askFind(q, list).ids.filter(function (id) { return CH[id]; });
+  }
+  function askThemes(q) {
+    var low = askNorm(q);
+    return themes().filter(function (t) { return low.indexOf(askNorm(t.name.split(/[(·]/)[0])) >= 0 || (t.kw || []).some(function (k) { return k.length >= 2 && low.indexOf(askNorm(k)) >= 0; }); });
+  }
+  function jo(w, a, b) {                                              // 받침 있으면 a(이·과·은), 없으면 b(가·와·는)
     var c = String(w || "").charCodeAt(String(w || "").length - 1);
     return w + (c >= 0xAC00 && c <= 0xD7A3 ? ((c - 0xAC00) % 28 ? a : b) : b);
   }
@@ -2974,24 +3011,129 @@ details.dx > .rw:first-of-type { border-top: 0; }
     rows = rows.slice().sort(byKR);
     return rows.slice(0, n).map(function (r) { return nameOf(r.id || r); }).join(", ") + (rows.length > n ? " 외 " + (rows.length - n) + "곳" : "");
   }
+  function askRel(co, side) {
+    var rr = rel(co, null), list = side === "sup" ? wSort(rr.sup, function (x) { return wPair(x[0], co); }) : wSort(rr.cust, function (x) { return wPair(co, x[0]); });
+    return list.map(function (x) { var w = side === "sup" ? wPair(x[0], co) : wPair(co, x[0]); return { id: x[0], t: nameOf(x[0]) + "(" + x[1] + (w && w.ratio ? ", 공시 매출의 " + wPct(w.ratio) : "") + ")" }; });
+  }
+  function askCoFacts(co) { return coFacts(co).sort(function (x, y) { return fKey(y).localeCompare(fKey(x)); }); }
+  function askPct(v) { return v == null ? "–" : (v > 0 ? "+" : "") + v.toFixed(1) + "%"; }
+
+  // 회사 하나에 대한 답. what: 위 ASK_Q 의 이름
+  function askCompany(co, what, q, out) {
+    var nm = nameOf(co), card = cardOf(co), wait = card === undefined;
+    var src = [];
+    function intro(full) {
+      if (wait) { out.say.push(nm + " 기업 정보를 불러오는 중입니다…"); return; }
+      var r = GR && GR.names[co] && GR.names[co][3];
+      if (card && card.summary) { out.say.push(card.summary); src.push("기업 카드"); }
+      else if (r) out.say.push(jo(nm, "은", "는") + " 공급망 지도에서 ‘" + r + "’로 정리돼 있습니다.");
+      var meta = [card && card.market, card && card.info].filter(Boolean).join(" · ");
+      if (meta) out.say.push(meta + ".");
+      if (full && card && card.business && card.business.length) out.body += '<h3 class="ask-h">사업 구조</h3><div class="box ask-a">' + card.business.map(function (b) { return "<p>· " + esc(b) + "</p>"; }).join("") + "</div>";
+      var chs = ORDER.filter(function (ch) { return ((GR && GR.edges) || []).some(function (e) { return (e[0] === co || e[1] === co) && e[3].indexOf(ch) >= 0; }); }).map(function (ch) { return CH[ch].title; });
+      if (full && chs.length) out.say.push("들어 있는 산업 지도: " + chs.slice(0, 5).join(", ") + ".");
+      if (full) {
+        var s = askRel(co, "sup"), c = askRel(co, "cust");
+        if (c.length) out.say.push("주로 파는 곳: " + c.slice(0, 4).map(function (x) { return x.t; }).join(", ") + (c.length > 4 ? " 외 " + (c.length - 4) + "곳" : "") + ".");
+        if (s.length) out.say.push("주로 사 오는 곳: " + s.slice(0, 4).map(function (x) { return x.t; }).join(", ") + (s.length > 4 ? " 외 " + (s.length - 4) + "곳" : "") + ".");
+        if (s.length || c.length) src.push("공급망 지도");
+      }
+    }
+    if (what === "sup" || what === "cust") {
+      var l = askRel(co, what);
+      out.say.push(l.length ? (what === "sup" ? nm + "에 파는 곳(공급사)은 지도에 " : jo(nm, "이", "가") + " 파는 곳(고객)은 지도에 ") + l.length + "곳입니다: " + l.slice(0, 8).map(function (x) { return x.t; }).join(", ") + (l.length > 8 ? " 외" : "") + "."
+        : nm + "의 " + (what === "sup" ? "공급사" : "고객") + "는 지도에 아직 없습니다.");
+      src.push("공급망 지도", "DART 공급계약 공시");
+      out.more.push(["#graph=" + co, "품목별로 자세히"]);
+    } else if (what === "peer") {
+      var gs = peerGroups(co);
+      if (gs.length) gs.slice(0, 2).forEach(function (g) { var m = g.m.filter(function (x) { return x !== co && coInfo(x); }); out.say.push("‘" + g.t + "’ 묶음: " + askNamesOf(m, 8) + "."); });
+      else out.say.push(nm + "의 경쟁 묶음은 지도에 아직 없습니다.");
+      src.push("공급망 지도 경쟁 묶음");
+      if (gs.length) out.more.push(["#co-" + co, "주가·실적 나란히 비교"]);
+    } else if (what === "earn") {
+      if (wait) out.say.push("실적 자료를 불러오는 중입니다…");
+      else {
+        var hl = (card && card.highlights && card.highlights.items) || [];
+        if (hl.length) { out.say.push((card.highlights.caption || card.highlights.title || "최근 실적") + " " + hl.slice(0, 4).map(function (t) { return t.label + " " + t.value + (t.sub ? "(" + t.sub + ")" : ""); }).join(", ") + "."); src.push("기업 카드(회사 발표·공시)"); }
+        var qs = (card && card.quarters && card.quarters.rows) || [];
+        if (qs.length >= 2) {
+          var cur = (card.quarters.cur || "KRW") === "KRW" ? "억원" : card.quarters.cur;
+          out.body += '<h3 class="ask-h">분기 실적 (' + esc(cur) + ')</h3><div class="box ask-a">' + qs.slice(-4).map(function (r) { return "<p>" + esc(r.p) + " · 매출 " + (r.rev == null ? "–" : Math.round(r.rev).toLocaleString("ko-KR")) + " · 영업이익 " + (r.op == null ? "–" : Math.round(r.op).toLocaleString("ko-KR")) + (r.margin == null ? "" : " (" + r.margin + "%)") + "</p>"; }).join("") + "</div>";
+        }
+        var ea = eaById()[co];
+        if (ea && ea.chg) out.say.push("이번 실적 시즌 정리: " + ea.chg + ".");
+        if (!hl.length && !qs.length && !(ea && ea.chg)) out.say.push(nm + "의 실적 자료는 아직 앱에 없습니다.");
+      }
+    } else if (what === "price") {
+      var px = pxOf(co);
+      if (px) {
+        out.say.push(nm + " 종가 " + Number(px.c).toLocaleString("ko-KR") + (px.u === "KRW" ? "원" : " " + px.u) + " (" + esc(mdLabel(px.dt)) + "). 하루 " + askPct(px.r1) + ", 1주 " + askPct(px.r5) + ", 1달 " + askPct(px.r20) + ", 3달 " + askPct(px.r60) + ".");
+        if (px.hi && px.lo) out.say.push("52주 범위 " + Number(px.lo).toLocaleString("ko-KR") + "~" + Number(px.hi).toLocaleString("ko-KR") + ".");
+        src.push("주가(네이버 금융)");
+      } else out.say.push(nm + "의 주가 자료는 앱에 없습니다.");
+      var f7 = askCoFacts(co).filter(function (f) { return fKey(f) >= addDays(today(0), -7); });
+      if (f7.length) { out.say.push("최근 7일 이 회사가 나온 사실 " + f7.length + "건이 있습니다. 주가가 움직인 이유를 직접 말해 주진 않지만 참고가 됩니다."); out.body += '<h3 class="ask-h">최근 7일 사실</h3>' + askFactList(f7, 3); }
+      out.more.push(["#co-" + co, "주가와 사실 함께 보기"]);
+    } else if (what === "risk") {
+      var rk = (card && card.risks) || [];
+      if (wait) out.say.push("자료를 불러오는 중입니다…");
+      else if (rk.length) { rk.slice(0, 4).forEach(function (r) { out.say.push("· " + (r.text || r)); }); src.push("기업 카드(회사 발표·공시)"); }
+      else out.say.push(nm + "의 리스크 정리는 아직 앱에 없습니다.");
+      var bad = askCoFacts(co).filter(function (f) { return (f.impact || []).some(function (e) { return e.co === co && e.dir === "down"; }); });
+      if (bad.length) out.body += '<h3 class="ask-h">최근 악재로 표시된 사실</h3>' + askFactList(bad, 3);
+    } else if (what === "plan") {
+      var pl = (card && card.plans && card.plans.items) || [];
+      if (wait) out.say.push("자료를 불러오는 중입니다…");
+      else if (pl.length) { pl.slice(0, 4).forEach(function (p) { out.say.push("· " + p); }); src.push("기업 카드(회사 발표)"); }
+      var chm = ORDER.filter(function (ch) { return OUTL && OUTL.out && OUTL.out[ch] && ((GR && GR.edges) || []).some(function (e) { return (e[0] === co || e[1] === co) && e[3].indexOf(ch) >= 0; }); })[0];
+      if (chm) { out.say.push(CH[chm].title + " 2027 전망: " + OUTL.out[chm].line); src.push("산업 전망"); out.more.push(["#" + chm + "-outlook", CH[chm].title + " 전망"]); }
+      if (!pl.length && !chm && !wait) out.say.push(nm + "의 계획·전망 정리는 아직 앱에 없습니다.");
+    } else if (what === "cal") {
+      var ce = calItems().filter(function (ev) { return ev.cos.indexOf(co) >= 0 || (ev.due && ev.due.indexOf(co) >= 0); });
+      if (ce.length) { out.say.push(nm + "의 다가오는 일정 " + ce.length + "건이 있습니다."); out.body += '<div class="box">' + ce.slice(0, 4).map(function (ev) { return evBox(ev, true); }).join("") + "</div>"; src.push("일정"); }
+      else out.say.push(nm + "의 다가오는 일정은 앱에 없습니다.");
+    } else if (what === "deal") {
+      var dl = dealRows().concat(holdRows()).filter(function (d) { return d.co === co; }).sort(function (x, y) { return y.date.localeCompare(x.date); });
+      if (dl.length) { out.say.push(nm + "의 최근 공시 " + dl.length + "건 가운데 새것부터 보여 드립니다."); out.body += '<div class="box">' + dl.slice(0, 4).map(function (d) { return /수주|투자/.test(d.kind) ? dealLine(d, false) : holdLine(d, false); }).join("") + "</div>"; src.push("DART 공시"); }
+      else out.say.push(nm + "의 수주·투자·지분 공시는 최근 앱에 없습니다.");
+    } else if (what === "theme") {
+      var th = themesOf(co);
+      out.say.push(th.length ? jo(nm, "이", "가") + " 들어 있는 테마: " + th.map(function (t) { return t.name; }).join(", ") + "." : nm + "은(는) 앱의 테마에 들어 있지 않습니다.");
+      th.slice(0, 2).forEach(function (t) { out.more.push(["#theme=" + t.id, t.name]); });
+    } else if (what === "news") {
+      var f = askCoFacts(co);
+      out.say.push(f.length ? "최근 사실 " + f.length + "건 가운데 새것부터 보여 드립니다." : "아직 " + jo(nm, "이", "가") + " 나온 사실이 없습니다.");
+      out.body += askFactList(f, 4); src.push("Claude가 확인한 사실");
+    } else {                                                           // intro, 또는 무엇을 묻는지 모를 때: 소개 + 최근 사실
+      intro(true);
+      var f2 = askCoFacts(co);
+      if (f2.length) { out.body += '<h3 class="ask-h">최근 사실</h3>' + askFactList(f2, 2); }
+    }
+    out.src = out.src.concat(src);
+    out.co = co;
+    out.more.push(["#co-" + co, nm + " 화면"]);
+  }
+
   function askAnswer(q) {
-    var cos = askCos(q), ev = ASK_EV.filter(function (e) { return e.rx.test(q); })[0], W = watch(), mine = {};
+    var cos = askCos(q), chs = askChains(q), ths = askThemes(q), W = watch(), mine = {};
+    var ev = ASK_EV.filter(function (e) { return e.rx.test(q); })[0], iff = ASK_IF.test(q);
+    var what = (ASK_Q.filter(function (x) { return x[1].test(q); })[0] || [""])[0];
     W.forEach(function (w) { mine[w] = 1; });
-    var out = { say: [], body: "", more: [] };
-    if (cos.length >= 2 && !ev) {                                       // 두 회사 → 어떻게 이어지나
+    var out = { say: [], body: "", more: [], src: [] };
+    if (cos.length >= 2 && !(ev && iff)) {                              // 두 회사 → 어떻게 이어지나
       var a = cos[0], b = cos[1], r = linkPaths(a, b);
       if (r.d < 0) out.say.push(jo(nameOf(a), "과", "와") + " " + jo(nameOf(b), "은", "는") + " 지도의 거래 관계로 " + LINK_MAX + "다리 안에 이어지지 않습니다.");
-      else {
-        var p = r.paths[0];
-        out.say.push(nameOf(a) + "에서 " + nameOf(b) + "까지 " + r.d + "다리입니다" + (r.d > 1 ? ": " + p.map(nameOf).join(" → ") + "." : ". 바로 거래하는 사이입니다."));
-      }
+      else out.say.push(nameOf(a) + "에서 " + nameOf(b) + "까지 " + r.d + "다리입니다" + (r.d > 1 ? ": " + r.paths[0].map(nameOf).join(" → ") + "." : ". 바로 거래하는 사이입니다."));
+      if (G && SPREAD.rivals(G, a, null).some(function (x) { return x.id === b; })) out.say.push("둘은 같은 일을 하는 경쟁 묶음에도 함께 들어 있습니다.");
       var both = ALLF.filter(function (f) { var c = f.companies || []; return c.indexOf(a) >= 0 && c.indexOf(b) >= 0; });
       if (both.length) { out.say.push("둘이 함께 나온 사실이 " + both.length + "건 있습니다."); out.body += '<h3 class="ask-h">둘이 함께 나온 사실</h3>' + askFactList(both, 3); }
+      out.src.push("공급망 지도");
       out.more.push(["#link=" + a + "," + b, "길 자세히 보기"]);
       return out;
     }
     var co = cos[0];
-    if (co && ev) {                                                     // 회사 + 상황 → 만약에
+    if (co && ev && (iff || !what)) {                                    // 회사 + 가정한 일 → 만약에
       var sc = WHATIF.filter(function (w) { return w.k === ev.k; })[0];
       var s = G ? SPREAD.spread(G, { chain: null, companies: [co], impact: [{ co: co, dir: sc.d, sup: sc.sup || "", cust: sc.cust || "", peer: sc.peer || "" }] }) : [];
       var l1 = s.filter(function (x) { return x.lv === 1 && !isEntId(x.id); });
@@ -3004,59 +3146,76 @@ details.dx > .rw:first-of-type { border-top: 0; }
       var my = s.filter(function (x) { return x.lv > 0 && mine[x.id]; });
       if (my.length) out.say.push("내 종목 중에는 " + my.map(function (x) { return nameOf(x.id) + "(" + (DIRT[x.dir] || "") + (x.dir && x.dir !== "mixed" ? " 가능" : "") + ")"; }).join(", ") + "에 닿습니다.");
       out.say.push("가정: " + sc.why);
-      var past = coFacts(co).filter(function (f) { return ev.rx.test(f.text || ""); }).sort(function (x, y) { return fKey(y).localeCompare(fKey(x)); });
+      var past = askCoFacts(co).filter(function (f) { return ev.rx.test(f.text || ""); });
       if (past.length) out.body += '<h3 class="ask-h">' + esc(nameOf(co)) + "에 실제로 있었던 비슷한 일</h3>" + askFactList(past, 3);
+      out.src.push("공급망 지도");
+      out.co = co;
       out.more.push(["#whatif=" + co + "|" + sc.k, "번지는 곳 전부 보기"]);
       return out;
     }
-    if (co) {                                                           // 회사 하나 → 누구에게 사고파나 / 최근 소식
-      var rr = rel(co, null), wantSup = /누가.*(납품|공급|팔)|공급사|협력사|부품|소재/.test(q), wantCust = /고객|누구(한테|에게).*팔|어디(에|로).*팔|매출처/.test(q);
-      var f = coFacts(co).sort(function (x, y) { return fKey(y).localeCompare(fKey(x)); });
-      if (wantSup || !wantCust) {
-        var ss = wSort(rr.sup, function (x) { return wPair(x[0], co); });
-        out.say.push(ss.length ? nameOf(co) + "에 파는 곳(공급사)은 지도에 " + ss.length + "곳: " + ss.slice(0, 5).map(function (x) { var w = wPair(x[0], co); return nameOf(x[0]) + "(" + x[1] + (w && w.ratio ? ", 공시 매출의 " + wPct(w.ratio) : "") + ")"; }).join(", ") + (ss.length > 5 ? " 외" : "") + "." : nameOf(co) + "의 공급사는 지도에 없습니다.");
-      }
-      if (wantCust || !wantSup) {
-        var cc = wSort(rr.cust, function (x) { return wPair(co, x[0]); });
-        out.say.push(cc.length ? jo(nameOf(co), "이", "가") + " 파는 곳(고객)은 " + cc.length + "곳: " + cc.slice(0, 5).map(function (x) { var w = wPair(co, x[0]); return nameOf(x[0]) + "(" + x[1] + (w && w.ratio ? ", 공시 매출의 " + wPct(w.ratio) : "") + ")"; }).join(", ") + (cc.length > 5 ? " 외" : "") + "." : nameOf(co) + "의 고객은 지도에 없습니다.");
-      }
-      if (!wantSup && !wantCust) {
-        out.say.push(f.length ? "최근 사실 " + f.length + "건 중 가장 새 것: " + short(f[0].text, 70) : "아직 " + jo(nameOf(co), "이", "가") + " 나온 사실이 없습니다.");
-        var dl = dealRows().filter(function (d) { return d.co === co; }).sort(function (x, y) { return y.date.localeCompare(x.date); });
-        if (dl.length) out.body += '<h3 class="ask-h">최근 공시</h3><div class="box">' + dl.slice(0, 2).map(function (d) { return dealLine(d, false); }).join("") + "</div>";
-        out.body = '<h3 class="ask-h">최근 사실</h3>' + askFactList(f, 3) + out.body;
-      }
-      out.more.push(["#co-" + co, nameOf(co) + " 화면"]);
-      out.more.push(["#whatif=" + co, "만약에"]);
+    if (co) { askCompany(co, what, q, out); return out; }
+    var th = ths[0];
+    if (th && (/테마|관련주|수혜|종목|어디|누구|회사/.test(q) || !chs.length)) {                 // 테마 → 단계별 회사
+      out.say.push("‘" + th.name + "’: " + th.why);
+      (th.roles || []).forEach(function (r) { var m = r[1].filter(function (x) { return coInfo(x); }); if (m.length) out.say.push(r[0] + ": " + askNamesOf(m, 6) + "."); });
+      out.src.push("한다리 테마");
+      out.more.push(["#theme=" + th.id, "테마 화면"]);
       return out;
     }
-    var kw = q.replace(/[?？!.,]/g, " ").replace(/(누가|누구|어디|어떤|무슨|뭐|요즘|최근|소식|뉴스|영향|받아|받나|받을까|있어|있나|해|줘|알려|은|는|이|가|을|를|에|의|하면|되면)(?=\s|$)/g, " ").trim();
+    var ch = chs[0];
+    if (ch) {                                                            // 산업 → 전망·핵심 흐름·최근 사실·대표 종목
+      var o = OUTL && OUTL.out && OUTL.out[ch], br = brief(ch);
+      if (/관련주|종목|어디|누구|회사|수혜/.test(q)) {
+        var kr = {};
+        ((GR && GR.edges) || []).forEach(function (e) { if (e[3].indexOf(ch) >= 0) [e[0], e[1]].forEach(function (x) { if (isKRId(x) && !isEntId(x)) kr[x] = (kr[x] || 0) + 1; }); });
+        var top = Object.keys(kr).sort(function (x, y) { return kr[y] - kr[x]; });
+        out.say.push(CH[ch].title + " 지도에서 거래 관계가 많은 한국 종목: " + top.slice(0, 10).map(nameOf).join(", ") + (top.length > 10 ? " 외 " + (top.length - 10) + "곳" : "") + ".");
+        out.src.push("공급망 지도");
+      }
+      if (o) { out.say.push(CH[ch].title + " 2027 전망(" + o.toneText + "): " + o.line); if (o.kr) out.say.push("한국 종목: " + o.kr); out.src.push("산업 전망"); }
+      if (br && br.line) out.say.push("핵심 흐름: " + br.line);
+      var cf = allFacts(ch).slice(0, 3);
+      if (cf.length) out.body += '<h3 class="ask-h">' + esc(CH[ch].title) + " 최근 사실</h3>" + askFactList(cf, 3);
+      out.more.push(["#" + ch, CH[ch].title + " 화면"]);
+      return out;
+    }
+    // 그 밖: 낱말로 사실을 찾고, 수혜·피해를 물으면 공급망으로 많이 걸린 종목을 보여 준다
+    var kw = q.replace(/[?？!.,~]/g, " ").replace(/(누가|누구|어디|어떤|무슨|뭐|뭐야|요즘|최근|소식|뉴스|영향|받아|받나|받을까|있어|있나|해|줘|알려|수혜주|피해주|수혜|피해|관련주|종목|은|는|이|가|을|를|에|의|하면|되면|좀)(?=\s|$)/g, " ").replace(/\s+/g, " ").trim();
     var hits = kw ? findFacts(kw) : [];
-    if (!hits.length && kw) hits = kw.split(/\s+/).filter(function (t) { return t.length >= 2; }).reduce(function (acc, t) { return acc.length ? acc : findFacts(t); }, []);
+    if (!hits.length && kw) hits = kw.split(" ").filter(function (t) { return t.length >= 2; }).reduce(function (acc, t) { return acc.length ? acc : findFacts(t); }, []);
     if (hits.length) {
+      var want = /피해/.test(q) ? "down" : /수혜/.test(q) ? "up" : "";
+      var ag = findAgg(hits).filter(function (x) { return isKRId(x.id) && (!want || x[want] > 0); }).sort(function (x, y) { return want ? y[want] - x[want] : 0; }).slice(0, 6);
       out.say.push("‘" + kw + "’" + jo(kw, "과", "와").slice(kw.length) + " 관련된 사실이 " + hits.length + "건 있습니다.");
-      var ag = findAgg(hits).filter(function (x) { return isKRId(x.id); }).slice(0, 5);
-      if (ag.length) out.say.push("공급망으로 많이 걸리는 한국 종목: " + ag.map(function (x) { return nameOf(x.id); }).join(", ") + ".");
+      if (ag.length) out.say.push((want === "down" ? "공급망으로 악재가 많이 번진" : want === "up" ? "공급망으로 호재가 많이 번진" : "공급망으로 많이 걸리는") + " 한국 종목: " + ag.map(function (x) { return nameOf(x.id); }).join(", ") + ".");
       out.body += askFactList(hits, 4);
+      out.src.push("Claude가 확인한 사실", "공급망 지도");
       out.more.push(["#find=" + encodeURIComponent(kw), "찾기에서 전부 보기"]);
       return out;
     }
     return null;
   }
+  function askFollow(co) {
+    var n = nameOf(co);
+    return [["intro", n + " 뭐 하는 회사야?"], ["news", n + " 최근 소식"], ["earn", n + " 실적은?"], ["price", n + " 주가는?"], ["peer", n + " 경쟁사는?"], ["sup", n + "에 누가 납품해?"], ["cust", n + "는 누구한테 팔아?"], ["risk", n + " 리스크는?"], ["plan", n + " 앞으로 계획은?"], ["deal", n + " 최근 공시"], ["whatif", n + " 공장 멈추면?"]];
+  }
   function askExamples() {
     var W = watch().filter(isKRId), a = W[0] || "sec", b = W[1] || "hanmi";
-    return [nameOf(a) + " 파업하면 누가 영향받아?", nameOf(a) + "랑 " + nameOf(b) + " 어떻게 이어져?", nameOf(b) + "에 누가 납품해?", "HBM 요즘 무슨 일 있어?"];
+    return [nameOf(a) + " 뭐 하는 회사야?", nameOf(a) + " 실적은?", nameOf(b) + "에 누가 납품해?", nameOf(a) + " 파업하면 누가 영향받아?", nameOf(a) + "랑 " + nameOf(b) + " 어떻게 이어져?", "조선 요즘 어때?", "데이터센터 전력 관련주", "관세 피해주"];
   }
   function renderAsk(q) {
     q = String(q || "").trim();
-    var h = crumbs("묻기") + '<header class="ch-head"><h1>한다리에게 묻기</h1><p class="sub">회사·상황을 넣어 물으면 공급망 지도, Claude가 확인한 사실, DART 공시에서만 골라 답합니다. 없는 내용은 지어내지 않고 ‘모른다’고 합니다.</p></header>';
-    h += '<form class="search" id="askf" role="search">' + svg(IC.ask) + '<input class="inp" id="aq" type="search" autocomplete="off" enterkeyhint="search" value="' + esc(q) + '" placeholder="예: 삼성전자 파업하면 누가 영향받아?" aria-label="질문"></form>';
-    if (!q) return h + '<section class="sec"><h2>이렇게 물어보세요</h2><div class="presets">' + askExamples().map(function (x) { return '<a href="#ask=' + encodeURIComponent(x) + '">' + esc(x) + "</a>"; }).join("") + '</div><p class="rn">알아듣는 것: 회사 이름, 두 회사 사이, 파업·사고·수주·감산·값 인상·증설 같은 상황, 공급사·고객 묻기, 산업·사건 낱말.</p></section>';
+    var h = crumbs("묻기") + '<header class="ch-head"><h1>한다리에게 묻기</h1><p class="sub">회사·산업·테마를 넣어 물으면 앱 안의 기업 카드, 공급망 지도, Claude가 확인한 사실, DART 공시, 주가, 일정, 산업 전망에서 답을 찾습니다. 없는 내용은 지어내지 않습니다.</p></header>';
+    h += '<form class="search" id="askf" role="search">' + svg(IC.ask) + '<input class="inp" id="aq" type="search" autocomplete="off" enterkeyhint="search" value="' + esc(q) + '" placeholder="예: 삼성전자 뭐 하는 회사야?" aria-label="질문"></form>';
+    if (!q) return h + '<section class="sec"><h2>이렇게 물어보세요</h2><div class="presets">' + askExamples().map(function (x) { return '<a href="#ask=' + encodeURIComponent(x) + '">' + esc(x) + "</a>"; }).join("") + '</div><p class="rn">회사 이름은 줄임말도 됩니다(삼전·하닉·엔솔·현차). 회사에 대해서는 소개·실적·주가·경쟁사·공급사·고객·리스크·계획·일정·공시·최근 소식을, 산업·테마는 전망과 관련 종목을 답합니다.</p></section>';
     var r = askAnswer(q);
-    if (!r) return h + '<div class="empty"><b>질문에서 지도에 있는 회사나 사건 낱말을 찾지 못했습니다.</b><span>회사 이름을 정확히 넣어 보세요. 예: ' + esc(askExamples()[0]) + "</span></div>";
-    h += '<section class="sec"><div class="box ask-a">' + r.say.map(function (s) { return "<p>" + esc(s) + "</p>"; }).join("") + "</div>" + r.body +
+    if (!r) return h + '<div class="empty"><b>앱 안의 자료에서 답을 찾지 못했습니다.</b><span>회사·산업·테마 이름을 넣어 보세요. 예: ' + esc(askExamples()[0]) + "</span></div>" +
+      '<section class="sec"><div class="presets">' + askExamples().slice(0, 5).map(function (x) { return '<a href="#ask=' + encodeURIComponent(x) + '">' + esc(x) + "</a>"; }).join("") + "</div></section>";
+    var srcs = r.src.filter(function (x, i, a) { return a.indexOf(x) === i; });
+    h += '<section class="sec"><div class="box ask-a">' + r.say.map(function (s) { return "<p>" + esc(s) + "</p>"; }).join("") + (srcs.length ? '<p class="ask-src">근거: ' + esc(srcs.join(" · ")) + "</p>" : "") + "</div>" + r.body +
       (r.more.length ? '<div class="colinks">' + r.more.map(function (m) { return '<a href="' + esc(m[0]) + '">' + esc(m[1]) + "</a>"; }).join("") + "</div>" : "") + "</section>";
-    h += '<p class="rn">답의 문장은 지도·사실·공시를 정해진 틀에 채운 것입니다. 호재·악재 가능은 거래 관계로 계산한 것이라 규모는 모르고, ‘공시 매출의 X%’가 붙은 것만 공시로 확인된 거래입니다. 투자 추천이 아닙니다.</p>';
+    if (r.co) h += '<section class="sec"><h2>' + esc(nameOf(r.co)) + "에 대해 더 묻기</h2>" + '<div class="presets">' + askFollow(r.co).map(function (x) { return '<a href="#ask=' + encodeURIComponent(x[1]) + '">' + esc(x[1].replace(nameOf(r.co), "").replace(/^\s*(는|에|은)?\s*/, "") || x[1]) + "</a>"; }).join("") + "</div></section>";
+    h += '<p class="rn">답의 문장은 앱 안의 자료를 정해진 틀에 채운 것입니다. 호재·악재 가능은 거래 관계로 계산한 것이라 규모는 모릅니다. 투자 추천이 아닙니다.</p>';
     return h;
   }
 

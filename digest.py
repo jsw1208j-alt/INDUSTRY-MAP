@@ -3,7 +3,8 @@
 구글 뉴스 RSS 로 모은 data/news.json 을 재료로, 산업·기업별로 '확인된 사실'만 짧게 정리한다.
 요약은 사람이 아니라 Claude 가 쓴다. 이 파일은 Claude 앞뒤의 기계 작업만 맡는다.
 
-  1) prep    : 지난 N시간 기사 묶음을 산업별로 골라 work/digest_input.json 에 쓴다 (Claude 가 읽을 재료)
+  1) prep    : 지난 N시간(--since-last 면 지난 요약 뒤부터) 기사 묶음을 산업별로 골라 work/digest_input.json 에 쓴다 (Claude 가 읽을 재료)
+               등급표에 없는 매체의 단독 기사는 DART 공시나 무게 있는 말이 있을 때만 살리고 "rescued" 로 표시한다
   2) (Claude): 재료의 기사를 열어 읽고, 사실만 골라 work/digest_draft.json 에 쓴다
   3) check   : 초안을 검사한다. 통과한 사실만 data/digest.json 에 싣는다 (--publish)
 
@@ -32,7 +33,7 @@ data/digest.json 은 구글 뉴스 재료로 만든 것이라 개인판 전용�
   - 같은 id 의 사실이 다른 호재·악재 표시로 다시 실리면 data/corrections.json 에 남는다 (tools/fixes.py)
   - 재료(기사 제목)와 실린 사실·표시를 data/train/YYYY-MM.jsonl 에 한 줄씩 쌓는다 (근거 구절은 넣지 않는다)
 
-  python digest.py prep  [--hours 2] [--per-chain 8] [--chains ai-chip,hbm]
+  python digest.py prep  [--hours 2 | --since-last] [--per-chain 12] [--chains ai-chip,hbm]
   python digest.py check [--draft work/digest_draft.json] [--publish]
   python digest.py check --store month [--draft work/month_draft.json] [--publish]
 """
@@ -48,6 +49,8 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 NEWS = os.path.join(ROOT, "data", "news.json")
 CHAINS = os.path.join(ROOT, "config", "chains.json")
 COMPANIES = os.path.join(ROOT, "config", "companies.json")
+SOURCES = os.path.join(ROOT, "config", "sources.json")
+DEALS = os.path.join(ROOT, "data", "deals.json")
 WORK = os.path.join(ROOT, "work")
 INPUT = os.path.join(WORK, "digest_input.json")
 DRAFT = os.path.join(WORK, "digest_draft.json")
@@ -94,19 +97,84 @@ def iso(t):
 
 
 # ── 1) 재료 고르기
-def pick(news, hours=4, per_chain=8, only=None, now=None):
+# 기사가 하나뿐인 묶음은 1~4등급 언론사일 때만 쓴다. 등급표에 없는 매체(5등급)의 단독 기사라도
+#   - 같은 회사의 DART 공시가 그 무렵(앞뒤 3일)에 있으면                       → rescued "dart"  (전문지만큼 앞에)
+#   - 지도 회사 이름이 붙어 있고 제목에 수주·계약·인수 같은 무게 있는 말이 있으면 → rescued "weighty" (기타 일간만큼 앞에)
+# 살린다. 블로그·번역·자동 시세 글(config/sources.json 의 no_rescue)과 5등급에 직접 적은 매체는 살리지 않는다.
+WEIGHTY = re.compile(r"수주|공급\s*계약|계약\s*체결|단일판매|인수|합병|매각|증설|착공|준공|신규\s*공장|투자\s*확대|양산|"
+                     r"승인|허가|품목허가|임상|기술\s*이전|라이선스|실적|영업이익|영업손실|매출|적자|흑자|가동\s*중단|파업|"
+                     r"리콜|화재|사고|소송|제재|관세|IPO|상장|공모|유상증자|최대주주|파산|회생|감산|증산|단가|가격\s*인상|가격\s*인하")
+RESCUE_TIER = {"dart": 3, "weighty": 4}
+DART_DAYS = 3
+
+
+def rescue_reason(c, block=(), deals=None):
+    """5등급 단독 묶음을 살릴 까닭 ("dart" | "weighty" | "")"""
+    src = re.sub(r"\s+", "", (c.get("source") or "")).lower()
+    if src in block:
+        return ""
+    cos = c.get("companies") or []
+    if not cos or len(cos) > 3:          # 회사가 여럿 붙은 묶음은 대개 시황·종목 모음 기사다
+        return ""
+    day = (c.get("published") or "")[:10]
+    if deals and day:
+        d0 = dt.date.fromisoformat(day)
+        for co in cos:
+            for d in deals.get(co, ()):
+                if abs((dt.date.fromisoformat(d) - d0).days) <= DART_DAYS:
+                    return "dart"
+    return "weighty" if WEIGHTY.search(c.get("title") or "") else ""
+
+
+def sources_block(sources):
+    """살리지 않을 매체 이름 (no_rescue + 5등급에 직접 적은 곳)"""
+    names = list((sources or {}).get("no_rescue") or []) + list((((sources or {}).get("tiers") or {}).get("5") or {}).get("names") or [])
+    return {re.sub(r"\s+", "", n).lower() for n in names}
+
+
+def deals_by_co(deals):
+    out = {}
+    for r in (deals or {}).get("rows") or []:
+        if r.get("co") and r.get("date"):
+            out.setdefault(r["co"], []).append(r["date"])
+    return out
+
+
+def since_last_hours(prev, now, lo=2, hi=24):
+    """지난 요약 구간 끝부터 지금까지 몇 시간인지 (요약이 빠진 회차를 메우려고). lo~hi 시간 안으로."""
+    try:
+        last = parse_ts(prev["window"]["to"])
+    except (TypeError, KeyError, ValueError):
+        return lo
+    h = (now - last).total_seconds() / 3600 + 0.25          # 15분 겹쳐서 경계의 기사를 놓치지 않는다
+    return round(min(hi, max(lo, h)), 2)
+
+
+def pick(news, hours=4, per_chain=8, only=None, now=None, block=(), deals=None):
     now = now or parse_ts(news["updated"])
     cut = now - dt.timedelta(hours=hours)
     out = {}
     for cid, items in news.get("chains", {}).items():
         if only and cid not in only:
             continue
-        fresh = [c for c in items if parse_ts(c["published"]) >= cut]
-        fresh = [c for c in fresh if (c.get("count") or 1) > 1 or (c.get("tier") or 5) <= MAX_TIER]
-        fresh.sort(key=lambda c: (-(c.get("count") or 1), c.get("tier") or 5, c["published"]))
+        fresh, why = [], {}
+        for c in items:
+            if parse_ts(c["published"]) < cut:
+                continue
+            if (c.get("count") or 1) > 1 or (c.get("tier") or 5) <= MAX_TIER:
+                fresh.append(c)
+                continue
+            r = rescue_reason(c, block, deals)
+            if r:
+                why[c["id"]] = r
+                fresh.append(c)
+
+        def rank_tier(c):
+            return RESCUE_TIER.get(why.get(c["id"]), c.get("tier") or 5)
+        fresh.sort(key=lambda c: (-(c.get("count") or 1), rank_tier(c), c["published"]))
         if not fresh:
             continue
-        out[cid] = [{
+        out[cid] = [dict({
             "cluster_id": c["id"],
             "published": c["published"],
             "count": c.get("count") or 1,
@@ -116,7 +184,7 @@ def pick(news, hours=4, per_chain=8, only=None, now=None):
                          for a in (c.get("articles") or [{"title": c["title"], "source": c.get("source"),
                                                           "tier": c.get("tier"), "link": c.get("link"),
                                                           "published": c["published"]}])],
-        } for c in fresh[:per_chain]]
+        }, **({"rescued": why[c["id"]]} if c["id"] in why else {})) for c in fresh[:per_chain]]
     return {"window": {"from": iso(cut), "to": iso(now)}, "hours": hours, "chains": out}
 
 
@@ -409,7 +477,8 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("prep")
     p.add_argument("--hours", type=float, default=2)
-    p.add_argument("--per-chain", type=int, default=8)
+    p.add_argument("--since-last", action="store_true", help="지난 요약 구간 끝부터 지금까지 (2~24시간)")
+    p.add_argument("--per-chain", type=int, default=12)
     p.add_argument("--chains", default="")
     c = sub.add_parser("check")
     c.add_argument("--draft", default=None)
@@ -419,10 +488,17 @@ def main(argv=None):
 
     if a.cmd == "prep":
         only = {x for x in a.chains.split(",") if x} or None
-        res = pick(load(NEWS), a.hours, a.per_chain, only)
+        news = load(NEWS)
+        hours = a.hours
+        if a.since_last:
+            hours = since_last_hours(load(OUT) if os.path.exists(OUT) else None, parse_ts(news["updated"]))
+        src = load(SOURCES) if os.path.exists(SOURCES) else {}
+        deals = deals_by_co(load(DEALS)) if os.path.exists(DEALS) else {}
+        res = pick(news, hours, a.per_chain, only, block=sources_block(src), deals=deals)
         save(INPUT, res)
         n = sum(len(v) for v in res["chains"].values())
-        print(f"재료: {len(res['chains'])}개 산업, 기사 묶음 {n}개 → {os.path.relpath(INPUT, ROOT)}")
+        r = sum(1 for v in res["chains"].values() for c in v if c.get("rescued"))
+        print(f"재료: 최근 {hours}시간, {len(res['chains'])}개 산업, 기사 묶음 {n}개 (등급 없는 단독 기사 살림 {r}) → {os.path.relpath(INPUT, ROOT)}")
         return 0
 
     monthly = a.store == "month"

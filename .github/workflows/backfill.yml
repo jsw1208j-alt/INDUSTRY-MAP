@@ -1,0 +1,61 @@
+name: 지난 수주 공시 채우기
+
+# 손으로 한 번(또는 한도에 걸려 멈췄으면 다음 날 한 번 더) 돌린다.
+# OpenDART 에서 지도 회사의 지난 단일판매ㆍ공급계약 공시를 받아 data/contracts_old.json 에 쌓고 가중치를 다시 센다.
+# 이미 받은 접수번호는 다시 받지 않는다. data/contracts_old.json 은 이 작업만 쓴다.
+on:
+  workflow_dispatch:
+    inputs:
+      years:
+        description: "몇 년 전까지"
+        default: "3"
+      max_docs:
+        description: "이번에 받을 원문 수 (하루 한도 2만 건 안에서)"
+        default: "6000"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: backfill
+  cancel-in-progress: false
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 테스트
+        run: python -m unittest -q test_weights.py
+
+      - name: 지난 공시 받기
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+        run: python -u tools/contracts_backfill.py --years "${{ inputs.years }}" --max-docs "${{ inputs.max_docs }}"
+
+      - name: 결과 저장
+        if: always()
+        run: |
+          git config user.name "backfill-bot"
+          git config user.email "backfill-bot@users.noreply.github.com"
+          for i in 1 2 3; do
+            git fetch -q origin main
+            git reset -q --soft origin/main
+            git restore --staged . 2>/dev/null || true
+            git checkout origin/main -- data/contracts.json data/deals.json data/graph.json config/ 2>/dev/null || true
+            python tools/weights.py
+            git add data/contracts_old.json data/contracts.json data/weights.json
+            if git diff --cached --quiet; then echo "바뀐 것 없음"; exit 0; fi
+            git commit -q -m "지난 수주 공시 채움 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')"
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 20
+          done
+          echo "저장 실패"; exit 1

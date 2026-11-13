@@ -1,0 +1,253 @@
+"""tools/weights.py · tools/contracts_backfill.py 테스트 (인터넷 없이 돈다)"""
+import io
+import json
+import sys
+import unittest
+import zipfile
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / "tools"))
+import contracts_backfill as B  # noqa: E402
+import weights as W  # noqa: E402
+
+COS = {
+    "kepco": {"name": "한국전력", "aliases": ["한국전력", "한전"], "country": "KR", "code": "015760"},
+    "kai": {"name": "한국항공우주(KAI)", "aliases": ["한국항공우주", "KAI"], "country": "KR", "code": "047810"},
+    "lselec": {"name": "LS일렉트릭", "aliases": ["LS ELECTRIC", "LS일렉"], "country": "KR", "code": "010120"},
+    "lguplus": {"name": "LG유플러스", "aliases": ["LG유플러스"], "country": "KR", "code": "032640"},
+    "kal": {"name": "대한항공", "aliases": ["대한항공"], "country": "KR", "code": "003490"},
+    "alstom": {"name": "알스톰", "aliases": ["알스톰"], "country": "FR", "code": "ALO"},
+    "di": {"name": "디아이", "aliases": ["디아이"], "country": "KR", "code": "003160"},
+    "bats": {"name": "BAT", "aliases": ["BAT"], "country": "GB", "code": "BATS"},
+    "hj": {"name": "HJ중공업", "aliases": [], "country": "KR", "code": "097230"},
+    "tes": {"name": "테스", "aliases": [], "country": "KR", "code": "095610"},
+    "skh": {"name": "SK하이닉스", "aliases": ["하이닉스"], "country": "KR", "code": "000660"},
+    "harimh": {"name": "하림지주", "aliases": [], "country": "KR", "code": "003380"},
+    "panocean": {"name": "팬오션", "aliases": [], "country": "KR", "code": "028670"},
+}
+NAMES = {"owners": ["글로벌 선주·해운사", "—", "GL", "배를 사는 쪽"], "dapa": ["한국 방위사업청", "—", "KR", "국내 무기 구매"]}
+ALIAS = json.loads((Path(__file__).resolve().parent / "config/party_alias.json").read_text(encoding="utf-8"))
+
+
+def R():
+    return W.Resolver(COS, NAMES, ALIAS)
+
+
+class Names(unittest.TestCase):
+    def test_norm(self):
+        self.assertEqual(W.norm("㈜대한항공"), "대한항공")
+        self.assertEqual(W.norm("한국동서발전(주)"), "한국동서발전")
+        self.assertEqual(W.norm("주식회사 엘지유플러스"), "lg유플러스")
+        self.assertEqual(W.norm("LS ELECTRIC AMERICA Inc."), "lselectricamerica")
+        self.assertEqual(W.norm("Netflix Worldwide Entertainment, LLC"), "netflixworldwideentertainment")
+        self.assertEqual(W.norm("Chengdu BOE Display Technology Co., Ltd."), "chengduboedisplaytechnology")
+        self.assertEqual(W.norm("조달청 (수요기관 : 부산광역시 건설본부)"), "조달청")
+        self.assertEqual(W.norm("KT&G"), "ktg")
+        self.assertEqual(W.norm(""), "")
+
+    def test_resolve(self):
+        r = R()
+        self.assertEqual(r("㈜대한항공"), ("kal", "exact"))
+        self.assertEqual(r("한국전력공사"), ("kepco", "alias"))
+        self.assertEqual(r("한국동서발전㈜"), ("kepco", "sub"))           # 발전 자회사 → 한전
+        self.assertEqual(r("한국서부발전주식회사"), ("kepco", "sub"))
+        self.assertEqual(r("한국항공우주산업(주)"), ("kai", "alias"))
+        self.assertEqual(r("LS ELECTRIC AMERICA Inc."), ("lselec", "sub"))
+        self.assertEqual(r("주식회사 엘지유플러스"), ("lguplus", "alias"))
+        self.assertEqual(r("방위사업청"), ("dapa", "alias"))
+        self.assertEqual(r("알스톰 이스라엘"), ("alstom", "sub"))       # 낱말 경계에서 끝나는 앞부분
+        self.assertEqual(r("아프리카 소재 선사"), ("owners", "group"))
+
+    def test_resolve_refuses(self):
+        r = R()
+        self.assertEqual(r("한국항공우주연구원"), (None, "public"))     # 한국항공우주 + 연구원 ≠ KAI
+        self.assertEqual(r("주식회사 디아이씨"), (None, "none"))        # 세 글자 앞부분은 맞추지 않는다
+        self.assertEqual(r("Battery Pack 생산 기업"), (None, "hidden"))  # BAT 아님
+        self.assertEqual(r("글로벌 제약사"), (None, "hidden"))
+        self.assertEqual(r(", 판매 공급지역에 관해서는 유보기한 종료 후 공시할 예정입니다."), (None, "hidden"))
+        self.assertEqual(r("영통2구역 주택재건축정비사업조합"), (None, "skip"))
+        self.assertEqual(r("개인"), (None, "skip"))
+        self.assertEqual(r("국가철도공단"), (None, "public"))
+        self.assertEqual(r("Umicore SA"), (None, "none"))
+        self.assertEqual(r(None), (None, "unnamed"))
+
+    def test_paren_english(self):
+        cos = dict(COS, glovis={"name": "현대글로비스", "aliases": [], "country": "KR", "code": "086280"})
+        r = W.Resolver(cos, NAMES, ALIAS)
+        self.assertEqual(r("현대글로비스(HYUNDAI GLOVIS Co., LTD.)"), ("glovis", "exact"))
+
+    def test_ambiguous_exact_dropped(self):
+        cos = {"a": {"name": "머크", "aliases": []}, "b": {"name": "머크", "aliases": []}}
+        self.assertEqual(W.Resolver(cos, {}, {})("머크"), (None, "none"))
+
+
+def deal(i, co, date, party, amt, ratio, kind="수주", title="단일판매ㆍ공급계약체결", what=None, fix=None, start=None):
+    x = {"party": party, "amt": amt, "ratio": ratio}
+    if what:
+        x["what"] = what
+    if start:
+        x["start"] = start
+    r = {"id": i, "co": co, "date": date, "kind": kind, "title": title, "x": x}
+    if fix:
+        r["fix"] = 1
+    return r
+
+
+class Ledger(unittest.TestCase):
+    def test_merge_keeps_and_fills(self):
+        led = {"rows": {"1": {"co": "tes", "date": "2026-01-01", "kind": "수주", "party": "SK하이닉스"}}}
+        rows, added = W.merge_ledger(led, [deal("1", "tes", "2026-01-01", "SK하이닉스", 100, 5.0),
+                                           deal("2", "tes", "2026-02-01", "SK하이닉스", 50, 2.0),
+                                           {"id": "3", "co": "tes", "date": "2026-02-01", "kind": "지분 투자"}], "2026-03-01")
+        self.assertEqual(added, 1)
+        self.assertEqual(rows["1"]["amt"], 100)          # 빈칸만 채움
+        self.assertNotIn("3", rows)                       # 수주만
+
+    def test_merge_drops_old(self):
+        led = {"rows": {"1": {"co": "tes", "date": "2020-01-01", "kind": "수주"}}}
+        rows, _ = W.merge_ledger(led, [], "2026-03-01")
+        self.assertEqual(rows, {})
+
+    def test_slim_flags(self):
+        o = W.slim(deal("1", "harimh", "2026-01-01", "Vale", 1, 1.0, title="단일판매ㆍ공급계약체결(자회사의 주요경영사항)", fix=1))
+        self.assertEqual(o["via"], "자회사")
+        self.assertEqual(o["fix"], 1)
+
+
+class Weights(unittest.TestCase):
+    def setUp(self):
+        self.edges = [["tes", "skh", "장비", []], ["kepco", "hj", "x", []]]
+
+    def build(self, deals, today="2026-11-13"):
+        rows, _ = W.merge_ledger({}, deals, today)
+        return W.build(rows, R(), self.edges, today)
+
+    def test_pair_sums(self):
+        w = self.build([deal("1", "tes", "2026-10-01", "SK하이닉스", 100, 13.5, what="장비 A"),
+                        deal("2", "tes", "2026-11-01", "SK하이닉스", 50, 20.0, what="장비 B"),
+                        deal("3", "tes", "2025-01-01", "SK하이닉스", 999, 99.0)])   # 1년 넘음
+        p = w["pairs"]["tes>skh"]
+        self.assertEqual((p["n"], p["amt"], p["ratio"], p["max"]), (2, 150, 33.5, 20.0))
+        self.assertEqual((p["first"], p["last"], p["lv"], p["edge"]), ("2026-10-01", "2026-11-01", 3, 1))
+        self.assertEqual(p["ids"], ["2", "1"])
+        self.assertEqual(w["by_cust"]["skh"], ["tes"])
+        self.assertEqual(w["by_co"]["tes"]["top"], ["skh"])
+        self.assertEqual(w["new_pairs"], [])
+
+    def test_new_and_reverse_pairs(self):
+        w = self.build([deal("1", "hj", "2026-10-01", "한국전력공사", 100, 5.0),
+                        deal("2", "panocean", "2026-10-02", "방위사업청", 10, 1.0)])
+        self.assertEqual(w["pairs"]["hj>kepco"]["edge"], -1)          # 지도에는 반대 방향만 있다
+        self.assertEqual(w["new_pairs"], ["panocean>dapa"])
+
+    def test_new_pairs_order(self):
+        w = self.build([deal("1", "hj", "2026-11-01", "방위사업청", 10, 2.0),
+                        deal("2", "tes", "2026-09-01", "방위사업청", 10, 45.0),
+                        deal("3", "panocean", "2026-10-01", "방위사업청", 10, 3.0)])
+        self.assertEqual(w["new_pairs"], ["tes>dapa", "hj>dapa", "panocean>dapa"])   # 비중 큰 묶음 먼저, 그다음 최근
+
+    def test_hidden_and_public_counted(self):
+        w = self.build([deal("1", "hj", "2026-10-01", "글로벌 대형기업", 100, 5.0),
+                        deal("2", "hj", "2026-10-02", "국가철도공단", 10, 1.0),
+                        deal("3", "hj", "2026-10-03", "Umicore SA", 10, 1.0)])
+        b = w["by_co"]["hj"]
+        self.assertEqual((b["n"], b["named"], b["public"], b["hidden"], b.get("other")), (3, 0, 1, 1, 1))
+        self.assertEqual(w["unmatched"], [["Umicore SA", 1]])
+        self.assertEqual(w["pairs"], {})
+
+    def test_holding_duplicate(self):
+        sub = "단일판매ㆍ공급계약체결(자회사의 주요경영사항)"
+        w = self.build([deal("1", "panocean", "2026-10-22", "SK하이닉스", 2117, 3.9),
+                        deal("2", "harimh", "2026-10-22", "SK하이닉스", 2117, 3.9, title=sub),
+                        deal("3", "harimh", "2026-10-25", "LS ELECTRIC", 500, 9.0, title=sub)])
+        self.assertIn("panocean>skh", w["pairs"])
+        self.assertNotIn("harimh>skh", w["pairs"])                    # 같은 계약을 다시 낸 것
+        p = w["pairs"]["harimh>lselec"]
+        self.assertEqual((p["n"], p["ratio"], p["via"]), (1, 0.0, "자회사"))   # 비율은 자회사 매출 기준이라 뺀다
+        self.assertNotIn("harimh>lselec", w["new_pairs"])             # 지도에서는 자회사 칸과 이어야 한다
+
+    def test_correction_supersedes(self):
+        w = self.build([deal("1", "hj", "2026-08-01", "LS ELECTRIC", 100, 5.0, what="변전소 공사"),
+                        deal("2", "hj", "2026-11-01", "LS ELECTRIC", 140, 7.0, what="변전소 공사", fix=1,
+                             start="2026-07-30")])
+        p = w["pairs"]["hj>lselec"]
+        self.assertEqual((p["n"], p["amt"], p["ratio"]), (1, 140, 7.0))
+        self.assertEqual(p["last"], "2026-07-30")                     # 정정은 계약 시작일로 본다
+        self.assertEqual(p["seen"], "2026-11-01")                     # 화면에는 최근 공시일
+        self.assertNotIn("new", p)                                    # 새 계약 공시는 아니다
+        self.assertEqual(w["how"]["superseded"], 1)
+
+    def test_cancel(self):
+        w = self.build([deal("1", "hj", "2026-08-01", "LS ELECTRIC", 100, 5.0),
+                        deal("2", "hj", "2026-10-01", "LS ELECTRIC", None, None, kind="수주 해지")])
+        p = w["pairs"]["hj>lselec"]
+        self.assertEqual((p["n"], p["cut"]), (1, 1))
+
+    def test_real_files_shape(self):
+        root = Path(__file__).resolve().parent
+        w = json.loads((root / "data/weights.json").read_text(encoding="utf-8"))
+        for k in ("pairs", "by_co", "by_cust", "new_pairs", "unmatched", "since"):
+            self.assertIn(k, w)
+        for k, p in w["pairs"].items():
+            self.assertEqual(k, p["sup"] + ">" + p["cust"])
+            self.assertIn(p["lv"], (1, 2, 3))
+
+
+def fake_zip(name, text):
+    b = io.BytesIO()
+    with zipfile.ZipFile(b, "w") as z:
+        z.writestr(name, text)
+    return b.getvalue()
+
+
+class Backfill(unittest.TestCase):
+    def test_run(self):
+        corp = ("<result><list><corp_code>00000001</corp_code><corp_name>테스</corp_name><stock_code>095610</stock_code></list>"
+                "<list><corp_code>00000002</corp_code><corp_name>비상장</corp_name><stock_code> </stock_code></list></result>")
+        lists = {"00000001": {"status": "000", "total_page": 1, "list": [
+            {"rcept_no": "20250101000001", "rcept_dt": "20250101", "report_nm": "단일판매ㆍ공급계약체결"},
+            {"rcept_no": "20250102000002", "rcept_dt": "20250102", "report_nm": "[기재정정]단일판매ㆍ공급계약체결"},
+            {"rcept_no": "20250103000003", "rcept_dt": "20250103", "report_nm": "분기보고서"},
+            {"rcept_no": "20250104000004", "rcept_dt": "20250104", "report_nm": "단일판매ㆍ공급계약해지"},
+            {"rcept_no": "20250105000005", "rcept_dt": "20250105", "report_nm": "단일판매ㆍ공급계약체결"}]}}
+
+        def fetch(path, key, **q):
+            if path == "corpCode.xml":
+                return fake_zip("CORPCODE.xml", corp)
+            return json.dumps(lists.get(q["corp_code"], {"status": "013"})).encode()
+
+        doc = ("1. 판매ㆍ공급계약 내용 반도체 장비 2. 계약내역 계약금액 총액(원) 4,808,000,000 최근 매출액(원) 35,111,573,234 "
+               "매출액 대비(%) 13.69 3. 계약상대 SK하이닉스 - 회사와의 관계 없음 시작일 2025-01-01 종료일 2025-12-31")
+        new, st = B.run("k", COS, {"20250105000005"}, years=3, max_docs=10, today="2026-11-13", fetch=fetch,
+                        fetch_doc=lambda k, r: doc, sleep=0, log=lambda *_: None)
+        self.assertEqual(set(new), {"20250101000001", "20250102000002", "20250104000004"})
+        a = new["20250101000001"]
+        self.assertEqual((a["co"], a["date"], a["party"], a["amt"]), ("tes", "2025-01-01", "SK하이닉스", 4808000000))
+        self.assertEqual(new["20250102000002"]["fix"], 1)
+        self.assertEqual(new["20250104000004"]["kind"], "수주 해지")
+        self.assertEqual((st["docs"], st["stop"]), (2, None))
+
+    def test_limit_stops(self):
+        def fetch(path, key, **q):
+            if path == "corpCode.xml":
+                return fake_zip("C.xml", "<list><corp_code>00000001</corp_code><stock_code>095610</stock_code></list>")
+            return json.dumps({"status": "020", "message": "요청 제한"}).encode()
+        new, st = B.run("k", COS, set(), fetch=fetch, fetch_doc=lambda k, r: "", sleep=0, log=lambda *_: None,
+                        today="2026-11-13")
+        self.assertEqual(new, {})
+        self.assertTrue(st["stop"].startswith("한도"))
+
+    def test_doc_budget(self):
+        corp = "<list><corp_code>00000001</corp_code><stock_code>095610</stock_code></list>"
+        lst = {"status": "000", "total_page": 1, "list": [
+            {"rcept_no": "2025010100000%d" % i, "rcept_dt": "20250101", "report_nm": "단일판매ㆍ공급계약체결"} for i in range(3)]}
+
+        def fetch(path, key, **q):
+            return fake_zip("C.xml", corp) if path == "corpCode.xml" else json.dumps(lst).encode()
+        new, st = B.run("k", COS, set(), max_docs=1, fetch=fetch, fetch_doc=lambda k, r: "", sleep=0,
+                        log=lambda *_: None, today="2026-11-13")
+        self.assertEqual((len(new), st["docs"]), (1, 1))             # 원문을 못 받은 것은 다음 실행으로 미룬다
+
+
+if __name__ == "__main__":
+    unittest.main()

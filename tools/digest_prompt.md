@@ -44,6 +44,7 @@
    - 문장에 회사 이름이 나오면 `companies` 에 그 종목 id 를 빠뜨리지 않는다. 내 종목 피드와 레이더가 이것으로 사실을 찾는다.
    - 이미 실린 사실의 표시를 고치려면 `tools/impact_backfill.py` 를 쓴다 (파일 머리말 참고).
 7. `python digest.py check` 로 검사하고, 떨어진 항목은 고치거나 지운다. 지어서 통과시키지 않는다.
+   - 읽다가 **이미 실린 사실이 틀렸음**을 알게 되면(숫자·상대방·날짜를 잘못 옮김, 같은 일을 두 번 실음, 오보로 밝혀짐, 호재·악재 표시가 지나침) 새 사실로 덮지 말고 `work/fixes.json` 에 적어 `python tools/fixes.py` 로 고친다. 형식은 그 파일 머리말. `reason` 에 까닭을 한 줄로 꼭 적는다. 고친 것은 `data/corrections.json` 에 남고 화면의 '고친 기록'에 그대로 보인다. 틀린 것을 조용히 지우지 않는다.
 8. `python digest.py check --publish` → `data/digest.json` 갱신.
    - 이어서 `python digest.py check --draft work/digest_draft.json --store month --publish` → `data/digest_month.json`(9월 이후 주요 사실, 120일 보관)에도 쌓는다. 실적·수주·정책·사고처럼 한 달 뒤에도 의미가 있는 사실만 남기고 싶으면, 그 사실만 담은 초안을 따로 써서 넣어도 된다. 여기서 떨어진 것(날짜·근거 없음)은 고치거나 뺀다.
 9. 산업별 핵심 흐름(`data/brief.json`)을 새 사실에 맞게 고친다. 개인판 2 화면 맨 위에 보이는 산업 요약이다.
@@ -60,7 +61,7 @@
    - 테마(`data/themes.json`): 여러 산업에 걸친 새 흐름이 사실 셋 이상으로 확인되면 테마를 만든다(`id`·`name`·`why`·`kw` 낱말·`roles` 단계별 회사 id). `why` 에는 숫자와 전망을 쓰지 않는다. `data/trends.json`(떠오르는 낱말, 자동)을 힌트로 볼 수 있다. 이미 있는 테마에 새 회사가 분명히 들어가면 그 단계에 더한다.
    - `python tools/deep_check.py --drop` 이 통과해야 한다 (보관 기간이 지난 사실 id 는 지운다).
    - 끝으로 `python tools/reported.py` 를 돌려 `data/reported.json`('다음 차례' 화면: 이번 분기 실적이 나온 회사와 아직인 회사)을 새로 만든다. 분기가 바뀌면 `data/earnings.json` 의 `quarter` 를 먼저 고친다.
-10. `python -m unittest -q test_digest.py test_reported.py test_events.py test_signals.py` 통과를 확인하고, `data/digest.json`·`data/digest_month.json`·`data/brief.json`·`data/earnings.json`·`data/metrics.json`·`data/reported.json`·`data/issues.json`·`data/catalysts.json`·`data/outlook_track.json`·`data/themes.json` 만 커밋해 `main` 에 올린다. 메시지: `팩트 요약 HH:MM`.
+10. `python -m unittest -q test_digest.py test_fixes.py test_reported.py test_events.py test_signals.py` 통과를 확인하고, `data/digest.json`·`data/digest_month.json`·`data/brief.json`·`data/earnings.json`·`data/metrics.json`·`data/reported.json`·`data/issues.json`·`data/catalysts.json`·`data/outlook_track.json`·`data/themes.json`·`data/corrections.json`·`data/train/` 만 커밋해 `main` 에 올린다. (`data/train/YYYY-MM.jsonl` 은 `--publish` 가 재료 제목과 실린 사실을 쌓는 학습 기록이다.) 메시지: `팩트 요약 HH:MM`.
    - 수집기도 매시간 main 에 커밋하므로 올리기 전에 `git pull --rebase origin main` 을 한다. 밀리면 한 번 더 받고 다시 올린다.
    - 통과한 사실이 0개면 커밋하지 않는다.
 11. 끝나면 산업별로 몇 개를 올렸는지, 검사에서 몇 개가 떨어졌는지 한두 줄로 남긴다.

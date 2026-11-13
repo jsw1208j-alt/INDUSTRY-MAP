@@ -8,6 +8,7 @@
                  "add_companies": ["hanmi"]}}
 
 add_companies 는 문장에 이름이 나오는데 companies 에 빠져 있던 종목을 채운다.
+reason 을 적으면 이미 있던 표시를 바꿀 때 정정 기록(data/corrections.json)에 그 까닭으로 남는다.
 digest.py 의 검사(clean_impact)를 그대로 거치고, 하나라도 걸리면 아무것도 저장하지 않는다.
 
   python tools/impact_backfill.py [입력 파일] [--dry-run]
@@ -61,12 +62,13 @@ def main(argv):
     src = Path(args[0]) if args else ROOT / "work/impact_backfill.json"
     marks = json.loads(src.read_text(encoding="utf-8"))
     companies = json.loads((ROOT / "config/companies.json").read_text(encoding="utf-8"))
-    stores, errors, found, total = {}, [], set(), 0
+    stores, before, errors, found, total = {}, {}, [], set(), 0
     for name in FILES:
         p = ROOT / name
         if not p.exists():
             continue
         stores[name] = json.loads(p.read_text(encoding="utf-8"))
+        before[name] = json.loads(p.read_text(encoding="utf-8"))
         n, errs, hit = apply(stores[name], marks, companies)
         total += n
         found |= hit
@@ -84,6 +86,18 @@ def main(argv):
             with open(ROOT / name, "w", encoding="utf-8") as fh:
                 json.dump(store, fh, ensure_ascii=False, indent=1)
                 fh.write("\n")
+        # 이미 있던 표시를 바꾼 것은 정정 기록에 남긴다 (처음 붙인 표시는 남기지 않는다). 같은 사실이 두 파일에 있으면 한 번만.
+        sys.path.insert(0, str(ROOT / "tools"))
+        import fixes  # noqa: E402
+        rows, seen = [], set()
+        for name, store in stores.items():
+            for r in fixes.mark_changes(before[name], store, "", "impact_backfill"):
+                if r["id"] not in seen:
+                    seen.add(r["id"])
+                    r["reason"] = (marks.get(r["id"]) or {}).get("reason") or "표시를 고침"
+                    rows.append(r)
+        if rows:
+            print(f"정정 기록 {fixes.append(rows)}건")
     print(f"표시 {len(marks)}건 확인, 파일 속 사실 {total}곳 {'바뀔 예정' if dry else '저장'}")
     return 0
 

@@ -39,7 +39,8 @@ const OPTIONAL = [
 ];
 
 // ── 출시판에 있으면 안 되는 것 (넣는 목록을 잘못 고쳤을 때를 대비한 2차 검사)
-const FORBIDDEN_FILES = ["data/news.json", "data/status.json", "data/digest.json", "data/digest_month.json", "data/brief.json", "data/earnings.json", "data/metrics.json", "data/issues.json", "data/catalysts.json", "data/outlook_track.json", "data/themes.json", "data/buzz.json", "data/buzz_hist.json", "data/trends.json", "v2.html", "map2.html"];   // digest.json·v2.html: 구글 뉴스 기사로 만든 요약 (개인판 2)
+const FORBIDDEN_FILES = ["data/news.json", "data/status.json", "data/digest.json", "data/digest_month.json", "data/brief.json", "data/earnings.json", "data/metrics.json", "data/issues.json", "data/catalysts.json", "data/outlook_track.json", "data/themes.json", "data/buzz.json", "data/buzz_hist.json", "data/trends.json", "data/corrections.json", "data/lead.json", "v2.html", "map2.html"];   // corrections·lead: 구글 뉴스 요약의 사실을 담는다
+const FORBIDDEN_DIRS = ["data/train/", "work/"];                    // 학습 기록(요약 재료 제목)·작업 파일   // digest.json·v2.html: 구글 뉴스 기사로 만든 요약 (개인판 2)
 const FORBIDDEN_EXT = [".py", ".yml", ".yaml", ".md", ".txt"];   // robots.txt 는 아래에서 따로 만든다
 const FORBIDDEN_TEXT = ["news.google.com"];                       // 구글 뉴스 링크가 섞여 들어오면 멈춘다
 
@@ -117,6 +118,7 @@ export function build() {
   const files = walk(OUT).map((p) => path.relative(OUT, p).split(path.sep).join("/"));
   for (const f of files) {
     if (FORBIDDEN_FILES.includes(f)) fail(f + " 는 출시판에 들어가면 안 됩니다.");
+    if (FORBIDDEN_DIRS.some((d) => f.startsWith(d))) fail(f + " 는 출시판에 들어가면 안 되는 폴더입니다.");
     if (f !== "robots.txt" && FORBIDDEN_EXT.some((x) => f.endsWith(x))) fail(f + " 는 출시판에 들어가면 안 되는 종류입니다.");
     const text = fs.readFileSync(path.join(OUT, f), "utf8");
     for (const t of FORBIDDEN_TEXT) if (text.includes(t)) fail(f + " 안에 '" + t + "' 가 들어 있습니다.");

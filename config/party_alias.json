@@ -1,0 +1,52 @@
+{
+  "_설명": "공시 계약 상대방 이름 → 회사 id. tools/weights.py 가 읽는다. 자동 맞춤(이름·별칭 정확히 같음, 앞부분이 같은 가장 긴 이름 하나)이 틀리거나 못 맞추는 것만 적는다. 이름은 공시에 적힌 그대로 써도 되고, 주식회사·(주)·Inc 같은 꼬리는 떼고 비교한다.",
+  "names": {
+    "방위사업청": "dapa",
+    "한국전력공사": "kepco",
+    "한국항공우주산업": "kai",
+    "엘아이지디펜스앤에어로스페이스": "lignex1",
+    "엘지유플러스": "lguplus",
+    "한국수력원자력": "khnp",
+    "엘지씨엔에스": "lgcns"
+  },
+  "_subs_설명": "자회사·지사 이름 → 모회사 id. 화면에는 '자회사 포함'으로 보인다. 회사가 실제로 그 모회사 아래에 있을 때만 적는다.",
+  "subs": {
+    "LS ELECTRIC AMERICA": "lselec",
+    "Merck Performance Materials": "merckkgaa",
+    "Vestas American Wind Technology": "vestas",
+    "Netflix Worldwide Entertainment": "nflx",
+    "Vale International": "vale",
+    "SeAH Steel America": "seahsteel",
+    "SK Life Science": "skbp",
+    "Chengdu BOE Display Technology": "boe",
+    "Siemens Gamesa Renewable Energy": "siemense",
+    "Sarawak Shell": "shel",
+    "SOLiD Gear": "solid",
+    "한국남동발전": "kepco",
+    "한국동서발전": "kepco",
+    "한국중부발전": "kepco",
+    "한국서부발전": "kepco",
+    "한국남부발전": "kepco",
+    "Micron Memory Malaysia": "mu",
+    "Hanwha Q CELLS USA": "hqcells",
+    "TAIHAN ELECTRIC USA": "taihan",
+    "Taihan Netherlands": "taihan",
+    "케이티클라우드": "kt",
+    "Siemens Industry Software": "siemens",
+    "앰코테크놀로지코리아": "amkor",
+    "포스코플로우": "posco"
+  },
+  "_groups_설명": "이름을 밝히지 않은 상대방을 지도의 묶음 칸으로 보낸다. 위에서부터 먼저 맞는 것.",
+  "groups": [
+    {
+      "re": "선사|선주|해운",
+      "id": "owners"
+    }
+  ],
+  "_hidden_설명": "이름을 밝히지 않은 상대방 (글로벌 제약사, 해외 반도체 관련 기업 등)과 공시 원문을 잘못 읽은 조각. '비공개'로 센다.",
+  "hidden": "유보|계약상대방의|^의\\s|^및\\s|^[,·]|변경$|^(글로벌|해외|국내|중화권|미국|유럽|중국|일본|북미|아시아)\\s|(소재|지역|관련)\\s.*(기업|회사|업체|사)$|(제약사|바이오텍|제조사|제조회사|사업자|업체|기업|회사)$",
+  "_public_설명": "공공기관 발주. 지도 칸은 없지만 '공공 발주'로 따로 센다.",
+  "public": "청$|청\\s*\\(|청\\(|공단$|공사$|공사\\s|진흥청|진흥원|연구원$|연구소$|홍수통제소|광역시|특별시|도청|시청|군청|구청|^국립|^국가|^국방|부$|송전청",
+  "_skip_설명": "회사가 아닌 상대방 (개인, 정비사업조합, 사업 시행용 특수목적회사, 신탁). 세지 않는다.",
+  "skip": "^개인$|조합$|피에프브이|PFV|신탁|위탁|부동산투자회사|^솔라닉스|풍력발전|해상풍력|태양광발전"
+}

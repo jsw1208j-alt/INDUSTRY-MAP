@@ -1,0 +1,358 @@
+"""공시 계약 장부와 거래 가중치 → data/contracts.json, data/weights.json
+
+data/deals.json 은 120일만 남긴다. 수주(단일판매ㆍ공급계약) 공시는 여기 장부(data/contracts.json)에
+접수번호 하나당 한 줄로 3년 동안 남겨 둔다. 그 전 공시는 tools/contracts_backfill.py 가 한 번 채운
+data/contracts_old.json 을 함께 읽는다.
+정정 공시가 나오면 같은 계약의 앞선 공시는 세지 않는다. 지주회사가 자회사 계약을 다시 낸 공시는 한 번만 센다.
+
+장부의 계약 상대방 이름을 지도 회사 id 로 맞춘 뒤, 최근 1년 동안
+  '공시한 회사(파는 쪽) > 상대방(사는 쪽)' 짝마다
+  건수, 계약 금액 합계, 매출액 대비 비율 합계, 가장 큰 비율, 마지막 날짜를 센다.
+비율은 공시한 회사의 최근 매출액 대비 계약 금액이다 (공시에 적힌 값 그대로, 추정하지 않는다).
+
+이름 맞추기 순서 (config/party_alias.json):
+  skip(회사 아님) → names(직접 지정) → subs(자회사→모회사) → 이름·별칭이 정확히 같음
+  → groups(이름 숨긴 상대방 묶음, 예: 선주) → hidden(비공개) → public(공공 발주)
+  → 앞부분이 지도 회사 이름과 같음 (자회사·지사로 보고 '자회사 포함'으로 표시)
+못 맞춘 이름은 weights.json 의 unmatched 에 남겨 사람이 별칭을 더한다.
+
+  python tools/weights.py
+"""
+import datetime as dt
+import json
+import re
+import sys
+import unicodedata
+from collections import Counter, defaultdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+KEEP_DAYS = 365 * 3
+WINDOW_DAYS = 365
+KINDS = ("수주", "수주 해지")
+
+# 어디에 있든 지우는 한글 꼬리표
+KO_TAG = re.compile(r"주식회사|유한책임회사|유한회사|\((주|유|사|재)\)")
+# 맨 끝에서 하나씩 떼는 영문 꼬리표
+EN_TAIL = {"inc", "incorporated", "ltd", "limited", "llc", "lllp", "lp", "corp", "corporation", "co", "company",
+           "sa", "sas", "spa", "nv", "bv", "ag", "gmbh", "plc", "pte", "berhad", "bhd", "jv", "pvt", "kk"}
+KO_EN = [("엘지", "lg"), ("에스케이", "sk"), ("엘에스", "ls"), ("케이티", "kt"), ("씨제이", "cj"),
+         ("에이치디", "hd"), ("지에스", "gs"), ("엘아이지", "lig")]
+
+
+def norm(s):
+    """비교용 이름: 회사 꼬리표·괄호 설명·띄어쓰기·문장부호를 지우고 소문자로"""
+    if not s:
+        return ""
+    t = unicodedata.normalize("NFKC", str(s)).replace("㈜", "(주)").strip().lower()
+    t = re.sub(r"\(\s*(수요기관|구\s|舊)[^)]*\)", " ", t)
+    t = KO_TAG.sub(" ", t)
+    words = [w for w in re.split(r"[\s,]+", t) if w]
+    while len(words) > 1 and re.sub(r"[.\-]", "", words[-1]) in EN_TAIL:
+        words.pop()
+    t = "".join(words)
+    for ko, en in KO_EN:
+        if t.startswith(ko):
+            t = en + t[len(ko):]
+    return re.sub(r"[\-_.·'’\"&()/\[\]]", "", t)
+
+
+def load(p, default=None):
+    try:
+        return json.loads(Path(p).read_text(encoding="utf-8"))
+    except (FileNotFoundError, ValueError):
+        return default
+
+
+def save(p, obj):
+    Path(p).write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+
+
+def clean(raw):
+    """공시 원문의 상대방 칸 정리: 첫 번째 상대방만, 괄호 설명과 회사 꼬리표는 뺀다"""
+    t = unicodedata.normalize("NFKC", str(raw or "")).replace("㈜", "(주)")
+    t = re.split(r"\s및\s", t)[0]
+    inner = [m.strip() for m in re.findall(r"\(([^()]*)\)", t) if len(m.strip()) > 3]
+    t = re.sub(r"\([^()]*\)", " ", t)
+    t = KO_TAG.sub(" ", t)
+    return re.sub(r"\s+", " ", t).strip(" ,"), inner
+
+
+def words(s):
+    return [norm(w) for w in re.split(r"\s+", s) if norm(w)]
+
+
+class Resolver:
+    """계약 상대방 이름 → (id, 어떻게 맞췄는지)"""
+
+    def __init__(self, companies, graph_names, alias):
+        alias = alias or {}
+        rx = lambda k: re.compile(alias[k]) if alias.get(k) else None  # noqa: E731
+        self.skip, self.hidden, self.public = rx("skip"), rx("hidden"), rx("public")
+        self.groups = [(re.compile(g["re"]), g["id"]) for g in alias.get("groups", [])]
+        self.names = {norm(k): v for k, v in (alias.get("names") or {}).items()}
+        self.subs = sorted(((norm(k), v) for k, v in (alias.get("subs") or {}).items()), key=lambda kv: -len(kv[0]))
+        exact = defaultdict(set)
+        for cid, c in companies.items():
+            for n in [c.get("name")] + list(c.get("aliases") or []):
+                if norm(n):
+                    exact[norm(n)].add(cid)
+        for cid, v in graph_names.items():
+            if cid not in companies and v and norm(v[0]):
+                exact[norm(v[0])].add(cid)
+        # 이름이 두 회사에 걸리면 자동 맞춤에서 뺀다
+        self.exact = {k: next(iter(v)) for k, v in exact.items() if len(v) == 1}
+        self.prefix = sorted([k for k in self.exact if len(k) >= 2], key=len, reverse=True)
+
+    def _direct(self, form):
+        k = norm(form)
+        if not k:
+            return None, None
+        if k in self.names:
+            return self.names[k], "alias"
+        for sk, sid in self.subs:
+            if sk and k.startswith(sk):
+                return sid, "sub"
+        if k in self.exact:
+            return self.exact[k], "exact"
+        return None, None
+
+    def _prefix(self, form):
+        """앞부분이 지도 회사 이름과 같으면 그 회사(자회사·지사로 본다).
+        낱말 경계에서 끝나거나, 한글 네 글자 이상일 때만. 같은 길이로 두 회사에 걸리면 맞추지 않는다."""
+        k = norm(form)
+        cum, acc = set(), ""
+        for w in words(form):
+            acc += w
+            cum.add(acc)
+        hits = [p for p in self.prefix if len(k) > len(p) and k.startswith(p)
+                and (p in cum or re.fullmatch(r"[가-힣]{4,}", p))]
+        if not hits:
+            return None
+        best = [p for p in hits if len(p) == len(hits[0])]
+        ids = {self.exact[p] for p in best}
+        return ids.pop() if len(ids) == 1 else None
+
+    def __call__(self, raw):
+        if not raw or not str(raw).strip():
+            return None, "unnamed"
+        raw = str(raw).strip()
+        if self.skip and self.skip.search(raw):
+            return None, "skip"
+        base, inner = clean(raw)
+        for form in [base] + inner:
+            pid, how = self._direct(form)
+            if pid:
+                return pid, how
+        for rx_, gid in self.groups:
+            if rx_.search(raw):
+                return gid, "group"
+        if not base or (self.hidden and self.hidden.search(base)):
+            return None, "hidden"
+        if self.public and self.public.search(base):
+            return None, "public"
+        for form in [base] + inner:
+            pid = self._prefix(form)
+            if pid:
+                return pid, "sub"
+        return None, "none"
+
+
+def slim(r):
+    x = r.get("x") or {}
+    o = {"co": r.get("co"), "date": r.get("date"), "kind": r.get("kind")}
+    if r.get("fix"):
+        o["fix"] = 1  # [기재정정]: 앞서 낸 계약을 고친 공시 (금액·기간 확정, 상대방 공개 등)
+    if "자회사" in (r.get("title") or ""):
+        o["via"] = "자회사"  # 지주회사가 자회사 계약을 대신 공시: 비율은 자회사 매출 기준
+    for k in ("party", "amt", "ratio", "what", "start", "end"):
+        if x.get(k) not in (None, ""):
+            o[k] = x[k]
+    return o
+
+
+def merge_ledger(ledger, deals, today):
+    """장부에 새 공시를 더한다. 이미 있는 줄은 빈칸만 채운다. 3년 지난 줄은 지운다."""
+    rows = dict((ledger or {}).get("rows") or {})
+    added = 0
+    for r in deals:
+        if r.get("kind") not in KINDS or not r.get("id") or not r.get("co"):
+            continue
+        new = slim(r)
+        old = rows.get(r["id"])
+        if old is None:
+            rows[r["id"]] = new
+            added += 1
+        else:
+            for k, v in new.items():
+                if old.get(k) in (None, ""):
+                    old[k] = v
+    cut = (dt.date.fromisoformat(today) - dt.timedelta(days=KEEP_DAYS)).isoformat()
+    rows = {k: v for k, v in rows.items() if (v.get("date") or "9999") >= cut}
+    return rows, added
+
+
+def contract_key(r):
+    w = norm(r.get("what"))[:24]
+    return (r.get("co"), norm(r.get("party")), w or r.get("start") or "")
+
+
+def superseded(rows):
+    """정정 공시가 나오면 같은 계약(같은 회사·상대방·계약명)의 앞선 공시는 세지 않는다"""
+    latest = {}
+    for rcp, r in sorted(rows.items(), key=lambda kv: (kv[1].get("date") or "", kv[0])):
+        if r.get("kind") != "수주":
+            continue
+        k = contract_key(r)
+        if r.get("fix") and k in latest:
+            for old in latest[k]:
+                yield old
+            latest[k] = []
+        latest.setdefault(k, []).append(rcp)
+
+
+def signed(r):
+    """계약 날짜: 정정 공시면 계약 시작일(있고 더 이르면), 아니면 공시일"""
+    d = r.get("date") or ""
+    st = r.get("start") or ""
+    if r.get("fix") and re.fullmatch(r"\d{4}-\d{2}-\d{2}", st) and st < d:
+        return st
+    return d
+
+
+def build(rows, resolve, edges, today, window=WINDOW_DAYS):
+    E = set()
+    for e in edges:
+        E.add((e[0], e[1]))
+    since = (dt.date.fromisoformat(today) - dt.timedelta(days=window)).isoformat()
+    pairs = {}
+    by_co = defaultdict(lambda: {"n": 0, "amt": 0, "ratio": 0.0, "named": 0, "public": 0, "hidden": 0})
+    unmatched = Counter()
+    how_n = Counter()
+    # 자회사가 직접 낸 공시와 같은 계약(같은 날, 같은 금액)을 지주회사가 다시 낸 것은 한 번만 센다
+    direct = {(r.get("date"), r.get("amt")) for r in rows.values() if not r.get("via") and r.get("amt")}
+    old = set(superseded(rows))
+    how_n["superseded"] = len(old)
+    for rcp, r in sorted(rows.items(), key=lambda kv: (kv[1].get("date") or "", kv[0])):
+        if (r.get("date") or "") < since or rcp in old:
+            continue
+        if r.get("via") and (r.get("date"), r.get("amt")) in direct:
+            how_n["dup"] += 1
+            continue
+        if r.get("via") and r.get("amt"):
+            # 여러 지주회사가 같은 자회사 계약을 낸 경우: 먼저 낸 곳(바로 위 지주회사인 경우가 많다)만 센다
+            direct.add((r.get("date"), r.get("amt")))
+        co = r.get("co")
+        pid, how = resolve(r.get("party"))
+        how_n[how] += 1
+        if r.get("kind") == "수주":
+            b = by_co[co]
+            b["n"] += 1
+            b["amt"] += int(r.get("amt") or 0)
+            b["ratio"] += 0 if r.get("via") else float(r.get("ratio") or 0)
+            if pid and how != "group":
+                b["named"] += 1
+            elif how == "public":
+                b["public"] += 1
+            elif how in ("hidden", "unnamed", "group"):
+                b["hidden"] += 1
+            else:
+                b["other"] = b.get("other", 0) + 1
+        if how == "none":
+            unmatched[r.get("party")] += 1
+        if not pid or pid == co:
+            continue
+        key = co + ">" + pid
+        p = pairs.get(key)
+        d = signed(r)
+        if p is None:
+            p = pairs[key] = {"sup": co, "cust": pid, "n": 0, "amt": 0, "ratio": 0.0, "max": 0.0,
+                              "first": d, "last": d, "ids": [], "what": [],
+                              "how": how, "edge": 1 if (co, pid) in E else (-1 if (pid, co) in E else 0)}
+        if r.get("kind") == "수주 해지":
+            p["cut"] = p.get("cut", 0) + 1
+            continue
+        p["n"] += 1
+        p["amt"] += int(r.get("amt") or 0)
+        if r.get("via"):
+            p["via"] = r["via"]  # 비율은 자회사 매출 기준이라 이 회사 비율 합계에 넣지 않는다
+            rt = 0.0
+        else:
+            rt = float(r.get("ratio") or 0)
+        p["ratio"] = round(p["ratio"] + rt, 2)
+        p["max"] = max(p["max"], rt)
+        p["last"] = max(p["last"] or "", d)
+        p["seen"] = max(p.get("seen") or "", r.get("date") or "")  # 가장 최근 공시일 (정정 포함)
+        p["first"] = min(p["first"] or "9999", d)
+        if not r.get("fix"):
+            p["new"] = max(p.get("new") or "", r.get("date") or "")  # 새 계약 공시가 마지막으로 나온 날
+        p["ids"] = ([rcp] + p["ids"])[:5]
+        w = (r.get("what") or "").strip()
+        if w and w not in p["what"] and len(p["what"]) < 3:
+            p["what"].append(w[:60])
+        if how == "exact":
+            p["how"] = "exact"
+    pairs = {k: v for k, v in pairs.items() if v["n"] > 0 or v.get("cut")}
+    for p in pairs.values():
+        p["lv"] = 3 if p["ratio"] >= 30 else 2 if p["ratio"] >= 10 else 1
+        if not p["what"]:
+            del p["what"]
+    by_cust = defaultdict(list)
+    for k, p in pairs.items():
+        if p["n"]:
+            by_cust[p["cust"]].append(p["sup"])
+    for c, sups in by_cust.items():
+        sups.sort(key=lambda s: -pairs[s + ">" + c]["ratio"])
+    top = defaultdict(list)
+    for k, p in sorted(pairs.items(), key=lambda kv: -kv[1]["ratio"]):
+        if p["n"]:
+            top[p["sup"]].append(p["cust"])
+    out_co = {}
+    for co, b in by_co.items():
+        b["ratio"] = round(b["ratio"], 2)
+        if top.get(co):
+            b["top"] = top[co][:5]
+        out_co[co] = b
+    # 지도에 없던 짝: 매출 비중이 큰 묶음(lv) 먼저, 같은 묶음은 최근 공시 먼저.
+    # 지주회사가 낸 자회사 계약은 지도에서 자회사 칸과 이어야 하므로 뺀다.
+    new_pairs = sorted([k for k, p in pairs.items() if p["edge"] == 0 and p["n"] and p["how"] != "group" and not p.get("via")],
+                       key=lambda k: (pairs[k]["lv"], pairs[k]["seen"], pairs[k]["ratio"]), reverse=True)
+    return {
+        "since": since,
+        "window_days": window,
+        "pairs": pairs,
+        "by_co": out_co,
+        "by_cust": dict(by_cust),
+        "new_pairs": new_pairs,
+        "unmatched": [[n, c] for n, c in unmatched.most_common(60)],
+        "how": dict(how_n),
+    }
+
+
+def main(argv):
+    today = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date().isoformat()
+    companies = load(ROOT / "config/companies.json", {}) or {}
+    graph = load(ROOT / "data/graph.json", {}) or {}
+    alias = load(ROOT / "config/party_alias.json", {}) or {}
+    deals = (load(ROOT / "data/deals.json", {}) or {}).get("rows") or []
+    ledger = load(ROOT / "data/contracts.json", {}) or {}
+    rows, added = merge_ledger(ledger, deals, today)
+    # 손으로 채운 지난 공시 (tools/contracts_backfill.py). 같은 접수번호는 매시간 장부 쪽을 쓴다.
+    old = (load(ROOT / "data/contracts_old.json", {}) or {}).get("rows") or {}
+    resolve = Resolver(companies, graph.get("names") or {}, alias)
+    w = build(dict(old, **rows), resolve, graph.get("edges") or [], today)
+    now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    save(ROOT / "data/contracts.json", {"updated": now, "keep_days": KEEP_DAYS, "rows": rows})
+    save(ROOT / "data/weights.json", dict(updated=now, **w))
+    named = sum(1 for p in w["pairs"].values() if p["n"])
+    print("계약 장부 %d건 (새로 %d, 지난 공시 %d) · 회사 짝 %d개 · 지도에 없던 짝 %d개 · 못 맞춘 이름 %d개"
+          % (len(rows), added, len(old), named, len(w["new_pairs"]), len(w["unmatched"])))
+    print("  맞춘 방법:", json.dumps(w["how"], ensure_ascii=False))
+    for k in w["new_pairs"][:5]:
+        p = w["pairs"][k]
+        print("  새 짝:", k, p["n"], "건", p["ratio"], "%", p["last"])
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>공급망 브리핑 (개인판 2)</title>
+<title>한다리</title>
 <meta name="theme-color" content="#F3F5F4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0D1311" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -549,7 +549,7 @@ details.dx > .rw:first-of-type { border-top: 0; }
 <header class="top" id="top">
   <div class="wrap">
     <a class="back" id="back" href="#" aria-label="뒤로" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
-    <a class="mark" id="mark" href="#"><i><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 4h8M3 7h5M3 10h7" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></i>공급망 브리핑</a>
+    <a class="mark" id="mark" href="#"><i><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M4 9.4C4 4.6 10 4.6 10 9.4" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/><circle cx="4" cy="9.4" r="1.8" fill="#fff"/><circle cx="10" cy="9.4" r="1.8" fill="#FFD43B"/></svg></i>한다리</a>
     <span class="ttl" id="ttl" aria-hidden="true"></span>
     <a class="iconbtn" href="map2.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M9 4.5L3.8 6.5v13L9 17.5l6 2 5.2-2v-13L15 6.5z"/><path d="M9 4.5v13M15 6.5v13"/></svg>지도</a>
   </div>
@@ -952,7 +952,7 @@ details.dx > .rw:first-of-type { border-top: 0; }
     var c = cv.getContext("2d");
     c.fillStyle = C.bg; c.fillRect(0, 0, W, H);
     c.textBaseline = "alphabetic";
-    c.font = "700 34px " + CARD_F; c.fillStyle = C.acc; c.fillText("공급망 브리핑", P, P + 30);
+    c.font = "700 34px " + CARD_F; c.fillStyle = C.acc; c.fillText("한다리", P, P + 30);
     c.font = "500 30px " + CARD_F; c.fillStyle = C.mut; c.textAlign = "right"; c.fillText(ymd(fKey(f)) ? fKey(f).replace(/-/g, ".") : "", W - P, P + 30); c.textAlign = "left";
     var y = P + 80, x = P;
     var tc = { up: [C.up, C.upb], down: [C.dn, C.dnb], mixed: [C.mx, C.mxb] }[f.tone];
@@ -998,11 +998,11 @@ details.dx > .rw:first-of-type { border-top: 0; }
     (document.fonts && document.fonts.load ? Promise.all([document.fonts.load("700 50px \"IBM Plex Sans KR\""), document.fonts.load("500 30px \"IBM Plex Sans KR\"")]).catch(function () {}) : Promise.resolve()).then(function () {
       drawCard(f).toBlob(function (blob) {
         if (!blob) return done();
-        var name = "공급망브리핑-" + (fKey(f) || "") + "-" + fid + ".png";
+        var name = "한다리-" + (fKey(f) || "") + "-" + fid + ".png";
         var file = typeof File === "function" ? new File([blob], name, { type: "image/png" }) : null;
         var link = location.href.split("#")[0] + "#f-" + fid;
         if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
-          navigator.share({ files: [file], title: "공급망 브리핑", text: f.text + "\n" + link }).catch(function () {}).then(done);
+          navigator.share({ files: [file], title: "한다리", text: f.text + "\n" + link }).catch(function () {}).then(done);
           return;
         }
         var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
@@ -2793,7 +2793,7 @@ details.dx > .rw:first-of-type { border-top: 0; }
   }
 
   function hashKey() { try { return decodeURIComponent((location.hash || "").replace(/^#/, "")); } catch (e) { return ""; } }
-  var TITLE = "공급망 브리핑 · 개인판 2";
+  var TITLE = "한다리";
   var TAB_ROOT = { home: "", my: "my", sectors: "sectors", agenda: "agenda", find: "find" };
   var TAB_NAME = { home: "오늘", my: "내 종목", sectors: "산업", agenda: "일정", find: "찾기" };
   var curTab = "home";

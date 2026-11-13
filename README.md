@@ -144,11 +144,11 @@
 
 | 탭 | 주소 | 들어 있는 것 |
 |---|---|---|
-| 오늘 | `v2.html` | 공급망 온도(35개 산업 7일 호재−악재 막대) · 내 종목 · 핵심 5건 · 숨은 수혜·피해 · 해외 → 한국 · 다가오는 일정 · 분위기가 바뀐 산업 · 시끄러운 곳 |
+| 오늘 | `v2.html` | 공급망 온도(35개 산업 7일 호재−악재 막대) · (5~10시) 아침 브리핑 바로가기 · 내 종목 · 핵심 5건 · 아직 조용한 연결 종목 3곳 · 숨은 수혜·피해 · 해외 → 한국 · 다가오는 일정 · 분위기가 바뀐 산업 · 시끄러운 곳 |
 | 내 종목 | `v2.html#my` (`=direct`·`radar`·`near`) | 관심종목, 내 종목 일정, 내 피드(거르기), 뉴스 흐름, 반응 괴리, 공시 |
 | 산업 | `v2.html#sectors` | 분위기가 바뀐 산업, 묶음별 35개 산업(온도·한 줄 요약), 지도·온도계·테마·전망·지표 보드·산업별 흐름 |
 | 일정 | `v2.html#agenda` | 앞으로 2주, 이어지는 이슈, 실적 시즌, 다음 차례 |
-| 찾기 | `v2.html#find=낱말` | 회사·산업·사건을 한 칸에서 찾기, 반응 괴리·시끄러운 곳·숨은 수혜·해외→한국·거꾸로 찾기·수주·지분·최근 공시(`#aux`) |
+| 찾기 | `v2.html#find=낱말` | 회사·산업·사건을 한 칸에서 찾기, 반응 괴리·시끄러운 곳·아직 조용한 연결 종목·숨은 수혜·해외→한국·거꾸로 찾기·수주·공시보다 먼저·지분·최근 공시(`#aux`) |
 | 이 화면에 대해 | `v2.html#about` | 요약 규칙, 호재·악재와 색의 뜻 |
 
 | 화면 | 주소 | 무엇을 |
@@ -178,9 +178,20 @@
 | 두 종목 나란히 | `v2.html#vs=<id>,<id>` | 주가·실적·공시·재무 요약·1년 주가를 나란히. 기업 화면에는 재무 요약과 같은 단계 회사 비교 |
 | 지표 보드 | `v2.html#ind` (`=<산업>`) | 핵심 숫자 72개와 기준값 알림(이 기기에만 저장) |
 | 닮은 과거 | 사실 화면 | 문장·회사가 비슷한 지난 사실과 그 뒤 30일에 이어진 일, 주가 움직임 |
+| 공시로 확인된 거래 | 기업 화면, 번지는 곳, 공급망 연결 | 최근 1년 DART 공급계약 공시로 확인된 '판 곳'·'이 회사에 팔았다고 공시한 곳'과 매출 대비 비율. 번지는 곳·공급망 칩에는 '공시 매출의 X%'가 붙고 앞으로 올라온다 |
+| 공시로 새로 확인된 거래 | `v2.html#deals` | 공급계약 공시에 나왔는데 공급망 지도에 아직 없는 관계 (비중 큰 것부터) |
+| 아직 조용한 연결 종목 | `v2.html#quiet` (`=down`) | 호재·악재가 공급망으로 이어졌는데 7일 동안 기사에 이름이 없고, 시끄럽지도 않고, 주가가 5거래일 동안 지수보다 3%p 넘게 같은 방향으로 움직이지 않은 한국 종목. 점수 = 새로움 × 확실함 × 공시 계약 무게 |
+| 공시보다 먼저 짚은 기록 | `v2.html#lead` (`=same`·`chain`·`direct`) | 새 수주 공시마다 그 회사가 공시 전날까지 화면에 호재 가능으로 나왔는지. 상대방까지 짚음 / 공급망으로 짚음 / 호재로 나왔던 곳, 못 짚은 것도 센다. 며칠 먼저만, 수익률 없음 |
+| 고친 기록 | `v2.html#fixes` (`=<사실 id>`) | 실린 사실을 고치거나 내린 기록과 까닭. 고친 사실 옆에 '고침' |
+| 아침 브리핑 | `v2.html#am` | 지난 평일 15:30 장 마감 뒤에 나온 사실·해외 → 한국·새 수주 공시·새로 확인된 거래·조용한 종목·오늘 일정 |
+| 공유 카드 | 사실 화면 '카드로 공유' | 사실·이유·번지는 곳을 1080×1350 그림으로. 휴대폰은 공유 창, 컴퓨터는 내려받기 |
 
 - 표시 형식과 검사: `digest.py` 의 `clean_impact` (`tone`·`impact`·`why`). 붙이는 기준은 `tools/digest_prompt.md` 6번.
-- 번지는 계산: `spread.js` (요약과 지도가 같이 씀). 지도의 거래 관계에는 매출 비중이 없어서 영향의 크기는 알 수 없다.
+- 번지는 계산: `spread.js` (요약과 지도가 같이 씀). 지도의 거래 관계에는 매출 비중이 없어서, 공시로 확인된 짝(`data/weights.json`)만 크기를 보여 준다.
+- 공시 계약 장부와 가중치: `tools/weights.py` (매시간 수집 뒤, 주가 수집 뒤). 수주 공시를 `data/contracts.json` 에 3년 쌓고, 상대방 이름을 지도 회사와 맞춰(`config/party_alias.json`: 직접 지정·자회사→모회사·이름 숨긴 선주 묶음·비공개·공공 발주·회사 아님) '판 회사>산 회사' 짝마다 1년 건수·금액·매출 대비 비율을 센다 → `data/weights.json`. 정정 공시는 고친 값만, 지주회사가 다시 낸 자회사 계약은 한 번만. 못 맞춘 이름은 `unmatched` 에 남으니 가끔 보고 별칭을 더한다.
+- 지난 수주 공시 채우기: Actions 의 '지난 수주 공시 채우기'(`backfill.yml`, 손으로 실행) → `tools/contracts_backfill.py` 가 OpenDART 에서 지도 회사의 지난 3년 공급계약 공시를 받아 `data/contracts_old.json` 에 쌓는다. 하루 요청 한도에 걸리면 다음 날 다시 돌리면 이어서 받는다.
+- 공시보다 먼저: `tools/lead.py` (매시간 수집 뒤) → `data/lead.json`. 한 번 판정한 공시는 고치지 않는다.
+- 고친 기록: `python tools/fixes.py [work/fixes.json]` (형식은 파일 머리말) → `data/corrections.json`. `digest.py --publish` 와 `tools/impact_backfill.py` 가 이미 있던 표시를 바꿀 때도 남는다. `digest.py --publish` 는 재료 제목과 실린 사실을 `data/train/YYYY-MM.jsonl` 에 쌓는다(학습 기록, 근거 구절 없음).
 - 경쟁 묶음: `python tools/export_graph.py` 가 `map.html` 의 `PEERS` 를 `data/graph.json` 에 같이 뽑는다. `map.html` 을 고치면 `tools/make_map2.py` 와 함께 다시 돌린다.
 - 다음 차례 자료: `python tools/reported.py` → `data/reported.json` (기업 카드의 마지막 분기 + 공시 목록의 실적 공시). 공시 목록에 안 잡힌 지난 발표는 '아직'으로 남을 수 있다.
 - 이미 실린 사실에 표시를 붙이거나 고칠 때: `python tools/impact_backfill.py` (파일 머리말 참고).
@@ -189,7 +200,7 @@
 - 공시 갈래: `tools/filings.py` (매시간 수집 뒤, 주가 수집 뒤). 기업 카드·보조 공시의 공시 제목을 갈래로 나누고, DART 키가 있으면 수주·투자·자사주 원문을 한 번씩 읽어 금액을 적는다 → `data/deals.json`·`data/holdings.json`.
 - 시끄러운 곳·떠오르는 낱말: `tools/buzz.py` (매시간 수집 뒤) → `data/buzz.json`·`data/trends.json`, 날짜별 기록 `data/buzz_hist.json`. 처음 한 번은 `--backfill` 로 git 기록의 지난 뉴스 파일을 읽어 기준을 채운다.
 - Claude가 채우는 전망 근거·테마 검사: `python tools/deep_check.py [--drop]`.
-- 시험: `python -m unittest test_digest.py test_reported.py test_events.py test_prices.py test_signals.py`
+- 시험: `python -m unittest test_digest.py test_fixes.py test_reported.py test_events.py test_prices.py test_signals.py test_weights.py test_lead.py`
 
 ## 다음 단계
 

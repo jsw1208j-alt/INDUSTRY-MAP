@@ -34,8 +34,13 @@ def replace_func(s, name, body):
 
 
 s = src
+# 위쪽 막대: 한다리(v2.html)와 같은 모양. 뒤로 가기(한다리로) + 다리 표시 + '지도', 오른쪽에 작은 버튼 셋.
+# 좁은 휴대폰(320~360px)에서도 한 줄에 들어가게 버튼 글자를 줄였다 (넘치면 앱 화면 전체가 옆으로 눌려 보인다)
 s = sub_once(r'<nav class="apptabs" aria-label="화면 전환">.*?</nav>',
-             '<nav class="apptabs" aria-label="화면 전환"><a href="v2.html">오늘</a><a href="v2.html#my">내 종목</a><a href="#overview" aria-current="page">지도</a></nav>', s)
+             '<a class="hback" href="v2.html" aria-label="한다리로 돌아가기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>'
+             '<a class="hmark" href="#overview"><i><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M4 9.4C4 4.6 10 4.6 10 9.4" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/><circle cx="4" cy="9.4" r="1.8" fill="#fff"/><circle cx="10" cy="9.4" r="1.8" fill="#FFD43B"/></svg></i>지도</a>', s)
+s = sub_once(r'(<path d="M2\.5 4h11M2\.5 8h11M2\.5 12h11"/></svg>)지도 목록', r'\1목록', s)
+s = sub_once(r'(id="nav-index">)종목 색인', r'\1색인', s)
 s = sub_once(r"<title>(.*?)</title>", r"<title>\1 · 개인판 2</title>", s)
 s = s.replace("href=\"company.html?id=' + encodeURIComponent(id) + '\">기업 카드</a>",
               "href=\"v2.html#co-' + encodeURIComponent(id) + '\">사실 모아 보기</a>")
@@ -185,8 +190,30 @@ FX_CSS = """/* 개인판 2: 사실 하나가 번지는 모습 */
 .factbar .fb-a button { margin-left: auto; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 3px 12px; font-size: 13px; cursor: pointer; }
 """
 s = exact_once('<script src="newsfilter.js"></script>', '<script src="newsfilter.js"></script>\n<script src="spread.js"></script>', s)
+HANDARI_CSS = """
+/* 한다리(v2.html)와 같은 생김새: 같은 색·같은 글꼴, 한글에 고정폭 글꼴을 쓰지 않는다(글자가 옆으로 벌어져 보임) */
+:root { --bg: #F3F5F4; --surface-2: #ECEFED; --ink: #16201C; --muted: #67736D; --line: #E6EAE7; --font-mono: var(--font-body); }
+body { font-variant-numeric: tabular-nums; }
+.eyebrow { font-family: var(--font-body); letter-spacing: 0; text-transform: none; font-size: 13px; font-weight: 600; }
+.row-h, .group h3, .sheet-body h3 { letter-spacing: 0; font-weight: 600; }
+.bar { border-bottom: 0; box-shadow: 0 1px 0 var(--line); }
+.bar .wrap { min-height: 56px; gap: 6px; flex-wrap: nowrap; }
+.hback { flex: none; display: inline-grid; place-items: center; width: 40px; height: 40px; margin-left: -10px; border-radius: 12px; color: var(--ink); text-decoration: none; }
+.hback:hover { background: var(--surface-2); }
+.hback svg { width: 24px; height: 24px; }
+.hmark { flex: 1; min-width: 0; display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 16px; letter-spacing: -0.02em; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.hmark i { flex: none; width: 22px; height: 22px; border-radius: 7px; background: #0A6A56; display: grid; place-items: center; }
+.hmark i svg { width: 14px; height: 14px; }
+.navbtn { border: 0; box-shadow: inset 0 0 0 1px #D2D9D5; height: 34px; padding: 0 11px; font-weight: 600; }
+.navbtn:hover { box-shadow: inset 0 0 0 1px var(--accent); }
+@media (max-width: 430px) { .navbtn { padding: 0 10px; font-size: 13px; } }
+@media (max-width: 340px) { .hmark { font-size: 15px; } .navbtn { padding: 0 8px; } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0D1311; --line: #2B3631; } .navbtn { box-shadow: inset 0 0 0 1px #2B3631; } }
+"""
 i = s.index("</style>")
 s = s[:i] + FX_CSS + s[i:]
+i = s.index('</style>\n\n<nav class="bar"')                # 큰 스타일 맨 끝에 붙여야 앞의 규칙을 덮는다
+s = s[:i] + HANDARI_CSS + s[i:]
 s = exact_once('    if (fset) cls += id === state.focus ? " on" : (fset.has(id) ? "" : " dim");',
                '    if (fset) cls += id === state.focus ? " on" : (fset.has(id) ? "" : " dim");\n    else cls += fxCls(id);', s)
 s = exact_once("(nn ? '<span class=\"nw\">사실 ' + nn + \"</span>\" : \"\") + \"</button>\";",

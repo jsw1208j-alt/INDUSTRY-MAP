@@ -177,5 +177,55 @@ class Impact(unittest.TestCase):
         self.assertEqual(row["tone"], "down")
 
 
+class Rescue(unittest.TestCase):
+    def news(self, **kw):
+        c = {"id": "r1", "published": "2026-11-08T22:30:00Z", "count": 1, "tier": 5, "companies": ["skh"],
+             "title": "SK하이닉스, 새 공장 착공", "source": "작은매체", "articles": []}
+        c.update(kw)
+        n = {"updated": "2026-11-08T23:44:30Z", "chains": {"hbm": [c]}}
+        return n
+
+    def test_weighty(self):
+        res = D.pick(self.news(), hours=4)
+        self.assertEqual(res["chains"]["hbm"][0]["rescued"], "weighty")
+
+    def test_plain_dropped(self):
+        self.assertEqual(D.pick(self.news(title="SK하이닉스 대표 인터뷰"), hours=4)["chains"], {})
+
+    def test_no_company_dropped(self):
+        self.assertEqual(D.pick(self.news(companies=[]), hours=4)["chains"], {})
+
+    def test_roundup_dropped(self):
+        self.assertEqual(D.pick(self.news(companies=["a", "b", "c", "d"]), hours=4)["chains"], {})
+
+    def test_block(self):
+        blk = D.sources_block({"no_rescue": ["작은 매체"], "tiers": {"5": {"names": ["글로벌이코노믹"]}}})
+        self.assertEqual(blk, {"작은매체", "글로벌이코노믹"})
+        self.assertEqual(D.pick(self.news(), hours=4, block=blk)["chains"], {})
+
+    def test_dart(self):
+        deals = D.deals_by_co({"rows": [{"co": "skh", "date": "2026-11-10"}, {"co": "sec", "date": "2026-11-08"}]})
+        res = D.pick(self.news(title="SK하이닉스 대표 인터뷰"), hours=4, deals=deals)
+        self.assertEqual(res["chains"]["hbm"][0]["rescued"], "dart")       # 이틀 뒤 공시
+        far = D.deals_by_co({"rows": [{"co": "skh", "date": "2026-11-20"}]})
+        self.assertEqual(D.pick(self.news(title="SK하이닉스 대표 인터뷰"), hours=4, deals=far)["chains"], {})
+
+    def test_rank(self):
+        n = self.news()
+        n["chains"]["hbm"].append({"id": "t4", "published": "2026-11-08T22:00:00Z", "count": 1, "tier": 4, "companies": [],
+                                   "title": "다른 기사", "source": "아시아경제", "articles": []})
+        n["chains"]["hbm"].append({"id": "t5", "published": "2026-11-08T22:00:00Z", "count": 1, "tier": 3, "companies": [],
+                                   "title": "전문지 기사", "source": "전자신문", "articles": []})
+        ids = [c["cluster_id"] for c in D.pick(n, hours=4)["chains"]["hbm"]]
+        self.assertEqual(ids, ["t5", "t4", "r1"])                           # 살린 것은 기타 일간 다음
+
+    def test_since_last(self):
+        now = dt.datetime(2026, 11, 13, 6, 0, tzinfo=dt.timezone.utc)
+        self.assertEqual(D.since_last_hours({"window": {"to": "2026-11-13T00:00:00Z"}}, now), 6.25)
+        self.assertEqual(D.since_last_hours({"window": {"to": "2026-11-13T05:30:00Z"}}, now), 2)
+        self.assertEqual(D.since_last_hours({"window": {"to": "2026-11-10T00:00:00Z"}}, now), 24)
+        self.assertEqual(D.since_last_hours(None, now), 2)
+
+
 if __name__ == "__main__":
     unittest.main()

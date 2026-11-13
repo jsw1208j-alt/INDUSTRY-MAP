@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>공급망 브리핑 (개인판 2)</title>
+<title>한다리</title>
 <meta name="theme-color" content="#F3F5F4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0D1311" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -176,6 +176,13 @@ a.chip:hover { background: var(--line-2); }
 .rc small { font-size: 11px; color: var(--muted); padding-left: 3px; max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .more-n { font-size: 12.5px; color: var(--muted); align-self: center; }
 .rc small:has(.wm) { max-width: 230px; }
+.rc.mine .chip { box-shadow: 0 0 0 2px var(--accent); }
+.lk { padding: 12px 14px; display: grid; gap: 0; }
+.lk-node { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.lk-node .lnk { font-size: 12px; color: var(--muted); }
+.lk-step { display: flex; gap: 10px; align-items: baseline; padding: 6px 0 6px 12px; margin-left: 10px; border-left: 2px solid var(--line); font-size: 13px; color: var(--muted); }
+.lk-step .lk-arr { font-weight: 700; color: var(--accent); margin-left: -4px; }
+.lk-step small { font-size: 11.5px; }
 /* 공시 계약 가중치: 가격 방향(빨강·파랑)과 섞이지 않게 강조색으로 */
 .wm { font-weight: 600; color: var(--accent); }
 .wm.lv3 { font-weight: 800; }
@@ -549,7 +556,7 @@ details.dx > .rw:first-of-type { border-top: 0; }
 <header class="top" id="top">
   <div class="wrap">
     <a class="back" id="back" href="#" aria-label="뒤로" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
-    <a class="mark" id="mark" href="#"><i><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 4h8M3 7h5M3 10h7" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></i>공급망 브리핑</a>
+    <a class="mark" id="mark" href="#"><i><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M4 9.4C4 4.6 10 4.6 10 9.4" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/><circle cx="4" cy="9.4" r="1.8" fill="#fff"/><circle cx="10" cy="9.4" r="1.8" fill="#FFD43B"/></svg></i>한다리</a>
     <span class="ttl" id="ttl" aria-hidden="true"></span>
     <a class="iconbtn" href="map2.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M9 4.5L3.8 6.5v13L9 17.5l6 2 5.2-2v-13L15 6.5z"/><path d="M9 4.5v13M15 6.5v13"/></svg>지도</a>
   </div>
@@ -952,7 +959,7 @@ details.dx > .rw:first-of-type { border-top: 0; }
     var c = cv.getContext("2d");
     c.fillStyle = C.bg; c.fillRect(0, 0, W, H);
     c.textBaseline = "alphabetic";
-    c.font = "700 34px " + CARD_F; c.fillStyle = C.acc; c.fillText("공급망 브리핑", P, P + 30);
+    c.font = "700 34px " + CARD_F; c.fillStyle = C.acc; c.fillText("한다리", P, P + 30);
     c.font = "500 30px " + CARD_F; c.fillStyle = C.mut; c.textAlign = "right"; c.fillText(ymd(fKey(f)) ? fKey(f).replace(/-/g, ".") : "", W - P, P + 30); c.textAlign = "left";
     var y = P + 80, x = P;
     var tc = { up: [C.up, C.upb], down: [C.dn, C.dnb], mixed: [C.mx, C.mxb] }[f.tone];
@@ -998,11 +1005,11 @@ details.dx > .rw:first-of-type { border-top: 0; }
     (document.fonts && document.fonts.load ? Promise.all([document.fonts.load("700 50px \"IBM Plex Sans KR\""), document.fonts.load("500 30px \"IBM Plex Sans KR\"")]).catch(function () {}) : Promise.resolve()).then(function () {
       drawCard(f).toBlob(function (blob) {
         if (!blob) return done();
-        var name = "공급망브리핑-" + (fKey(f) || "") + "-" + fid + ".png";
+        var name = "한다리-" + (fKey(f) || "") + "-" + fid + ".png";
         var file = typeof File === "function" ? new File([blob], name, { type: "image/png" }) : null;
         var link = location.href.split("#")[0] + "#f-" + fid;
         if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
-          navigator.share({ files: [file], title: "공급망 브리핑", text: f.text + "\n" + link }).catch(function () {}).then(done);
+          navigator.share({ files: [file], title: "한다리", text: f.text + "\n" + link }).catch(function () {}).then(done);
           return;
         }
         var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
@@ -1126,7 +1133,7 @@ details.dx > .rw:first-of-type { border-top: 0; }
     var kr = c.country === "KR", code = c.ent ? "" : (kr ? c.code : c.code + " " + c.country);
     var h = '<header class="ch-head"><h1>' + esc(c.name) + (code ? ' <span class="v2tag">' + esc(code) + "</span>" : "") + "</h1>" +
       (GR && GR.names[cid] && GR.names[cid][3] ? '<p class="sub">' + esc(GR.names[cid][3]) + "</p>" : "") +
-      '<div class="colinks">' + watchBtn(cid) + '<a href="map2.html#co-' + encodeURIComponent(cid) + '">지도에서 보기</a>' +
+      '<div class="colinks">' + watchBtn(cid) + '<a href="map2.html#co-' + encodeURIComponent(cid) + '">지도에서 보기</a>' + (c.ent ? "" : '<a href="#whatif=' + encodeURIComponent(cid) + '">만약에</a><a href="#link=' + encodeURIComponent(cid) + '">다른 회사와 잇기</a>') +
       (kr && /^\d{6}$/.test(c.code || "") ? '<a href="https://finance.naver.com/item/main.naver?code=' + esc(c.code) + '" target="_blank" rel="noopener">네이버 증권</a>' : "") + "</div></header>";
     var tlRows = list.map(function (f) { return Object.assign({}, f, { _opt: { prefix: CH[f.chain] ? "[" + CH[f.chain].title + "] " : "" } }); });
     h += buzzFlag(cid) + priceSection(cid) + '<section class="sec"><h2>최근 사실 · ' + list.length + "건</h2>" + (list.length ? '<div class="facts">' + monRows(tlRows.slice(0, 5)) + "</div>" +
@@ -1221,7 +1228,7 @@ details.dx > .rw:first-of-type { border-top: 0; }
     try { var a = JSON.parse(store("v2.watch") || "[]"); return Array.isArray(a) ? a.filter(function (id) { return typeof id === "string" && coInfo(id) && !isEntId(id); }) : []; }
     catch (e) { return []; }
   }
-  function setWatch(a) { store("v2.watch", JSON.stringify(a)); }
+  function setWatch(a) { store("v2.watch", JSON.stringify(a)); appSyncWatch(); }
   function watchBtn(id) {
     if (isEntId(id)) return "";
     var on = watch().indexOf(id) >= 0;
@@ -1302,7 +1309,7 @@ details.dx > .rw:first-of-type { border-top: 0; }
     }
     h += "</div></div></section>";
     if (!W.length) return h + '<div class="empty"><b>관심종목을 담으면 여기에 내 피드가 생깁니다.</b><span>관심종목은 이 기기(브라우저)에만 저장됩니다.</span></div>';
-    h += alertCard() + overlapCard();
+    h += notifyCard() + alertCard() + overlapCard();
     var me = calItems().filter(function (ev) { return ev.mine; });
     if (me.length) h += '<section class="sec">' + secHead("내 종목 일정", me.length > 3 ? "#cal" : "", "전체 일정") + '<div class="box">' + me.slice(0, 3).map(function (ev) { return evBox(ev, false); }).join("") + "</div></section>";
     var n = { direct: 0, radar: 0, near: 0 };
@@ -1575,20 +1582,8 @@ details.dx > .rw:first-of-type { border-top: 0; }
     var ch = CH[f.chain], s = sp(f);
     var lv1 = s.filter(function (r) { return r.lv === 1; }), lv2 = s.filter(function (r) { return r.lv === 2; });
     var h = '<header class="ch-head"><h1>번지는 곳</h1></header><section class="sec"><div class="facts">' + factRow(f, { noLink: true }) + "</div></section>";
-    function groups(list) {
-      var by = {}, order = [];
-      list.forEach(function (r) {
-        var w = r.why[0], k = w.via + "|" + w.rel.replace("2", "") + "|" + r.dir;
-        if (!by[k]) { by[k] = { via: w.via, rel: w.rel, dir: r.dir, rows: [] }; order.push(by[k]); }
-        by[k].rows.push(r);
-      });
-      return order.map(function (g) {
-        g.rows.sort(byKR);
-        g.rows = wSort(g.rows, wOfSpread);
-        return '<p class="grp-h">' + esc(relPhrase(g)) + " " + tone(g.dir, true) + '<span class="n">' + g.rows.length + '곳</span></p><div class="rcs">' +
-          g.rows.map(function (r) { return '<span class="rc">' + chip(r.id, r.dir) + "<small>" + esc(r.why[0].label) + wMark(wOfSpread(r)) + "</small></span>"; }).join("") + "</div>";
-      }).join("");
-    }
+    var mine = {}; watch().forEach(function (w) { mine[w] = 1; });
+    function groups(list) { return spreadGroups(list, mine); }
     if (lv1.length) {
       h += '<section class="sec"><h2>1단계 · 바로 옆으로 번지는 곳</h2><p class="sec-sub">기사에 이름은 없지만 공급망 지도에서 바로 이어진 회사입니다. 작은 글씨는 주고받는 품목입니다.</p><div class="box"><div class="rp" style="padding:4px 14px 12px;border:0">' + groups(lv1) + "</div></div></section>";
       if (lv2.length) h += '<section class="sec"><details class="box"><summary class="bh">2단계 · 한 다리 더 (약한 연결)<span>' + lv2.length + '곳 ▾</span></summary><div class="rp" style="padding:4px 14px 12px;border:0;border-top:1px solid var(--line)">' + groups(lv2) + "</div></details></section>";
@@ -1788,7 +1783,7 @@ details.dx > .rw:first-of-type { border-top: 0; }
     });
     return out.sort(function (a, b) { return a.date.localeCompare(b.date) || (a.approx ? 1 : 0) - (b.approx ? 1 : 0) || b.sc.length - a.sc.length; });
   }
-  var SCC = {};
+  var SCC = {}, LADJ = null;
   function scSpread(ev, s) {
     var k = ev.key + s.case;
     return SCC[k] || (SCC[k] = G ? SPREAD.spread(G, { chain: ev.chain, companies: ev.cos, impact: s.impact || [] }) : []);
@@ -2592,6 +2587,8 @@ details.dx > .rw:first-of-type { border-top: 0; }
     hidden: '<circle cx="6.5" cy="12" r="2.6"/><circle cx="17.5" cy="6.5" r="2.6"/><circle cx="17.5" cy="17.5" r="2.6"/><path d="M8.9 10.8l6.2-3.1M8.9 13.2l6.2 3.1"/>',
     us: '<circle cx="12" cy="12" r="8.3"/><path d="M3.7 12h16.6M12 3.7c2.6 2.7 2.6 13.9 0 16.6M12 3.7c-2.6 2.7-2.6 13.9 0 16.6"/>',
     graph: '<path d="M6 7.5h12l-3-3M18 16.5H6l3 3"/>',
+    whatif: '<path d="M9.2 9.2a2.9 2.9 0 1 1 4.1 2.6c-.8.4-1.3 1.1-1.3 2v.7"/><path d="M12 17.6h.01"/><circle cx="12" cy="12" r="8.3"/>',
+    link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
     deals: '<path d="M7 3.5h7l4 4v13H7z"/><path d="M10 13.5l2 2 3.5-4"/>',
     own: '<path d="M12 3.7a8.3 8.3 0 1 0 8.3 8.3H12z"/><path d="M15 3.9a8.3 8.3 0 0 1 5.1 5.1H15z"/>',
     aux: '<path d="M5 4.5h14v15H5z"/><path d="M8.5 9h7M8.5 12h7M8.5 15h4"/>',
@@ -2739,7 +2736,7 @@ details.dx > .rw:first-of-type { border-top: 0; }
   // 찾기 탭: 회사·산업·사건을 한 칸에서, 아래는 분석 도구
   var FIND_MENU = [
     ["시장 반응", [["react", "반응 괴리", "호재인데 안 오른 종목, 악재인데 버틴 종목", "react"], ["buzz", "시끄러운 곳", "기사가 평소보다 크게 늘어난 회사", "buzz"]]],
-    ["공급망으로 찾기", [["quiet", "아직 조용한 연결 종목", "공급망으로 소식이 이어졌는데 기사도 주가도 조용한 곳", "quiet"], ["hidden", "숨은 수혜·피해주", "기사에 이름 없이 공급망으로 이어진 종목", "hidden"], ["us", "해외 소식 → 한국", "해외 회사 소식에 이어진 한국 종목", "us"], ["graph", "거꾸로 찾기", "누가 누구에게 파나, 허브와 병목", "graph"]]],
+    ["공급망으로 찾기", [["quiet", "아직 조용한 연결 종목", "공급망으로 소식이 이어졌는데 기사도 주가도 조용한 곳", "quiet"], ["hidden", "숨은 수혜·피해주", "기사에 이름 없이 공급망으로 이어진 종목", "hidden"], ["us", "해외 소식 → 한국", "해외 회사 소식에 이어진 한국 종목", "us"], ["graph", "거꾸로 찾기", "누가 누구에게 파나, 허브와 병목", "graph"], ["whatif", "만약에", "한 회사에 일이 생기면 어디로, 어느 쪽으로 번지나", "whatif"], ["link", "두 회사 잇기", "몇 다리 건너, 어떤 거래로 이어지나", "link"]]],
     ["공시", [["deals", "수주·투자", "공급계약·시설투자 금액 누적", "deals"], ["lead", "공시보다 먼저 짚은 기록", "수주 공시 전에 이 화면이 먼저 가리켰는지", "lead"], ["own", "지분·자사주", "최대주주·자사주·전환사채·배당", "own"], ["aux", "최근 공시·보도자료", "DART 공시와 정부 보도자료", "aux"]]]
   ];
   function coMatches(q) {
@@ -2792,8 +2789,155 @@ details.dx > .rw:first-of-type { border-top: 0; }
       "<p>관심종목과 지표 알림은 이 기기(브라우저)에만 저장됩니다. 개인용이며 투자 권유가 아닙니다.</p></div>";
   }
 
+  // ══ 만약에 · 두 회사 잇기 · 한 다리 알림 ══
+  // 번지는 곳 묶음: 누구의 공급사·고객사·경쟁사인지, 방향별로 (사실 화면과 '만약에'가 같이 쓴다)
+  function spreadGroups(list, mine) {
+    var by = {}, order = [];
+    list.forEach(function (r) {
+      var w = r.why[0], k = w.via + "|" + w.rel.replace("2", "") + "|" + r.dir;
+      if (!by[k]) { by[k] = { via: w.via, rel: w.rel, dir: r.dir, rows: [] }; order.push(by[k]); }
+      by[k].rows.push(r);
+    });
+    return order.map(function (g) {
+      g.rows.sort(byKR);
+      g.rows = wSort(g.rows, wOfSpread);
+      return '<p class="grp-h">' + esc(relPhrase(g)) + " " + tone(g.dir, true) + '<span class="n">' + g.rows.length + '곳</span></p><div class="rcs">' +
+        g.rows.map(function (r) { return '<span class="rc' + (mine && mine[r.id] ? " mine" : "") + '">' + chip(r.id, r.dir) + "<small>" + esc(r.why[0].label) + wMark(wOfSpread(r)) + "</small></span>"; }).join("") + "</div>";
+    }).join("");
+  }
+  function pickBox(key, ids, max, hashOf, ph) {
+    return '<div class="box"><div class="wbox"><input class="inp" id="' + key + 'q" type="search" autocomplete="off" placeholder="' + esc(ph) + '" aria-label="회사 찾기"><div class="wres" id="' + key + 'res"></div>' +
+      (ids.length ? '<div class="chips">' + ids.map(function (c, i) { return '<span class="wchip"><a href="#co-' + esc(c) + '">' + esc(nameOf(c)) + '</a><a href="#' + esc(hashOf(ids.filter(function (x, j) { return j !== i; }))) + '" aria-label="' + esc(nameOf(c)) + ' 빼기" style="color:var(--muted);padding:0 5px">×</a></span>'; }).join("") + "</div>" : "") +
+      (ids.length < max && watch().length ? '<p class="rn" style="margin:0">내 종목에서 고르기</p><div class="chips">' + watch().filter(function (w) { return ids.indexOf(w) < 0; }).slice(0, 8).map(function (w) { return '<button type="button" class="chip kr" data-g="' + key + '" data-id="' + esc(w) + '">+ ' + esc(nameOf(w)) + "</button>"; }).join("") + "</div>" : "") +
+      "</div></div>";
+  }
+
+  // ── 만약에: 한 회사에 일이 생기면 공급망으로 어디까지, 어느 쪽으로 번지나
+  // 방향 가정은 화면에 그대로 보여 준다. 사실 화면과 같은 계산(SPREAD.spread)에 가짜 사실을 넣는다.
+  var WHATIF = [
+    { k: "order", t: "큰 수주·판매 증가", d: "up", sup: "up", peer: "down", why: "물건을 더 만들려면 부품·소재를 더 사고, 일감을 놓친 경쟁사는 불리해집니다." },
+    { k: "slump", t: "판매 부진·감산", d: "down", sup: "down", why: "덜 만들면 부품·소재 주문이 줄어듭니다." },
+    { k: "stop", t: "공장 멈춤·사고", d: "down", sup: "down", cust: "down", peer: "up", why: "납품하던 곳은 주문이 끊기고, 사 가던 곳은 물건을 못 받고, 경쟁사는 대신 팔 기회가 생깁니다." },
+    { k: "price", t: "제품값 인상", d: "up", cust: "down", peer: "up", why: "사 가는 곳은 원가가 오르고, 같은 물건을 파는 경쟁사도 값을 올릴 여지가 생깁니다." },
+    { k: "invest", t: "증설·대규모 투자", d: "up", sup: "up", peer: "down", why: "장비·자재 주문이 늘고, 공급이 늘어 경쟁사에는 값 압박이 됩니다." }
+  ];
+  function renderWhatif(arg) {
+    var p = (arg || "").split("|"), co = coInfo(p[0]) && !isEntId(p[0]) ? p[0] : "", sc = WHATIF.filter(function (w) { return w.k === p[1]; })[0] || WHATIF[0];
+    var h = crumbs("만약에") + '<header class="ch-head"><h1>만약에</h1><p class="sub">회사 하나에 일이 생겼다고 치면, 공급망 지도의 거래 관계로 어느 회사에 어느 쪽으로 번지는지 미리 봅니다. 실제 기사의 ‘번지는 곳’과 같은 계산입니다.</p></header>';
+    h += pickBox("wi", co ? [co] : [], 1, function () { return "whatif"; }, "회사 이름 · 종목 코드 (예: SK하이닉스)");
+    if (!co) return h + '<div class="empty"><b>회사를 하나 골라 주세요.</b><span>기업 화면의 ‘만약에’를 눌러도 됩니다.</span></div>';
+    h += '<nav class="seg" aria-label="상황 고르기" style="margin-top:12px">' + WHATIF.map(function (w) { return '<a href="#whatif=' + esc(co) + "|" + w.k + '"' + (w === sc ? ' aria-current="true"' : "") + ">" + esc(w.t) + "</a>"; }).join("") + "</nav>";
+    var f = { chain: null, companies: [co], impact: [{ co: co, dir: sc.d, sup: sc.sup || "", cust: sc.cust || "", peer: sc.peer || "" }] };
+    var s = G ? SPREAD.spread(G, f) : [], W = watch(), mine = {};
+    W.forEach(function (w) { mine[w] = 1; });
+    var lv1 = s.filter(function (r) { return r.lv === 1; }), lv2 = s.filter(function (r) { return r.lv === 2; });
+    var as = [["sup", "공급사"], ["cust", "고객사"], ["peer", "경쟁사"]].filter(function (x) { return sc[x[0]]; }).map(function (x) { return x[1] + " " + DIRT[sc[x[0]]]; });
+    h += '<section class="sec"><div class="box"><div class="rw"><p class="rs"><b>' + esc(nameOf(co)) + "에 ‘" + esc(sc.t) + "’ 같은 일이 생기면</b> " + tone(sc.d) + '</p><p class="rs">가정: ' + esc(as.join(" · ")) + ". " + esc(sc.why) + "</p></div></div></section>";
+    if (W.length) {
+      var my = s.filter(function (r) { return mine[r.id] && r.lv > 0; });
+      h += '<section class="sec"><h2>내 종목에 닿는 곳 · ' + my.length + "</h2>" + (my.length ? '<div class="box">' + my.map(function (r) {
+        var w = r.why[0];
+        return '<div class="rw"><div class="rt">' + tone(r.dir, true) + '<b style="font-size:14px"><a href="#co-' + esc(r.id) + '" style="color:inherit">' + esc(nameOf(r.id)) + "</a></b></div><p class=\"rs\">" + esc(relPhrase(w)) + (r.lv === 2 ? " (한 다리 더)" : "") + (w.label ? " · " + esc(w.label) : "") + wMark(wOfSpread(r)) + "</p></div>";
+      }).join("") + "</div>" : '<div class="empty"><b>이 상황은 내 종목까지 번지지 않습니다.</b><span>지도에 이어진 거래 관계 기준입니다.</span></div>') + "</section>";
+    }
+    if (lv1.length) {
+      h += '<section class="sec"><h2>1단계 · 바로 옆 · ' + lv1.length + '곳</h2><div class="box"><div class="rp" style="padding:4px 14px 12px;border:0">' + spreadGroups(lv1, mine) + "</div></div></section>";
+      if (lv2.length) h += '<section class="sec"><details class="box"><summary class="bh">2단계 · 한 다리 더 (약한 연결)<span>' + lv2.length + '곳 ▾</span></summary><div class="rp" style="padding:4px 14px 12px;border:0;border-top:1px solid var(--line)">' + spreadGroups(lv2, mine) + "</div></details></section>";
+    } else h += '<div class="empty"><b>이 상황으로는 번지는 곳이 없습니다.</b><span>' + esc(nameOf(co)) + "의 거래 관계가 지도에 없거나, 이 상황이 건드리는 쪽(공급사·고객사·경쟁사)이 비어 있습니다.</span></div>";
+    var past = ALLF.filter(function (x) { return (x.impact || []).some(function (e) { return e.co === co && e.dir === sc.d; }); }).slice(0, 3);
+    if (past.length) h += '<section class="sec"><h2>' + esc(nameOf(co)) + " " + DIRT[sc.d] + "였던 실제 사실</h2>" + '<div class="facts">' + past.map(function (x) { return factRow(x, { prefix: CH[x.chain] ? "[" + CH[x.chain].title + "] " : "" }); }).join("") + "</div></section>";
+    h += '<div class="colinks"><a href="#co-' + esc(co) + '">' + esc(nameOf(co)) + ' 화면</a><a href="#link=' + esc(co) + '">다른 회사와 잇기</a></div>';
+    h += '<p class="rn">가정한 상황으로 계산한 것이라 실제 일과 다를 수 있고, 지도의 거래 관계 대부분은 규모를 모릅니다. ‘공시 매출의 X%’가 붙은 관계만 최근 1년 DART 공급계약 공시로 규모가 확인된 것입니다. 투자 추천이 아닙니다.</p>';
+    return h;
+  }
+
+  // ── 두 회사 잇기: 거래 관계로 몇 다리 건너 이어지나 (가장 짧은 길 최대 3개)
+  var LINK_MAX = 4;
+  function linkAdj() {
+    if (LADJ) return LADJ;
+    LADJ = {};
+    function add(a, b, item, sell) {
+      var m = LADJ[a] = LADJ[a] || {};
+      if (!m[b]) m[b] = { sell: [], buy: [] };
+      var l = sell ? m[b].sell : m[b].buy;
+      if (l.indexOf(item) < 0) l.push(item);
+    }
+    tradeEdges().forEach(function (e) { if (e[0] === e[1]) return; add(e[0], e[1], e[2], true); add(e[1], e[0], e[2], false); });
+    return LADJ;
+  }
+  function linkPaths(a, b) {
+    var adj = linkAdj(), dist = {}, par = {}, q = [a], d = -1;
+    dist[a] = 0;
+    while (q.length) {
+      var x = q.shift();
+      if (dist[x] >= LINK_MAX) continue;
+      if (x !== a && isEntId(x)) continue;                  // 고객군·정부를 거쳐서는 잇지 않는다
+      Object.keys(adj[x] || {}).forEach(function (y) {
+        if (dist[y] === undefined) { dist[y] = dist[x] + 1; par[y] = [x]; q.push(y); }
+        else if (dist[y] === dist[x] + 1) par[y].push(x);
+      });
+    }
+    if (dist[b] === undefined) return { d: -1, paths: [], n: 0 };
+    d = dist[b];
+    var all = [];
+    (function walk(n, tail) {
+      if (all.length >= 300) return;
+      if (n === a) { all.push([a].concat(tail)); return; }
+      (par[n] || []).forEach(function (p) { walk(p, [n].concat(tail)); });
+    })(b, []);
+    function score(path) {
+      var s = 0;
+      for (var i = 0; i < path.length - 1; i++) {
+        var e = adj[path[i]][path[i + 1]], u = e.sell.length ? wPair(path[i], path[i + 1]) : wPair(path[i + 1], path[i]);
+        if (u && u.n) s += 2 + (u.ratio || 0) / 10;
+        if (i > 0 && isKRId(path[i])) s += 0.5;
+      }
+      return s;
+    }
+    all.sort(function (x, y) { return score(y) - score(x); });
+    return { d: d, paths: all.slice(0, 3), n: all.length };
+  }
+  function linkStep(x, y) {
+    var e = linkAdj()[x][y], sell = e.sell.length > 0, items = sell ? e.sell : e.buy;
+    var p = sell ? wPair(x, y) : wPair(y, x);
+    return '<div class="lk-step"><span class="lk-arr" aria-hidden="true">' + (sell ? "↓" : "↑") + '</span><span>' + (sell ? "팔고 있음 · " : "사 오고 있음 · ") + esc(items.slice(0, 2).join(", ")) + (items.length > 2 ? " 외" : "") + (p ? wMark(p) : "") +
+      (sell && e.buy.length ? '<small> (서로 사고팖)</small>' : "") + "</span></div>";
+  }
+  function renderLink(arg) {
+    var ids = (arg || "").split(",").filter(function (x, i, a) { return coInfo(x) && !isEntId(x) && a.indexOf(x) === i; }).slice(0, 2), a = ids[0], b = ids[1];
+    var h = crumbs("두 회사 잇기") + '<header class="ch-head"><h1>두 회사 잇기</h1><p class="sub">두 회사가 공급망 지도의 거래 관계로 몇 다리 건너 이어지는지, 어떤 물건이 오가는 길인지 찾습니다. 한 회사 소식이 다른 회사로 번지는 길입니다.</p></header>';
+    h += pickBox("lk", ids, 2, function (rest) { return "link=" + rest.join(","); }, ids.length ? "이을 회사 찾기" : "첫 회사 이름 · 종목 코드");
+    if (ids.length < 2) return h + '<div class="empty"><b>' + (a ? esc(nameOf(a)) + "와 이을 회사를 하나 더 골라 주세요." : "두 회사를 골라 주세요.") + "</b><span>예: 삼성전자와 한미반도체, 현대차와 포스코</span></div>";
+    var r = linkPaths(a, b), peer = G && SPREAD.rivals(G, a, null).some(function (x) { return x.id === b; });
+    if (r.d < 0) h += '<div class="empty"><b>' + LINK_MAX + "다리 안에 거래로 이어지지 않습니다.</b><span>" + (peer ? "다만 둘은 같은 일을 하는 경쟁 묶음에 함께 들어 있습니다." : "지도에 정리된 거래 관계 기준입니다. 이어지지 않으면 한쪽 소식이 다른 쪽으로 번질 길이 거의 없다는 뜻입니다.") + "</span></div>";
+    else {
+      h += '<section class="sec"><div class="box"><div class="rw"><p class="rs"><b style="font-size:20px">' + r.d + "다리</b> · " + esc(nameOf(a)) + " → " + esc(nameOf(b)) + (r.n > 1 ? " · 같은 길이의 길 " + (r.n >= 300 ? "300개 넘게" : r.n + "개") : "") + "</p>" +
+        '<p class="rs">' + (r.d === 1 ? "바로 거래하는 사이입니다. 한쪽 소식이 곧바로 다른 쪽 매출·원가에 닿습니다." : r.d === 2 ? "한 회사를 사이에 두고 이어집니다. 가운데 회사가 흔들리면 둘 다 영향을 받습니다." : "여러 다리를 건너야 이어져 서로 영향은 약한 편입니다.") + (peer ? " 둘은 같은 경쟁 묶음에도 들어 있습니다." : "") + "</p></div></div></section>";
+      h += r.paths.map(function (path, i) {
+        var body = path.map(function (id, j) { return (j ? linkStep(path[j - 1], id) : "") + '<div class="lk-node">' + chip(id) + (j && j < path.length - 1 ? '<a class="lnk" href="#link=' + esc(a) + "," + esc(id) + '">여기까지</a>' : "") + "</div>"; }).join("");
+        return '<section class="sec"><h2>' + (i ? "다른 길 " + i : "가장 굵은 길") + '</h2><div class="box lk">' + body + "</div></section>";
+      }).join("");
+    }
+    h += '<div class="colinks"><a href="#link=' + esc(b) + "," + esc(a) + '">거꾸로 보기</a><a href="#graph=' + esc(a) + "," + esc(b) + '">둘 다에 파는 곳 찾기</a><a href="#whatif=' + esc(a) + '">' + esc(nameOf(a)) + "에 일이 생기면</a></div>";
+    h += '<p class="rn">↓는 위 회사가 아래 회사에 판다는 뜻, ↑는 위 회사가 아래 회사에서 사 온다는 뜻입니다. 공시로 거래 규모가 확인된 길을 먼저 보여 줍니다. 고객군·정부는 거쳐 가지 않습니다.</p>';
+    return h;
+  }
+
+  // ── 한 다리 알림: 앱(한다리 안드로이드)이 30분마다 data/radar.json 을 받아, 내 종목에 닿은 새 사실을 휴대폰 알림으로 띄운다
+  function app() { try { return window.HandariApp || null; } catch (e) { return null; } }
+  function appSyncWatch() { var A = app(); if (A && A.setWatch) try { A.setWatch(JSON.stringify(watch())); } catch (e) {} }
+  function notifyCard() {
+    var A = app(), on = false;
+    if (A && A.isNotifyOn) try { on = !!A.isNotifyOn(); } catch (e) {}
+    var body = A ? '<div class="rw"><div class="rt"><b style="font-size:14px">한 다리 알림</b>' + (on ? '<span class="tn new">켜짐</span>' : "") + '</div><p class="rs">내 종목이 기사에 나오거나, 고객사·공급사·경쟁사 소식이 내 종목으로 번져 오면 휴대폰 알림으로 알려 드립니다. 30분마다 확인합니다.</p>' +
+      '<div class="colinks" style="margin:8px 0 0"><button type="button" class="wbtn' + (on ? " on" : "") + '" data-notify="' + (on ? "off" : "on") + '">' + (on ? "알림 끄기" : "알림 켜기") + "</button></div></div>"
+      : '<div class="rw"><div class="rt"><b style="font-size:14px">한 다리 알림</b></div><p class="rs">한다리 앱을 깔면 내 종목과 그 고객사·공급사·경쟁사 소식을 휴대폰 알림으로 받을 수 있습니다. 브라우저에서는 이 화면의 ‘레이더’로 봅니다.</p></div>';
+    return '<section class="sec"><div class="box">' + body + "</div></section>";
+  }
+  window.addEventListener("handari", function () { if (hashKey() === "my" || hashKey().indexOf("my=") === 0) { var y = window.pageYOffset; render(); window.scrollTo(0, y); } });
+
   function hashKey() { try { return decodeURIComponent((location.hash || "").replace(/^#/, "")); } catch (e) { return ""; } }
-  var TITLE = "공급망 브리핑 · 개인판 2";
+  var TITLE = "한다리";
   var TAB_ROOT = { home: "", my: "my", sectors: "sectors", agenda: "agenda", find: "find" };
   var TAB_NAME = { home: "오늘", my: "내 종목", sectors: "산업", agenda: "일정", find: "찾기" };
   var curTab = "home";
@@ -2832,6 +2976,8 @@ details.dx > .rw:first-of-type { border-top: 0; }
     if ((m = /^(.+)-outlook$/.exec(x)) && CH[m[1]]) return [renderChain(m[1]), CH[m[1]].title, "sectors", x];
     if (CH[x]) return [renderChain(x), CH[x].title, "sectors"];
     if (x === "react" || x.indexOf("react=") === 0) return [renderReact(x.slice(6)), "반응 괴리", "find"];
+    if (x === "whatif" || x.indexOf("whatif=") === 0) return [renderWhatif(x.slice(7)), "만약에", "find"];
+    if (x === "link" || x.indexOf("link=") === 0) return [renderLink(x.slice(5)), "두 회사 잇기", "find"];
     if (x === "graph" || x.indexOf("graph=") === 0) return [renderGraph(x.slice(6)), "거꾸로 찾기", "find"];
     if (x === "deals" || x.indexOf("deals=") === 0) return [renderDeals(x.slice(6)), "수주·투자", "find"];
     if (x === "own" || x.indexOf("own=") === 0) return [renderOwn(x.slice(4)), "지분·자사주", "find"];
@@ -2925,6 +3071,14 @@ details.dx > .rw:first-of-type { border-top: 0; }
     if (jb) { var tg = document.getElementById(jb.getAttribute("data-jump")); if (tg) tg.scrollIntoView({ block: "start", behavior: "smooth" }); return; }
     var shb = ev.target.closest ? ev.target.closest("[data-share]") : null;
     if (shb) { ev.preventDefault(); shareCard(shb.getAttribute("data-share"), shb); return; }
+    var nt = ev.target.closest ? ev.target.closest("[data-notify]") : null;
+    if (nt) {
+      ev.preventDefault();
+      var A = app(); if (!A || !A.setNotify) return;
+      try { appSyncWatch(); A.setNotify(nt.getAttribute("data-notify") === "on"); } catch (e2) {}
+      setTimeout(function () { var y2 = window.pageYOffset; render(); window.scrollTo(0, y2); }, 400);
+      return;
+    }
     var g = ev.target.closest ? ev.target.closest("[data-g],[data-al-save],[data-al-del]") : null;
     if (g) { ev.preventDefault(); toolClick(g); return; }
     var t = ev.target.closest ? ev.target.closest("[data-add],[data-del]") : null;
@@ -2941,6 +3095,7 @@ details.dx > .rw:first-of-type { border-top: 0; }
     var t = ev.target;
     if (t.id === "wq") { var box = document.getElementById("wres"); if (box) box.innerHTML = watchResults(t.value); }
     if (t.id === "gq") { var gb = document.getElementById("gres"); if (gb) gb.innerHTML = gSearch(t.value, "graph"); }
+    if (t.id === "wiq" || t.id === "lkq") { var kb = document.getElementById(t.id.slice(0, 2) + "res"); if (kb) kb.innerHTML = gSearch(t.value, t.id.slice(0, 2)); }
     if (t.id === "fq") {
       clearTimeout(findTimer);
       findTimer = setTimeout(function () {
@@ -2954,6 +3109,14 @@ details.dx > .rw:first-of-type { border-top: 0; }
   });
 
   function toolClick(g) {
+    var gk = g.getAttribute("data-g");
+    if (gk === "wi") { var pr = hashKey().replace(/^whatif=?/, "").split("|")[1]; location.hash = "whatif=" + g.getAttribute("data-id") + (pr ? "|" + pr : ""); return; }
+    if (gk === "lk") {
+      var lids = hashKey().replace(/^link=?/, "").split(",").filter(function (x) { return coInfo(x); }), lid = g.getAttribute("data-id");
+      if (lids.indexOf(lid) < 0) lids.push(lid);
+      location.hash = "link=" + lids.slice(-2).join(",");
+      return;
+    }
     if (g.hasAttribute("data-g")) {
       var cur = hashKey().replace(/^graph=?/, "").split("|"), ids = (cur[0] || "").split(",").filter(function (x) { return coInfo(x); }), id = g.getAttribute("data-id");
       if (ids.indexOf(id) < 0) ids.push(id);
@@ -2983,7 +3146,7 @@ details.dx > .rw:first-of-type { border-top: 0; }
         if (!first && (sig === SIG || typing())) return;
         SIG = sig;
         CHAINS = r[0].chains; CH = {}; ORDER = []; CHAINS.forEach(function (c) { CH[c.id] = c; ORDER.push(c.id); });
-        CO = r[1]; DIG = r[2]; AUX = r[3]; MON = r[4]; BRF = r[5]; GR = r[6]; EA = r[7]; MET = r[8]; REP = r[9]; ISS = r[10]; CAT = r[11]; SCC = {};
+        CO = r[1]; DIG = r[2]; AUX = r[3]; MON = r[4]; BRF = r[5]; GR = r[6]; EA = r[7]; MET = r[8]; REP = r[9]; ISS = r[10]; CAT = r[11]; SCC = {}; LADJ = null;
         if (PIX && r[12] && PIX.updated !== r[12].updated) { LZ = {}; LZP = {}; }   // 주가가 새로 받아지면 종목별 주가 파일도 다시 받는다
         PIX = r[12]; RX = r[13]; DEALS = r[14]; HOLD = r[15]; BUZZ = r[16]; TRN = r[17]; THM = r[18]; OTR = r[19]; OUTL = r[20]; WT = r[21]; LEAD = r[22]; FIX = r[23]; FIXBY = {}; ((FIX && FIX.rows) || []).forEach(function (x) { (FIXBY[x.id] = FIXBY[x.id] || []).push(x); });
         buildGraph();
@@ -2991,6 +3154,7 @@ details.dx > .rw:first-of-type { border-top: 0; }
         indexFacts();
         buildIssues();
         STATE = "ready";
+        appSyncWatch();
         var y = window.pageYOffset; render(); if (!first) window.scrollTo(0, y);
       })
       .catch(function () { if (first) view.innerHTML = '<div class="empty"><b>파일을 불러오지 못했습니다.</b><span>잠시 뒤 다시 열어 보세요.</span></div>'; });

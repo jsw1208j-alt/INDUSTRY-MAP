@@ -1054,6 +1054,73 @@ details.dx > .rw:first-of-type { border-top: 0; }
     return h + block("한국 종목", kr) + (gl.length ? block("해외 종목", gl) : "");
   }
 
+  // ── 아직 조용한 연결 종목: 호재·악재가 공급망으로 이어졌는데 기사에 이름이 안 나왔고(시끄러운 곳도 아님)
+  //    주가도 5거래일 동안 지수보다 크게 움직이지 않은 한국 종목. 점수 = 새로움 × 확실함 × 공시 계약 무게, 호재−악재.
+  var QUIET_DAYS = 7, QUIET_MOVE = 3, QUIET_K = [["", "수혜 가능"], ["down", "피해 가능"]];
+  function quietAgg() {
+    var from = today(-QUIET_DAYS), t0 = Date.parse(today(0)), named = {}, hot = {}, agg = {};
+    buzzHot().forEach(function (r) { hot[r.co] = 1; });
+    ALLF.forEach(function (f) { if (fKey(f) >= from) (f.companies || []).forEach(function (c) { named[c] = 1; }); });
+    ALLF.forEach(function (f) {
+      if (f._repeat || fKey(f) < from) return;
+      var age = (t0 - Date.parse(fKey(f))) / 864e5;
+      var fresh = age <= 2 ? 1 : age <= 4 ? 0.7 : 0.45;
+      var sure = (f.status === "confirmed" ? 1.2 : 1) * (1 + Math.min((f.sources || []).length, 4) * 0.1);
+      sp(f).forEach(function (r) {
+        if (r.lv !== 1 || (r.dir !== "up" && r.dir !== "down") || !isKRId(r.id) || isEntId(r.id)) return;
+        var pr = wOfSpread(r), wt = pr && pr.n ? 1 + Math.min(pr.ratio || 0, 60) / 15 : 1;
+        var a = agg[r.id] || (agg[r.id] = { id: r.id, up: 0, down: 0, items: [], w: null });
+        a[r.dir] += fresh * sure * wt;
+        a.items.push({ f: f, r: r, s: fresh * sure * wt, p: pr });
+        if (pr && pr.n && (!a.w || pr.ratio > a.w.ratio)) a.w = pr;
+      });
+    });
+    return Object.keys(agg).map(function (k) {
+      var a = agg[k], px = pxOf(k), bn = px && PIX && PIX.bench && PIX.bench[px.b];
+      a.dir = a.up >= a.down ? "up" : "down";
+      a.score = Math.abs(a.up - a.down);
+      a.named = !!named[k]; a.hot = !!hot[k];
+      a.ex = px && px.r5 != null && bn && bn.r5 != null ? px.r5 - bn.r5 : null;
+      a.moved = a.ex != null && (a.dir === "up" ? a.ex >= QUIET_MOVE : a.ex <= -QUIET_MOVE);
+      a.quiet = !a.named && !a.hot && !a.moved && a.ex != null;
+      a.items = a.items.filter(function (x) { return x.r.dir === a.dir; }).sort(function (x, y) { return y.s - x.s; });
+      return a;
+    }).filter(function (a) { return a.score >= 0.4; }).sort(function (x, y) {
+      // 점수가 같으면 그 방향으로 덜 움직인 곳 먼저
+      function lag(a) { return a.ex == null ? 99 : a.dir === "up" ? a.ex : -a.ex; }
+      return y.score - x.score || lag(x) - lag(y) || nameOf(x.id).localeCompare(nameOf(y.id), "ko");
+    });
+  }
+  function quietPx(a) {
+    return a.ex == null ? '<span class="due">주가 없음</span>' : '<span class="due">5일 지수 대비 ' + esc(pp(a.ex)) + "</span>";
+  }
+  function quietRow(a, i, nItems) {
+    var w = a.w ? ' <span class="tn acc">공시 매출의 ' + wPct(a.w.ratio) + "</span>" : "";
+    return '<div class="rw"><div class="rt">' + (i != null ? '<span class="evd">' + (i + 1) + "</span>" : "") + chip(a.id, a.dir) + tone(a.dir, true) + w + quietPx(a) + "</div>" +
+      a.items.slice(0, nItems).map(function (x) {
+        return '<a class="rs" href="#f-' + esc(x.f.id) + '"><b>' + esc(relPhrase(x.r.why[0])) + "</b>" + (x.p && x.p.n ? wMark(x.p) : "") + " · " + esc(x.f.why || short(x.f.text, 70)) + "</a>";
+      }).join("") + (a.items.length > nItems ? '<span class="rs">외 ' + (a.items.length - nItems) + "건</span>" : "") + "</div>";
+  }
+  var QUIET_NOTE = "기사에 이름이 나온 회사의 호재·악재를 공급망 지도로 옮긴 뒤, 최근 " + QUIET_DAYS + "일 동안 기사에 이름이 안 나왔고 평소보다 시끄럽지도 않으며, 주가가 5거래일 동안 지수보다 " + QUIET_MOVE + "%p 넘게 같은 방향으로 움직이지 않은 한국 종목만 남겼습니다. 순서는 사실이 새롭고 확실할수록, 공시로 확인된 거래 비중이 클수록 앞입니다. 영향의 크기나 주가를 예측하지 않으며 투자 추천이 아닙니다.";
+  function renderQuiet(kind) {
+    kind = kind === "down" ? "down" : "up";
+    var all = quietAgg().filter(function (a) { return a.dir === kind; });
+    var q = all.filter(function (a) { return a.quiet; }), mv = all.filter(function (a) { return a.moved && !a.named; }), loud = all.filter(function (a) { return !a.quiet && !a.moved && (a.named || a.hot); });
+    var h = '<header class="ch-head"><h1>아직 조용한 연결 종목</h1><p class="sub">공급망으로 ' + (kind === "up" ? "호재" : "악재") + "가 이어졌는데 기사에도 안 나오고 주가도 아직 지수만큼 움직이지 않은 곳. 최근 " + QUIET_DAYS + "일.</p></header>";
+    h += segLinks("quiet", kind === "up" ? "" : "down", QUIET_K);
+    h += q.length ? '<section class="sec"><h2>조용한 곳 · ' + q.length + '곳</h2><div class="box">' + q.slice(0, 30).map(function (a, i) { return quietRow(a, i, 2); }).join("") + "</div></section>"
+      : '<div class="empty"><b>지금은 조건에 맞는 곳이 없습니다.</b><span>이어진 회사가 이미 기사에 나왔거나 주가가 먼저 움직였습니다.</span></div>';
+    if (mv.length) h += '<section class="sec"><details class="box"><summary class="bh">이미 지수보다 크게 움직인 곳<span>' + mv.length + '곳 ▾</span></summary>' + mv.slice(0, 15).map(function (a) { return quietRow(a, null, 1); }).join("") + "</details></section>";
+    if (loud.length) h += '<section class="sec"><details class="box"><summary class="bh">기사에 이미 나온 곳<span>' + loud.length + '곳 ▾</span></summary>' + loud.slice(0, 15).map(function (a) { return quietRow(a, null, 1); }).join("") + "</details></section>";
+    return h + noteP(QUIET_NOTE + (PIX && PIX.updated ? " 주가 기준 " + esc(md(PIX.updated)) + "." : ""));
+  }
+  function quietBlock(n) {
+    var q = quietAgg().filter(function (a) { return a.quiet && a.dir === "up"; });
+    if (!q.length) return "";
+    return '<section class="sec">' + secHead("아직 조용한 연결 종목", "#quiet", "전체 " + q.length) + '<p class="sec-sub">호재가 공급망으로 이어졌는데 기사에도 안 나오고 주가도 아직 지수만큼 안 움직인 곳</p><div class="box">' +
+      q.slice(0, n).map(function (a, i) { return quietRow(a, i, 1); }).join("") + "</div></section>";
+  }
+
   // ── 해외에서 한국으로: 해외 회사가 나온 사실에 이어진 한국 종목
   var US_DAYS = 3;
   function usItems(days) {
@@ -2157,6 +2224,7 @@ details.dx > .rw:first-of-type { border-top: 0; }
   var IC = {
     search: '<circle cx="11" cy="11" r="6.3"/><path d="M19.8 19.8l-4.3-4.3"/>',
     react: '<path d="M4 18l5-6 4 3 7-9"/><path d="M15 6h5v5"/>',
+    quiet: '<circle cx="6" cy="12" r="2.4"/><path d="M8.4 12h4.2"/><circle cx="17" cy="12" r="4.2"/><path d="M15.4 12h3.2"/>',
     buzz: '<path d="M3.5 12h3l2.5-6 5 12 2.5-6h4"/>',
     hidden: '<circle cx="6.5" cy="12" r="2.6"/><circle cx="17.5" cy="6.5" r="2.6"/><circle cx="17.5" cy="17.5" r="2.6"/><path d="M8.9 10.8l6.2-3.1M8.9 13.2l6.2 3.1"/>',
     us: '<circle cx="12" cy="12" r="8.3"/><path d="M3.7 12h16.6M12 3.7c2.6 2.7 2.6 13.9 0 16.6M12 3.7c-2.6 2.7-2.6 13.9 0 16.6"/>',
@@ -2264,7 +2332,7 @@ details.dx > .rw:first-of-type { border-top: 0; }
   }
   function renderHome() {
     var h = '<header class="today-h"><p class="dt">' + esc(todayLabel()) + "</p><h1>오늘</h1>" + tempStrip() + statusLine() + "</header>";
-    h += myStrip() + alertCard() + topBlock(5) + hiddenDuo() + usBlock() + calBlock(4, 14) + shiftBlock(3, true) + buzzStrip();
+    h += myStrip() + alertCard() + topBlock(5) + quietBlock(3) + hiddenDuo() + usBlock() + calBlock(4, 14) + shiftBlock(3, true) + buzzStrip();
     return h + '<p class="foot"><span>개인용 요약이며 투자 권유가 아닙니다.</span><a href="#about">이 화면에 대해</a></p>';
   }
 
@@ -2307,7 +2375,7 @@ details.dx > .rw:first-of-type { border-top: 0; }
   // 찾기 탭: 회사·산업·사건을 한 칸에서, 아래는 분석 도구
   var FIND_MENU = [
     ["시장 반응", [["react", "반응 괴리", "호재인데 안 오른 종목, 악재인데 버틴 종목", "react"], ["buzz", "시끄러운 곳", "기사가 평소보다 크게 늘어난 회사", "buzz"]]],
-    ["공급망으로 찾기", [["hidden", "숨은 수혜·피해주", "기사에 이름 없이 공급망으로 이어진 종목", "hidden"], ["us", "해외 소식 → 한국", "해외 회사 소식에 이어진 한국 종목", "us"], ["graph", "거꾸로 찾기", "누가 누구에게 파나, 허브와 병목", "graph"]]],
+    ["공급망으로 찾기", [["quiet", "아직 조용한 연결 종목", "공급망으로 소식이 이어졌는데 기사도 주가도 조용한 곳", "quiet"], ["hidden", "숨은 수혜·피해주", "기사에 이름 없이 공급망으로 이어진 종목", "hidden"], ["us", "해외 소식 → 한국", "해외 회사 소식에 이어진 한국 종목", "us"], ["graph", "거꾸로 찾기", "누가 누구에게 파나, 허브와 병목", "graph"]]],
     ["공시", [["deals", "수주·투자", "공급계약·시설투자 금액 누적", "deals"], ["own", "지분·자사주", "최대주주·자사주·전환사채·배당", "own"], ["aux", "최근 공시·보도자료", "DART 공시와 정부 보도자료", "aux"]]]
   ];
   function coMatches(q) {
@@ -2376,6 +2444,7 @@ details.dx > .rw:first-of-type { border-top: 0; }
     if (x.indexOf("f-") === 0) return [renderFact(x.slice(2)), "번지는 곳", null];
     if (x.indexOf("vs=") === 0) return [renderVs(x.slice(3)), "나란히 보기", null];
     if (x === "hidden") return [renderHidden(), "숨은 수혜·피해주", null];
+    if (x === "quiet" || x.indexOf("quiet=") === 0) return [renderQuiet(x.slice(6)), "아직 조용한 연결 종목", "find"];
     if (x === "us") return [renderUS(), "해외 → 한국", null];
     if (x === "buzz") return [renderBuzz(), "시끄러운 곳", null];
     if (x === "today" || x.indexOf("today=") === 0) return [renderToday(x.slice(6)), "오늘의 핵심", "home"];

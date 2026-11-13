@@ -1,4 +1,4 @@
-# 공급망 뉴스 안드로이드 앱(APK) 빌드
+# 한다리 안드로이드 앱(APK) 빌드 — 웹 화면(v2.html) + 한 다리 알림(30분마다 data/radar.json 확인)
 # 이 파일 하나만 .github/workflows/ 에 넣으면, 웹사이트를 여는 안드로이드 앱을 GitHub 서버가 만들어
 # 저장소의 Releases 에 올려 줍니다. 사이트 내용이 바뀌어도 앱은 다시 만들 필요가 없습니다.
 name: Android APK
@@ -69,20 +69,25 @@ jobs:
                   applicationId 'kr.jsw.industrymap'
                   minSdk 26
                   targetSdk 34
-                  versionCode 3
-                  versionName '3.0'
+                  versionCode 4
+                  versionName '4.0'
               }
               compileOptions {
                   sourceCompatibility JavaVersion.VERSION_17
                   targetCompatibility JavaVersion.VERSION_17
               }
           }
+          dependencies {
+              implementation 'androidx.work:work-runtime:2.9.1'      // 30분마다 한 다리 알림 확인 (앱을 닫아도)
+          }
+          tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
           EOF
 
           cat > app/src/main/AndroidManifest.xml <<'EOF'
           <?xml version="1.0" encoding="utf-8"?>
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
               <uses-permission android:name="android.permission.INTERNET" />
+              <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
               <application
                   android:label="@string/app_name"
                   android:icon="@mipmap/ic_launcher"
@@ -92,6 +97,7 @@ jobs:
                   <activity
                       android:name=".MainActivity"
                       android:exported="true"
+                      android:launchMode="singleTop"
                       android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|smallestScreenSize">
                       <intent-filter>
                           <action android:name="android.intent.action.MAIN" />
@@ -158,6 +164,20 @@ jobs:
           </vector>
           EOF
 
+          # 알림 막대에 뜨는 작은 아이콘 (안드로이드가 흰색 한 가지로 칠한다)
+          cat > app/src/main/res/drawable/ic_notify.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="24dp" android:height="24dp"
+              android:viewportWidth="50" android:viewportHeight="50">
+              <group android:translateX="-29" android:translateY="-30">
+                  <path android:pathData="M40.36,60.89C40.36,36.84 67.64,36.84 67.64,60.89" android:strokeColor="#FFFFFF" android:strokeWidth="7.6" android:strokeLineCap="round" />
+                  <path android:pathData="M31.78,60.89a8.58,8.58 0,1 0,17.16,0a8.58,8.58 0,1 0,-17.16,0" android:fillColor="#FFFFFF" />
+                  <path android:pathData="M59.06,60.89a8.58,8.58 0,1 0,17.16,0a8.58,8.58 0,1 0,-17.16,0" android:fillColor="#FFFFFF" />
+              </group>
+          </vector>
+          EOF
+
           cat > app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml <<'EOF'
           <?xml version="1.0" encoding="utf-8"?>
           <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
@@ -169,10 +189,15 @@ jobs:
           cat > app/src/main/java/kr/jsw/industrymap/MainActivity.java <<'EOF'
           package kr.jsw.industrymap;
 
+          import android.Manifest;
           import android.app.Activity;
           import android.content.Intent;
+          import android.content.SharedPreferences;
+          import android.content.pm.PackageManager;
           import android.net.Uri;
+          import android.os.Build;
           import android.os.Bundle;
+          import android.webkit.JavascriptInterface;
           import android.webkit.WebChromeClient;
           import android.webkit.WebResourceRequest;
           import android.webkit.WebSettings;
@@ -180,19 +205,25 @@ jobs:
           import android.webkit.WebViewClient;
 
           public class MainActivity extends Activity {
+              static final String PREFS = "handari";
               private static final String HOME = BuildConfigUrl.HOME;
               private static final String HOST = BuildConfigUrl.HOST;
               private WebView web;
+              private SharedPreferences prefs;
 
               @Override
               protected void onCreate(Bundle saved) {
                   super.onCreate(saved);
+                  prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
+                  Radar.channel(this);
+                  if (prefs.getBoolean("notify", false)) Radar.schedule(this);
                   web = new WebView(this);
                   WebSettings s = web.getSettings();
                   s.setJavaScriptEnabled(true);
                   s.setDomStorageEnabled(true);
                   s.setUseWideViewPort(true);
                   s.setLoadWithOverviewMode(true);
+                  web.addJavascriptInterface(new Bridge(), "HandariApp");     // 화면(v2.html)이 관심종목을 넘기고 알림을 켜고 끈다
                   web.setWebChromeClient(new WebChromeClient());
                   web.setWebViewClient(new WebViewClient() {
                       @Override
@@ -204,7 +235,29 @@ jobs:
                       }
                   });
                   setContentView(web);
-                  if (saved == null || web.restoreState(saved) == null) web.loadUrl(HOME);
+                  String to = target(getIntent());
+                  if (to != null) web.loadUrl(to);
+                  else if (saved == null || web.restoreState(saved) == null) web.loadUrl(HOME);
+              }
+
+              // 알림을 누르면 그 사실 화면(#f-...)으로
+              private String target(Intent i) {
+                  String h = i == null ? null : i.getStringExtra("hash");
+                  return h == null ? null : HOME + "#" + h;
+              }
+
+              @Override
+              protected void onNewIntent(Intent i) {
+                  super.onNewIntent(i);
+                  setIntent(i);
+                  String to = target(i);
+                  if (to != null) web.loadUrl(to);
+              }
+
+              @Override
+              public void onRequestPermissionsResult(int code, String[] perms, int[] res) {
+                  super.onRequestPermissionsResult(code, perms, res);
+                  web.evaluateJavascript("window.dispatchEvent(new Event('handari'))", null);
               }
 
               @Override
@@ -218,6 +271,191 @@ jobs:
                   if (web.canGoBack()) web.goBack();
                   else super.onBackPressed();
               }
+
+              final class Bridge {
+                  @JavascriptInterface
+                  public void setWatch(String json) { prefs.edit().putString("watch", json == null ? "[]" : json).apply(); }
+
+                  @JavascriptInterface
+                  public boolean isNotifyOn() { return prefs.getBoolean("notify", false) && Radar.allowed(MainActivity.this); }
+
+                  @JavascriptInterface
+                  public void setNotify(final boolean on) {
+                      runOnUiThread(() -> {
+                          // 켤 때마다 '이미 본 것'을 새로 잡아, 꺼져 있던 동안의 소식이 한꺼번에 울리지 않게 한다
+                          prefs.edit().putBoolean("notify", on).putBoolean("inited", false).apply();
+                          if (!on) { Radar.cancel(MainActivity.this); return; }
+                          if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED)
+                              requestPermissions(new String[] { Manifest.permission.POST_NOTIFICATIONS }, 7);
+                          Radar.schedule(MainActivity.this);
+                      });
+                  }
+
+                  @JavascriptInterface
+                  public int version() { return 4; }
+              }
+          }
+          EOF
+
+          cat > app/src/main/java/kr/jsw/industrymap/Radar.java <<'EOF'
+          package kr.jsw.industrymap;
+
+          import android.Manifest;
+          import android.app.Notification;
+          import android.app.NotificationChannel;
+          import android.app.NotificationManager;
+          import android.app.PendingIntent;
+          import android.content.Context;
+          import android.content.Intent;
+          import android.content.SharedPreferences;
+          import android.content.pm.PackageManager;
+          import android.os.Build;
+          import androidx.annotation.NonNull;
+          import androidx.work.Constraints;
+          import androidx.work.ExistingPeriodicWorkPolicy;
+          import androidx.work.NetworkType;
+          import androidx.work.PeriodicWorkRequest;
+          import androidx.work.WorkManager;
+          import androidx.work.Worker;
+          import androidx.work.WorkerParameters;
+          import java.io.ByteArrayOutputStream;
+          import java.io.InputStream;
+          import java.net.HttpURLConnection;
+          import java.net.URL;
+          import java.nio.charset.StandardCharsets;
+          import java.util.ArrayList;
+          import java.util.HashMap;
+          import java.util.HashSet;
+          import java.util.List;
+          import java.util.Map;
+          import java.util.Set;
+          import java.util.concurrent.TimeUnit;
+          import org.json.JSONArray;
+          import org.json.JSONObject;
+
+          // 한 다리 알림: 30분마다 data/radar.json 을 받아, 내 종목에 닿은 새 사실을 알림으로 띄운다.
+          // radar.json 의 hits = { 종목 id: [단계(0 기사에 나옴, 1 옆에서 번져 옴), 방향, 거쳐 온 회사, 관계] }
+          public class Radar extends Worker {
+              static final String CH = "radar";
+              static final String WORK = "radar";
+              private static final Map<String, String> DIR = new HashMap<>();
+              private static final Map<String, String> MY_REL = new HashMap<>();   // 번진 회사가 X의 공급사면, X는 그 회사의 고객사
+              static {
+                  DIR.put("up", "호재"); DIR.put("down", "악재"); DIR.put("mixed", "엇갈림");
+                  MY_REL.put("sup", "고객사"); MY_REL.put("cust", "공급사"); MY_REL.put("peer", "경쟁사");
+              }
+
+              public Radar(@NonNull Context c, @NonNull WorkerParameters p) { super(c, p); }
+
+              static void channel(Context c) {
+                  NotificationChannel ch = new NotificationChannel(CH, "한 다리 알림", NotificationManager.IMPORTANCE_DEFAULT);
+                  ch.setDescription("내 종목과 그 고객사·공급사·경쟁사에 닿은 새 소식");
+                  c.getSystemService(NotificationManager.class).createNotificationChannel(ch);
+              }
+
+              static boolean allowed(Context c) {
+                  return Build.VERSION.SDK_INT < 33 || c.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED;
+              }
+
+              static void schedule(Context c) {
+                  Constraints k = new Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build();
+                  PeriodicWorkRequest r = new PeriodicWorkRequest.Builder(Radar.class, 30, TimeUnit.MINUTES).setConstraints(k).build();
+                  WorkManager.getInstance(c).enqueueUniquePeriodicWork(WORK, ExistingPeriodicWorkPolicy.KEEP, r);
+              }
+
+              static void cancel(Context c) { WorkManager.getInstance(c).cancelUniqueWork(WORK); }
+
+              private static String fetch(String u) throws Exception {
+                  HttpURLConnection h = (HttpURLConnection) new URL(u + "?t=" + System.currentTimeMillis()).openConnection();
+                  h.setConnectTimeout(15000);
+                  h.setReadTimeout(20000);
+                  h.setUseCaches(false);
+                  try (InputStream in = h.getInputStream()) {
+                      ByteArrayOutputStream b = new ByteArrayOutputStream();
+                      byte[] buf = new byte[8192];
+                      int n;
+                      while ((n = in.read(buf)) > 0) b.write(buf, 0, n);
+                      return b.toString(StandardCharsets.UTF_8.name());
+                  } finally { h.disconnect(); }
+              }
+
+              @NonNull
+              @Override
+              public Result doWork() {
+                  Context c = getApplicationContext();
+                  SharedPreferences p = c.getSharedPreferences(MainActivity.PREFS, Context.MODE_PRIVATE);
+                  if (!p.getBoolean("notify", false)) return Result.success();
+                  try {
+                      JSONObject d = new JSONObject(fetch(BuildConfigUrl.RADAR));
+                      JSONArray items = d.optJSONArray("items");
+                      JSONObject names = d.optJSONObject("names");
+                      if (items == null) return Result.success();
+                      JSONArray w = new JSONArray(p.getString("watch", "[]"));
+                      List<String> watch = new ArrayList<>();
+                      for (int i = 0; i < w.length(); i++) watch.add(w.optString(i));
+                      Set<String> seen = p.getStringSet("seen", new HashSet<>());
+                      boolean first = !p.getBoolean("inited", false);   // 처음에는 지금 있는 것을 '본 것'으로만 잡는다
+                      Set<String> now = new HashSet<>();
+                      List<String[]> out = new ArrayList<>();
+                      for (int i = 0; i < items.length(); i++) {
+                          JSONObject it = items.getJSONObject(i);
+                          String id = it.optString("id");
+                          now.add(id);
+                          if (first || seen.contains(id)) continue;
+                          JSONObject hits = it.optJSONObject("hits");
+                          if (hits == null) continue;
+                          String best = null;
+                          JSONArray bh = null;
+                          for (String co : watch) {
+                              JSONArray h = hits.optJSONArray(co);
+                              if (h != null && (bh == null || h.optInt(0) < bh.optInt(0))) { best = co; bh = h; }
+                          }
+                          if (best == null) continue;
+                          String name = names != null ? names.optString(best, best) : best;
+                          String dir = DIR.get(bh.optString(1));
+                          String title, line;
+                          if (bh.optInt(0) == 0) {
+                              title = name + (dir != null ? " " + dir : " 소식");
+                              line = "";
+                          } else {
+                              title = name + " " + (dir != null ? dir + ("엇갈림".equals(dir) ? "" : " 가능") : "영향");
+                              String via = names != null ? names.optString(bh.optString(2), "") : "";
+                              String rel = MY_REL.get(bh.optString(3));
+                              line = (rel != null && !via.isEmpty() ? rel + " " + via + "에서 번져 옴 · " : "");
+                          }
+                          out.add(new String[] { id, title, line + it.optString("text") });
+                      }
+                      p.edit().putStringSet("seen", now).putBoolean("inited", true).apply();
+                      if (!out.isEmpty() && allowed(c)) post(c, out);
+                      return Result.success();
+                  } catch (Exception e) {
+                      return Result.retry();
+                  }
+              }
+
+              private static PendingIntent open(Context c, String hash, int code) {
+                  Intent i = new Intent(c, MainActivity.class).putExtra("hash", hash).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                  return PendingIntent.getActivity(c, code, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+              }
+
+              private static void post(Context c, List<String[]> out) {
+                  NotificationManager nm = c.getSystemService(NotificationManager.class);
+                  if (out.size() > 3) {                                   // 한꺼번에 많으면 하나로 묶는다
+                      Notification.InboxStyle st = new Notification.InboxStyle();
+                      for (int i = 0; i < Math.min(out.size(), 6); i++) st.addLine(out.get(i)[1]);
+                      Notification n = new Notification.Builder(c, CH).setSmallIcon(R.drawable.ic_notify)
+                          .setContentTitle("내 종목에 닿은 새 소식 " + out.size() + "건").setContentText(out.get(0)[1]).setStyle(st)
+                          .setContentIntent(open(c, "my", 1)).setAutoCancel(true).build();
+                      nm.notify(1, n);
+                      return;
+                  }
+                  for (String[] o : out) {
+                      Notification n = new Notification.Builder(c, CH).setSmallIcon(R.drawable.ic_notify)
+                          .setContentTitle(o[1]).setContentText(o[2]).setStyle(new Notification.BigTextStyle().bigText(o[2]))
+                          .setContentIntent(open(c, "f-" + o[0], o[0].hashCode())).setAutoCancel(true).build();
+                      nm.notify(o[0].hashCode(), n);
+                  }
+              }
           }
           EOF
 
@@ -228,6 +466,7 @@ jobs:
           final class BuildConfigUrl {
               static final String HOME = "${APP_URL}";
               static final String HOST = "${APP_HOST}";
+              static final String RADAR = "https://${APP_HOST}/data/radar.json";   // 한 다리 알림 재료 (tools/radar.py)
           }
           EOF
 

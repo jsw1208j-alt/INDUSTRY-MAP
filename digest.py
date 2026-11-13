@@ -444,6 +444,16 @@ def train_rows(draft, ok, news, store, now=None):
     return rows
 
 
+def refresh_radar():
+    """한 다리 알림 재료(data/radar.json)를 새 요약에 맞춰 다시 만든다. 실패해도 요약 저장에는 영향 없음."""
+    try:
+        sys.path.insert(0, os.path.join(ROOT, "tools"))
+        import radar
+        radar.main([])
+    except Exception as e:  # noqa: BLE001
+        print("한 다리 알림 재료 만들기 실패:", e)
+
+
 def train_log(rows, now=None, folder=TRAIN_DIR):
     if not rows:
         return 0
@@ -528,6 +538,7 @@ def main(argv=None):
         n = note_changes(prev, new, "recent")
         t = train_log(train_rows(draft, ok, load(NEWS), "recent"))
         print(f"정정 기록 {n}건 · 학습 기록 {t}줄")
+        refresh_radar()
     return 0
 
 

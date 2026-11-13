@@ -5,7 +5,7 @@
 - 산업 지도: '최근 뉴스' → '사실 요약' (data/digest.json + data/digest_month.json)
 - 회사 시트: '최근 뉴스' → 그 회사가 나온 사실, '기업 카드' → v2.html#co-<id>
 - 흐름도 칸 배지: '뉴스 n' → '사실 n'
-- 사실 하나가 번지는 모습: map2.html#f-<산업>-<사실 id> 로 열면 흐름도 칸에 호재(초록)·악재(빨강)가
+- 사실 하나가 번지는 모습: map2.html#f-<산업>-<사실 id> 로 열면 흐름도 칸에 호재(빨강)·악재(파랑)가
   직접 → 1단계 → 2단계 순서로 켜진다. 계산은 spread.js (v2.html 과 같은 것)
 map.html 을 고친 뒤에는 `python tools/make_map2.py` 로 다시 만든다.
 """
@@ -91,7 +91,7 @@ FD = r'''
     Object.keys(FX.by).forEach(function (k) { if (stageNodes[id].has(k)) n[FX.by[k].lv]++; else off++; });
     return '<div class="factbar" id="s-fx" role="status"><p class="fb-t">' + (FX_T[f.tone] ? '<span class="fxt fxt-' + f.tone + '">' + FX_T[f.tone] + "</span> " : "") + esc(f.text) + "</p>" +
       (f.why ? '<p class="fb-w">' + esc(f.why) + "</p>" : "") +
-      '<p class="fb-l"><span class="k up">초록 = 호재</span><span class="k down">빨강 = 악재</span><span>이 지도에서 직접 ' + n[0] + "곳 → 1단계 " + n[1] + "곳 → 2단계 " + n[2] + "곳" + (off ? " · 지도 밖 " + off + "곳" : "") + "</span></p>" +
+      '<p class="fb-l"><span class="k up">빨강 = 호재</span><span class="k down">파랑 = 악재</span><span>이 지도에서 직접 ' + n[0] + "곳 → 1단계 " + n[1] + "곳 → 2단계 " + n[2] + "곳" + (off ? " · 지도 밖 " + off + "곳" : "") + "</span></p>" +
       '<div class="fb-a"><a href="v2.html#f-' + esc(f.id) + '">단계별로 자세히 →</a><button type="button" data-unfact>해제</button></div></div>';
   }
   function fxJump() {
@@ -160,15 +160,15 @@ FX_CSS = """/* 개인판 2: 사실 하나가 번지는 모습 */
 .tile.fx { animation: fxin .5s ease both; }
 .tile.fx-l1 { animation-delay: .35s; }
 .tile.fx-l2 { animation-delay: .8s; border-style: dashed; }
-.tile.fx-up { border-color: #1a8f5a; background: rgba(26, 143, 90, .14); }
-.tile.fx-down { border-color: #d0473b; background: rgba(208, 71, 59, .14); }
+.tile.fx-up { border-color: #d2382b; background: rgba(210, 56, 43, .14); }
+.tile.fx-down { border-color: #1f5fc6; background: rgba(31, 95, 198, .14); }
 .tile.fx-mixed, .tile.fx-none { border-color: var(--ink); background: var(--surface-2); }
 .tile.fx-l0 { box-shadow: inset 0 0 0 1.5px var(--ink); }
-.tile.fx-l0.fx-up { box-shadow: inset 0 0 0 1.5px #1a8f5a; }
-.tile.fx-l0.fx-down { box-shadow: inset 0 0 0 1.5px #d0473b; }
+.tile.fx-l0.fx-up { box-shadow: inset 0 0 0 1.5px #d2382b; }
+.tile.fx-l0.fx-down { box-shadow: inset 0 0 0 1.5px #1f5fc6; }
 .fxt { justify-self: start; display: inline-block; margin-top: 5px; font-size: 11px; font-weight: 700; border-radius: 6px; padding: 0 6px; line-height: 1.7; color: var(--ink); background: var(--surface-2); }
-.fx-up .fxt, .fxt.fxt-up { color: #1a8f5a; background: rgba(26, 143, 90, .16); }
-.fx-down .fxt, .fxt.fxt-down { color: #d0473b; background: rgba(208, 71, 59, .16); }
+.fx-up .fxt, .fxt.fxt-up { color: #d2382b; background: rgba(210, 56, 43, .16); }
+.fx-down .fxt, .fxt.fxt-down { color: #1f5fc6; background: rgba(31, 95, 198, .16); }
 @keyframes fxin { from { opacity: .1; transform: scale(.92); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .tile.fx { animation: none; } }
 .factbar { display: grid; gap: 7px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--ink); background: var(--surface); }
@@ -178,8 +178,8 @@ FX_CSS = """/* 개인판 2: 사실 하나가 번지는 모습 */
 .factbar .fb-w { font-size: 13.5px; color: var(--muted); line-height: 1.5; }
 .factbar .fb-l { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 12.5px; color: var(--muted); }
 .factbar .fb-l .k { font-weight: 700; }
-.factbar .fb-l .k.up { color: #1a8f5a; }
-.factbar .fb-l .k.down { color: #d0473b; }
+.factbar .fb-l .k.up { color: #d2382b; }
+.factbar .fb-l .k.down { color: #1f5fc6; }
 .factbar .fb-a { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 13.5px; }
 .factbar .fb-a a { font-weight: 600; color: var(--accent); text-decoration: none; }
 .factbar .fb-a button { margin-left: auto; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 3px 12px; font-size: 13px; cursor: pointer; }

@@ -1,9 +1,94 @@
 {
- "updated": "2026-11-12T11:25:42Z",
+ "updated": "2026-11-12T23:58:24Z",
  "keep_days": 120,
  "note": "섹터·기업별 주요 사실. 기사를 Claude 가 읽고 사실만 골라 다시 쓴 요약. 개인판 전용.",
  "chains": {
   "ai-chip": [
+   {
+    "id": "dbe2c4c3402b",
+    "text": "엔비디아 이사회가 12일(현지시간) 젠슨 황이 사장·CEO·이사직에서 곧바로 물러났다고 발표했다. 1993년 회사를 함께 세운 지 33년 만이며, 발표문에는 물러난 이유가 적혀 있지 않았다.",
+    "companies": [
+     "nvda"
+    ],
+    "status": "confirmed",
+    "outlets": 4,
+    "sources": [
+     {
+      "name": "엔비디아 보도자료",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition"
+     },
+     {
+      "name": "한국경제",
+      "url": "https://www.hankyung.com/article/2026111239027"
+     },
+     {
+      "name": "시사저널e",
+      "url": "https://www.sisajournal-e.com/news/articleView.html?idxno=424997"
+     },
+     {
+      "name": "디지털투데이",
+      "url": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=715129"
+     }
+    ],
+    "date": "2026-11-13",
+    "tone": "mixed",
+    "impact": [
+     {
+      "co": "nvda",
+      "dir": "down"
+     }
+    ],
+    "why": "창업자가 갑자기 물러나 엔비디아에 경영 공백 부담이 생김"
+   },
+   {
+    "id": "c222bd4a1726",
+    "text": "후임이 정해질 때까지 콜레트 크레스 CFO가 임시 CEO를 겸하고, 이사회는 사내외 후보를 모두 놓고 정식 CEO를 찾는다. 1993년부터 이사였던 하비 존스 전 시놉시스 CEO가 회사의 첫 이사회 의장이 됐다.",
+    "companies": [
+     "nvda"
+    ],
+    "status": "confirmed",
+    "outlets": 3,
+    "sources": [
+     {
+      "name": "엔비디아 8-K 공시",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000082/nvda-20261111.htm"
+     },
+     {
+      "name": "경향신문",
+      "url": "https://www.khan.co.kr/article/202611122259001"
+     },
+     {
+      "name": "디지털투데이",
+      "url": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=715129"
+     }
+    ],
+    "date": "2026-11-13"
+   },
+   {
+    "id": "eae20360e18d",
+    "text": "오픈AI가 중국의 AI 칩과 칩 제조 장비 접근을 막으려는 미 의회의 초당적 법안들을 지지하기로 했다고 블룸버그가 전했다. 의원들은 연말 국방수권법에 이 법안들을 넣으려 하지만, 트럼프 대통령이 거부권을 내세우면 무산될 수도 있다.",
+    "companies": [
+     "openai",
+     "nvda"
+    ],
+    "status": "confirmed",
+    "outlets": 3,
+    "sources": [
+     {
+      "name": "블룸버그",
+      "url": "https://www.bloomberg.com/news/articles/2026-11-12/openai-joins-groundswell-of-support-for-ai-chip-control-measures"
+     },
+     {
+      "name": "연합뉴스",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5wVHJNNG11ZzBkcUxGS3RFa3NHVWhfMG15OG55aHVpdVVVTThKMlpmREppa2pValQ2d055SloyM2lpVmMxN2dHaW1wMC1CNjhpalc1NmtnclAwcHM?oc=5"
+     },
+     {
+      "name": "연합뉴스 한민족센터",
+      "url": "https://m.news.nate.com/view/20261112n27653"
+     }
+    ],
+    "date": "2026-11-13"
+   },
    {
     "id": "3ee2df865efd",
     "text": "엔비디아 이사회가 11일(현지시간) 밤 젠슨 황 CEO의 거취를 논의했다고 로이터가 전했다. 결정은 아직 발표되지 않았고, 블룸버그는 이사회가 외부 업체와 후임 후보를 찾고 있다고 보도했다.",
@@ -501,6 +586,26 @@
    }
   ],
   "hbm": [
+   {
+    "id": "261b172f5058",
+    "text": "10월 수출물가는 한 달 전보다 0.7% 올라 석 달 만에 상승했다. 반도체 분기 계약값이 새로 반영된 컴퓨터·전자·광학기기가 3.7% 올랐고, 수출물량지수는 작년보다 43.9% 늘어 역대 최고 상승률이었다.",
+    "companies": [],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "재경일보",
+      "url": "https://news.jkn.co.kr/post/1089942"
+     },
+     {
+      "name": "스트레이트뉴스",
+      "url": "https://www.straightnews.co.kr/news/articleView.html?idxno=315277"
+     }
+    ],
+    "date": "2026-11-13",
+    "tone": "up",
+    "why": "반도체 수출 가격과 물량이 함께 늘어남"
+   },
    {
     "id": "57de6d214dab",
     "text": "삼성의 충청권 투자 계획이 140조원에서 144조원으로 4조원 늘었다. 계열사별로는 삼성디스플레이가 67조원으로 가장 많고 삼성전자 60조원, 삼성SDI 9조원, 삼성전기 8조원이다.",
@@ -1064,6 +1169,24 @@
   ],
   "battery": [
    {
+    "id": "7f5ad9679335",
+    "text": "정부가 WTO 무역기술장벽(TBT) 위원회 3차 회의에서 EU 배터리 규정의 재활용 함량 산정 위임규정, 포장재·포장재 폐기물 규정, 일회용 플라스틱 지침, 에코디자인 규정을 특정무역현안으로 올렸다. 중국 의료기기 감독관리조례도 함께 문제 삼았다.",
+    "companies": [],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "아주경제",
+      "url": "https://www.ajunews.com/view/20261112185916600"
+     },
+     {
+      "name": "이비엔",
+      "url": "https://www.ebn.co.kr/news/articleView.html?idxno=1731511"
+     }
+    ],
+    "date": "2026-11-13"
+   },
+   {
     "id": "0b47c7b7a78a",
     "text": "신한자산운용이 아일랜드의 300MW·2400MWh 규모 ESS 개발 사업에 초기 단계부터 금융 파트너이자 사업주로 참여한다.",
     "companies": [],
@@ -1465,6 +1588,39 @@
    }
   ],
   "money": [
+   {
+    "id": "ebe9d9961539",
+    "text": "코어위브의 3분기 매출이 36억6000만달러로 1년 새 168% 늘었다. 마이크 인트레이터 CEO는 보유 주식 826만주를 판 데 이어, 주가가 크게 바뀔 때까지 남은 매도 계획(10b5-1)을 멈추겠다고 했다.",
+    "companies": [
+     "crwv"
+    ],
+    "status": "confirmed",
+    "outlets": 3,
+    "sources": [
+     {
+      "name": "아시아경제",
+      "url": "https://view.asiae.co.kr/article/2026111206190705640"
+     },
+     {
+      "name": "헤럴드경제",
+      "url": "https://biz.heraldcorp.com/article/10934296"
+     },
+     {
+      "name": "이투데이",
+      "url": "https://www.etoday.co.kr/news/view/2647116"
+     }
+    ],
+    "date": "2026-11-12",
+    "tone": "up",
+    "impact": [
+     {
+      "co": "crwv",
+      "dir": "up",
+      "sup": "up"
+     }
+    ],
+    "why": "AI 클라우드 매출이 크게 늘어 GPU 등 장비 수요가 이어짐"
+   },
    {
     "id": "26424bddd583",
     "text": "코어위브가 투자적격 등급 대출로 40억달러(약 5조4000억원)를 조달하는 방안을 추진한다고 중앙일보와 연합뉴스 등이 보도했다.",
@@ -2571,6 +2727,24 @@
   ],
   "nuclear": [
    {
+    "id": "335b9f513030",
+    "text": "한국과 프랑스가 12~13일 사클레에서 제27차 원자력공동조정위원회를 열고, 협력 범위를 SMR 같은 차세대 원자로와 핵연료 수급, 방사성폐기물 처분, 원전 해체로 넓혔다. 수석대표도 실장급으로 올렸다.",
+    "companies": [],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "연합뉴스",
+      "url": "https://www.newstong.co.kr/view3.aspx?seq=14813138"
+     },
+     {
+      "name": "아시아경제",
+      "url": "https://view.asiae.co.kr/article/2026111215282352434"
+     }
+    ],
+    "date": "2026-11-13"
+   },
+   {
     "id": "a868070b745b",
     "text": "한수원이 체코 두코바니 원전의 새 시공사를 국가계약법상 종합심사낙찰제로 뽑기로 했다. 시공사가 없는 동안은 자체 인력을 더 넣고, 급한 부대시설 설계는 따로 계약한다.",
     "companies": [
@@ -3011,6 +3185,28 @@
   ],
   "refining": [
    {
+    "id": "26c5c019f398",
+    "text": "트럼프 대통령이 12일 이란과 합의할 필요가 없다며 협상을 맡던 밴스 부통령에게 다른 일을 하라고 했다. 이란 군은 호르무즈 해협에서 유조선 2척이 폭발로 멈췄다고 밝혔고, 브렌트유 선물은 배럴당 95.82달러로 3.30% 뛰었다.",
+    "companies": [],
+    "status": "confirmed",
+    "outlets": 3,
+    "sources": [
+     {
+      "name": "연합뉴스",
+      "url": "https://www.newstong.co.kr/view3.aspx?seq=14813036"
+     },
+     {
+      "name": "파이낸셜뉴스",
+      "url": "https://www.fnnews.com/news/202611130634077175"
+     },
+     {
+      "name": "싱글리스트",
+      "url": "https://www.slist.kr/news/articleView.html?idxno=781280"
+     }
+    ],
+    "date": "2026-11-13"
+   },
+   {
     "id": "cff6304daa57",
     "text": "미국이 이란 군사작전의 강도를 낮추면서 국제유가가 8월 이후 가장 낮은 수준으로 내려갔다.",
     "companies": [],
@@ -3173,6 +3369,30 @@
    }
   ],
   "ship": [
+   {
+    "id": "38d0c5cbf1a3",
+    "text": "한화오션의 올해 설비투자가 8619억원으로 작년보다 67% 늘었다고 뉴시스가 전했다. 생산능력을 키워 늘어난 수주에 대응하려는 것이다.",
+    "companies": [
+     "hanwhaocean"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "뉴시스",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE4zMUJqd3JxMzZhcVRDekluX1ZBNzhQdTZYSl81bHBCblpNWEpoY2JrdEpmbWlsQ1FzblQ0MmtGaGx0SEctY2dXSjdlV0hQLUhOTHJEdURHTkZIQ09kZ1BjQdIBeEFVX3lxTFBtN1NkQVBSU01meV82OFAzdUp6TExGbktPQUpCWkhFMFlQMmdHTnFXYTFydmFQaDdZMHhjdTVDNS1XT3I3aUd1NUh6WS1XMDBoX2lXYjRtMk9IazVuOTdlSnY3TVR2RTRYN0luTjdFcHg1d0NRcGpTXw?oc=5"
+     }
+    ],
+    "date": "2026-11-13",
+    "impact": [
+     {
+      "co": "hanwhaocean",
+      "dir": "up",
+      "sup": "up"
+     }
+    ],
+    "why": "설비를 늘려 생산능력을 키움"
+   },
    {
     "id": "c352ed46bf31",
     "text": "HMM의 3분기 매출은 4조1271억원으로 52% 늘었고 영업이익은 1조3947억원으로 370% 늘었다. 영업이익률은 34%였고, 2024년 3분기 이후 가장 많은 분기 이익이다.",
@@ -3902,6 +4122,46 @@
   ],
   "defense": [
    {
+    "id": "bdf67cf53e54",
+    "text": "LIG D&A가 성남시 수정구 시흥동에 방산 연구개발 단지를 짓기로 9일 성남시와 협약했다. 2028년 착공이 목표이며, 착공 전 약 1107억원(탁상감정 기준)의 공공기여금을 내고 준공 뒤 1년 안에 본사를 성남으로 옮긴다.",
+    "companies": [
+     "lignex1"
+    ],
+    "status": "confirmed",
+    "outlets": 3,
+    "sources": [
+     {
+      "name": "디스커버리뉴스",
+      "url": "https://www.discoverynews.kr/news/articleView.html?idxno=1106688"
+     },
+     {
+      "name": "아시아경제",
+      "url": "https://view.asiae.co.kr/article/2026111308112176082"
+     },
+     {
+      "name": "시사미래신문",
+      "url": "https://www.sisamirae.com/news/article.html?no=564527"
+     }
+    ],
+    "date": "2026-11-13"
+   },
+   {
+    "id": "63f8c386858d",
+    "text": "KAI가 인도네시아 국영 항공기 제조사 PTDI와 차세대 중형 여객기를 함께 개발할 수 있는지 검토하는 양해각서를 맺었다고 더구루가 전했다.",
+    "companies": [
+     "kai"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "더구루",
+      "url": "https://www.theguru.co.kr/news/article.html?no=109677"
+     }
+    ],
+    "date": "2026-11-13"
+   },
+   {
     "id": "e30d7ee956ef",
     "text": "방위사업청과 인도네시아 국방부가 자카르타에서 제12차 방산협력위원회를 열었다. KF-21 수출 계약은 해를 넘길 전망이라고 연합뉴스가 전했다.",
     "companies": [
@@ -4222,6 +4482,68 @@
    }
   ],
   "aero": [
+   {
+    "id": "d22380821d74",
+    "text": "블룸버그는 스페이스X와 테슬라가 이르면 12월 합병을 발표할 수 있다고 12일 보도했다. 양사 이사회가 지난달 특별위원회를 꾸렸고, 테슬라 주주에게 줄 스페이스X 주식 규모와 테슬라 중국 사업 분리가 쟁점이며, 발표가 내년 초로 밀릴 수도 있다.",
+    "companies": [
+     "spacex",
+     "tsla"
+    ],
+    "status": "confirmed",
+    "outlets": 4,
+    "sources": [
+     {
+      "name": "SBS",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008844199"
+     },
+     {
+      "name": "M이코노미뉴스",
+      "url": "https://www.m-economynews.com/news/article.html?no=72963"
+     },
+     {
+      "name": "이데일리",
+      "url": "https://edaily.co.kr/News/Read?mediaCodeNo=257&newsId=02145126645645392"
+     },
+     {
+      "name": "헤럴드경제",
+      "url": "https://biz.heraldcorp.com/article/10935765"
+     }
+    ],
+    "date": "2026-11-13"
+   },
+   {
+    "id": "ac6a9c1958e5",
+    "text": "스페이스X가 텍사스 스타베이스와 애리조나 코치스 카운티에 AI 데이터센터 2곳을 짓는다고 12일 발표했다. 텍사스에 최대 240억달러, 애리조나에 약 500억달러로 모두 740억달러가 넘게 들어간다.",
+    "companies": [
+     "spacex"
+    ],
+    "status": "confirmed",
+    "outlets": 3,
+    "sources": [
+     {
+      "name": "SBS Biz",
+      "url": "https://biz.sbs.co.kr/article/20000346116"
+     },
+     {
+      "name": "KB Think",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9jSGF3S2UwUUhabGRTWml0S3VzVWZpN1lVTVpDMVRwdG9UNW51TlY5WU5BbFFiXzZpTTRmcW82MzBaeThNUVZERGtySVdaR29YUHNKeWlUTzgtMHltV0FjNnpZc1ZzeTdDZDMzLWF1cUFmdw?oc=5"
+     },
+     {
+      "name": "연합인포맥스",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9ka0dianA2Wkx4VEwyTWhYVVNfNlF6RTRFQzBzbklRNnFHNGctN0xNc3EwNlpRaVFLaDNDUDdrbjU4eThqelhrc3hnMzY2UTVhaHNIejJDN003azZEeWtMMzRJZE9YRlZ0dmZOUGNLRHU?oc=5"
+     }
+    ],
+    "date": "2026-11-13",
+    "tone": "up",
+    "impact": [
+     {
+      "co": "spacex",
+      "dir": "up",
+      "sup": "up"
+     }
+    ],
+    "why": "대형 데이터센터 투자로 서버·전력 장비 주문이 늘어남"
+   },
    {
     "id": "8389ecf9764a",
     "text": "대한항공이 내년 5월 미국 뉴어크 노선에 새로 취항한다. 25년 만에 다시 여는 하늘길이다.",
@@ -4910,6 +5232,49 @@
    }
   ],
   "robot": [
+   {
+    "id": "bc19e1090ff9",
+    "text": "에스비비테크의 3분기 누적 매출이 93억6000만원으로 86.1% 늘었다. 휴머노이드용 하모닉 감속기 공급이 반영되며 감속기 매출이 331.9% 뛰었고, 올해 국내 휴머노이드 고객사와 맺은 감속기 공급계약은 42억원이다.",
+    "companies": [
+     "sbb"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "팍스경제TV",
+      "url": "http://www.paxetv.com/news/articleView.html?idxno=286838"
+     }
+    ],
+    "date": "2026-11-13",
+    "impact": [
+     {
+      "co": "sbb",
+      "dir": "up"
+     }
+    ],
+    "why": "휴머노이드 감속기 공급으로 매출이 크게 늘어남"
+   },
+   {
+    "id": "c3b386245ac8",
+    "text": "정부가 국비 4402억원을 들여 휴머노이드용 액추에이터·배터리·센서를 국산화한다. 국산화율이 19.7%인 액추에이터에 2029년까지 1000억원을 쓰고, 2030년께 로봇 핵심부품 국산화율을 80%로 높이는 것이 목표다.",
+    "companies": [],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "한국경제",
+      "url": "https://www.hankyung.com/article/2026111109721"
+     },
+     {
+      "name": "뉴스핌",
+      "url": "https://www.newspim.com/news/view/20261111000091"
+     }
+    ],
+    "date": "2026-11-12",
+    "tone": "up",
+    "why": "정부가 로봇 핵심부품 개발·실증에 예산을 붙임"
+   },
    {
     "id": "3d9c2d48f58e",
     "text": "정부가 로봇 구동기를 2029년 양산한다는 목표로 개발을 추진하고, 휴머노이드용 배터리도 함께 개발하기로 했다.",
@@ -6010,6 +6375,54 @@
    }
   ],
   "finance": [
+   {
+    "id": "4d26d62d4623",
+    "text": "10월 수입물가(원화 기준)가 한 달 전보다 1.8% 내렸다. 평균 원/달러 환율이 1.6%, 두바이유 평균값이 2.6% 내린 영향이며, 작년 같은 달보다는 여전히 13.5% 높다.",
+    "companies": [],
+    "status": "confirmed",
+    "outlets": 4,
+    "sources": [
+     {
+      "name": "재경일보",
+      "url": "https://news.jkn.co.kr/post/1089942"
+     },
+     {
+      "name": "아시아경제",
+      "url": "https://view.asiae.co.kr/article/2026111306105002008"
+     },
+     {
+      "name": "스트레이트뉴스",
+      "url": "https://www.straightnews.co.kr/news/articleView.html?idxno=315277"
+     },
+     {
+      "name": "헤럴드경제",
+      "url": "https://biz.heraldcorp.com/article/10935402"
+     }
+    ],
+    "date": "2026-11-13"
+   },
+   {
+    "id": "db36f1fad8c7",
+    "text": "미 연준이 12일 내놓은 내년 회의 일정에서 금리를 정하는 회의를 8번에서 7번으로 줄였다. 10월 26~27일 회의는 통화정책 전략만 논의하고, 12월에 열던 마지막 회의는 11월 16~17일로 당겼다.",
+    "companies": [],
+    "status": "confirmed",
+    "outlets": 3,
+    "sources": [
+     {
+      "name": "서울경제",
+      "url": "https://m.sedaily.com/article/20113789"
+     },
+     {
+      "name": "SBS Biz",
+      "url": "https://supple.kr/news/cmwe17obc1k7pal9pq6fm96i3"
+     },
+     {
+      "name": "이투데이",
+      "url": "https://www.etoday.co.kr/news/view/2647652"
+     }
+    ],
+    "date": "2026-11-13"
+   },
    {
     "id": "45dc928f7936",
     "text": "미래에셋증권이 3분기 4056억원 순손실로 적자 전환했다. 스페이스X 관련 평가손실이 약 5140억원이었고, 자기자본투자 손실을 뺀 경상이익은 약 3800억원이었다.",
@@ -7121,6 +7534,37 @@
   ],
   "renew": [
    {
+    "id": "600cab2276bb",
+    "text": "OCI홀딩스의 미국 자회사 OCI에너지가 텍사스에서 개발하던 327MW 클레어몬트 태양광 사업을 현대엔지니어링에 팔았다. 2024년 260MW 힐스보로에 이은 두 번째 거래로, 2027년 3분기 착공해 2029년 3분기 완공한다.",
+    "companies": [
+     "oci"
+    ],
+    "status": "confirmed",
+    "outlets": 3,
+    "sources": [
+     {
+      "name": "OCI에너지 보도자료",
+      "url": "https://www.prnewswire.com/news-releases/oci-energy-announces-sale-of-327-mw-clairemont-solar-project-to-hyundai-engineering-302938178.html"
+     },
+     {
+      "name": "인덱스박스",
+      "url": "https://www.indexbox.io/ko/blog/oci-energy-sells-327-mwdc-clairemont-solar-project-to-hyundai-engineering/"
+     },
+     {
+      "name": "한국신용신문",
+      "url": "https://www.creditnews.kr/news/articleView.html?idxno=32540"
+     }
+    ],
+    "date": "2026-11-13",
+    "impact": [
+     {
+      "co": "oci",
+      "dir": "up"
+     }
+    ],
+    "why": "개발한 태양광 사업권을 팔아 돈으로 바꿈"
+   },
+   {
     "id": "03db158e4baf",
     "text": "포스코이앤씨가 전북 고창 앞바다에 76.2MW 해상풍력단지를 짓는 공사를 이달 시작한다. 총공사비는 약 2974억원, 상업운전 목표는 2029년 8월이며 포스코의 특수 철강재를 쓴다.",
     "companies": [
@@ -7236,6 +7680,24 @@
    }
   ],
   "minerals": [
+   {
+    "id": "9425c191fe26",
+    "text": "닛케이에 따르면 중국의 수출 통제가 세지면서 일본의 9월 산화이트륨 수입 단가가 1년 전의 64배로 뛰었고, 올해 9월까지 수입량은 294t으로 70% 줄었다. 유럽 시장 기준 이트륨 가격은 9월 kg당 1087달러로 1년 새 9배가 됐다.",
+    "companies": [],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "서울경제",
+      "url": "https://m.sedaily.com/article/20113600"
+     },
+     {
+      "name": "서울경제 영상",
+      "url": "https://m.sedaily.com/article/20113458"
+     }
+    ],
+    "date": "2026-11-12"
+   },
    {
     "id": "d936f8ba2321",
     "text": "서울중앙지법이 영풍·MBK파트너스가 낸 소송에서 고려아연의 2025년 3월 정기주총 결의를 취소하라고 판결했다. 경영권 방어를 위해 상호주 규정으로 기존 주주의 의결권을 막을 수는 없다고 봤다.",
@@ -7767,6 +8229,34 @@
    }
   ],
   "display": [
+   {
+    "id": "d8955739094a",
+    "text": "삼성디스플레이가 5조9000억원을 들이는 아산 A7 라인 공사 현장을 공개했다. 2029년 하반기 양산이 목표이며, 중국 TCL CSOT가 6일 광저우 t8 라인 장비 반입을 알린 지 엿새 만이다.",
+    "companies": [
+     "sdc"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "아이뉴스24",
+      "url": "https://m.inews24.com/v/2025749"
+     },
+     {
+      "name": "서울경제",
+      "url": "https://m.sedaily.com/article/20113397"
+     }
+    ],
+    "date": "2026-11-13",
+    "impact": [
+     {
+      "co": "sdc",
+      "dir": "up",
+      "sup": "up"
+     }
+    ],
+    "why": "새 OLED 라인을 지어 장비·소재 주문이 늘어남"
+   },
    {
     "id": "3e8458c666c6",
     "text": "올해 스마트폰 OLED 패널 출하량이 지난해보다 3% 줄 것이라는 전망이 나왔다. 폴더블용은 23% 늘고 삼성디스플레이가 1위를 지킬 것으로 예상됐다.",

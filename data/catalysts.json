@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-12T11:29:07Z",
+ "updated": "2026-11-13T09:30:00+09:00",
  "note": "다가오는 일정과 결과별 시나리오. 시나리오는 Claude가 세운 것이며 예측이 아니다 (tools/events_check.py 로 검사).",
  "events": [
   {
@@ -64,6 +64,16 @@
      ]
     }
    ]
+  },
+  {
+   "id": "nvda-q3",
+   "date": "2026-11-17",
+   "what": "엔비디아 3분기 실적 발표 (CEO 사임 뒤 첫 발표)",
+   "chain": "ai-chip",
+   "companies": [
+    "nvda"
+   ],
+   "issue": "nvda-probe"
   },
   {
    "id": "us-china-summit",

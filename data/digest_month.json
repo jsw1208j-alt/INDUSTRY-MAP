@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-13T06:04:00Z",
+ "updated": "2026-11-18T11:55:50Z",
  "keep_days": 120,
  "note": "섹터·기업별 주요 사실. 기사를 Claude 가 읽고 사실만 골라 다시 쓴 요약. 개인판 전용.",
  "chains": {
@@ -2317,6 +2317,54 @@
   ],
   "semi": [
    {
+    "id": "01662509682c",
+    "text": "코스피가 2.59% 내린 4968.48에 마감해 9개월 만에 5000선 아래로 내려갔다. 미국의 대중국 반도체 규제 강화와 AI 투자 둔화 우려 속에 외국인이 1조4000억원 넘게 팔았다.",
+    "companies": [
+     "sec",
+     "skh"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "파이낸셜뉴스",
+      "url": "https://www.fnnews.com/news/202611171542143994"
+     },
+     {
+      "name": "파이낸셜뉴스 본문",
+      "url": "https://www.fnnews.com/news/202611171542143994"
+     }
+    ],
+    "date": "2026-11-17",
+    "kind": "market"
+   },
+   {
+    "id": "6d2bd6bd4397",
+    "text": "코스피가 3.59% 내린 5100.50에 마감했다. AI 투자 우려 속에 외국인·기관이 2조원 넘게 팔았고, SK스퀘어는 9.84%, 삼성전기는 8.07% 떨어졌다.",
+    "companies": [
+     "sec",
+     "skh"
+    ],
+    "status": "confirmed",
+    "outlets": 3,
+    "sources": [
+     {
+      "name": "파이낸셜뉴스",
+      "url": "https://www.fnnews.com/news/202611161547327457"
+     },
+     {
+      "name": "파이낸셜뉴스 제목",
+      "url": "https://www.fnnews.com/news/202611161547327457"
+     },
+     {
+      "name": "비즈니스코리아",
+      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=281426"
+     }
+    ],
+    "date": "2026-11-16",
+    "kind": "market"
+   },
+   {
     "id": "70cdf5e6334d",
     "text": "램리서치의 올해 한국 부품 구매액이 2조원에 이를 것이라고 파이낸셜뉴스가 전했다. 삼성·SK에 이어 TSMC·마이크론용 장비에도 한국 부품이 쓰인다.",
     "companies": [
@@ -3715,6 +3763,35 @@
    }
   ],
   "ship": [
+   {
+    "id": "e56b81224d5d",
+    "text": "HD현대중공업이 오세아니아 선사와 LPG운반선 4척을 2721억원에 짓는 계약을 맺었다.",
+    "companies": [
+     "hhi"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "DART 공시",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116800519"
+     },
+     {
+      "name": "노잉에셋",
+      "url": "https://www.knowingasset.com/app/calendar/15454"
+     }
+    ],
+    "date": "2026-11-16",
+    "kind": "order",
+    "tone": "up",
+    "impact": [
+     {
+      "co": "hhi",
+      "dir": "up"
+     }
+    ],
+    "why": "선박 수주가 이어졌다"
+   },
    {
     "id": "8b68162ee745",
     "text": "영광이 글로벌 조선사로부터 MR 탱커에 들어가는 모듈 유니트를 수주했다.",
@@ -5941,6 +6018,23 @@
   ],
   "devices": [
    {
+    "id": "dedc950a4130",
+    "text": "LG전자 미국 테네시 공장의 세탁가전 누적 생산이 1천만 대를 넘었다.",
+    "companies": [
+     "lge"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "비즈니스포스트",
+      "url": "https://www.businesspost.co.kr/BP?command=article_view&num=452017"
+     }
+    ],
+    "date": "2026-11-16",
+    "kind": "invest"
+   },
+   {
     "id": "787228ca67ac",
     "text": "애플이 아이폰 듀오에 맞춘 앱이 10만개를 넘었고 매일 수천개씩 늘고 있다고 밝혔다.",
     "companies": [
@@ -7662,6 +7756,23 @@
   ],
   "pharma": [
    {
+    "id": "702d21e12eb6",
+    "text": "삼성바이오로직스 공모 청약에서 우리사주·구주주 청약률은 96.83%, 일반공모 청약률은 1만3562.32%였다.",
+    "companies": [
+     "sbl"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "서울경제 기업 공시",
+      "url": "https://m.sedaily.com/article/20114940"
+     }
+    ],
+    "date": "2026-11-16",
+    "kind": "fund"
+   },
+   {
     "id": "0b1105f91a58",
     "text": "SK바이오팜의 뇌전증 신약 세노바메이트가 일본에서 출시됐다. 이로써 한국·중국·일본 세 나라 판매망을 갖추게 됐다.",
     "companies": [
@@ -8857,6 +8968,78 @@
   ],
   "build": [
    {
+    "id": "ad9c8b3fcb90",
+    "text": "코오롱글로벌이 심텍의 청주 공장 신축공사를 수주했다. 최근 매출의 2.89%에 해당한다.",
+    "companies": [
+     "kolonglobal"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "DART 공시",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261117800374"
+     }
+    ],
+    "date": "2026-11-17",
+    "kind": "order"
+   },
+   {
+    "id": "412e1eb43745",
+    "text": "대우건설이 여의도 화랑아파트 재건축 시공사로 뽑혔다. 공사금액은 2750억원이다.",
+    "companies": [
+     "daewoo"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "서울경제 기업 공시",
+      "url": "https://m.sedaily.com/article/20114940"
+     }
+    ],
+    "date": "2026-11-16",
+    "kind": "order"
+   },
+   {
+    "id": "a2dc814f2ac2",
+    "text": "동부건설이 부천 원미구 상동 공동주택 신축공사를 수주했다. 최근 매출의 10.81%에 해당한다.",
+    "companies": [
+     "dongbu"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "DART 공시",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116800994"
+     }
+    ],
+    "date": "2026-11-16",
+    "kind": "order"
+   },
+   {
+    "id": "1f2b2a3771d4",
+    "text": "DL이앤씨가 수원 영통 신성신안쌍용진흥아파트 리모델링 공사를 4062억원에 따냈다. 지난해 매출의 5.49%다.",
+    "companies": [
+     "dlenc"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "딜사이트",
+      "url": "https://dealsite.co.kr/articles/172749"
+     },
+     {
+      "name": "DART 공시",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113800306"
+     }
+    ],
+    "date": "2026-11-13",
+    "kind": "order"
+   },
+   {
     "id": "6e71884d1785",
     "text": "DL이앤씨가 수원 영통 신성신안쌍용진흥아파트 리모델링 공사를 4062억원에 따냈다. 1858세대 규모다.",
     "companies": [
@@ -10050,6 +10233,36 @@
    }
   ],
   "power": [
+   {
+    "id": "30d722202030",
+    "text": "대한전선이 싱가포르 전력청에 초고압 케이블과 부속품을 2717억원어치 공급한다.",
+    "companies": [
+     "taihan"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "DART 공시",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116800835"
+     },
+     {
+      "name": "서울경제 기업 공시",
+      "url": "https://m.sedaily.com/article/20114940"
+     }
+    ],
+    "date": "2026-11-16",
+    "kind": "order",
+    "tone": "up",
+    "impact": [
+     {
+      "co": "taihan",
+      "dir": "up",
+      "sup": "up"
+     }
+    ],
+    "why": "해외 전력망 수주가 늘었다"
+   },
    {
     "id": "56bf234a4ae2",
     "text": "효성중공업 사무기술직 노조가 13일부터 30일까지 전면 파업에 들어간다. 조합원 1480여명 중 1300여명이 참여할 예정이며, 회사는 교섭 거부가 아니라 19일로 미루자고 했을 뿐이라는 입장이다.",

@@ -36,6 +36,7 @@
 ## 4. 기업별 만약에 (`whatif`)
 - 3~5개 `{k, t, d, sup, cust, peer, why, src}`. 이 회사에만 있는 사건(큰 고객 계약 해지, 특정 공장 지연, 핵심 제품 승인 등). 일반 상황(수주·감산·파업)은 화면에 이미 있으니 넣지 않는다.
 - `d` 는 이 회사에, `sup`·`cust`·`peer` 는 옆 회사로 번지는 방향. 판단 기준은 `tools/digest_prompt.md` 6번과 같다. 하나 이상은 방향이 있어야 한다.
+- 이미 `whatif` 가 3~5개 있고 `python tools/card_check.py --whatif <id>` 를 통과하면 새로 쓰지 않고 그대로 둔다 (2026-11-19 에 줄 앞쪽 100곳의 만약에를 먼저 채웠다). 그 출처(`sources`)도 지우지 않고, 새 출처 id 가 겹치지 않게 더한다.
 
 ## 5. 쓰기와 검사
 1. `config/cards/<id>.json` 에 쓴다. 파일이 있으면 다른 칸은 그대로 두고 `dict`·`futures`·`whatif`·`sources` 만 더하거나 바꾼다. 없으면 새로 만들고 `_설명`, `as_of`(오늘), `ai_assisted: true`, `reviewed: false` 를 넣는다. 출처는 `sources` 에 `{id, title, publisher, url}` 로 넣고, 모든 `src` 가 여기 있어야 한다.

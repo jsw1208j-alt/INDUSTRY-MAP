@@ -37,11 +37,19 @@ def _s(v, n=None):
     return isinstance(v, str) and v.strip() != "" and (n is None or len(v) <= n)
 
 
-def check_card(cid, c, companies):
+def check_card(cid, c, companies, only_whatif=False):
+    """only_whatif: 사전·미래 없이 만약에(whatif)·출처만 검사한다 (만약에를 먼저 채운 카드)"""
     e = []
     if not c:
         return ["카드 파일이 없거나 JSON 이 아님"]
     srcs = {s.get("id") for s in c.get("sources") or []}
+    if only_whatif:                         # 만약에만 먼저 채운 카드는 출처 모양도 본다
+        ids = [s.get("id") for s in c.get("sources") or []]
+        if len(ids) != len(set(ids)):
+            e.append("sources: id 가 겹침")
+        for i, s in enumerate(c.get("sources") or []):
+            if not (s.get("id") and s.get("title") and str(s.get("url", "")).startswith("http")):
+                e.append(f"sources[{i}]: id·title·url(http…) 필요")
 
     def src_ok(where, v, need=True):
         v = v or []
@@ -52,7 +60,9 @@ def check_card(cid, c, companies):
                 e.append(f"{where}: sources 에 없는 출처 '{s}'")
 
     d = c.get("dict")
-    if not isinstance(d, dict):
+    if only_whatif and d is None:
+        pass
+    elif not isinstance(d, dict):
         e.append("dict(사전) 없음")
     else:
         if not _s(d.get("define"), 80):
@@ -74,7 +84,9 @@ def check_card(cid, c, companies):
             if not (_s(t.get("t"), 30) and _s(t.get("d"), 150)):
                 e.append(f"dict.terms[{i}]: t·d 필요")
     f = c.get("futures")
-    if not isinstance(f, dict):
+    if only_whatif and f is None:
+        pass
+    elif not isinstance(f, dict):
         e.append("futures(세 갈래 미래) 없음")
     else:
         try:
@@ -168,9 +180,10 @@ def main(argv):
         print(f"끝난 회사 {len(q['done'])}곳 / 줄 {len(q['order'])}곳")
         return 0
     companies = load(ROOT / "config/companies.json", {})
+    only = "--whatif" in argv                 # 만약에만 먼저 채운 카드: 사전·미래가 없어도 된다
     bad = 0
-    for cid in argv:
-        errs = check_card(cid, load(CARDS / f"{cid}.json"), companies)
+    for cid in [a for a in argv if a != "--whatif"]:
+        errs = check_card(cid, load(CARDS / f"{cid}.json"), companies, only_whatif=only)
         print(("✓ " if not errs else "✗ ") + cid)
         for x in errs:
             print("   ", x)

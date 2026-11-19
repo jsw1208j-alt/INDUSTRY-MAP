@@ -73,6 +73,45 @@ class Pairs(unittest.TestCase):
         self.assertEqual(anon, 1)                                   # A사
 
 
+class Rules(unittest.TestCase):
+    def test_multi_name_cell_is_skipped(self):
+        tbl = "<TABLE><TR><TD>품목</TD><TD>매입처</TD><TD>비중</TD></TR><TR><TD>철근</TD><TD>현대제철㈜, 동국제강㈜</TD><TD>36.1</TD></TR></TABLE>"
+        self.assertEqual(C.from_table(tbl, "cost"), [])
+
+    def test_customer_column_beats_company_column(self):
+        tbl = ("<TABLE><TR><TD>회사명</TD><TD>주요 매출처</TD><TD>비중</TD></TR>"
+               "<TR><TD>새벽머티리얼즈</TD><TD>한빛전자</TD><TD>15%</TD></TR></TABLE>")
+        self.assertEqual([(n, p) for n, p, _, _ in C.from_table(tbl, "revenue")], [("한빛전자", 15.0)])
+
+    def test_prefix_match_is_not_used(self):
+        resolve = W.Resolver(COMPANIES, {}, {})
+        pairs, unmatched, _ = C.pairs_of("me", [("한빛전자 베트남법인", 20.0, "revenue", "q")], resolve, "r", "d", "k")
+        self.assertEqual(pairs, {})
+        self.assertIn("한빛전자 베트남법인", unmatched)
+
+    def test_holding(self):
+        self.assertTrue(C.is_holding("<P>당사는 독점규제 및 공정거래에 관한 법률상 지주회사로서 자회사 관리를 합니다.</P>"))
+        self.assertFalse(C.is_holding(XML))
+
+    def test_judge_show_rules(self):
+        comp = dict(COMPANIES, skx={"name": "SK새벽", "country": "KR"}, sky={"name": "에스케이한빛", "country": "KR"})
+        graph = {"edges": [["me", "hanbit", "부품", []], ["daehan", "me", "원재료", []], ["skx", "sky", "소재", []],
+                           ["me", "gaon", "최대주주", []]]}
+        pairs = {"me>hanbit": {"by": "me"}, "daehan>me": {"by": "me"}, "me>bada": {"by": "me"},
+                 "skx>sky": {"by": "skx"}, "me>gaon": {"by": "me"}}
+        C.judge(pairs, comp, graph, {"me": 0, "skx": 0})
+        self.assertTrue(pairs["me>hanbit"]["show"])
+        self.assertTrue(pairs["daehan>me"]["show"])
+        self.assertFalse(pairs["me>bada"]["show"])      # 지도에 없는 거래 → 검토 목록
+        self.assertEqual(pairs["me>bada"]["edge"], 0)
+        self.assertFalse(pairs["skx>sky"]["show"])      # 같은 그룹 (SK = 에스케이)
+        self.assertEqual(pairs["skx>sky"]["aff"], 1)
+        self.assertEqual(pairs["me>gaon"]["edge"], 2)    # 지분 관계는 거래가 아님
+        self.assertFalse(pairs["me>gaon"]["show"])
+        C.judge(pairs, comp, graph, {"me": 1})
+        self.assertFalse(pairs["me>hanbit"]["show"])    # 지주회사 보고서
+
+
 class Run(unittest.TestCase):
     def test_run_with_fake_dart(self):
         def zbytes(name, data):

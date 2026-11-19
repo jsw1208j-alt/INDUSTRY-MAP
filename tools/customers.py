@@ -10,9 +10,16 @@
 읽는 곳: '주요 매출처'·'주요 고객'·'주요 거래처'·'주요 매입처'가 나온 문단과 그 바로 뒤 표 두 개.
   문단: "한빛전자(38.2%)", "대한소재 41.0%" 처럼 이름 옆에 % 가 붙은 것
   표  : 머리줄에 비중·비율·% 칸이 있고, 이름 칸이 있는 표의 각 줄
-버리는 것: 합계·기타·소계·내수·수출 같은 말, 100% 초과, 'A사'처럼 이름을 숨긴 상대방(따로 센다)
-상대방 이름은 tools/weights.py 의 Resolver 로 지도 회사에 맞춘다. 못 맞춘 이름은 unmatched 에 남긴다.
+버리는 것: 합계·기타·소계·내수·수출 같은 말, 100% 초과, 'A사'처럼 이름을 숨긴 상대방(따로 센다),
+          한 칸에 여러 회사가 적힌 줄(예: '현대제철, 동국제강, …')
+상대방 이름은 tools/weights.py 의 Resolver 로 지도 회사에 맞추되, 이름·별칭이 정확히 같을 때만 쓴다
+(앞부분만 같은 '자회사 추정'은 쓰지 않는다). 못 맞춘 이름은 unmatched 에 남긴다.
 숫자는 보고서에 적힌 값 그대로 쓰고 추정하지 않는다.
+
+화면에 보이는 짝(show)은 아래를 모두 지킨 것만이다. 나머지는 사람이 볼 검토 목록으로 남는다.
+  - 공급망 지도에 같은 방향의 '거래' 관계가 이미 있다 (지분·기술·자금 관계는 아님)
+  - 보고서를 낸 회사가 지주회사가 아니다 (지주회사 보고서의 표는 자회사 것이다)
+  - 두 회사가 같은 그룹 이름(SK·LG·현대·삼성 등)으로 시작하지 않는다 (계열사 거래는 따로 표시)
 
   DART_API_KEY=... python tools/customers.py [--max-docs 600] [--only skh,sec]
 """
@@ -67,8 +74,16 @@ def clean_name(raw):
     return n.replace("㈜", "").replace("(주)", "").strip()
 
 
+MULTI = re.compile(r"[,、/]|\s및\s")
+GROUPS = ("sk", "lg", "ls", "gs", "cj", "hd", "kt", "hl", "dl", "db", "포스코", "posco", "현대", "삼성", "한화", "롯데",
+          "두산", "효성", "코오롱", "금호", "한진", "신세계", "한국타이어", "한솔", "태광", "대상", "농심", "오리온")
+HOLDING = re.compile(r"순수\s*지주회사|사업\s*지주회사|지주회사로서|지주회사인\s*당사|당사는\s*(?:[^.]{0,40})지주회사")
+
+
 def ok_name(n):
     if not n or len(n) < 2 and not ANON.match(n):
+        return False
+    if MULTI.search(n):
         return False
     if BAD.match(n) or NOTNAME.search(n):
         return False
@@ -103,7 +118,8 @@ def from_table(tbl, side):
     head_i, pc, nc = None, None, None
     for i, r in enumerate(rows[:3]):
         p = [j for j, c in enumerate(r) if re.search(r"비\s*중|비\s*율|%", c)]
-        n = [j for j, c in enumerate(r) if re.search(r"매출처|매입처|거래처|고객|회사|업체|구\s*분|상호", c)]
+        n = ([j for j, c in enumerate(r) if re.search(r"매출처|매입처|거래처|고객|판매처|공급처", c)] or
+             [j for j, c in enumerate(r) if re.search(r"회사|업체|구\s*분|상호", c)])
         if p and n:
             head_i, pc, nc = i, p[-1], n[0]
             break
@@ -146,6 +162,37 @@ def extract(xml):
     return uniq
 
 
+def is_holding(xml):
+    return bool(HOLDING.search(_txt(xml[:400000])))
+
+
+def group_of(name):
+    k = W.norm(name)
+    return next((g for g in GROUPS if k.startswith(g)), None)
+
+
+def judge(pairs, companies, graph, holding_by):
+    """짝마다 지도 관계(edge)·계열 여부(aff)·화면 표시(show)를 붙인다.
+    edge: 1 = 지도에 같은 방향 거래, 2 = 같은 방향이지만 지분·기술·자금 관계, -1 = 반대 방향만, 0 = 지도에 없음"""
+    import lead as L
+    lab = {}
+    for e in graph.get("edges") or []:
+        lab.setdefault((e[0], e[1]), []).append(e[2])
+    names = graph.get("names") or {}
+
+    def nm(i):
+        return (companies.get(i) or {}).get("name") or (names.get(i) or [i])[0]
+    for k, v in pairs.items():
+        s, c = k.split(">")
+        ls = lab.get((s, c))
+        v["edge"] = (1 if any(L.is_trade(w) for w in ls) else 2) if ls else (-1 if (c, s) in lab else 0)
+        gs, gc = group_of(nm(s)), group_of(nm(c))
+        v["aff"] = 1 if gs and gs == gc else 0
+        v["hold"] = 1 if holding_by.get(v.get("by")) else 0
+        v["show"] = v["edge"] == 1 and not v["aff"] and not v["hold"]
+    return pairs
+
+
 def pairs_of(cid, cands, resolve, rcp, date, kind):
     """후보 → 지도 회사 짝. (짝 dict, 못 맞춘 이름, 익명 수)"""
     pairs, unmatched, anon = {}, [], 0
@@ -154,6 +201,8 @@ def pairs_of(cid, cands, resolve, rcp, date, kind):
             anon += 1
             continue
         pid, how = resolve(name)
+        if pid and how not in ("exact", "alias"):    # 앞부분만 같은 이름·묶음은 쓰지 않는다
+            pid, how = None, "none"
         if not pid or pid == cid:
             if how in ("none", "unnamed"):
                 unmatched.append(name)
@@ -206,6 +255,7 @@ def run(key, companies, resolve, old, today, max_docs=600, only=None, fetch=B.ge
     codes = B.corp_codes(key, fetch)
     pairs = {k: v for k, v in (old.get("pairs") or {}).items()}
     seen = dict(old.get("seen") or {})              # 회사 id → 마지막으로 읽은 접수번호
+    holding = dict(old.get("holding") or {})
     unmatched, anon, st = {}, 0, {"companies": 0, "docs": 0, "found": 0, "stop": ""}
     kr = [(cid, c) for cid, c in companies.items() if c.get("country") == "KR" and re.fullmatch(r"\d{6}", str(c.get("code", "")))]
     for cid, c in kr:
@@ -234,6 +284,7 @@ def run(key, companies, resolve, old, today, max_docs=600, only=None, fetch=B.ge
             log("원문 실패", cid, rep[0], e)
             continue
         st["docs"] += 1
+        holding[cid] = 1 if is_holding(xml) else 0
         found, um, an = pairs_of(cid, extract(xml), resolve, rep[0], rep[1], rep[2])
         for k in [k for k, v in pairs.items() if v.get("by") == cid]:
             del pairs[k]                             # 같은 회사의 지난 보고서 값은 새 보고서로 바꾼다
@@ -244,6 +295,7 @@ def run(key, companies, resolve, old, today, max_docs=600, only=None, fetch=B.ge
             unmatched[n] = unmatched.get(n, 0) + 1
         seen[cid] = rep[0]
         time.sleep(sleep)
+    st["holding"] = holding
     return pairs, seen, unmatched, anon, st
 
 
@@ -264,19 +316,21 @@ def main(argv):
     old = W.load(OUT, {}) or {}
     today = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date().isoformat()
     pairs, seen, unmatched, anon, st = run(key, companies, resolve, old, today, max_docs, only)
-    edges = {(e[0], e[1]) for e in graph.get("edges") or []}
-    for k, v in pairs.items():
-        s, c = k.split(">")
-        v["edge"] = 1 if (s, c) in edges else (-1 if (c, s) in edges else 0)
+    holding = st.pop("holding")
+    judge(pairs, companies, graph, holding)
     now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     um = sorted(unmatched.items(), key=lambda kv: -kv[1])[:200]
-    W.save(OUT, {"updated": now, "pairs": pairs, "seen": seen, "unmatched": [n for n, _ in um], "anon": anon})
+    W.save(OUT, {"updated": now, "pairs": pairs, "seen": seen, "holding": holding,
+                 "unmatched": [n for n, _ in um], "anon": anon})
+    shown = [k for k, v in pairs.items() if v["show"]]
     print("정기보고서 매출처: 회사 %(companies)d곳 · 원문 %(docs)d건 · 새로 찾은 짝 %(found)d개" % st,
-          "· 전체 짝 %d개 · 지도에 없던 짝 %d개 · 이름 숨긴 상대 %d · 못 맞춘 이름 %d"
-          % (len(pairs), sum(1 for v in pairs.values() if v["edge"] == 0), anon, len(um)),
+          "· 전체 짝 %d개 · 화면에 보일 짝 %d개 · 지도에 없던 짝 %d개 · 계열 %d · 지주회사 보고서 %d · 이름 숨긴 상대 %d · 못 맞춘 이름 %d"
+          % (len(pairs), len(shown), sum(1 for v in pairs.values() if v["edge"] == 0), sum(v["aff"] for v in pairs.values()),
+             sum(v["hold"] for v in pairs.values()), anon, len(um)),
           "· 멈춤(%s)" % st["stop"] if st["stop"] else "")
-    for k, v in list(pairs.items())[:8]:
-        print("  ", k, v["ratio"], "%", v["of"], v["name"], v["doc"])
+    for k in shown[:15]:
+        v = pairs[k]
+        print("   보임", k, v["ratio"], "%", v["of"], v["name"], v["doc"])
     return 0
 
 

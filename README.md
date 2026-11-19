@@ -1,11 +1,11 @@
 # 공급망 뉴스 수집기
 
-매시간 혼자 돌면서 공급망 지도의 35개 산업 뉴스를 모으고, 기사에 나온 종목을 태그하고, 같은 사건을 다룬 기사를 하나로 묶어 `data/news.json`에 쌓습니다. Claude도, 유료 API도, 서버도 필요 없습니다. GitHub가 무료로 대신 돌려줍니다.
+2시간마다 혼자 돌면서 공급망 지도의 35개 산업 뉴스를 모으고, 기사에 나온 종목을 태그하고, 같은 사건을 다룬 기사를 하나로 묶어 `data/news.json`에 쌓습니다. Claude도, 유료 API도, 서버도 필요 없습니다. GitHub가 무료로 대신 돌려줍니다.
 
 ## 어떻게 돌아가나
 
 ```
-매시 17분 (GitHub Actions가 자동 실행)
+2시간마다 17분 (GitHub Actions가 자동 실행)
   └─ collect.py
        1. 산업마다 검색어 2묶음으로 구글 뉴스 RSS 검색 (최근 하루치)
        2. 버리기: 36시간 넘은 기사, [포토]·[인사] 같은 꼬리표, 제목에 산업 관련어가 없는 기사
@@ -25,7 +25,7 @@
 | `config/companies.json` | 1,107개 종목과 별칭 |
 | `config/overrides.json` | 별칭 손보기 (예: '머스크'는 해운사 머스크로 보지 않음) |
 | `config/filters.json` | 버릴 제목 패턴, 보관 기간, 산업별 최대 건수 |
-| `.github/workflows/collect.yml` | 매시간 자동 실행 설정 |
+| `.github/workflows/collect.yml` | 2시간마다 자동 실행 설정 |
 | `data/news.json` | 수집 결과 (자동 생성) |
 | `data/status.json` | 마지막 실행 시각, 새 기사 수, 실패한 검색 (자동 생성) |
 
@@ -37,17 +37,17 @@
    - `.github` 폴더는 이름이 점으로 시작해서 숨겨져 보일 수 있습니다. 맥은 Finder에서 `Cmd + Shift + .` 을 누르면 보입니다.
    - 끌어다 놓기가 안 되면: `Add file` → `Create new file` → 파일 이름 칸에 `.github/workflows/collect.yml` 입력 → 내용 붙여넣기.
 4. **첫 실행**: 저장소 위쪽 `Actions` 탭 → 왼쪽 `뉴스 수집` → 오른쪽 `Run workflow` → 초록 버튼.
-5. 1~2분 뒤 초록 체크가 뜨면 `data/news.json` 이 생겨 있습니다. 이후로는 매시 17분쯤 알아서 돕니다.
+5. 1~2분 뒤 초록 체크가 뜨면 `data/news.json` 이 생겨 있습니다. 이후로는 2시간마다 17분쯤 알아서 돕니다.
 
 ### 잘 안 될 때
 
 - **빨간 X, 마지막 줄에 `Permission denied` / `403`**: `Settings` → `Actions` → `General` → 맨 아래 `Workflow permissions` 를 `Read and write permissions` 로 바꾸고 저장.
 - **초록 체크인데 기사가 0건**: `data/status.json` 의 `errors` 를 보세요. 구글이 잠깐 막았으면 다음 시간에 대개 풀립니다.
-- **매시간 딱 맞춰 안 돎**: GitHub 예약 실행은 붐비면 몇 분~수십 분 늦습니다. 정상입니다.
+- **제때 안 돎**: GitHub 예약 실행은 붐비면 몇 분~수십 분 늦거나 건너뜁니다. 2026년 11월 기록으로는 매시간 설정에서 하루 4번쯤만 돌았습니다.
 
 ## 비용
 
-- Private 저장소: 매달 2,000분 무료. 한 번에 1분 남짓이라 매시간 돌려도 한 달 약 720~1,000분입니다.
+- Private 저장소: 매달 2,000분 무료. 뉴스 수집은 한 번에 2~3분(신호 계산 포함)이라 매시간이면 한 달 약 2,200분으로 이것만으로 한도를 넘는다. 그래서 2시간마다 돈다(약 1,100분). 기업 카드는 공시 숫자를 일요일에만 전체로 받고 다른 날은 공시가 나온 회사만 받는다(`tools/changed_cards.py`). 2026-11 기록: 카드 전체 받기 한 번 약 27분, 주가 한 번 약 6분.
 - Public 저장소: 무제한 무료. 대신 모은 뉴스 목록이 누구에게나 보입니다.
 
 ## 손보기
@@ -75,7 +75,8 @@
 
 ```
 매일 아침 6시 43분 (GitHub Actions)
-  └─ build_cards.py
+  └─ tools/changed_cards.py: 일요일이면 ALL, 다른 날은 최근 2일 안에 공시가 나온 회사
+  └─ build_cards.py (ALL 이면 전체를 받고, 아니면 --offline 으로 전체를 다시 만든 뒤 그 회사들만 --only 로 받음)
        1. 지도(map.html)에서 회사 설명·공급망 관계를 읽음
        2. 한국은 DART, 미국은 SEC 에서 분기 실적, 10년 영업이익률, 재무, 배당, 주식 수, 최근 90일 공시를 받음
           (못 받은 날은 지난번 숫자를 그대로 씀)
@@ -118,6 +119,20 @@
 - 정식 공개 전에는 `robots.txt` 로 검색 수집을 막습니다. 공개할 때 `build_public.mjs` 의 `LAUNCHED` 를 `true` 로 바꿉니다.
 - 출시판 Vercel 설정: Build Command `node build_public.mjs`, Output Directory `public`, Install Command 비움.
 
+### 출시판을 Cloudflare Pages 로 옮기기 (검토안, 아직 안 옮김)
+
+Vercel 무료(Hobby)는 상업적 사용이 안 되고 Pro 는 월 $20 이다. Cloudflare Pages 무료는 상업적 사용이 되고 대역폭 제한이 없다.
+출시판(`public/`)은 정적 파일 1,119개·13MB(2026-11)라 무료 한도(파일 2만 개, 파일당 25MB) 안이다.
+Git 연동 빌드는 무료 월 500회인데 이 저장소는 하루 수십 번 저장하므로, 빌드를 쓰지 않는 직접 올리기(Direct Upload)로
+'뉴스 수집' 작업 끝에서 4시간마다 올린다(`collect.yml` 마지막 단계). 키를 넣기 전에는 그 단계가 아무것도 하지 않는다.
+
+1. Cloudflare 가입 → Workers & Pages → Create → Pages → 'Upload assets' 로 프로젝트 이름 `handari` 를 만든다 (아무 파일 하나 올려도 된다)
+2. My Profile → API Tokens → Create Token → 권한 `Account · Cloudflare Pages · Edit` 로 토큰을 만든다
+3. 대시보드 오른쪽의 Account ID 를 복사한다
+4. GitHub 저장소 Settings → Secrets and variables → Actions 에 `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` 를 넣는다
+5. Actions → '뉴스 수집' → Run workflow 로 한 번 올려 보고 `handari.pages.dev` 를 확인한다
+6. 돈을 받기 시작하기 전에 Vercel 출시판 프로젝트(`industry-map-public`)를 끄고 도메인을 Cloudflare 쪽으로 옮긴다
+
 ### 출시판 뉴스 수집기 (`collect_public.py`)
 
 매시간 개인판 수집기와 **같은 작업 안에서 동시에** 돈다. 개인판 수집기가 검색 사이에 쉬는 동안 끝나서 Actions 사용 시간이 거의 늘지 않는다. 출시판 테스트나 수집이 실패해도 개인판 수집과 저장은 그대로 된다.
@@ -156,10 +171,10 @@
 | 오늘의 핵심 | `v2.html#today` (`=up`·`=down`) | 최근 이틀 사실을 중요도 순서로 (호재·악재가 분명할수록, 확인한 곳이 많을수록, 많이 번질수록 위) |
 | 산업 온도계 | `v2.html#heat` | 산업별 주간 호재·악재 수, 6주 흐름, 분위기가 바뀐 산업 |
 | 다가오는 일정 | `v2.html#cal` | `data/catalysts.json` + 실적 일정 + 이슈의 다음 일정 + 분기보고서 기한. 시나리오마다 웃는 쪽·우는 쪽 |
-| 이슈 | `v2.html#issues`, `#i-<이슈 id>` | `data/issues.json`: 같은 사안의 사실을 날짜순으로 이은 묶음 |
+| 이슈 | `v2.html#issues`, `#i-<이슈 id>` | `data/issues.json`: 같은 사안의 사실을 날짜순으로 이은 묶음. 이슈마다 지금 단계(발생 → 확산 → 확인 → 마무리)와 그 까닭, 이 사건과 닮은 과거 |
 | 실적 시즌 | `v2.html#season` | 예상 대비, 같은 산업 안 순위, 공급망 이웃의 실적, 이 실적이 번지는 곳 |
 | 산업별 핵심 흐름 | `v2.html#month` | 산업마다 한 줄 요약·핵심 숫자·최근 사실, 기업별로 보기 |
-| 내 종목 | `v2.html#my` | 관심종목(이 기기에만 저장)과 그 고객사·공급사·경쟁사 소식. 옆 회사의 일이 번져 오면 '레이더' |
+| 내 종목 | `v2.html#my` | 관심종목(이 기기에만 저장)과 그 고객사·공급사·경쟁사 소식. 옆 회사의 일이 번져 오면 '레이더'. 내 종목에 걸린 진행 중 사건(마무리 안 된 이슈) |
 | 찾기 | `v2.html#find=낱말` | 낱말이 들어간 사실을 찾고, 호재·악재가 걸린 종목을 공급망까지 따라가 모음 |
 | 숨은 수혜주·피해주 | `v2.html#hidden` | 기사에 이름은 없지만 공급망으로 바로 이어진 회사 (최근 7일) |
 | 해외 → 한국 | `v2.html#us` | 해외 회사만 나온 사실과 거기에 이어진 한국 종목 (최근 3일) |
@@ -191,6 +206,8 @@
 - 번지는 계산: `spread.js` (요약과 지도가 같이 씀). 지도의 거래 관계에는 매출 비중이 없어서, 공시로 확인된 짝(`data/weights.json`)만 크기를 보여 준다.
 - 공시 계약 장부와 가중치: `tools/weights.py` (매시간 수집 뒤, 주가 수집 뒤). 수주 공시를 `data/contracts.json` 에 3년 쌓고, 상대방 이름을 지도 회사와 맞춰(`config/party_alias.json`: 직접 지정·자회사→모회사·이름 숨긴 선주 묶음·비공개·공공 발주·회사 아님) '판 회사>산 회사' 짝마다 1년 건수·금액·매출 대비 비율을 센다 → `data/weights.json`. 정정 공시는 고친 값만, 지주회사가 다시 낸 자회사 계약은 한 번만. 못 맞춘 이름은 `unmatched` 에 남으니 가끔 보고 별칭을 더한다.
 - 지난 수주 공시 채우기: Actions 의 '지난 수주 공시 채우기'(`backfill.yml`, 손으로 실행) → `tools/contracts_backfill.py` 가 OpenDART 에서 지도 회사의 지난 3년 공급계약 공시를 받아 `data/contracts_old.json` 에 쌓는다. 하루 요청 한도에 걸리면 다음 날 다시 돌리면 이어서 받는다.
+- 이슈 단계: `v2.html` 의 `issueStage`. 마무리 = 이슈가 닫혔거나 14일 동안 새 사실 없음 · 확인 = 첫 사실 뒤에 실적·수주(`kind` earn·order) 사실이 붙었거나 이슈 회사의 수주·투자 공시가 나옴 · 확산 = 첫 사실 뒤에 새 사실이 붙었고 새 회사가 나오거나 공급망 1단계로 번짐 · 발생 = 그 밖.
+- 정기보고서 매출처: Actions '정기보고서 매출처 읽기'(`customers.yml`, 매달 18일, 손으로도 실행) → `tools/customers.py` 가 사업·반기·분기보고서의 '주요 매출처·매입처' 문단과 표에서 상대방별 비중을 읽어 `data/customers.json` 에 쌓는다. 회사마다 지난번과 같은 보고서면 원문을 다시 받지 않는다. 화면에는 `show` 인 짝만 '보고서 매출의 X%'(또는 매입의 X%)로 나온다: 지도에 같은 방향 거래가 있고, 계열사(같은 그룹 이름)끼리가 아니고, 지주회사 보고서가 아닌 것. 나머지(지도에 없던 거래 등)는 사람이 볼 검토 목록이다. 시험: `python -m unittest test_customers.py`.
 - 공시보다 먼저: `tools/lead.py` (매시간 수집 뒤) → `data/lead.json`. 한 번 판정한 공시는 고치지 않는다.
 - 고친 기록: `python tools/fixes.py [work/fixes.json]` (형식은 파일 머리말) → `data/corrections.json`. `digest.py --publish` 와 `tools/impact_backfill.py` 가 이미 있던 표시를 바꿀 때도 남는다. `digest.py --publish` 는 재료 제목과 실린 사실을 `data/train/YYYY-MM.jsonl` 에 쌓는다(학습 기록, 근거 구절 없음).
 - 경쟁 묶음: `python tools/export_graph.py` 가 `map.html` 의 `PEERS` 를 `data/graph.json` 에 같이 뽑는다. `map.html` 을 고치면 `tools/make_map2.py` 와 함께 다시 돌린다.
@@ -201,7 +218,7 @@
 - 공시 갈래: `tools/filings.py` (매시간 수집 뒤, 주가 수집 뒤). 기업 카드·보조 공시의 공시 제목을 갈래로 나누고, DART 키가 있으면 수주·투자·자사주 원문을 한 번씩 읽어 금액을 적는다 → `data/deals.json`·`data/holdings.json`.
 - 시끄러운 곳·떠오르는 낱말: `tools/buzz.py` (매시간 수집 뒤) → `data/buzz.json`·`data/trends.json`, 날짜별 기록 `data/buzz_hist.json`. 처음 한 번은 `--backfill` 로 git 기록의 지난 뉴스 파일을 읽어 기준을 채운다.
 - Claude가 채우는 전망 근거·테마 검사: `python tools/deep_check.py [--drop]`.
-- 시험: `python -m unittest test_digest.py test_fixes.py test_reported.py test_events.py test_prices.py test_signals.py test_weights.py test_lead.py`
+- 시험: `python -m unittest test_digest.py test_fixes.py test_reported.py test_events.py test_prices.py test_signals.py test_weights.py test_lead.py test_customers.py`
 
 ## 다음 단계
 

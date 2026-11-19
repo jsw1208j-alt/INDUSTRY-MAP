@@ -2,7 +2,7 @@ name: 뉴스 수집
 
 on:
   schedule:
-    - cron: "17 * * * *"
+    - cron: "17 */2 * * *"     # 2시간마다 (개인판 2 요약 주기와 같게. 매시간이면 무료 2,000분을 넘는다)
   workflow_dispatch:
 
 permissions:
@@ -89,3 +89,19 @@ jobs:
             fi
             git push
           fi
+
+      # 출시판을 Cloudflare Pages 에 올린다 (5팀 검토안, 2026-11). 저장소 Secret 에 CLOUDFLARE_API_TOKEN·
+      # CLOUDFLARE_ACCOUNT_ID 를 넣기 전에는 아무것도 하지 않는다. Git 연동 빌드는 무료 월 500회라
+      # 하루 수십 번 저장하는 이 저장소에는 모자라서, 빌드를 쓰지 않는 직접 올리기(Direct Upload)로 4시간마다 올린다.
+      - name: 출시판 Cloudflare 배포 (키가 있을 때만, 4시간마다)
+        if: always()
+        continue-on-error: true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then echo "Cloudflare 키 없음: 건너뜀"; exit 0; fi
+          if [ $(( 10#$(date -u +%H) % 4 )) -ne 0 ] && [ "${{ github.event_name }}" != "workflow_dispatch" ]; then echo "4시간마다만 올림"; exit 0; fi
+          git pull -q --ff-only origin main || true
+          node build_public.mjs
+          npx -y wrangler@3 pages deploy public --project-name handari --branch main --commit-dirty=true

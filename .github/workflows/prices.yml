@@ -36,6 +36,9 @@ jobs:
       - name: 반응 계산
         run: python tools/reactions.py
 
+      - name: 조용한 종목 기록
+        run: python -m unittest -q test_quiet_log.py && python tools/quiet_log.py || echo "조용한 종목 기록 실패 (주가 저장은 계속)"
+
       - name: 공시 원문 읽기 (수주·투자·자사주 금액)
         continue-on-error: true
         env:
@@ -50,7 +53,7 @@ jobs:
         run: |
           git config user.name "price-bot"
           git config user.email "price-bot@users.noreply.github.com"
-          git add data/prices data/deals.json data/holdings.json data/contracts.json data/weights.json
+          git add data/prices data/deals.json data/holdings.json data/contracts.json data/weights.json data/quiet_hist.json
           if git diff --cached --quiet; then
             echo "바뀐 것 없음"
           else

@@ -1,0 +1,60 @@
+name: 정기보고서 매출처 읽기
+
+# 사업·반기·분기보고서의 '주요 매출처·매입처' 비중을 읽어 data/customers.json 에 쌓는다 (tools/customers.py).
+# 매달 18일 아침 7시 25분(한국 시각). 회사마다 지난번에 읽은 보고서와 같으면 원문을 다시 받지 않아,
+# 새 정기보고서가 나온 달(3·5·8·11월 뒤)만 오래 걸린다.
+on:
+  schedule:
+    - cron: "25 22 17 * *"
+  workflow_dispatch:
+    inputs:
+      max_docs:
+        description: "이번에 읽을 원문 수"
+        default: "600"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: customers
+  cancel-in-progress: false
+
+jobs:
+  customers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      BR: main
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BR }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 테스트
+        run: python -m unittest -q test_customers.py
+
+      - name: 정기보고서 읽기
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+        run: python -u tools/customers.py --max-docs "${{ inputs.max_docs || '600' }}"
+
+      - name: 결과 저장
+        if: always()
+        run: |
+          git config user.name "customers-bot"
+          git config user.email "customers-bot@users.noreply.github.com"
+          for i in 1 2 3; do
+            git fetch -q origin "$BR"
+            git reset -q --soft "origin/$BR"
+            git restore --staged . 2>/dev/null || true
+            git add data/customers.json
+            if git diff --cached --quiet; then echo "바뀐 것 없음"; exit 0; fi
+            git commit -q -m "정기보고서 매출처 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')"
+            if git push origin "HEAD:$BR"; then exit 0; fi
+            sleep 20
+          done
+          echo "저장 실패"; exit 1

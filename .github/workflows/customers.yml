@@ -11,9 +11,6 @@ on:
       max_docs:
         description: "이번에 읽을 원문 수"
         default: "600"
-  push:
-    branches: [claude/handari-lifecycle-customers]
-    paths: [tools/customers.py, .github/workflows/customers.yml]
 
 permissions:
   contents: write
@@ -27,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
-      BR: ${{ github.event_name == 'push' && github.ref_name || 'main' }}
+      BR: main
     steps:
       - uses: actions/checkout@v4
         with:
@@ -43,7 +40,7 @@ jobs:
       - name: 정기보고서 읽기
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
-        run: python -u tools/customers.py --max-docs "${{ github.event_name == 'push' && '600' || inputs.max_docs || '600' }}"
+        run: python -u tools/customers.py --max-docs "${{ inputs.max_docs || '600' }}"
 
       - name: 결과 저장
         if: always()

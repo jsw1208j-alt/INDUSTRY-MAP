@@ -156,10 +156,10 @@
 | 오늘의 핵심 | `v2.html#today` (`=up`·`=down`) | 최근 이틀 사실을 중요도 순서로 (호재·악재가 분명할수록, 확인한 곳이 많을수록, 많이 번질수록 위) |
 | 산업 온도계 | `v2.html#heat` | 산업별 주간 호재·악재 수, 6주 흐름, 분위기가 바뀐 산업 |
 | 다가오는 일정 | `v2.html#cal` | `data/catalysts.json` + 실적 일정 + 이슈의 다음 일정 + 분기보고서 기한. 시나리오마다 웃는 쪽·우는 쪽 |
-| 이슈 | `v2.html#issues`, `#i-<이슈 id>` | `data/issues.json`: 같은 사안의 사실을 날짜순으로 이은 묶음 |
+| 이슈 | `v2.html#issues`, `#i-<이슈 id>` | `data/issues.json`: 같은 사안의 사실을 날짜순으로 이은 묶음. 이슈마다 지금 단계(발생 → 확산 → 확인 → 마무리)와 그 까닭, 이 사건과 닮은 과거 |
 | 실적 시즌 | `v2.html#season` | 예상 대비, 같은 산업 안 순위, 공급망 이웃의 실적, 이 실적이 번지는 곳 |
 | 산업별 핵심 흐름 | `v2.html#month` | 산업마다 한 줄 요약·핵심 숫자·최근 사실, 기업별로 보기 |
-| 내 종목 | `v2.html#my` | 관심종목(이 기기에만 저장)과 그 고객사·공급사·경쟁사 소식. 옆 회사의 일이 번져 오면 '레이더' |
+| 내 종목 | `v2.html#my` | 관심종목(이 기기에만 저장)과 그 고객사·공급사·경쟁사 소식. 옆 회사의 일이 번져 오면 '레이더'. 내 종목에 걸린 진행 중 사건(마무리 안 된 이슈) |
 | 찾기 | `v2.html#find=낱말` | 낱말이 들어간 사실을 찾고, 호재·악재가 걸린 종목을 공급망까지 따라가 모음 |
 | 숨은 수혜주·피해주 | `v2.html#hidden` | 기사에 이름은 없지만 공급망으로 바로 이어진 회사 (최근 7일) |
 | 해외 → 한국 | `v2.html#us` | 해외 회사만 나온 사실과 거기에 이어진 한국 종목 (최근 3일) |
@@ -191,6 +191,8 @@
 - 번지는 계산: `spread.js` (요약과 지도가 같이 씀). 지도의 거래 관계에는 매출 비중이 없어서, 공시로 확인된 짝(`data/weights.json`)만 크기를 보여 준다.
 - 공시 계약 장부와 가중치: `tools/weights.py` (매시간 수집 뒤, 주가 수집 뒤). 수주 공시를 `data/contracts.json` 에 3년 쌓고, 상대방 이름을 지도 회사와 맞춰(`config/party_alias.json`: 직접 지정·자회사→모회사·이름 숨긴 선주 묶음·비공개·공공 발주·회사 아님) '판 회사>산 회사' 짝마다 1년 건수·금액·매출 대비 비율을 센다 → `data/weights.json`. 정정 공시는 고친 값만, 지주회사가 다시 낸 자회사 계약은 한 번만. 못 맞춘 이름은 `unmatched` 에 남으니 가끔 보고 별칭을 더한다.
 - 지난 수주 공시 채우기: Actions 의 '지난 수주 공시 채우기'(`backfill.yml`, 손으로 실행) → `tools/contracts_backfill.py` 가 OpenDART 에서 지도 회사의 지난 3년 공급계약 공시를 받아 `data/contracts_old.json` 에 쌓는다. 하루 요청 한도에 걸리면 다음 날 다시 돌리면 이어서 받는다.
+- 이슈 단계: `v2.html` 의 `issueStage`. 마무리 = 이슈가 닫혔거나 14일 동안 새 사실 없음 · 확인 = 첫 사실 뒤에 실적·수주(`kind` earn·order) 사실이 붙었거나 이슈 회사의 수주·투자 공시가 나옴 · 확산 = 첫 사실 뒤에 새 사실이 붙었고 새 회사가 나오거나 공급망 1단계로 번짐 · 발생 = 그 밖.
+- 정기보고서 매출처: Actions '정기보고서 매출처 읽기'(`customers.yml`, 매달 18일, 손으로도 실행) → `tools/customers.py` 가 사업·반기·분기보고서의 '주요 매출처·매입처' 문단과 표에서 상대방별 비중을 읽어 `data/customers.json` 에 쌓는다. 회사마다 지난번과 같은 보고서면 원문을 다시 받지 않는다. 화면에는 `show` 인 짝만 '보고서 매출의 X%'(또는 매입의 X%)로 나온다: 지도에 같은 방향 거래가 있고, 계열사(같은 그룹 이름)끼리가 아니고, 지주회사 보고서가 아닌 것. 나머지(지도에 없던 거래 등)는 사람이 볼 검토 목록이다. 시험: `python -m unittest test_customers.py`.
 - 공시보다 먼저: `tools/lead.py` (매시간 수집 뒤) → `data/lead.json`. 한 번 판정한 공시는 고치지 않는다.
 - 고친 기록: `python tools/fixes.py [work/fixes.json]` (형식은 파일 머리말) → `data/corrections.json`. `digest.py --publish` 와 `tools/impact_backfill.py` 가 이미 있던 표시를 바꿀 때도 남는다. `digest.py --publish` 는 재료 제목과 실린 사실을 `data/train/YYYY-MM.jsonl` 에 쌓는다(학습 기록, 근거 구절 없음).
 - 경쟁 묶음: `python tools/export_graph.py` 가 `map.html` 의 `PEERS` 를 `data/graph.json` 에 같이 뽑는다. `map.html` 을 고치면 `tools/make_map2.py` 와 함께 다시 돌린다.
@@ -201,7 +203,7 @@
 - 공시 갈래: `tools/filings.py` (매시간 수집 뒤, 주가 수집 뒤). 기업 카드·보조 공시의 공시 제목을 갈래로 나누고, DART 키가 있으면 수주·투자·자사주 원문을 한 번씩 읽어 금액을 적는다 → `data/deals.json`·`data/holdings.json`.
 - 시끄러운 곳·떠오르는 낱말: `tools/buzz.py` (매시간 수집 뒤) → `data/buzz.json`·`data/trends.json`, 날짜별 기록 `data/buzz_hist.json`. 처음 한 번은 `--backfill` 로 git 기록의 지난 뉴스 파일을 읽어 기준을 채운다.
 - Claude가 채우는 전망 근거·테마 검사: `python tools/deep_check.py [--drop]`.
-- 시험: `python -m unittest test_digest.py test_fixes.py test_reported.py test_events.py test_prices.py test_signals.py test_weights.py test_lead.py`
+- 시험: `python -m unittest test_digest.py test_fixes.py test_reported.py test_events.py test_prices.py test_signals.py test_weights.py test_lead.py test_customers.py`
 
 ## 다음 단계
 

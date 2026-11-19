@@ -2958,6 +2958,36 @@ details.dx > .rw:first-of-type { border-top: 0; }
     { k: "price", t: "제품값 인상", d: "up", cust: "down", peer: "up", why: "사 가는 곳은 원가가 오르고, 같은 물건을 파는 경쟁사도 값을 올릴 여지가 생깁니다." },
     { k: "invest", t: "증설·대규모 투자", d: "up", sup: "up", peer: "down", why: "장비·자재 주문이 늘고, 공급이 늘어 경쟁사에는 값 압박이 됩니다." }
   ];
+  // 3팀 · 얼마나: 정기보고서로 비중을 아는 1단계 거래만, '비중 × 가정한 변화율'로 단순 계산한다.
+  //   공시 계약 비율(weights.json)은 여러 해에 걸친 계약 합계 ÷ 1년 매출이라 매출 비중이 아니어서(100%를 넘기도 함) 쓰지 않는다.
+  //   공급사 r: r 매출 중 co 비중 × 변화율 = r 매출 변화 (co 의 주문이 늘거나 줄 때)
+  //   고객사 r: r 매입 중 co 비중 × 변화율 = r 이 다른 곳에서 구해야 할 매입 (co 공급이 끊길 때)
+  var WHATIF_PCT = [10, 20, 50, 100];
+  function whatifSize(co, sc, s, pctArg) {
+    var x = WHATIF_PCT.indexOf(+pctArg) >= 0 ? +pctArg : 20, rows = [];
+    s.forEach(function (r) {
+      if (r.lv !== 1 || (r.dir !== "up" && r.dir !== "down")) return;
+      var w = r.why[0]; if (!w || w.via !== co) return;
+      if (w.rel === "sup") {
+        var cs = cPair(r.id, co), v = cs && cs.of === "sup_rev" ? cs.ratio : 0;
+        if (v > 0) rows.push({ r: r, v: v, eff: v * x / 100, src: esc(cs.doc || "정기보고서"),
+          t: nameOf(r.id) + " 매출의 " + wPct(v) + "가 " + nameOf(co) + " 거래 → " + nameOf(co) + " 주문이 " + x + "% " + (r.dir === "up" ? "늘면" : "줄면") + " 매출 약 " + wPct(v * x / 100) + " " + (r.dir === "up" ? "증가" : "감소") });
+      } else if (w.rel === "cust") {
+        var c = cPair(co, r.id);
+        if (c && c.of === "cust_cost" && r.dir === "down") rows.push({ r: r, v: c.ratio, eff: c.ratio * x / 100,
+          t: nameOf(r.id) + " 매입의 " + wPct(c.ratio) + "가 " + nameOf(co) + "에서 옴 → 공급이 " + x + "% 끊기면 매입의 약 " + wPct(c.ratio * x / 100) + "를 다른 곳에서 구해야 함", src: esc(c.doc || "정기보고서") });
+      }
+    });
+    if (!rows.length) return "";
+    rows.sort(function (a, b) { return b.eff - a.eff; });
+    var seg = '<nav class="seg" aria-label="변화율 고르기" style="margin-top:8px">' + WHATIF_PCT.map(function (v) {
+      return '<a href="#whatif=' + esc(co) + "|" + esc(sc.k) + "|" + v + '"' + (v === x ? ' aria-current="true"' : "") + ">" + (v === 100 ? "전부" : v + "%") + "</a>";
+    }).join("") + "</nav>";
+    return '<section class="sec"><h2>얼마나 · 단순 계산 ' + rows.length + '곳</h2><p class="sec-sub">정기보고서 주요 매출처·매입처로 거래 비중을 아는 바로 옆 회사만, 비중 × 고른 변화율로 셈했습니다.</p>' + seg +
+      '<div class="box">' + rows.slice(0, 12).map(function (o) {
+        return '<div class="rw"><div class="rt">' + chip(o.r.id, o.r.dir) + '<span class="tn ' + o.r.dir + '">약 ' + wPct(o.eff) + "</span>" + '<span class="due">' + o.src + "</span></div><p class=\"rs\">" + esc(o.t) + "</p></div>";
+      }).join("") + "</div>" + noteP("단순 계산입니다. 다른 거래처로 대체, 가격·재고 변화, 계약 조건은 넣지 않았고, 변화율은 고른 가정일 뿐 예측이 아닙니다. 수주 공시의 ‘매출의 X%’는 여러 해에 걸친 계약 금액을 1년 매출로 나눈 값이라 여기 계산에는 쓰지 않았습니다.") + "</section>";
+  }
   function renderWhatif(arg) {
     var p = (arg || "").split("|"), co = coInfo(p[0]) && !isEntId(p[0]) ? p[0] : "";
     var card = co ? cardOf(co) : null, own = [];
@@ -2976,6 +3006,7 @@ details.dx > .rw:first-of-type { border-top: 0; }
     var lv1 = s.filter(function (r) { return r.lv === 1; }), lv2 = s.filter(function (r) { return r.lv === 2; });
     var as = [["sup", "공급사"], ["cust", "고객사"], ["peer", "경쟁사"]].filter(function (x) { return sc[x[0]]; }).map(function (x) { return x[1] + " " + DIRT[sc[x[0]]]; });
     h += '<section class="sec"><div class="box"><div class="rw"><p class="rs"><b>' + esc(nameOf(co)) + "에 ‘" + esc(sc.t) + "’ 같은 일이 생기면</b> " + tone(sc.d) + '</p><p class="rs">가정: ' + esc(as.join(" · ")) + ". " + esc(sc.why) + "</p></div></div></section>";
+    h += whatifSize(co, sc, s, p[2]);
     if (W.length) {
       var my = s.filter(function (r) { return mine[r.id] && r.lv > 0; });
       h += '<section class="sec"><h2>내 종목에 닿는 곳 · ' + my.length + "</h2>" + (my.length ? '<div class="box">' + my.map(function (r) {

@@ -119,6 +119,20 @@
 - 정식 공개 전에는 `robots.txt` 로 검색 수집을 막습니다. 공개할 때 `build_public.mjs` 의 `LAUNCHED` 를 `true` 로 바꿉니다.
 - 출시판 Vercel 설정: Build Command `node build_public.mjs`, Output Directory `public`, Install Command 비움.
 
+### 출시판을 Cloudflare Pages 로 옮기기 (검토안, 아직 안 옮김)
+
+Vercel 무료(Hobby)는 상업적 사용이 안 되고 Pro 는 월 $20 이다. Cloudflare Pages 무료는 상업적 사용이 되고 대역폭 제한이 없다.
+출시판(`public/`)은 정적 파일 1,119개·13MB(2026-11)라 무료 한도(파일 2만 개, 파일당 25MB) 안이다.
+Git 연동 빌드는 무료 월 500회인데 이 저장소는 하루 수십 번 저장하므로, 빌드를 쓰지 않는 직접 올리기(Direct Upload)로
+'뉴스 수집' 작업 끝에서 4시간마다 올린다(`collect.yml` 마지막 단계). 키를 넣기 전에는 그 단계가 아무것도 하지 않는다.
+
+1. Cloudflare 가입 → Workers & Pages → Create → Pages → 'Upload assets' 로 프로젝트 이름 `handari` 를 만든다 (아무 파일 하나 올려도 된다)
+2. My Profile → API Tokens → Create Token → 권한 `Account · Cloudflare Pages · Edit` 로 토큰을 만든다
+3. 대시보드 오른쪽의 Account ID 를 복사한다
+4. GitHub 저장소 Settings → Secrets and variables → Actions 에 `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` 를 넣는다
+5. Actions → '뉴스 수집' → Run workflow 로 한 번 올려 보고 `handari.pages.dev` 를 확인한다
+6. 돈을 받기 시작하기 전에 Vercel 출시판 프로젝트(`industry-map-public`)를 끄고 도메인을 Cloudflare 쪽으로 옮긴다
+
 ### 출시판 뉴스 수집기 (`collect_public.py`)
 
 매시간 개인판 수집기와 **같은 작업 안에서 동시에** 돈다. 개인판 수집기가 검색 사이에 쉬는 동안 끝나서 Actions 사용 시간이 거의 늘지 않는다. 출시판 테스트나 수집이 실패해도 개인판 수집과 저장은 그대로 된다.

@@ -1,0 +1,104 @@
+"""tools/customers.py 테스트 (인터넷 없이 돈다). 회사 이름은 가상이다."""
+import io
+import json
+import sys
+import unittest
+import zipfile
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / "tools"))
+import customers as C  # noqa: E402
+import weights as W  # noqa: E402
+
+XML = """<DOCUMENT><BODY>
+<TITLE>II. 사업의 내용</TITLE>
+<P>4. 매출 및 수주상황</P>
+<P>가. 주요 매출처</P>
+<P>당사의 주요 매출처는 한빛전자(38.2%), 가온모빌리티(12.5%) 및 Northwind Inc.(7.1%) 등이며, 상위 3개사가 전체 매출의 57.8%를 차지합니다.</P>
+<TABLE><TR><TD>매출처</TD><TD>매출액</TD><TD>비중(%)</TD></TR>
+<TR><TD>한빛전자</TD><TD>1,234</TD><TD>38.2</TD></TR>
+<TR><TD>바다통신</TD><TD>300</TD><TD>9.3</TD></TR>
+<TR><TD>기타</TD><TD>1,500</TD><TD>42.0</TD></TR>
+<TR><TD>합계</TD><TD>3,230</TD><TD>100.0</TD></TR></TABLE>
+<P>나. 주요 원재료 매입처</P>
+<P>주요 원재료 매입처는 대한소재 41.0%, A사 9.3%로 구성되어 있습니다.</P>
+<TITLE>III. 재무에 관한 사항</TITLE>
+<TABLE><TR><TD>구분</TD><TD>비율</TD></TR><TR><TD>부채비율</TD><TD>55.0</TD></TR></TABLE>
+<P>전년 대비 매출은 12.0% 증가하였습니다.</P>
+</BODY></DOCUMENT>"""
+
+COMPANIES = {
+    "me": {"name": "새벽부품", "code": "000001", "country": "KR"},
+    "hanbit": {"name": "한빛전자", "code": "000002", "country": "KR"},
+    "gaon": {"name": "가온모빌리티", "code": "000003", "country": "KR"},
+    "bada": {"name": "바다통신", "code": "000004", "country": "KR"},
+    "daehan": {"name": "대한소재", "code": "000005", "country": "KR", "aliases": ["대한소재㈜"]},
+}
+
+
+class Extract(unittest.TestCase):
+    def setUp(self):
+        self.c = C.extract(XML)
+        self.by = {(n, s): p for n, p, s, _ in self.c}
+
+    def test_sentence_and_table(self):
+        self.assertEqual(self.by[("한빛전자", "revenue")], 38.2)
+        self.assertEqual(self.by[("가온모빌리티", "revenue")], 12.5)
+        self.assertEqual(self.by[("Northwind Inc.", "revenue")], 7.1)
+        self.assertEqual(self.by[("바다통신", "revenue")], 9.3)      # 표에서만 나온 회사
+        self.assertEqual(self.by[("대한소재", "cost")], 41.0)
+
+    def test_junk_is_dropped(self):
+        names = {n for n, _, _, _ in self.c}
+        for bad in ("기타", "합계", "전체", "부채비율"):
+            self.assertNotIn(bad, names)
+        self.assertFalse(any("전년" in n or "매출" in n for n in names))
+
+    def test_table_after_other_title_is_ignored(self):
+        self.assertNotIn(("부채비율", "revenue"), self.by)
+
+    def test_quote_is_short(self):
+        self.assertTrue(all(len(q) <= 200 for _, _, _, q in self.c))
+
+
+class Pairs(unittest.TestCase):
+    def test_resolve_and_direction(self):
+        resolve = W.Resolver(COMPANIES, {}, {})
+        pairs, unmatched, anon = C.pairs_of("me", C.extract(XML), resolve, "20260320000001", "2026-03-20", "사업보고서 (2025.12)")
+        self.assertEqual(pairs["me>hanbit"]["ratio"], 38.2)
+        self.assertEqual(pairs["me>hanbit"]["of"], "sup_rev")
+        self.assertEqual(pairs["daehan>me"]["of"], "cust_cost")    # 매입처는 상대방이 파는 쪽
+        self.assertEqual(pairs["daehan>me"]["ratio"], 41.0)
+        self.assertIn("Northwind Inc.", unmatched)                 # 지도에 없는 회사
+        self.assertEqual(anon, 1)                                   # A사
+
+
+class Run(unittest.TestCase):
+    def test_run_with_fake_dart(self):
+        def zbytes(name, data):
+            b = io.BytesIO()
+            with zipfile.ZipFile(b, "w") as z:
+                z.writestr(name, data)
+            return b.getvalue()
+        corp = "<result><list><corp_code>00000001</corp_code><stock_code>000001</stock_code></list></result>"
+
+        def fetch(path, key, **q):
+            if path == "corpCode.xml":
+                return zbytes("CORPCODE.xml", corp)
+            return json.dumps({"status": "000", "list": [
+                {"report_nm": "분기보고서 (2026.09)", "rcept_no": "20261114000001", "rcept_dt": "20261114"},
+                {"report_nm": "사업보고서 (2025.12)", "rcept_no": "20260320000001", "rcept_dt": "20260320"}]}).encode()
+        resolve = W.Resolver(COMPANIES, {}, {})
+        old = {"pairs": {"me>bada": {"ratio": 50, "by": "me"}}, "seen": {}}
+        pairs, seen, um, anon, st = C.run("k", COMPANIES, resolve, old, "2026-11-19", fetch=fetch,
+                                          fetch_doc=lambda k, r: XML, sleep=0, log=lambda *a: None)
+        self.assertEqual(seen["me"], "20261114000001")            # 가장 최근 정기보고서
+        self.assertEqual(pairs["me>bada"]["ratio"], 9.3)            # 지난 값은 새 보고서로 바뀜
+        self.assertEqual(st["docs"], 1)
+        again = C.run("k", COMPANIES, resolve, {"pairs": pairs, "seen": seen}, "2026-11-19", fetch=fetch,
+                      fetch_doc=lambda k, r: XML, sleep=0, log=lambda *a: None)
+        self.assertEqual(again[4]["docs"], 0)                       # 같은 보고서는 다시 읽지 않음
+
+
+if __name__ == "__main__":
+    unittest.main()

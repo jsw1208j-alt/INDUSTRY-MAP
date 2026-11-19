@@ -2,7 +2,7 @@ name: 뉴스 수집
 
 on:
   schedule:
-    - cron: "17 * * * *"
+    - cron: "17 */2 * * *"     # 2시간마다 (개인판 2 요약 주기와 같게. 매시간이면 무료 2,000분을 넘는다)
   workflow_dispatch:
 
 permissions:

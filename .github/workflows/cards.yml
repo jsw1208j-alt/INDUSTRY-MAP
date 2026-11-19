@@ -1,6 +1,6 @@
 name: 기업 카드
 
-# 매일 아침 6시 43분(한국 시각)에 지도에 있는 모든 회사의 기업 카드를 다시 만든다.
+# 매일 아침 6시 43분(한국 시각)에 기업 카드를 다시 만든다. 공시 숫자는 일요일에 전체, 다른 날은 공시가 나온 회사만 새로 받는다.
 #   한국 상장사 숫자: DART (저장소 Secret DART_API_KEY 가 있어야 함)
 #   미국 상장사 숫자: SEC EDGAR (키 필요 없음. Secret SEC_USER_AGENT 에 "이름 이메일"을 넣으면 SEC 가 막을 일이 적다)
 #   그 밖의 회사: 지도 내용(소개·공급망·경쟁사)과 관련 뉴스만
@@ -34,15 +34,30 @@ jobs:
           python-version: "3.12"
 
       - name: 테스트
-        run: python -m unittest -q test_build_cards.py
+        run: python -m unittest -q test_build_cards.py test_changed_cards.py
 
       - name: 카드 만들기
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
           CARDS_BUDGET_MIN: "28"   # 받는 데 쓰는 최대 시간(분). 넘으면 받은 만큼만 저장
-        # 코드·수동 카드를 고쳐 저장(push)했을 때는 인터넷에서 받지 않고 지난번 숫자로 다시 만든다
-        run: python -u build_cards.py ${{ github.event_name == 'push' && '--offline' || '' }}
+        # 코드·수동 카드를 고쳐 저장(push)했을 때는 인터넷에서 받지 않고 지난번 숫자로 다시 만든다.
+        # 예약 실행은 일요일(또는 손으로 실행)만 전체 숫자를 받고, 다른 날은 최근 2일 안에 공시가 나온 회사만 받는다.
+        # 나머지 회사는 --offline 으로 지난번 숫자에 오늘 지도·뉴스를 더해 다시 만든다 (Actions 시간 절약).
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            python -u build_cards.py --offline
+          elif [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            python -u build_cards.py
+          else
+            LIST=$(python tools/changed_cards.py)
+            if [ "$LIST" = "ALL" ]; then
+              python -u build_cards.py
+            else
+              python -u build_cards.py --offline
+              if [ -n "$LIST" ]; then python -u build_cards.py --only "$LIST"; fi
+            fi
+          fi
 
       - name: 결과 저장
         if: always()

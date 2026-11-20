@@ -122,6 +122,42 @@
  },
  "sources": [
   {
+   "id": "ti-iphone18",
+   "title": "iPhone 18 With A20 Chip Reported for Spring 2027",
+   "publisher": "Tech Insider · 2026.10.18",
+   "url": "https://tech-insider.org/iphone-18-a20-chip-march-2027-delay-2026/"
+  },
+  {
+   "id": "reuters-margin",
+   "title": "Apple shares slide as higher memory costs fuel margin concerns",
+   "publisher": "Reuters(Express Tribune 전재) · 2026.11.03",
+   "url": "https://tribune.com.pk/story/2638462/apple-shares-slide-as-higher-memory-costs-fuel-margin-concerns"
+  },
+  {
+   "id": "largan-delay",
+   "title": "No iPhone 18 This Year, Apple Supplier Comments Seemingly Confirm",
+   "publisher": "MacRumors · 2026.06.15",
+   "url": "https://www.macrumors.com/2026/06/15/no-iphone-18-this-year-apple-supplier-confirms/"
+  },
+  {
+   "id": "mr-memory",
+   "title": "Apple Dodges Question on More Price Hikes as Memory Costs Climb",
+   "publisher": "MacRumors · 2026.11.02",
+   "url": "https://macrumors.com/2026/11/02/apple-memory-costs-increase-december/"
+  },
+  {
+   "id": "mr-price",
+   "title": "Apple Explains Why It Raised Prices on 14 Products",
+   "publisher": "MacRumors · 2026.07.31",
+   "url": "https://www.macrumors.com/2026/07/31/apple-on-why-it-raised-prices/"
+  },
+  {
+   "id": "dt-sensor",
+   "title": "iphone 18 delay samsung camera sensors",
+   "publisher": "Digital Trends · 2026.11.13",
+   "url": "https://digitaltrends.com/phones/iphone-18-delay-samsung-camera-sensors"
+  },
+  {
    "id": "sec",
    "title": "SEC EDGAR 공시·XBRL 재무 (자동 수집)",
    "publisher": "미국 증권거래위원회",
@@ -390,13 +426,79 @@
  ],
  "risks_title": "숫자로 본 점검 항목",
  "risks_lead": "공시 숫자에서 자동으로 계산한 사실이다. 좋고 나쁨을 판단하지 않는다.",
- "as_of": "2026-11-20",
+ "as_of": "2026-11-19",
+ "whatif": [
+  {
+   "k": "iphone-duo",
+   "t": "아이폰 듀오(첫 폴더블) 판매 확대",
+   "d": "up",
+   "sup": "up",
+   "cust": "",
+   "peer": "down",
+   "why": "애플은 10월 16일 1,999달러부터 아이폰 듀오 예약을 받았고, 9월 분기 아이폰 매출 575.8억 달러에는 듀오가 빠져 있다. 많이 팔리면 접는 화면·카메라 공급사 주문이 늘고 폴더블 경쟁사 몫은 줄 수 있다.",
+   "src": [
+    "ti-iphone18",
+    "reuters-margin"
+   ]
+  },
+  {
+   "k": "iphone18-spring",
+   "t": "아이폰18 기본형 2027년 봄 분리 출시",
+   "d": "mixed",
+   "sup": "mixed",
+   "cust": "",
+   "peer": "",
+   "why": "라간 회장은 미국 큰 고객이 새 모델 출시를 2027년 1분기로 미뤄 부품 구매가 늦어진다고 말했다. 이대로면 기본형 물량이 내년 초로 옮겨가 LG이노텍·디스플레이 공급사의 생산 일정도 같이 바뀐다.",
+   "src": [
+    "largan-delay",
+    "ti-iphone18"
+   ]
+  },
+  {
+   "k": "memory-margin",
+   "t": "메모리값 급등에 12월 분기 총이익률 45~46%",
+   "d": "down",
+   "sup": "mixed",
+   "cust": "",
+   "peer": "down",
+   "why": "애플은 총이익률이 9월 분기 47.9%에서 12월 분기 45~46%로 낮아지고 맥·아이패드 공급도 메모리 탓에 빠듯하다고 밝혔다. 이어지면 메모리 회사는 값이 오르지만 다른 부품 주문은 줄고, 경쟁 폰 회사도 원가가 오른다.",
+   "src": [
+    "mr-memory",
+    "reuters-margin"
+   ]
+  },
+  {
+   "k": "price-hike-3",
+   "t": "아이폰·맥·아이패드 추가 값 인상",
+   "d": "mixed",
+   "sup": "down",
+   "cust": "",
+   "peer": "up",
+   "why": "애플은 6월과 9월에 아이패드·맥·아이폰 값을 올렸고, 최근 실적 발표에서 추가 인상 질문에 바로 답하지 않았다. 더 올리면 대당 이익은 지키지만 판매 대수가 줄어 부품 주문이 줄고, 경쟁 폰 회사에는 기회가 된다.",
+   "src": [
+    "mr-memory",
+    "mr-price"
+   ]
+  },
+  {
+   "k": "samsung-sensor",
+   "t": "삼성 오스틴 공장 아이폰 이미지센서 채택",
+   "d": "up",
+   "sup": "mixed",
+   "cust": "",
+   "peer": "",
+   "why": "삼성이 올해 미국 오스틴에서 아이폰용 카메라 센서 시제품을 만들고 가을 양산을 앞뒀다는 보도가 나왔다(애플 미확인). 채택되면 애플은 소니 한 곳 의존을 줄이고, 삼성전자 주문은 늘지만 소니 몫은 줄 수 있다.",
+   "src": [
+    "dt-sensor"
+   ]
+  }
+ ],
  "generated": {
   "auto": true,
-  "manual": false,
+  "manual": true,
   "reviewed": false,
-  "ai_assisted": false,
-  "built_at": "2026-11-20T09:01:28+09:00"
+  "ai_assisted": true,
+  "built_at": "2026-11-20T19:38:50+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {

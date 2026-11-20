@@ -150,6 +150,30 @@
  },
  "sources": [
   {
+   "id": "ff-azure-guide",
+   "title": "Microsoft Earnings Oct 28: 45% Azure Guide, $50B Capex Test",
+   "publisher": "FinanceFeeds · 2026.10.25",
+   "url": "https://financefeeds.com/microsoft-stock-before-wednesdays-results-the-45-azure-guide-and-50-billion-capex-quarter/"
+  },
+  {
+   "id": "vavc-capex",
+   "title": "How Much Is Microsoft Spending on AI? $190B in 2026",
+   "publisher": "ValueAdd VC · 2026.11.05 갱신",
+   "url": "https://valueaddvc.com/blog/microsoft-190b-ai-capex-in-2026-azures-37b-run-rate-and-the-250b-openai-deal"
+  },
+  {
+   "id": "toms-capex",
+   "title": "Skyrocketing component prices push Big Tech capex to record $725 billion — Microsoft alone attributes $25 billion of AI budget to increased memory and chip costs",
+   "publisher": "Tom's Hardware · 2026.05.01",
+   "url": "https://www.tomshardware.com/tech-industry/big-tech/microsoft-attributed-25-billion-of-its-record-ai-budget-to-memory-chip-costs"
+  },
+  {
+   "id": "wf-maia",
+   "title": "Microsoft AI Infra Push: Maia 200 and 1 GW Data Centers",
+   "publisher": "WindowsForum · 2026.01.29",
+   "url": "https://windowsforum.com/news/microsoft-ai-infra-push-maia-200-and-1-gw-data-centers.399449/"
+  },
+  {
    "id": "sec",
    "title": "SEC EDGAR 공시·XBRL 재무 (자동 수집)",
    "publisher": "미국 증권거래위원회",
@@ -425,13 +449,65 @@
  ],
  "risks_title": "숫자로 본 점검 항목",
  "risks_lead": "공시 숫자에서 자동으로 계산한 사실이다. 좋고 나쁨을 판단하지 않는다.",
- "as_of": "2026-11-20",
+ "as_of": "2026-11-19",
+ "whatif": [
+  {
+   "k": "openai-gpt6-gcloud",
+   "t": "오픈AI GPT-6, 구글 클라우드로 공급 확대",
+   "d": "down",
+   "sup": "down",
+   "cust": "",
+   "peer": "up",
+   "why": "4월 계약 개정으로 독점이 끝났고, 10월 21일 오픈AI가 구글 클라우드에서 GPT-6 계열을 비공개 미리보기로 내놨다. 오픈AI 일이 다른 클라우드로 옮겨 가면 애저 서버·칩 주문이 줄고 경쟁 클라우드 몫이 는다.",
+   "src": [
+    "ff-azure-guide",
+    "toms-capex"
+   ]
+  },
+  {
+   "k": "openai-250b-azure",
+   "t": "오픈AI 애저 2500억달러 추가 구매 이행",
+   "d": "up",
+   "sup": "up",
+   "cust": "",
+   "peer": "",
+   "why": "오픈AI는 2025년 10월 28일 MS와 맺은 계약에서 애저 서비스를 2500억달러어치 더 사기로 했다. 이 물량이 실제 사용으로 이어지면 애저 매출이 늘고 GPU 임대·네트워크·칩 공급사 주문도 는다.",
+   "src": [
+    "vavc-capex"
+   ]
+  },
+  {
+   "k": "maia200-rollout",
+   "t": "자체 AI 칩 마이아 200 배치 확대",
+   "d": "up",
+   "sup": "mixed",
+   "cust": "",
+   "peer": "",
+   "why": "마이아 200은 TSMC 3나노로 만든 MS 자체 AI 칩으로 미국 중부 데이터센터에 배치되고 있다. 배치가 늘면 칩 설계·생산 협력사 주문은 늘고, 사서 쓰던 GPU 몫은 줄 수 있다.",
+   "src": [
+    "toms-capex",
+    "wf-maia"
+   ]
+  },
+  {
+   "k": "azure-3p-delay",
+   "t": "애저 외부 임대 용량(3P) 공급 지연",
+   "d": "down",
+   "sup": "down",
+   "cust": "down",
+   "peer": "",
+   "why": "MS는 10월 28일 외부 용량 공급 지연을 이유로 2026년 설비투자 전망을 약 1750억달러에서 약 1700억달러로 낮췄다. 지연이 길어지면 GPU 임대 회사 매출이 밀리고 애저 고객도 용량을 덜 받는다.",
+   "src": [
+    "vavc-capex"
+   ]
+  }
+ ],
  "generated": {
   "auto": true,
-  "manual": false,
+  "manual": true,
   "reviewed": false,
-  "ai_assisted": false,
-  "built_at": "2026-11-20T09:01:27+09:00"
+  "ai_assisted": true,
+  "built_at": "2026-11-20T19:38:50+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {

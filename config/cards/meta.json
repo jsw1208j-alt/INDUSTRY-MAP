@@ -1,0 +1,85 @@
+{
+ "_설명": "메타 카드에서 사람이 쓴 부분. 만약에를 먼저 채움 (2026-11-19). 사전·세 갈래 미래는 예약 작업이 채운다.",
+ "as_of": "2026-11-19",
+ "ai_assisted": true,
+ "reviewed": false,
+ "whatif": [
+  {
+   "k": "entergy-lpsc-hyperion",
+   "t": "하이페리온 가스발전 7기 루이지애나 승인",
+   "d": "up",
+   "sup": "up",
+   "cust": "",
+   "peer": "",
+   "why": "엔터지 루이지애나가 하이페리온용 가스복합발전 7기(5,200MW 넘음) 계획을 냈고, 주 공공서비스위원회 결정이 12월 16일로 잡혀 있다. 승인되면 하이페리온 가동 길이 열려 서버·스위치 공급사 주문이 이어진다.",
+   "src": [
+    "savrn-meta",
+    "clubdeal-hyperion"
+   ]
+  },
+  {
+   "k": "vistra-ceg-nuclear",
+   "t": "비스트라·콘스텔레이션 원전 전력 공급 시작",
+   "d": "up",
+   "sup": "up",
+   "cust": "",
+   "peer": "",
+   "why": "비스트라와 맺은 20년 2,609MW 원전 전력 계약은 2026년 말부터, 콘스텔레이션 클린턴 원전 1,121MW는 2027년 6월부터 공급이 시작된다. 제때 들어오면 데이터센터 전력이 서고 두 발전사 판매가 는다.",
+   "src": [
+    "savrn-meta"
+   ]
+  },
+  {
+   "k": "youth-trials",
+   "t": "미국 청소년 피해 재판·52개 주 합의금",
+   "d": "down",
+   "sup": "",
+   "cust": "",
+   "peer": "mixed",
+   "why": "8월 52개 주 검찰총장과 최대 약 185.9억 달러 지급에 합의했고, 몇 달 안에 미국에서 청소년 관련 재판이 잇따라 열린다. 재판에서 지면 비용과 규제 부담이 커지고, 다른 SNS엔 소송 번짐과 반사이익이 함께 걸린다.",
+   "src": [
+    "meta-3q26",
+    "inv-3q26call"
+   ]
+  },
+  {
+   "k": "class-c-stock",
+   "t": "무의결권 C클래스 주식 신설 (2027.1.19)",
+   "d": "up",
+   "sup": "up",
+   "cust": "",
+   "peer": "",
+   "why": "이사회가 자금 조달·직원 보상·인수에 쓸 무의결권 C클래스 상장 주식을 승인했고 2027년 1월 19일 효력이 난다. 조달 수단이 넓어지면 AI 데이터센터 투자 여력이 커져 서버·스위치·전력 공급사 주문으로 이어진다.",
+   "src": [
+    "meta-3q26",
+    "inv-3q26call"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "meta-3q26",
+   "title": "Meta Reports Third Quarter 2026 Results",
+   "publisher": "Meta IR · 2026.10.21",
+   "url": "https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/default.aspx"
+  },
+  {
+   "id": "inv-3q26call",
+   "title": "Earnings call transcript: Meta beats Q3 2026 estimates as AI push lifts shares",
+   "publisher": "Investing.com · 2026.10",
+   "url": "https://www.investing.com/news/transcripts/earnings-call-transcript-meta-beats-q3-2026-estimates-as-ai-push-lifts-shares-93CH-4964260"
+  },
+  {
+   "id": "savrn-meta",
+   "title": "Meta Platforms Data Center Capex and Sites",
+   "publisher": "Savrn Data Center Capital Atlas · 2026.11.20 열람",
+   "url": "https://savrn.com/data-center-capital-atlas/company/meta"
+  },
+  {
+   "id": "clubdeal-hyperion",
+   "title": "AI Infrastructure Club Deal: Meta & Blue Owl Unlock $27B for \"Hyperion\" AI Super-Cluster",
+   "publisher": "ClubDeal · 2026.01.04",
+   "url": "https://clubdeal.com/2026/01/ai-infrastructure-club-deal-meta-blue-owl-unlock-27b-for-hyperion-ai-super-cluster/"
+  }
+ ]
+}

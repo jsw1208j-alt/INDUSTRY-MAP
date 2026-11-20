@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-20T16:12:29+09:00",
+ "updated": "2026-11-20T19:38:50+09:00",
  "cards": {
   "aa": {
    "name": "알코아",
@@ -28,10 +28,10 @@
    "code": "AAPL",
    "market": "미국 상장",
    "country": "US",
-   "as_of": "2026-11-20",
+   "as_of": "2026-11-19",
    "auto": true,
    "reviewed": false,
-   "manual": false,
+   "manual": true,
    "warnings": []
   },
   "abb": {
@@ -347,11 +347,13 @@
    "code": "AMD",
    "market": "미국 상장",
    "country": "US",
-   "as_of": "2026-11-20",
+   "as_of": "2026-11-19",
    "auto": true,
    "reviewed": false,
-   "manual": false,
-   "warnings": []
+   "manual": true,
+   "warnings": [
+    "문맥 확인: '전망' (.whatif[3].why)"
+   ]
   },
   "amec": {
    "name": "AMEC(중미반도체)",
@@ -424,10 +426,10 @@
    "code": "AMZN",
    "market": "미국 상장",
    "country": "US",
-   "as_of": "2026-11-20",
+   "as_of": "2026-11-19",
    "auto": true,
    "reviewed": false,
-   "manual": false,
+   "manual": true,
    "warnings": []
   },
   "anduril": {
@@ -1858,11 +1860,13 @@
    "code": "CRWV",
    "market": "미국 상장",
    "country": "US",
-   "as_of": "2026-11-20",
+   "as_of": "2026-11-19",
    "auto": true,
    "reviewed": false,
-   "manual": false,
-   "warnings": []
+   "manual": true,
+   "warnings": [
+    "문맥 확인: '전망' (.sources[3].title)"
+   ]
   },
   "csbearing": {
    "name": "씨에스베어링",
@@ -3743,10 +3747,10 @@
    "code": "GOOGL",
    "market": "미국 상장",
    "country": "US",
-   "as_of": "2026-11-20",
+   "as_of": "2026-11-19",
    "auto": true,
    "reviewed": false,
-   "manual": false,
+   "manual": true,
    "warnings": []
   },
   "gotion": {
@@ -7238,10 +7242,10 @@
    "code": "META",
    "market": "미국 상장",
    "country": "US",
-   "as_of": "2026-11-20",
+   "as_of": "2026-11-19",
    "auto": true,
    "reviewed": false,
-   "manual": false,
+   "manual": true,
    "warnings": []
   },
   "mhi": {
@@ -7469,11 +7473,13 @@
    "code": "MSFT",
    "market": "미국 상장",
    "country": "US",
-   "as_of": "2026-11-20",
+   "as_of": "2026-11-19",
    "auto": true,
    "reviewed": false,
-   "manual": false,
-   "warnings": []
+   "manual": true,
+   "warnings": [
+    "문맥 확인: '전망' (.whatif[3].why)"
+   ]
   },
   "mt": {
    "name": "아르셀로미탈",
@@ -7502,10 +7508,10 @@
    "code": "MU",
    "market": "미국 상장",
    "country": "US",
-   "as_of": "2026-11-20",
+   "as_of": "2026-11-19",
    "auto": true,
    "reviewed": false,
-   "manual": false,
+   "manual": true,
    "warnings": []
   },
   "mufg": {
@@ -8032,12 +8038,15 @@
    "code": "NVDA",
    "market": "미국 상장",
    "country": "US",
-   "as_of": "2026-11-20",
+   "as_of": "2026-11-19",
    "auto": true,
    "reviewed": false,
-   "manual": false,
+   "manual": true,
    "warnings": [
-    "문맥 확인: '전망' (.chain.groups[1].rows[0].note)"
+    "문맥 확인: '전망' (.chain.groups[1].rows[0].note)",
+    "문맥 확인: '전망' (.sources[5].title)",
+    "문맥 확인: '전망' (.whatif[2].why)",
+    "문맥 확인: '전망' (.whatif[3].why)"
    ]
   },
   "nvo": {
@@ -11148,10 +11157,10 @@
    "code": "TSLA",
    "market": "미국 상장",
    "country": "US",
-   "as_of": "2026-11-20",
+   "as_of": "2026-11-19",
    "auto": true,
    "reviewed": false,
-   "manual": false,
+   "manual": true,
    "warnings": []
   },
   "tsmc": {

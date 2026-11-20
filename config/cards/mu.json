@@ -1,0 +1,96 @@
+{
+ "_설명": "마이크론 카드에서 사람이 쓴 부분. 만약에를 먼저 채움 (2026-11-19). 사전·세 갈래 미래는 예약 작업이 채운다.",
+ "as_of": "2026-11-19",
+ "ai_assisted": true,
+ "reviewed": false,
+ "whatif": [
+  {
+   "k": "taiwan-fab11e",
+   "t": "대만 타오위안 팹 11E 공사 중단 장기화",
+   "d": "down",
+   "sup": "down",
+   "cust": "",
+   "peer": "up",
+   "why": "HBM·서버 D램용 대만 타오위안 신공장 '팹 11E'(최대 45억달러) 공사가 성과급 갈등으로 멈췄다. 길어지면 장비 주문이 밀리고, 물량이 급한 고객이 SK하이닉스·삼성전자와 장기계약을 늘린다.",
+   "src": [
+    "etnews-fab11e"
+   ]
+  },
+  {
+   "k": "nvhbm4e",
+   "t": "엔비디아 맞춤형 HBM4E(NVHBM) 공급",
+   "d": "up",
+   "sup": "up",
+   "cust": "",
+   "peer": "down",
+   "why": "엔비디아 베라 루빈용 HBM4 12단을 양산 출하 중이고, 업계 첫 맞춤형 HBM4E인 NVHBM을 엔비디아와 함께 개발한다. 공급이 커지면 TC 본더·검사 장비 주문이 늘고, 같은 물량을 다투는 SK하이닉스·삼성전자 몫은 준다.",
+   "src": [
+    "mu-q4fy26",
+    "sed-hbm4"
+   ]
+  },
+  {
+   "k": "sg-hbm-pkg",
+   "t": "싱가포르 HBM 패키징 공장 2027년 초 가동",
+   "d": "up",
+   "sup": "up",
+   "cust": "up",
+   "peer": "",
+   "why": "싱가포르 HBM 패키징 공장은 2027년 초 첫 출하가 목표이고, 2027년 HBM4E 양산도 앞두고 있다. 제때 돌면 후공정 장비 주문이 늘고, HBM이 모자란 고객은 물량을 더 받는다.",
+   "src": [
+    "mu-q4fy26",
+    "mu-10k26"
+   ]
+  },
+  {
+   "k": "idaho-id1-delay",
+   "t": "아이다호 ID1 팹 웨이퍼 출하 지연",
+   "d": "down",
+   "sup": "down",
+   "cust": "down",
+   "peer": "up",
+   "why": "아이다호 ID1 팹은 2027년 중반 웨이퍼 출하, ID2는 2028년 말이 목표다. 늦어지면 장비 주문이 밀리고, D램이 모자란 고객은 물량을 덜 받으며, SK하이닉스·삼성전자가 빈자리를 채운다.",
+   "src": [
+    "mu-q4fy26"
+   ]
+  },
+  {
+   "k": "hbm-2027-price",
+   "t": "2027년 HBM 물량 값 인상 계약 이행",
+   "d": "up",
+   "sup": "",
+   "cust": "down",
+   "peer": "up",
+   "why": "2027년 HBM 물량 대부분을 작년보다 크게 오른 값에 계약했고, 장기 공급계약 26건을 맺었다. 계약대로 되면 이익이 늘고, 엔비디아·AMD는 HBM 비용 부담이 커지며, SK하이닉스·삼성전자 값도 함께 오른다.",
+   "src": [
+    "mu-q4fy26"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "etnews-fab11e",
+   "title": "“韓처럼 성과급 달라” 대만 공장 건설 멈춘 마이크론…삼전닉스, 반사이익 거둘까",
+   "publisher": "전자신문 · 2026.11.06",
+   "url": "https://www.etnews.com/20261106000307"
+  },
+  {
+   "id": "mu-q4fy26",
+   "title": "Micron Technology Fiscal Q4 2026 Earnings Call Prepared Remarks",
+   "publisher": "Micron IR · 2026.10",
+   "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2026/q4/Q4-FY26-Prepared-Remarks.pdf"
+  },
+  {
+   "id": "sed-hbm4",
+   "title": "Micron Dismisses Nvidia Exclusion Rumors, Begins HBM4 Mass Shipments",
+   "publisher": "Seoul Economic Daily · 2026.03.19",
+   "url": "https://en.sedaily.com/finance/2026/03/19/micron-dismisses-nvidia-exclusion-rumors-begins-hbm4-mass"
+  },
+  {
+   "id": "mu-10k26",
+   "title": "Micron Technology Form 10-K (FY2026)",
+   "publisher": "SEC · 2026.10",
+   "url": "https://www.sec.gov/Archives/edgar/data/0000723125/000072312526000023/mu-20260903.htm"
+  }
+ ]
+}

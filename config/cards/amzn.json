@@ -1,0 +1,95 @@
+{
+ "_설명": "아마존 카드에서 사람이 쓴 부분. 만약에를 먼저 채움 (2026-11-19). 사전·세 갈래 미래는 예약 작업이 채운다.",
+ "as_of": "2026-11-19",
+ "ai_assisted": true,
+ "reviewed": false,
+ "whatif": [
+  {
+   "k": "openai-trainium2gw",
+   "t": "오픈AI 트레이니엄 2GW 사용 약정",
+   "d": "up",
+   "sup": "up",
+   "cust": "",
+   "peer": "",
+   "why": "아마존은 오픈AI에 500억달러(선지급 150억달러)를 투자하고, 오픈AI는 트레이니엄3·4 컴퓨팅 약 2GW를 쓰기로 했다. 실제로 깔리면 AWS 칩 수요가 늘어 마벨·알칩 같은 칩 설계 협력사 주문도 는다.",
+   "src": [
+    "toms-openai50b"
+   ]
+  },
+  {
+   "k": "openai-aws-cut",
+   "t": "오픈AI 자금 부족에 AWS 약정 축소",
+   "d": "down",
+   "sup": "down",
+   "cust": "",
+   "peer": "",
+   "why": "오픈AI는 기존 380억달러 AWS 계약에 8년간 1000억달러를 더했지만, 최근 모은 투자금이 처음 목표 300억달러에 못 미쳤다. 약정이 줄면 AWS 매출 계획이 흔들리고 서버·네트워크 공급사 주문도 준다.",
+   "src": [
+    "toms-openai50b",
+    "alpha-openai-fund"
+   ]
+  },
+  {
+   "k": "anthropic-269b",
+   "t": "앤트로픽 최소 2694억달러 컴퓨팅 약정",
+   "d": "up",
+   "sup": "up",
+   "cust": "",
+   "peer": "up",
+   "why": "앤트로픽은 아마존·구글·마이크로소프트와 사용량에 관계없이 최소 2694억달러를 내는 컴퓨팅 계약을 맺었다. 약정대로 쓰이면 AWS 트레이니엄 수요가 이어져 공급사 주문이 늘고, 같은 계약을 맺은 MS 등도 함께 좋아진다.",
+   "src": [
+    "sisa-anthropic-s1"
+   ]
+  },
+  {
+   "k": "trainium-external",
+   "t": "트레이니엄 칩 AWS 밖 외부 판매",
+   "d": "up",
+   "sup": "up",
+   "cust": "",
+   "peer": "",
+   "why": "아마존은 아직 트레이니엄을 AWS 밖에 팔지 않지만, 재시 CEO는 논의 중이며 앞으로 그럴 가능성이 실제로 있다고 말했다. 외부 판매가 시작되면 칩 매출이 새로 생기고 알칩·마벨 등 설계 협력사 물량도 는다.",
+   "src": [
+    "fierce-capex220"
+   ]
+  },
+  {
+   "k": "capex-220b",
+   "t": "2026년 설비투자 2200억달러·전력 2배",
+   "d": "mixed",
+   "sup": "up",
+   "cust": "",
+   "peer": "",
+   "why": "아마존은 메모리값 상승으로 올해 현금 설비투자 예상을 약 2200억달러로 200억달러 올렸고, 전력 용량을 2027년 말까지 2025년의 2배로 늘린다. 현금 부담은 크지만 탈렌 전력·어크톤 스위치·AAOI 광부품 주문은 는다.",
+   "src": [
+    "fierce-capex220"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "toms-openai50b",
+   "title": "Amazon invests $50 billion in OpenAI",
+   "publisher": "Tom's Hardware · 2026.02.27",
+   "url": "https://www.tomshardware.com/tech-industry/amazon-invests-50-billion-in-openai"
+  },
+  {
+   "id": "fierce-capex220",
+   "title": "Amazon's AI infrastructure bill just got $20B bigger",
+   "publisher": "Fierce Network · 2026 2분기 실적 발표 직후",
+   "url": "https://www.fierce-network.com/cloud/memory-drives-amazon-capex-another-20b-2026"
+  },
+  {
+   "id": "sisa-anthropic-s1",
+   "title": "앤트로픽 증권신고서 보도 (상반기 매출·클라우드 3사 컴퓨팅 약정)",
+   "publisher": "시사저널e · 2026.10.27",
+   "url": "https://www.sisajournal-e.com/news/articleView.html?idxno=424587"
+  },
+  {
+   "id": "alpha-openai-fund",
+   "title": "오픈AI, 몸값 낮춰 투자 유치…목표 300억달러 미달 보도",
+   "publisher": "알파경제 · 2026.11.09",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE02TXRmTXVZdHJiWm1iUlFndVdLRXlzM0U2MEswY0lNQUZjdFM5MERqUG9nd1d5SmpKbDV2eGJRSzF6dF83SXBIZWwyazZXS1BHRFpwME1jV3plVENSMEQ3RUQ5MHIyWWx3YVBFcmln?oc=5"
+  }
+ ]
+}

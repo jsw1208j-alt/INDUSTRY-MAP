@@ -1,0 +1,90 @@
+{
+ "_설명": "테슬라 카드에서 사람이 쓴 부분. 만약에를 먼저 채움 (2026-11-19). 사전·세 갈래 미래는 예약 작업이 채운다.",
+ "as_of": "2026-11-19",
+ "ai_assisted": true,
+ "reviewed": false,
+ "whatif": [
+  {
+   "k": "samsung-ai5-taylor",
+   "t": "삼성 텍사스 공장 AI5·AI6 칩 양산",
+   "d": "up",
+   "sup": "up",
+   "cust": "",
+   "peer": "",
+   "why": "AI5는 삼성 텍사스 공장에서 시험 생산 중이고 2027년 양산이 목표이며, AI6는 삼성 2나노로 텍사스에서 만든다. 양산이 제때 되면 FSD·옵티머스용 칩이 확보되고 삼성전자 파운드리 주문도 는다.",
+   "src": [
+    "kh-ai5-samsung",
+    "nta-optimus-prod"
+   ]
+  },
+  {
+   "k": "lansing-lfp-megapack",
+   "t": "LG엔솔 랜싱 LFP 셀로 메가팩3 생산",
+   "d": "up",
+   "sup": "up",
+   "cust": "",
+   "peer": "",
+   "why": "LG에너지솔루션이 미시간 랜싱에서 2027년부터 테슬라 ESS용 LFP 각형 셀을 만들어 휴스턴 메가팩3에 넣는다. 가동되면 미국산 셀로 ESS 생산을 늘릴 수 있고 LG엔솔 주문도 는다.",
+   "src": [
+    "mtn-lges-lansing"
+   ]
+  },
+  {
+   "k": "cybercab-dallas",
+   "t": "사이버캡 로보택시 오스틴 이어 댈러스 확대",
+   "d": "up",
+   "sup": "up",
+   "cust": "",
+   "peer": "",
+   "why": "기가 텍사스에서 운전대·페달 없는 2인승 사이버캡을 만들기 시작했고, 오스틴에 이어 댈러스에서도 달린다는 보도가 나왔다. 운행 도시가 늘면 차량 생산이 늘어 카메라 모듈 등 공급사 주문도 는다.",
+   "src": [
+    "st-cybercab-prod",
+    "dt-cybercab-dallas"
+   ]
+  },
+  {
+   "k": "optimus-delay",
+   "t": "옵티머스 외부 인도 2027년 말 이후로 지연",
+   "d": "down",
+   "sup": "down",
+   "cust": "",
+   "peer": "",
+   "why": "프리몬트 라인에서 옵티머스 초기 생산을 시작했지만 AI·신뢰성·내구성 과제가 남아 외부 고객 인도는 2027년 말께로 잡혀 있다. 더 밀리면 로봇 매출이 늦어지고 부품 공급사 주문도 늦춰진다.",
+   "src": [
+    "nta-optimus-prod"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "kh-ai5-samsung",
+   "title": "Tesla AI5 milestone boosts Samsung's foundry hopes",
+   "publisher": "코리아헤럴드 · 2026.04.16",
+   "url": "https://www.koreaherald.com/article/10718955"
+  },
+  {
+   "id": "nta-optimus-prod",
+   "title": "Tesla Officially Begins Optimus Robot Production; Demo Coming Soon",
+   "publisher": "Not a Tesla App · 2026.10.22",
+   "url": "https://www.notateslaapp.com/news/4866/tesla-optimus-delivery-late-2027-hands-ai-problems"
+  },
+  {
+   "id": "mtn-lges-lansing",
+   "title": "美 정부 \"LG엔솔, 내년부터 미시간 랜싱서 테슬라 ESS용 배터리 생산\"",
+   "publisher": "MTN 머니투데이방송 · 2026.03.17",
+   "url": "https://news.mtn.co.kr/news-detail/2026031714535696735"
+  },
+  {
+   "id": "st-cybercab-prod",
+   "title": "Tesla Starts Cybercab Production Ahead Of Launch In 2026",
+   "publisher": "Stocktwits · 2026.03.05",
+   "url": "https://stocktwits.com/news-articles/markets/equity/tesla-starts-cybercab-production-ahead-of-launch-in-2026/cL7IhipREyZ"
+  },
+  {
+   "id": "dt-cybercab-dallas",
+   "title": "테슬라 로보택시 사이버캡, 美 오스틴 이어 댈러스 달린다",
+   "publisher": "디지털투데이 · 2026.11.20",
+   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9iLXJsZ05KdWVMM1J1N2dKclZVQi1hTmNyM0VVR2hsQUt0cFlhLVktdHhxY0FIRGpmX25GZUV2TnhUTlZITDNlVFNoTEJRYnlLUnlLWmpsZUFLZkM4VGF4emxBcHF0LTZXSVBZbGgzTGNCM2s?oc=5"
+  }
+ ]
+}

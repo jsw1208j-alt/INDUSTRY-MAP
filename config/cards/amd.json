@@ -1,0 +1,71 @@
+{
+  "_설명": "AMD 카드에서 사람이 쓴 부분. 만약에를 먼저 채움 (2026-11-19). 사전·세 갈래 미래는 예약 작업이 채운다.",
+  "as_of": "2026-11-19",
+  "ai_assisted": true,
+  "reviewed": false,
+  "whatif": [
+    {
+      "k": "openai-1gw",
+      "t": "오픈AI MI450 첫 1GW 배치 시작",
+      "d": "up",
+      "sup": "up",
+      "cust": "",
+      "peer": "",
+      "why": "오픈AI는 AMD GPU 총 6GW를 쓰기로 했고, 첫 1GW의 MI450은 2026년 하반기에 시작하기로 돼 있다. 배치가 본격화하면 데이터센터 매출이 늘고 HBM4·TSMC 위탁생산 주문도 함께 는다.",
+      "src": [
+        "ti-aai",
+        "shat-oracle"
+      ]
+    },
+    {
+      "k": "anthropic-2gw",
+      "t": "앤트로픽 MI450 최대 2GW 공급",
+      "d": "up",
+      "sup": "up",
+      "cust": "",
+      "peer": "",
+      "why": "앤트로픽은 헬리오스 랙에 들어가는 MI450을 최대 2GW 쓰기로 했고, 첫 1GW는 2027년 상반기에 시작한다. 오픈AI에 이어 큰 고객이 붙어 2027년 물량이 커지고 HBM4·기판 공급사 주문도 는다.",
+      "src": [
+        "ti-aai"
+      ]
+    },
+    {
+      "k": "oracle-50k",
+      "t": "오라클 MI450 5만 개 슈퍼클러스터",
+      "d": "up",
+      "sup": "up",
+      "cust": "",
+      "peer": "",
+      "why": "오라클 클라우드는 MI450 계열 GPU 5만 개로 된 AI 슈퍼클러스터를 2026년 3분기부터 열고 2027년 이후 넓히기로 했다. 확대되면 GPU·랙 판매가 늘고 HBM4·TSMC 주문도 는다.",
+      "src": [
+        "shat-oracle"
+      ]
+    },
+    {
+      "k": "helios-q4-slip",
+      "t": "헬리오스 랙 4분기 증산 차질",
+      "d": "down",
+      "sup": "down",
+      "cust": "down",
+      "peer": "",
+      "why": "AMD는 3분기에 MI455X 대량 출하를 시작했고 4분기에 헬리오스 배치가 크게 늘 것으로 보며 매출 전망을 약 170억달러로 냈다. 증산이 늦어지면 이 전망이 흔들리고 고객 데이터센터 일정과 HBM4 주문도 밀린다.",
+      "src": [
+        "ti-aai"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "ti-aai",
+      "title": "AMD Advancing AI 2026: Helios Rack in Production Ramp",
+      "publisher": "Tech Insider · 2026.11.15",
+      "url": "https://tech-insider.org/amd-advancing-ai-2026/"
+    },
+    {
+      "id": "shat-oracle",
+      "title": "AMD MI450 GPUs: Helios Ships 50,000 to Oracle [2026]",
+      "publisher": "Shattered · 2026.10.20",
+      "url": "https://shattered.io/amd-helios-mi450-oracle-50000-gpus-2026/"
+    }
+  ]
+}

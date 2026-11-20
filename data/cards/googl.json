@@ -163,6 +163,24 @@
  },
  "sources": [
   {
+   "id": "gdch-q3",
+   "title": "Alphabet Q3 2026 Earnings: Google Cloud, TPUs and AI Capex",
+   "publisher": "Global Data Center Hub · 2026.11.12",
+   "url": "https://www.globaldatacenterhub.com/p/alphabet-q3-2026-earnings-google-cloud-ai-capex"
+  },
+  {
+   "id": "sec-8k-raise",
+   "title": "Alphabet Announces Proposed $80 Billion Equity Capital Raise to Expand AI Infrastructure and Compute (8-K Ex.99.1)",
+   "publisher": "미국 SEC · 2026.06.01",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001652044/000119312526257724/d83560dex991.htm"
+  },
+  {
+   "id": "newzino-search",
+   "title": "Google Search Monopoly Remedies 2026: DOJ Appeals Ruling",
+   "publisher": "Newzino · 2026",
+   "url": "https://newzino.com/story/google-search-monopoly-remedies-2026"
+  },
+  {
    "id": "sec",
    "title": "SEC EDGAR 공시·XBRL 재무 (자동 수집)",
    "publisher": "미국 증권거래위원회",
@@ -404,13 +422,65 @@
  ],
  "risks_title": "숫자로 본 점검 항목",
  "risks_lead": "공시 숫자에서 자동으로 계산한 사실이다. 좋고 나쁨을 판단하지 않는다.",
- "as_of": "2026-11-20",
+ "as_of": "2026-11-19",
+ "whatif": [
+  {
+   "k": "tpu-external-2027",
+   "t": "TPU 시스템 외부 판매 2027년 본격화",
+   "d": "up",
+   "sup": "up",
+   "cust": "up",
+   "peer": "",
+   "why": "앤트로픽·애플 등 약 100곳이 TPU를 쓰고, TPU 재고는 9월 말 133억 달러로 늘었으며 2027년 하드웨어 매출이 크게 늘 것이라 했다. 본격화되면 브로드컴·기판·광모듈 주문이 늘고 고객사는 연산을 더 받는다.",
+   "src": [
+    "gdch-q3"
+   ]
+  },
+  {
+   "k": "capex-2027-raise",
+   "t": "800억 달러 증자·2027년 설비투자 대폭 확대",
+   "d": "up",
+   "sup": "up",
+   "cust": "",
+   "peer": "",
+   "why": "6월 AI 인프라용 800억 달러 주식 발행 계획을 냈고, 2026년 설비투자 1950억~2050억 달러에 이어 2027년은 크게 늘린다고 했다. 실행되면 데이터센터를 넓히며 TPU·서버 부품 공급사 주문이 는다.",
+   "src": [
+    "sec-8k-raise",
+    "gdch-q3"
+   ]
+  },
+  {
+   "k": "search-appeal",
+   "t": "검색 반독점 항소심, 크롬 매각 요구",
+   "d": "down",
+   "sup": "",
+   "cust": "",
+   "peer": "up",
+   "why": "법무부와 35개 주가 크롬 매각과 기본 검색 대가 지급 전면 금지를 요구하며 항소했고, 2027년 1월 D.C. 항소법원 변론이 잡혔다. 받아들여지면 검색 기본값을 잃어 경쟁 검색·포털 업체에 자리가 생긴다.",
+   "src": [
+    "newzino-search"
+   ]
+  },
+  {
+   "k": "compute-shortage",
+   "t": "수요 초과로 외부 컴퓨팅 임차",
+   "d": "mixed",
+   "sup": "",
+   "cust": "down",
+   "peer": "",
+   "why": "수요가 가용 공급을 넘어 3분기 말부터 외부 컴퓨팅을 빌려 쓰기 시작했고 4분기 이익률에 영향이 있다고 했다. 부족이 이어지면 클라우드 매출은 늘어도 이익률이 눌리고 고객사는 연산을 제때 받기 어렵다.",
+   "src": [
+    "gdch-q3",
+    "sec-8k-raise"
+   ]
+  }
+ ],
  "generated": {
   "auto": true,
-  "manual": false,
+  "manual": true,
   "reviewed": false,
-  "ai_assisted": false,
-  "built_at": "2026-11-20T09:01:27+09:00"
+  "ai_assisted": true,
+  "built_at": "2026-11-20T19:38:50+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {

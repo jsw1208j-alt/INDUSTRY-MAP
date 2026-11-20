@@ -1,0 +1,98 @@
+{
+  "_설명": "엔비디아 카드에서 사람이 쓴 부분. 만약에를 먼저 채움 (2026-11-19). 사전·세 갈래 미래는 예약 작업이 채운다.",
+  "as_of": "2026-11-19",
+  "ai_assisted": true,
+  "reviewed": false,
+  "whatif": [
+    {
+      "k": "rubin-hbm4-lta",
+      "t": "베라 루빈 출하 확대·HBM4 공급 약정 521조원",
+      "d": "up",
+      "sup": "up",
+      "cust": "up",
+      "peer": "",
+      "why": "3분기에 베라 루빈 NVL72 출하를 시작했고, 공급 약정이 521조원으로 커졌다는 보도가 나왔다. 출하가 늘면 SK하이닉스·삼성전자 HBM4 주문이 늘고 서버 조립사가 받는 물량도 는다.",
+      "src": [
+        "nv-q3fy27",
+        "news1-521"
+      ]
+    },
+    {
+      "k": "amkor-semco-scale",
+      "t": "앰코·삼성전기와 제조 능력 확대 계획",
+      "d": "up",
+      "sup": "up",
+      "cust": "up",
+      "peer": "",
+      "why": "3분기 실적 발표에서 앰코·삼성전기 등 협력사와 핵심 제조 능력을 늘리는 계획을 밝혔다. 실행되면 패키징·부품 주문이 커지고, 공급이 늘어 서버 회사가 물량을 더 받는다.",
+      "src": [
+        "nv-q3fy27"
+      ]
+    },
+    {
+      "k": "ndaa-china-chip",
+      "t": "국방수권법 중국 AI 칩 차단 조항 통과",
+      "d": "down",
+      "sup": "down",
+      "cust": "",
+      "peer": "",
+      "why": "의원들이 중국 AI 칩 차단 법안을 국방수권법에 넣으려 하나 최종안에서 빠질 수 있다는 보도도 있다. 회사는 4분기 전망에 중국 데이터센터 매출을 넣지 않았다. 통과되면 중국 길이 더 막혀 공급사 주문 여지도 준다.",
+      "src": [
+        "bbg-ndaa",
+        "nv-q3fy27"
+      ]
+    },
+    {
+      "k": "post-huang-invest",
+      "t": "젠슨 황 퇴진 뒤 AI 기업 투자 축소",
+      "d": "down",
+      "sup": "down",
+      "cust": "",
+      "peer": "",
+      "why": "젠슨 황이 11월 11일 사임해(12일 발표) 크레스 CFO가 임시 CEO를 맡았고, 투자 AI 기업들 자금이 67조원 줄 수 있다는 전망이 나왔다. 투자가 줄면 GPU 수요가 약해져 HBM 등 공급사 주문도 준다.",
+      "src": [
+        "nv-8k-ceo",
+        "nv-ceo",
+        "joongang-67"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "nv-8k-ceo",
+      "title": "NVIDIA Corp Form 8-K (CEO resignation, Nov 11, 2026)",
+      "publisher": "미국 SEC · 2026.11.12",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000082/nvda-20261111.htm"
+    },
+    {
+      "id": "nv-q3fy27",
+      "title": "NVIDIA Announces Financial Results for Third Quarter Fiscal 2027",
+      "publisher": "NVIDIA IR · 2026.11",
+      "url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/default.aspx"
+    },
+    {
+      "id": "news1-521",
+      "title": "엔비디아 공급약정 521조…삼성·SK하닉, HBM4 공급 '청신호'",
+      "publisher": "뉴스1 · 2026.11.18",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5GRGFxRGlNbFJjUDhHaEVJRmluNmRZVmZhaFowLW83NWhnUDUtVU1scGtKRC1aWlZXLUZLMUVwZzA0RmFoMTNPeF9BV1lxa3hCamFUMnhBQzIyX3ZDZ0NtWGVlbDE?oc=5"
+    },
+    {
+      "id": "bbg-ndaa",
+      "title": "OpenAI Joins Groundswell of Support for AI Chip Control Measures",
+      "publisher": "Bloomberg · 2026.11.12",
+      "url": "https://www.bloomberg.com/news/articles/2026-11-12/openai-joins-groundswell-of-support-for-ai-chip-control-measures"
+    },
+    {
+      "id": "nv-ceo",
+      "title": "NVIDIA Announces CEO Transition",
+      "publisher": "NVIDIA 보도자료 · 2026.11.12",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition"
+    },
+    {
+      "id": "joongang-67",
+      "title": "엔비디아보다 더 흔들린 ‘젠슨 황 사단’…AI업계 자금 67조 감소 전망",
+      "publisher": "중앙일보 · 2026.11.13",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5pX2RWckhrZnhSenI0Y0JVMkl1Zms4a2dyd2c5eHJoZGFXa2lpRFdONTVNNmJYVndTblh1NFlZNWhoVUltN1VtSmdXdkJfLUtSamNtV3V3?oc=5"
+    }
+  ]
+}

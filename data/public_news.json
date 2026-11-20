@@ -2,6 +2,84 @@
  "chains": {
   "money": [
    {
+    "id": "7a46099b4a65",
+    "first_seen": "2026-11-20T21:48:41Z",
+    "companies": [
+     "orcl"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 미국 SEC EDGAR",
+    "articles": [
+     {
+      "title": "오라클 · 8-K 주주총회 결과",
+      "link": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526470351/0001193125-26-470351-index.htm",
+      "source": "SEC EDGAR",
+      "site": "https://www.sec.gov",
+      "tier": 5,
+      "published": "2026-11-20T21:30:15Z"
+     }
+    ],
+    "title": "오라클 · 8-K 주주총회 결과",
+    "link": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526470351/0001193125-26-470351-index.htm",
+    "source": "SEC EDGAR",
+    "tier": 5,
+    "published": "2026-11-20T21:30:15Z",
+    "also": []
+   },
+   {
+    "id": "e5bbc12fbf21",
+    "first_seen": "2026-11-20T21:48:41Z",
+    "companies": [
+     "amd"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 미국 SEC EDGAR",
+    "articles": [
+     {
+      "title": "AMD · 8-K 정관 변경",
+      "link": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000218/0000002488-26-000218-index.htm",
+      "source": "SEC EDGAR",
+      "site": "https://www.sec.gov",
+      "tier": 5,
+      "published": "2026-11-20T21:19:32Z"
+     }
+    ],
+    "title": "AMD · 8-K 정관 변경",
+    "link": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000218/0000002488-26-000218-index.htm",
+    "source": "SEC EDGAR",
+    "tier": 5,
+    "published": "2026-11-20T21:19:32Z",
+    "also": []
+   },
+   {
+    "id": "432781e10c4d",
+    "first_seen": "2026-11-20T21:48:41Z",
+    "companies": [
+     "ms"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 미국 SEC EDGAR",
+    "articles": [
+     {
+      "title": "모건스탠리 · 8-K 기타 주요 사항",
+      "link": "https://www.sec.gov/Archives/edgar/data/895421/000089542126000358/0000895421-26-000358-index.htm",
+      "source": "SEC EDGAR",
+      "site": "https://www.sec.gov",
+      "tier": 5,
+      "published": "2026-11-20T21:01:02Z"
+     }
+    ],
+    "title": "모건스탠리 · 8-K 기타 주요 사항",
+    "link": "https://www.sec.gov/Archives/edgar/data/895421/000089542126000358/0000895421-26-000358-index.htm",
+    "source": "SEC EDGAR",
+    "tier": 5,
+    "published": "2026-11-20T21:01:02Z",
+    "also": []
+   },
+   {
     "id": "017e71b4315a",
     "first_seen": "2026-11-20T10:43:57Z",
     "companies": [
@@ -130,35 +208,61 @@
     "tier": 5,
     "published": "2026-11-13T21:50:13Z",
     "also": []
-   },
+   }
+  ],
+  "ai-chip": [
    {
-    "id": "7a7e07be779c",
-    "first_seen": "2026-11-13T22:38:38Z",
+    "id": "7a46099b4a65",
+    "first_seen": "2026-11-20T21:48:41Z",
     "companies": [
-     "gs"
+     "orcl"
     ],
     "count": 1,
     "kind": "공시",
     "license": "공시 · 미국 SEC EDGAR",
     "articles": [
      {
-      "title": "골드만삭스 · 8-K 정관 변경",
-      "link": "https://www.sec.gov/Archives/edgar/data/886982/000119312526460732/0001193125-26-460732-index.htm",
+      "title": "오라클 · 8-K 주주총회 결과",
+      "link": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526470351/0001193125-26-470351-index.htm",
       "source": "SEC EDGAR",
       "site": "https://www.sec.gov",
       "tier": 5,
-      "published": "2026-11-13T21:24:39Z"
+      "published": "2026-11-20T21:30:15Z"
      }
     ],
-    "title": "골드만삭스 · 8-K 정관 변경",
-    "link": "https://www.sec.gov/Archives/edgar/data/886982/000119312526460732/0001193125-26-460732-index.htm",
+    "title": "오라클 · 8-K 주주총회 결과",
+    "link": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526470351/0001193125-26-470351-index.htm",
     "source": "SEC EDGAR",
     "tier": 5,
-    "published": "2026-11-13T21:24:39Z",
+    "published": "2026-11-20T21:30:15Z",
     "also": []
-   }
-  ],
-  "ai-chip": [
+   },
+   {
+    "id": "e5bbc12fbf21",
+    "first_seen": "2026-11-20T21:48:41Z",
+    "companies": [
+     "amd"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 미국 SEC EDGAR",
+    "articles": [
+     {
+      "title": "AMD · 8-K 정관 변경",
+      "link": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000218/0000002488-26-000218-index.htm",
+      "source": "SEC EDGAR",
+      "site": "https://www.sec.gov",
+      "tier": 5,
+      "published": "2026-11-20T21:19:32Z"
+     }
+    ],
+    "title": "AMD · 8-K 정관 변경",
+    "link": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000218/0000002488-26-000218-index.htm",
+    "source": "SEC EDGAR",
+    "tier": 5,
+    "published": "2026-11-20T21:19:32Z",
+    "also": []
+   },
    {
     "id": "017e71b4315a",
     "first_seen": "2026-11-20T10:43:57Z",
@@ -369,6 +473,58 @@
    }
   ],
   "hbm": [
+   {
+    "id": "3158e0f5a9fe",
+    "first_seen": "2026-11-20T21:48:41Z",
+    "companies": [
+     "wdc"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 미국 SEC EDGAR",
+    "articles": [
+     {
+      "title": "웨스턴디지털 · 8-K 주주총회 결과",
+      "link": "https://www.sec.gov/Archives/edgar/data/106040/000162828026075289/0001628280-26-075289-index.htm",
+      "source": "SEC EDGAR",
+      "site": "https://www.sec.gov",
+      "tier": 5,
+      "published": "2026-11-20T21:21:28Z"
+     }
+    ],
+    "title": "웨스턴디지털 · 8-K 주주총회 결과",
+    "link": "https://www.sec.gov/Archives/edgar/data/106040/000162828026075289/0001628280-26-075289-index.htm",
+    "source": "SEC EDGAR",
+    "tier": 5,
+    "published": "2026-11-20T21:21:28Z",
+    "also": []
+   },
+   {
+    "id": "e5bbc12fbf21",
+    "first_seen": "2026-11-20T21:48:41Z",
+    "companies": [
+     "amd"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 미국 SEC EDGAR",
+    "articles": [
+     {
+      "title": "AMD · 8-K 정관 변경",
+      "link": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000218/0000002488-26-000218-index.htm",
+      "source": "SEC EDGAR",
+      "site": "https://www.sec.gov",
+      "tier": 5,
+      "published": "2026-11-20T21:19:32Z"
+     }
+    ],
+    "title": "AMD · 8-K 정관 변경",
+    "link": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000218/0000002488-26-000218-index.htm",
+    "source": "SEC EDGAR",
+    "tier": 5,
+    "published": "2026-11-20T21:19:32Z",
+    "also": []
+   },
    {
     "id": "4d7edeefecd6",
     "first_seen": "2026-11-20T10:43:57Z",
@@ -1124,35 +1280,35 @@
     "tier": 5,
     "published": "2026-11-16T11:20:41Z",
     "also": []
-   },
+   }
+  ],
+  "network": [
    {
-    "id": "10fd4289d31c",
-    "first_seen": "2026-11-13T22:38:38Z",
+    "id": "dd5a37beb927",
+    "first_seen": "2026-11-20T21:48:41Z",
     "companies": [
-     "qcom"
+     "cohr"
     ],
     "count": 1,
     "kind": "공시",
     "license": "공시 · 미국 SEC EDGAR",
     "articles": [
      {
-      "title": "퀄컴 · 8-K 중요 계약 체결 · 기타 주요 사항",
-      "link": "https://www.sec.gov/Archives/edgar/data/804328/000110465926127163/0001104659-26-127163-index.htm",
+      "title": "코히런트 · 8-K 주주총회 결과",
+      "link": "https://www.sec.gov/Archives/edgar/data/820318/000119312526470356/0001193125-26-470356-index.htm",
       "source": "SEC EDGAR",
       "site": "https://www.sec.gov",
       "tier": 5,
-      "published": "2026-11-13T21:48:24Z"
+      "published": "2026-11-20T21:30:25Z"
      }
     ],
-    "title": "퀄컴 · 8-K 중요 계약 체결 · 기타 주요 사항",
-    "link": "https://www.sec.gov/Archives/edgar/data/804328/000110465926127163/0001104659-26-127163-index.htm",
+    "title": "코히런트 · 8-K 주주총회 결과",
+    "link": "https://www.sec.gov/Archives/edgar/data/820318/000119312526470356/0001193125-26-470356-index.htm",
     "source": "SEC EDGAR",
     "tier": 5,
-    "published": "2026-11-13T21:48:24Z",
+    "published": "2026-11-20T21:30:25Z",
     "also": []
-   }
-  ],
-  "network": [
+   },
    {
     "id": "717499091af4",
     "first_seen": "2026-11-20T10:43:57Z",
@@ -1412,61 +1568,35 @@
     "tier": 5,
     "published": "2026-11-16T11:20:41Z",
     "also": []
-   },
-   {
-    "id": "0f06489fc975",
-    "first_seen": "2026-11-13T22:38:38Z",
-    "companies": [
-     "amt"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 미국 SEC EDGAR",
-    "articles": [
-     {
-      "title": "아메리칸타워 · 8-K 중요 계약 체결 · 채무 발생",
-      "link": "https://www.sec.gov/Archives/edgar/data/1053507/000119312526460610/0001193125-26-460610-index.htm",
-      "source": "SEC EDGAR",
-      "site": "https://www.sec.gov",
-      "tier": 5,
-      "published": "2026-11-13T21:05:56Z"
-     }
-    ],
-    "title": "아메리칸타워 · 8-K 중요 계약 체결 · 채무 발생",
-    "link": "https://www.sec.gov/Archives/edgar/data/1053507/000119312526460610/0001193125-26-460610-index.htm",
-    "source": "SEC EDGAR",
-    "tier": 5,
-    "published": "2026-11-13T21:05:56Z",
-    "also": []
-   },
-   {
-    "id": "ab07c19a65ed",
-    "first_seen": "2026-11-13T22:38:38Z",
-    "companies": [
-     "nok"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 미국 SEC EDGAR",
-    "articles": [
-     {
-      "title": "노키아 · 6-K 해외 발행사 보고",
-      "link": "https://www.sec.gov/Archives/edgar/data/924613/000110465926126794/0001104659-26-126794-index.htm",
-      "source": "SEC EDGAR",
-      "site": "https://www.sec.gov",
-      "tier": 5,
-      "published": "2026-11-13T17:05:26Z"
-     }
-    ],
-    "title": "노키아 · 6-K 해외 발행사 보고",
-    "link": "https://www.sec.gov/Archives/edgar/data/924613/000110465926126794/0001104659-26-126794-index.htm",
-    "source": "SEC EDGAR",
-    "tier": 5,
-    "published": "2026-11-13T17:05:26Z",
-    "also": []
    }
   ],
   "power": [
+   {
+    "id": "7a46099b4a65",
+    "first_seen": "2026-11-20T21:48:41Z",
+    "companies": [
+     "orcl"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 미국 SEC EDGAR",
+    "articles": [
+     {
+      "title": "오라클 · 8-K 주주총회 결과",
+      "link": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526470351/0001193125-26-470351-index.htm",
+      "source": "SEC EDGAR",
+      "site": "https://www.sec.gov",
+      "tier": 5,
+      "published": "2026-11-20T21:30:15Z"
+     }
+    ],
+    "title": "오라클 · 8-K 주주총회 결과",
+    "link": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526470351/0001193125-26-470351-index.htm",
+    "source": "SEC EDGAR",
+    "tier": 5,
+    "published": "2026-11-20T21:30:15Z",
+    "also": []
+   },
    {
     "id": "29a3aef0afbf",
     "first_seen": "2026-11-20T10:43:57Z",
@@ -2246,32 +2376,6 @@
     "tier": 5,
     "published": "2026-11-16T02:44:22Z",
     "also": []
-   },
-   {
-    "id": "0ddad1685c16",
-    "first_seen": "2026-11-13T22:38:38Z",
-    "companies": [
-     "bwxt"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 미국 SEC EDGAR",
-    "articles": [
-     {
-      "title": "BWXT · 8-K 중요 계약 체결 · 중요 계약 종료 · 채무 발생",
-      "link": "https://www.sec.gov/Archives/edgar/data/1486957/000110465926127049/0001104659-26-127049-index.htm",
-      "source": "SEC EDGAR",
-      "site": "https://www.sec.gov",
-      "tier": 5,
-      "published": "2026-11-13T21:06:37Z"
-     }
-    ],
-    "title": "BWXT · 8-K 중요 계약 체결 · 중요 계약 종료 · 채무 발생",
-    "link": "https://www.sec.gov/Archives/edgar/data/1486957/000110465926127049/0001104659-26-127049-index.htm",
-    "source": "SEC EDGAR",
-    "tier": 5,
-    "published": "2026-11-13T21:06:37Z",
-    "also": []
    }
   ],
   "software": [
@@ -2433,6 +2537,32 @@
    }
   ],
   "refining": [
+   {
+    "id": "0c692d127950",
+    "first_seen": "2026-11-20T21:48:41Z",
+    "companies": [
+     "lyb"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 미국 SEC EDGAR",
+    "articles": [
+     {
+      "title": "라이온델바셀 · 8-K 경영진·이사 변경",
+      "link": "https://www.sec.gov/Archives/edgar/data/1489393/000148939326000072/0001489393-26-000072-index.htm",
+      "source": "SEC EDGAR",
+      "site": "https://www.sec.gov",
+      "tier": 5,
+      "published": "2026-11-20T21:18:41Z"
+     }
+    ],
+    "title": "라이온델바셀 · 8-K 경영진·이사 변경",
+    "link": "https://www.sec.gov/Archives/edgar/data/1489393/000148939326000072/0001489393-26-000072-index.htm",
+    "source": "SEC EDGAR",
+    "tier": 5,
+    "published": "2026-11-20T21:18:41Z",
+    "also": []
+   },
    {
     "id": "4e904d9ac4a4",
     "first_seen": "2026-11-20T10:43:57Z",
@@ -2644,6 +2774,32 @@
   ],
   "renew": [
    {
+    "id": "b6f2acc4cbcb",
+    "first_seen": "2026-11-20T21:48:41Z",
+    "companies": [
+     "enph"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 미국 SEC EDGAR",
+    "articles": [
+     {
+      "title": "인페이즈 · 8-K 구조조정 · 투자자 안내(Reg FD)",
+      "link": "https://www.sec.gov/Archives/edgar/data/1463101/000146310126000112/0001463101-26-000112-index.htm",
+      "source": "SEC EDGAR",
+      "site": "https://www.sec.gov",
+      "tier": 5,
+      "published": "2026-11-20T21:02:57Z"
+     }
+    ],
+    "title": "인페이즈 · 8-K 구조조정 · 투자자 안내(Reg FD)",
+    "link": "https://www.sec.gov/Archives/edgar/data/1463101/000146310126000112/0001463101-26-000112-index.htm",
+    "source": "SEC EDGAR",
+    "tier": 5,
+    "published": "2026-11-20T21:02:57Z",
+    "also": []
+   },
+   {
     "id": "7f75a7484950",
     "first_seen": "2026-11-20T10:43:57Z",
     "companies": [
@@ -2801,6 +2957,32 @@
    }
   ],
   "ship": [
+   {
+    "id": "ad3edd31f7da",
+    "first_seen": "2026-11-20T21:48:41Z",
+    "companies": [
+     "fro"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 미국 SEC EDGAR",
+    "articles": [
+     {
+      "title": "프론트라인 · 6-K 해외 발행사 보고",
+      "link": "https://www.sec.gov/Archives/edgar/data/913290/000091957426008221/0000919574-26-008221-index.htm",
+      "source": "SEC EDGAR",
+      "site": "https://www.sec.gov",
+      "tier": 5,
+      "published": "2026-11-20T21:14:13Z"
+     }
+    ],
+    "title": "프론트라인 · 6-K 해외 발행사 보고",
+    "link": "https://www.sec.gov/Archives/edgar/data/913290/000091957426008221/0000919574-26-008221-index.htm",
+    "source": "SEC EDGAR",
+    "tier": 5,
+    "published": "2026-11-20T21:14:13Z",
+    "also": []
+   },
    {
     "id": "4e904d9ac4a4",
     "first_seen": "2026-11-20T10:43:57Z",
@@ -5544,110 +5726,6 @@
     "tier": 5,
     "published": "2026-11-16T02:44:22Z",
     "also": []
-   },
-   {
-    "id": "29f56d598e52",
-    "first_seen": "2026-11-13T22:38:38Z",
-    "companies": [
-     "bwa"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 미국 SEC EDGAR",
-    "articles": [
-     {
-      "title": "보그워너 · 8-K 경영진·이사 변경",
-      "link": "https://www.sec.gov/Archives/edgar/data/908255/000090825526000076/0000908255-26-000076-index.htm",
-      "source": "SEC EDGAR",
-      "site": "https://www.sec.gov",
-      "tier": 5,
-      "published": "2026-11-13T21:14:55Z"
-     }
-    ],
-    "title": "보그워너 · 8-K 경영진·이사 변경",
-    "link": "https://www.sec.gov/Archives/edgar/data/908255/000090825526000076/0000908255-26-000076-index.htm",
-    "source": "SEC EDGAR",
-    "tier": 5,
-    "published": "2026-11-13T21:14:55Z",
-    "also": []
-   },
-   {
-    "id": "eb092b51f05f",
-    "first_seen": "2026-11-13T22:38:38Z",
-    "companies": [
-     "bwa"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 미국 SEC EDGAR",
-    "articles": [
-     {
-      "title": "보그워너 · 8-K 정정 경영진·이사 변경",
-      "link": "https://www.sec.gov/Archives/edgar/data/908255/000090825526000075/0000908255-26-000075-index.htm",
-      "source": "SEC EDGAR",
-      "site": "https://www.sec.gov",
-      "tier": 5,
-      "published": "2026-11-13T21:06:15Z"
-     }
-    ],
-    "title": "보그워너 · 8-K 정정 경영진·이사 변경",
-    "link": "https://www.sec.gov/Archives/edgar/data/908255/000090825526000075/0000908255-26-000075-index.htm",
-    "source": "SEC EDGAR",
-    "tier": 5,
-    "published": "2026-11-13T21:06:15Z",
-    "also": []
-   },
-   {
-    "id": "84ebeef8d90a",
-    "first_seen": "2026-11-13T16:26:17Z",
-    "companies": [
-     "hsai"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 미국 SEC EDGAR",
-    "articles": [
-     {
-      "title": "허사이 · 6-K 해외 발행사 보고",
-      "link": "https://www.sec.gov/Archives/edgar/data/1861737/000110465926126585/0001104659-26-126585-index.htm",
-      "source": "SEC EDGAR",
-      "site": "https://www.sec.gov",
-      "tier": 5,
-      "published": "2026-11-13T14:17:02Z"
-     }
-    ],
-    "title": "허사이 · 6-K 해외 발행사 보고",
-    "link": "https://www.sec.gov/Archives/edgar/data/1861737/000110465926126585/0001104659-26-126585-index.htm",
-    "source": "SEC EDGAR",
-    "tier": 5,
-    "published": "2026-11-13T14:17:02Z",
-    "also": []
-   },
-   {
-    "id": "8001ef191097",
-    "first_seen": "2026-11-13T16:26:17Z",
-    "companies": [
-     "alv"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 미국 SEC EDGAR",
-    "articles": [
-     {
-      "title": "오토리브 · 8-K 경영진·이사 변경 · 정관 변경 · 기타 주요 사항",
-      "link": "https://www.sec.gov/Archives/edgar/data/1034670/000119312526459325/0001193125-26-459325-index.htm",
-      "source": "SEC EDGAR",
-      "site": "https://www.sec.gov",
-      "tier": 5,
-      "published": "2026-11-13T13:00:15Z"
-     }
-    ],
-    "title": "오토리브 · 8-K 경영진·이사 변경 · 정관 변경 · 기타 주요 사항",
-    "link": "https://www.sec.gov/Archives/edgar/data/1034670/000119312526459325/0001193125-26-459325-index.htm",
-    "source": "SEC EDGAR",
-    "tier": 5,
-    "published": "2026-11-13T13:00:15Z",
-    "also": []
    }
   ],
   "battery": [
@@ -6170,32 +6248,6 @@
     "tier": 5,
     "published": "2026-11-17T21:20:51Z",
     "also": []
-   },
-   {
-    "id": "84ebeef8d90a",
-    "first_seen": "2026-11-13T16:26:17Z",
-    "companies": [
-     "hsai"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 미국 SEC EDGAR",
-    "articles": [
-     {
-      "title": "허사이 · 6-K 해외 발행사 보고",
-      "link": "https://www.sec.gov/Archives/edgar/data/1861737/000110465926126585/0001104659-26-126585-index.htm",
-      "source": "SEC EDGAR",
-      "site": "https://www.sec.gov",
-      "tier": 5,
-      "published": "2026-11-13T14:17:02Z"
-     }
-    ],
-    "title": "허사이 · 6-K 해외 발행사 보고",
-    "link": "https://www.sec.gov/Archives/edgar/data/1861737/000110465926126585/0001104659-26-126585-index.htm",
-    "source": "SEC EDGAR",
-    "tier": 5,
-    "published": "2026-11-13T14:17:02Z",
-    "also": []
    }
   ],
   "display": [
@@ -6355,6 +6407,32 @@
    }
   ],
   "devices": [
+   {
+    "id": "e5bbc12fbf21",
+    "first_seen": "2026-11-20T21:48:41Z",
+    "companies": [
+     "amd"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 미국 SEC EDGAR",
+    "articles": [
+     {
+      "title": "AMD · 8-K 정관 변경",
+      "link": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000218/0000002488-26-000218-index.htm",
+      "source": "SEC EDGAR",
+      "site": "https://www.sec.gov",
+      "tier": 5,
+      "published": "2026-11-20T21:19:32Z"
+     }
+    ],
+    "title": "AMD · 8-K 정관 변경",
+    "link": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000218/0000002488-26-000218-index.htm",
+    "source": "SEC EDGAR",
+    "tier": 5,
+    "published": "2026-11-20T21:19:32Z",
+    "also": []
+   },
    {
     "id": "017e71b4315a",
     "first_seen": "2026-11-20T10:43:57Z",
@@ -6536,87 +6614,35 @@
     "tier": 5,
     "published": "2026-11-16T11:20:41Z",
     "also": []
-   },
-   {
-    "id": "10fd4289d31c",
-    "first_seen": "2026-11-13T22:38:38Z",
-    "companies": [
-     "qcom"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 미국 SEC EDGAR",
-    "articles": [
-     {
-      "title": "퀄컴 · 8-K 중요 계약 체결 · 기타 주요 사항",
-      "link": "https://www.sec.gov/Archives/edgar/data/804328/000110465926127163/0001104659-26-127163-index.htm",
-      "source": "SEC EDGAR",
-      "site": "https://www.sec.gov",
-      "tier": 5,
-      "published": "2026-11-13T21:48:24Z"
-     }
-    ],
-    "title": "퀄컴 · 8-K 중요 계약 체결 · 기타 주요 사항",
-    "link": "https://www.sec.gov/Archives/edgar/data/804328/000110465926127163/0001104659-26-127163-index.htm",
-    "source": "SEC EDGAR",
-    "tier": 5,
-    "published": "2026-11-13T21:48:24Z",
-    "also": []
-   },
-   {
-    "id": "15ae04ce750f",
-    "first_seen": "2026-11-13T22:38:38Z",
-    "companies": [
-     "swks"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 미국 SEC EDGAR",
-    "articles": [
-     {
-      "title": "스카이웍스 · 8-K 정정 경영진·이사 변경",
-      "link": "https://www.sec.gov/Archives/edgar/data/4127/000000412726000058/0000004127-26-000058-index.htm",
-      "source": "SEC EDGAR",
-      "site": "https://www.sec.gov",
-      "tier": 5,
-      "published": "2026-11-13T21:05:54Z"
-     }
-    ],
-    "title": "스카이웍스 · 8-K 정정 경영진·이사 변경",
-    "link": "https://www.sec.gov/Archives/edgar/data/4127/000000412726000058/0000004127-26-000058-index.htm",
-    "source": "SEC EDGAR",
-    "tier": 5,
-    "published": "2026-11-13T21:05:54Z",
-    "also": []
-   },
-   {
-    "id": "5681474c247a",
-    "first_seen": "2026-11-13T16:26:17Z",
-    "companies": [
-     "sony"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 미국 SEC EDGAR",
-    "articles": [
-     {
-      "title": "소니 · 6-K 해외 발행사 보고",
-      "link": "https://www.sec.gov/Archives/edgar/data/313838/000110465926126552/0001104659-26-126552-index.htm",
-      "source": "SEC EDGAR",
-      "site": "https://www.sec.gov",
-      "tier": 5,
-      "published": "2026-11-13T13:44:28Z"
-     }
-    ],
-    "title": "소니 · 6-K 해외 발행사 보고",
-    "link": "https://www.sec.gov/Archives/edgar/data/313838/000110465926126552/0001104659-26-126552-index.htm",
-    "source": "SEC EDGAR",
-    "tier": 5,
-    "published": "2026-11-13T13:44:28Z",
-    "also": []
    }
   ],
   "internet": [
+   {
+    "id": "01c5c9bdb30a",
+    "first_seen": "2026-11-20T21:48:41Z",
+    "companies": [
+     "ttwo"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 미국 SEC EDGAR",
+    "articles": [
+     {
+      "title": "테이크투 · 8-K 투자자 안내(Reg FD)",
+      "link": "https://www.sec.gov/Archives/edgar/data/946581/000162828026075217/0001628280-26-075217-index.htm",
+      "source": "SEC EDGAR",
+      "site": "https://www.sec.gov",
+      "tier": 5,
+      "published": "2026-11-20T19:28:10Z"
+     }
+    ],
+    "title": "테이크투 · 8-K 투자자 안내(Reg FD)",
+    "link": "https://www.sec.gov/Archives/edgar/data/946581/000162828026075217/0001628280-26-075217-index.htm",
+    "source": "SEC EDGAR",
+    "tier": 5,
+    "published": "2026-11-20T19:28:10Z",
+    "also": []
+   },
    {
     "id": "01b236f5ed09",
     "first_seen": "2026-11-17T22:52:46Z",
@@ -6693,32 +6719,6 @@
     "source": "DART 전자공시",
     "tier": 5,
     "published": "2026-11-16T11:20:41Z",
-    "also": []
-   },
-   {
-    "id": "5681474c247a",
-    "first_seen": "2026-11-13T16:26:17Z",
-    "companies": [
-     "sony"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 미국 SEC EDGAR",
-    "articles": [
-     {
-      "title": "소니 · 6-K 해외 발행사 보고",
-      "link": "https://www.sec.gov/Archives/edgar/data/313838/000110465926126552/0001104659-26-126552-index.htm",
-      "source": "SEC EDGAR",
-      "site": "https://www.sec.gov",
-      "tier": 5,
-      "published": "2026-11-13T13:44:28Z"
-     }
-    ],
-    "title": "소니 · 6-K 해외 발행사 보고",
-    "link": "https://www.sec.gov/Archives/edgar/data/313838/000110465926126552/0001104659-26-126552-index.htm",
-    "source": "SEC EDGAR",
-    "tier": 5,
-    "published": "2026-11-13T13:44:28Z",
     "also": []
    }
   ],
@@ -6855,6 +6855,32 @@
    }
   ],
   "consumer": [
+   {
+    "id": "975913adfe15",
+    "first_seen": "2026-11-20T21:48:41Z",
+    "companies": [
+     "el"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 미국 SEC EDGAR",
+    "articles": [
+     {
+      "title": "에스티로더 · 8-K 주주총회 결과",
+      "link": "https://www.sec.gov/Archives/edgar/data/1001250/000100125026000069/0001001250-26-000069-index.htm",
+      "source": "SEC EDGAR",
+      "site": "https://www.sec.gov",
+      "tier": 5,
+      "published": "2026-11-20T21:15:42Z"
+     }
+    ],
+    "title": "에스티로더 · 8-K 주주총회 결과",
+    "link": "https://www.sec.gov/Archives/edgar/data/1001250/000100125026000069/0001001250-26-000069-index.htm",
+    "source": "SEC EDGAR",
+    "tier": 5,
+    "published": "2026-11-20T21:15:42Z",
+    "also": []
+   },
    {
     "id": "304376ef37c2",
     "first_seen": "2026-11-19T08:37:19Z",
@@ -7828,6 +7854,58 @@
   ],
   "finance": [
    {
+    "id": "3bf98994c21a",
+    "first_seen": "2026-11-20T21:48:41Z",
+    "companies": [
+     "bac"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 미국 SEC EDGAR",
+    "articles": [
+     {
+      "title": "뱅크오브아메리카 · 8-K 정관 변경",
+      "link": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000608/0000070858-26-000608-index.htm",
+      "source": "SEC EDGAR",
+      "site": "https://www.sec.gov",
+      "tier": 5,
+      "published": "2026-11-20T21:45:43Z"
+     }
+    ],
+    "title": "뱅크오브아메리카 · 8-K 정관 변경",
+    "link": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000608/0000070858-26-000608-index.htm",
+    "source": "SEC EDGAR",
+    "tier": 5,
+    "published": "2026-11-20T21:45:43Z",
+    "also": []
+   },
+   {
+    "id": "432781e10c4d",
+    "first_seen": "2026-11-20T21:48:41Z",
+    "companies": [
+     "ms"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 미국 SEC EDGAR",
+    "articles": [
+     {
+      "title": "모건스탠리 · 8-K 기타 주요 사항",
+      "link": "https://www.sec.gov/Archives/edgar/data/895421/000089542126000358/0000895421-26-000358-index.htm",
+      "source": "SEC EDGAR",
+      "site": "https://www.sec.gov",
+      "tier": 5,
+      "published": "2026-11-20T21:01:02Z"
+     }
+    ],
+    "title": "모건스탠리 · 8-K 기타 주요 사항",
+    "link": "https://www.sec.gov/Archives/edgar/data/895421/000089542126000358/0000895421-26-000358-index.htm",
+    "source": "SEC EDGAR",
+    "tier": 5,
+    "published": "2026-11-20T21:01:02Z",
+    "also": []
+   },
+   {
     "id": "43ef08221a55",
     "first_seen": "2026-11-20T10:43:57Z",
     "companies": [
@@ -8632,32 +8710,6 @@
     "tier": 5,
     "published": "2026-11-16T02:44:22Z",
     "also": []
-   },
-   {
-    "id": "7a7e07be779c",
-    "first_seen": "2026-11-13T22:38:38Z",
-    "companies": [
-     "gs"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 미국 SEC EDGAR",
-    "articles": [
-     {
-      "title": "골드만삭스 · 8-K 정관 변경",
-      "link": "https://www.sec.gov/Archives/edgar/data/886982/000119312526460732/0001193125-26-460732-index.htm",
-      "source": "SEC EDGAR",
-      "site": "https://www.sec.gov",
-      "tier": 5,
-      "published": "2026-11-13T21:24:39Z"
-     }
-    ],
-    "title": "골드만삭스 · 8-K 정관 변경",
-    "link": "https://www.sec.gov/Archives/edgar/data/886982/000119312526460732/0001193125-26-460732-index.htm",
-    "source": "SEC EDGAR",
-    "tier": 5,
-    "published": "2026-11-13T21:24:39Z",
-    "also": []
    }
   ],
   "reit": [
@@ -8711,32 +8763,6 @@
     "source": "SEC EDGAR",
     "tier": 5,
     "published": "2026-11-17T21:16:42Z",
-    "also": []
-   },
-   {
-    "id": "0f06489fc975",
-    "first_seen": "2026-11-13T22:38:38Z",
-    "companies": [
-     "amt"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 미국 SEC EDGAR",
-    "articles": [
-     {
-      "title": "아메리칸타워 · 8-K 중요 계약 체결 · 채무 발생",
-      "link": "https://www.sec.gov/Archives/edgar/data/1053507/000119312526460610/0001193125-26-460610-index.htm",
-      "source": "SEC EDGAR",
-      "site": "https://www.sec.gov",
-      "tier": 5,
-      "published": "2026-11-13T21:05:56Z"
-     }
-    ],
-    "title": "아메리칸타워 · 8-K 중요 계약 체결 · 채무 발생",
-    "link": "https://www.sec.gov/Archives/edgar/data/1053507/000119312526460610/0001193125-26-460610-index.htm",
-    "source": "SEC EDGAR",
-    "tier": 5,
-    "published": "2026-11-13T21:05:56Z",
     "also": []
    }
   ],
@@ -9212,6 +9238,32 @@
   ],
   "medtech": [
    {
+    "id": "7503777e19ce",
+    "first_seen": "2026-11-20T21:48:41Z",
+    "companies": [
+     "bsx"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 미국 SEC EDGAR",
+    "articles": [
+     {
+      "title": "보스턴사이언티픽 · 8-K 중요 계약 체결 · 채무 발생 · 기타 주요 사항",
+      "link": "https://www.sec.gov/Archives/edgar/data/885725/000088572526000076/0000885725-26-000076-index.htm",
+      "source": "SEC EDGAR",
+      "site": "https://www.sec.gov",
+      "tier": 5,
+      "published": "2026-11-20T21:06:04Z"
+     }
+    ],
+    "title": "보스턴사이언티픽 · 8-K 중요 계약 체결 · 채무 발생 · 기타 주요 사항",
+    "link": "https://www.sec.gov/Archives/edgar/data/885725/000088572526000076/0000885725-26-000076-index.htm",
+    "source": "SEC EDGAR",
+    "tier": 5,
+    "published": "2026-11-20T21:06:04Z",
+    "also": []
+   },
+   {
     "id": "0bb266aee28b",
     "first_seen": "2026-11-20T10:43:57Z",
     "companies": [
@@ -9369,7 +9421,7 @@
    }
   ]
  },
- "updated": "2026-11-20T12:56:22Z",
+ "updated": "2026-11-20T21:48:41Z",
  "chain_titles": {
   "money": "AI 돈의 순환",
   "ai-chip": "AI 가속기·서버",

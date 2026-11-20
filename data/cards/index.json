@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-20T11:49:26+09:00",
+ "updated": "2026-11-20T15:00:43+09:00",
  "cards": {
   "aa": {
    "name": "알코아",
@@ -6520,8 +6520,10 @@
    "as_of": "2026-11-20",
    "auto": true,
    "reviewed": false,
-   "manual": false,
-   "warnings": []
+   "manual": true,
+   "warnings": [
+    "문맥 확인: '전망' (.sources[2].title)"
+   ]
   },
   "lgcns": {
    "name": "LG CNS",
@@ -6553,8 +6555,11 @@
    "as_of": "2026-11-20",
    "auto": true,
    "reviewed": false,
-   "manual": false,
-   "warnings": []
+   "manual": true,
+   "warnings": [
+    "문맥 확인: '악재' (.sources[28].title)",
+    "문맥 확인: '주목' (.sources[32].title)"
+   ]
   },
   "lgensol": {
    "name": "LG에너지솔루션",

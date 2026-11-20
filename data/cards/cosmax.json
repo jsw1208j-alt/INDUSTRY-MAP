@@ -53,6 +53,30 @@
  },
  "sources": [
   {
+   "id": "ceo-cosmax-capa",
+   "title": "[K뷰티 수출 주역 콜마·코스맥스] ② 생산능력 확대 넘어 기술 차별화·현지화 경쟁 본격화",
+   "publisher": "CEO스코어데일리 · 2026.11.02",
+   "url": "https://ceoscoredaily.com/page/view/2026103014192596408"
+  },
+  {
+   "id": "ceo-cosmax-3q",
+   "title": "K-뷰티 호황에 나란히 웃은 한국콜마·코스맥스…생산능력 경쟁 본격화",
+   "publisher": "CEO스코어데일리 · 2026.11.13",
+   "url": "https://ceoscoredaily.com/page/view/2026111315080836939"
+  },
+  {
+   "id": "cosmorning-cheminova",
+   "title": "코스맥스, 伊 케미노바 인수…유럽 생산기지 구축",
+   "publisher": "코스모닝 · 2026.02.23",
+   "url": "https://www.cosmorning.com/mobile/article.html?no=52220"
+  },
+  {
+   "id": "tomato-cosmax-debt",
+   "title": "코스맥스, 실적 행진에도…2조 육박 부채·영업외손실 부담",
+   "publisher": "뉴스토마토 · 2026.11.12",
+   "url": "https://newstomato.com/ReadNews.aspx?no=1320247"
+  },
+  {
    "id": "dart",
    "title": "DART 정기보고서·공시 (자동 수집)",
    "publisher": "금융감독원 DART",
@@ -360,13 +384,64 @@
  "calendar_src": [
   "dart"
  ],
- "as_of": "2026-11-20",
+ "as_of": "2026-11-19",
+ "whatif": [
+  {
+   "k": "thai-bangphli",
+   "t": "태국 방플리 신공장 4분기 가동",
+   "d": "up",
+   "sup": "up",
+   "cust": "up",
+   "peer": "",
+   "why": "연 2억3000만개 규모 태국 방플리 신공장을 2026년 4분기 가동 목표로 짓고 있다. 가동되면 동남아 생산이 늘어 용기·원료 공급사 주문이 늘고 브랜드 고객사는 물량을 더 받는다.",
+   "src": [
+    "ceo-cosmax-capa"
+   ]
+  },
+  {
+   "k": "indonesia-plant",
+   "t": "인도네시아 730억 신공장 2027년 가동",
+   "d": "up",
+   "sup": "up",
+   "cust": "",
+   "peer": "",
+   "why": "약 730억원을 들여 연 6억개 규모 인도네시아 신공장을 짓고 있고 2027년 2분기 가동이 목표다. 완공되면 현지 생산이 늘어 설비·용기 공급사 주문도 는다.",
+   "src": [
+    "ceo-cosmax-capa"
+   ]
+  },
+  {
+   "k": "chemi-nova-eu",
+   "t": "이탈리아 케미노바 51% 인수로 유럽 생산",
+   "d": "up",
+   "sup": "",
+   "cust": "up",
+   "peer": "",
+   "why": "이탈리아 화장품 ODM 케미노바 지분 51% 주식매매계약을 맺고 브레시아 공장을 유럽 거점으로 삼았다. 자리 잡으면 유럽 브랜드 고객사가 현지에서 K뷰티 제형을 받게 된다.",
+   "src": [
+    "cosmorning-cheminova"
+   ]
+  },
+  {
+   "k": "us-interest",
+   "t": "미국 법인 매출 급증, 이자 부담 지속",
+   "d": "mixed",
+   "sup": "up",
+   "cust": "",
+   "peer": "",
+   "why": "미국 법인은 3분기 매출 695억원으로 88.2% 늘고 2분기 연속 영업흑자를 냈지만 이자비용 70억원 탓에 순손실 26억원이었다. 주문이 계속 늘면 미국 공장 원료·용기 공급사 주문도 는다.",
+   "src": [
+    "tomato-cosmax-debt",
+    "ceo-cosmax-3q"
+   ]
+  }
+ ],
  "generated": {
   "auto": true,
-  "manual": false,
+  "manual": true,
   "reviewed": false,
-  "ai_assisted": false,
-  "built_at": "2026-11-20T11:54:00+09:00"
+  "ai_assisted": true,
+  "built_at": "2026-11-20T16:12:28+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {

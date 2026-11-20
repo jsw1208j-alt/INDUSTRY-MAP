@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-20T15:00:43+09:00",
+ "updated": "2026-11-20T16:12:29+09:00",
  "cards": {
   "aa": {
    "name": "알코아",
@@ -1737,10 +1737,10 @@
    "code": "192820",
    "market": "코스피",
    "country": "KR",
-   "as_of": "2026-11-20",
+   "as_of": "2026-11-19",
    "auto": true,
    "reviewed": false,
-   "manual": false,
+   "manual": true,
    "warnings": []
   },
   "cosmecca": {
@@ -2641,11 +2641,13 @@
    "code": "000150",
    "market": "코스피",
    "country": "KR",
-   "as_of": "2026-11-20",
+   "as_of": "2026-11-19",
    "auto": true,
    "reviewed": false,
-   "manual": false,
-   "warnings": []
+   "manual": true,
+   "warnings": [
+    "문맥 확인: '전망' (.whatif[4].why)"
+   ]
   },
   "doosanfc": {
    "name": "두산퓨얼셀",
@@ -3930,11 +3932,13 @@
    "code": "009420",
    "market": "코스피",
    "country": "KR",
-   "as_of": "2026-11-20",
+   "as_of": "2026-11-19",
    "auto": true,
    "reviewed": false,
-   "manual": false,
-   "warnings": []
+   "manual": true,
+   "warnings": [
+    "문맥 확인: '주목' (.sources[1].title)"
+   ]
   },
   "hanamat": {
    "name": "하나머티리얼즈",
@@ -4073,10 +4077,10 @@
    "code": "018880",
    "market": "코스피",
    "country": "KR",
-   "as_of": "2026-11-20",
+   "as_of": "2026-11-19",
    "auto": true,
    "reviewed": false,
-   "manual": false,
+   "manual": true,
    "warnings": []
   },
   "hansae": {
@@ -4603,10 +4607,10 @@
    "code": "008770",
    "market": "코스피",
    "country": "KR",
-   "as_of": "2026-11-20",
+   "as_of": "2026-11-19",
    "auto": true,
    "reviewed": false,
-   "manual": false,
+   "manual": true,
    "warnings": []
   },
   "hp": {
@@ -5274,10 +5278,10 @@
    "code": "095340",
    "market": "코스닥",
    "country": "KR",
-   "as_of": "2026-11-20",
+   "as_of": "2026-11-19",
    "auto": true,
    "reviewed": false,
-   "manual": false,
+   "manual": true,
    "warnings": []
   },
   "isdongseo": {
@@ -6319,11 +6323,13 @@
    "code": "011780",
    "market": "코스피",
    "country": "KR",
-   "as_of": "2026-11-20",
+   "as_of": "2026-11-19",
    "auto": true,
    "reviewed": false,
-   "manual": false,
-   "warnings": []
+   "manual": true,
+   "warnings": [
+    "문맥 확인: '약세' (.sources[1].title)"
+   ]
   },
   "kumhoenc": {
    "name": "금호건설",
@@ -6698,11 +6704,13 @@
    "code": "066970",
    "market": "코스피",
    "country": "KR",
-   "as_of": "2026-11-20",
+   "as_of": "2026-11-19",
    "auto": true,
    "reviewed": false,
-   "manual": false,
-   "warnings": []
+   "manual": true,
+   "warnings": [
+    "문맥 확인: '강세' (.whatif[4].t)"
+   ]
   },
   "longi": {
    "name": "론지",
@@ -6742,10 +6750,10 @@
    "code": "011170",
    "market": "코스피",
    "country": "KR",
-   "as_of": "2026-11-20",
+   "as_of": "2026-11-19",
    "auto": true,
    "reviewed": false,
-   "manual": false,
+   "manual": true,
    "warnings": []
   },
   "lottechil": {
@@ -6907,10 +6915,10 @@
    "code": "417200",
    "market": "코스닥",
    "country": "KR",
-   "as_of": "2026-11-20",
+   "as_of": "2026-11-19",
    "auto": true,
    "reviewed": false,
-   "manual": false,
+   "manual": true,
    "warnings": []
   },
   "lulu": {
@@ -9348,10 +9356,10 @@
    "code": "099320",
    "market": "코스닥",
    "country": "KR",
-   "as_of": "2026-11-20",
+   "as_of": "2026-11-19",
    "auto": true,
    "reviewed": false,
-   "manual": false,
+   "manual": true,
    "warnings": []
   },
   "sbb": {

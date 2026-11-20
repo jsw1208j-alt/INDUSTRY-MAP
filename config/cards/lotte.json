@@ -1,0 +1,86 @@
+{
+ "_설명": "롯데케미칼 카드에서 사람이 쓴 부분. 만약에를 먼저 채움 (2026-11-19). 사전·세 갈래 미래는 예약 작업이 채운다.",
+ "as_of": "2026-11-19",
+ "ai_assisted": true,
+ "reviewed": false,
+ "whatif": [
+  {
+   "k": "yeosu-ycc",
+   "t": "여수공장·여천NCC 통합법인 출범",
+   "d": "up",
+   "sup": "down",
+   "cust": "",
+   "peer": "up",
+   "why": "여수공장 기초소재를 물적분할해 여천NCC와 합치는 안이 7월 승인됐고 2027년 상반기 출범이 목표다. 통합되면 적자 설비가 줄고 업계 에틸렌 공급도 줄지만 나프타 등 원료 주문은 준다.",
+   "src": [
+    "mt-lotte3q",
+    "ceo-yeosu"
+   ]
+  },
+  {
+   "k": "daesan-hl",
+   "t": "대산 H&L어드밴스드 NCC 110만t 감축",
+   "d": "up",
+   "sup": "down",
+   "cust": "",
+   "peer": "up",
+   "why": "9월 HD현대케미칼과 합친 H&L어드밴스드가 출범했고 롯데는 6000억원을 출자했다. 대산 NCC 110만t이 멈추면 적자 설비가 줄고 업계 공급도 줄지만 원료 주문은 준다.",
+   "src": [
+    "bizwatch-hl",
+    "ibt-lci",
+    "bizwatch-4sa"
+   ]
+  },
+  {
+   "k": "shaheen-180",
+   "t": "에쓰오일 샤힌 에틸렌 180만t 가동",
+   "d": "down",
+   "sup": "",
+   "cust": "up",
+   "peer": "down",
+   "why": "에쓰오일 울산 샤힌(에틸렌 180만t)이 내년 초 상업 가동 예정이다. 물량이 풀리면 범용 제품 스프레드가 눌려 롯데와 국내 NCC는 불리하고, 원료를 사는 다운스트림은 원가가 준다.",
+   "src": [
+    "etoday-shaheen",
+    "mt-lotte3q"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "mt-lotte3q",
+   "title": "롯데케미칼, 2개 분기 만에 적자 전환…사업재편으로 반등 모색",
+   "publisher": "머니투데이 · 2026.11.06",
+   "url": "https://www.mt.co.kr/article/2026110617041519405"
+  },
+  {
+   "id": "bizwatch-4sa",
+   "title": "'반짝 해빙' 끝난 석화 4사…본업 일제히 적자 수렁",
+   "publisher": "비즈니스워치 · 2026.11.10",
+   "url": "https://news.bizwatch.co.kr/article/industry/2026/11/09/0026"
+  },
+  {
+   "id": "ceo-yeosu",
+   "title": "여수 구조개편 첫 승인, 에틸렌 140만톤 감축…롯데·한화·DL, 통합법인 3사 균등 분할",
+   "publisher": "CEO스코어데일리 · 2026.07.22",
+   "url": "https://ceoscoredaily.com/page/view/2026072215455382415"
+  },
+  {
+   "id": "bizwatch-hl",
+   "title": "'사업재편 올인' 롯데케미칼, 친환경 투자도 멈췄다",
+   "publisher": "비즈니스워치 · 2026.09.18",
+   "url": "https://news.bizwatch.co.kr/article/industry/2026/09/18/0047"
+  },
+  {
+   "id": "ibt-lci",
+   "title": "롯데케미칼, 국내 이어 해외도 구조조정…LCI 몸값은 '물음표'",
+   "publisher": "IB토마토 · 2026.08.26",
+   "url": "https://ibtomato.com/View.aspx?no=19304&type=1"
+  },
+  {
+   "id": "etoday-shaheen",
+   "title": "'9兆 샤힌' 가동 임박…석화업계 손익계산 복잡해진다",
+   "publisher": "이투데이 · 2026.06.21",
+   "url": "https://www.etoday.co.kr/news/view/2595566"
+  }
+ ]
+}

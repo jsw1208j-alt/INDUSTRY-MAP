@@ -46,6 +46,30 @@
  },
  "sources": [
   {
+   "id": "ceo-uc689",
+   "title": "LS머트리얼즈, LS알스코 의존 낮춘다…UC 대형 수주로 '외형 성장'",
+   "publisher": "CEO스코어데일리 · 2026.10.14",
+   "url": "https://ceoscoredaily.com/page/view/2026101416153725466"
+  },
+  {
+   "id": "dart-uc1013",
+   "title": "단일판매·공급계약 체결 (AI데이터센터 연료전지용 울트라캐패시터(UC) 공급계약)",
+   "publisher": "DART 전자공시 · 2026.10.13",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261013900067"
+  },
+  {
+   "id": "st-fusion",
+   "title": "LS머트리얼즈, 美 핵융합 프로젝트에 UC 첫 공급",
+   "publisher": "스마트투데이 · 2026.04.23",
+   "url": "https://www.smarttoday.co.kr/ko-kr/articles/106844"
+  },
+  {
+   "id": "itn-fusion",
+   "title": "LS머트리얼즈, 미국 핵융합 프로젝트 첫 공급...상용화 시장 선점",
+   "publisher": "인더뉴스 · 2026.04.23",
+   "url": "https://inthenews.co.kr/news/article.html?no=85976"
+  },
+  {
    "id": "dart",
    "title": "DART 정기보고서·공시 (자동 수집)",
    "publisher": "금융감독원 DART",
@@ -271,13 +295,66 @@
  "calendar_src": [
   "dart"
  ],
- "as_of": "2026-11-20",
+ "as_of": "2026-11-19",
+ "whatif": [
+  {
+   "k": "us-fuelcell-uc-add",
+   "t": "미국 연료전지사 AI데이터센터용 UC 추가 계약",
+   "d": "up",
+   "sup": "up",
+   "cust": "",
+   "peer": "",
+   "why": "아이커넥션 아시아와 689억원 UC 공급계약을 맺은 뒤 같은 미국 연료전지 기업과 추가 공급을 논의 중이다. 연내 체결되면 공급 규모가 1억달러를 넘고 군포공장 UC 생산과 원재료 주문이 는다.",
+   "src": [
+    "ceo-uc689",
+    "dart-uc1013"
+   ]
+  },
+  {
+   "k": "us-fusion-uc",
+   "t": "미국 핵융합 실증용 UC 후속 수주",
+   "d": "up",
+   "sup": "up",
+   "cust": "",
+   "peer": "",
+   "why": "4월 미국 에너지 기업의 핵융합 상용화 실증에 대형 UC 모듈 1000개 이상을 첫 공급하기로 했다. 후속 실증·상용화 주문이 이어지면 UC 매출처가 넓어지고 셀·모듈 부품 주문도 는다.",
+   "src": [
+    "st-fusion",
+    "itn-fusion"
+   ]
+  },
+  {
+   "k": "fuelcell-po-cut",
+   "t": "미국 연료전지 고객 UC 발주 축소·지연",
+   "d": "down",
+   "sup": "down",
+   "cust": "",
+   "peer": "",
+   "why": "689억원 계약은 미국 수소연료전지 기업이 유통업체에 낸 발주서에 따른 것이다. 이 고객이 데이터센터용 연료전지 납품을 늦추거나 발주를 줄이면 UC 매출 회복이 늦어지고 원재료 주문도 준다.",
+   "src": [
+    "ceo-uc689",
+    "dart-uc1013"
+   ]
+  },
+  {
+   "k": "lsalsco-ev-slow",
+   "t": "LS알스코 전기차 알루미늄 부품 주문 둔화",
+   "d": "down",
+   "sup": "down",
+   "cust": "",
+   "peer": "",
+   "why": "완전 자회사 LS알스코가 2025년 매출의 82%를 차지할 만큼 알루미늄 사업 쏠림이 크다. 전기차 부품 주문이 줄면 회사 전체 매출이 바로 줄고 알루미늄 원재료 주문도 준다.",
+   "src": [
+    "ceo-uc689"
+   ]
+  }
+ ],
  "generated": {
   "auto": true,
-  "manual": false,
+  "manual": true,
   "reviewed": false,
-  "ai_assisted": false,
-  "built_at": "2026-11-20T09:01:30+09:00"
+  "ai_assisted": true,
+  "built_at": "2026-11-20T16:12:28+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {

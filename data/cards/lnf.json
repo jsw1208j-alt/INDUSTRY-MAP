@@ -81,6 +81,30 @@
  },
  "sources": [
   {
+   "id": "ceo-lfp3",
+   "title": "\"LG·삼성·SK' 사로잡았다\"…엘앤에프, LFP 양극재로 중장기 성장 가속",
+   "publisher": "CEO스코어데일리 · 2026.11.16",
+   "url": "https://ceoscoredaily.com/page/view/2026111311135742419"
+  },
+  {
+   "id": "tomato-lges",
+   "title": "엘앤에프, LG엔솔과 1조원대 LFP 양극재 계약",
+   "publisher": "뉴스토마토 · 2026.11.03",
+   "url": "https://newstomato.com/ReadNews.aspx?no=1319039"
+  },
+  {
+   "id": "dart-lges-lfp",
+   "title": "LFP 양극활물질 중장기(2028~2031년도) 거래 계약서",
+   "publisher": "DART 엘앤에프 공시 · 2026.11.03",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261103800128"
+  },
+  {
+   "id": "herald-3q",
+   "title": "L&F posts W26.5b operating loss in Q3 as exchange rate, raw material prices tumble",
+   "publisher": "헤럴드경제 · 2026.11.05",
+   "url": "https://biz.heraldcorp.com/article/10927528"
+  },
+  {
    "id": "dart",
    "title": "DART 정기보고서·공시 (자동 수집)",
    "publisher": "금융감독원 DART",
@@ -408,13 +432,76 @@
  "calendar_src": [
   "dart"
  ],
- "as_of": "2026-11-20",
+ "as_of": "2026-11-19",
+ "whatif": [
+  {
+   "k": "lges-lfp-2028",
+   "t": "LG엔솔 LFP 1조350억 계약 2028년 공급 개시",
+   "d": "up",
+   "sup": "up",
+   "cust": "",
+   "peer": "",
+   "why": "LG엔솔과 맺은 약 1조350억원, 2028~2031년 LFP 양극재 계약이다. 그동안 하이니켈만 대던 거래가 LFP로 넓어지고, 공급이 시작되면 원료·설비 주문이 는다.",
+   "src": [
+    "tomato-lges",
+    "dart-lges-lfp"
+   ]
+  },
+  {
+   "k": "sdi-lfp-option",
+   "t": "삼성SDI LFP 계약 추가 3년 옵션 행사",
+   "d": "up",
+   "sup": "up",
+   "cust": "",
+   "peer": "",
+   "why": "삼성SDI와 맺은 약 1조6000억원, 2027~2029년 계약에는 3년 추가 공급 옵션이 붙어 있다. 행사되면 2030년 이후 물량까지 생겨 원료 주문이 길게 이어진다.",
+   "src": [
+    "ceo-lfp3"
+   ]
+  },
+  {
+   "k": "ncm-46-share",
+   "t": "46파이용 하이니켈, NCM 출하 40% 도달",
+   "d": "up",
+   "sup": "up",
+   "cust": "",
+   "peer": "",
+   "why": "회사는 올해 NCM 출하가 약 40% 늘고, 46파이 제품이 NCM 출하의 약 40%를 차지한다고 밝혔다. 그대로 되면 하이니켈 판매가 늘고 니켈·전구체 등 원료 주문도 는다.",
+   "src": [
+    "herald-3q"
+   ]
+  },
+  {
+   "k": "lfp-china-gap",
+   "t": "중국산과 LFP 값 차 30~40% 못 좁혀 가동률 미달",
+   "d": "down",
+   "sup": "down",
+   "cust": "",
+   "peer": "",
+   "why": "국내산 LFP 양극재는 중국산보다 30~40%가량 비싼 것으로 알려졌고 가동률 확보가 과제로 꼽힌다. 차이를 못 좁히면 대구 공장이 덜 돌고 원료 주문도 준다.",
+   "src": [
+    "ceo-lfp3"
+   ]
+  },
+  {
+   "k": "fx-metal-drop",
+   "t": "3분기식 원화 강세·원재료값 급락 재현",
+   "d": "down",
+   "sup": "",
+   "cust": "",
+   "peer": "down",
+   "why": "3분기 영업손실 265억원은 원·달러 환율 급락과 주요 원재료값 하락 탓이었다. 같은 일이 되풀이되면 이익이 다시 줄고, 금속값에 판매가가 묶인 다른 양극재 회사도 같이 밀린다.",
+   "src": [
+    "herald-3q"
+   ]
+  }
+ ],
  "generated": {
   "auto": true,
-  "manual": false,
+  "manual": true,
   "reviewed": false,
-  "ai_assisted": false,
-  "built_at": "2026-11-20T11:54:00+09:00"
+  "ai_assisted": true,
+  "built_at": "2026-11-20T16:12:28+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {

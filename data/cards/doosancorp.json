@@ -66,6 +66,30 @@
  },
  "sources": [
   {
+   "id": "tomato-doosan-capex",
+   "title": "[IB토마토]두산, 실트론 인수에 전자BG 증설까지…자금 배분의 셈법",
+   "publisher": "뉴스토마토 · 2026.10.22",
+   "url": "https://newstomato.com/ReadNews.aspx?no=1317449"
+  },
+  {
+   "id": "mt-doosan-ai",
+   "title": "두산 'AI 전환' 속도내는 박정원의 승부수..젠슨황·머스크도 러브콜",
+   "publisher": "머니투데이 · 2026.09.17",
+   "url": "https://www.mt.co.kr/article/2026091714531329523"
+  },
+  {
+   "id": "ddaily-doosan-nvda",
+   "title": "두산, 엔비디아와 'AI 동맹' 구축…에너지·로봇·첨단소재 협력 본격 추진",
+   "publisher": "디지털데일리 · 2026.06.08",
+   "url": "https://www.ddaily.co.kr/page/view/2026060810022369624"
+  },
+  {
+   "id": "newsis-siltron",
+   "title": "(종합) SK, SK실트론 보통주 전량 두산에 매각",
+   "publisher": "뉴시스 · 2026.07.31",
+   "url": "https://mobile.newsis.com/view/NISX20260731_0003732225"
+  },
+  {
    "id": "dart",
    "title": "DART 정기보고서·공시 (자동 수집)",
    "publisher": "금융감독원 DART",
@@ -339,13 +363,78 @@
  "calendar_src": [
   "dart"
  ],
- "as_of": "2026-11-20",
+ "as_of": "2026-11-19",
+ "whatif": [
+  {
+   "k": "ccl-capex-9684",
+   "t": "증평·중국 창수 CCL 9684억 증설",
+   "d": "up",
+   "sup": "up",
+   "cust": "up",
+   "peer": "",
+   "why": "고부가 CCL 라인을 늘리려 2028년 말까지 9684억원(국내 4210억원, 중국 창수법인 5474억원)을 쓴다. 라인이 늘면 에폭시 등 소재 공급사 주문이 늘고 엔비디아 등 고객사는 물량을 더 받는다.",
+   "src": [
+    "tomato-doosan-capex",
+    "mt-doosan-ai"
+   ]
+  },
+  {
+   "k": "thai-ccl-2028",
+   "t": "태국 CCL 신공장 2028년 양산",
+   "d": "up",
+   "sup": "up",
+   "cust": "up",
+   "peer": "",
+   "why": "AI 가속기용 CCL 수요가 늘어 태국에 새 생산기지를 짓고 있고 2028년 양산이 목표다. 가동되면 소재 공급사 주문이 늘고 고객사는 CCL을 받을 곳이 넓어진다.",
+   "src": [
+    "ddaily-doosan-nvda",
+    "mt-doosan-ai"
+   ]
+  },
+  {
+   "k": "plant-full",
+   "t": "증평 109.8%·김천 102.7% 가동률 포화",
+   "d": "mixed",
+   "sup": "",
+   "cust": "down",
+   "peer": "up",
+   "why": "2분기 가동률이 증평 109.8%, 김천 102.7%로 생산 한계에 가깝다. 증설 전에 주문이 더 몰리면 고객사는 물량 확보가 빠듯해지고 다른 CCL 업체로 넘어가는 주문이 생긴다.",
+   "src": [
+    "mt-doosan-ai"
+   ]
+  },
+  {
+   "k": "mem-ccl-13um",
+   "t": "메모리 패키지 기판용 13µm CCL 양산",
+   "d": "up",
+   "sup": "up",
+   "cust": "",
+   "peer": "",
+   "why": "절연층을 평균 18µm에서 13µm로 줄인 메모리 반도체 패키지 기판용 CCL의 양산을 준비하고 있다. 양산되면 AI 가속기 밖으로 팔 곳이 넓어지고 소재 공급사 주문도 는다.",
+   "src": [
+    "mt-doosan-ai"
+   ]
+  },
+  {
+   "k": "siltron-close",
+   "t": "SK실트론 2조3000억 잔금 2027년 1월 말",
+   "d": "mixed",
+   "sup": "down",
+   "cust": "",
+   "peer": "",
+   "why": "SK실트론 지분 70.61%를 2조3000억원에 사고 잔금 90%를 2027년 1월 말까지 낸다. CCL 증설 자금도 차입으로 댈 전망이라 부담이 커져 투자를 늦추면 소재 공급사 주문이 준다.",
+   "src": [
+    "tomato-doosan-capex",
+    "newsis-siltron"
+   ]
+  }
+ ],
  "generated": {
   "auto": true,
-  "manual": false,
+  "manual": true,
   "reviewed": false,
-  "ai_assisted": false,
-  "built_at": "2026-11-20T09:01:27+09:00"
+  "ai_assisted": true,
+  "built_at": "2026-11-20T16:12:28+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {

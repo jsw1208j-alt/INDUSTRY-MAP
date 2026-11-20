@@ -115,6 +115,30 @@
  },
  "sources": [
   {
+   "id": "fn-hanon-2030",
+   "title": "한온시스템, 2030년 매출 14.7조원..영업이익률 9% 목표",
+   "publisher": "파이낸셜뉴스 · 2026.05.26",
+   "url": "https://www.fnnews.com/news/202605261402052683"
+  },
+  {
+   "id": "insight-r744",
+   "title": "한온시스템, 친환경 R744 전동컴프레서 누적생산 100만대 돌파",
+   "publisher": "인사이트 · 2025.09.16",
+   "url": "https://www.insight.co.kr/news/520314"
+  },
+  {
+   "id": "st-hanon-3q",
+   "title": "한온시스템 3분기 영업이익 1천206억, 전년 대비 27% 상승",
+   "publisher": "스페셜타임스 · 2026.11.05",
+   "url": "https://www.specialtimes.co.kr/news/articleView.html?idxno=482082"
+  },
+  {
+   "id": "etoday-kiwoom",
+   "title": "키움증권 \"한온시스템, 차별화된 협상 성과 증명⋯내년 순이익 성장 가속 기대\"",
+   "publisher": "이투데이 · 2025.11.04",
+   "url": "https://www.etoday.co.kr/news/view/2521728"
+  },
+  {
    "id": "dart",
    "title": "DART 정기보고서·공시 (자동 수집)",
    "publisher": "금융감독원 DART",
@@ -376,13 +400,52 @@
  "calendar_src": [
   "dart"
  ],
- "as_of": "2026-11-20",
+ "as_of": "2026-11-19",
+ "whatif": [
+  {
+   "k": "share-15-2030",
+   "t": "'Win Now, Lead 2030' 점유율 15% 계획",
+   "d": "up",
+   "sup": "up",
+   "cust": "",
+   "peer": "down",
+   "why": "5월 경영전략회의에서 2030년 매출 14조7000억원, 영업이익률 9%, 세계 점유율 약 13%에서 15%로 확대를 내걸었다. 이루어지면 열관리 부품 공급사 주문이 늘고 경쟁사는 점유율을 내준다.",
+   "src": [
+    "fn-hanon-2030"
+   ]
+  },
+  {
+   "k": "vw-meb-r744",
+   "t": "폭스바겐 MEB용 팔멜라 R744 컴프레서",
+   "d": "up",
+   "sup": "up",
+   "cust": "",
+   "peer": "",
+   "why": "포르투갈 팔멜라 공장에서 폭스바겐 MEB용 R744 전동컴프레서를 만들어 누적 100만대를 넘겼고, 3분기 전동화 매출 비중은 33%로 올랐다. 유럽 전기차 물량이 더 늘면 컴프레서 부품 공급사 주문도 는다.",
+   "src": [
+    "insight-r744",
+    "st-hanon-3q"
+   ]
+  },
+  {
+   "k": "us-bev-slump",
+   "t": "미국 BEV 수요 부진에 북미 물량 축소",
+   "d": "down",
+   "sup": "down",
+   "cust": "",
+   "peer": "",
+   "why": "미국 시장 BEV 수요 부진에 따른 단기 외형 성장 축소가 위험으로 꼽혔다. 미국 전기차 판매가 더 줄면 히트펌프·전동 컴프레서 생산이 줄어 부품 공급사 주문도 준다.",
+   "src": [
+    "etoday-kiwoom"
+   ]
+  }
+ ],
  "generated": {
   "auto": true,
-  "manual": false,
+  "manual": true,
   "reviewed": false,
-  "ai_assisted": false,
-  "built_at": "2026-11-20T09:01:28+09:00"
+  "ai_assisted": true,
+  "built_at": "2026-11-20T16:12:28+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {

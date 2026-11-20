@@ -1,0 +1,77 @@
+{
+ "_설명": "금호석유화학 카드에서 사람이 쓴 부분. 만약에를 먼저 채움 (2026-11-19). 사전·세 갈래 미래는 예약 작업이 채운다.",
+ "as_of": "2026-11-19",
+ "ai_assisted": true,
+ "reviewed": false,
+ "whatif": [
+  {
+   "k": "us-glove-tariff",
+   "t": "미국 중국산 장갑 관세 100%에 NB라텍스 수요",
+   "d": "up",
+   "sup": "up",
+   "cust": "",
+   "peer": "",
+   "why": "미국이 2026년부터 중국산 라텍스 장갑 관세를 50%에서 100%로 올려 동남아 장갑 업체 수요가 는다는 분석이 나온다. 동남아 가동률이 오르면 NB라텍스 판매가 늘고 원료 주문도 는다.",
+   "src": [
+    "ibt-kumho4q"
+   ]
+  },
+  {
+   "k": "nbl-price-war",
+   "t": "NB라텍스 가격 경쟁 장기화",
+   "d": "down",
+   "sup": "",
+   "cust": "up",
+   "peer": "down",
+   "why": "3분기 합성고무 부문은 역래깅·수요 관망·NB라텍스 가격 경쟁 심화로 영업이익이 23억원에 그쳤다. 경쟁이 길어지면 장갑 업체는 원료를 싸게 사지만 NB라텍스를 만드는 회사들 수익은 준다.",
+   "src": [
+    "yna-kumho3q"
+   ]
+  },
+  {
+   "k": "ssbr-35kt",
+   "t": "SSBR 3만5000t 증설분 판매 확대",
+   "d": "up",
+   "sup": "up",
+   "cust": "up",
+   "peer": "",
+   "why": "연산 3만5000t SSBR 증설분이 1분기 상업 가동에 들어갔고 회사는 상업 판매 확대를 추진한다. 판매가 늘면 타이어 회사는 친환경 타이어용 고무를 더 구하기 쉬워지고 원료 주문도 는다.",
+   "src": [
+    "etoday-ssbr",
+    "ibt-kumho4q"
+   ]
+  },
+  {
+   "k": "pnb-phenol-stock",
+   "t": "금호피앤비화학 페놀 재고 적체 장기화",
+   "d": "down",
+   "sup": "down",
+   "cust": "",
+   "peer": "",
+   "why": "3분기 페놀유도체 부문은 전방 수요 부진·재고 소진 지연·역래깅으로 영업손실 625억원을 냈다. 재고가 계속 쌓이면 가동을 줄여야 해 원료 주문이 준다.",
+   "src": [
+    "yna-kumho3q"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "ibt-kumho4q",
+   "title": "금호석화, 안전·환경 다지고 고부가 확대…실적 반등 노린다",
+   "publisher": "IB토마토 · 2026.11.11",
+   "url": "https://newstomato.com/ReadNews.aspx?no=1320135"
+  },
+  {
+   "id": "yna-kumho3q",
+   "title": "금호석유화학 3분기 영업손실 208억원…'수요 부진·가격 약세'(종합)",
+   "publisher": "연합뉴스 · 2026.11.06",
+   "url": "https://www.koreancenter.or.kr/news/articleView.html?idxno=1435873"
+  },
+  {
+   "id": "etoday-ssbr",
+   "title": "금호석유화학, 고부가 시장 공략 속도…1분기 SSBR 설비 가동",
+   "publisher": "이투데이 · 2026.02.20",
+   "url": "https://www.etoday.co.kr/news/view/2557805"
+  }
+ ]
+}

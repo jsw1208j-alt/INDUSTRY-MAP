@@ -88,6 +88,18 @@
  },
  "sources": [
   {
+   "id": "irgo-isc3q",
+   "title": "ISC 3Q 실적발표 컨퍼런스콜 주요 내용 요약",
+   "publisher": "IRGO · 2026.10.27",
+   "url": "https://m.irgo.co.kr/IR자료/77064/TB/ISC-ISC--3Q-실적발표-컨퍼런스콜-주요-내용-요약-"
+  },
+  {
+   "id": "thebell-isc-capex",
+   "title": "[더벨]ISC, 반도체 테스트 소켓 증설 1000억 베팅",
+   "publisher": "머니투데이(더벨) · 2026.09.28",
+   "url": "https://www.mt.co.kr/article/2026092816419613805"
+  },
+  {
    "id": "dart",
    "title": "DART 정기보고서·공시 (자동 수집)",
    "publisher": "금융감독원 DART",
@@ -374,13 +386,76 @@
  "calendar_src": [
   "dart"
  ],
- "as_of": "2026-11-20",
+ "as_of": "2026-11-19",
+ "whatif": [
+  {
+   "k": "na-asic-ramp",
+   "t": "북미 ASIC 고객 소켓 본양산 확대",
+   "d": "up",
+   "sup": "up",
+   "cust": "",
+   "peer": "down",
+   "why": "3분기에 북미 ASIC 고객사에서 초도 양산 소켓을 수주했다. 본양산으로 커지면 소켓 소재·부품 주문이 늘고, 같은 물량을 노리는 리노공업 등 경쟁 소켓 회사 몫은 준다.",
+   "src": [
+    "irgo-isc3q"
+   ]
+  },
+  {
+   "k": "global-lta-3y",
+   "t": "글로벌 고객 3년 메모리·비메모리 장기공급계약",
+   "d": "up",
+   "sup": "up",
+   "cust": "",
+   "peer": "down",
+   "why": "글로벌 고객사와 3년간 메모리·비메모리 소켓 장기공급계약(LTA)을 협의 중이다. 맺어지면 3년 물량이 묶여 소재·부품 주문이 늘고, 그 고객을 두고 다투는 경쟁사 자리는 좁아진다.",
+   "src": [
+    "irgo-isc3q"
+   ]
+  },
+  {
+   "k": "vn-fab2-delay",
+   "t": "베트남 FAB2 가동 지연 (2027년 2분기 목표)",
+   "d": "down",
+   "sup": "down",
+   "cust": "down",
+   "peer": "up",
+   "why": "3분기에 소켓 후공정 생산능력이 모자라 매출 110억이 4분기로 밀렸고, 베트남 FAB2는 2027년 2분기 양산이 목표다. 늦어지면 장비 주문이 밀리고, 소켓을 제때 못 받는 고객 몫을 경쟁사가 채운다.",
+   "src": [
+    "irgo-isc3q",
+    "thebell-isc-capex"
+   ]
+  },
+  {
+   "k": "na-cpu-share",
+   "t": "북미 CPU 고객 소켓 점유율 이탈",
+   "d": "down",
+   "sup": "down",
+   "cust": "",
+   "peer": "up",
+   "why": "ISC는 북미 CPU 고객사 소켓 점유율이 100%라고 밝혔고, 경쟁사에 점유율을 뺏겼다는 시장 소문은 근거 없다고 했다. 실제로 이탈하면 소재 주문이 줄고 그 몫은 경쟁 소켓 회사로 간다.",
+   "src": [
+    "irgo-isc3q"
+   ]
+  },
+  {
+   "k": "mem-socket-price",
+   "t": "레거시 메모리 소켓 값 인상 (2027년 1분기 반영)",
+   "d": "up",
+   "sup": "",
+   "cust": "down",
+   "peer": "up",
+   "why": "레거시 메모리 소켓 값을 올렸고 4분기 수주분부터 추가로 올리며, 매출 반영은 2027년 1분기다. 인상이 자리 잡으면 메모리 회사의 시험 비용이 늘고, 같은 소켓을 파는 경쟁사도 값을 올리기 쉬워진다.",
+   "src": [
+    "irgo-isc3q"
+   ]
+  }
+ ],
  "generated": {
   "auto": true,
-  "manual": false,
+  "manual": true,
   "reviewed": false,
-  "ai_assisted": false,
-  "built_at": "2026-11-20T09:01:27+09:00"
+  "ai_assisted": true,
+  "built_at": "2026-11-20T16:12:28+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {

@@ -53,6 +53,36 @@
  },
  "sources": [
   {
+   "id": "dealsite-neonsat",
+   "title": "누리호 타고 우주 간 쎄트렉아이…그룹 내 역할은 '위성 본체'로 가닥",
+   "publisher": "딜사이트 · 2026.10.16",
+   "url": "https://dealsite.co.kr/articles/170683"
+  },
+  {
+   "id": "asiae-obsright",
+   "title": "[스페이스X이후의 K우주①]위성 만들던 쎄트렉아이, 이젠 '관측권'을 판다",
+   "publisher": "아시아경제 · 2026.08.03",
+   "url": "https://view.asiae.co.kr/article/2026080310193110794"
+  },
+  {
+   "id": "dart-fac-1113",
+   "title": "쎄트렉아이 신규시설투자 공시",
+   "publisher": "DART · 2026.11.13",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113901075"
+  },
+  {
+   "id": "ka-fac-1113",
+   "title": "쎄트렉아이, 403억 원 규모 위성 반복생산 시설투자 결정",
+   "publisher": "노잉에셋 · 2026.11.13",
+   "url": "https://www.knowingasset.com/app/calendar/15314"
+  },
+  {
+   "id": "dart-order-1118",
+   "title": "쎄트렉아이 수주 공시 (oooo 성능개량)",
+   "publisher": "DART · 2026.11.18",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261118900192"
+  },
+  {
    "id": "dart",
    "title": "DART 정기보고서·공시 (자동 수집)",
    "publisher": "금융감독원 DART",
@@ -356,13 +386,64 @@
  "calendar_src": [
   "dart"
  ],
- "as_of": "2026-11-20",
+ "as_of": "2026-11-19",
+ "whatif": [
+  {
+   "k": "neonsat-nuri6",
+   "t": "네온샛 7~11호 누리호 6차 발사",
+   "d": "up",
+   "sup": "up",
+   "cust": "",
+   "peer": "",
+   "why": "본체와 광학카메라를 맡은 네온샛 2~6호 5기가 누리호 5차로 모두 목표 궤도에 들어갔고, 7~11호는 내년 하반기 6차 발사에 실린다. 성공하면 소형위성 연속 생산 실적이 쌓여 부품 공급사 주문도 이어진다.",
+   "src": [
+    "dealsite-neonsat"
+   ]
+  },
+  {
+   "k": "guryong-403",
+   "t": "대전 구룡동 403억 위성 반복생산 시설",
+   "d": "mixed",
+   "sup": "up",
+   "cust": "",
+   "peer": "",
+   "why": "자기자본의 17% 규모인 403억원을 2028년 12월까지 대전 구룡동 위성 반복생산 시설에 넣기로 공시했다. 완공되면 위성을 더 빨리 많이 만들지만 그 전까지 투자 부담이 크고, 설비·부품 공급사 주문은 는다.",
+   "src": [
+    "dart-fac-1113",
+    "ka-fac-1113"
+   ]
+  },
+  {
+   "k": "own-sat2-2028",
+   "t": "자체 관측위성 2호 2028년 발사·관측권 판매",
+   "d": "up",
+   "sup": "up",
+   "cust": "up",
+   "peer": "",
+   "why": "직접 운용하는 위성으로 영상과 관측권을 팔기 시작했고, 두 번째 위성은 2028년 발사 계약을 마쳐 기존 고객이 선계약 뜻을 밝혔다. 뜨면 관측 공급이 늘어 영상 고객은 받을 물량이 늘고 위성 부품 주문도 는다.",
+   "src": [
+    "asiae-obsright"
+   ]
+  },
+  {
+   "k": "upgrade-119",
+   "t": "비공개 성능개량 사업 119억 수주",
+   "d": "up",
+   "sup": "up",
+   "cust": "",
+   "peer": "",
+   "why": "11월 18일 사업 이름을 가린 성능개량 사업을 약 119억원에 수주했다고 공시했다. 계약대로 진행되면 개량 작업 매출이 늘고 관련 부품·장비 공급사 주문도 는다.",
+   "src": [
+    "dart-order-1118"
+   ]
+  }
+ ],
  "generated": {
   "auto": true,
-  "manual": false,
+  "manual": true,
   "reviewed": false,
-  "ai_assisted": false,
-  "built_at": "2026-11-20T11:54:00+09:00"
+  "ai_assisted": true,
+  "built_at": "2026-11-20T16:12:28+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {

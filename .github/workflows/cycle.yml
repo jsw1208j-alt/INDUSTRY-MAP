@@ -23,7 +23,7 @@ concurrency:
 jobs:
   cycle:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -37,6 +37,9 @@ jobs:
         run: python -m unittest -q test_cycle.py
 
       - name: 지표 받기
+        timeout-minutes: 14
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: python -u tools/cycle.py
 
       - name: 결과 저장

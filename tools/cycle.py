@@ -24,6 +24,7 @@ import csv
 import datetime as dt
 import io
 import json
+import os
 import re
 import sys
 import time
@@ -50,13 +51,22 @@ def save(p, obj):
     Path(p).write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
 
 
-def get(url, hdr=None, tries=3, timeout=20):
+def get(url, hdr=None, tries=2, timeout=12, deadline=30):
+    """deadline: 한 번 받는 데 쓰는 전체 시간 상한(초). 느리게 조금씩 흘러오는 응답에 묶이지 않게 조각으로 읽는다"""
     last = None
     for i in range(tries):
         try:
             req = urllib.request.Request(url, headers=dict({"User-Agent": UA, "Accept": "*/*"}, **(hdr or {})))
+            t0, buf = time.time(), []
             with urllib.request.urlopen(req, timeout=timeout) as r:
-                return r.read().decode("utf-8", "replace")
+                while True:
+                    b = r.read(65536)
+                    if not b:
+                        break
+                    buf.append(b)
+                    if time.time() - t0 > deadline:
+                        raise TimeoutError("%d초 안에 다 받지 못함" % deadline)
+            return b"".join(buf).decode("utf-8", "replace")
         except Exception as e:  # noqa: BLE001
             last = e
             if getattr(e, "code", 0) == 404:
@@ -96,7 +106,13 @@ def parse_sina(text):
 def fetch(src):
     t = src.get("type")
     if t == "fred":
-        return parse_fred(get("https://fred.stlouisfed.org/graph/fredgraph.csv?id=" + src["sym"]))
+        start = (dt.date.today() - dt.timedelta(days=3653 + 120)).isoformat()      # 10년 남짓만 (파일을 작게)
+        key = os.environ.get("FRED_API_KEY")
+        if key:                                       # 키가 있으면 공식 API (csv 주소가 막힐 때를 대비)
+            d = json.loads(get("https://api.stlouisfed.org/fred/series/observations?series_id=%s&api_key=%s&file_type=json&observation_start=%s"
+                               % (src["sym"], key, start)))
+            return [(o["date"], float(o["value"])) for o in d.get("observations") or [] if o.get("value") not in (".", "", None)]
+        return parse_fred(get("https://fred.stlouisfed.org/graph/fredgraph.csv?id=%s&cosd=%s" % (src["sym"], start)))
     if t == "sina":
         s = src["sym"]
         return parse_sina(get("https://stock2.finance.sina.com.cn/futures/api/jsonp.php/var%%20_%s=/"
@@ -256,19 +272,25 @@ def main(argv):
         print("넣음:", argv[1:4])
         return 0
     old = load(OUT, {}) or {}
-    raw, errs = {}, {}
+    raw, errs, dead = {}, {}, {}
     if "--offline" not in argv:
         for ind in conf.get("ind") or []:
             src = ind.get("src") or {}
             if src.get("type") not in ("fred", "sina"):
+                continue
+            if dead.get(src["type"], 0) >= 3:            # 한 출처가 연달아 3번 막히면 그 출처는 이번에 건너뛴다 (시간 초과로 전체가 멈추지 않게)
+                errs[ind["id"]] = "출처가 연달아 막혀 건너뜀"
                 continue
             try:
                 rows = fetch(src)
                 if len(rows) < 2:
                     raise RuntimeError("값이 너무 적음 (%d)" % len(rows))
                 raw[ind["id"]] = rows
+                dead[src["type"]] = 0
             except Exception as e:  # noqa: BLE001
                 errs[ind["id"]] = str(e)[:100]
+                dead[src["type"]] = dead.get(src["type"], 0) + 1
+            print("  받음" if ind["id"] in raw else "  실패", ind["id"], flush=True)
             time.sleep(0.4)
     res = build(conf, raw, readings, old, errs)
     save(OUT, res)

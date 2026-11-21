@@ -77,15 +77,17 @@ class Rules(unittest.TestCase):
         self.assertNotIn("kcarbon", r)
         self.assertNotIn("dongsung", r)
         self.assertEqual(r["hwengine"]["dir"], "up")          # 엔진은 선종과 상관없이 들어간다 (공시로 확인된 거래)
-        self.assertEqual(r["posco"]["dir"], "")              # 후판: 거래 크기 미확인 → 연결만
-        self.assertTrue(r["posco"].get("weak"))
+        self.assertEqual(r["posco"]["dir"], "up")            # 후판: 거래 크기 미확인 → 방향은 붙되 추정
+        self.assertTrue(r["posco"].get("est"))
+        self.assertNotIn("est", r["hwengine"])               # 공시로 확인된 거래는 확인
 
     def test_lng_carrier_reaches_insulation(self):
         f = fact(text="한화오션이 LNG운반선 4척을 1조원에 수주했다.", kind="order",
                  companies=["hanwhaocean"], impact=[{"co": "hanwhaocean", "dir": "up", "sup": "up"}])
         r = by_id(S.spread(G(), f))
         self.assertEqual(r["kcarbon"]["dir"], "up")
-        self.assertEqual(r["dongsung"]["dir"], "")           # 지도 거래는 있으나 공시 짝 없음 → 연결
+        self.assertNotIn("est", r["kcarbon"])
+        self.assertEqual((r["dongsung"]["dir"], r["dongsung"]["est"]), ("up", True))   # 지도 거래는 있으나 공시 짝 없음 → 추정
 
     def test_acquisition_not_to_rivals(self):
         f = fact(text="하이브재팬이 일본 엔터사 키홀더 지분 50.1%를 1057억원에 사들인다.", kind="deal",
@@ -144,9 +146,10 @@ class Rules(unittest.TestCase):
                  impact=[{"co": "skh", "dir": "up", "sup": "up"}])
         r = by_id(S.spread(G(), f))
         self.assertEqual(r["hanmi"]["dir"], "up")            # 공시 30%
-        self.assertEqual(r["tsmc"]["dir"], "")               # 보고서 0.5% < 2%
-        self.assertEqual(r["asml"]["dir"], "")
-        self.assertTrue(r["asml"].get("weak"))
+        self.assertEqual((r["tsmc"]["dir"], r["tsmc"]["est"]), ("up", True))   # 보고서 0.5% < 2% → 추정
+        self.assertTrue(r["asml"]["est"])
+        self.assertFalse(S.sure(r["asml"]))
+        self.assertTrue(S.sure(r["hanmi"]))
 
     def test_memory_scope(self):
         f = fact(text="SK하이닉스가 낸드 감산을 발표했다.", kind="market", companies=["skh"],
@@ -189,6 +192,22 @@ class Rules(unittest.TestCase):
         r = by_id(S.spread(G(), f))
         self.assertNotIn("hanwhaocean", r)                   # 같은 경쟁 묶음이지만 참가자가 아님
         self.assertEqual(r["hhi"]["lv"], 0)                  # 참가자는 이름이 나온 회사 그대로
+
+    def test_confirmed_beats_estimate(self):
+        # 같은 회사에 확인된 호재와 추정 악재가 함께 닿으면 확인된 쪽을 따른다
+        g = S.Graph({"names": {}, "edges": [["hwengine", "hanwhaocean", "선박 엔진", ["ship"]]],
+                     "peers": [{"ch": "ship", "t": "엔진", "m": ["hwengine", "hhme"]}]}, rules=RULES, pair=S.pair_fn(WEIGHTS, CUST))
+        f = fact(text="한화오션 VLCC 2척 수주, HD현대마린엔진 화재", kind="accident", companies=["hanwhaocean", "hhme"],
+                 impact=[{"co": "hanwhaocean", "dir": "up", "sup": "up"}, {"co": "hhme", "dir": "down", "peer": "down"}])
+        r = by_id(S.spread(g, f))
+        self.assertEqual(r["hwengine"]["dir"], "up")
+        self.assertNotIn("est", r["hwengine"])
+
+    def test_core_edge_counts_as_confirmed(self):
+        g = S.Graph({"names": {}, "edges": [["hanmi", "skh", "TC 본더", ["hbm"], {"core": "https://example.com/src"}]], "peers": []},
+                    rules=RULES, pair=lambda s, c: None)
+        f = fact(text="SK하이닉스 HBM 증설", kind="invest", companies=["skh"], impact=[{"co": "skh", "dir": "up", "sup": "up"}])
+        self.assertTrue(S.sure(by_id(S.spread(g, f))["hanmi"]))
 
     def test_no_rules_is_legacy(self):
         g = S.Graph(GRAPH)

@@ -99,11 +99,14 @@ class Graph:
         self.ins, self.outs, self.peers_of = {}, {}, {}
         self.R = Rules(rules) if rules else None
         self.pair, self.direct = pair, direct
+        self.core = {}
         names = (graph or {}).get("names") or {}
         self.is_ent = is_ent or (lambda i: len(names.get(i) or ()) > 1 and names[i][1] == "—")
         for e in (graph or {}).get("edges") or []:
             if len(e) > 4 and isinstance(e[4], dict) and e[4].get("ended"):
                 continue
+            if len(e) > 4 and isinstance(e[4], dict) and e[4].get("core"):
+                self.core[e[0] + ">" + e[1]] = e[4]["core"]
             self.outs.setdefault(e[0], []).append(e)
             self.ins.setdefault(e[1], []).append(e)
         for p in (graph or {}).get("peers") or []:
@@ -158,6 +161,8 @@ def strong(G, sup, cust):
     R = G.R
     if not R:
         return True
+    if G.core.get(sup + ">" + cust):
+        return True
     p = G.pair(sup, cust) if G.pair else None
     if not p:
         return False
@@ -201,14 +206,15 @@ def spread(G, fact):
     hold = fact_hold(R, fact)
     fs = scopes_of(R, fact_text(fact), "fact")
 
-    def put(i, d, lv, via, rel, label, weak=False):
+    def put(i, d, lv, via, rel, label, est=False):
         r = res.get(i)
         if r and r["lv"] == 0:
             return
+        est = bool(d and est)
         if not r:
             r = res[i] = {"id": i, "dir": d, "lv": lv, "why": []}
-            if weak:
-                r["weak"] = True
+            if est:
+                r["est"] = True
             order.append(r)
         else:
             if lv < r["lv"]:
@@ -217,10 +223,24 @@ def spread(G, fact):
                 pass
             elif not r["dir"]:
                 r["dir"] = d
-                r.pop("weak", None)
-            elif r["dir"] != d:
+                if est:
+                    r["est"] = True
+                else:
+                    r.pop("est", None)
+            elif r["dir"] == d:
+                if not est:
+                    r.pop("est", None)
+            elif r.get("est") and not est:
+                r["dir"] = d
+                r.pop("est", None)
+            elif not r.get("est") and est:
+                pass
+            else:
                 r["dir"] = "mixed"
-        r["why"].append({"via": via, "rel": rel, "label": label or "", "dir": d})
+        w = {"via": via, "rel": rel, "label": label or "", "dir": d}
+        if est:
+            w["est"] = True
+        r["why"].append(w)
 
     marks = {e.get("co"): e for e in fact.get("impact") or []}
     for i in fact.get("companies") or []:
@@ -238,21 +258,19 @@ def spread(G, fact):
                 for i, label in p["sup"]:
                     if not item_ok(R, fs, label):
                         continue
-                    ok = not hold and strong(G, i, co)
-                    put(i, e["sup"] if ok else "", 1, co, "sup", label, (not hold) and not ok)
+                    put(i, "" if hold else e["sup"], 1, co, "sup", label, not strong(G, i, co))
             if e.get("cust"):
                 for i, label in p["cust"]:
                     if not item_ok(R, fs, label):
                         continue
-                    ok = not hold and strong(G, co, i)
-                    put(i, e["cust"] if ok else "", 1, co, "cust", label, (not hold) and not ok)
+                    put(i, "" if hold else e["cust"], 1, co, "cust", label, not strong(G, co, i))
         if e.get("peer") and not hold and peer_ok(G, fact, e):
             for i, label in G.rivals(co, chain):
                 if fact.get("peer_only") is not None and i not in fact["peer_only"]:
                     continue
                 if not item_ok(R, fs, label):
                     continue
-                put(i, e["peer"], 1, co, "peer", label)
+                put(i, e["peer"], 1, co, "peer", label, bool(R))      # 경쟁사 번짐은 크기를 모르니 추정
     if hold:
         for r in order:
             if r["lv"] == 1:
@@ -265,12 +283,12 @@ def spread(G, fact):
             if d in ("up", "down") and d != r["dir"]:
                 r["conflict"] = d
                 r["dir"] = ""
-    for r in [x for x in order if x["lv"] == 1 and x["dir"]]:
+    for r in [x for x in order if x["lv"] == 1 and x["dir"] and not x.get("est")]:
         if G.is_ent(r["id"]):
             continue
         seen = set()
         for w in list(r["why"]):
-            if w["rel"] not in ("sup", "cust") or not w["dir"] or (w["rel"] + w["dir"]) in seen:
+            if w["rel"] not in ("sup", "cust") or not w["dir"] or w.get("est") or (w["rel"] + w["dir"]) in seen:
                 continue
             seen.add(w["rel"] + w["dir"])
             p = G.partners(r["id"], chain, True)
@@ -284,10 +302,17 @@ def spread(G, fact):
     return order
 
 
-def pair_fn(weights, customers=None):
-    """(공급하는 쪽, 받는 쪽) → {dart, ratio}. v2.html 의 wPair·wBig 와 같은 값"""
+def sure(r):
+    """성적 계산(알림·조용한 종목·공시보다 먼저)에 쓰는 '확인된 방향'인가"""
+    return bool(r.get("dir")) and not r.get("est")
+
+
+def pair_fn(weights, customers=None, sec=None):
+    """(공급하는 쪽, 받는 쪽) → {dart, ratio}. v2.html 의 spPair 와 같은 값.
+    비중은 DART 공급계약(연환산), 정기보고서 주요 매출처(customers.json), SEC 10-K 주요 고객(customers_sec.json) 가운데 큰 값"""
     wp = (weights or {}).get("pairs") or {}
-    cp = (customers or {}).get("pairs") or {}
+    cp = dict((sec or {}).get("pairs") or {})
+    cp.update((customers or {}).get("pairs") or {})          # 같은 짝이면 정기보고서를 먼저
 
     def f(sup, cust):
         k = sup + ">" + cust
@@ -336,7 +361,7 @@ def direct_fn(facts, days=1):
     return g
 
 
-def make(graph, facts=(), weights=None, customers=None, rules=None):
+def make(graph, facts=(), weights=None, customers=None, rules=None, sec=None):
     """저장소 파일로 번짐 그래프를 만든다 (레이더·조용한 종목·공시보다 먼저가 같이 쓴다).
     facts 를 주면 '직접 증거 우선'(그 무렵 그 회사 자기 사실과 반대면 번진 방향을 지움)을 켠다."""
     def load(p):
@@ -347,4 +372,26 @@ def make(graph, facts=(), weights=None, customers=None, rules=None):
     rules = rules if rules is not None else load_rules()
     weights = weights if weights is not None else load("data/weights.json")
     customers = customers if customers is not None else load("data/customers.json")
-    return Graph(graph, rules=rules, pair=pair_fn(weights, customers), direct=direct_fn(list(facts)) if facts else None)
+    sec = sec if sec is not None else load("data/customers_sec.json")
+    return Graph(graph, rules=rules, pair=pair_fn(weights, customers, sec), direct=direct_fn(list(facts)) if facts else None)
+
+
+def apply_confirms(facts, conf=None):
+    """data/confirm.json(tools/promote.py: 나중에 DART·다른 언론으로 확인된 단독 보도)을 사실에 덧입힌다. 새 목록을 돌려준다."""
+    if conf is None:
+        try:
+            conf = json.loads((ROOT / "data/confirm.json").read_text(encoding="utf-8"))
+        except (FileNotFoundError, ValueError):
+            conf = {}
+    rows = (conf or {}).get("rows") or {}
+    out = []
+    for f in facts:
+        r = rows.get(f.get("id"))
+        if r:
+            f = dict(f, promoted=r.get("by"))
+            if r.get("by") == "dart":
+                f["dart"] = True
+            else:
+                f["status"] = "confirmed"
+        out.append(f)
+    return out

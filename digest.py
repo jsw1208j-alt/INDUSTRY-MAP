@@ -314,6 +314,13 @@ def check(draft, news, chains, companies, monthly=False, ctx=None):
             continue
         for i, f in enumerate(facts):
             where = f"{chain}[{i}]"
+            if f.get("confirms"):                  # 이미 실린 단독 보도를 다른 언론이 확인: 새 사실 대신 출처만 더한다
+                op, cerrs = confirm_op(f, chain, ctx)
+                if cerrs:
+                    errors.extend(f"{where} {m}" for m in cerrs)
+                else:
+                    ok.append(op)
+                continue
             text = (f.get("text") or "").strip()
             errs = []
             if not (TEXT_MIN <= len(text) <= TEXT_MAX):
@@ -383,12 +390,56 @@ def check(draft, news, chains, companies, monthly=False, ctx=None):
     return ok, errors
 
 
+def confirm_op(f, chain, ctx):
+    """{"confirms": 지난 사실 id, "sources": [새 언론 출처(근거 구절 포함)]} 검사 → (작업, 오류)"""
+    errs = []
+    tid = f.get("confirms")
+    srcs = f.get("sources") or []
+    hist = {h.get("id"): h for h in ((ctx or {}).get("history") or [])}
+    if ctx is not None and tid not in hist:
+        errs.append(f"confirms 의 사실을 찾을 수 없음: {tid}")
+    if not srcs:
+        errs.append("confirms 에 새 출처가 없음")
+    for s in srcs:
+        if not re.match(r"^https?://", s.get("url") or "") or factcheck.GOOGLE.match(s.get("url") or ""):
+            errs.append("confirms 의 출처는 언론사 원문 링크여야 함 (구글 뉴스 링크 안 됨)")
+        if len((s.get("evidence") or "").strip()) < 4:
+            errs.append("confirms 의 출처마다 같은 일을 다룬 근거 구절이 있어야 함")
+        if not (s.get("name") or "").strip():
+            errs.append("출처 이름 없음")
+    return {"_confirm": tid, "chain": chain, "sources": [{"name": s.get("name", "").strip(), "url": s.get("url")} for s in srcs]}, errs
+
+
+def apply_confirms(chains, ops, now):
+    """confirms 작업을 실린 사실에 적용: 출처를 더하고, 언론이 둘 이상이면 confirmed 로 올린다"""
+    by = {}
+    for op in ops:
+        by.setdefault(op["_confirm"], []).extend(op["sources"])
+    n = 0
+    for ch, rows in (chains or {}).items():
+        for r in rows:
+            add = by.get(r.get("id"))
+            if not add:
+                continue
+            have = {s["name"] for s in r.get("sources") or []}
+            r["sources"] = (r.get("sources") or []) + [s for s in add if s["name"] not in have]
+            names = {s["name"] for s in r["sources"] if s.get("name")}
+            r["outlets"] = len(names)
+            if len(names) >= 2 and r.get("status") != "confirmed":
+                r["status"] = "confirmed"
+                r["confirmed_at"] = iso(now)
+            n += 1
+    return n
+
+
 def publish(ok, window, prev=None, now=None):
     now = now or dt.datetime.now(dt.timezone.utc)
     keep_from = now - dt.timedelta(hours=KEEP_HOURS)
     chains = {}
     for chain, facts in ((prev or {}).get("chains") or {}).items():
-        chains[chain] = [f for f in facts if parse_ts(f["window_to"]) >= keep_from]
+        chains[chain] = [dict(f) for f in facts if parse_ts(f["window_to"]) >= keep_from]
+    apply_confirms(chains, [f for f in ok if f.get("_confirm")], now)
+    ok = [f for f in ok if not f.get("_confirm")]
     fresh = {}
     for f in ok:                                   # 초안에 적은 순서(중요한 것 먼저)를 지킨다
         row = {k: v for k, v in f.items() if k != "chain"}
@@ -415,7 +466,9 @@ def publish_month(ok, prev=None, now=None):
     keep_from = (now - dt.timedelta(days=MONTH_KEEP_DAYS)).strftime("%Y-%m-%d")
     chains = {}
     for chain, facts in ((prev or {}).get("chains") or {}).items():
-        chains[chain] = [f for f in facts if f.get("date", "") >= keep_from]
+        chains[chain] = [dict(f) for f in facts if f.get("date", "") >= keep_from]
+    apply_confirms(chains, [f for f in ok if f.get("_confirm")], now)
+    ok = [f for f in ok if not f.get("_confirm")]
     fresh = {}
     for f in ok:
         row = {k: v for k, v in f.items() if k != "chain"}
@@ -441,7 +494,7 @@ def publish_month(ok, prev=None, now=None):
 def train_rows(draft, ok, news, store, now=None):
     now = now or dt.datetime.now(dt.timezone.utc)
     clusters = {c["id"]: c for items in (news or {}).get("chains", {}).values() for c in items}
-    want = {f["id"]: f for f in ok}
+    want = {f["id"]: f for f in ok if f.get("id")}
     rows = []
     for chain, facts in (draft.get("chains") or {}).items():
         for d in facts:

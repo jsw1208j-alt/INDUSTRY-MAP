@@ -34,7 +34,7 @@ def hits(G, f, chain):
         if r["lv"] == 0:
             e = marks.get(r["id"])
             out[r["id"]] = [0, (e or {}).get("dir") or ("" if e else (f.get("tone") or "")), "", ""]
-        elif r["lv"] == 1 and r["dir"]:
+        elif r["lv"] == 1 and SR.sure(r):                 # 알림은 확인된 방향만 (추정은 화면에만)
             w = r["why"][0]
             out[r["id"]] = [1, r["dir"], w["via"], w["rel"]]
     return out
@@ -45,6 +45,7 @@ def shown_at(f):
 
 
 def build(digest, graph, now, rules=None):
+    digest = {"chains": {ch: SR.apply_confirms(fs) for ch, fs in (digest.get("chains") or {}).items()}}   # 나중에 확인된 단독 보도
     G = SR.make(graph, [f for L_ in (digest.get("chains") or {}).values() for f in L_], rules=rules)
     names = graph.get("names") or {}
     cut = (now - dt.timedelta(hours=KEEP_HOURS)).strftime("%Y-%m-%dT%H:%M:%SZ")

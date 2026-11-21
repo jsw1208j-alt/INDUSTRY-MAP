@@ -361,7 +361,8 @@ def check_fact(f, fid, evid, window, ctx):
     dup = repeat_of({"text": text, "companies": f.get("companies"), "_id": fid}, day, hist, R["history_days"])
     up = f.get("update_of")
     if dup and up != dup.get("id"):
-        errs.append(f"이미 실린 사실과 같은 일로 보임 ({dup.get('day')} {str(dup.get('text'))[:40]}…) — 새로 바뀐 점이 있으면 update_of 에 그 id({dup.get('id')})를 적고 바뀐 점을 문장에 쓸 것, 없으면 빼기")
+        errs.append(f"이미 실린 사실과 같은 일로 보임 ({dup.get('day')} {str(dup.get('text'))[:40]}…) — 새로 바뀐 점이 있으면 update_of 에 그 id({dup.get('id')})를 적고 바뀐 점을 문장에 쓸 것. "
+                    f"다른 언론이 같은 일을 보도한 것뿐이면 새 사실 대신 {{\"confirms\": \"{dup.get('id')}\", \"sources\": [...]}} 로 적어 그 사실을 '확인'으로 올린다")
     if up:
         old = next((h for h in hist if h.get("id") == up), None)
         if not old:

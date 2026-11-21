@@ -81,7 +81,7 @@ def spread1(G, f):
     """spread.js 의 1단계 가운데 방향이 붙은 곳: [(id, dir, via, rel)]. 이름이 나온 회사는 빼고, 방향이 갈리면 mixed"""
     out = []
     for r in SR.spread(G, dict(f, chain=f.get("_chain"))):
-        if r["lv"] == 1 and r["dir"]:
+        if r["lv"] == 1 and SR.sure(r):                    # 조용한 종목은 확인된 방향만 (추정은 3개월 채점 뒤)
             w = r["why"][0]
             out.append((r["id"], r["dir"], w["via"], w["rel"]))
     return out
@@ -170,6 +170,7 @@ def main(argv):
     for ch, f in L.fact_list(month, digest):
         if f_key(f):
             facts.append(dict(f, _chain=ch))
+    facts = SR.apply_confirms(facts)                       # 나중에 확인된 단독 보도
     rows = compute(facts, W.load(ROOT / "data/graph.json", {}) or {}, W.load(ROOT / "config/companies.json", {}) or {},
                    W.load(ROOT / "data/prices/index.json", {}) or {}, W.load(ROOT / "data/buzz.json", {}) or {},
                    W.load(ROOT / "data/weights.json", {}) or {}, W.load(ROOT / "data/customers.json", {}) or {}, today)

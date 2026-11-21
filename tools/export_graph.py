@@ -25,7 +25,24 @@ def meta(e):
     return m
 
 
-edges = [[e[0], e[1], e[2], e[4] if isinstance(e[4], list) else [e[4]]] + ([meta(e)] if meta(e) else []) for e in E]
+# 사람이 출처를 붙여 지정한 핵심 거래 (config/core_edges.json): 출처·확인한 날이 있는 줄만, 지도에 있는 거래에만 붙인다
+CORE = {}
+for c in (json.loads((ROOT / "config/core_edges.json").read_text(encoding="utf-8")).get("edges") if (ROOT / "config/core_edges.json").exists() else []):
+    if c.get("sup") and c.get("cust") and str(c.get("src", "")).startswith("http") and c.get("checked"):
+        CORE[(c["sup"], c["cust"])] = c["src"]
+
+
+def meta2(e):
+    m = meta(e)
+    if (e[0], e[1]) in CORE:
+        m["core"] = CORE[(e[0], e[1])]
+    return m
+
+
+edges = [[e[0], e[1], e[2], e[4] if isinstance(e[4], list) else [e[4]]] + ([meta2(e)] if meta2(e) else []) for e in E]
+missing = [k for k in CORE if not any((e[0], e[1]) == k for e in E)]
+if missing:
+    print("핵심 거래 가운데 지도에 없는 짝:", missing)
 peers = [{"ch": p["ch"], "t": p["t"], "m": [x for x in p["m"] if x in names]} for p in PEERS]
 (ROOT / "data/graph.json").write_text(json.dumps({"names": names, "edges": edges, "inv": INV, "peers": peers}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 print("graph", len(names), "회사", len(edges), "관계", len(peers), "경쟁 묶음")

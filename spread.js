@@ -12,8 +12,11 @@
 //   1) 사실 자격: 여러 언론이 확인했거나 DART 로 확인된 사실만 옆으로 번진다. 단독 보도·기대·전망·제목만 본 사실·
 //      이미 공개된 일을 늦게 다룬 사실은 이름이 나온 회사만 표시하고, 옆 회사는 방향 없이 '연결'로만 보인다 (hold).
 //   2) 품목: 사실이 가리킨 품목(VLCC, LNG선, HBM, 변압기 …)과 거래 품목이 같은 갈래에서 어긋나면 번지지 않는다.
-//   3) 비중: 1단계 공급사·고객사는 DART 공급계약이나 공시 연환산·정기보고서 비중으로 거래 크기가 확인될 때만 방향을 붙인다.
-//      확인 안 된 거래는 방향 없이 '연결'(weak). 2단계는 두 다리 모두 확인된 거래일 때만.
+//   3) 비중: 1단계 공급사·고객사는 세 단계로 나눈다.
+//      확인(est 없음) = DART 공급계약·정기보고서·SEC 주요 고객·사람이 출처를 붙인 핵심 거래로 크기가 확인된 짝.
+//      추정(est: true) = 크기는 모르지만 사실 자격과 품목이 맞는 짝. 방향은 붙이되 화면에 '추정'으로 보이고,
+//                        알림·조용한 종목·공시보다 먼저 같은 성적 계산에는 쓰지 않는다. 경쟁사 번짐도 추정이다.
+//      2단계는 확인된 1단계에서 확인된 거래로만.
 //   4) 경쟁사: 사고·파업·제재처럼 한쪽이 잃으면 다른 쪽이 얻는 일, 또는 입찰·점유율처럼 경쟁이 문장에 드러난 일만 반대 방향.
 //      업계 전체에 부는 일(정책·업황·관세…)은 같은 방향만. 인수·실적·투자·전망 등은 경쟁사로 번지지 않는다.
 //   4-1) 참가자가 정해진 일(입찰·선정)은 fact.peer_only 에 적힌 회사에게만 경쟁사 번짐을 준다.
@@ -85,6 +88,7 @@
   function strong(G, sup, cust) {
     var R = G.R;
     if (!R) return true;
+    if (G.core[sup + ">" + cust]) return true;
     var p = G.pair ? G.pair(sup, cust) : null;
     if (!p) return false;
     if (R.weight.dart_any !== false && p.dart) return true;
@@ -120,9 +124,10 @@
   function build(edges, peers, isEnt, opts) {
     opts = opts || {};
     var G = { ins: {}, outs: {}, peersOf: {}, isEnt: isEnt || function () { return false; },
-      R: compile(opts.rules), pair: opts.pair || null, direct: opts.direct || null };
+      R: compile(opts.rules), pair: opts.pair || null, direct: opts.direct || null, core: {} };
     (edges || []).forEach(function (e) {
       if (e[4] && e[4].ended) return;                 // 끝난 거래 (지도에 '종료'로 적힌 것)
+      if (e[4] && e[4].core) G.core[e[0] + ">" + e[1]] = e[4].core;   // 사람이 출처를 붙여 지정한 핵심 거래 (config/core_edges.json)
       (G.outs[e[0]] = G.outs[e[0]] || []).push(e);
       (G.ins[e[1]] = G.ins[e[1]] || []).push(e);
     });
@@ -177,23 +182,30 @@
     return out;
   }
 
-  // 사실 하나가 번지는 곳. [{ id, dir: "up"|"down"|"mixed"|"", lv: 0|1|2, why: [{ via, rel, label, dir }], weak?, hold?, conflict? }]
+  // 사실 하나가 번지는 곳. [{ id, dir: "up"|"down"|"mixed"|"", lv: 0|1|2, why: [{ via, rel, label, dir, est }], est?, hold?, conflict? }]
   //   rel: "sup"(via 의 공급사) "cust"(via 의 고객사) "peer"(via 의 경쟁사) "sup2" "cust2"(한 다리 더)
-  //   dir 이 "" 인 1단계 줄 = 방향 없이 '연결'만: weak(거래 크기 미확인) · hold(사실 자격 없음: 까닭) · conflict(그 회사 자기 사실과 반대)
+  //   est: 방향은 있지만 추정(거래 크기 미확인·경쟁사). 없으면 확인.
+  //   dir 이 "" 인 1단계 줄 = 방향 없이 '연결'만: hold(사실 자격 없음: 까닭) · conflict(그 회사 자기 사실과 반대)
   function spread(G, fact) {
     var R = G.R, res = {}, order = [], chain = fact.chain || null;
     var hold = factHold(R, fact), fs = scopesOf(R, factText(fact), "fact");
-    function put(id, dir, lv, via, rel, label, weak) {
+    function put(id, dir, lv, via, rel, label, est) {
       var r = res[id];
       if (r && r.lv === 0) return;                    // 기사에 이름이 나온 회사는 직접 표시를 따른다
-      if (!r) { r = res[id] = { id: id, dir: dir, lv: lv, why: [] }; if (weak) r.weak = true; order.push(r); }
+      est = !!(dir && est);
+      if (!r) { r = res[id] = { id: id, dir: dir, lv: lv, why: [] }; if (est) r.est = true; order.push(r); }
       else {
         if (lv < r.lv) r.lv = lv;
         if (!dir) { /* 방향 없는 연결은 기존 방향을 바꾸지 않는다 */ }
-        else if (!r.dir) { r.dir = dir; delete r.weak; }
-        else if (r.dir !== dir) r.dir = "mixed";
+        else if (!r.dir) { r.dir = dir; if (est) r.est = true; else delete r.est; }
+        else if (r.dir === dir) { if (!est) delete r.est; }
+        else if (r.est && !est) { r.dir = dir; delete r.est; }   // 확인된 방향이 추정을 이긴다
+        else if (!r.est && est) { /* 확인된 방향을 지킨다 */ }
+        else r.dir = "mixed";
       }
-      r.why.push({ via: via, rel: rel, label: label || "", dir: dir });
+      var w = { via: via, rel: rel, label: label || "", dir: dir };
+      if (est) w.est = true;
+      r.why.push(w);
     }
     var marks = {};
     (fact.impact || []).forEach(function (e) { marks[e.co] = e; });
@@ -208,19 +220,17 @@
         var p = partners(G, e.co, chain, false);
         if (e.sup) p.sup.forEach(function (x) {
           if (!itemOK(R, fs, x.label)) return;
-          var ok = !hold && strong(G, x.id, e.co);
-          put(x.id, ok ? e.sup : "", 1, e.co, "sup", x.label, !hold && !ok);
+          put(x.id, hold ? "" : e.sup, 1, e.co, "sup", x.label, !strong(G, x.id, e.co));
         });
         if (e.cust) p.cust.forEach(function (x) {
           if (!itemOK(R, fs, x.label)) return;
-          var ok = !hold && strong(G, e.co, x.id);
-          put(x.id, ok ? e.cust : "", 1, e.co, "cust", x.label, !hold && !ok);
+          put(x.id, hold ? "" : e.cust, 1, e.co, "cust", x.label, !strong(G, e.co, x.id));
         });
       }
       if (e.peer && !hold && peerOK(G, fact, e)) rivals(G, e.co, chain).forEach(function (x) {
         if (fact.peer_only && fact.peer_only.indexOf(x.id) < 0) return;   // 입찰처럼 참가자가 정해진 일은 참가자에게만
         if (!itemOK(R, fs, x.label)) return;
-        put(x.id, e.peer, 1, e.co, "peer", x.label);
+        put(x.id, e.peer, 1, e.co, "peer", x.label, !!R);          // 경쟁사 번짐은 크기를 모르니 추정
       });
     });
     if (hold) order.forEach(function (r) { if (r.lv === 1) r.hold = hold; });
@@ -230,12 +240,12 @@
       var d = G.direct(r.id, fact);
       if ((d === "up" || d === "down") && d !== r.dir) { r.conflict = d; r.dir = ""; }
     });
-    order.filter(function (r) { return r.lv === 1 && r.dir; }).forEach(function (r) {
+    order.filter(function (r) { return r.lv === 1 && r.dir && !r.est; }).forEach(function (r) {
       if (G.isEnt(r.id)) return;                      // 고객군·정부를 거쳐서는 더 번지지 않는다
       var seen = {};
       r.why.slice().forEach(function (w) {
         if (w.rel !== "sup" && w.rel !== "cust") return;
-        if (!w.dir || seen[w.rel + w.dir]) return;
+        if (!w.dir || w.est || seen[w.rel + w.dir]) return;
         seen[w.rel + w.dir] = 1;
         var p = partners(G, r.id, chain, true);
         (w.rel === "sup" ? p.sup : p.cust).forEach(function (x) {
@@ -281,9 +291,11 @@
   var REL_TEXT = { sup: "공급사", cust: "고객사", peer: "경쟁사", sup2: "공급사", cust2: "고객사" };
   var DIR_TEXT = { up: "호재", down: "악재", mixed: "엇갈림" };
   var HOLD_TEXT = { single: "한 곳만 보도", expected: "기대·전망 단계", title: "제목만 확인", late: "이미 공개된 일" };
+  // 성적 계산(알림·조용한 종목·공시보다 먼저)에 쓰는 '확인된 방향'인가
+  function sure(r) { return !!r.dir && !r.est; }
 
   root.SPREAD = { relType: relType, build: build, partners: partners, rivals: rivals, around: around, spread: spread,
-    directFn: directFn, factDay: factDay,
+    directFn: directFn, factDay: factDay, sure: sure,
     scopesOf: function (G, t) { return scopesOf(G && G.R, t, "fact"); }, factHold: function (G, f) { return factHold(G && G.R, f); },
     REL_TEXT: REL_TEXT, DIR_TEXT: DIR_TEXT, HOLD_TEXT: HOLD_TEXT };
 })(typeof window !== "undefined" ? window : globalThis);

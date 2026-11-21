@@ -67,9 +67,9 @@ def pointers(G, f, chain):
         return out
     # 경쟁사로 번진 것은 세지 않는다: '경쟁사의 악재는 기회'는 아무 수주에나 맞아 기록을 부풀린다
     for r in SR.spread(G, dict(f, chain=chain)):
-        if r["lv"] != 1 or r["dir"] != "up" or r["id"] in named or r["id"] in out:
+        if r["lv"] != 1 or r["dir"] != "up" or r.get("est") or r["id"] in named or r["id"] in out:
             continue
-        w = next((w for w in r["why"] if w["rel"] in ("sup", "cust") and w["dir"] == "up"), None)
+        w = next((w for w in r["why"] if w["rel"] in ("sup", "cust") and w["dir"] == "up" and not w.get("est")), None)
         if w:
             out[r["id"]] = ("공급망", w["via"], w["rel"])
     return out
@@ -149,6 +149,7 @@ def main(argv):
     alias = W.load(ROOT / "config/party_alias.json", {}) or {}
     ledger = (W.load(ROOT / "data/contracts.json", {}) or {}).get("rows") or {}
     facts = fact_list(W.load(ROOT / "data/digest_month.json", {}), W.load(ROOT / "data/digest.json", {}))
+    facts = [(ch, f) for (ch, _), f in zip(facts, SR.apply_confirms([f for _, f in facts]))]   # 나중에 확인된 단독 보도
     old = W.load(ROOT / "data/lead.json", {}) or {}
     rows = dict(old.get("rows") or {})
     new, start = judge(ledger, facts, SR.make(graph, [f for _, f in facts]), W.Resolver(companies, graph.get("names") or {}, alias), set(rows), today)

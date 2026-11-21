@@ -1,0 +1,14 @@
+{
+ "about": "사람이 출처를 보고 '핵심 거래'로 지정한 짝. 공시·정기보고서로 비중이 안 잡혀도 공급망 번짐에서 '확인된 거래'가 된다 (tools/export_graph.py 가 data/graph.json 거래에 core 로 붙임). 한 줄마다 출처 링크(src)와 확인한 날(checked)이 반드시 있어야 하고, 비중(ratio, %)은 출처에 숫자가 있을 때만 적는다. 1년 지나면 다시 확인한다.",
+ "edges": [
+  {"sup": "simtech", "cust": "sec", "ratio": 37, "of": "sup_rev", "note": "심텍 매출 중 삼성전자 37% (2025년 3분기 기준, 보도)", "src": "https://v.daum.net/v/20251208150132825", "checked": "2026-11-21"},
+  {"sup": "simtech", "cust": "skh", "ratio": 16, "of": "sup_rev", "note": "심텍 매출 중 SK하이닉스 16% (2025년 3분기 기준, 보도)", "src": "https://v.daum.net/v/20251208150132825", "checked": "2026-11-21"},
+  {"sup": "tesna", "cust": "sec", "ratio": 95, "of": "sup_rev", "note": "두산테스나 삼성전자 매출 의존도 약 95% (보도)", "src": "https://ceoscoredaily.com/page/view/2025091215072905972", "checked": "2026-11-21"},
+  {"sup": "tlb", "cust": "sec", "ratio": 40, "of": "sup_rev", "note": "티엘비 매출 비중 삼성전자 40% (보도)", "src": "https://www.kukinews.com/article/view/kuk202509300189", "checked": "2026-11-21"},
+  {"sup": "tlb", "cust": "skh", "ratio": 45, "of": "sup_rev", "note": "티엘비 매출 비중 SK하이닉스 45% (보도)", "src": "https://www.kukinews.com/article/view/kuk202509300189", "checked": "2026-11-21"},
+  {"sup": "nepes", "cust": "sec", "ratio": 80, "of": "sup_rev", "note": "네패스 연결 매출 중 삼성전자 80~90% (보도, 낮은 쪽 값)", "src": "https://dealsite.co.kr/articles/153880", "checked": "2026-11-21"},
+  {"sup": "hanamicron", "cust": "skh", "note": "SK하이닉스 물량 비중 확대(베트남 법인). 보도마다 비율이 달라 숫자는 적지 않음", "src": "https://v.daum.net/v/20251112142426070", "checked": "2026-11-21"},
+  {"sup": "hanamicron", "cust": "sec", "note": "하나마이크론 최대 고객사 삼성전자 (보도)", "src": "https://dealsite.co.kr/articles/127171", "checked": "2026-11-21"},
+  {"sup": "lginnotek", "cust": "aapl", "ratio": 80.4, "of": "sup_rev", "note": "LG이노텍 매출 중 애플 80.4% (보도, 2026-11 평가단 확인)", "src": "https://www.koreancenter.or.kr/news/articleView.html?idxno=1438558", "checked": "2026-11-21"}
+ ]
+}

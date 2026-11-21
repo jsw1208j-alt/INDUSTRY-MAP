@@ -42,6 +42,13 @@ jobs:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
         run: python -u tools/customers.py --max-docs "${{ inputs.max_docs || '600' }}"
 
+      # 미국 회사 10-K 의 이름 밝힌 주요 고객(매출 10% 이상). 같은 10-K 는 다시 읽지 않는다. 실패해도 위 결과는 저장
+      - name: SEC 주요 고객 읽기
+        continue-on-error: true
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python -m unittest -q test_sec_customers.py && python -u tools/sec_customers.py
+
       - name: 결과 저장
         if: always()
         run: |
@@ -51,7 +58,7 @@ jobs:
             git fetch -q origin "$BR"
             git reset -q --soft "origin/$BR"
             git restore --staged . 2>/dev/null || true
-            git add data/customers.json
+            git add data/customers.json data/customers_sec.json
             if git diff --cached --quiet; then echo "바뀐 것 없음"; exit 0; fi
             git commit -q -m "정기보고서 매출처 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')"
             if git push origin "HEAD:$BR"; then exit 0; fi

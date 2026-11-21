@@ -1,12 +1,67 @@
 {
- "updated": "2026-11-20T22:01:25Z",
+ "updated": "2026-11-21T06:53:40Z",
  "window": {
-  "from": "2026-11-20T10:28:53Z",
-  "to": "2026-11-20T21:48:41Z"
+  "from": "2026-11-20T21:33:47Z",
+  "to": "2026-11-21T06:49:23Z"
  },
  "note": "구글 뉴스로 모은 기사를 Claude 가 읽고 사실만 골라 다시 쓴 요약. 개인판 전용.",
  "chains": {
   "hbm": [
+   {
+    "id": "9159feadbda7",
+    "text": "디인포메이션은 손정의 소프트뱅크그룹 회장이 최근 월가 금융기관에 SK하이닉스를 약 1조달러에 사들일 자금을 구할 수 있는지 물었다고 20일 보도했다. 소프트뱅크 대변인은 이 거래를 더 이상 적극 검토하지 않는다고 밝혔다.",
+    "companies": [
+     "softbank",
+     "skh"
+    ],
+    "status": "confirmed",
+    "outlets": 3,
+    "sources": [
+     {
+      "name": "헤럴드경제",
+      "url": "https://biz.heraldcorp.com/article/10944643"
+     },
+     {
+      "name": "서울경제",
+      "url": "https://www.sedaily.com/article/20117215"
+     },
+     {
+      "name": "데일리안",
+      "url": "https://www.dailian.co.kr/news/view/1718001"
+     }
+    ],
+    "date": "2026-11-21",
+    "kind": "deal",
+    "window_from": "2026-11-20T21:33:47Z",
+    "window_to": "2026-11-21T06:49:23Z"
+   },
+   {
+    "id": "61821a5bf4a1",
+    "text": "삼성전자가 20일 2027년 정기 사장단 인사에서 전영현 부회장과 노태문 사장이 겸하던 사업부장 자리를 따로 채웠다. 메모리사업부장은 황상준 D램개발실장이 사장으로 승진해 맡고, MX사업부장은 최원준 사장이 맡는다.",
+    "companies": [
+     "sec"
+    ],
+    "status": "confirmed",
+    "outlets": 3,
+    "sources": [
+     {
+      "name": "디일렉",
+      "url": "https://www.thelec.kr/news/articleView.html?idxno=65701"
+     },
+     {
+      "name": "한국경제",
+      "url": "https://www.hankyung.com/article/2026112007261"
+     },
+     {
+      "name": "뉴스웨이",
+      "url": "https://newsway.co.kr/news/view?ud=2026112009383902723"
+     }
+    ],
+    "date": "2026-11-20",
+    "kind": "people",
+    "window_from": "2026-11-20T21:33:47Z",
+    "window_to": "2026-11-21T06:49:23Z"
+   },
    {
     "id": "aaa7a67d3ebf",
     "text": "미국 웨스트라피엣 시의회가 SK하이닉스 인디애나 패키징 공장 부지 용도변경에 반대한 주민 소송 두 건의 합의안을 만장일치로 통과시켰다. 법원 승인이 남았다.",
@@ -2300,6 +2355,34 @@
   ],
   "display": [
    {
+    "id": "8f2c42ae5980",
+    "text": "LG디스플레이가 2019년에 정한 3조원 규모 파주 10.5세대 OLED 생산시설 투자 계획을 철회했다. 투자 종료일을 2028년 3월로 한 차례 미뤘다가 결국 접었고, OLED TV 성장 둔화 등 시장 환경 변화를 이유로 들었다.",
+    "companies": [
+     "lgd"
+    ],
+    "status": "confirmed",
+    "outlets": 3,
+    "sources": [
+     {
+      "name": "지디넷코리아",
+      "url": "https://zdnet.co.kr/view/?no=20261120013247"
+     },
+     {
+      "name": "토요경제",
+      "url": "https://sateconomy.co.kr/news/view/1065620928575858"
+     },
+     {
+      "name": "한민족센터(연합뉴스)",
+      "url": "https://www.koreancenter.or.kr/news/articleView.html?idxno=1442354"
+     }
+    ],
+    "date": "2026-11-20",
+    "kind": "invest",
+    "event_date": "2026-11-19",
+    "window_from": "2026-11-20T21:33:47Z",
+    "window_to": "2026-11-21T06:49:23Z"
+   },
+   {
     "id": "8424aa796533",
     "text": "LG디스플레이가 대형 OLED 수요 부진으로 파주에 3조원을 넣으려던 투자를 접었다. 수익성 위주로 사업을 다시 짠다.",
     "companies": [
@@ -2468,6 +2551,40 @@
    }
   ],
   "ai-chip": [
+   {
+    "id": "306d743d9c7b",
+    "text": "20일(현지시간) 나스닥지수가 5.28% 떨어져 올해 오른 몫을 모두 내줬고 S&P500도 3.70% 내렸다. 엔비디아가 14.01% 급락했고 AMD·마이크론은 13%, SK하이닉스 미국 상장 주식은 13.11% 하락했다.",
+    "companies": [
+     "nvda",
+     "amd",
+     "mu",
+     "skh"
+    ],
+    "status": "confirmed",
+    "outlets": 4,
+    "sources": [
+     {
+      "name": "국제뉴스",
+      "url": "https://www.gukjenews.com/news/articleView.html?idxno=3758923"
+     },
+     {
+      "name": "EBN",
+      "url": "https://www.ebn.co.kr/news/articleView.html?idxno=1732544"
+     },
+     {
+      "name": "뉴스웨이",
+      "url": "https://newsway.co.kr/news/view?ud=2026112110345040190"
+     },
+     {
+      "name": "톱스타뉴스",
+      "url": "https://www.topstarnews.net/news/articleView.html?idxno=16281877"
+     }
+    ],
+    "date": "2026-11-21",
+    "kind": "market",
+    "window_from": "2026-11-20T21:33:47Z",
+    "window_to": "2026-11-21T06:49:23Z"
+   },
    {
     "id": "56a3bdbf94fe",
     "text": "로이터는 미국 SEC 집행 부서가 엔비디아의 회계 관행을 들여다보고 있다고 보도했다. 조사가 언제 시작됐는지는 확인되지 않았다.",
@@ -2677,25 +2794,6 @@
     ],
     "date": "2026-11-20",
     "kind": "legal",
-    "window_from": "2026-11-19T10:43:57Z",
-    "window_to": "2026-11-20T10:43:57Z"
-   },
-   {
-    "id": "b63af266a7bd",
-    "text": "WSJ는 엔비디아의 투자 규모를 1000억 달러(약 134조원)로 집계했다. 콜레트 크레스 임시 CEO는 앞으로 투자 거래를 원칙대로 따지겠다고 했다.",
-    "companies": [
-     "nvda"
-    ],
-    "status": "single",
-    "outlets": 1,
-    "sources": [
-     {
-      "name": "서울경제",
-      "url": "https://m.sedaily.com/article/20116961"
-     }
-    ],
-    "date": "2026-11-20",
-    "kind": "invest",
     "window_from": "2026-11-19T10:43:57Z",
     "window_to": "2026-11-20T10:43:57Z"
    }
@@ -3216,6 +3314,34 @@
    }
   ],
   "pharma": [
+   {
+    "id": "3f40434d74bd",
+    "text": "한미약품 비만 신약 '에페'는 지난달 22일 출하를 시작해 영업일 기준 2주 만에 초도 물량이 동났다. 공급가로 따지면 약 100억원어치다.",
+    "companies": [
+     "hanmipharm"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "시대일보",
+      "url": "https://www.sidae.com/article/2026111909110168338"
+     }
+    ],
+    "date": "2026-11-21",
+    "kind": "market",
+    "tone": "up",
+    "impact": [
+     {
+      "co": "hanmipharm",
+      "dir": "up"
+     }
+    ],
+    "why": "출시 초기 판매가 준비한 물량을 앞질러 매출이 빨리 붙고 있다",
+    "event_date": "2026-11-20",
+    "window_from": "2026-11-20T21:33:47Z",
+    "window_to": "2026-11-21T06:49:23Z"
+   },
    {
     "id": "f25e787bf4cb",
     "text": "독일 법원이 MSD 키트루다 피하주사(SC)제형의 판매금지 가처분을 취소했다. 이 제형에는 알테오젠 기술이 쓰여 독일 출시 길이 열렸다.",

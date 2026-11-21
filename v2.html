@@ -1018,8 +1018,9 @@ details.dx > .rw:first-of-type { border-top: 0; }
   function cyClock(l) {
     var W = 320, H = 260, P = 26, pts = l.filter(function (x) { return x.phase && x.pct != null && x.chg3m != null; });
     if (!pts.length) return "";
-    function X(x) { var c = x.diff ? x.chg3m * 20 : x.chg3m; c = Math.max(-30, Math.min(30, c)); return P + (c + 30) / 60 * (W - 2 * P); }
-    function Y(x) { return P + (1 - x.pct / 100) * (H - 2 * P); }
+    var IN = 14;                                       // 테두리·네 귀퉁이 글자와 겹치지 않게 안쪽으로
+    function X(x) { var c = x.diff ? x.chg3m * 20 : x.chg3m; c = Math.max(-30, Math.min(30, c)); return P + IN + (c + 30) / 60 * (W - 2 * P - 2 * IN); }
+    function Y(x) { return P + IN + 6 + (1 - x.pct / 100) * (H - 2 * P - 2 * IN - 12); }
     var q = [["둔화", P + 4, P + 14, "start"], ["확장", W - P - 4, P + 14, "end"], ["수축", P + 4, H - P - 6, "start"], ["회복", W - P - 4, H - P - 6, "end"]];
     var svg = '<svg viewBox="0 0 ' + W + " " + H + '" class="cyclock" role="img" aria-label="사이클 시계: 지표 ' + pts.length + '개의 위치">' +
       '<rect x="' + P + '" y="' + P + '" width="' + (W - 2 * P) + '" height="' + (H - 2 * P) + '" rx="10" fill="var(--surface-2)"/>' +

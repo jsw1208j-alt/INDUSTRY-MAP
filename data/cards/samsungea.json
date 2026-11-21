@@ -54,6 +54,68 @@
      }
     ],
     "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "현대건설",
+      "id": "hdec",
+      "item": "건설사",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "대우건설",
+      "id": "daewoo",
+      "item": "건설사",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "GS건설",
+      "id": "gsenc",
+      "item": "건설사",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "DL이앤씨",
+      "id": "dlenc",
+      "item": "건설사",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "IPARK현대산업개발",
+      "id": "hdcd",
+      "item": "건설사",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "삼성물산",
+      "id": "samsungcnt",
+      "item": "건설사",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "계룡건설",
+      "id": "kyeryong",
+      "item": "건설사",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "태영건설",
+      "id": "taeyoung",
+      "item": "건설사",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 12
    }
   ]
  },
@@ -351,13 +413,13 @@
  "calendar_src": [
   "dart"
  ],
- "as_of": "2026-11-21",
+ "as_of": "2026-11-22",
  "generated": {
   "auto": true,
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-21T11:48:08+09:00"
+  "built_at": "2026-11-22T08:08:16+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {

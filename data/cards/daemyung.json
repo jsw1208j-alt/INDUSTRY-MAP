@@ -28,6 +28,47 @@
      }
     ],
     "total": 1
+   },
+   {
+    "title": "경쟁·비교",
+    "rows": [
+     {
+      "name": "RWE",
+      "id": "rwe",
+      "item": "재생에너지 개발",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "이베르드롤라",
+      "id": "ibe",
+      "item": "재생에너지 개발",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "오스테드",
+      "id": "orsted",
+      "item": "재생에너지 개발",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "넥스트에라",
+      "id": "nee",
+      "item": "재생에너지 개발",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "SK이터닉스",
+      "id": "sketernix",
+      "item": "재생에너지 개발",
+      "note": "",
+      "ev": ""
+     }
+    ],
+    "total": 5
    }
   ]
  },
@@ -257,13 +298,13 @@
  "calendar_src": [
   "dart"
  ],
- "as_of": "2026-11-21",
+ "as_of": "2026-11-22",
  "generated": {
   "auto": true,
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-21T11:48:11+09:00"
+  "built_at": "2026-11-22T08:08:19+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {

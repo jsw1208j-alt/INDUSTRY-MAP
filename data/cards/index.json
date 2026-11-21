@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-21T11:48:13+09:00",
+ "updated": "2026-11-22T08:07:42+09:00",
  "cards": {
   "aa": {
    "name": "알코아",
@@ -2104,10 +2104,10 @@
    "code": "047040",
    "market": "코스피",
    "country": "KR",
-   "as_of": "2026-11-21",
+   "as_of": "2026-11-22",
    "auto": true,
    "reviewed": false,
-   "manual": false,
+   "manual": true,
    "warnings": []
   },
   "daewoong": {
@@ -4292,10 +4292,10 @@
    "code": "000720",
    "market": "코스피",
    "country": "KR",
-   "as_of": "2026-11-21",
+   "as_of": "2026-11-22",
    "auto": true,
    "reviewed": false,
-   "manual": false,
+   "manual": true,
    "warnings": []
   },
   "hdelev": {
@@ -4567,11 +4567,13 @@
    "code": "011200",
    "market": "코스피",
    "country": "KR",
-   "as_of": "2026-11-21",
+   "as_of": "2026-11-22",
    "auto": true,
    "reviewed": false,
-   "manual": false,
-   "warnings": []
+   "manual": true,
+   "warnings": [
+    "문맥 확인: '약세' (.sources[3].title)"
+   ]
   },
   "holn": {
    "name": "홀심",
@@ -5791,11 +5793,12 @@
    "code": "015760",
    "market": "코스피",
    "country": "KR",
-   "as_of": "2026-11-21",
+   "as_of": "2026-11-22",
    "auto": true,
    "reviewed": false,
-   "manual": false,
+   "manual": true,
    "warnings": [
+    "문맥 확인: '전망' (.sources[8].title)",
     "문맥 확인: '전망' (.business[1])"
    ]
   },
@@ -12158,11 +12161,13 @@
    "code": "000670",
    "market": "코스피",
    "country": "KR",
-   "as_of": "2026-11-21",
+   "as_of": "2026-11-22",
    "auto": true,
    "reviewed": false,
-   "manual": false,
-   "warnings": []
+   "manual": true,
+   "warnings": [
+    "문맥 확인: '악재' (.sources[1].title)"
+   ]
   },
   "yuhan": {
    "name": "유한양행",

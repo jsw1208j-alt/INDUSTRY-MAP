@@ -2,7 +2,9 @@
 
 지표 목록과 각 지표가 어느 산업에 어떤 쪽으로 닿는지는 config/cycle.json.
   - fred    세인트루이스 연준 FRED 의 fredgraph.csv (키 없이)
-  - sina    중국 상품선물 연속 월물 일봉 (시나 재경)
+  - sina    중국 상품선물 연속 월물 일봉 (시나 재경) · sinag 해외 선물 · sinafx 외환
+  - bls     미국 노동통계국 공개 API (생산자물가, 키 없이)
+  지표마다 alt 에 대신 받을 곳을 적어 두면, 앞 출처가 막힐 때 차례로 시도한다 (GitHub Actions 에서 FRED 가 자주 시간 초과)
   - manual  기사·보고서에서 읽은 값 data/cycle_readings.json (출처 링크 필수)
   - derived 다른 지표로 계산 (정제마진 = (휘발유 2 + 난방유 1 − 원유 3) / 3, 갤런 → 배럴 42)
 받지 못한 지표는 이전 값을 그대로 두고 err 에 까닭을 적는다 (화면은 '갱신 실패'로 보인다).
@@ -37,6 +39,7 @@ OUT = ROOT / "data/cycle.json"
 READ = ROOT / "data/cycle_readings.json"
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
 PHASE = ("확장", "둔화", "수축", "회복", "제자리")
+FETCH_TYPES = ("fred", "sina", "sinag", "sinafx", "bls")
 
 
 def load(p, default=None):
@@ -89,17 +92,49 @@ def parse_fred(text):
 
 
 def parse_sina(text):
+    """중국 선물 {d, c} 와 해외 선물 {date, close} 둘 다 읽는다"""
     m = re.search(r"\((\[.*\])\)", text, re.S)
     if not m:
         return []
     rows = []
     for b in json.loads(m.group(1)):
+        d = b.get("d") or b.get("date")
         try:
-            v = float(b.get("c"))
+            v = float(b.get("c") if b.get("c") is not None else b.get("close"))
         except (TypeError, ValueError):
             continue
-        if v > 0 and re.match(r"^\d{4}-\d{2}-\d{2}$", str(b.get("d"))):
-            rows.append((b["d"], v))
+        if v > 0 and re.match(r"^\d{4}-\d{2}-\d{2}$", str(d)):
+            rows.append((d, v))
+    return sorted(dict(rows).items())
+
+
+def parse_sinafx(text):
+    """시나 외환 일봉: "날짜,시가,고가,저가,종가|..." 꼴의 문자열"""
+    m = re.search(r'"([^"]+)"', text)
+    rows = {}
+    for part in (m.group(1) if m else "").split("|"):
+        f = part.split(",")
+        if len(f) >= 5 and re.match(r"^\d{4}-\d{2}-\d{2}$", f[0]):
+            try:
+                v = float(f[4])
+            except ValueError:
+                continue
+            if v > 0:
+                rows[f[0]] = v
+    return sorted(rows.items())
+
+
+def parse_bls(text):
+    d = json.loads(text)
+    rows = []
+    for ser in ((d.get("Results") or {}).get("series") or []):
+        for o in ser.get("data") or []:
+            p = str(o.get("period") or "")
+            if re.match(r"^M(0[1-9]|1[0-2])$", p):
+                try:
+                    rows.append(("%s-%s-01" % (o["year"], p[1:]), float(o["value"])))
+                except (KeyError, ValueError):
+                    continue
     return sorted(dict(rows).items())
 
 
@@ -117,6 +152,21 @@ def fetch(src):
         s = src["sym"]
         return parse_sina(get("https://stock2.finance.sina.com.cn/futures/api/jsonp.php/var%%20_%s=/"
                               "InnerFuturesNewService.getDailyKLine?symbol=%s" % (s, s), {"Referer": "https://finance.sina.com.cn"}))
+    if t == "sinag":                                  # 해외 선물 (브렌트 OIL, WTI CL, 옥수수 C, 밀 W, 면화 CT …)
+        s = src["sym"]
+        return parse_sina(get("https://stock2.finance.sina.com.cn/futures/api/jsonp.php/var%%20_%s=/"
+                              "GlobalFuturesService.getGlobalFuturesDailyKLine?symbol=%s" % (s, s), {"Referer": "https://finance.sina.com.cn"}))
+    if t == "sinafx":
+        s = src["sym"]
+        return parse_sinafx(get("https://vip.stock.finance.sina.com.cn/forex/api/jsonp.php/var%%20_%s=/NewForexService.getDayKLine?symbol=%s"
+                                % (s, s), {"Referer": "https://finance.sina.com.cn"}))
+    if t == "bls":                                    # 미국 노동통계국 공개 API v1 (키 없이, 10년)
+        y = dt.date.today().year
+        body = json.dumps({"seriesid": [src["sym"]], "startyear": str(y - 9), "endyear": str(y)}).encode()
+        req = urllib.request.Request("https://api.bls.gov/publicAPI/v1/timeseries/data/", data=body,
+                                     headers={"User-Agent": UA, "Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            return parse_bls(r.read().decode("utf-8", "replace"))
     raise ValueError("받을 수 없는 출처: %s" % t)
 
 
@@ -213,9 +263,10 @@ def stats(rows, ind, rule):
             "pct": pct, "span": span, "phase": phase(pct, c3, diff, rule)}
 
 
-def build(conf, raw, readings, old=None, errs=None, now=None):
-    """raw: {지표 id: [(날짜, 값)] 전체 기록}. 받지 못한 지표(errs)는 old 의 값을 그대로 둔다"""
-    rule, out, old, errs = conf.get("rule") or {}, {}, (old or {}).get("ind") or {}, errs or {}
+def build(conf, raw, readings, old=None, errs=None, used=None, now=None):
+    """raw: {지표 id: [(날짜, 값)] 전체 기록}. 받지 못한 지표(errs)는 old 의 값을 그대로 둔다.
+    used: {지표 id: 실제로 받은 출처}. 대신 받은 출처(alt)면 그 단위·설명을 쓴다"""
+    rule, out, old, errs, used = conf.get("rule") or {}, {}, (old or {}).get("ind") or {}, errs or {}, used or {}
     for ind in conf.get("ind") or []:
         iid, src = ind["id"], ind.get("src") or {}
         rows = raw.get(iid)
@@ -225,7 +276,14 @@ def build(conf, raw, readings, old=None, errs=None, now=None):
             g, h, w = raw.get("gasoline_ny"), raw.get("heating_ny"), raw.get("wti")
             rows = derive_crack(g, h, w) if g and h and w else None
         meta = {k: ind[k] for k in ("name", "unit", "freq", "chains", "why", "note", "hide", "diff") if k in ind}
-        meta["src"] = src.get("type")
+        u = used.get(iid) or src
+        meta["src"] = u.get("type")
+        if u is not src:                              # 대신 받은 출처: 단위·빈도·설명이 다를 수 있다
+            for k in ("unit", "freq"):
+                if u.get(k):
+                    meta[k] = u[k]
+            if u.get("note"):
+                meta["note"] = u["note"]
         if not rows:
             if iid in old and old[iid].get("s"):
                 out[iid] = dict(old[iid], **meta, err=errs.get(iid) or "이번에 받지 못함", stale=True)
@@ -272,27 +330,30 @@ def main(argv):
         print("넣음:", argv[1:4])
         return 0
     old = load(OUT, {}) or {}
-    raw, errs, dead = {}, {}, {}
+    raw, errs, dead, used = {}, {}, {}, {}
     if "--offline" not in argv:
         for ind in conf.get("ind") or []:
-            src = ind.get("src") or {}
-            if src.get("type") not in ("fred", "sina"):
-                continue
-            if dead.get(src["type"], 0) >= 3:            # 한 출처가 연달아 3번 막히면 그 출처는 이번에 건너뛴다 (시간 초과로 전체가 멈추지 않게)
-                errs[ind["id"]] = "출처가 연달아 막혀 건너뜀"
-                continue
-            try:
-                rows = fetch(src)
-                if len(rows) < 2:
-                    raise RuntimeError("값이 너무 적음 (%d)" % len(rows))
-                raw[ind["id"]] = rows
-                dead[src["type"]] = 0
-            except Exception as e:  # noqa: BLE001
-                errs[ind["id"]] = str(e)[:100]
-                dead[src["type"]] = dead.get(src["type"], 0) + 1
-            print("  받음" if ind["id"] in raw else "  실패", ind["id"], flush=True)
-            time.sleep(0.4)
-    res = build(conf, raw, readings, old, errs)
+            cands = [c for c in [ind.get("src") or {}] + list(ind.get("alt") or []) if c.get("type") in FETCH_TYPES]
+            for src in cands:                         # 첫 출처가 막히면 대신 받을 곳(alt)을 차례로
+                if dead.get(src["type"], 0) >= 3:     # 한 출처가 연달아 3번 막히면 그 출처는 이번에 건너뛴다 (시간 초과로 전체가 멈추지 않게)
+                    errs[ind["id"]] = "출처가 연달아 막혀 건너뜀"
+                    continue
+                try:
+                    rows = fetch(src)
+                    if len(rows) < 2:
+                        raise RuntimeError("값이 너무 적음 (%d)" % len(rows))
+                    raw[ind["id"]], used[ind["id"]] = rows, src
+                    dead[src["type"]] = 0
+                    errs.pop(ind["id"], None)
+                    break
+                except Exception as e:  # noqa: BLE001
+                    errs[ind["id"]] = "%s: %s" % (src["type"], str(e)[:90])
+                    dead[src["type"]] = dead.get(src["type"], 0) + 1
+                finally:
+                    time.sleep(0.4)
+            if cands:
+                print("  받음 %-14s %s" % (ind["id"], used[ind["id"]]) if ind["id"] in raw else "  실패 %-14s %s" % (ind["id"], errs.get(ind["id"])), flush=True)
+    res = build(conf, raw, readings, old, errs, used)
     save(OUT, res)
     ok = [k for k, v in res["ind"].items() if not v.get("err")]
     print("사이클 지표: %d개 갱신 · 실패 %d개" % (len(ok), len(res["ind"]) - len(ok)))

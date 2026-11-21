@@ -34,6 +34,21 @@ class Parse(unittest.TestCase):
         t = 'var _LC0=([{"d":"2023-07-21","o":"1","c":"215100.000"},{"d":"2023-07-24","c":"0"},{"d":"2023-07-25","c":"216000"}]);'
         self.assertEqual(C.parse_sina(t), [("2023-07-21", 215100.0), ("2023-07-25", 216000.0)])
 
+    def test_sina_global(self):
+        t = 'var _OIL=([{"date":"2016-11-21","open":"49.0","close":"49.040"},{"date":"2016-11-22","close":"50.1"}]);'
+        self.assertEqual(C.parse_sina(t), [("2016-11-21", 49.04), ("2016-11-22", 50.1)])
+
+    def test_bls(self):
+        t = '{"Results":{"series":[{"data":[{"year":"2026","period":"M10","value":"483.9"},{"year":"2026","period":"M13","value":"1"}]}]}}'
+        self.assertEqual(C.parse_bls(t), [("2026-10-01", 483.9)])
+
+    def test_alt_unit(self):
+        conf = {"rule": RULE, "ind": [{"id": "c", "name": "옥수수", "unit": "달러/톤", "freq": "m", "src": {"type": "fred"},
+                                       "alt": [{"type": "sinag", "sym": "C", "unit": "센트/부셸", "freq": "d"}]}]}
+        rows = [("2026-01-%02d" % i, 400.0 + i) for i in range(1, 20)]
+        e = C.build(conf, {"c": rows}, {}, {}, {}, {"c": conf["ind"][0]["alt"][0]})["ind"]["c"]
+        self.assertEqual((e["unit"], e["src"], e["freq"]), ("센트/부셸", "sinag", "d"))     # 대신 받은 출처의 단위를 쓴다
+
     def test_crack(self):
         r = C.derive_crack([("d", 2.5)], [("d", 2.7)], [("d", 70.0)])
         self.assertAlmostEqual(r[0][1], (2 * 2.5 * 42 + 2.7 * 42 - 210) / 3, places=3)

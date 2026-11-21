@@ -3157,7 +3157,10 @@ details.dx > .rw:first-of-type { border-top: 0; }
       if (hit) out.reasons.push({ k: "spread", t: "공급망으로 번짐 (" + relPhrase(hit.r.why[0]) + ")", f: hit.f, d: md });
     }
     // ③ 시장 전체
-    if (br != null && Math.abs(br) >= (week ? 3 : 1.5) && br * r > 0 && Math.abs(ex) < Math.abs(br)) out.reasons.push({ k: "market", t: "시장 전체가 같이 움직였어요 (" + out.bname + " " + pct(br) + ")" });
+    //    시장이 크게 같은 쪽으로 움직였는데 종목이 그보다 더 움직였으면, 시장은 '일부'만 설명한다 → 이유 목록에는 넣지 않고 따로 적는다
+    var mktSame = br != null && Math.abs(br) >= (week ? 3 : 1.5) && br * r > 0;
+    if (mktSame && Math.abs(ex) < Math.abs(br)) out.reasons.push({ k: "market", t: "시장 전체가 같이 움직였어요 (" + out.bname + " " + pct(br) + ")" });
+    else if (mktSame && big) out.mkt = { br: br, more: ex };
     // ④ 같은 업종
     if (big && G) {
       var nb = SPREAD.around(G, cid), xs = [];
@@ -3187,7 +3190,10 @@ details.dx > .rw:first-of-type { border-top: 0; }
     else if (w.reasons.length) l2 = w.reasons.slice(0, compact ? 1 : 2).map(function (x) {
       return x.f ? '<a class="rs" href="#f-' + esc(x.f.id) + '"><b>' + esc(x.t) + "</b> " + tone(x.d) + " " + esc(short(x.f.why || x.f.text, compact ? 60 : 90)) + "</a>" : '<p class="rs"><b>' + esc(x.t) + "</b></p>";
     }).join("");
-    else l2 = '<p class="rs"><b>뚜렷한 이유를 찾지 못했어요.</b> 그 무렵 이 회사·공급망·업종에 정리된 일이 없습니다. 수급이나 기사 밖 요인일 수 있어요.</p>';
+    var mv = w.r > 0 ? "올랐" : "빠졌", mk = w.mkt ? esc(w.bname) + " " + esc(pct(w.mkt.br)) : "";
+    if (w.big && w.reasons.length && w.mkt) l2 += '<p class="rs"><span class="due">시장도 함께 ' + mv + "어요 · " + mk + ", 이 종목은 지수보다 " + esc(pp(w.mkt.more)) + "</span></p>";
+    else if (w.big && w.mkt) l2 = '<p class="rs"><b>시장도 함께 ' + mv + "어요</b> (" + mk + "). 다만 지수보다 " + Math.abs(w.mkt.more).toFixed(1) + "%p 더 " + mv + "는데, 그만큼의 이유는 이 회사·공급망·업종에서 찾지 못했어요.</p>";
+    else if (w.big && !w.reasons.length) l2 = '<p class="rs"><b>뚜렷한 이유를 찾지 못했어요.</b> 그 무렵 이 회사·공급망·업종에 정리된 일이 없습니다. 수급이나 기사 밖 요인일 수 있어요.</p>';
     if (w.big && w.against) l2 += '<a class="rs" href="#f-' + esc(w.against.f.id) + '"><span class="due">' + (w.against.dir === "up" ? "좋은 소식이 있었지만 주가는 반대로 움직였어요" : "나쁜 소식이 있었지만 주가는 올랐어요") + " · </span>" + esc(short(w.against.f.why || w.against.f.text, 60)) + "</a>";
     var l3 = w.next ? '<p class="rs"><span class="due">다음 일정</span> ' + esc(dayMD(w.next.date)) + " " + esc(short(w.next.what, 50)) + "</p>" : "";
     return '<div class="rw why">' + l1 + l2 + l3 + "</div>";

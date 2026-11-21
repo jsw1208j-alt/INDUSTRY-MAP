@@ -6,7 +6,8 @@
 
 화면과 같은 규칙
   - 최근 7일 사실. 같은 일을 다시 실은 사실(markRepeats)은 한 번만
-  - 기사에 이름이 나온 회사의 호재·악재를 공급망 지도 1단계(공급사·고객사·경쟁사)로 옮긴다 (spread.js)
+  - 기사에 이름이 나온 회사의 호재·악재를 공급망 지도 1단계(공급사·고객사·경쟁사)로 옮긴다 (spread.js 와 같은 규칙:
+    tools/spreadrules.py · config/spread_rules.json. 방향이 붙은 곳만, '연결'만 된 곳은 빼고)
   - 한국 종목만, 정부·시장·고객군은 뺀다
   - 점수 = 새로움(2일 1 · 4일 0.7 · 7일 0.45) × 확실함((여러 언론 1.2) × (1 + 출처 수(최대 4) × 0.1))
            × 비중 무게(1 + min(공시·정기보고서 비중, 60) / 15), 호재 합 − 악재 합의 크기
@@ -25,6 +26,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import lead as L  # noqa: E402
+import spreadrules as SR  # noqa: E402
 import weights as W  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -76,26 +78,13 @@ def mark_repeats(facts):
 
 
 def spread1(G, f):
-    """spread.js 의 1단계: [(id, dir, via, rel)]. 이름이 나온 회사는 빼고, 방향이 갈리면 mixed"""
-    named = set(f.get("companies") or [])
-    res, order = {}, []
-    for e in f.get("impact") or []:
-        co = e.get("co")
-        if co not in named:
-            continue
-        for rel, ids in (("sup", G.sup(co, f.get("_chain")) if e.get("sup") else []),
-                         ("cust", G.cust(co, f.get("_chain")) if e.get("cust") else []),
-                         ("peer", G.rivals(co, f.get("_chain")) if e.get("peer") else [])):
-            d = e.get(rel)
-            for i in ids:
-                if i in named or i == co:
-                    continue
-                if i not in res:
-                    res[i] = [d, co, rel]
-                    order.append(i)
-                elif res[i][0] != d:
-                    res[i][0] = "mixed"
-    return [(i, res[i][0], res[i][1], res[i][2]) for i in order]
+    """spread.js 의 1단계 가운데 방향이 붙은 곳: [(id, dir, via, rel)]. 이름이 나온 회사는 빼고, 방향이 갈리면 mixed"""
+    out = []
+    for r in SR.spread(G, dict(f, chain=f.get("_chain"))):
+        if r["lv"] == 1 and r["dir"]:
+            w = r["why"][0]
+            out.append((r["id"], r["dir"], w["via"], w["rel"]))
+    return out
 
 
 def weight_ratio(wt, cu, rid, via, rel):
@@ -108,7 +97,7 @@ def weight_ratio(wt, cu, rid, via, rel):
     return float(r)
 
 
-def compute(facts, graph, companies, prices, buzz, wt, cu, today):
+def compute(facts, graph, companies, prices, buzz, wt, cu, today, rules=None):
     names = graph.get("names") or {}
 
     def info(i):
@@ -124,7 +113,7 @@ def compute(facts, graph, companies, prices, buzz, wt, cu, today):
     def is_ent(i):
         c = info(i)
         return not c or bool(c.get("ent"))
-    G = L.Graph(graph)
+    G = SR.make(graph, facts, wt, cu, rules=rules)
     t0 = dt.date.fromisoformat(today)
     frm = (t0 - dt.timedelta(days=DAYS)).isoformat()
     rep = mark_repeats(facts)

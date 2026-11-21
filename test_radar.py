@@ -44,7 +44,7 @@ class Hits(unittest.TestCase):
              "impact": [{"co": "hhi", "dir": "up", "sup": "up"}]},
             {"id": "old", "window_to": "2026-11-09T08:00:00Z", "text": "지난 소식", "companies": ["hhi"]},
             {"id": "none", "window_to": "2026-11-13T07:00:00Z", "text": "회사 없음", "companies": []}]}}
-        out = R.build(dg, GRAPH, now)
+        out = R.build(dg, GRAPH, now, rules={})          # 규칙 없는 예전 계산
         self.assertEqual([i["id"] for i in out["items"]], ["new"])
         self.assertEqual(out["names"], {"dsi": "동성화인텍", "hhi": "HD현대중공업", "kc": "한국카본"})
 

@@ -81,12 +81,14 @@ class Names(unittest.TestCase):
         self.assertEqual(W.Resolver(cos, {}, {})("머크"), (None, "none"))
 
 
-def deal(i, co, date, party, amt, ratio, kind="수주", title="단일판매ㆍ공급계약체결", what=None, fix=None, start=None):
+def deal(i, co, date, party, amt, ratio, kind="수주", title="단일판매ㆍ공급계약체결", what=None, fix=None, start=None, end=None):
     x = {"party": party, "amt": amt, "ratio": ratio}
     if what:
         x["what"] = what
     if start:
         x["start"] = start
+    if end:
+        x["end"] = end
     r = {"id": i, "co": co, "date": date, "kind": kind, "title": title, "x": x}
     if fix:
         r["fix"] = 1
@@ -182,6 +184,30 @@ class Weights(unittest.TestCase):
                         deal("2", "hj", "2026-10-01", "LS ELECTRIC", None, None, kind="수주 해지")])
         p = w["pairs"]["hj>lselec"]
         self.assertEqual((p["n"], p["cut"]), (1, 1))
+
+    def test_multi_year_contract_is_annualized(self):
+        # 4년짜리 계약 134%는 1년치로 약 34%. 원래 값은 raw 에 남는다 (유비쿼스>LG유플러스 같은 경우)
+        w = self.build([deal("1", "tes", "2026-09-29", "SK하이닉스", 1794, 134.18, what="가입자망용 EPON/스위치 단가계약", fix=1,
+                             start="2023-10-11", end="2027-09-30")])
+        p = w["pairs"]["tes>skh"]
+        self.assertAlmostEqual(p["ratio"], round(134.18 * 365 / 1450, 2), places=2)
+        self.assertEqual((p["raw"], p["est"], p["yr"], p["live"]), (134.18, 1, 1, 1))
+        self.assertEqual(p["first"], "2023-10-11")                    # 정정은 원래 계약 시작일
+        self.assertNotIn("new", p)
+
+    def test_expired_contract_revived_by_correction_not_counted(self):
+        # 2022~2026.1 계약을 2025.12 에 정정 공시해도, 오늘(2026-11-13) 이미 끝난 계약은 세지 않는다 (동성화인텍>삼성중공업 같은 경우)
+        w = self.build([deal("1", "tes", "2025-12-30", "SK하이닉스", 2577, 70.6, what="A", fix=1, start="2022-07-29", end="2026-01-02"),
+                        deal("2", "tes", "2026-06-25", "SK하이닉스", 1513, 20.39, what="B", start="2026-06-24", end="2029-05-30")])
+        p = w["pairs"]["tes>skh"]
+        self.assertEqual(p["n"], 1)
+        self.assertAlmostEqual(p["ratio"], round(20.39 * 365 / 1071, 2), places=2)
+        self.assertLess(p["ratio"], 100)
+
+    def test_affiliate_flag(self):
+        rows, _ = W.merge_ledger({}, [deal("1", "tes", "2026-10-01", "SK하이닉스", 100, 5.0)], "2026-11-13")
+        w = W.build(rows, R(), self.edges, "2026-11-13", aff=lambda s, c: True)
+        self.assertEqual(w["pairs"]["tes>skh"]["aff"], 1)
 
     def test_real_files_shape(self):
         root = Path(__file__).resolve().parent

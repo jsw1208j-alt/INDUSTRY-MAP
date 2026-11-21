@@ -12,7 +12,8 @@
    ```json
    {"window": <digest_input.json 의 window 그대로>,
     "chains": {"<산업 id>": [
-      {"text": "사실 한두 문장", "date": "기사 날짜 YYYY-MM-DD (한국 시간)", "companies": ["종목 id"], "cluster_ids": ["묶음 id"],
+      {"text": "사실 한두 문장", "date": "기사 날짜 YYYY-MM-DD (한국 시간)", "event_date": "처음 공개된 날 YYYY-MM-DD (기사 날짜와 다를 때)",
+       "update_of": "이어 쓰는 지난 사실 id (있을 때만)", "companies": ["종목 id"], "cluster_ids": ["묶음 id"],
        "sources": [{"name": "언론 이름", "url": "기사 링크", "evidence": "원문에서 옮겨 적은 짧은 구절"}],
        "kind": "order", "tone": "up", "why": "그렇게 본 이유 한 줄",
        "impact": [{"co": "종목 id", "dir": "up", "sup": "up", "cust": "down", "peer": "up"}]}
@@ -21,7 +22,17 @@
    `tone`·`why`·`impact` 는 호재·악재 표시다 (아래 6번). 판단이 안 서면 셋 다 빼도 된다.
    `kind` 는 무엇에 관한 사실인지다. 하나만 고른다: `order` 수주·공급계약, `earn` 실적, `invest` 투자·증설, `deal` 인수·합병·지분, `partner` 협력·제휴, `labor` 노사·파업, `legal` 소송·제재·조사, `people` 인사·경영진, `policy` 정책·규제, `product` 제품·기술·임상, `return` 배당·자사주, `fund` 자금·상장, `accident` 사고·유출, `view` 전망·증권사 의견, `market` 가격·판매·시장. 빼면 `tools/kinds.py` 규칙으로 짐작하지만 틀릴 수 있으니 직접 적는다. '한다리에게 묻기'가 "요즘 파업 난 회사", "삼성 최근 수주" 같은 질문을 이것으로 찾는다.
 5. 쓰는 규칙
-   - **사실만.** 누가·언제·무엇을 했는지, 숫자. 기자의 해석·전망·형용사는 뺀다. 증권사 전망은 "~라는 전망이 나왔다"처럼 누구의 말인지 밝힌다.
+   - **사실만.** 누가·언제·무엇을 했는지, 숫자. 기자의 해석·전망·형용사는 뺀다. 증권사 전망은 "OO증권은 ~로 전망했다"처럼 **누구의 말인지 이름을 문장에 쓴다** ("전망이 나왔다"만 쓰면 떨어진다).
+   - **성격을 바꾸지 않는다** (검사기 tools/factcheck.py 가 막는다).
+     - 근거에서 전망·가이던스·예상으로 나온 숫자는 문장에서도 "~할 것으로 전망했다/가이던스"로 쓴다. 실적과 전망을 섞지 않는다 (엔비디아 '75%'는 내년 전망이었다. 실적 사실에는 실제 분기 숫자를 먼저 쓴다).
+     - 근거가 '앞두고·예정·추진·제안·공개매수'면 끝난 일("상장했다", "인수했다")로 쓰지 않는다.
+     - 근거가 '잠정·합의안·MOU·의향서·우선협상'이면 그 말을 문장에 남긴다 ("잠정합의안을 가결했다").
+     - 지분 가치가 오른 것은 "평가가치가 15.7배가 됐다"처럼 쓴다. 팔지 않았으면 "수익을 냈다"고 쓰지 않는다.
+   - **새 일인지 먼저 확인한다.** 원문에 '앞서 밝힌·지난달·컨퍼런스콜에서·이미' 같은 말이 있으면 그 일이 처음 공개된 날을 찾아 `event_date` 에 쓴다.
+     요약 구간보다 사흘 넘게 앞선 일이면 화면에 '처음 나온 날'로 보이고 공급망으로 번지지 않는다. DART 공급계약 장부에 같은 회사·같은 금액 계약이 이미 있으면 검사기가 알아서 붙인다.
+   - **이미 실린 사실과 같은 일이면 쓰지 않는다.** 새 숫자·새 진행이 있으면 `update_of` 에 지난 사실 id 를 적고 바뀐 점을 문장에 쓴다 (검사기가 지난 60일 사실과 맞춰 본다).
+   - '파업 N일째', '올해 N척째' 같은 누적 숫자는 지난 사실과 날짜만큼 이어져야 한다. 기사마다 세는 법이 다르면 기준을 문장에 쓴다.
+   - **품목을 문장에 쓴다.** 선박은 선종(LNG운반선·VLCC·컨테이너선·LPG선·함정), 반도체는 HBM·D램·낸드·파운드리, 배터리는 ESS·전기차, 전력은 변압기·케이블·가스터빈·원전처럼. 공급망 번짐은 품목이 맞는 거래로만 간다 (config/spread_rules.json).
    - **내 문장으로.** 기사 문장을 이어 붙이지 않는다 (검사기가 20자 넘게 같으면 떨어뜨린다).
    - **숫자는 근거에 있는 것만.** 문장에 쓴 숫자는 evidence 나 기사 제목에 그대로 있어야 한다. 날짜도 숫자다.
    - **evidence 는 160자 이하**, 검사용이다. 화면과 공개 파일에는 실리지 않는다.
@@ -35,17 +46,23 @@
    - 이미 data/digest.json 에 있는 사실과 같은 내용은 다시 쓰지 않는다. 새로 바뀐 점이 있을 때만 쓴다.
 6. 호재·악재 표시. 화면이 이 표시를 공급망 지도에 얹어 '숨은 수혜주·피해주', '내 종목 레이더', '지도에서 번지는 모습'을 계산한다. 틀린 표시는 엉뚱한 회사까지 번지므로 **확실할 때만** 붙인다.
    - 기준은 **그 회사의 사업·실적**이다. 주가가 오를지 내릴지가 아니다.
+   - **방향은 원문을 읽은 사실에만.** sources 에 언론사 원문이나 DART 링크가 하나도 없고 구글 뉴스 링크뿐이면 tone·impact·why 를 붙이지 않는다 (검사에서 떨어진다). 그 사실은 '제목만 확인'으로 실린다.
+   - 옆 회사로 실제로 번지는 것은 여러 언론이 확인했거나(확인 2곳 이상) DART 로 확인된 사실뿐이다. 단독 보도·기대·관측 단계·이미 공개된 일은 이름이 나온 회사만 표시된다. 그래도 sup·cust 는 이치대로 적어 둔다 (확인되면 그때 번진다).
    - `tone`: 이 사실이 그 산업에 호재(`up`)·악재(`down`)·엇갈림(`mixed`)인지. 단순 일정·인사·행사처럼 방향이 없으면 뺀다.
    - `impact`: 문장에 이름이 나온 회사(`companies` 안의 id)마다 한 줄. `dir` 은 그 회사에 `up`·`down`·`mixed`. 방향이 분명하지 않은 회사는 넣지 않는다.
    - 옆 회사로 번지는 방향은 **이치가 분명할 때만** 적는다. 없으면 그 키를 뺀다.
      - `sup`(그 회사에 납품하는 공급사): 주문이 늘 일(수주, 증설, 투자 확대, 판매 호조, 큰 이익으로 투자 여력 확대)이면 `up`, 줄 일(감산, 투자 축소, 파업·가동 중단, 판매 부진)이면 `down`.
      - `cust`(그 회사 제품을 사는 고객사): 값 인상·공급 차질이면 `down`, 값 인하·공급 확대면 `up`.
-     - `peer`(같은 일을 하는 경쟁사): 경쟁사의 사고·탈락으로 반사이익이면 `up`, 점유율을 뺏기면 `down`. 업계 전체 가격이 같이 오르는 일이면 `up`.
+     - `peer`(같은 일을 하는 경쟁사): **한쪽이 얻으면 다른 쪽이 잃는 일일 때만.** 경쟁사의 사고·파업·제재로 반사이익이면 `up`. 입찰·수주전에서 이기거나 졌거나 점유율·공급사가 바뀐 일이면 반대 방향이고, 그 경쟁이 문장에 드러나야 한다("제치고", "입찰", "점유율").
+       업계 전체에 같이 부는 일(정책·관세·업황·가격 인상·수요 회복)은 같은 방향만. 인수·합병·지분, 실적, 투자·증설, 전망, 자금 조달, 협력, 인사, 주주환원은 경쟁사로 번지지 않으니 `peer` 를 적지 않는다 (적어도 계산에서 빠진다).
      - 실적 숫자만 전하는 사실, 증권사 의견, 소송·규제, 주주환원은 보통 옆으로 번지지 않는다. `dir` 만 적는다.
+   - 번지는 크기: 공급사·고객사에 방향이 붙는 것은 DART 공급계약이나 정기보고서로 거래 크기가 확인된 짝뿐이다. 나머지는 방향 없이 '연결'로만 보인다.
    - `why`: 그렇게 본 이유를 내 말로 한 줄(80자 이하). 숫자는 그 사실 문장에 있는 것만 쓴다. '매수·매도·추천' 같은 말은 쓰지 않는다 (검사에서 떨어진다).
    - 문장에 회사 이름이 나오면 `companies` 에 그 종목 id 를 빠뜨리지 않는다. 내 종목 피드와 레이더가 이것으로 사실을 찾는다.
    - 이미 실린 사실의 표시를 고치려면 `tools/impact_backfill.py` 를 쓴다 (파일 머리말 참고).
 7. `python digest.py check` 로 검사하고, 떨어진 항목은 고치거나 지운다. 지어서 통과시키지 않는다.
+   - 검사는 두 단계다. 1단계는 숫자·베끼기·형식, 2단계(tools/factcheck.py)는 성격 바꾸기(전망·계획·잠정·평가), 전망의 주체, 누적 숫자, 재탕, 원문 링크다.
+     2단계에서 떨어지면 원문을 다시 열어 고친다. 검사를 피하려고 말만 바꾸지 않는다 (예: '전망'을 빼려고 다른 말을 쓰지 않는다).
    - 읽다가 **이미 실린 사실이 틀렸음**을 알게 되면(숫자·상대방·날짜를 잘못 옮김, 같은 일을 두 번 실음, 오보로 밝혀짐, 호재·악재 표시가 지나침) 새 사실로 덮지 말고 `work/fixes.json` 에 적어 `python tools/fixes.py` 로 고친다. 형식은 그 파일 머리말. `reason` 에 까닭을 한 줄로 꼭 적는다. 고친 것은 `data/corrections.json` 에 남고 화면의 '고친 기록'에 그대로 보인다. 틀린 것을 조용히 지우지 않는다.
 8. `python digest.py check --publish` → `data/digest.json` 갱신.
    - 이어서 `python digest.py check --draft work/digest_draft.json --store month --publish` → `data/digest_month.json`(9월 이후 주요 사실, 120일 보관)에도 쌓는다. 실적·수주·정책·사고처럼 한 달 뒤에도 의미가 있는 사실만 남기고 싶으면, 그 사실만 담은 초안을 따로 써서 넣어도 된다. 여기서 떨어진 것(날짜·근거 없음)은 고치거나 뺀다.
@@ -63,7 +80,7 @@
    - 테마(`data/themes.json`): 여러 산업에 걸친 새 흐름이 사실 셋 이상으로 확인되면 테마를 만든다(`id`·`name`·`why`·`kw` 낱말·`roles` 단계별 회사 id). `why` 에는 숫자와 전망을 쓰지 않는다. `data/trends.json`(떠오르는 낱말, 자동)을 힌트로 볼 수 있다. 이미 있는 테마에 새 회사가 분명히 들어가면 그 단계에 더한다.
    - `python tools/deep_check.py --drop` 이 통과해야 한다 (보관 기간이 지난 사실 id 는 지운다).
    - 끝으로 `python tools/reported.py` 를 돌려 `data/reported.json`('다음 차례' 화면: 이번 분기 실적이 나온 회사와 아직인 회사)을 새로 만든다. 분기가 바뀌면 `data/earnings.json` 의 `quarter` 를 먼저 고친다.
-10. `python -m unittest -q test_digest.py test_fixes.py test_reported.py test_events.py test_signals.py` 통과를 확인하고, `data/digest.json`·`data/digest_month.json`·`data/brief.json`·`data/earnings.json`·`data/metrics.json`·`data/reported.json`·`data/issues.json`·`data/catalysts.json`·`data/outlook_track.json`·`data/themes.json`·`data/corrections.json`·`data/radar.json`·`data/kb/`·`data/train/` 만 커밋해 `main` 에 올린다. (`data/train/YYYY-MM.jsonl` 은 `--publish` 가 재료 제목과 실린 사실을 쌓는 학습 기록이고, `data/radar.json` 과 `data/kb/` 는 `--publish` 가 다시 만드는 휴대폰 '한 다리 알림' 재료와 회사별 정리본이다.) 메시지: `팩트 요약 HH:MM`.
+10. `python -m unittest -q test_digest.py test_factcheck.py test_spread.py test_fixes.py test_reported.py test_events.py test_signals.py` 통과를 확인하고, `data/digest.json`·`data/digest_month.json`·`data/brief.json`·`data/earnings.json`·`data/metrics.json`·`data/reported.json`·`data/issues.json`·`data/catalysts.json`·`data/outlook_track.json`·`data/themes.json`·`data/corrections.json`·`data/radar.json`·`data/kb/`·`data/train/` 만 커밋해 `main` 에 올린다. (`data/train/YYYY-MM.jsonl` 은 `--publish` 가 재료 제목과 실린 사실을 쌓는 학습 기록이고, `data/radar.json` 과 `data/kb/` 는 `--publish` 가 다시 만드는 휴대폰 '한 다리 알림' 재료와 회사별 정리본이다.) 메시지: `팩트 요약 HH:MM`.
    - 수집기도 매시간 main 에 커밋하므로 올리기 전에 `git pull --rebase origin main` 을 한다. 밀리면 한 번 더 받고 다시 올린다.
    - 통과한 사실이 0개면 커밋하지 않는다.
 11. 끝나면 산업별로 몇 개를 올렸는지, 검사에서 몇 개가 떨어졌는지 한두 줄로 남긴다.

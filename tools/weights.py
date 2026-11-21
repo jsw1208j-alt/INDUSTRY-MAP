@@ -5,10 +5,17 @@ data/deals.json 은 120일만 남긴다. 수주(단일판매ㆍ공급계약) 공
 data/contracts_old.json 을 함께 읽는다.
 정정 공시가 나오면 같은 계약의 앞선 공시는 세지 않는다. 지주회사가 자회사 계약을 다시 낸 공시는 한 번만 센다.
 
-장부의 계약 상대방 이름을 지도 회사 id 로 맞춘 뒤, 최근 1년 동안
-  '공시한 회사(파는 쪽) > 상대방(사는 쪽)' 짝마다
-  건수, 계약 금액 합계, 매출액 대비 비율 합계, 가장 큰 비율, 마지막 날짜를 센다.
-비율은 공시한 회사의 최근 매출액 대비 계약 금액이다 (공시에 적힌 값 그대로, 추정하지 않는다).
+장부의 계약 상대방 이름을 지도 회사 id 로 맞춘 뒤,
+  '공시한 회사(파는 쪽) > 상대방(사는 쪽)' 짝마다 건수, 계약 금액 합계, 연환산 비중, 날짜를 센다.
+
+세는 계약 (2026-11 개정)
+  - 오늘 아직 진행 중인 계약(공시에 기간이 있을 때), 또는 계약을 맺은 날이 최근 1년 안인 계약.
+    정정 공시는 원래 계약 시작일로 본다. 그래서 끝난 옛 계약이 최근 정정 공시로 되살아나지 않는다.
+연환산 비중(ratio)
+  공시에 적힌 '매출액 대비 비율'은 계약 기간 전체 금액이다. 여러 해짜리 계약을 1년 매출과 그대로 견주면
+  100%가 넘는 값이 나와 매출 비중처럼 읽힌다. 그래서 계약 기간이 1년보다 길면 1년치로 나눠(비율 × 365 ÷ 기간 일수) 더한다.
+  공시 원래 값의 합은 raw 에 남긴다. 단가계약(금액이 예상 상한)은 est 로 표시한다.
+계열사 거래(같은 그룹 이름으로 시작하는 두 회사)는 aff 로 표시한다 (번짐 계산에는 그대로 쓰되, 화면에 '계열사'로 보인다).
 
 이름 맞추기 순서 (config/party_alias.json):
   skip(회사 아님) → names(직접 지정) → subs(자회사→모회사) → 이름·별칭이 정확히 같음
@@ -220,7 +227,33 @@ def signed(r):
     return d
 
 
-def build(rows, resolve, edges, today, window=WINDOW_DAYS):
+DAY = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def term(r):
+    """(계약 시작일, 종료일, 기간 일수) — 공시에 기간이 없거나 이상하면 (None, None, 0)"""
+    st, en = r.get("start") or "", r.get("end") or ""
+    if not (DAY.match(st) and DAY.match(en)) or en <= st:
+        return None, None, 0
+    return st, en, (dt.date.fromisoformat(en) - dt.date.fromisoformat(st)).days
+
+
+def counts(r, since, today):
+    """이 계약을 짝 비중에 세는가: 오늘 진행 중이거나, 계약을 맺은 날(정정이면 원래 시작일)이 최근 1년 안일 때.
+    짧은 계약을 자주 맺는 장비사(몇 달짜리 수주를 1년에 여러 번)도 빠지지 않고, 끝난 옛 계약을 정정 공시로 되살리지도 않는다."""
+    st, en, days = term(r)
+    if days and en >= today and min(st, r.get("date") or st) <= today:
+        return True
+    return signed(r) >= since
+
+
+def yearly(r):
+    """연환산 계수: 계약 기간이 1년보다 길면 365 ÷ 기간"""
+    _, _, days = term(r)
+    return min(1.0, 365.0 / days) if days else 1.0
+
+
+def build(rows, resolve, edges, today, window=WINDOW_DAYS, aff=None):
     E = set()
     for e in edges:
         E.add((e[0], e[1]))
@@ -234,8 +267,9 @@ def build(rows, resolve, edges, today, window=WINDOW_DAYS):
     old = set(superseded(rows))
     how_n["superseded"] = len(old)
     for rcp, r in sorted(rows.items(), key=lambda kv: (kv[1].get("date") or "", kv[0])):
-        if (r.get("date") or "") < since or rcp in old:
+        if rcp in old or not counts(r, since, today):
             continue
+        recent = (r.get("date") or "") >= since          # 회사별 새 공시 통계(by_co)는 공시일 기준 그대로
         if r.get("via") and (r.get("date"), r.get("amt")) in direct:
             how_n["dup"] += 1
             continue
@@ -245,7 +279,7 @@ def build(rows, resolve, edges, today, window=WINDOW_DAYS):
         co = r.get("co")
         pid, how = resolve(r.get("party"))
         how_n[how] += 1
-        if r.get("kind") == "수주":
+        if r.get("kind") == "수주" and recent:
             b = by_co[co]
             b["n"] += 1
             b["amt"] += int(r.get("amt") or 0)
@@ -258,7 +292,7 @@ def build(rows, resolve, edges, today, window=WINDOW_DAYS):
                 b["hidden"] += 1
             else:
                 b["other"] = b.get("other", 0) + 1
-        if how == "none":
+        if how == "none" and recent:
             unmatched[r.get("party")] += 1
         if not pid or pid == co:
             continue
@@ -266,7 +300,7 @@ def build(rows, resolve, edges, today, window=WINDOW_DAYS):
         p = pairs.get(key)
         d = signed(r)
         if p is None:
-            p = pairs[key] = {"sup": co, "cust": pid, "n": 0, "amt": 0, "ratio": 0.0, "max": 0.0,
+            p = pairs[key] = {"sup": co, "cust": pid, "n": 0, "amt": 0, "ratio": 0.0, "raw": 0.0, "max": 0.0,
                               "first": d, "last": d, "ids": [], "what": [],
                               "how": how, "edge": 1 if (co, pid) in E else (-1 if (pid, co) in E else 0)}
         if r.get("kind") == "수주 해지":
@@ -276,11 +310,20 @@ def build(rows, resolve, edges, today, window=WINDOW_DAYS):
         p["amt"] += int(r.get("amt") or 0)
         if r.get("via"):
             p["via"] = r["via"]  # 비율은 자회사 매출 기준이라 이 회사 비율 합계에 넣지 않는다
-            rt = 0.0
+            raw = 0.0
         else:
-            rt = float(r.get("ratio") or 0)
+            raw = float(r.get("ratio") or 0)
+        rt = round(raw * yearly(r), 2)                       # 여러 해짜리 계약은 1년치로
         p["ratio"] = round(p["ratio"] + rt, 2)
+        p["raw"] = round(p["raw"] + raw, 2)
         p["max"] = max(p["max"], rt)
+        if yearly(r) < 1:
+            p["yr"] = 1                                       # 연환산한 계약이 있다
+        if "단가" in (r.get("what") or ""):
+            p["est"] = 1                                      # 단가계약: 금액은 예상 상한
+        _, en, _ = term(r)
+        if en and en >= today:
+            p["live"] = p.get("live", 0) + 1                  # 지금 진행 중인 계약 수
         p["last"] = max(p["last"] or "", d)
         p["seen"] = max(p.get("seen") or "", r.get("date") or "")  # 가장 최근 공시일 (정정 포함)
         p["first"] = min(p["first"] or "9999", d)
@@ -294,6 +337,10 @@ def build(rows, resolve, edges, today, window=WINDOW_DAYS):
             p["how"] = "exact"
     pairs = {k: v for k, v in pairs.items() if v["n"] > 0 or v.get("cut")}
     for p in pairs.values():
+        if aff and aff(p["sup"], p["cust"]):
+            p["aff"] = 1
+        if p["raw"] == p["ratio"]:
+            del p["raw"]
         p["lv"] = 3 if p["ratio"] >= 30 else 2 if p["ratio"] >= 10 else 1
         if not p["what"]:
             del p["what"]
@@ -340,7 +387,16 @@ def main(argv):
     # 손으로 채운 지난 공시 (tools/contracts_backfill.py). 같은 접수번호는 매시간 장부 쪽을 쓴다.
     old = (load(ROOT / "data/contracts_old.json", {}) or {}).get("rows") or {}
     resolve = Resolver(companies, graph.get("names") or {}, alias)
-    w = build(dict(old, **rows), resolve, graph.get("edges") or [], today)
+    import customers as CU  # noqa: E402  (같은 그룹 이름: SK·LG·한화·HD현대 …)
+    gnames = graph.get("names") or {}
+
+    def nm(i):
+        return (companies.get(i) or {}).get("name") or (gnames.get(i) or [i])[0]
+
+    def aff(s, c):
+        gs, gc = CU.group_of(nm(s)), CU.group_of(nm(c))
+        return bool(gs) and gs == gc
+    w = build(dict(old, **rows), resolve, graph.get("edges") or [], today, aff=aff)
     now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     save(ROOT / "data/contracts.json", {"updated": now, "keep_days": KEEP_DAYS, "rows": rows})
     save(ROOT / "data/weights.json", dict(updated=now, **w))

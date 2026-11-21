@@ -18,7 +18,13 @@
   - 문장에 나온 숫자가 근거(원문에서 옮겨 적은 짧은 구절)나 기사 제목에 없는 사실  → 지어낸 숫자 차단
   - 근거나 제목과 20자 넘게 똑같이 이어지는 문장                                  → 기사 문장 베끼기 차단
   - 모르는 산업 id, 모르는 종목 id
+  - 2단계(tools/factcheck.py): 전망·계획·잠정·평가로 나온 숫자·사건을 끝난 사실처럼 씀, 전망의 주체가 없음,
+    '파업 N일째'·'올해 N척째'가 지난 사실과 안 이어짐, 이미 실린 사실과 같음(update_of 없이),
+    재보도 단서가 있는데 처음 공개된 날(event_date)이 없음, 원문 링크 없이 호재·악재 방향을 붙임
 근거(evidence)는 검사에만 쓰고 data/digest.json 에는 싣지 않는다.
+실린 사실에 붙는 표시: dart(DART 공시로 확인) · basis(title=제목만 확인, expected=기대·관측 단계) ·
+event_date(처음 공개된 날) · late(이미 공개된 일을 늦게 다룸) · update_of(이어 쓴 지난 사실 id).
+basis·late 인 사실과 한 곳만 보도한 사실은 공급망으로 번지지 않는다 (config/spread_rules.json).
 
 호재·악재 표시 (선택)
   사실마다 tone(산업 전체에 호재 up / 악재 down / 엇갈림 mixed), impact(이름이 나온 회사별 방향),
@@ -48,6 +54,7 @@ import sys
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 from kinds import KINDS, guess as kinds_guess  # noqa: E402
+import factcheck  # noqa: E402  (2단계 검사: 재탕·전망을 사실처럼·누구 말인지·숫자 이어짐·원문 확인)
 NEWS = os.path.join(ROOT, "data", "news.json")
 CHAINS = os.path.join(ROOT, "config", "chains.json")
 COMPANIES = os.path.join(ROOT, "config", "companies.json")
@@ -291,9 +298,10 @@ def clean_impact(f, companies=None):
     return (out if not errs else {}), errs
 
 
-def check(draft, news, chains, companies, monthly=False):
+def check(draft, news, chains, companies, monthly=False, ctx=None):
     """초안을 검사해 (통과한 사실 목록, 오류 목록) 을 돌려준다.
-    monthly=True 이면 news.json 묶음 연결 대신 출처마다 근거 구절과 사실 날짜를 요구한다."""
+    monthly=True 이면 news.json 묶음 연결 대신 출처마다 근거 구절과 사실 날짜를 요구한다.
+    ctx(tools/factcheck.context)를 주면 지난 사실·DART 장부와 맞춰 재탕·숫자 이어짐도 본다 (main 은 늘 준다)."""
     known_chain = {c["id"] for c in chains["chains"]}
     clusters = {}
     for cid, items in news.get("chains", {}).items():
@@ -345,6 +353,8 @@ def check(draft, news, chains, companies, monthly=False):
                     break
             marks, mark_errs = clean_impact(f, companies)
             errs.extend(mark_errs)
+            fc_errs, fc_add = factcheck.check_fact(f, fact_id(chain, text), evid + titles, draft.get("window"), ctx)
+            errs.extend(fc_errs)
             if f.get("kind") and f["kind"] not in KINDS:
                 errs.append(f"kind 는 {', '.join(KINDS)} 중 하나: {f['kind']!r}")
             if errs:
@@ -368,6 +378,7 @@ def check(draft, news, chains, companies, monthly=False):
             if not row["kind"]:
                 del row["kind"]
             row.update(marks)
+            row.update(fc_add)            # dart · basis(title/expected) · event_date · late · update_of (화면과 번짐 계산이 쓴다)
             ok.append(row)
     return ok, errors
 
@@ -522,7 +533,7 @@ def main(argv=None):
 
     monthly = a.store == "month"
     draft = load(a.draft or (MONTH_DRAFT if monthly else DRAFT))
-    ok, errors = check(draft, load(NEWS), load(CHAINS), load(COMPANIES), monthly=monthly)
+    ok, errors = check(draft, load(NEWS), load(CHAINS), load(COMPANIES), monthly=monthly, ctx=factcheck.context(ROOT))
     for e in errors:
         print("✗", e)
     print(f"통과 {len(ok)}개, 탈락 {len({e.split(' ')[0] for e in errors})}개")

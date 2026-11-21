@@ -3,9 +3,10 @@
 최근 사실마다 '어느 회사에 닿았나'를 미리 계산해 둔다. 안드로이드 앱(한다리)은 이 파일만 받아
 폰에 저장된 내 종목과 겹치는 새 사실이 있으면 알림을 띄운다. 계정·서버 없이 돈다.
 
-닿는 방식은 spread.js 의 0·1단계와 같다.
+닿는 방식은 spread.js 의 0·1단계와 같다 (tools/spreadrules.py, 기준은 config/spread_rules.json).
   0단계: 사실에 이름이 나온 회사 (impact 의 방향, 없으면 산업 tone)
-  1단계: 이름이 나온 회사의 공급사·고객사·경쟁사로 번진 회사 (impact 의 sup·cust·peer)
+  1단계: 이름이 나온 회사의 공급사·고객사·경쟁사로 번진 회사 가운데 방향이 붙은 곳만
+         (품목이 맞고, 거래 크기가 확인되고, 여러 언론·공시로 확인된 사실일 때. '연결'만 된 곳은 알리지 않는다)
          방향이 엇갈리게 두 번 닿으면 mixed. 이름이 나온 회사는 직접 표시를 따른다.
 2단계(한 다리 더)는 알림에 쓰지 않는다: 너무 많고 약하다.
 
@@ -17,7 +18,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import lead as L  # noqa: E402  (spread.js 와 같은 거래 구분·경쟁 묶음)
+import spreadrules as SR  # noqa: E402  (spread.js 와 같은 번짐 규칙)
 import weights as W  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -29,33 +30,13 @@ def hits(G, f, chain):
     """사실 하나가 닿는 회사 → [단계, 방향, 거쳐 온 회사, 관계]"""
     out = {}
     marks = {e.get("co"): e for e in f.get("impact") or [] if e.get("co")}
-    named = [c for c in f.get("companies") or [] if c]
-    for c in named:
-        e = marks.get(c)
-        out[c] = [0, (e or {}).get("dir") or ("" if e else (f.get("tone") or "")), "", ""]
-
-    def put(i, d, via, rel):
-        r = out.get(i)
-        if r and r[0] == 0:
-            return
-        if not r:
-            out[i] = [1, d, via, rel]
-        elif r[1] != d:
-            r[1] = "mixed"
-
-    for e in f.get("impact") or []:
-        co = e.get("co")
-        if co not in out or out[co][0] != 0:
-            continue
-        if e.get("sup"):
-            for i in G.sup(co, chain):
-                put(i, e["sup"], co, "sup")
-        if e.get("cust"):
-            for i in G.cust(co, chain):
-                put(i, e["cust"], co, "cust")
-        if e.get("peer"):
-            for i in G.rivals(co, chain):
-                put(i, e["peer"], co, "peer")
+    for r in SR.spread(G, dict(f, chain=chain)):
+        if r["lv"] == 0:
+            e = marks.get(r["id"])
+            out[r["id"]] = [0, (e or {}).get("dir") or ("" if e else (f.get("tone") or "")), "", ""]
+        elif r["lv"] == 1 and r["dir"]:
+            w = r["why"][0]
+            out[r["id"]] = [1, r["dir"], w["via"], w["rel"]]
     return out
 
 
@@ -63,8 +44,8 @@ def shown_at(f):
     return f.get("window_to") or ((f.get("date") or "") + "T00:00:00Z")
 
 
-def build(digest, graph, now):
-    G = L.Graph(graph)
+def build(digest, graph, now, rules=None):
+    G = SR.make(graph, [f for L_ in (digest.get("chains") or {}).values() for f in L_], rules=rules)
     names = graph.get("names") or {}
     cut = (now - dt.timedelta(hours=KEEP_HOURS)).strftime("%Y-%m-%dT%H:%M:%SZ")
     items, used = [], set()

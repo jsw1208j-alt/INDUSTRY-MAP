@@ -21,6 +21,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import weights as W  # noqa: E402
+import spreadrules as SR  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 LOOKBACK = 30
@@ -38,47 +39,8 @@ def is_trade(w):
     return not (RX_MONEY.search(w) or RX_STAKE.search(w) or RX_TECH.search(w))
 
 
-class Graph:
-    def __init__(self, graph):
-        self.ins, self.outs, self.peers = {}, {}, {}
-        for e in graph.get("edges") or []:
-            self.outs.setdefault(e[0], []).append(e)
-            self.ins.setdefault(e[1], []).append(e)
-        for p in graph.get("peers") or []:
-            if NOT_RIVALS.search(p.get("t") or ""):
-                continue
-            for i in p.get("m") or []:
-                self.peers.setdefault(i, []).append(p)
-
-    @staticmethod
-    def _pick(lst, idx, chain):
-        typed = [e for e in (lst or []) if is_trade(e[2])]
-        use = [e for e in typed if chain in (e[3] or [])] if chain else typed
-        if not use:
-            use = typed
-        out = []
-        for e in use:
-            if e[idx] not in out:
-                out.append(e[idx])
-        return out
-
-    def sup(self, co, chain):
-        return self._pick(self.ins.get(co), 0, chain)
-
-    def cust(self, co, chain):
-        return self._pick(self.outs.get(co), 1, chain)
-
-    def rivals(self, co, chain):
-        groups = self.peers.get(co) or []
-        use = [p for p in groups if p.get("ch") == chain] if chain else groups
-        if not use:
-            use = groups
-        out = []
-        for p in use:
-            for i in p.get("m") or []:
-                if i != co and i not in out:
-                    out.append(i)
-        return out
+# 번짐 그래프는 tools/spreadrules.py 하나만 쓴다 (규칙 없이 만들면 예전 계산 그대로)
+Graph = SR.Graph
 
 
 def shown_day(f):
@@ -93,7 +55,7 @@ def shown_day(f):
 
 
 def pointers(G, f, chain):
-    """사실 하나가 '호재 가능'으로 가리킨 회사 → (방법, 출발 회사, 관계)"""
+    """사실 하나가 '호재 가능'으로 가리킨 회사 → (방법, 출발 회사, 관계). 화면(spread.js)과 같은 규칙으로 번진 곳만."""
     out = {}
     marks = {e.get("co"): e for e in f.get("impact") or []}
     named = set(f.get("companies") or [])
@@ -101,16 +63,15 @@ def pointers(G, f, chain):
         e = marks.get(c)
         if (e and e.get("dir") == "up") or (not e and f.get("tone") == "up"):
             out[c] = ("직접", c, "")
-    for e in f.get("impact") or []:
-        co = e.get("co")
-        if co not in named:
+    if not isinstance(G, SR.Graph):
+        return out
+    # 경쟁사로 번진 것은 세지 않는다: '경쟁사의 악재는 기회'는 아무 수주에나 맞아 기록을 부풀린다
+    for r in SR.spread(G, dict(f, chain=chain)):
+        if r["lv"] != 1 or r["dir"] != "up" or r["id"] in named or r["id"] in out:
             continue
-        # 경쟁사로 번진 것은 세지 않는다: '경쟁사의 악재는 기회'는 아무 수주에나 맞아 기록을 부풀린다
-        for rel, ids in (("sup", G.sup(co, chain) if e.get("sup") == "up" else []),
-                         ("cust", G.cust(co, chain) if e.get("cust") == "up" else [])):
-            for i in ids:
-                if i not in named and i not in out:
-                    out[i] = ("공급망", co, rel)
+        w = next((w for w in r["why"] if w["rel"] in ("sup", "cust") and w["dir"] == "up"), None)
+        if w:
+            out[r["id"]] = ("공급망", w["via"], w["rel"])
     return out
 
 
@@ -190,7 +151,7 @@ def main(argv):
     facts = fact_list(W.load(ROOT / "data/digest_month.json", {}), W.load(ROOT / "data/digest.json", {}))
     old = W.load(ROOT / "data/lead.json", {}) or {}
     rows = dict(old.get("rows") or {})
-    new, start = judge(ledger, facts, Graph(graph), W.Resolver(companies, graph.get("names") or {}, alias), set(rows), today)
+    new, start = judge(ledger, facts, SR.make(graph, [f for _, f in facts]), W.Resolver(companies, graph.get("names") or {}, alias), set(rows), today)
     rows.update(new)
     now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     st = stats(rows)

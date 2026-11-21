@@ -67,6 +67,7 @@ jobs:
           python tools/buzz.py
           python tools/filings.py --max-docs 60
           python -m unittest -q test_weights.py && python tools/weights.py
+          python -m unittest -q test_spread.py test_factcheck.py
           python -m unittest -q test_lead.py && python tools/lead.py
           python -m unittest -q test_radar.py && python tools/radar.py
           python -m unittest -q test_kb.py && python tools/kinds.py && python tools/kb.py

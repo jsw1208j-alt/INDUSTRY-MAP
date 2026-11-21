@@ -67,8 +67,17 @@ FD = r'''
   var FXID = null, FX = null, FXG = null, pendingFact = null, fxPending = false;
   var FX_T = { up: "호재", down: "악재", mixed: "엇갈림" };
   function fxGraph() {
-    if (!FXG) FXG = SPREAD.build(E.map(function (e) { return [e[0], e[1], e[2], [].concat(e[4] || [])]; }), PEERS, function (id) { return !!C[id] && isEnt(id); });
+    if (!FXG) FXG = SPREAD.build(E.map(function (e) { return [e[0], e[1], e[2], [].concat(e[4] || []), e[5] || null]; }), PEERS, function (id) { return !!C[id] && isEnt(id); },
+      { rules: FD.rules, pair: fxPair, direct: SPREAD.directFn(FD.all) });   // 기준: config/spread_rules.json (v2.html 과 같다)
     return FXG;
+  }
+  // 거래 크기 확인: DART 공급계약 짝 또는 공시 연환산·정기보고서 비중 (v2.html wPair·wBig 과 같다)
+  function fxPair(sup, cust) {
+    var k = sup + ">" + cust, p = FD.wt && FD.wt.pairs && FD.wt.pairs[k], q = FD.cu && FD.cu.pairs && FD.cu.pairs[k];
+    q = q && (q.show || q.aff) ? q : null;
+    if (!p && !q) return null;
+    var dart = !!(p && p.n);
+    return { dart: dart, ratio: Math.max(dart ? p.ratio || 0 : 0, q ? q.ratio || 0 : 0) };
   }
   function fxCompute(chain) {
     FX = null;
@@ -88,7 +97,7 @@ FD = r'''
   function fxTag(id) {
     var r = FX && FX.by[id];
     if (!r) return "";
-    var t = r.lv === 0 ? (FX_T[r.dir] || "언급") : FX_T[r.dir] + (r.dir === "mixed" ? "" : " 가능");
+    var t = r.lv === 0 ? (FX_T[r.dir] || "언급") : !r.dir ? "연결만" : FX_T[r.dir] + (r.dir === "mixed" ? "" : " 가능");
     return '<span class="fxt">' + (r.lv === 0 ? "직접 · " : r.lv + "단계 · ") + t + "</span>";
   }
   function fxBar(id) {
@@ -130,8 +139,8 @@ s = replace_func(s, "newsTop", r'''  function newsTop() {
   }''')
 s = replace_func(s, "loadNews", r'''  function loadNews() {
     function get(u) { return fetch(u + "?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
-    Promise.all([get("data/digest.json"), get("data/digest_month.json"), get("data/brief.json")]).then(function (res) {
-      var brief = (res[2] && res[2].chains) || {}; res = res.slice(0, 2);
+    Promise.all([get("data/digest.json"), get("data/digest_month.json"), get("data/brief.json"), get("config/spread_rules.json"), get("data/weights.json"), get("data/customers.json")]).then(function (res) {
+      var brief = (res[2] && res[2].chains) || {}, rules = res[3], wt = res[4], cu = res[5]; res = res.slice(0, 2);
       var byChain = {}, byCo = {}, all = [], seen = {};
       res.forEach(function (d) {
         if (!d || !d.chains) return;
@@ -148,7 +157,7 @@ s = replace_func(s, "loadNews", r'''  function loadNews() {
       Object.keys(byChain).forEach(function (k) { srt(byChain[k]); });
       Object.keys(byCo).forEach(function (k) { srt(byCo[k]); });
       srt(all);
-      FD = { byChain: byChain, byCo: byCo, all: all, ok: true, brief: brief };
+      FD = { byChain: byChain, byCo: byCo, all: all, ok: true, brief: brief, rules: rules, wt: wt, cu: cu }; FXG = null;
       var y = window.pageYOffset; draw(); if (!fxJump()) window.scrollTo(0, y);
       if (newsFirst && cur && cur.kind === "company" && !sheet.hidden) companySheet(cur.id, null, true);
       newsFirst = false;

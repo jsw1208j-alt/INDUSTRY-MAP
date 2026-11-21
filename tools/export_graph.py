@@ -10,7 +10,22 @@ E = json.loads(re.search(r"^const E = (\[.*?\]);$", s, re.M).group(1))
 INV = json.loads(re.search(r"^const INV = (\{.*?\});$", s, re.M).group(1))
 PEERS = json.loads(re.search(r"^const PEERS = (\[.*?\]);$", s, re.M).group(1))
 names = {k: [v[0], v[1], v[2], v[3]] for k, v in C.items()}
-edges = [[e[0], e[1], e[2], e[4] if isinstance(e[4], list) else [e[4]]] for e in E]
+# 설명(e[3])에 근거가 적힌 독점(대체 공급자가 없다 등)은 병목 계산이 '근거 있는 독점'으로 쓰게 표시한다
+SOLE = re.compile(r"(?<!비)독점\s*(공급|생산|기술|업체)|대체\s*공급(자|사)가\s*없|대체\s*불가|유일한\s*(공급|업체|회사)|단독\s*공급|하나뿐")
+ENDED = re.compile(r"공급\s*(종료|중단)|계약\s*(종료|해지)|거래\s*끊")
+
+
+def meta(e):
+    m = {}
+    d = e[3] if len(e) > 3 else ""
+    if SOLE.search(d or ""):
+        m["sole"] = 1
+    if ENDED.search(d or ""):
+        m["ended"] = 1
+    return m
+
+
+edges = [[e[0], e[1], e[2], e[4] if isinstance(e[4], list) else [e[4]]] + ([meta(e)] if meta(e) else []) for e in E]
 peers = [{"ch": p["ch"], "t": p["t"], "m": [x for x in p["m"] if x in names]} for p in PEERS]
 (ROOT / "data/graph.json").write_text(json.dumps({"names": names, "edges": edges, "inv": INV, "peers": peers}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 print("graph", len(names), "회사", len(edges), "관계", len(peers), "경쟁 묶음")

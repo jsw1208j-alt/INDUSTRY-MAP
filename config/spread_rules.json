@@ -1,0 +1,67 @@
+{
+ "about": "공급망으로 번지는 계산의 기준. spread.js(화면)와 tools/spreadrules.py(레이더·조용한 종목·공시보다 먼저)가 같이 읽는다. 바꾸면 python -m unittest test_spread.py 로 두 언어 결과가 같은지 확인한다.",
+ "version": 2,
+
+ "fact_gate": {
+  "about": "번질 자격이 있는 사실. 아래에 걸리면 이름이 나온 회사의 표시만 남고 옆 회사는 방향 없이 '연결'로만 보인다.",
+  "need_status": ["confirmed"],
+  "or_flags": ["dart"],
+  "hold_basis": ["expected", "title"],
+  "hold_flags": ["late"]
+ },
+
+ "weight": {
+  "about": "1단계 공급사·고객사에 방향을 붙이려면 그 거래의 크기가 확인돼야 한다. DART 공급계약(진행 중이거나 최근 1년) 짝이 있거나, 공시 연환산·정기보고서 비중이 strong_ratio(%) 이상. 아니면 방향 없이 '연결'.",
+  "strong_ratio": 2.0,
+  "dart_any": true
+ },
+
+ "peer": {
+  "about": "경쟁사 번짐. 한쪽이 얻으면 다른 쪽이 잃는 일(제로섬)일 때만 반대 방향, 업계 전체에 같이 부는 일이면 같은 방향만. 인수·정책·자금·전망·실적·투자·협력·인사·주주환원은 경쟁사로 번지지 않는다.",
+  "allow_kinds": ["accident", "labor", "legal"],
+  "cond_kinds": {
+   "order": "입찰|수주전|경쟁|따냈|따내|제치|선정|탈락|단독\\s*공급|독점|점유율|공급사\\s*(교체|변경)|벤더\\s*(교체|변경)",
+   "product": "점유율|교체|대체|퀄|인증\\s*(통과|탈락)|탈락|독점|단독\\s*공급|선정",
+   "market": "점유율|가격\\s*(인상|인하)|공급\\s*(부족|과잉)|감산|증산"
+  },
+  "sector_words": "업계|업종|일제히|동반|전반|산업\\s*전체|관세|한한령|규제\\s*완화|금리|환율|수요\\s*회복|업황",
+  "same_dir_kinds": ["policy", "market"]
+ },
+
+ "item": {
+  "about": "품목 맞추기. 같은 갈래(fam) 안에서 사실이 가리킨 품목과 거래 관계의 품목이 하나도 겹치지 않으면 번지지 않는다. 한쪽이라도 품목을 모르면 막지 않는다. fact 는 사실 문장에서, edge 는 지도 거래의 품목 설명에서 찾는 말(정규식). edge 가 없으면 fact 와 같다.",
+  "scopes": [
+   {"id": "lng", "fam": "ship", "fact": "LNG\\s*(선|운반선|캐리어|운송선)|LNGC|액화천연가스\\s*운반선|FSRU|FLNG", "edge": "LNG|보냉|화물창|멤브레인|초저온|재액화|극저온|증발가스"},
+   {"id": "lngfuel", "fam": "ship", "fact": "LNG\\s*(추진|연료|이중연료)|이중연료|LNG\\s*DF", "edge": "연료\\s*탱크|연료\\s*공급|FGSS|이중연료|보냉|극저온"},
+   {"id": "lpg", "fam": "ship", "fact": "LPG\\s*(선|운반선)|VLGC|VLAC|암모니아\\s*(운반)?선|에탄\\s*(운반)?선|가스\\s*운반선", "edge": "LPG|암모니아|가스\\s*탱크"},
+   {"id": "tanker", "fam": "ship", "fact": "VLCC|원유\\s*운반선|원유\\s*운송선|유조선|탱커|수에즈막스|아프라막스|석유제품\\s*운반선|PC\\s*선|셔틀\\s*탱커|MR\\s*탱커"},
+   {"id": "container", "fam": "ship", "fact": "컨테이너\\s*선|TEU"},
+   {"id": "bulk", "fam": "ship", "fact": "벌크\\s*선|광석\\s*운반선|케이프사이즈"},
+   {"id": "naval", "fam": "ship", "fact": "함정|잠수함|구축함|호위함|군함|KDDX|해군|MRO", "edge": "함정|잠수함|전투체계|해군|방산"},
+   {"id": "offshore", "fam": "ship", "fact": "FPSO|FLNG|해양\\s*플랜트|시추선|해상\\s*플랫폼|해양\\s*구조물", "edge": "해양|FPSO|플랫폼|시추"},
+
+   {"id": "hbm", "fam": "mem", "fact": "HBM|고대역폭", "edge": "HBM|TC\\s*본더|TSV|하이브리드\\s*본딩|MR-?MUF|베이스\\s*다이|큐브\\s*프로버|리플로우"},
+   {"id": "dram", "fam": "mem", "fact": "D램|DRAM|DDR\\d?|LPDDR|GDDR|범용\\s*메모리", "edge": "D램|DRAM|DDR|메모리\\s*모듈"},
+   {"id": "nand", "fam": "mem", "fact": "낸드|NAND|SSD|eSSD|QLC", "edge": "낸드|NAND|SSD"},
+   {"id": "foundry", "fam": "mem", "fact": "파운드리|위탁\\s*생산|2\\s*나노|3\\s*나노|GAA", "edge": "파운드리|위탁\\s*생산"},
+
+   {"id": "ess", "fam": "batt", "fact": "ESS|에너지\\s*저장", "edge": "ESS|에너지\\s*저장"},
+   {"id": "ev", "fam": "batt", "fact": "전기차|EV\\b|xEV|완성차\\s*배터리", "edge": "전기차|EV\\b|차량용"},
+
+   {"id": "trafo", "fam": "grid", "fact": "변압기|차단기|배전반|전력\\s*기기|개폐기", "edge": "변압기|차단기|배전반|전기강판|절연유|부싱|개폐기"},
+   {"id": "cable", "fam": "grid", "fact": "전선|케이블|HVDC|해저\\s*케이블|송전\\s*망", "edge": "전선|케이블|HVDC|구리|동\\s*선|절연\\s*소재"},
+   {"id": "turbine", "fam": "grid", "fact": "가스\\s*터빈|발전용\\s*터빈|복합\\s*화력", "edge": "가스\\s*터빈|터빈\\s*블레이드|터빈\\s*부품|고온\\s*부품"},
+   {"id": "nuke", "fam": "grid", "fact": "원전|원자로|SMR|원자력|핵연료", "edge": "원전|원자로|SMR|원자력|핵연료|증기\\s*발생기|주기기"}
+  ]
+ },
+
+ "late": {
+  "about": "이미 공개된 일을 다시 다룬 기사를 가리는 단서. digest.py 가 쓴다.",
+  "cue": "앞서\\s*.{0,20}(밝힌|발표한|공시한)|밝힌\\s*바\\s*있|지난\\s*달|지난\\s*\\d{1,2}\\s*일|컨퍼런스\\s*콜|콘퍼런스\\s*콜|컨콜|실적\\s*발표\\s*(당시|때|에서)|이미\\s*.{0,10}(밝혔|발표|공시)|재차|다시\\s*한\\s*번",
+  "grace_days": 3,
+  "history_days": 60,
+  "dart_days": 2,
+  "dart_amount_tol": 0.015,
+  "dart_back_days": 30
+ }
+}

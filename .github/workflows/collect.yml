@@ -64,7 +64,7 @@ jobs:
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
         run: |
-          python tools/buzz.py
+          python -m unittest -q test_buzz.py && python tools/buzz.py
           python tools/filings.py --max-docs 60
           python -m unittest -q test_weights.py && python tools/weights.py
           python -m unittest -q test_spread.py test_factcheck.py

@@ -11,6 +11,13 @@
 한 공시는 처음 볼 때 한 번 판정하고 고치지 않는다 (맞힌 것만 골라 남기지 않도록 못 맞힌 것도 남긴다).
 판정은 사실 기록(data/digest_month.json)이 공시일보다 LOOKBACK 일 앞까지 있을 때만 한다.
 
+v2 채점 (config/score_rules.json 의 lead, 2026-11-21 고정) — v1 기록은 그대로 두고 옆에 따로 적는다
+  - 수주와 관련된 사실(수주·투자·협력·제품)만 '짚었다'로 센다. 실적 기사가 '호재'라서 맞힌 것처럼 보이던 것을 뺀다
+  - 제목만 확인·이미 공개된 일(늦은 보도)·같은 일의 재탕은 세지 않는다
+  - 사실 하나는 공시 하나에만 공을 준다 (사실 하나가 여러 공시를 '짚은' 것으로 4번씩 세지던 것을 막는다)
+  - 기준율: 공시 전 LOOKBACK 일 동안 같은 규칙으로 '호재 가능'이 붙은 회사가, 수주 공시를 내는 회사들 가운데
+    얼마나 되는지. 아무 회사나 골랐어도 그만큼은 맞는다. 맞힌 비율이 이 기준보다 확실히 높아야 쓸모가 있다
+
   python tools/lead.py
 """
 import datetime as dt
@@ -86,6 +93,61 @@ def fact_list(month, digest):
     return out
 
 
+V2_KINDS = {"order", "invest", "partner", "product"}
+
+
+def v2_ok(f, kinds=V2_KINDS):
+    """v2 에서 '짚었다'로 셀 수 있는 사실인가"""
+    if f.get("kind") not in kinds:
+        return False
+    if f.get("basis") == "title" or f.get("late") or f.get("update_of"):
+        return False
+    return True
+
+
+def judge_v2(rows, facts, G, today, lookback=LOOKBACK, kinds=V2_KINDS):
+    """v2 표시가 없는 판정 기록에 v2 를 붙인다 (기록 자체의 v1 판정은 건드리지 않음).
+    v2 = {hit 후보 사실 목록, base 기준율}. 같은 사실을 몇 번 썼는지는 stats_v2 가 센다"""
+    idx, pointed = {}, []                         # pointed: (날짜, 회사) — 기준율 계산용
+    for ch, f in facts:
+        d = shown_day(f)
+        if not d or not v2_ok(f, kinds):
+            continue
+        for co, why in pointers(G, f, ch).items():
+            idx.setdefault(co, []).append((d, f.get("id")))
+            pointed.append((d, co))
+    universe = {r.get("co") for r in rows.values() if r.get("co")}
+    n = 0
+    for rcp, r in rows.items():
+        if r.get("v2") is not None or not r.get("date"):
+            continue
+        d = r["date"]
+        lo = (dt.date.fromisoformat(d) - dt.timedelta(days=lookback)).isoformat()
+        cands = sorted({fid for sd, fid in idx.get(r.get("co"), []) if lo <= sd < d})
+        on = {co for sd, co in pointed if lo <= sd < d and co in universe}
+        r["v2"] = {"f": cands[:8], "base": round(len(on) / max(len(universe), 1), 4)}
+        n += 1
+    return n
+
+
+def stats_v2(rows, min_n=30):
+    """사실 하나는 공시 하나에만: 날짜순으로 보며, 아직 공을 받지 않은 사실이 있으면 맞힘"""
+    import stats as S
+    used, k, n, bases = set(), 0, 0, []
+    for rcp, r in sorted(rows.items(), key=lambda x: (x[1].get("date") or "", x[0])):
+        v = r.get("v2")
+        if v is None:
+            continue
+        n += 1
+        bases.append(v.get("base") or 0)
+        free = [f for f in v.get("f") or [] if f not in used]
+        if free:
+            k += 1
+            used.add(free[0])
+    base = sum(bases) / len(bases) if bases else None
+    return dict(S.rate_vs_base(k, n, base, min_n), facts=len(used))
+
+
 def judge(rows, facts, G, resolve, done, today):
     """아직 판정하지 않은 공시를 판정한다 → {접수번호: 기록}"""
     days = [shown_day(f) for _, f in facts if shown_day(f)]
@@ -154,10 +216,16 @@ def main(argv):
     rows = dict(old.get("rows") or {})
     new, start = judge(ledger, facts, SR.make(graph, [f for _, f in facts]), W.Resolver(companies, graph.get("names") or {}, alias), set(rows), today)
     rows.update(new)
+    G = SR.make(graph, [f for _, f in facts])
+    sc = (W.load(ROOT / "config/score_rules.json", {}) or {}).get("lead") or {}
+    judge_v2(rows, facts, G, today, int(sc.get("lookback") or LOOKBACK), set(sc.get("kinds") or V2_KINDS))
     now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     st = stats(rows)
+    st2 = stats_v2(rows)
     W.save(ROOT / "data/lead.json", {"updated": now, "lookback": LOOKBACK, "since": old.get("since") or start,
-                                     "stats": st, "rows": rows})
+                                     "stats": st, "stats_v2": st2, "rows": rows})
+    print("v2 (수주 관련 사실만·사실 하나에 한 번): %d건 중 %d건 = %s%% · 기준율 %s%% · %s"
+          % (st2["n"], st2["k"], st2["rate"], st2["base"], st2["verdict"]))
     print("공시보다 먼저: 판정 %d건 (이번 %d) · 먼저 짚음 %d (공급망 %d, 상대방 일치 %d, 직접 %d) · 중간 %s일 먼저"
           % (st["n"], len(new), st["hit"], st["chain"], st["same"], st["direct"], st["median_days"]))
     return 0

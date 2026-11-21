@@ -111,9 +111,10 @@ class Reactions(unittest.TestCase):
                  {"id": "b", "date": "2026-11-05", "impact": [{"co": "x", "dir": "up"}]},
                  {"id": "c", "date": "2026-11-05", "impact": [{"co": "z", "dir": "down"}]}]
         res = R.build(facts, lambda c: s if c == "x" else None, lambda k: b, win=3)
-        self.assertEqual(len(res["rows"]), 1)
-        self.assertEqual(res["rows"][0]["k"], "weak")
-        self.assertEqual(res["stats"]["up"], {"n": 1, "agree": 0, "avg": -10.0})
+        self.assertEqual(len(res["rows"]), 1)                        # 같은 회사·같은 날·같은 방향은 한 줄
+        self.assertEqual(res["stats_v1"]["up"], {"n": 1, "agree": 0, "avg": -10.0})   # 예전 방식: 전날 종가에서
+        self.assertEqual(res["rows"][0]["b"], "2026-11-06")           # 새 방식: 시각이 없으면 다음 거래일 종가에서
+        self.assertEqual(res["stats"]["up"]["h3"]["n"], 1)
 
 
 if __name__ == "__main__":

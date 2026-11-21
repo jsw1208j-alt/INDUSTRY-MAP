@@ -11,8 +11,9 @@
   - 한국 종목만, 정부·시장·고객군은 뺀다
   - 점수 = 새로움(2일 1 · 4일 0.7 · 7일 0.45) × 확실함((여러 언론 1.2) × (1 + 출처 수(최대 4) × 0.1))
            × 비중 무게(1 + min(공시·정기보고서 비중, 60) / 15), 호재 합 − 악재 합의 크기
-  - 남기는 것: 점수 0.4 이상. quiet = 7일 동안 기사에 이름 없음 · 시끄럽지 않음 · 5거래일 지수 대비 3%p 넘게 안 움직임
-  - quiet 가 아닌 후보(이미 움직임 moved, 기사에 나옴 named, 시끄러움 hot)도 함께 남긴다 (비교용)
+  - 남기는 것: 점수 0.4 이상. quiet = 7일 동안 기사에 이름 없음 · 시끄럽지 않음 · 5거래일 지수 대비 3%p 넘게
+    어느 쪽으로도 안 움직임 · 20거래일 −10%p / 60거래일 −20%p 넘게 반대로 가고 있지 않음 (v2: 떨어지는 칼 빼기)
+  - quiet 가 아닌 후보(이미 움직임 moved, 반대로 움직임 against, 기사에 나옴 named, 시끄러움 hot)도 함께 남긴다 (비교용)
 같은 날 여러 번 돌면 그날 기록을 새로 덮는다. 180일만 남긴다.
 
   python tools/quiet_log.py
@@ -33,6 +34,33 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data/quiet_hist.json"
 KST = dt.timezone(dt.timedelta(hours=9))
 DAYS, MOVE, MIN_SCORE, KEEP = 7, 3.0, 0.4, 180
+AGAINST20, AGAINST60 = 10.0, 20.0                 # config/score_rules.json quiet 와 같은 값 (불러오면 덮어씀)
+
+
+def load_rules():
+    """채점 규칙 파일의 quiet 기준. 없으면 위 기본값"""
+    q = ((W.load(ROOT / "config/score_rules.json", {}) or {}).get("quiet")) or {}
+    return float(q.get("move_5d", MOVE)), float(q.get("against_20d", AGAINST20)), float(q.get("against_60d", AGAINST60))
+
+
+def excess(px, bn, k):
+    """지수 대비 초과 수익률(%p). 값이 없으면 None"""
+    if not px or not bn or px.get(k) is None or bn.get(k) is None:
+        return None
+    return round(px[k] - bn[k], 2)
+
+
+def move_flags(d, ex5, ex20, ex60, move=MOVE, a20=AGAINST20, a60=AGAINST60, a5=None):
+    """조용함을 깨는 움직임. moved = 그 방향으로 이미 움직임, against = 반대로 크게 움직였거나 길게 역행 중(떨어지는 칼)
+    방향을 곱해 '그 방향 기준' 값으로 바꾼 뒤 본다: 호재면 그대로, 악재면 부호를 뒤집는다"""
+    s = 1 if d == "up" else -1
+    out = []
+    if ex5 is not None and ex5 * s >= move:
+        out.append("moved")
+    if (ex5 is not None and ex5 * s <= -(move if a5 is None else a5)) or (ex20 is not None and ex20 * s <= -a20) or \
+            (ex60 is not None and ex60 * s <= -a60):
+        out.append("against")
+    return out
 
 
 def f_key(f):
@@ -97,7 +125,8 @@ def weight_ratio(wt, cu, rid, via, rel):
     return float(r)
 
 
-def compute(facts, graph, companies, prices, buzz, wt, cu, today, rules=None):
+def compute(facts, graph, companies, prices, buzz, wt, cu, today, rules=None, qrule=None):
+    move, a20, a60, a5 = (tuple(qrule or (MOVE, AGAINST20, AGAINST60)) + (None,))[:4]   # a5: 5일 반대 기준 (없으면 move)
     names = graph.get("names") or {}
 
     def info(i):
@@ -146,11 +175,12 @@ def compute(facts, graph, companies, prices, buzz, wt, cu, today, rules=None):
             continue
         px = ((prices or {}).get("cos") or {}).get(k)
         bn = bench.get(px.get("b")) if px else None
-        ex = round(px["r5"] - bn["r5"], 2) if px and bn and px.get("r5") is not None and bn.get("r5") is not None else None
-        moved = ex is not None and (ex >= MOVE if d == "up" else ex <= -MOVE)
-        row = {"co": k, "dir": d, "score": round(score, 3), "ex": ex, "w": round(a["w"], 2), "n": a["n"], "f": a["f"][:5],
-               "c": px.get("c") if px else None}
-        flags = [x for x, on in (("named", k in named), ("hot", k in hot), ("moved", moved), ("nopx", ex is None)) if on]
+        ex, ex20, ex60 = excess(px, bn, "r5"), excess(px, bn, "r20"), excess(px, bn, "r60")
+        mv = move_flags(d, ex, ex20, ex60, move, a20, a60, a5)
+        row = {"co": k, "dir": d, "score": round(score, 3), "ex": ex, "ex20": ex20, "ex60": ex60, "w": round(a["w"], 2),
+               "n": a["n"], "f": a["f"][:5], "c": px.get("c") if px else None}
+        flags = [x for x, on in (("named", k in named), ("hot", k in hot), ("moved", "moved" in mv),
+                                 ("against", "against" in mv), ("nopx", ex is None)) if on]
         row["quiet"] = not flags
         if flags:
             row["why"] = flags
@@ -173,14 +203,15 @@ def main(argv):
     facts = SR.apply_confirms(facts)                       # 나중에 확인된 단독 보도
     rows = compute(facts, W.load(ROOT / "data/graph.json", {}) or {}, W.load(ROOT / "config/companies.json", {}) or {},
                    W.load(ROOT / "data/prices/index.json", {}) or {}, W.load(ROOT / "data/buzz.json", {}) or {},
-                   W.load(ROOT / "data/weights.json", {}) or {}, W.load(ROOT / "data/customers.json", {}) or {}, today)
+                   W.load(ROOT / "data/weights.json", {}) or {}, W.load(ROOT / "data/customers.json", {}) or {}, today,
+                   qrule=load_rules())
     hist = W.load(OUT, {}) or {}
     days = dict(hist.get("days") or {})
-    days[today] = {"at": now.strftime("%H:%M"), "rows": rows}
+    days[today] = {"at": now.strftime("%H:%M"), "v": 2, "rows": rows}
     cut = (now.date() - dt.timedelta(days=KEEP)).isoformat()
     days = {k: v for k, v in sorted(days.items()) if k >= cut}
     W.save(OUT, {"updated": now.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-                 "rule": {"days": DAYS, "move": MOVE, "min_score": MIN_SCORE}, "days": days})
+                 "rule": dict(zip(("move", "against_20d", "against_60d"), load_rules()), days=DAYS, min_score=MIN_SCORE, v=2), "days": days})
     q = [r for r in rows if r["quiet"]]
     print("조용한 종목 기록 %s: 후보 %d곳 · 조용함 %d곳 (호재 %d · 악재 %d)" % (
         today, len(rows), len(q), sum(r["dir"] == "up" for r in q), sum(r["dir"] == "down" for r in q)))

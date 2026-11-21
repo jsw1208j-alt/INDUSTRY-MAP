@@ -92,5 +92,26 @@ class Judge(unittest.TestCase):
         self.assertEqual(st, {"n": 3, "hit": 2, "chain": 1, "same": 1, "direct": 1, "median_days": 16})
 
 
+class V2(unittest.TestCase):
+    def test_kind_and_once_per_fact(self):
+        G = L.Graph(GRAPH)
+        up = [{"co": "hhi", "dir": "up", "sup": "up"}]
+        facts = [("ship", dict(fact("earn", "2026-10-05", ["hhi"], up), kind="earn")),       # 실적 기사: v2 에서는 안 셈
+                 ("ship", dict(fact("ord", "2026-10-06", ["hhi"], up), kind="order")),
+                 ("ship", dict(fact("t", "2026-10-07", ["hhi"], up), kind="order", basis="title"))]
+        rows = {"1": {"co": "dsi", "date": "2026-10-20"}, "2": {"co": "kc", "date": "2026-10-21"},
+                "3": {"co": "zzz", "date": "2026-10-22"}}
+        L.judge_v2(rows, facts, G, "2026-11-13")
+        self.assertEqual(rows["1"]["v2"]["f"], ["ord"])
+        self.assertAlmostEqual(rows["1"]["v2"]["base"], 2 / 3, places=3)    # 공시 낸 3곳 가운데 2곳(dsi·kc)이 이미 '호재 가능'
+        st = L.stats_v2(rows, min_n=1)
+        self.assertEqual((st["k"], st["n"], st["facts"]), (1, 3, 1))   # 사실 'ord' 하나로 두 공시를 맞힌 것으로 세지 않음
+
+    def test_v2_kept(self):
+        rows = {"1": {"co": "dsi", "date": "2026-10-20", "v2": {"f": ["x"], "base": 0.1}}}
+        L.judge_v2(rows, [], L.Graph(GRAPH), "2026-11-13")
+        self.assertEqual(rows["1"]["v2"]["f"], ["x"])                  # 한 번 붙인 v2 는 고치지 않는다
+
+
 if __name__ == "__main__":
     unittest.main()

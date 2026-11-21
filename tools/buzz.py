@@ -138,6 +138,31 @@ def _after(pub, since):
         return False
 
 
+# 홍보·행사성 기사: 상·인증·기부·채용·전시·협약식 같은 것. 같은 보도자료가 수십 곳에 그대로 실려 '시끄러움'을
+# 부풀린다(예: 수상 보도자료 하나로 평소의 34배). 사업 소식이 아니므로 시끄러움 계산에서 뺀다
+PR = re.compile(r"수상|시상|선정|인증\s*(획득|취득)|기부|후원|봉사|캠페인|채용|박람회|전시회|협약식|업무협약|MOU|행사|기념|"
+                r"이벤트|프로모션|할인|광고|사회공헌|ESG\s*(평가|등급)|브랜드\s*대상|고객만족|어워드|봉사활동|장학금|성금")
+
+
+def is_pr(title):
+    return bool(PR.search(str(title or "")))
+
+
+def _bg(t):
+    t = re.sub(r"[\s\[\]\(\)'\"‘’“”·…,.!?]+", "", str(t or ""))
+    return {t[i:i + 2] for i in range(len(t) - 1)}
+
+
+def stories(titles, th=0.5):
+    """제목이 거의 같은 기사(같은 보도자료를 옮겨 실은 것)를 한 묶음으로 보고 묶음 수를 센다"""
+    reps = []
+    for t in titles:
+        b = _bg(t)
+        if not any(len(b & r) / (len(b | r) or 1) >= th for r in reps):
+            reps.append(b)
+    return len(reps)
+
+
 def hot_companies(arts, hist, now, cos):
     today = now.astimezone(KST).date().isoformat()
     since = now - dt.timedelta(hours=24)
@@ -157,6 +182,10 @@ def hot_companies(arts, hist, now, cos):
         if c not in cos:
             continue
         vals, nd = base_of(H, c, today)
+        pr = sum(1 for a in arr if is_pr(a[1]))
+        arr = [a for a in arr if not is_pr(a[1])]           # 홍보·행사성 기사는 빼고 센다
+        if not arr:
+            continue
         n = len(arr)
         share = n / max(total, 1)
         base = statistics.median(vals) if vals else 0
@@ -167,9 +196,11 @@ def hot_companies(arts, hist, now, cos):
         arr.sort(reverse=True)
         chains = Counter(ch for a in arr for ch in a[4])
         rows.append({"co": c, "n": n, "base": base, "x": x, "days": nd, "src": len({a[2] for a in arr}),
+                     "st": stories([a[1] for a in arr]), "pr": pr,
                      "chains": [k for k, _ in chains.most_common(3)],
                      "top": [{"t": a[1][:90], "s": a[2], "u": a[3], "p": a[0]} for a in arr[:3]]})
-    hot = [r for r in rows if r["x"] is not None and r["n"] >= 5 and r["src"] >= 3 and r["x"] >= 3]
+    # 시끄러움: 평소의 3배 이상 · 5건 이상 · 언론 3곳 이상 · 서로 다른 이야기 2개 이상 (보도자료 하나를 옮겨 실은 것만으로는 안 됨)
+    hot = [r for r in rows if r["x"] is not None and r["n"] >= 5 and r["src"] >= 3 and r["x"] >= 3 and r["st"] >= 2]
     hot.sort(key=lambda r: (-r["x"], -r["n"]))
     most = sorted(rows, key=lambda r: -r["n"])[:20]
     return hot[:30], most, today

@@ -24,7 +24,11 @@ def main():
         ns = {}; exec((ROOT / "work/insights_src.py").read_text(encoding="utf-8"), ns)
         (ROOT / "data/earnings.json").write_text(json.dumps({"updated": now, "quarter": "2026년 3분기", "rows": ns["E"],
             "calendar": [dict(date=a, what=b, id=c, chain=d) for a, b, c, d in ns["CAL"]], "calendar_ev": ns["CAL_EV"]}, ensure_ascii=False, indent=1), encoding="utf-8")
-        (ROOT / "data/metrics.json").write_text(json.dumps({"updated": now, "chains": ns["M"]}, ensure_ascii=False, indent=1), encoding="utf-8")
+        sys.path.insert(0, str(ROOT / "tools"))
+        import metric_parse  # noqa: E402  (값 글자를 숫자·단위·기간 칸으로 나눠 x 에 붙인다)
+        mstore = {"updated": now, "chains": ns["M"]}
+        metric_parse.stamp(mstore)
+        (ROOT / "data/metrics.json").write_text(json.dumps(mstore, ensure_ascii=False, indent=1), encoding="utf-8")
     by = pools(); allnums = nums(" ".join(t for l in by.values() for t in l))
     bad = 0
     ea = json.loads((ROOT / "data/earnings.json").read_text(encoding="utf-8"))
@@ -41,6 +45,8 @@ def main():
     for ch, tiles in me["chains"].items():
         have = nums(" ".join(by.get(ch, [])))
         for t in tiles:
+            if not isinstance(t.get("x"), dict) or not t["x"].get("kind"):
+                bad += 1; print("✗ 칸 안 나눔(python tools/metric_parse.py)", ch, t["k"])
             vals = [t["v"], t.get("d", "")] + [x[1] for x in t.get("series", [])]
             for v in vals:
                 miss = [n for n in nums(v) if n not in have]

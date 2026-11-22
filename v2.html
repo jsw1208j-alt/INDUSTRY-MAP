@@ -301,6 +301,7 @@ a.qm:hover { color: var(--accent); }
 .tn.sens.s3 { color: var(--up); background: var(--up-bg); }
 .tn.sens.s2 { color: var(--mx); background: var(--mx-bg); }
 .tn.sens.s1, .tn.sens.s0 { color: var(--muted); background: var(--surface-2); }
+.tn.eg.A { color: var(--accent); background: var(--accent-soft); } .tn.eg.B { color: var(--ink-2); background: var(--surface-2); } .tn.eg.C { color: var(--mx); background: var(--mx-bg); }
 .ckl { margin: 0; padding-left: 18px; list-style: disc; display: grid; gap: 6px; font-size: 14px; line-height: 1.55; }
 .badge.tier.t4 { color: var(--mx); background: transparent; box-shadow: inset 0 0 0 1px currentColor; }
 h1 .badge.tier, h2 .badge.tier { vertical-align: 2px; margin-left: 6px; }
@@ -344,6 +345,7 @@ a.rw { text-decoration: none; color: inherit; }
 a.rw:hover, a.tr:hover, a.mf:hover, a.srow:hover, a.mrow:hover { background: var(--surface-2); }
 .rw .rt { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; }
 .rw .rs { display: block; font-size: 13.5px; line-height: 1.55; color: var(--muted); text-decoration: none; overflow-wrap: anywhere; }
+.rw .stl { font-size: 12.5px; } .rw .stl a { color: var(--accent); } .rw .stl .dn { color: var(--mx); font-weight: 600; }
 .rw a.rs:hover { color: var(--ink); }
 .rw .rs b { color: var(--ink); font-weight: 600; }
 .rw .tx { font-size: 15px; line-height: 1.55; overflow-wrap: anywhere; }
@@ -2019,12 +2021,30 @@ details.dx > .rw:first-of-type { border-top: 0; }
     return out;
   }
   function stepHead(n, t, extra) { return '<h2><span class="stepn">' + n + "</span>" + t + (extra || "") + "</h2>"; }
+  function edgeKey(r) {                                      // 번진 줄이 타고 온 지도 선 "공급사>고객사" (경쟁사 줄은 선이 없다)
+    var w = r.why && r.why[0], rl = w ? String(w.rel).replace("2", "") : "";
+    return rl === "sup" ? r.id + ">" + w.via : rl === "cust" ? w.via + ">" + r.id : "";
+  }
+  function edgeEv(key) {                                     // data/edge_evidence.json (tools/edge_evidence.py) — 없으면 근거 미첨부(C)
+    var d = need("data/edge_evidence.json");
+    if (d === undefined) return undefined;
+    return (d && d.edges && d.edges[key]) || { g: "C" };
+  }
+  var EG_TXT = { A: "공시 확인", B: "출처 확인", C: "근거 미첨부" };
+  function edgeLine(r) {
+    var k = edgeKey(r); if (!k) return "";
+    var o = edgeEv(k); if (o === undefined) return '<p class="rs"><span class="due">거래 확인 · 불러오는 중…</span></p>';
+    var e0 = (o.ev || [])[0], u = e0 && safeUrl(e0.u);
+    return '<p class="rs"><span class="due">거래 확인 · </span><span class="tn eg ' + o.g + '" title="A 공시·정기보고서로 확인 · B 출처 링크가 붙음 · C 지도에만 있고 근거가 아직 안 붙음(틀렸다는 뜻은 아님)">' + EG_TXT[o.g] + "</span>" +
+      (e0 ? " " + esc(e0.t) + (o.last ? " · 마지막 확인 " + esc(wDay(o.last)) : "") + (u ? ' <a href="' + esc(u) + '" target="_blank" rel="noopener">원문 ↗</a>' : "") : "") +
+      (o.old ? ' <span class="tn kind">1년 넘음 · 다시 확인 필요</span>' : "") + (o.ended ? ' <span class="tn kind">끝난 거래</span>' : "") + "</p>";
+  }
   function rippleRow(r) {
     var w = r.why[0], e = expo(r), lv = sensLv(e), off = offsets(r);
     return '<div class="rw"><div class="rt">' + chip(r.id, r.dir) + '<span class="tn sens s' + lv + '" title="이 거래가 그 회사 매출·매입에서 차지하는 비중: 10% 이상 상 · 2~10% 중 · 2% 미만 하 · 모르면 미확인">민감도 ' + SENS_TXT[lv] + "</span>" +
       (r.est ? '<span class="tn kind" title="거래 크기를 몰라 방향을 짐작했습니다">방향 추정</span>' : "") + "</div>" +
       '<p class="rs">' + esc(relPhrase(w)) + (w.label ? " · " + esc(w.label) : "") + "</p>" +
-      '<p class="rs"><span class="due">근거 · </span>' + (e ? esc(e.t) : "거래 관계만 확인 · 비중 모름") + "</p>" +
+      '<p class="rs"><span class="due">근거 · </span>' + (e ? esc(e.t) : "거래 비중 모름") + "</p>" + edgeLine(r) +
       (off.length ? '<p class="rs"><span class="due">상쇄 요인 · </span>' + esc(off.join(" · ")) + "</p>" : "") + "</div>";
   }
   function cycleCheck(f) {                                   // 4단계: 이 산업의 판가·원가·수요 지표와 기사 방향 대조
@@ -2888,18 +2908,29 @@ details.dx > .rw:first-of-type { border-top: 0; }
   // ── 21 수주·투자 누적판 (공시 원문에서 읽은 금액)
   var DEAL_K = [["", "전체"], ["수주", "수주"], ["시설투자", "시설투자"], ["지분 투자", "지분 투자"]];
   function dealRows() { return ((DEALS && DEALS.rows) || []).filter(function (r) { return coInfo(r.co); }); }
+  function dartUrl(rcp) { return "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=" + encodeURIComponent(rcp); }
+  function dealSt(r) { return (WT && WT.status && WT.status[r.id]) || null; }
+  function dealStLine(r) {                                  // 정정·해지·원공시·매출 인식 칸 (tools/weights.py status)
+    var s = dealSt(r), t = [];
+    if (s && s.st === "정정본") t.push(s.orig ? '<a href="' + esc(dartUrl(s.orig)) + '" target="_blank" rel="noopener">원공시 ↗</a>' : "원공시는 장부에 없음 — 원문에서 확인");
+    if (s && s.st === "정정됨") t.push('<span class="dn">뒤에 정정됨</span> · <a href="' + esc(dartUrl(s.by)) + '" target="_blank" rel="noopener">고친 공시 ↗</a> (금액·기간은 고친 쪽을 보세요)');
+    if (s && s.st === "해지됨") t.push('<span class="dn">해지됨</span> · <a href="' + esc(dartUrl(s.by)) + '" target="_blank" rel="noopener">해지 공시 ↗</a>' + (s.m ? " (같은 회사 진행 계약이 하나뿐이라 이었음)" : ""));
+    if (s && s.st === "해지 공시") t.push(s.orig ? '<a href="' + esc(dartUrl(s.orig)) + '" target="_blank" rel="noopener">해지한 계약 ↗</a> (진행 계약이 하나뿐이라 이었음)' : "어느 계약을 해지했는지는 원문에서 확인" + (s.cand ? " (진행 계약 " + s.cand + "건)" : ""));
+    if (r.kind === "수주") t.push("매출 반영 " + esc((WT && WT.rev) || "미확인"));
+    return t.length ? '<p class="rs stl">' + t.join(" · ") + "</p>" : "";
+  }
   function dealLine(r, withCo) {
     var x = r.x || {}, u = safeUrl(r.url);
     var meta = [x.amt ? money(x.amt) : "", x.ratio != null ? (r.kind === "수주" ? "계약 총액이 매출의 " : "자기자본의 ") + x.ratio + "%" : "", x.party ? "상대 " + x.party : "", x.end ? "~" + x.end.slice(0, 7).replace("-", ".") : ""].filter(Boolean).join(" · ");
     return '<div class="rw"><div class="rt"><span class="evd">' + esc(dayMD(r.date)) + "</span>" + (withCo ? chip(r.co) : "") + '<span class="tn ' + (r.kind === "수주 해지" ? "down" : "kind") + '">' + esc(r.kind) + "</span>" + (r.sub ? '<span class="tn kind">자회사</span>' : "") + (r.fix ? '<span class="tn kind">정정</span>' : "") + "</div>" +
-      (meta ? '<p class="rs"><b>' + esc(meta) + "</b></p>" : "") + (x.what ? '<p class="rs">' + esc(x.what) + "</p>" : "") +
+      (meta ? '<p class="rs"><b>' + esc(meta) + "</b></p>" : "") + (x.what ? '<p class="rs">' + esc(x.what) + "</p>" : "") + dealStLine(r) +
       (u ? '<a class="rs" href="' + esc(u) + '" target="_blank" rel="noopener">공시 원문 ↗' + (x.amt ? "" : " (금액은 원문에서)") + "</a>" : "") + "</div>";
   }
   function dealTotals(kind, days) {
     var cut = addDays(today(0), -days), by = {}, seen = {};
     dealRows().forEach(function (r) {
       // 정정 공시는 예전 계약의 금액·기간을 고친 것이 많아 합계에서 뺀다. 같은 계약이 두 번 실리면 한 번만 센다.
-      if (r.date < cut || r.fix || (kind && r.kind !== kind) || r.kind === "수주 해지") return;
+      if (r.date < cut || r.fix || (kind && r.kind !== kind) || r.kind === "수주 해지" || (dealSt(r) || {}).st === "해지됨") return;
       var x = r.x || {}, k = r.co + "|" + (x.what || "") + "|" + (x.party || "") + "|" + (x.amt || r.id);
       if (seen[k]) return; seen[k] = 1;
       var t = by[r.co] || (by[r.co] = { co: r.co, n: 0, amt: 0, ratio: 0, na: 0 });
@@ -3154,14 +3185,36 @@ details.dx > .rw:first-of-type { border-top: 0; }
   }
 
   // ── 23 선행 지표 보드 + 알림 (알림 기준은 이 기기에만 저장)
-  var NUM1 = /\d+(?:\.\d+)?(?:\s*(?:조|억|만)\s*\d+(?:\.\d+)?)*(?:\s*(?:조|억|만))?/g;
-  function alertable(v) {                                   // 숫자가 하나뿐이고 날짜·범위가 아닌 값만 알림을 걸 수 있다
-    var s = String(v || "").replace(/,/g, ""), m = s.match(NUM1) || [];
-    return m.length === 1 && !/\d{4}년|\d+월|~|분의/.test(s) ? m[0].replace(/\s+/g, "") : "";
+  var ALERT_KIND = { amount: 1, pct: 1, count: 1, level: 1 };   // tools/metric_parse.py 가 나눈 갈래 중 알림을 걸 수 있는 것
+  function korNum(v) {                                      // '1조2천500억' · '-3.5%' · '501억 4000만 달러' → 숫자 (tools/metric_parse.py kor_num 과 같은 규칙)
+    var s = String(v || "").replace(/[,\s]/g, "").replace(/−/g, "-"), sg = 1;
+    if (/^[+-]/.test(s)) { sg = s.charAt(0) === "-" ? -1 : 1; s = s.slice(1); }
+    s = s.replace(/(%p|%|원|달러|위안|엔|유로|GWh|MW|GW|척|대|명|곳|건|개|톤|배|선|포인트)$/, "");
+    if (!s || !/^\d+(\.\d+)?((\d+(\.\d+)?)?(조|억|만|천|백)|\d+(\.\d+)?)*$/.test(s)) return NaN;
+    var BIG = { "조": 1e12, "억": 1e8, "만": 1e4 }, SMALL = { "천": 1e3, "백": 1e2 }, total = 0, sec = 0, m, re = /(\d+(?:\.\d+)?)?(조|억|만|천|백)?/g;
+    while ((m = re.exec(s)) && m[0] !== "") { var n = m[1] ? parseFloat(m[1]) : NaN; if (BIG[m[2]]) { total += (sec + (isNaN(n) ? 0 : n)) * BIG[m[2]]; sec = 0; } else if (SMALL[m[2]]) sec += (isNaN(n) ? 1 : n) * SMALL[m[2]]; else sec += n; }
+    return sg * (total + sec);
+  }
+  function metEx(x, v) {                                    // 알림 칸 자리표시 예: 값 글자에서 단위 앞 숫자만
+    var m = String(v || "").replace(/^약\s*/, "").match(/[+\-−]?\d[\d,.]*(?:\s*(?:조|억|만|천|백)\s*[\d,.]*)*/);
+    return m ? m[0].replace(/\s+/g, "") + (x.u || "") : "";
+  }
+  var MET_KIND = { amount: "금액", pct: "비율", count: "수량", level: "지수", range: "범위", pair: "비교", date: "날짜", text: "글" };
+  function metTags(x) {                                     // 값 옆 작은 칸: 갈래·단위·기간·약·이상
+    if (!x) return "";
+    var t = [MET_KIND[x.kind] + (x.u ? " · " + x.u : "")];
+    if (x.per) t.push(x.per);
+    if (x.approx) t.push("어림값");
+    if (x.plus) t.push("이상");
+    if (x.rate) t.push("연율");
+    return ' <span class="due">' + esc(t.join(" · ")) + "</span>";
   }
   function mets() {
     var out = [];
-    ORDER.forEach(function (ch) { ((MET && MET.chains && MET.chains[ch]) || []).forEach(function (t, i) { var a1 = alertable(t.v), sg = /^\s*[-−]/.test(String(t.v)) ? -1 : 1; out.push({ ch: ch, i: i, k: t.k, v: t.v, d: t.d, series: t.series, ex: a1, n: a1 ? sg * amt(a1) : NaN }); }); });
+    ORDER.forEach(function (ch) { ((MET && MET.chains && MET.chains[ch]) || []).forEach(function (t, i) {
+      var x = t.x || { kind: "text" }, ok = !!ALERT_KIND[x.kind] && typeof x.n === "number";
+      out.push({ ch: ch, i: i, k: t.k, v: t.v, d: t.d, series: t.series, x: x, ex: ok ? metEx(x, t.v) : "", n: ok ? x.n : NaN });
+    }); });
     return out;
   }
   function alerts() { try { var a = JSON.parse(store("v2.alerts") || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
@@ -3192,7 +3245,7 @@ details.dx > .rw:first-of-type { border-top: 0; }
       var l = all.filter(function (m) { return m.ch === c; });
       h += '<section class="sec"><h2><a href="#' + esc(c) + '" style="color:inherit;text-decoration:none">' + esc(CH[c].title) + '</a></h2><div class="box">' + l.map(function (m) {
         var a = byK[alKey(m)];
-        return '<div class="rw"><div class="rt"><b style="font-size:14px">' + esc(m.k) + "</b>" + (a ? '<span class="tn ' + ((a.op === "ge" ? m.n >= a.x : m.n <= a.x) ? "new" : "kind") + '">알림 ' + esc(a.raw) + (a.op === "ge" ? " 이상" : " 이하") + "</span>" : "") + '</div><p class="rs"><b style="font-size:16px;font-family:var(--font-mono)">' + esc(m.v) + "</b>" + (m.d ? " · " + esc(m.d) : "") + "</p>" + (m.series ? spark(m.series) : "") +
+        return '<div class="rw"><div class="rt"><b style="font-size:14px">' + esc(m.k) + "</b>" + (a ? '<span class="tn ' + ((a.op === "ge" ? m.n >= a.x : m.n <= a.x) ? "new" : "kind") + '">알림 ' + esc(a.raw) + (a.op === "ge" ? " 이상" : " 이하") + "</span>" : "") + '</div><p class="rs"><b style="font-size:16px;font-family:var(--font-mono)">' + esc(m.v) + "</b>" + metTags(m.x) + (m.d ? " · " + esc(m.d) : "") + "</p>" + (m.series ? spark(m.series) : "") +
           (isNaN(m.n) ? "" : '<div class="alf"><select aria-label="알림 방향" data-al-op="' + esc(alKey(m)) + '"><option value="ge">이상</option><option value="le">이하</option></select><input class="inp" inputmode="decimal" aria-label="알림 기준값" placeholder="기준값 (예: ' + esc(m.ex) + ')" data-al-x="' + esc(alKey(m)) + '"><button type="button" class="wbtn" data-al-save="' + esc(alKey(m)) + '">알림</button></div>') + "</div>";
       }).join("") + "</div></section>";
     });
@@ -4690,7 +4743,7 @@ details.dx > .rw:first-of-type { border-top: 0; }
     }
     var key = g.getAttribute("data-al-save") || g.getAttribute("data-al-del"), A = alerts().filter(function (a) { return a.key !== key; });
     if (g.hasAttribute("data-al-save")) {
-      var box = g.parentNode, inp = box.querySelector("[data-al-x]"), sel = box.querySelector("[data-al-op]"), raw = (inp && inp.value || "").trim(), x = amt(raw);
+      var box = g.parentNode, inp = box.querySelector("[data-al-x]"), sel = box.querySelector("[data-al-op]"), raw = (inp && inp.value || "").trim(), x = korNum(raw);
       if (!raw || isNaN(x)) { if (inp) { inp.focus(); inp.setAttribute("aria-invalid", "true"); } return; }
       A.push({ key: key, op: sel && sel.value === "le" ? "le" : "ge", x: x, raw: raw });
     }

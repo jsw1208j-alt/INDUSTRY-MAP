@@ -175,7 +175,47 @@ def slim(r):
     for k in ("party", "amt", "ratio", "what", "start", "end"):
         if x.get(k) not in (None, ""):
             o[k] = x[k]
+    if o["kind"] == "수주":
+        o["rev"] = REV_UNKNOWN  # 매출 인식(실제 매출로 잡혔는지): 분기 보고서와 맞춰 보기 전까지는 모른다
     return o
+
+
+REV_UNKNOWN = "미확인"
+
+
+def status(rows):
+    """접수번호마다 정정·해지 칸: {"st": 유효|정정본|정정됨|해지 공시|해지됨, "orig": 원공시 접수번호, "by": 고친·해지한 공시, "m": 맞춘 방법}
+    정정: 같은 계약(contract_key)의 앞선 공시를 원공시로 본다. 장부(3년)에 원공시가 없으면 orig 는 비운다.
+    해지: 해지 공시에는 상대방·금액이 없어서, 같은 회사의 진행 중 계약이 딱 하나일 때만 이어 준다(m="유일 후보"). 여럿이면 이어 붙이지 않는다."""
+    info = {}
+    groups = defaultdict(list)
+    order = sorted(rows.items(), key=lambda kv: (kv[1].get("date") or "", kv[0]))
+    for rcp, r in order:
+        if r.get("kind") == "수주":
+            groups[contract_key(r)].append((rcp, r))
+    for g in groups.values():
+        orig, cur = None, []
+        for rcp, r in g:
+            if not r.get("fix"):
+                orig = orig or rcp
+                cur.append(rcp)
+                continue
+            info[rcp] = {"st": "정정본", "orig": orig}
+            for o in cur:
+                info[o] = dict(info.get(o) or {}, st="정정됨", by=rcp)
+            cur = [rcp]
+    for rcp, r in order:
+        if r.get("kind") != "수주 해지":
+            continue
+        d = r.get("date") or ""
+        cand = [k for k, c in order if c.get("kind") == "수주" and c.get("co") == r.get("co") and (c.get("date") or "") <= d
+                and (info.get(k) or {}).get("st") != "정정됨" and (info.get(k) or {}).get("st") != "해지됨" and (c.get("end") or "9999") >= d]
+        if len(cand) == 1:
+            info[rcp] = {"st": "해지 공시", "orig": cand[0], "m": "유일 후보"}
+            info[cand[0]] = dict(info.get(cand[0]) or {}, st="해지됨", by=rcp, m="유일 후보")
+        else:
+            info[rcp] = {"st": "해지 공시", "orig": None, "cand": len(cand)}
+    return {k: {a: b for a, b in v.items() if b is not None} for k, v in info.items()}
 
 
 def merge_ledger(ledger, deals, today):
@@ -397,6 +437,17 @@ def main(argv):
         gs, gc = CU.group_of(nm(s)), CU.group_of(nm(c))
         return bool(gs) and gs == gc
     w = build(dict(old, **rows), resolve, graph.get("edges") or [], today, aff=aff)
+    st = status(dict(old, **rows))
+    for k, r in rows.items():                       # 장부 줄에도 칸을 붙인다 (원공시·정정·해지, 매출 인식)
+        for f in ("st", "orig", "by", "m"):
+            r.pop(f, None)
+        r.update(st.get(k) or {})
+        if r.get("kind") == "수주":
+            r.setdefault("rev", REV_UNKNOWN)
+    # 화면(수주·투자 목록, 짝 카드)에 나오는 공시만 싣는다 — 전체는 data/contracts.json 장부에
+    shown = {r.get("id") for r in deals} | {i for p in w["pairs"].values() for i in p.get("ids") or []}
+    w["status"] = {k: v for k, v in st.items() if k in shown}
+    w["rev"] = REV_UNKNOWN
     now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     save(ROOT / "data/contracts.json", {"updated": now, "keep_days": KEEP_DAYS, "rows": rows})
     save(ROOT / "data/weights.json", dict(updated=now, **w))
@@ -404,6 +455,8 @@ def main(argv):
     print("계약 장부 %d건 (새로 %d, 지난 공시 %d) · 회사 짝 %d개 · 지도에 없던 짝 %d개 · 못 맞춘 이름 %d개"
           % (len(rows), added, len(old), named, len(w["new_pairs"]), len(w["unmatched"])))
     print("  맞춘 방법:", json.dumps(w["how"], ensure_ascii=False))
+    print("  정정·해지 칸:", json.dumps(Counter(v["st"] for v in st.values()), ensure_ascii=False),
+          "· 원공시 못 찾은 정정 %d" % sum(1 for v in st.values() if v["st"] == "정정본" and not v.get("orig")))
     for k in w["new_pairs"][:5]:
         p = w["pairs"][k]
         print("  새 짝:", k, p["n"], "건", p["ratio"], "%", p["last"])

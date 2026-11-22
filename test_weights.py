@@ -226,6 +226,46 @@ def fake_zip(name, text):
     return b.getvalue()
 
 
+class Status(unittest.TestCase):
+    """정정·해지·원공시 칸"""
+
+    def test_fix_links_original(self):
+        rows = {
+            "1": {"co": "a", "date": "2026-01-02", "kind": "수주", "party": "X", "what": "장비", "amt": 100},
+            "2": {"co": "a", "date": "2026-03-02", "kind": "수주", "party": "X", "what": "장비", "amt": 120, "fix": 1},
+            "3": {"co": "a", "date": "2026-05-02", "kind": "수주", "party": "X", "what": "장비", "amt": 130, "fix": 1},
+        }
+        st = W.status(rows)
+        self.assertEqual(st["1"], {"st": "정정됨", "by": "2"})
+        self.assertEqual(st["2"], {"st": "정정됨", "orig": "1", "by": "3"})      # 다시 고쳐지면 앞선 정정본도 정정됨
+        self.assertEqual(st["3"], {"st": "정정본", "orig": "1"})
+
+    def test_fix_without_original_left_blank(self):
+        st = W.status({"9": {"co": "a", "date": "2026-03-02", "kind": "수주", "party": "X", "what": "장비", "fix": 1}})
+        self.assertEqual(st["9"], {"st": "정정본"})                               # 장부에 원공시가 없으면 지어내지 않는다
+
+    def test_cancel_only_unique_candidate(self):
+        one = {"1": {"co": "a", "date": "2026-01-02", "kind": "수주", "party": "X", "what": "장비", "end": "2027-01-01"},
+               "c": {"co": "a", "date": "2026-06-01", "kind": "수주 해지"}}
+        st = W.status(one)
+        self.assertEqual(st["c"], {"st": "해지 공시", "orig": "1", "m": "유일 후보"})
+        self.assertEqual(st["1"]["st"], "해지됨")
+        two = dict(one, **{"2": {"co": "a", "date": "2026-02-02", "kind": "수주", "party": "Y", "what": "부품"}})
+        st = W.status(two)
+        self.assertEqual(st["c"], {"st": "해지 공시", "cand": 2})                 # 후보가 여럿이면 잇지 않는다
+        self.assertNotIn("1", st)
+
+    def test_ended_contract_not_candidate(self):
+        st = W.status({"1": {"co": "a", "date": "2025-01-02", "kind": "수주", "party": "X", "end": "2025-12-31"},
+                       "c": {"co": "a", "date": "2026-06-01", "kind": "수주 해지"}})
+        self.assertEqual(st["c"]["cand"], 0)
+
+    def test_rev_unknown_on_new_rows(self):
+        o = W.slim({"co": "a", "date": "2026-01-02", "kind": "수주", "x": {"amt": 1}})
+        self.assertEqual(o["rev"], "미확인")
+        self.assertNotIn("rev", W.slim({"co": "a", "date": "2026-01-02", "kind": "수주 해지"}))
+
+
 class Backfill(unittest.TestCase):
     def test_run(self):
         corp = ("<result><list><corp_code>00000001</corp_code><corp_name>테스</corp_name><stock_code>095610</stock_code></list>"

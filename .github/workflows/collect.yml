@@ -66,8 +66,8 @@ jobs:
         run: |
           python -m unittest -q test_buzz.py && python tools/buzz.py
           python tools/filings.py --max-docs 60
-          python -m unittest -q test_weights.py && python tools/weights.py
-          python -m unittest -q test_spread.py test_factcheck.py test_trust.py
+          python -m unittest -q test_weights.py test_edge_evidence.py && python tools/weights.py && python tools/edge_evidence.py
+          python -m unittest -q test_spread.py test_factcheck.py test_trust.py test_metric_parse.py
           python -m unittest -q test_promote.py && python tools/promote.py
           python -m unittest -q test_lead.py && python tools/lead.py
           python -m unittest -q test_radar.py && python tools/radar.py

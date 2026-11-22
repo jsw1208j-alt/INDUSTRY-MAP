@@ -674,6 +674,46 @@ details.dx > .rw:first-of-type { border-top: 0; }
   .duo .side { border-top: 0; }
   .duo .side + .side { box-shadow: inset 1px 0 0 var(--line); }
 }
+
+/* ── 조건 검색 */
+.scbar { position: sticky; top: calc(var(--toph) + env(safe-area-inset-top, 0px)); z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 14px; margin: 4px 0 10px; background: var(--surface-2); border-radius: var(--r-s); font-size: 14px; }
+.scbar b { color: var(--up); font-size: 16px; }
+.scf { padding-bottom: 6px; }
+.scf > summary.bh { padding: 14px 16px; font-size: 15px; color: var(--ink); }
+.sgrp { padding: 10px 16px 12px; border-top: 1px solid var(--line); display: grid; gap: 8px; }
+.sgt { font-size: 14px; font-weight: 700; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.sgt .rn { font-weight: 400; }
+.sfs { display: flex; flex-wrap: wrap; gap: 6px; }
+.sfs.five { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; border-radius: var(--r-s); overflow: hidden; box-shadow: inset 0 0 0 1px var(--line-2); }
+.sfs.five .sf { border-radius: 0; box-shadow: none; border-left: 1px solid var(--line-2); padding: 9px 2px; font-size: 13px; }
+.sfs.five .sf:first-child { border-left: 0; }
+.sfs.wide .sf { padding: 7px 12px; }
+.sf { border: 0; cursor: pointer; background: var(--surface); color: var(--ink); border-radius: 999px; padding: 6px 13px; font-size: 13.5px; font-weight: 600; box-shadow: inset 0 0 0 1px var(--line-2); line-height: 1.35; word-break: keep-all; }
+.sf.on { background: var(--up); color: #fff; box-shadow: none; }
+.sfs.five .sf.on { border-left-color: var(--up); }
+.ssel { width: 100%; padding: 9px 12px; border-radius: var(--r-s); border: 0; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-2); font-size: 14px; }
+.sleg { display: flex; align-items: center; gap: 8px; margin: 8px 2px; }
+.slist .srow { display: flex; gap: 12px; padding: 12px 16px; border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; align-items: flex-start; }
+.slist .srow:first-child { border-top: 0; }
+.slist .srow:hover { background: var(--surface-2); }
+.ssc { flex: none; width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; align-content: center; font-weight: 700; font-size: 17px; line-height: 1; background: var(--surface-2); color: var(--ink-2); }
+.ssc small { font-size: 10.5px; font-weight: 600; margin-top: 2px; }
+.ssc.hi { background: var(--up-bg); color: var(--up); }
+.ssc.lo { background: var(--dn-bg); color: var(--dn); }
+.ssc.none { color: var(--muted); }
+.sbody { min-width: 0; display: grid; gap: 2px; flex: 1; }
+.sbody .st { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; }
+.sbody .st b { font-size: 15px; }
+.sbody .st em { font-style: normal; font-size: 12px; color: var(--muted); }
+.sbody .sm { font-size: 13px; color: var(--ink-2); line-height: 1.5; }
+.sgd { display: inline-flex; gap: 3px; }
+.sgd i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; box-shadow: inset 0 0 0 1px var(--line-2); }
+.sgd i.g5 { background: var(--up); box-shadow: none; }
+.sgd i.g4 { background: var(--up); opacity: .5; box-shadow: none; }
+.sgd i.g3 { background: var(--muted); opacity: .45; box-shadow: none; }
+.sgd i.g2 { background: var(--dn); opacity: .5; box-shadow: none; }
+.sgd i.g1 { background: var(--dn); box-shadow: none; }
+.smore { margin: 10px auto 0; display: flex; }
 </style>
 </head>
 <body>
@@ -2670,6 +2710,141 @@ details.dx > .rw:first-of-type { border-top: 0; }
   function noteP(t) { return '<p class="rn">' + t + "</p>"; }
   var NOT_ADVICE = "지난 움직임의 기록이고 앞으로의 주가를 말하지 않습니다. 투자 추천이 아닙니다.";
 
+  // ── 조건 검색: 재무·가치·업종 모멘텀·주가 흐름·공급망 신호 등급으로 거르기 (data/screen.json, tools/screen.py)
+  var SC_GROUPS = [
+    ["fin", "재무현황", "최근 분기 영업이익 증감(전년 같은 분기)·흑자전환·이익률·부채비율", ["매우우수", "우수", "평범", "저조", "매우저조"]],
+    ["val", "현재가치", "PER을 같은 산업 PER 가운데값과 견줌 (발행주식 수가 있는 종목만)", ["매우 저평가", "저평가", "평범", "고평가", "높은 고평가"]],
+    ["ind", "업종 모멘텀", "속한 산업의 20거래일 등락이 35개 산업 중 어디쯤인가", ["매우강함", "강함", "평범", "약함", "매우약함"]],
+    ["trend", "주가 흐름", "20거래일 등락에서 지수 등락을 뺀 값 (±3%p·±10%p로 나눔)", ["매우강함", "강함", "평범", "약함", "매우약함"]],
+    ["sig", "공급망 신호", "최근 30일 팩트 요약의 호재·악재 표시 + 공급망으로 번져 온 방향", ["호재 뚜렷", "호재 우세", "엇갈림", "악재 우세", "악재 뚜렷"]]
+  ];
+  var SC_SCORE = [["80", "80점 이상", 80, 101], ["70", "70~79점", 70, 80], ["60", "60~69점", 60, 70], ["50", "50~59점", 50, 60], ["0", "50점 미만", 0, 50]];
+  var SC_MK = [["", "전체"], ["kr", "한국"], ["kospi", "코스피"], ["kosdaq", "코스닥"], ["us", "미국"], ["etc", "그 밖의 해외"]];
+  var SC_PRESETS = [
+    ["cheap", "실적 좋고 싼 종목", "재무 우수 이상 + 현재가치 저평가 이상", function (r) { return r.g_fin >= 4 && r.g_val >= 4; }],
+    ["turn", "흑자전환", "전년 같은 분기 영업적자 → 이번 분기 흑자", function (r) { return !!r.turn; }],
+    ["strong", "업종도 종목도 강세", "업종 모멘텀 강함 이상 + 주가 흐름 강함 이상", function (r) { return r.g_ind >= 4 && r.g_trend >= 4; }],
+    ["quiet", "호재 받았는데 아직 조용", "공급망 신호 호재 우세 이상 + 20일 등락이 지수보다 못함", function (r) { return r.g_sig >= 4 && r.x20 != null && r.x20 <= 0; }],
+    ["dip", "고점 대비 40% 넘게 빠진 우량주", "재무 우수 이상 + 52주 고가보다 40% 넘게 낮음", function (r) { return r.g_fin >= 4 && r.dh != null && r.dh <= -40; }],
+    ["growth", "매출 30% 넘게 성장", "최근 분기 매출이 전년 같은 분기보다 30% 이상", function (r) { return r.gy != null && r.gy >= 30; }],
+    ["div", "배당수익률 4% 이상", "지난해 주당 배당 ÷ 지금 주가", function (r) { return r.dy != null && r.dy >= 4; }],
+    ["mine", "내 종목만", "관심종목에 담은 종목", function (r, id) { return watch().indexOf(id) >= 0; }]
+  ];
+  var SC_SORT = [["score", "점수순"], ["val", "저평가순"], ["r20", "20일 등락순"], ["dy", "배당순"], ["oy", "이익 증가순"]];
+  function scState() {
+    var s = null;
+    try { s = JSON.parse(store("v2.screen") || "null"); } catch (e) {}
+    s = s && typeof s === "object" ? s : {};
+    s.g = s.g && typeof s.g === "object" ? s.g : {};
+    s.p = Array.isArray(s.p) ? s.p : [];
+    s.mk = s.mk || ""; s.ch = s.ch || ""; s.sort = s.sort || "score"; s.n = s.n || 40;
+    return s;
+  }
+  function scSave(s) { store("v2.screen", JSON.stringify(s)); }
+  function scMarket(r, id, mk) {
+    var c = coInfo(id) || {};
+    if (!mk) return true;
+    if (mk === "kr") return c.country === "KR";
+    if (mk === "kospi") return r.mk === "코스피";
+    if (mk === "kosdaq") return r.mk === "코스닥";
+    if (mk === "us") return c.country === "US";
+    return c.country !== "KR" && c.country !== "US";
+  }
+  function scFilter(S, s, skip) {
+    var pre = SC_PRESETS.filter(function (p) { return s.p.indexOf(p[0]) >= 0; });
+    return Object.keys(S.rows).filter(function (id) {
+      var r = S.rows[id];
+      if (!coInfo(id) || isEntId(id) || r.c == null) return false;   // 주가가 없는 종목(비상장 등)은 고를 수 없다
+      if (skip !== "mk" && !scMarket(r, id, s.mk)) return false;
+      if (s.ch && (r.ch || []).indexOf(s.ch) < 0) return false;
+      for (var i = 0; i < SC_GROUPS.length; i++) {
+        var k = SC_GROUPS[i][0], sel = s.g[k] || [];
+        if (sel.length && sel.indexOf(String(r["g_" + k] || 0)) < 0) return false;
+      }
+      var ss = s.g.score || [];
+      if (ss.length && !SC_SCORE.some(function (b) { return ss.indexOf(b[0]) >= 0 && r.score != null && r.score >= b[2] && r.score < b[3]; })) return false;
+      return pre.every(function (p) { return p[3](r, id); });
+    });
+  }
+  function scSortKey(r, k) {
+    if (k === "val") return r.perx != null ? r.perx : 1e9;
+    if (k === "r20") return r.r20 != null ? -r.r20 : 1e9;
+    if (k === "dy") return r.dy != null ? -r.dy : 1e9;
+    if (k === "oy") return r.turn ? -1e6 : r.oy != null ? -r.oy : 1e9;
+    return r.score != null ? -r.score : 1e9;
+  }
+  function scBtn(attr, val, on, label) {
+    return '<button type="button" class="sf' + (on ? " on" : "") + '" ' + attr + '="' + esc(val) + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(label) + "</button>";
+  }
+  function scGradeDots(r) {
+    return '<span class="sgd">' + SC_GROUPS.map(function (g) {
+      var v = r["g_" + g[0]] || 0;
+      return '<i class="g' + v + '" title="' + esc(g[1] + ": " + (v ? g[3][5 - v] : "자료 없음")) + '"></i>';
+    }).join("") + "</span>";
+  }
+  function scNum(v, u) {
+    if (v == null) return "";
+    return u === "KRW" ? Math.round(v).toLocaleString("ko-KR") + "원" : (u === "USD" ? "$" : "") + v.toLocaleString("en-US", { maximumFractionDigits: 2 }) + (u && u !== "USD" ? " " + u : "");
+  }
+  function scRow(id, r) {
+    var c = coInfo(id), bits = [];
+    if (r.turn) bits.push('<span class="tn up">흑자전환</span>');
+    else if (r.loss) bits.push('<span class="tn down">영업적자</span>');
+    else if (r.oy != null) bits.push("영업익 " + pct(r.oy, 0));
+    if (r.gy != null && Math.abs(r.gy) < 1000) bits.push("매출 " + pct(r.gy, 0));
+    if (r.per != null && r.per >= 1) bits.push("PER " + r.per.toFixed(1) + (r.perx != null ? " (업종의 " + r.perx.toFixed(1) + "배)" : ""));
+    else if (r.deficit) bits.push("최근 4분기 순손실");
+    if (r.dy != null && r.dy >= 1 && r.dy <= 30) bits.push("배당 " + r.dy.toFixed(1) + "%");
+    var px = r.r20 != null ? "20일 " + pctTag(r.r20) + (r.x20 != null ? ' <span class="rn">지수 대비 ' + pp(r.x20) + "</span>" : "") : "";
+    var sg = r.sig ? '<span class="rn">호재 ' + (r.sig[0] + r.sig[2]) + " · 악재 " + (r.sig[1] + r.sig[3]) + "</span>" : "";
+    var code = c.country === "KR" ? c.code : c.code + " " + c.country;
+    return '<a class="srow" href="#co-' + encodeURIComponent(id) + '">' +
+      '<span class="ssc' + (r.score == null ? " none" : r.score >= 70 ? " hi" : r.score < 40 ? " lo" : "") + '">' + (r.score == null ? "–" : r.score) + "<small>점</small></span>" +
+      '<span class="sbody"><span class="st"><b>' + esc(c.name) + '</b><em>' + esc(code) + "</em>" + scGradeDots(r) + "</span>" +
+      '<span class="sm">' + bits.join(" · ") + "</span>" +
+      '<span class="sm">' + [px, sg].filter(Boolean).join(" · ") + "</span></span></a>";
+  }
+  function renderScreen() {
+    var S = need("data/screen.json"), h = '<header class="ch-head"><h1>조건 검색</h1><p class="sub fold">이미 모아 둔 공시 실적·주가·팩트 요약으로 종목마다 다섯 갈래 등급을 매겼습니다. 같은 칸 안에서는 하나라도 맞으면, 칸끼리는 모두 맞아야 남습니다. 등급은 정해 둔 규칙으로 계산한 지금 상태이고, 앞으로의 주가를 말하지 않습니다.</p></header>';
+    if (S === undefined) return h + '<div class="empty"><b>불러오는 중…</b></div>';
+    if (!S || !S.rows) return h + '<div class="empty"><b>조건 검색 자료가 아직 없습니다.</b><span>뉴스 수집이 한 번 돈 뒤에 생깁니다.</span></div>';
+    var s = scState(), ids = scFilter(S, s);
+    ids.sort(function (a, b) { return scSortKey(S.rows[a], s.sort) - scSortKey(S.rows[b], s.sort) || (S.rows[b].score || 0) - (S.rows[a].score || 0); });
+    var nf = s.p.length + (s.mk ? 1 : 0) + (s.ch ? 1 : 0) + Object.keys(s.g).reduce(function (n, k) { return n + (s.g[k] || []).length; }, 0);
+    h += '<div class="scbar"><span>검색결과 <b>' + ids.length + "</b>종목</span>" + (nf ? '<button type="button" class="iconbtn" data-sreset>초기화</button>' : '<span class="rn">조건을 고르세요 · 중복 선택 가능</span>') + "</div>";
+    h += '<details class="box scf"' + (store("v2.screen.open") === "0" ? "" : " open") + '><summary class="bh" data-sopen>조건 고르기 <span>' + (nf ? nf + "개 선택" : "") + "</span></summary>";
+    h += '<div class="sgrp"><p class="sgt">빠른 조건</p><div class="sfs wide">' + SC_PRESETS.map(function (p) { return scBtn("data-sp", p[0], s.p.indexOf(p[0]) >= 0, p[1]); }).join("") + "</div>" +
+      (s.p.length ? '<p class="rn">' + SC_PRESETS.filter(function (p) { return s.p.indexOf(p[0]) >= 0; }).map(function (p) { return esc(p[1] + ": " + p[2]); }).join(" / ") + "</p>" : "") + "</div>";
+    h += '<div class="sgrp"><p class="sgt">시장</p><div class="sfs">' + SC_MK.map(function (m) { return scBtn("data-smk", m[0], s.mk === m[0], m[1]); }).join("") + "</div></div>";
+    h += '<div class="sgrp"><p class="sgt">산업</p><select class="ssel" data-sch aria-label="산업 고르기"><option value="">전체 산업</option>' + ORDER.map(function (c) { return '<option value="' + esc(c) + '"' + (s.ch === c ? " selected" : "") + ">" + esc(CH[c].title) + "</option>"; }).join("") + "</select></div>";
+    h += '<div class="sgrp"><p class="sgt">한다리 점수 <span class="rn">다섯 갈래 가중 평균 (재무 30 · 공급망 신호 20 · 가치 20 · 업종 15 · 주가 15)</span></p><div class="sfs">' + SC_SCORE.map(function (b) { return scBtn("data-sg", "score:" + b[0], (s.g.score || []).indexOf(b[0]) >= 0, b[1]); }).join("") + "</div></div>";
+    SC_GROUPS.forEach(function (g) {
+      var sel = s.g[g[0]] || [];
+      h += '<div class="sgrp"><p class="sgt">' + esc(g[1]) + ' <span class="rn">' + esc(g[2]) + '</span></p><div class="sfs five">' + g[3].map(function (lab, i) { var v = String(5 - i); return scBtn("data-sg", g[0] + ":" + v, sel.indexOf(v) >= 0, lab); }).join("") + "</div></div>";
+    });
+    h += "</details>";
+    h += '<div class="sh" style="margin-top:4px"><h2>결과</h2></div><div class="seg">' + SC_SORT.map(function (x) { return '<a href="#screen" data-ssort="' + x[0] + '"' + (s.sort === x[0] ? ' aria-current="true"' : "") + ">" + esc(x[1]) + "</a>"; }).join("") + "</div>";
+    h += '<p class="rn sleg"><span class="sgd"><i class="g5"></i><i class="g4"></i><i class="g3"></i><i class="g2"></i><i class="g1"></i><i class="g0"></i></span> 점 다섯 개는 차례로 재무 · 가치 · 업종 · 주가 · 공급망 신호. 빨강은 좋은 쪽, 파랑은 나쁜 쪽, 빈 점은 자료 없음.</p>';
+    if (!ids.length) h += '<div class="empty"><b>조건에 맞는 종목이 없습니다.</b><span>칸 하나를 풀어 보세요.</span></div>';
+    else {
+      h += '<div class="box slist">' + ids.slice(0, s.n).map(function (id) { return scRow(id, S.rows[id]); }).join("") + "</div>";
+      if (ids.length > s.n) h += '<button type="button" class="iconbtn smore" data-smore>' + Math.min(40, ids.length - s.n) + "개 더 보기 (" + (ids.length - s.n) + "개 남음)</button>";
+    }
+    h += noteP("재무는 DART·SEC 분기보고서, 주가는 네이버 금융 종가(" + esc(S.prices_at ? md(S.prices_at) : "") + "), 공급망 신호는 이 앱의 팩트 요약에서 계산했습니다. PER·배당수익률은 발행주식 수·지난해 배당으로 계산한 추정이며 우선주·자사주는 반영하지 않았습니다. 업종 가운데값과 견주므로 업종 전체가 비싸면 ‘평범’도 비쌀 수 있습니다. 자료 기준 " + esc(md(S.updated) + " " + hm(S.updated)) + ". " + NOT_ADVICE);
+    return h;
+  }
+  function screenClick(b, ev) {
+    var s = scState();
+    if (b.hasAttribute("data-sreset")) { s = { g: {}, p: [], mk: "", ch: "", sort: s.sort, n: 40 }; }
+    else if (b.hasAttribute("data-sp")) { var p = b.getAttribute("data-sp"), i = s.p.indexOf(p); if (i >= 0) s.p.splice(i, 1); else s.p.push(p); s.n = 40; }
+    else if (b.hasAttribute("data-smk")) { s.mk = b.getAttribute("data-smk"); s.n = 40; }
+    else if (b.hasAttribute("data-sg")) { var kv = b.getAttribute("data-sg").split(":"), a = s.g[kv[0]] = s.g[kv[0]] || [], j = a.indexOf(kv[1]); if (j >= 0) a.splice(j, 1); else a.push(kv[1]); s.n = 40; }
+    else if (b.hasAttribute("data-ssort")) { ev.preventDefault(); s.sort = b.getAttribute("data-ssort"); }
+    else if (b.hasAttribute("data-smore")) s.n += 40;
+    scSave(s);
+    var y = window.pageYOffset; render(); window.scrollTo(0, y);
+  }
+
   // ── 17 반응 괴리: 호재인데 안 오른 종목, 악재인데 버틴 종목
   function rxRows() { return ((RX && RX.rows) || []).filter(function (r) { return !r.skip; }); }
   function rxLine(r, withCo) {
@@ -3962,6 +4137,7 @@ details.dx > .rw:first-of-type { border-top: 0; }
 
   // 찾기 탭: 회사·산업·사건을 한 칸에서, 아래는 분석 도구
   var FIND_MENU = [
+    ["종목 고르기", [["screen", "조건 검색", "재무·가치·업종 모멘텀·주가 흐름·공급망 신호 등급으로 종목 거르기", "search"]]],
     ["시장 반응", [["react", "반응 괴리", "호재인데 안 오른 종목, 악재인데 버틴 종목", "react"], ["buzz", "시끄러운 곳", "기사가 평소보다 크게 늘어난 회사", "buzz"]]],
     ["도움말", [["terms", "용어 풀이", "호재·번짐·지수 대비·95% 구간… 이 앱에 나오는 말의 뜻", "about"], ["about", "이 화면에 대해", "무엇을 어떻게 모으고 무엇을 믿으면 되나", "about"]]],
     ["묻기", [["ask", "한다리에게 묻기", "‘삼성전자 파업하면 누가 영향받아?’처럼 물으면 지도·사실·공시로 답", "ask"]]],
@@ -4644,6 +4820,7 @@ details.dx > .rw:first-of-type { border-top: 0; }
     if (x === "deals" || x.indexOf("deals=") === 0) return [renderDeals(x.slice(6)), "수주·투자", "find"];
     if (x === "own" || x.indexOf("own=") === 0) return [renderOwn(x.slice(4)), "지분·자사주", "find"];
     if (x === "aux") return [renderAux(), "최근 공시·보도자료", "find"];
+    if (x === "screen") return [renderScreen(), "조건 검색", "find"];
     return [renderHome(), "", "home"];
   }
   function isRoot(x) { return x === "" || x === "my" || x.indexOf("my=") === 0 || x === "sectors" || x === "agenda" || x === "find" || x.indexOf("find=") === 0; }
@@ -4731,6 +4908,10 @@ details.dx > .rw:first-of-type { border-top: 0; }
 
   // 관심종목 담기·빼기, 찾기 입력
   view.addEventListener("click", function (ev) {
+    var sb = ev.target.closest ? ev.target.closest("[data-sreset],[data-sp],[data-smk],[data-sg],[data-ssort],[data-smore]") : null;
+    if (sb) { screenClick(sb, ev); return; }
+    var so = ev.target.closest ? ev.target.closest("[data-sopen]") : null;
+    if (so) { var dt0 = so.parentNode; store("v2.screen.open", dt0 && dt0.open ? "0" : "1"); return; }
     var fold = ev.target.closest ? ev.target.closest(".sub.fold") : null;
     if (fold) { fold.classList.toggle("open"); return; }
     var jb = ev.target.closest ? ev.target.closest("[data-jump]") : null;
@@ -4783,6 +4964,7 @@ details.dx > .rw:first-of-type { border-top: 0; }
   var findTimer = null;
   view.addEventListener("input", function (ev) {
     var t = ev.target;
+    if (t.hasAttribute && t.hasAttribute("data-sch")) { var s0 = scState(); s0.ch = t.value; s0.n = 40; scSave(s0); var ys = window.pageYOffset; render(); window.scrollTo(0, ys); return; }
     if (t.id === "wq") { var box = document.getElementById("wres"); if (box) box.innerHTML = watchResults(t.value); }
     if (t.id === "gq") { var gb = document.getElementById("gres"); if (gb) gb.innerHTML = gSearch(t.value, "graph"); }
     if (t.id === "wiq" || t.id === "lkq") { var kb = document.getElementById(t.id.slice(0, 2) + "res"); if (kb) kb.innerHTML = gSearch(t.value, t.id.slice(0, 2)); }
@@ -4836,7 +5018,7 @@ details.dx > .rw:first-of-type { border-top: 0; }
         if (!first && (sig === SIG || typing())) return;
         SIG = sig;
         CHAINS = r[0].chains; CH = {}; ORDER = []; CHAINS.forEach(function (c) { CH[c.id] = c; ORDER.push(c.id); });
-        CO = r[1]; DIG = r[2]; AUX = r[3]; MON = r[4]; BRF = r[5]; GR = r[6]; EA = r[7]; MET = r[8]; REP = r[9]; ISS = r[10]; CAT = r[11]; SCC = {}; LADJ = null; ASK_NAMES = null; delete LZ["data/kb/index.json"]; delete LZP["data/kb/index.json"];
+        CO = r[1]; DIG = r[2]; AUX = r[3]; MON = r[4]; BRF = r[5]; GR = r[6]; EA = r[7]; MET = r[8]; REP = r[9]; ISS = r[10]; CAT = r[11]; SCC = {}; LADJ = null; ASK_NAMES = null; delete LZ["data/kb/index.json"]; delete LZP["data/kb/index.json"]; delete LZ["data/screen.json"]; delete LZP["data/screen.json"];
         if (PIX && r[12] && PIX.updated !== r[12].updated) { LZ = {}; LZP = {}; }   // 주가가 새로 받아지면 종목별 주가 파일도 다시 받는다
         PIX = r[12]; RX = r[13]; DEALS = r[14]; HOLD = r[15]; BUZZ = r[16]; TRN = r[17]; THM = r[18]; OTR = r[19]; OUTL = r[20]; WT = r[21]; LEAD = r[22]; FIX = r[23]; CU = r[24]; SPR = r[25]; SECU = r[26]; CONF = r[27]; SCR = r[28]; SIGS = r[29]; GLO = r[30]; if (SCR && SCR.quiet) { QUIET_MOVE = SCR.quiet.move_5d; QUIET_A20 = SCR.quiet.against_20d; QUIET_A60 = SCR.quiet.against_60d; } FIXBY = {}; ((FIX && FIX.rows) || []).forEach(function (x) { (FIXBY[x.id] = FIXBY[x.id] || []).push(x); });
         buildGraph();

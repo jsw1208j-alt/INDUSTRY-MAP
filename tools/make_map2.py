@@ -42,6 +42,12 @@ s = sub_once(r'<nav class="apptabs" aria-label="화면 전환">.*?</nav>',
 s = sub_once(r'(<path d="M2\.5 4h11M2\.5 8h11M2\.5 12h11"/></svg>)지도 목록', r'\1목록', s)
 s = sub_once(r'(id="nav-index">)종목 색인', r'\1색인', s)
 s = sub_once(r"<title>(.*?)</title>", r"<title>\1 · 개인판 2</title>", s)
+# 아이폰·안드로이드 홈 화면 앱(한다리): v2.html과 같은 이름·아이콘·manifest
+s = sub_once(r"(<title>.*?</title>)",
+             r'\1<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">'
+             r'<meta name="apple-mobile-web-app-title" content="한다리"><meta name="apple-mobile-web-app-status-bar-style" content="default">'
+             r'<link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="icons/handari.svg">'
+             r'<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">', s)
 s = s.replace("href=\"company.html?id=' + encodeURIComponent(id) + '\">기업 카드</a>",
               "href=\"v2.html#co-' + encodeURIComponent(id) + '\">사실 모아 보기</a>")
 s = s.replace("(nn ? '<span class=\"nw\">뉴스 ' + nn", "(nn ? '<span class=\"nw\">사실 ' + nn")

@@ -8,9 +8,13 @@
 <meta name="theme-color" content="#0D1311" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="공급망 뉴스">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A6A56'/%3E%3Cpath d='M16 20h32M16 32h22M16 44h28' stroke='white' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230A6A56'/%3E%3Cpath d='M16 20h32M16 32h22M16 44h28' stroke='white' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="apple-mobile-web-app-title" content="한다리">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="application-name" content="한다리">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icons/handari.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
@@ -4780,6 +4784,36 @@ details.dx > .rw:first-of-type { border-top: 0; }
   }
   load(true);
   setInterval(function () { if (!document.hidden) load(false); }, 10 * 60e3);
+})();
+</script>
+<script>
+// 아이폰: 사파리에서 열었고 아직 홈 화면 앱이 아니면, 한 번 '홈 화면에 추가' 방법을 알려 준다 (닫으면 다시 안 뜸)
+(function () {
+  var ua = navigator.userAgent || "";
+  var ios = /iPhone|iPod/.test(ua) || (/iPad/.test(ua)) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if (!ios) return;
+  var standalone = window.navigator.standalone === true || (window.matchMedia && matchMedia("(display-mode: standalone)").matches);
+  if (standalone) return;
+  var KEY = "handari_ios_hint_v1";
+  try { if (localStorage.getItem(KEY)) return; } catch (e) {}
+  var safari = /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS|KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\//.test(ua);
+  var msg = safari
+    ? '아래 <b>공유</b> 버튼 → <b>홈 화면에 추가</b>를 누르면 한다리를 앱처럼 쓸 수 있어요.'
+    : '<b>사파리</b>에서 이 주소를 열고 공유 → <b>홈 화면에 추가</b>를 누르면 한다리를 앱처럼 쓸 수 있어요.';
+  var st = document.createElement("style");
+  st.textContent = ".ioshint{position:fixed;z-index:40;left:12px;right:12px;bottom:calc(var(--tabh) + env(safe-area-inset-bottom,0px) + 10px);max-width:520px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 12px;border-radius:14px;background:var(--surface);color:var(--ink);font-size:13.5px;line-height:1.45;box-shadow:0 6px 22px rgba(0,0,0,.18),inset 0 0 0 1px var(--line-2)}" +
+    ".ioshint img{flex:none;width:36px;height:36px;border-radius:9px;box-shadow:inset 0 0 0 1px var(--line)}.ioshint p{margin:0;flex:1;word-break:keep-all;overflow-wrap:anywhere}" +
+    ".ioshint button{flex:none;border:0;background:transparent;color:var(--muted);font:inherit;font-size:20px;line-height:1;width:34px;height:34px;border-radius:999px;cursor:pointer}";
+  document.head.appendChild(st);
+  var d = document.createElement("div");
+  d.className = "ioshint";
+  d.setAttribute("role", "note");
+  d.innerHTML = '<img src="icons/apple-touch-icon.png" alt=""><p>' + msg + '</p><button type="button" aria-label="닫기">×</button>';
+  d.querySelector("button").addEventListener("click", function () {
+    try { localStorage.setItem(KEY, "1"); } catch (e) {}
+    d.remove();
+  });
+  document.body.appendChild(d);
 })();
 </script>
 </body>

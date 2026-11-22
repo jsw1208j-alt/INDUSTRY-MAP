@@ -1,8 +1,8 @@
 {
- "updated": "2026-11-21T21:57:04Z",
+ "updated": "2026-11-22T10:02:02Z",
  "window": {
-  "from": "2026-11-21T06:34:18Z",
-  "to": "2026-11-21T20:33:06Z"
+  "from": "2026-11-21T20:17:58Z",
+  "to": "2026-11-22T09:31:46Z"
  },
  "note": "구글 뉴스로 모은 기사를 Claude 가 읽고 사실만 골라 다시 쓴 요약. 개인판 전용.",
  "chains": {
@@ -244,6 +244,58 @@
   ],
   "nuclear": [
    {
+    "id": "27a5adff92ec",
+    "text": "원자력안전법 시행령 개정으로 20일부터 SMR 같은 신규 원자로 개발자가 건설허가 신청 전에도 설계를 미리 검토받을 수 있게 됐다. 원안위에 사전검토 수요를 밝힌 기업은 3곳이다.",
+    "companies": [],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "연합뉴스",
+      "url": "https://www.newstong.co.kr/view3.aspx?seq=14831919"
+     },
+     {
+      "name": "경북일보",
+      "url": "https://www.kyongbuk.co.kr/news/articleView.html?idxno=4091679"
+     }
+    ],
+    "date": "2026-11-22",
+    "kind": "policy",
+    "tone": "up",
+    "why": "인허가 전에 설계 검토를 받을 수 있어 SMR 개발 일정이 앞당겨질 수 있다",
+    "event_date": "2026-11-20",
+    "tier": 3,
+    "state": "reported",
+    "window_from": "2026-11-21T20:17:58Z",
+    "window_to": "2026-11-22T09:31:46Z"
+   },
+   {
+    "id": "faefb0a57f87",
+    "text": "한수원이 18~19일 체코 두코바니 원전 부지에서 냉각탑 입찰 현장설명회를 열었다. MVM EGI·메트로스타브와 JC 하몬·호흐티프 두 컨소시엄이 응찰했고, 계약은 내년 상반기에 맺을 계획이다.",
+    "companies": [
+     "khnp"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "에너지신문",
+      "url": "https://www.energy-news.co.kr/news/articleView.html?idxno=229946"
+     },
+     {
+      "name": "비즈니스플러스",
+      "url": "https://www.businessplus.kr/news/articleView.html?idxno=120208"
+     }
+    ],
+    "date": "2026-11-22",
+    "kind": "order",
+    "event_date": "2026-11-20",
+    "tier": 3,
+    "state": "reported",
+    "window_from": "2026-11-21T20:17:58Z",
+    "window_to": "2026-11-22T09:31:46Z"
+   },
+   {
     "id": "94b80bcf48d5",
     "text": "국제원자력기구(IAEA)는 우크라이나 원전 한 곳의 전력선이 군사활동 여파로 끊겼다고 밝혔다.",
     "companies": [],
@@ -351,6 +403,31 @@
   ],
   "refining": [
    {
+    "id": "1bb9072660b2",
+    "text": "정유 4사의 석유 최고가격제 손실을 따지는 정산위원회가 20일 1차 보전액 산정 결과를 산업통상부에 낸 것으로 알려졌다. 대상은 3월 13일~6월 30일 약 110일치 손실이다.",
+    "companies": [
+     "skinno",
+     "gscaltex",
+     "soil",
+     "hdo"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "머니투데이",
+      "url": "https://supple.kr/news/cmwrg6g53etlakwp87ynsqs4l"
+     }
+    ],
+    "date": "2026-11-22",
+    "kind": "policy",
+    "event_date": "2026-11-20",
+    "tier": 3,
+    "state": "single",
+    "window_from": "2026-11-21T20:17:58Z",
+    "window_to": "2026-11-22T09:31:46Z"
+   },
+   {
     "id": "5aedde372ccf",
     "text": "포스코인터내셔널이 미국 코드에너지 자회사가 가진 마셀러스 비운영 셰일가스 자산 100%를 5억5000만 달러에 사들이는 거래를 마무리했다. 최근 12개월 하루 평균 약 1억2100만 입방피트가 나왔다.",
     "companies": [
@@ -434,6 +511,118 @@
   ],
   "ship": [
    {
+    "id": "0e8fa5289617",
+    "text": "태국 해군이 한화오션을 우선협상대상자로 골랐던 약 170억 바트 규모 호위함 1척 도입 사업을 18일 취소하고 처음부터 다시 입찰하기로 했다. 정식 건조계약은 맺기 전이었다.",
+    "companies": [
+     "hanwhaocean"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "해양통신",
+      "url": "https://www.oceanpress.co.kr/news/article.html?no=31861"
+     },
+     {
+      "name": "파이낸셜뉴스",
+      "url": "https://www.fnnews.com/news/202611191548395126"
+     }
+    ],
+    "date": "2026-11-22",
+    "kind": "order",
+    "tone": "down",
+    "impact": [
+     {
+      "co": "hanwhaocean",
+      "dir": "down"
+     }
+    ],
+    "why": "우선협상대상자로 뽑혔던 호위함 사업이 재입찰로 원점이 됐다",
+    "event_date": "2026-11-18",
+    "late": true,
+    "tier": 3,
+    "state": "reported",
+    "window_from": "2026-11-21T20:17:58Z",
+    "window_to": "2026-11-22T09:31:46Z"
+   },
+   {
+    "id": "4c471759b450",
+    "text": "노르웨이 국부펀드 운용사 NBIM이 25일 HMM 임시주총의 최원혁 대표 사내이사 재선임안에 반대한다고 사전 공시했다. 대표가 이사회 의장을 겸하면 견제가 약해질 수 있다는 이유다.",
+    "companies": [
+     "hmm"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "KPI뉴스",
+      "url": "https://www.kpinews.kr/newsView/1065556412550261"
+     },
+     {
+      "name": "해양통신",
+      "url": "https://www.oceanpress.co.kr/news/article.html?no=31859"
+     }
+    ],
+    "date": "2026-11-22",
+    "kind": "people",
+    "tier": 3,
+    "state": "reported",
+    "window_from": "2026-11-21T20:17:58Z",
+    "window_to": "2026-11-22T09:31:46Z"
+   },
+   {
+    "id": "d8cfd3df31a2",
+    "text": "IMM PE 등 IMM 컨소시엄이 현대LNG해운을 거느린 아이기스원의 지분 전량(100%)을 26일 인도네시아 시나르마스그룹의 프런티어리소스에 매각할 예정이다. 대금은 약 4000억원으로 알려졌다.",
+    "companies": [],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "파이낸셜뉴스",
+      "url": "https://www.fnnews.com/news/202611221542112681"
+     },
+     {
+      "name": "한국경제",
+      "url": "https://www.hankyung.com/article/2026112224831"
+     }
+    ],
+    "date": "2026-11-22",
+    "kind": "deal",
+    "event_date": "2026-11-20",
+    "tier": 3,
+    "state": "reported",
+    "window_from": "2026-11-21T20:17:58Z",
+    "window_to": "2026-11-22T09:31:46Z"
+   },
+   {
+    "id": "2b8a8b828267",
+    "text": "인도 언론은 삼성중공업이 인도 조선소 투자를 검토한다고 보도했다. 인도해운공사(SCI)는 VLGC 8척과 컨테이너선 등 최대 22척, 32억달러어치 선박 입찰을 진행하고 있다. 삼성중공업은 공식 확인을 하지 않았다.",
+    "companies": [
+     "shi"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "더팩트",
+      "url": "https://news.tf.co.kr/read/economy/2391068.htm"
+     },
+     {
+      "name": "시사프리즘",
+      "url": "https://www.giprism.com/news/articleView.html?idxno=13094"
+     }
+    ],
+    "date": "2026-11-22",
+    "kind": "invest",
+    "basis": "expected",
+    "event_date": "2026-11-18",
+    "late": true,
+    "tier": 3,
+    "state": "forecast",
+    "window_from": "2026-11-21T20:17:58Z",
+    "window_to": "2026-11-22T09:31:46Z"
+   },
+   {
     "id": "b08ad85e2181",
     "text": "삼성중공업이 미국 테서 아토믹스와 원자력으로 움직이는 LNG운반선을 함께 개발한다. 대서양 항로에서 실증하는 것이 목표다.",
     "companies": [
@@ -489,6 +678,76 @@
    }
   ],
   "steel": [
+   {
+    "id": "3aedcd1b1e6b",
+    "text": "산업연구원 전문가 조사에서 12월 제조업 업황 전망지수(PSI)는 97로 11월 전망치보다 5포인트 낮아져 4개월 만에 기준선 밑으로 내려갔다. 업종별 전망은 철강이 111에서 50으로 61포인트 급락했고, 반도체가 139로 가장 높았다.",
+    "companies": [],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "이데일리",
+      "url": "https://edaily.co.kr/News/Read?mediaCodeNo=257&newsId=01344806645648344"
+     }
+    ],
+    "date": "2026-11-22",
+    "kind": "view",
+    "tier": 3,
+    "state": "forecast",
+    "window_from": "2026-11-21T20:17:58Z",
+    "window_to": "2026-11-22T09:31:46Z"
+   },
+   {
+    "id": "78d58ae3127b",
+    "text": "시에라클럽 등 환경단체가 루이지애나 환경품질부를 상대로 현대제철·포스코 합작 제철소(HPLS)의 대기 배출 허가를 취소하라는 소송을 냈다. 58억달러를 들여 2029년 가동할 계획인 공장이다.",
+    "companies": [
+     "hsteel",
+     "posco"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "한국신용신문",
+      "url": "https://www.creditnews.kr/news/articleView.html?idxno=32791"
+     },
+     {
+      "name": "Donaldsonville Chief",
+      "url": "https://www.yahoo.com/news/us/articles/rise-st-james-sierra-club-044020921.html"
+     }
+    ],
+    "date": "2026-11-22",
+    "kind": "legal",
+    "event_date": "2026-11-20",
+    "tier": 3,
+    "state": "reported",
+    "window_from": "2026-11-21T20:17:58Z",
+    "window_to": "2026-11-22T09:31:46Z"
+   },
+   {
+    "id": "913e97500b03",
+    "text": "OECD 철강위원회 의장 성명은 세계 철강 과잉설비가 올해 7억톤을 넘어설 것으로 전망했다. 올해 상반기 세계 철강 수요는 전년보다 1.6% 줄었고, 중국은 세계 철강 수출의 약 40%를 차지했다.",
+    "companies": [],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "OECD",
+      "url": "https://www.oecd.org/en/about/news/speech-statements/2026/11/100th-session-of-the-steel-committee-statement-by-the-chair.html"
+     },
+     {
+      "name": "EUROMETAL",
+      "url": "https://eurometal.net/eurometal-attended-the-oecd-steel-committees-100th-session-in-paris/"
+     }
+    ],
+    "date": "2026-11-21",
+    "kind": "market",
+    "event_date": "2026-11-19",
+    "tier": 3,
+    "state": "forecast",
+    "window_from": "2026-11-21T20:17:58Z",
+    "window_to": "2026-11-22T09:31:46Z"
+   },
    {
     "id": "ddf89fdf9eb4",
     "text": "포스코 노사가 다시 만든 임금교섭 잠정합의안에는 기본급 2.6% 인상과 일시금 620만원이 담겼다. 조합원 찬반투표는 28일 모바일로 진행한다.",
@@ -582,6 +841,60 @@
    }
   ],
   "aero": [
+   {
+    "id": "c86a1cd07f61",
+    "text": "대한항공 조종사노조가 13일 잠정합의한 3년치 임단협안을 19~23일 조합원 찬반투표에 부치고 있다. 제주항공 조종사노조도 지노위 조정 끝에 회사와 임단협 잠정합의를 이뤘다.",
+    "companies": [
+     "kal",
+     "jeju"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "디지털데일리",
+      "url": "https://www.ddaily.co.kr/page/view/2026112011165443005"
+     },
+     {
+      "name": "이투데이",
+      "url": "https://www.etoday.co.kr/news/view/2649870"
+     }
+    ],
+    "date": "2026-11-22",
+    "kind": "labor",
+    "event_date": "2026-11-16",
+    "late": true,
+    "tier": 3,
+    "state": "reported",
+    "window_from": "2026-11-21T20:17:58Z",
+    "window_to": "2026-11-22T09:31:46Z"
+   },
+   {
+    "id": "8a83ebd72c00",
+    "text": "UNIST와 KAI가 20일 항공우주 산학협력 협약을 맺었다. 산학 인력양성 협의체를 꾸리고 공동연구와 인력·시설 공동이용을 함께 하기로 했다.",
+    "companies": [
+     "kai"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "울산매일",
+      "url": "https://www.iusm.co.kr/news/articleView.html?idxno=1070845"
+     },
+     {
+      "name": "헤럴드경제",
+      "url": "https://biz.heraldcorp.com/article/10944922"
+     }
+    ],
+    "date": "2026-11-22",
+    "kind": "partner",
+    "event_date": "2026-11-20",
+    "tier": 3,
+    "state": "reported",
+    "window_from": "2026-11-21T20:17:58Z",
+    "window_to": "2026-11-22T09:31:46Z"
+   },
    {
     "id": "edf02c6dc4c6",
     "text": "구글이 우주 AI 데이터센터 위성을 쏘아 올릴 로켓으로 블루오리진의 뉴글렌을 골랐다. 발사는 2029년이다.",
@@ -830,6 +1143,45 @@
   ],
   "finance": [
    {
+    "id": "24f5cb531936",
+    "text": "한국경제신문 설문에 답한 이코노미스트 20명 전원이 한국은행이 26일 금통위에서 금리를 0.25%포인트 올려 기준금리가 연 3.25%가 될 것으로 전망했다.",
+    "companies": [],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "한국경제",
+      "url": "https://www.hankyung.com/article/2026112225181"
+     }
+    ],
+    "date": "2026-11-22",
+    "kind": "view",
+    "tier": 3,
+    "state": "forecast",
+    "window_from": "2026-11-21T20:17:58Z",
+    "window_to": "2026-11-22T09:31:46Z"
+   },
+   {
+    "id": "4f2a7765a4ae",
+    "text": "머니투데이는 당정이 금융지주 독립이사 임기를 지금의 최장 6년(2+1년 연임)에서 3년 단임제나 3+3년 중임제로 바꾸는 방안을 검토한다고 보도했다. 지배구조법 개정안을 내 연내 마무리할 방침이다.",
+    "companies": [],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "머니투데이",
+      "url": "https://supple.kr/news/cmwrj1a02heizkwp8z4j7wlo1"
+     }
+    ],
+    "date": "2026-11-22",
+    "kind": "policy",
+    "basis": "expected",
+    "tier": 3,
+    "state": "forecast",
+    "window_from": "2026-11-21T20:17:58Z",
+    "window_to": "2026-11-22T09:31:46Z"
+   },
+   {
     "id": "92f153fa711c",
     "text": "AI주 투매로 뉴욕증시에서 나스닥이 5.28% 떨어졌다. 다우와 S&P500은 전 고점보다 10% 넘게 밀려 조정 국면에 들어섰다.",
     "companies": [],
@@ -910,6 +1262,32 @@
    }
   ],
   "minerals": [
+   {
+    "id": "3bdb270f9b71",
+    "text": "영풍 분기보고서를 보면 고려아연 지분을 넘겨받은 자회사 YPC가 올해 3분기까지 3916억원 순이익을 냈지만 영풍이 받은 배당은 없었다. 영풍은 1~9월 국채 등 금융자산을 처분해 약 1392억원을 마련했다.",
+    "companies": [
+     "youngpoong",
+     "krzinc"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "지디넷코리아",
+      "url": "https://zdnet.co.kr/view/?no=20261122011332"
+     },
+     {
+      "name": "이투데이",
+      "url": "https://www.etoday.co.kr/news/view/2651255"
+     }
+    ],
+    "date": "2026-11-22",
+    "kind": "fund",
+    "tier": 3,
+    "state": "reported",
+    "window_from": "2026-11-21T20:17:58Z",
+    "window_to": "2026-11-22T09:31:46Z"
+   },
    {
     "id": "3541224b9ff3",
     "text": "중국의 10월 희토류 영구자석 수출은 5694t으로 전월보다 7.6% 줄었다. 미국행은 563.6t으로 6.7% 줄었고, 일본행은 25.1% 늘어난 214.6t이었다.",
@@ -1149,6 +1527,29 @@
   ],
   "medtech": [
    {
+    "id": "f30ddef96545",
+    "text": "강원도·원주시·원주의료기기산업진흥원이 16~19일 독일 메디카 2026에 꾸린 강원공동관(11개사)이 상담 315건, 수출계약 95건·726만달러를 거뒀다. 계약액은 전년보다 8% 많다.",
+    "companies": [],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "파이낸셜뉴스",
+      "url": "https://www.fnnews.com/news/202611221017578220"
+     },
+     {
+      "name": "헤럴드경제",
+      "url": "https://biz.heraldcorp.com/article/10945012"
+     }
+    ],
+    "date": "2026-11-22",
+    "kind": "order",
+    "tier": 3,
+    "state": "reported",
+    "window_from": "2026-11-21T20:17:58Z",
+    "window_to": "2026-11-22T09:31:46Z"
+   },
+   {
     "id": "322e1b9a5b53",
     "text": "강원 미용 의료기기 기업들이 홍콩 코스모프로프에서 122만 달러어치 수출 계약을 맺었다.",
     "companies": [],
@@ -1252,6 +1653,25 @@
    }
   ],
   "power": [
+   {
+    "id": "c84e59079ce4",
+    "text": "에픽파이낸스에 따르면 1~10월 대형 변압기 수출은 13억5800만달러어치로 30.8% 늘어, 10개월 만에 지난해 연간 수출액을 넘었다. 가정·상가에 쓰는 소형 변압기는 38.7% 줄어든 1억8400만달러였다.",
+    "companies": [],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "한국경제",
+      "url": "https://www.hankyung.com/article/2026112224611"
+     }
+    ],
+    "date": "2026-11-22",
+    "kind": "market",
+    "tier": 2,
+    "state": "single",
+    "window_from": "2026-11-21T20:17:58Z",
+    "window_to": "2026-11-22T09:31:46Z"
+   },
    {
     "id": "a3a66e63fc96",
     "text": "효성중공업 사무기술직 노조가 파업 중에 회사가 낸 첫 임단협안을 거부했다. 전력 부문 직원 특별성과급 1천만원 등을 담은 안으로, 노조는 차등 지급이라며 반발했다.",
@@ -1364,6 +1784,56 @@
   ],
   "renew": [
    {
+    "id": "09eee909014c",
+    "text": "테슬라가 텍사스주에 낸 재산세 감면 신청서에서 누에세스 카운티 롭스타운에 31억 달러를 들여 폴리실리콘 공장을 짓는 안을 내놨다. 회사는 투자를 아직 확정하지 않았다.",
+    "companies": [
+     "tsla"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "더구루",
+      "url": "https://www.theguru.co.kr/news/article.html?no=109982"
+     },
+     {
+      "name": "Mercom India",
+      "url": "https://mercomindia.com/tesla-plans-3-1-billion-polysilicon-manufacturing-facility-in-texas"
+     }
+    ],
+    "date": "2026-11-22",
+    "kind": "invest",
+    "event_date": "2026-11-20",
+    "tier": 3,
+    "state": "reported",
+    "window_from": "2026-11-21T20:17:58Z",
+    "window_to": "2026-11-22T09:31:46Z"
+   },
+   {
+    "id": "0cfd8a996929",
+    "text": "블룸버그는 중국의 지난달 태양광 셀 수출량이 약 15억5000만개로 전년보다 21% 늘었다고 20일 보도했다. 미국은 12월4일부터 폴리실리콘과 그 파생품에 관세를 물릴 예정이다.",
+    "companies": [],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "지디넷코리아",
+      "url": "https://zdnet.co.kr/view/?no=20261121164054"
+     },
+     {
+      "name": "Oilprice.com",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Chinas-Solar-Exports-Surge-21-as-US-Tariff-Deadline-Looms.html"
+     }
+    ],
+    "date": "2026-11-22",
+    "kind": "market",
+    "event_date": "2026-11-20",
+    "tier": 3,
+    "state": "reported",
+    "window_from": "2026-11-21T20:17:58Z",
+    "window_to": "2026-11-22T09:31:46Z"
+   },
+   {
     "id": "52550b6008c9",
     "text": "공정위가 태양광 발전 패널 담합 의혹으로 한화솔루션 등 업체들을 현장조사했다.",
     "companies": [
@@ -1428,6 +1898,36 @@
    }
   ],
   "network": [
+   {
+    "id": "b1b80ea60c74",
+    "text": "LG유플러스가 2027년 조직개편에서 기업부문을 AI인프라사업부(AI 데이터센터·유무선 인프라)와 AI플랫폼사업부(AI 고객센터·에이전트 등) 중심으로 다시 짰다. 부문장은 LG CNS CTO 출신 김홍근 부사장이 맡는다.",
+    "companies": [
+     "lguplus",
+     "lgcns"
+    ],
+    "status": "confirmed",
+    "outlets": 3,
+    "sources": [
+     {
+      "name": "연합뉴스",
+      "url": "https://www.newstong.co.kr/view3.aspx?seq=14832008"
+     },
+     {
+      "name": "이데일리",
+      "url": "https://edaily.co.kr/News/Read?mediaCodeNo=257&newsId=01233286645648344"
+     },
+     {
+      "name": "파이낸셜뉴스",
+      "url": "https://www.fnnews.com/news/202611221004489784"
+     }
+    ],
+    "date": "2026-11-22",
+    "kind": "people",
+    "tier": 3,
+    "state": "reported",
+    "window_from": "2026-11-21T20:17:58Z",
+    "window_to": "2026-11-22T09:31:46Z"
+   },
    {
     "id": "7805b5ee04ca",
     "text": "LG유플러스가 카카오모빌리티 몫의 볼트업 지분을 510억원에 사들인다. 전기차 충전업체 볼트업은 LG유플러스의 완전자회사가 된다.",
@@ -1705,6 +2205,31 @@
   ],
   "ai-chip": [
    {
+    "id": "ed74f04a564d",
+    "text": "WSJ는 수출이 막힌 엔비디아 AI칩을 중국에 들인 기업망을 실제로 이끈 사람이 싱가포르에 사는 52세 중국인 리밍이고, 앨리스 황은 메가스피드의 얼굴 역할이었다고 21일 보도했다.",
+    "companies": [
+     "nvda"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "헤럴드경제",
+      "url": "https://biz.heraldcorp.com/article/10945084"
+     },
+     {
+      "name": "이투데이",
+      "url": "https://etoday.co.kr/news/view/2651347"
+     }
+    ],
+    "date": "2026-11-22",
+    "kind": "legal",
+    "tier": 3,
+    "state": "reported",
+    "window_from": "2026-11-21T20:17:58Z",
+    "window_to": "2026-11-22T09:31:46Z"
+   },
+   {
     "id": "306d743d9c7b",
     "text": "20일(현지시간) 나스닥지수가 5.28% 떨어져 올해 오른 몫을 모두 내줬고 S&P500도 3.70% 내렸다. 엔비디아가 14.01% 급락했고 AMD·마이크론은 13%, SK하이닉스 미국 상장 주식은 13.11% 하락했다.",
     "companies": [
@@ -1936,35 +2461,6 @@
     "window_to": "2026-11-20T10:43:57Z",
     "tier": 3,
     "state": "reported"
-   },
-   {
-    "id": "a21463499745",
-    "text": "미국 수출 제한 명단에 오른 중국 IEIT가 그 뒤에도 AMD 펌웨어를 6차례 넘게 업데이트했다는 의혹이 나왔다. AMD는 부인했다.",
-    "companies": [
-     "amd"
-    ],
-    "status": "confirmed",
-    "outlets": 3,
-    "sources": [
-     {
-      "name": "아이뉴스24",
-      "url": "https://m.inews24.com/v/2028442"
-     },
-     {
-      "name": "Chosunbiz",
-      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPVlE4ZG84c1FFcFlra09DR0ZJcDVTNkg1dl8xLTh3SUlsdHc0eWxGZXBuVjBuZm5tWlRGdlZWNDFjRFQ3MWxSUkVVaDdaeC01N1ZPVHNNaFgwMXpRQWZSSHhpVmpjeGdNckRyRnpwVlJqenl1NTUyQUZ0X0hsSkNUc01n0gGWAUFVX3lxTE9mUDk3Nm94dlM1TGxCS0FYQ0F0T1Z2WE9sdlE4SjQ2ZFA0ektKNGowOXpULUhNYmFtSm1hTTFPOVlQcEJPX0JXY0hPUkZ1by1jZHpnTW9laVFrdlZSUENPQVc5TGdadnBrYnZ5LUNGQzdOZDRzcXJDVkFKSkJtSkE2SzFfd3V4UFRHbElZQWlvUTRKRWZYUQ?oc=5"
-     },
-     {
-      "name": "매일경제TV",
-      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9Gb2l4QzhJV2JWTTJuS21ZZ1MzdlFrWXhUQU1wRkVVSFBDUFFhY0hWbExQM2FzNWdKd3hWMjRPbnJKNkRCdmZvcjJfOWtBbG40cGFOTjIyd1RZX2E5REc5ZTExdnRsejZ4?oc=5"
-     }
-    ],
-    "date": "2026-11-20",
-    "kind": "legal",
-    "window_from": "2026-11-19T10:43:57Z",
-    "window_to": "2026-11-20T10:43:57Z",
-    "tier": 3,
-    "state": "denied"
    }
   ],
   "battery": [
@@ -2125,6 +2621,54 @@
   ],
   "auto": [
    {
+    "id": "6cc7f31f26f2",
+    "text": "한국무역협회·산업통상부에 따르면 1~10월 대중국 자동차 무역적자가 42억3056만달러로 지난해 연간 적자의 1.7배에 이르렀다. 중국 공장에서 만든 테슬라 수입 증가가 큰 몫을 했다.",
+    "companies": [
+     "tsla"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "한국경제",
+      "url": "https://www.hankyung.com/article/2026112224791"
+     },
+     {
+      "name": "국민일보",
+      "url": "https://www.kmib.co.kr/article/20261122500528"
+     }
+    ],
+    "date": "2026-11-22",
+    "kind": "market",
+    "tier": 3,
+    "state": "reported",
+    "window_from": "2026-11-21T20:17:58Z",
+    "window_to": "2026-11-22T09:31:46Z"
+   },
+   {
+    "id": "2d441b83ae1d",
+    "text": "국회 재정경제위원회가 23일 다시 여는 조세소위에서 국내생산세액공제 도입 조특법 개정안을 논의한다. 정부안 대상 6개 분야에 전기차는 빠져 있고, 국회에는 전기차를 넣자는 개정안 24건이 올라 있다.",
+    "companies": [],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "머니투데이",
+      "url": "https://supple.kr/news/cmwreqx8nc76mkwp82o9d2np0"
+     },
+     {
+      "name": "뉴스1",
+      "url": "https://www.fnnews.com/news/202611220700475359"
+     }
+    ],
+    "date": "2026-11-22",
+    "kind": "policy",
+    "tier": 3,
+    "state": "reported",
+    "window_from": "2026-11-21T20:17:58Z",
+    "window_to": "2026-11-22T09:31:46Z"
+   },
+   {
     "id": "b9baa3e32f06",
     "text": "제네시스가 2026 LA 오토쇼에서 G80 하이브리드를 세계 최초로 공개했다. 합산 최고출력 352마력에 한 번 주유로 약 1029㎞를 달린다(회사 자체 측정).",
     "companies": [
@@ -2216,6 +2760,58 @@
    }
   ],
   "machine": [
+   {
+    "id": "b6911b6eb311",
+    "text": "현대엘리베이터가 현대무벡스 보통주 650만주(지분 약 5.8%)를 주당 1만5780원에 블록딜로 넘기는 계약을 맺었다. 지분율은 48.87%에서 43.04%로 내려가고, 대금 약 1026억원은 배당 확대 등 주주환원에 쓸 계획이다.",
+    "companies": [
+     "hdelev",
+     "movex"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "스트레이트뉴스",
+      "url": "https://www.straightnews.co.kr/news/articleView.html?idxno=315899"
+     },
+     {
+      "name": "헤럴드경제",
+      "url": "https://biz.heraldcorp.com/article/10944950"
+     }
+    ],
+    "date": "2026-11-22",
+    "kind": "deal",
+    "event_date": "2026-11-20",
+    "tier": 3,
+    "state": "reported",
+    "window_from": "2026-11-21T20:17:58Z",
+    "window_to": "2026-11-22T09:31:46Z"
+   },
+   {
+    "id": "3c5c775af98a",
+    "text": "HD건설기계가 인도네시아 보르네오섬 발릭파판에 부지 2만㎡ 규모 통합제품센터를 완공했다. 부품유통·정비·기술교육 등 5개 시설을 갖췄고, 5년 안에 인도네시아 시장 점유율 5위권에 드는 것을 목표로 잡았다.",
+    "companies": [
+     "hdce"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "이투데이",
+      "url": "https://www.etoday.co.kr/news/view/2651263"
+     },
+     {
+      "name": "디지털데일리",
+      "url": "https://www.ddaily.co.kr/page/view/2026112209510123575"
+     }
+    ],
+    "date": "2026-11-22",
+    "kind": "invest",
+    "tier": 3,
+    "state": "reported",
+    "window_from": "2026-11-21T20:17:58Z",
+    "window_to": "2026-11-22T09:31:46Z"
+   },
    {
     "id": "42b903ef1c21",
     "text": "현대엘리베이터의 3분기 누적 영업이익이 1589억원으로 전년보다 2.6% 늘었다. 승강기 유지관리 사업이 실적을 받쳤다.",
@@ -2437,6 +3033,32 @@
    }
   ],
   "internet": [
+   {
+    "id": "39edbb6e11ea",
+    "text": "카카오페이와 토스 앱에서 23일부터 행정안전부의 주민등록증 진위확인 서비스를 쓸 수 있다. 이름·주민등록번호에 사진정보까지 대조하며, 네이버페이는 12월 중 연계를 마치고 시작할 예정이다.",
+    "companies": [
+     "kakaopay",
+     "naver"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "파이낸셜뉴스",
+      "url": "https://www.fnnews.com/news/202611221444005684"
+     },
+     {
+      "name": "이투데이",
+      "url": "https://www.etoday.co.kr/news/view/2651044"
+     }
+    ],
+    "date": "2026-11-22",
+    "kind": "product",
+    "tier": 3,
+    "state": "reported",
+    "window_from": "2026-11-21T20:17:58Z",
+    "window_to": "2026-11-22T09:31:46Z"
+   },
    {
     "id": "bd3e053b88a3",
     "text": "넷마블 계열 모바일 게임 개발사 잼시티가 전체 인력의 약 10%를 감원한다.",
@@ -2660,6 +3282,36 @@
    }
   ],
   "chem": [
+   {
+    "id": "d5f256c4498f",
+    "text": "한국신용평가가 LG화학 무보증사채 신용등급을 AA+(부정적)에서 AA(안정적)로 내렸다고 20일 밝혔다. 석유화학 이익이 줄고 전지·소재 투자로 순차입금이 9월 말 26조543억원까지 불어난 점을 들었다.",
+    "companies": [
+     "lgchem"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "한국신용신문",
+      "url": "https://www.creditnews.kr/news/articleView.html?idxno=32759"
+     }
+    ],
+    "date": "2026-11-22",
+    "kind": "fund",
+    "tone": "down",
+    "impact": [
+     {
+      "co": "lgchem",
+      "dir": "down"
+     }
+    ],
+    "why": "이익 감소와 차입 증가로 신용등급이 내려가 자금 조달 부담이 커진다",
+    "event_date": "2026-11-20",
+    "tier": 3,
+    "state": "single",
+    "window_from": "2026-11-21T20:17:58Z",
+    "window_to": "2026-11-22T09:31:46Z"
+   },
    {
     "id": "5d46fcc0a3ab",
     "text": "㈜효성이 효성티앤씨 지분을 늘려 조현준 회장과 합친 지분율이 42.57%에 가까워졌다.",

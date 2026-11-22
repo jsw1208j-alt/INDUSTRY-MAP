@@ -223,6 +223,9 @@ Git 연동 빌드는 무료 월 500회인데 이 저장소는 하루 수십 번 
 - Claude가 채우는 전망 근거·테마 검사: `python tools/deep_check.py [--drop]`.
 - 사이클 지표: `.github/workflows/cycle.yml`(매일 08:20, 지표 목록·코드가 바뀌면 바로) → `tools/cycle.py` 가 FRED(키 없이)·중국 상품선물(시나)을 받아 `data/cycle.json`. 지표와 산업별 쪽(판가·원가·수요)은 `config/cycle.json`. D램 고정가·신조선가처럼 공개 시계열이 없는 것은 기사에서 읽은 값(`data/cycle_readings.json`, 출처 URL 필수)을 `python tools/cycle.py add <id> <YYYY-MM> <값> "<출처>" <URL>` 로 넣는다. 받지 못한 지표는 이전 값을 두고 '갱신 실패'로 보인다.
 - 2027 전망 근거: `data/outlook_track.json` 의 asof 뒤로는 화면이 자동으로 붙인다(여러 언론·공시로 확인된 그 산업의 실적·수주·투자·제품·정책·시장·협력 사실, 산업 표시 호재 → 강세, 악재 → 약세, '자동'으로 표시).
+- 쉬운 말 모드: 위쪽 '쉬운 말' 단추. 사실·사이클 지표 아래에 `config/glossary.json` 의 '시장·산업 말'·'공시와 실적' 풀이 첫 문장을 붙인다. 뜻이 여럿인 말(선물·임상 등)은 용어의 `m`(정규식)으로만 찾는다. 이 기기에만 저장.
+- 달라진 것(`v2.html#delta`, 오늘 화면 맨 위): 지난 브리핑 시각(08:15·18:30) 뒤 새 사실, 다른 언론·공시로 확인된 단독 보도, 새로 부인된 일, 30일 분위기가 바뀐 산업, 기사량 평소의 2.5~3.5배인 '관심 초입', 내 종목에 닿은 새 소식. 서버 없이 화면이 계산한다.
+- 캘린더(`v2.html#calendar`, 내 종목만 `#calendar=my`): `data/calendar.json` + 화면의 일정(catalysts·실적 일정·이슈 다음 단계·보고서 기한). `tools/cal_build.py` 가 `config/calendar_fixed.json`(직접 확인한 금리 결정·물가·고용·휴장·산업 행사, 출처 링크), 규칙 일정(옵션 만기·수출입동향·보고서 기한), DART 공급계약 종료일, IR 개최일(`tools/ir_events.py` → `data/ir_events.json`, 공시 원문의 일시·목적)을 합친다. 수집 작업마다 다시 만든다. 고정 일정은 해마다 `config/calendar_fixed.json` 에 새로 넣는다(확인일 `checked`).
 - 시험: `python -m unittest test_digest.py test_fixes.py test_reported.py test_events.py test_prices.py test_signals.py test_weights.py test_lead.py test_customers.py`
 
 ## 다음 단계

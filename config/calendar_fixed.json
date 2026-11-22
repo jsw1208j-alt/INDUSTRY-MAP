@@ -1,0 +1,1280 @@
+{
+ "about": "직접 확인한 고정 일정. src 는 날짜를 확인한 곳. st: 확정(주최·기관이 정함) · 예정(잠정 일정, 바뀔 수 있음) · 예상(관행으로 계산). tools/calendar.py 가 규칙 일정·계약 기간·IR 공시와 합쳐 data/calendar.json 을 만든다. 한국 시간 기준 날짜.",
+ "checked": "2026-11-22",
+ "events": [
+  {
+   "date": "2026-11-26",
+   "what": "한국은행 기준금리 결정 (금통위)",
+   "cat": "rate",
+   "st": "확정",
+   "src": "https://tilnote.io/pages/6af7a5e20d16e5ce54843318",
+   "chains": [
+    "finance",
+    "reit",
+    "money"
+   ],
+   "region": "KR",
+   "time": "오전"
+  },
+  {
+   "date": "2027-01-14",
+   "what": "한국은행 기준금리 결정 (금통위)",
+   "cat": "rate",
+   "st": "확정",
+   "src": "https://biz.sbs.co.kr/amp/article/20000343023",
+   "chains": [
+    "finance",
+    "reit",
+    "money"
+   ],
+   "region": "KR",
+   "time": "오전"
+  },
+  {
+   "date": "2027-02-25",
+   "what": "한국은행 기준금리 결정 (금통위)",
+   "cat": "rate",
+   "st": "확정",
+   "src": "https://tilnote.io/pages/6af7a5e20d16e5ce54843318",
+   "chains": [
+    "finance",
+    "reit",
+    "money"
+   ],
+   "region": "KR",
+   "time": "오전"
+  },
+  {
+   "date": "2027-04-09",
+   "what": "한국은행 기준금리 결정 (금통위)",
+   "cat": "rate",
+   "st": "확정",
+   "src": "https://tilnote.io/pages/6af7a5e20d16e5ce54843318",
+   "chains": [
+    "finance",
+    "reit",
+    "money"
+   ],
+   "region": "KR",
+   "time": "오전"
+  },
+  {
+   "date": "2027-05-27",
+   "what": "한국은행 기준금리 결정 (금통위)",
+   "cat": "rate",
+   "st": "확정",
+   "src": "https://tilnote.io/pages/6af7a5e20d16e5ce54843318",
+   "chains": [
+    "finance",
+    "reit",
+    "money"
+   ],
+   "region": "KR",
+   "time": "오전"
+  },
+  {
+   "date": "2027-07-15",
+   "what": "한국은행 기준금리 결정 (금통위)",
+   "cat": "rate",
+   "st": "확정",
+   "src": "https://tilnote.io/pages/6af7a5e20d16e5ce54843318",
+   "chains": [
+    "finance",
+    "reit",
+    "money"
+   ],
+   "region": "KR",
+   "time": "오전"
+  },
+  {
+   "date": "2027-08-26",
+   "what": "한국은행 기준금리 결정 (금통위)",
+   "cat": "rate",
+   "st": "확정",
+   "src": "https://tilnote.io/pages/6af7a5e20d16e5ce54843318",
+   "chains": [
+    "finance",
+    "reit",
+    "money"
+   ],
+   "region": "KR",
+   "time": "오전"
+  },
+  {
+   "date": "2027-10-15",
+   "what": "한국은행 기준금리 결정 (금통위)",
+   "cat": "rate",
+   "st": "확정",
+   "src": "https://tilnote.io/pages/6af7a5e20d16e5ce54843318",
+   "chains": [
+    "finance",
+    "reit",
+    "money"
+   ],
+   "region": "KR",
+   "time": "오전"
+  },
+  {
+   "date": "2027-11-25",
+   "what": "한국은행 기준금리 결정 (금통위)",
+   "cat": "rate",
+   "st": "확정",
+   "src": "https://tilnote.io/pages/6af7a5e20d16e5ce54843318",
+   "chains": [
+    "finance",
+    "reit",
+    "money"
+   ],
+   "region": "KR",
+   "time": "오전"
+  },
+  {
+   "date": "2027-01-28",
+   "what": "미국 FOMC 금리 결정",
+   "cat": "rate",
+   "st": "예정",
+   "src": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm",
+   "chains": [
+    "finance",
+    "reit",
+    "money"
+   ],
+   "note": "미국 1월 26~27일 회의 · 결정은 한국 시간 다음 날 새벽",
+   "region": "US",
+   "time": "새벽"
+  },
+  {
+   "date": "2027-03-18",
+   "what": "미국 FOMC 금리 결정",
+   "cat": "rate",
+   "st": "예정",
+   "src": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm",
+   "chains": [
+    "finance",
+    "reit",
+    "money"
+   ],
+   "note": "미국 3월 16~17일 회의 · 결정은 한국 시간 다음 날 새벽",
+   "region": "US",
+   "time": "새벽"
+  },
+  {
+   "date": "2027-04-29",
+   "what": "미국 FOMC 금리 결정",
+   "cat": "rate",
+   "st": "예정",
+   "src": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm",
+   "chains": [
+    "finance",
+    "reit",
+    "money"
+   ],
+   "note": "미국 4월 27~28일 회의 · 결정은 한국 시간 다음 날 새벽",
+   "region": "US",
+   "time": "새벽"
+  },
+  {
+   "date": "2027-06-10",
+   "what": "미국 FOMC 금리 결정",
+   "cat": "rate",
+   "st": "예정",
+   "src": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm",
+   "chains": [
+    "finance",
+    "reit",
+    "money"
+   ],
+   "note": "미국 6월 8~9일 회의 · 결정은 한국 시간 다음 날 새벽",
+   "region": "US",
+   "time": "새벽"
+  },
+  {
+   "date": "2027-07-29",
+   "what": "미국 FOMC 금리 결정",
+   "cat": "rate",
+   "st": "예정",
+   "src": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm",
+   "chains": [
+    "finance",
+    "reit",
+    "money"
+   ],
+   "note": "미국 7월 27~28일 회의 · 결정은 한국 시간 다음 날 새벽",
+   "region": "US",
+   "time": "새벽"
+  },
+  {
+   "date": "2027-09-16",
+   "what": "미국 FOMC 금리 결정",
+   "cat": "rate",
+   "st": "예정",
+   "src": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm",
+   "chains": [
+    "finance",
+    "reit",
+    "money"
+   ],
+   "note": "미국 9월 14~15일 회의 · 결정은 한국 시간 다음 날 새벽",
+   "region": "US",
+   "time": "새벽"
+  },
+  {
+   "date": "2027-10-28",
+   "what": "미국 FOMC 회의 (금리 결정 없음, 통화정책 전략 논의)",
+   "cat": "rate",
+   "st": "예정",
+   "src": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm",
+   "chains": [
+    "finance",
+    "reit",
+    "money"
+   ],
+   "note": "미국 10월 26~27일 회의 · 결정은 한국 시간 다음 날 새벽",
+   "region": "US",
+   "time": "새벽"
+  },
+  {
+   "date": "2027-11-18",
+   "what": "미국 FOMC 금리 결정",
+   "cat": "rate",
+   "st": "예정",
+   "src": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm",
+   "chains": [
+    "finance",
+    "reit",
+    "money"
+   ],
+   "note": "미국 11월 16~17일 회의 · 결정은 한국 시간 다음 날 새벽 · 12월 회의가 11월로 당겨짐",
+   "region": "US",
+   "time": "새벽"
+  },
+  {
+   "date": "2026-12-17",
+   "what": "유럽중앙은행(ECB) 금리 결정",
+   "cat": "rate",
+   "st": "예정",
+   "src": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html",
+   "chains": [
+    "finance",
+    "reit",
+    "money"
+   ],
+   "region": "EU",
+   "time": "밤"
+  },
+  {
+   "date": "2027-02-04",
+   "what": "유럽중앙은행(ECB) 금리 결정",
+   "cat": "rate",
+   "st": "예정",
+   "src": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html",
+   "chains": [
+    "finance",
+    "reit",
+    "money"
+   ],
+   "region": "EU",
+   "time": "밤"
+  },
+  {
+   "date": "2027-03-18",
+   "what": "유럽중앙은행(ECB) 금리 결정",
+   "cat": "rate",
+   "st": "예정",
+   "src": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html",
+   "chains": [
+    "finance",
+    "reit",
+    "money"
+   ],
+   "region": "EU",
+   "time": "밤"
+  },
+  {
+   "date": "2027-04-29",
+   "what": "유럽중앙은행(ECB) 금리 결정",
+   "cat": "rate",
+   "st": "예정",
+   "src": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html",
+   "chains": [
+    "finance",
+    "reit",
+    "money"
+   ],
+   "region": "EU",
+   "time": "밤"
+  },
+  {
+   "date": "2027-06-10",
+   "what": "유럽중앙은행(ECB) 금리 결정",
+   "cat": "rate",
+   "st": "예정",
+   "src": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html",
+   "chains": [
+    "finance",
+    "reit",
+    "money"
+   ],
+   "region": "EU",
+   "time": "밤"
+  },
+  {
+   "date": "2027-07-22",
+   "what": "유럽중앙은행(ECB) 금리 결정",
+   "cat": "rate",
+   "st": "예정",
+   "src": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html",
+   "chains": [
+    "finance",
+    "reit",
+    "money"
+   ],
+   "region": "EU",
+   "time": "밤"
+  },
+  {
+   "date": "2027-09-09",
+   "what": "유럽중앙은행(ECB) 금리 결정",
+   "cat": "rate",
+   "st": "예정",
+   "src": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html",
+   "chains": [
+    "finance",
+    "reit",
+    "money"
+   ],
+   "region": "EU",
+   "time": "밤"
+  },
+  {
+   "date": "2027-10-28",
+   "what": "유럽중앙은행(ECB) 금리 결정",
+   "cat": "rate",
+   "st": "예정",
+   "src": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html",
+   "chains": [
+    "finance",
+    "reit",
+    "money"
+   ],
+   "region": "EU",
+   "time": "밤"
+  },
+  {
+   "date": "2027-12-16",
+   "what": "유럽중앙은행(ECB) 금리 결정",
+   "cat": "rate",
+   "st": "예정",
+   "src": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html",
+   "chains": [
+    "finance",
+    "reit",
+    "money"
+   ],
+   "region": "EU",
+   "time": "밤"
+  },
+  {
+   "date": "2026-12-18",
+   "what": "일본은행(BOJ) 금리 결정",
+   "cat": "rate",
+   "st": "예정",
+   "src": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm",
+   "chains": [
+    "finance",
+    "reit",
+    "money"
+   ],
+   "region": "JP",
+   "time": "낮"
+  },
+  {
+   "date": "2027-01-22",
+   "what": "일본은행(BOJ) 금리 결정",
+   "cat": "rate",
+   "st": "예정",
+   "src": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm",
+   "chains": [
+    "finance",
+    "reit",
+    "money"
+   ],
+   "region": "JP",
+   "time": "낮"
+  },
+  {
+   "date": "2027-03-18",
+   "what": "일본은행(BOJ) 금리 결정",
+   "cat": "rate",
+   "st": "예정",
+   "src": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm",
+   "chains": [
+    "finance",
+    "reit",
+    "money"
+   ],
+   "region": "JP",
+   "time": "낮"
+  },
+  {
+   "date": "2027-04-28",
+   "what": "일본은행(BOJ) 금리 결정",
+   "cat": "rate",
+   "st": "예정",
+   "src": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm",
+   "chains": [
+    "finance",
+    "reit",
+    "money"
+   ],
+   "region": "JP",
+   "time": "낮"
+  },
+  {
+   "date": "2027-06-11",
+   "what": "일본은행(BOJ) 금리 결정",
+   "cat": "rate",
+   "st": "예정",
+   "src": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm",
+   "chains": [
+    "finance",
+    "reit",
+    "money"
+   ],
+   "region": "JP",
+   "time": "낮"
+  },
+  {
+   "date": "2027-07-22",
+   "what": "일본은행(BOJ) 금리 결정",
+   "cat": "rate",
+   "st": "예정",
+   "src": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm",
+   "chains": [
+    "finance",
+    "reit",
+    "money"
+   ],
+   "region": "JP",
+   "time": "낮"
+  },
+  {
+   "date": "2027-09-22",
+   "what": "일본은행(BOJ) 금리 결정",
+   "cat": "rate",
+   "st": "예정",
+   "src": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm",
+   "chains": [
+    "finance",
+    "reit",
+    "money"
+   ],
+   "region": "JP",
+   "time": "낮"
+  },
+  {
+   "date": "2027-10-29",
+   "what": "일본은행(BOJ) 금리 결정",
+   "cat": "rate",
+   "st": "예정",
+   "src": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm",
+   "chains": [
+    "finance",
+    "reit",
+    "money"
+   ],
+   "region": "JP",
+   "time": "낮"
+  },
+  {
+   "date": "2027-12-17",
+   "what": "일본은행(BOJ) 금리 결정",
+   "cat": "rate",
+   "st": "예정",
+   "src": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm",
+   "chains": [
+    "finance",
+    "reit",
+    "money"
+   ],
+   "region": "JP",
+   "time": "낮"
+  },
+  {
+   "date": "2026-12-10",
+   "what": "미국 11월 소비자물가(CPI) 발표",
+   "cat": "macro",
+   "st": "예정",
+   "src": "https://www.bls.gov/schedule/news_release/cpi.htm",
+   "region": "US",
+   "time": "밤 22:30(서머타임 21:30)"
+  },
+  {
+   "date": "2027-01-13",
+   "what": "미국 12월 소비자물가(CPI) 발표",
+   "cat": "macro",
+   "st": "예정",
+   "src": "https://www.bls.gov/schedule/news_release/cpi.htm",
+   "region": "US",
+   "time": "밤 22:30(서머타임 21:30)"
+  },
+  {
+   "date": "2027-02-11",
+   "what": "미국 1월 소비자물가(CPI) 발표",
+   "cat": "macro",
+   "st": "예정",
+   "src": "https://www.bls.gov/schedule/news_release/cpi.htm",
+   "region": "US",
+   "time": "밤 22:30(서머타임 21:30)"
+  },
+  {
+   "date": "2027-03-10",
+   "what": "미국 2월 소비자물가(CPI) 발표",
+   "cat": "macro",
+   "st": "예정",
+   "src": "https://www.bls.gov/schedule/news_release/cpi.htm",
+   "region": "US",
+   "time": "밤 22:30(서머타임 21:30)"
+  },
+  {
+   "date": "2027-04-13",
+   "what": "미국 3월 소비자물가(CPI) 발표",
+   "cat": "macro",
+   "st": "예정",
+   "src": "https://www.bls.gov/schedule/news_release/cpi.htm",
+   "region": "US",
+   "time": "밤 22:30(서머타임 21:30)"
+  },
+  {
+   "date": "2027-05-12",
+   "what": "미국 4월 소비자물가(CPI) 발표",
+   "cat": "macro",
+   "st": "예정",
+   "src": "https://www.bls.gov/schedule/news_release/cpi.htm",
+   "region": "US",
+   "time": "밤 22:30(서머타임 21:30)"
+  },
+  {
+   "date": "2027-06-10",
+   "what": "미국 5월 소비자물가(CPI) 발표",
+   "cat": "macro",
+   "st": "예정",
+   "src": "https://www.bls.gov/schedule/news_release/cpi.htm",
+   "region": "US",
+   "time": "밤 22:30(서머타임 21:30)"
+  },
+  {
+   "date": "2027-07-14",
+   "what": "미국 6월 소비자물가(CPI) 발표",
+   "cat": "macro",
+   "st": "예정",
+   "src": "https://www.bls.gov/schedule/news_release/cpi.htm",
+   "region": "US",
+   "time": "밤 22:30(서머타임 21:30)"
+  },
+  {
+   "date": "2027-08-11",
+   "what": "미국 7월 소비자물가(CPI) 발표",
+   "cat": "macro",
+   "st": "예정",
+   "src": "https://www.bls.gov/schedule/news_release/cpi.htm",
+   "region": "US",
+   "time": "밤 22:30(서머타임 21:30)"
+  },
+  {
+   "date": "2027-09-14",
+   "what": "미국 8월 소비자물가(CPI) 발표",
+   "cat": "macro",
+   "st": "예정",
+   "src": "https://www.bls.gov/schedule/news_release/cpi.htm",
+   "region": "US",
+   "time": "밤 22:30(서머타임 21:30)"
+  },
+  {
+   "date": "2027-10-14",
+   "what": "미국 9월 소비자물가(CPI) 발표",
+   "cat": "macro",
+   "st": "예정",
+   "src": "https://www.bls.gov/schedule/news_release/cpi.htm",
+   "region": "US",
+   "time": "밤 22:30(서머타임 21:30)"
+  },
+  {
+   "date": "2027-11-10",
+   "what": "미국 10월 소비자물가(CPI) 발표",
+   "cat": "macro",
+   "st": "예정",
+   "src": "https://www.bls.gov/schedule/news_release/cpi.htm",
+   "region": "US",
+   "time": "밤 22:30(서머타임 21:30)"
+  },
+  {
+   "date": "2027-12-10",
+   "what": "미국 11월 소비자물가(CPI) 발표",
+   "cat": "macro",
+   "st": "예정",
+   "src": "https://www.bls.gov/schedule/news_release/cpi.htm",
+   "region": "US",
+   "time": "밤 22:30(서머타임 21:30)"
+  },
+  {
+   "date": "2026-12-04",
+   "what": "미국 11월 고용보고서 발표",
+   "cat": "macro",
+   "st": "예정",
+   "src": "https://www.bls.gov/schedule/news_release/empsit.htm",
+   "region": "US",
+   "time": "밤 22:30(서머타임 21:30)"
+  },
+  {
+   "date": "2027-01-08",
+   "what": "미국 12월 고용보고서 발표",
+   "cat": "macro",
+   "st": "예정",
+   "src": "https://www.bls.gov/schedule/news_release/empsit.htm",
+   "region": "US",
+   "time": "밤 22:30(서머타임 21:30)"
+  },
+  {
+   "date": "2027-02-05",
+   "what": "미국 1월 고용보고서 발표",
+   "cat": "macro",
+   "st": "예정",
+   "src": "https://www.bls.gov/schedule/news_release/empsit.htm",
+   "region": "US",
+   "time": "밤 22:30(서머타임 21:30)"
+  },
+  {
+   "date": "2027-03-05",
+   "what": "미국 2월 고용보고서 발표",
+   "cat": "macro",
+   "st": "예정",
+   "src": "https://www.bls.gov/schedule/news_release/empsit.htm",
+   "region": "US",
+   "time": "밤 22:30(서머타임 21:30)"
+  },
+  {
+   "date": "2027-04-02",
+   "what": "미국 3월 고용보고서 발표",
+   "cat": "macro",
+   "st": "예정",
+   "src": "https://www.bls.gov/schedule/news_release/empsit.htm",
+   "region": "US",
+   "time": "밤 22:30(서머타임 21:30)"
+  },
+  {
+   "date": "2027-05-07",
+   "what": "미국 4월 고용보고서 발표",
+   "cat": "macro",
+   "st": "예정",
+   "src": "https://www.bls.gov/schedule/news_release/empsit.htm",
+   "region": "US",
+   "time": "밤 22:30(서머타임 21:30)"
+  },
+  {
+   "date": "2027-06-04",
+   "what": "미국 5월 고용보고서 발표",
+   "cat": "macro",
+   "st": "예정",
+   "src": "https://www.bls.gov/schedule/news_release/empsit.htm",
+   "region": "US",
+   "time": "밤 22:30(서머타임 21:30)"
+  },
+  {
+   "date": "2027-07-02",
+   "what": "미국 6월 고용보고서 발표",
+   "cat": "macro",
+   "st": "예정",
+   "src": "https://www.bls.gov/schedule/news_release/empsit.htm",
+   "region": "US",
+   "time": "밤 22:30(서머타임 21:30)"
+  },
+  {
+   "date": "2027-08-06",
+   "what": "미국 7월 고용보고서 발표",
+   "cat": "macro",
+   "st": "예정",
+   "src": "https://www.bls.gov/schedule/news_release/empsit.htm",
+   "region": "US",
+   "time": "밤 22:30(서머타임 21:30)"
+  },
+  {
+   "date": "2027-09-03",
+   "what": "미국 8월 고용보고서 발표",
+   "cat": "macro",
+   "st": "예정",
+   "src": "https://www.bls.gov/schedule/news_release/empsit.htm",
+   "region": "US",
+   "time": "밤 22:30(서머타임 21:30)"
+  },
+  {
+   "date": "2027-10-08",
+   "what": "미국 9월 고용보고서 발표",
+   "cat": "macro",
+   "st": "예정",
+   "src": "https://www.bls.gov/schedule/news_release/empsit.htm",
+   "region": "US",
+   "time": "밤 22:30(서머타임 21:30)"
+  },
+  {
+   "date": "2027-11-05",
+   "what": "미국 10월 고용보고서 발표",
+   "cat": "macro",
+   "st": "예정",
+   "src": "https://www.bls.gov/schedule/news_release/empsit.htm",
+   "region": "US",
+   "time": "밤 22:30(서머타임 21:30)"
+  },
+  {
+   "date": "2027-12-03",
+   "what": "미국 11월 고용보고서 발표",
+   "cat": "macro",
+   "st": "예정",
+   "src": "https://www.bls.gov/schedule/news_release/empsit.htm",
+   "region": "US",
+   "time": "밤 22:30(서머타임 21:30)"
+  },
+  {
+   "date": "2027-01-14",
+   "what": "미국 12월 생산자물가(PPI) 발표",
+   "cat": "macro",
+   "st": "예정",
+   "src": "https://www.bls.gov/schedule/2027/home.htm",
+   "region": "US",
+   "time": "밤"
+  },
+  {
+   "date": "2027-02-12",
+   "what": "미국 1월 생산자물가(PPI) 발표",
+   "cat": "macro",
+   "st": "예정",
+   "src": "https://www.bls.gov/schedule/2027/home.htm",
+   "region": "US",
+   "time": "밤"
+  },
+  {
+   "date": "2027-04-14",
+   "what": "미국 3월 생산자물가(PPI) 발표",
+   "cat": "macro",
+   "st": "예정",
+   "src": "https://www.bls.gov/schedule/2027/home.htm",
+   "region": "US",
+   "time": "밤"
+  },
+  {
+   "date": "2027-06-11",
+   "what": "미국 5월 생산자물가(PPI) 발표",
+   "cat": "macro",
+   "st": "예정",
+   "src": "https://www.bls.gov/schedule/2027/home.htm",
+   "region": "US",
+   "time": "밤"
+  },
+  {
+   "date": "2027-07-15",
+   "what": "미국 6월 생산자물가(PPI) 발표",
+   "cat": "macro",
+   "st": "예정",
+   "src": "https://www.bls.gov/schedule/2027/home.htm",
+   "region": "US",
+   "time": "밤"
+  },
+  {
+   "date": "2027-08-10",
+   "what": "미국 7월 생산자물가(PPI) 발표",
+   "cat": "macro",
+   "st": "예정",
+   "src": "https://www.bls.gov/schedule/2027/home.htm",
+   "region": "US",
+   "time": "밤"
+  },
+  {
+   "date": "2026-12-25",
+   "what": "한국 증시 휴장 · 성탄절",
+   "cat": "market",
+   "st": "확정",
+   "src": "https://etfshopping.com/guide/market-hours",
+   "region": "KR",
+   "note": "공휴일(성탄절)"
+  },
+  {
+   "date": "2026-12-31",
+   "what": "한국 증시 휴장 · 연말 휴장",
+   "cat": "market",
+   "st": "확정",
+   "src": "https://etfshopping.com/guide/market-hours",
+   "region": "KR"
+  },
+  {
+   "date": "2027-01-01",
+   "what": "한국 증시 휴장 · 신정",
+   "cat": "market",
+   "st": "확정",
+   "src": "https://etfshopping.com/guide/market-hours",
+   "region": "KR"
+  },
+  {
+   "date": "2027-02-08",
+   "what": "한국 증시 휴장 · 설날",
+   "cat": "market",
+   "st": "확정",
+   "src": "https://etfshopping.com/guide/market-hours",
+   "region": "KR"
+  },
+  {
+   "date": "2027-02-09",
+   "what": "한국 증시 휴장 · 설날 대체휴일",
+   "cat": "market",
+   "st": "확정",
+   "src": "https://etfshopping.com/guide/market-hours",
+   "region": "KR"
+  },
+  {
+   "date": "2027-03-01",
+   "what": "한국 증시 휴장 · 삼일절",
+   "cat": "market",
+   "st": "확정",
+   "src": "https://etfshopping.com/guide/market-hours",
+   "region": "KR"
+  },
+  {
+   "date": "2027-05-03",
+   "what": "한국 증시 휴장 · 노동절 대체휴일",
+   "cat": "market",
+   "st": "확정",
+   "src": "https://etfshopping.com/guide/market-hours",
+   "region": "KR"
+  },
+  {
+   "date": "2027-05-05",
+   "what": "한국 증시 휴장 · 어린이날",
+   "cat": "market",
+   "st": "확정",
+   "src": "https://etfshopping.com/guide/market-hours",
+   "region": "KR"
+  },
+  {
+   "date": "2027-05-13",
+   "what": "한국 증시 휴장 · 부처님오신날",
+   "cat": "market",
+   "st": "확정",
+   "src": "https://etfshopping.com/guide/market-hours",
+   "region": "KR"
+  },
+  {
+   "date": "2027-07-19",
+   "what": "한국 증시 휴장 · 제헌절 대체휴일",
+   "cat": "market",
+   "st": "확정",
+   "src": "https://etfshopping.com/guide/market-hours",
+   "region": "KR"
+  },
+  {
+   "date": "2027-08-16",
+   "what": "한국 증시 휴장 · 광복절 대체휴일",
+   "cat": "market",
+   "st": "확정",
+   "src": "https://etfshopping.com/guide/market-hours",
+   "region": "KR"
+  },
+  {
+   "date": "2027-09-14",
+   "what": "한국 증시 휴장 · 추석",
+   "cat": "market",
+   "st": "확정",
+   "src": "https://etfshopping.com/guide/market-hours",
+   "region": "KR"
+  },
+  {
+   "date": "2027-09-15",
+   "what": "한국 증시 휴장 · 추석",
+   "cat": "market",
+   "st": "확정",
+   "src": "https://etfshopping.com/guide/market-hours",
+   "region": "KR"
+  },
+  {
+   "date": "2027-09-16",
+   "what": "한국 증시 휴장 · 추석",
+   "cat": "market",
+   "st": "확정",
+   "src": "https://etfshopping.com/guide/market-hours",
+   "region": "KR"
+  },
+  {
+   "date": "2027-10-04",
+   "what": "한국 증시 휴장 · 개천절 대체휴일",
+   "cat": "market",
+   "st": "확정",
+   "src": "https://etfshopping.com/guide/market-hours",
+   "region": "KR"
+  },
+  {
+   "date": "2027-10-11",
+   "what": "한국 증시 휴장 · 한글날 대체휴일",
+   "cat": "market",
+   "st": "확정",
+   "src": "https://etfshopping.com/guide/market-hours",
+   "region": "KR"
+  },
+  {
+   "date": "2027-12-27",
+   "what": "한국 증시 휴장 · 성탄절 대체휴일",
+   "cat": "market",
+   "st": "확정",
+   "src": "https://etfshopping.com/guide/market-hours",
+   "region": "KR"
+  },
+  {
+   "date": "2027-12-31",
+   "what": "한국 증시 휴장 · 연말 휴장",
+   "cat": "market",
+   "st": "확정",
+   "src": "https://etfshopping.com/guide/market-hours",
+   "region": "KR"
+  },
+  {
+   "date": "2026-11-26",
+   "what": "미국 증시 휴장 · 추수감사절",
+   "cat": "market",
+   "st": "확정",
+   "src": "https://etfshopping.com/guide/market-hours",
+   "region": "US"
+  },
+  {
+   "date": "2026-12-25",
+   "what": "미국 증시 휴장 · 크리스마스",
+   "cat": "market",
+   "st": "확정",
+   "src": "https://etfshopping.com/guide/market-hours",
+   "region": "US"
+  },
+  {
+   "date": "2027-01-01",
+   "what": "미국 증시 휴장 · 새해 첫날",
+   "cat": "market",
+   "st": "확정",
+   "src": "https://etfshopping.com/guide/market-hours",
+   "region": "US"
+  },
+  {
+   "date": "2027-01-18",
+   "what": "미국 증시 휴장 · 마틴 루터 킹 데이",
+   "cat": "market",
+   "st": "확정",
+   "src": "https://etfshopping.com/guide/market-hours",
+   "region": "US"
+  },
+  {
+   "date": "2027-02-15",
+   "what": "미국 증시 휴장 · 대통령의 날",
+   "cat": "market",
+   "st": "확정",
+   "src": "https://etfshopping.com/guide/market-hours",
+   "region": "US"
+  },
+  {
+   "date": "2027-03-26",
+   "what": "미국 증시 휴장 · 성금요일",
+   "cat": "market",
+   "st": "확정",
+   "src": "https://etfshopping.com/guide/market-hours",
+   "region": "US"
+  },
+  {
+   "date": "2027-05-31",
+   "what": "미국 증시 휴장 · 메모리얼 데이",
+   "cat": "market",
+   "st": "확정",
+   "src": "https://etfshopping.com/guide/market-hours",
+   "region": "US"
+  },
+  {
+   "date": "2027-06-18",
+   "what": "미국 증시 휴장 · 준틴스 데이(대체)",
+   "cat": "market",
+   "st": "확정",
+   "src": "https://etfshopping.com/guide/market-hours",
+   "region": "US"
+  },
+  {
+   "date": "2027-07-05",
+   "what": "미국 증시 휴장 · 독립기념일(대체)",
+   "cat": "market",
+   "st": "확정",
+   "src": "https://etfshopping.com/guide/market-hours",
+   "region": "US"
+  },
+  {
+   "date": "2027-09-06",
+   "what": "미국 증시 휴장 · 노동절",
+   "cat": "market",
+   "st": "확정",
+   "src": "https://etfshopping.com/guide/market-hours",
+   "region": "US"
+  },
+  {
+   "date": "2027-11-25",
+   "what": "미국 증시 휴장 · 추수감사절",
+   "cat": "market",
+   "st": "확정",
+   "src": "https://etfshopping.com/guide/market-hours",
+   "region": "US"
+  },
+  {
+   "date": "2027-12-24",
+   "what": "미국 증시 휴장 · 크리스마스(대체)",
+   "cat": "market",
+   "st": "확정",
+   "src": "https://etfshopping.com/guide/market-hours",
+   "region": "US"
+  },
+  {
+   "date": "2026-11-27",
+   "what": "미국 증시 조기 폐장",
+   "cat": "market",
+   "st": "확정",
+   "src": "https://etfshopping.com/guide/market-hours",
+   "region": "US"
+  },
+  {
+   "date": "2026-12-24",
+   "what": "미국 증시 조기 폐장",
+   "cat": "market",
+   "st": "확정",
+   "src": "https://etfshopping.com/guide/market-hours",
+   "region": "US"
+  },
+  {
+   "date": "2027-11-26",
+   "what": "미국 증시 조기 폐장",
+   "cat": "market",
+   "st": "확정",
+   "src": "https://etfshopping.com/guide/market-hours",
+   "region": "US"
+  },
+  {
+   "date": "2026-12-28",
+   "what": "12월 결산 배당 받을 마지막 매수일",
+   "cat": "market",
+   "st": "예상",
+   "src": "https://foxcg.com/december-dividend-2026/",
+   "note": "T+2 결제 기준 계산. 배당 기준일을 따로 정한 회사는 다르다",
+   "region": "KR"
+  },
+  {
+   "date": "2026-12-29",
+   "what": "12월 결산 배당락일",
+   "cat": "market",
+   "st": "예상",
+   "src": "https://foxcg.com/december-dividend-2026/",
+   "note": "한국거래소 연말 공지로 확정",
+   "region": "KR"
+  },
+  {
+   "date": "2026-12-30",
+   "what": "한국 증시 올해 마지막 거래일",
+   "cat": "market",
+   "st": "확정",
+   "src": "https://foxcg.com/december-dividend-2026/",
+   "region": "KR"
+  },
+  {
+   "date": "2027-01-04",
+   "what": "한국 증시 새해 첫 거래일 (개장 시각 늦춰질 수 있음)",
+   "cat": "market",
+   "st": "예상",
+   "src": "https://foxcg.com/december-dividend-2026/",
+   "region": "KR"
+  },
+  {
+   "date": "2027-03-14",
+   "what": "미국 서머타임 시작 · 미국장 한국 시간 23:30 개장",
+   "cat": "market",
+   "st": "확정",
+   "src": "https://etfshopping.com/guide/market-hours",
+   "region": "US"
+  },
+  {
+   "date": "2027-11-07",
+   "what": "미국 서머타임 끝 · 미국장 한국 시간 0:30 개장",
+   "cat": "market",
+   "st": "확정",
+   "src": "https://etfshopping.com/guide/market-hours",
+   "region": "US"
+  },
+  {
+   "date": "2027-01-06",
+   "what": "CES 2027 (라스베이거스)",
+   "cat": "event",
+   "st": "확정",
+   "src": "https://www.ces.tech/about-ces/about-ces/",
+   "end": "2027-01-09",
+   "chains": [
+    "devices",
+    "display",
+    "auto",
+    "robot",
+    "semi"
+   ],
+   "note": "1월 4일 CES Unveiled"
+  },
+  {
+   "date": "2027-01-11",
+   "what": "J.P. 모건 헬스케어 콘퍼런스 (샌프란시스코)",
+   "cat": "event",
+   "st": "확정",
+   "src": "https://www.biopharmadive.com/news/top-biotech-pharma-medical-conferences-2027/832075/",
+   "end": "2027-01-14",
+   "chains": [
+    "pharma",
+    "medtech"
+   ],
+   "note": "기술이전·투자 발표가 몰리는 주간"
+  },
+  {
+   "date": "2027-02-17",
+   "what": "세미콘 코리아 2027 (코엑스)",
+   "cat": "event",
+   "st": "확정",
+   "src": "https://semiconkorea.org/",
+   "end": "2027-02-19",
+   "chains": [
+    "semi",
+    "hbm"
+   ]
+  },
+  {
+   "date": "2027-03-01",
+   "what": "MWC 2027 (바르셀로나)",
+   "cat": "event",
+   "st": "확정",
+   "src": "https://www.gsma.com/about-us/regions/europe/?p=16564",
+   "end": "2027-03-04",
+   "chains": [
+    "network",
+    "devices"
+   ]
+  },
+  {
+   "date": "2027-03-10",
+   "what": "인터배터리 2027 (코엑스)",
+   "cat": "event",
+   "st": "확정",
+   "src": "https://battery-tech.net/battery-event/interbattery-2027/",
+   "end": "2027-03-12",
+   "chains": [
+    "battery"
+   ]
+  },
+  {
+   "date": "2027-03-15",
+   "what": "엔비디아 GTC 2027 (새너제이)",
+   "cat": "event",
+   "st": "확정",
+   "src": "https://www.nvidia.com/en-us/gtc/faq/",
+   "end": "2027-03-18",
+   "chains": [
+    "ai-chip",
+    "hbm",
+    "semi",
+    "network",
+    "power"
+   ],
+   "note": "공식 안내에 14~18일로 적힌 곳도 있음"
+  },
+  {
+   "date": "2027-06-01",
+   "what": "컴퓨텍스 2027 (타이베이)",
+   "cat": "event",
+   "st": "확정",
+   "src": "https://cna.com.tw/news/afe/202609220199.aspx",
+   "end": "2027-06-04",
+   "chains": [
+    "ai-chip",
+    "devices",
+    "semi",
+    "robot"
+   ]
+  },
+  {
+   "date": "2027-01-07",
+   "what": "삼성전자 4분기 잠정실적 (보통 1월 첫째 주)",
+   "cat": "earn",
+   "st": "예상",
+   "approx": "week",
+   "cos": [
+    "sec"
+   ],
+   "chains": [
+    "hbm",
+    "semi",
+    "devices"
+   ],
+   "note": "관행상 날짜. 회사가 따로 알리지 않음"
+  },
+  {
+   "date": "2027-01-07",
+   "what": "LG전자 4분기 잠정실적 (보통 1월 첫째 주)",
+   "cat": "earn",
+   "st": "예상",
+   "approx": "week",
+   "cos": [
+    "lge"
+   ],
+   "chains": [
+    "devices"
+   ],
+   "note": "관행상 날짜"
+  },
+  {
+   "date": "2027-01-14",
+   "what": "TSMC 4분기 실적 (보통 1월 중순)",
+   "cat": "earn",
+   "st": "예상",
+   "approx": "week",
+   "cos": [
+    "tsmc"
+   ],
+   "chains": [
+    "ai-chip",
+    "semi",
+    "hbm"
+   ],
+   "note": "관행상 날짜. 회사 IR 공지로 확정"
+  },
+  {
+   "date": "2027-01-25",
+   "what": "국내 4분기 실적 발표 시즌 (1월 하순~2월)",
+   "cat": "earn",
+   "st": "예상",
+   "approx": "month",
+   "note": "회사별 날짜는 IR 개최 공시가 나오면 따로 뜬다"
+  },
+  {
+   "date": "2027-02-24",
+   "what": "엔비디아 4분기 실적 (보통 2월 하순)",
+   "cat": "earn",
+   "st": "예상",
+   "approx": "month",
+   "cos": [
+    "nvda"
+   ],
+   "chains": [
+    "ai-chip",
+    "hbm",
+    "semi"
+   ],
+   "note": "관행상 날짜. 회사 공지로 확정"
+  },
+  {
+   "date": "2027-03-20",
+   "what": "12월 결산 회사 정기주주총회 시즌 (3월 중하순)",
+   "cat": "filing",
+   "st": "예상",
+   "approx": "month",
+   "region": "KR",
+   "note": "회사별 날짜는 주총 소집 공고로 확정"
+  }
+ ]
+}

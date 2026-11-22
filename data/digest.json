@@ -33,7 +33,9 @@
     "date": "2026-11-21",
     "kind": "deal",
     "window_from": "2026-11-20T21:33:47Z",
-    "window_to": "2026-11-21T06:49:23Z"
+    "window_to": "2026-11-21T06:49:23Z",
+    "tier": 3,
+    "state": "denied"
    },
    {
     "id": "61821a5bf4a1",
@@ -60,7 +62,9 @@
     "date": "2026-11-20",
     "kind": "people",
     "window_from": "2026-11-20T21:33:47Z",
-    "window_to": "2026-11-21T06:49:23Z"
+    "window_to": "2026-11-21T06:49:23Z",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "aaa7a67d3ebf",
@@ -91,7 +95,9 @@
     ],
     "why": "미국 패키징 공장 부지를 둘러싼 소송 위험이 줄었다",
     "window_from": "2026-11-20T10:28:53Z",
-    "window_to": "2026-11-20T21:48:41Z"
+    "window_to": "2026-11-20T21:48:41Z",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "61b49dd7ad3f",
@@ -127,7 +133,9 @@
     "date": "2026-11-20",
     "kind": "deal",
     "window_from": "2026-11-19T10:43:57Z",
-    "window_to": "2026-11-20T10:43:57Z"
+    "window_to": "2026-11-20T10:43:57Z",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "0627f1537a83",
@@ -146,7 +154,9 @@
     "date": "2026-11-20",
     "kind": "product",
     "window_from": "2026-11-19T10:43:57Z",
-    "window_to": "2026-11-20T10:43:57Z"
+    "window_to": "2026-11-20T10:43:57Z",
+    "tier": 3,
+    "state": "single"
    }
   ],
   "money": [
@@ -168,7 +178,9 @@
     "date": "2026-11-20",
     "kind": "view",
     "window_from": "2026-11-21T06:34:18Z",
-    "window_to": "2026-11-21T20:33:06Z"
+    "window_to": "2026-11-21T20:33:06Z",
+    "tier": 3,
+    "state": "forecast"
    },
    {
     "id": "fddf46dc1f8b",
@@ -188,7 +200,9 @@
     "date": "2026-11-20",
     "kind": "deal",
     "window_from": "2026-11-19T10:43:57Z",
-    "window_to": "2026-11-20T10:43:57Z"
+    "window_to": "2026-11-20T10:43:57Z",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "303cb47d40bb",
@@ -223,7 +237,9 @@
     "date": "2026-11-20",
     "kind": "fund",
     "window_from": "2026-11-19T10:43:57Z",
-    "window_to": "2026-11-20T10:43:57Z"
+    "window_to": "2026-11-20T10:43:57Z",
+    "tier": 3,
+    "state": "reported"
    }
   ],
   "nuclear": [
@@ -247,7 +263,9 @@
     "kind": "accident",
     "basis": "title",
     "window_from": "2026-11-21T06:34:18Z",
-    "window_to": "2026-11-21T20:33:06Z"
+    "window_to": "2026-11-21T20:33:06Z",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "da49b4ea990b",
@@ -291,7 +309,9 @@
     ],
     "why": "체코 원전 시공 참여가 사실상 끝났다",
     "window_from": "2026-11-19T10:43:57Z",
-    "window_to": "2026-11-20T10:43:57Z"
+    "window_to": "2026-11-20T10:43:57Z",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "30f51008a80b",
@@ -324,7 +344,9 @@
     "date": "2026-11-20",
     "kind": "partner",
     "window_from": "2026-11-19T10:43:57Z",
-    "window_to": "2026-11-20T10:43:57Z"
+    "window_to": "2026-11-20T10:43:57Z",
+    "tier": 3,
+    "state": "reported"
    }
   ],
   "refining": [
@@ -357,7 +379,9 @@
     ],
     "why": "LNG 사업에 쓸 가스 생산 자산을 직접 갖게 됨",
     "window_from": "2026-11-21T06:34:18Z",
-    "window_to": "2026-11-21T20:33:06Z"
+    "window_to": "2026-11-21T20:33:06Z",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "1040ccccbf07",
@@ -378,7 +402,9 @@
     "date": "2026-11-21",
     "kind": "market",
     "window_from": "2026-11-20T10:28:53Z",
-    "window_to": "2026-11-20T21:48:41Z"
+    "window_to": "2026-11-20T21:48:41Z",
+    "tier": 3,
+    "state": "forecast"
    },
    {
     "id": "34b8c9964e75",
@@ -401,7 +427,9 @@
     "date": "2026-11-20",
     "kind": "invest",
     "window_from": "2026-11-19T10:43:57Z",
-    "window_to": "2026-11-20T10:43:57Z"
+    "window_to": "2026-11-20T10:43:57Z",
+    "tier": 3,
+    "state": "reported"
    }
   ],
   "ship": [
@@ -430,7 +458,9 @@
     "date": "2026-11-20",
     "kind": "partner",
     "window_from": "2026-11-19T10:43:57Z",
-    "window_to": "2026-11-20T10:43:57Z"
+    "window_to": "2026-11-20T10:43:57Z",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "5d03ec4967a3",
@@ -453,7 +483,9 @@
     "date": "2026-11-20",
     "kind": "labor",
     "window_from": "2026-11-19T10:43:57Z",
-    "window_to": "2026-11-20T10:43:57Z"
+    "window_to": "2026-11-20T10:43:57Z",
+    "tier": 3,
+    "state": "reported"
    }
   ],
   "steel": [
@@ -480,7 +512,9 @@
     "update_of": "01bce23b8bd6",
     "event_date": "2026-11-20",
     "window_from": "2026-11-21T06:34:18Z",
-    "window_to": "2026-11-21T20:33:06Z"
+    "window_to": "2026-11-21T20:33:06Z",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "01bce23b8bd6",
@@ -515,7 +549,9 @@
     "date": "2026-11-20",
     "kind": "labor",
     "window_from": "2026-11-19T10:43:57Z",
-    "window_to": "2026-11-20T10:43:57Z"
+    "window_to": "2026-11-20T10:43:57Z",
+    "tier": 3,
+    "state": "reported"
    }
   ],
   "defense": [
@@ -540,7 +576,9 @@
     "date": "2026-11-20",
     "kind": "deal",
     "window_from": "2026-11-19T10:43:57Z",
-    "window_to": "2026-11-20T10:43:57Z"
+    "window_to": "2026-11-20T10:43:57Z",
+    "tier": 3,
+    "state": "reported"
    }
   ],
   "aero": [
@@ -573,7 +611,9 @@
     "date": "2026-11-20",
     "kind": "partner",
     "window_from": "2026-11-19T10:43:57Z",
-    "window_to": "2026-11-20T10:43:57Z"
+    "window_to": "2026-11-20T10:43:57Z",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "82c08ee870d6",
@@ -594,7 +634,9 @@
     "date": "2026-11-20",
     "kind": "policy",
     "window_from": "2026-11-19T10:43:57Z",
-    "window_to": "2026-11-20T10:43:57Z"
+    "window_to": "2026-11-20T10:43:57Z",
+    "tier": 3,
+    "state": "reported"
    }
   ],
   "robot": [
@@ -625,7 +667,9 @@
     "date": "2026-11-20",
     "kind": "product",
     "window_from": "2026-11-19T10:43:57Z",
-    "window_to": "2026-11-20T10:43:57Z"
+    "window_to": "2026-11-20T10:43:57Z",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "46c5d05bb3ea",
@@ -644,7 +688,9 @@
     "date": "2026-11-20",
     "kind": "partner",
     "window_from": "2026-11-19T10:43:57Z",
-    "window_to": "2026-11-20T10:43:57Z"
+    "window_to": "2026-11-20T10:43:57Z",
+    "tier": 3,
+    "state": "single"
    }
   ],
   "content": [
@@ -669,7 +715,9 @@
     "tone": "up",
     "why": "중국 시장에 들어가는 문턱이 낮아진다",
     "window_from": "2026-11-20T10:28:53Z",
-    "window_to": "2026-11-20T21:48:41Z"
+    "window_to": "2026-11-20T21:48:41Z",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "0b46db831adb",
@@ -704,7 +752,9 @@
     "date": "2026-11-20",
     "kind": "legal",
     "window_from": "2026-11-19T10:43:57Z",
-    "window_to": "2026-11-20T10:43:57Z"
+    "window_to": "2026-11-20T10:43:57Z",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "555fc5c6bb2a",
@@ -723,7 +773,9 @@
     "date": "2026-11-20",
     "kind": "view",
     "window_from": "2026-11-19T10:43:57Z",
-    "window_to": "2026-11-20T10:43:57Z"
+    "window_to": "2026-11-20T10:43:57Z",
+    "tier": 3,
+    "state": "forecast"
    }
   ],
   "consumer": [
@@ -750,7 +802,9 @@
     "date": "2026-11-20",
     "kind": "market",
     "window_from": "2026-11-19T10:43:57Z",
-    "window_to": "2026-11-20T10:43:57Z"
+    "window_to": "2026-11-20T10:43:57Z",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "53338777900c",
@@ -769,7 +823,9 @@
     "date": "2026-11-20",
     "kind": "market",
     "window_from": "2026-11-19T10:43:57Z",
-    "window_to": "2026-11-20T10:43:57Z"
+    "window_to": "2026-11-20T10:43:57Z",
+    "tier": 3,
+    "state": "single"
    }
   ],
   "finance": [
@@ -788,7 +844,9 @@
     "date": "2026-11-21",
     "kind": "market",
     "window_from": "2026-11-20T10:28:53Z",
-    "window_to": "2026-11-20T21:48:41Z"
+    "window_to": "2026-11-20T21:48:41Z",
+    "tier": 2,
+    "state": "single"
    },
    {
     "id": "727b392c36b8",
@@ -823,7 +881,9 @@
     "date": "2026-11-20",
     "kind": "market",
     "window_from": "2026-11-19T10:43:57Z",
-    "window_to": "2026-11-20T10:43:57Z"
+    "window_to": "2026-11-20T10:43:57Z",
+    "tier": 2,
+    "state": "reported"
    },
    {
     "id": "6948b842c7c6",
@@ -844,7 +904,9 @@
     "date": "2026-11-20",
     "kind": "partner",
     "window_from": "2026-11-19T10:43:57Z",
-    "window_to": "2026-11-20T10:43:57Z"
+    "window_to": "2026-11-20T10:43:57Z",
+    "tier": 3,
+    "state": "single"
    }
   ],
   "minerals": [
@@ -867,7 +929,9 @@
     "date": "2026-11-21",
     "kind": "market",
     "window_from": "2026-11-21T06:34:18Z",
-    "window_to": "2026-11-21T20:33:06Z"
+    "window_to": "2026-11-21T20:33:06Z",
+    "tier": 2,
+    "state": "reported"
    },
    {
     "id": "9b34a1592407",
@@ -903,7 +967,9 @@
     "date": "2026-11-20",
     "kind": "legal",
     "window_from": "2026-11-19T10:43:57Z",
-    "window_to": "2026-11-20T10:43:57Z"
+    "window_to": "2026-11-20T10:43:57Z",
+    "tier": 3,
+    "state": "reported"
    }
   ],
   "build": [
@@ -938,7 +1004,9 @@
     "why": "2조137억원 규모 재개발 공사의 시공권을 얻음",
     "update_of": "47a343cc1a7e",
     "window_from": "2026-11-21T06:34:18Z",
-    "window_to": "2026-11-21T20:33:06Z"
+    "window_to": "2026-11-21T20:33:06Z",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "f1f671a71aa9",
@@ -966,7 +1034,9 @@
     "event_date": "2026-10-21",
     "late": true,
     "window_from": "2026-11-21T06:34:18Z",
-    "window_to": "2026-11-21T20:33:06Z"
+    "window_to": "2026-11-21T20:33:06Z",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "164f2c5ed89e",
@@ -1001,7 +1071,9 @@
     "date": "2026-11-20",
     "kind": "market",
     "window_from": "2026-11-19T10:43:57Z",
-    "window_to": "2026-11-20T10:43:57Z"
+    "window_to": "2026-11-20T10:43:57Z",
+    "tier": 3,
+    "state": "reported"
    }
   ],
   "retail": [
@@ -1023,7 +1095,9 @@
     "kind": "legal",
     "basis": "title",
     "window_from": "2026-11-21T06:34:18Z",
-    "window_to": "2026-11-21T20:33:06Z"
+    "window_to": "2026-11-21T20:33:06Z",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "56da2c213d9c",
@@ -1043,7 +1117,9 @@
     "kind": "accident",
     "basis": "title",
     "window_from": "2026-11-21T06:34:18Z",
-    "window_to": "2026-11-21T20:33:06Z"
+    "window_to": "2026-11-21T20:33:06Z",
+    "tier": 3,
+    "state": "single"
    }
   ],
   "travel": [
@@ -1066,7 +1142,9 @@
     "date": "2026-11-20",
     "kind": "order",
     "window_from": "2026-11-19T10:43:57Z",
-    "window_to": "2026-11-20T10:43:57Z"
+    "window_to": "2026-11-20T10:43:57Z",
+    "tier": 3,
+    "state": "reported"
    }
   ],
   "medtech": [
@@ -1087,7 +1165,9 @@
     "basis": "title",
     "update_of": "bd5e5a8eeb08",
     "window_from": "2026-11-21T06:34:18Z",
-    "window_to": "2026-11-21T20:33:06Z"
+    "window_to": "2026-11-21T20:33:06Z",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "ccfdeddb77dd",
@@ -1122,7 +1202,9 @@
     "tone": "up",
     "why": "의료기기 매출이 두 자릿수로 늘었다",
     "window_from": "2026-11-19T10:43:57Z",
-    "window_to": "2026-11-20T10:43:57Z"
+    "window_to": "2026-11-20T10:43:57Z",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "90de64932622",
@@ -1141,7 +1223,9 @@
     "date": "2026-11-20",
     "kind": "invest",
     "window_from": "2026-11-19T10:43:57Z",
-    "window_to": "2026-11-20T10:43:57Z"
+    "window_to": "2026-11-20T10:43:57Z",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "bd5e5a8eeb08",
@@ -1162,7 +1246,9 @@
     "date": "2026-11-20",
     "kind": "market",
     "window_from": "2026-11-19T10:43:57Z",
-    "window_to": "2026-11-20T10:43:57Z"
+    "window_to": "2026-11-20T10:43:57Z",
+    "tier": 3,
+    "state": "reported"
    }
   ],
   "power": [
@@ -1187,7 +1273,9 @@
     "date": "2026-11-20",
     "kind": "labor",
     "window_from": "2026-11-20T10:28:53Z",
-    "window_to": "2026-11-20T21:48:41Z"
+    "window_to": "2026-11-20T21:48:41Z",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "5176a85969ed",
@@ -1232,7 +1320,9 @@
     ],
     "why": "전력망 해저케이블 수주가 이어졌다",
     "window_from": "2026-11-19T10:43:57Z",
-    "window_to": "2026-11-20T10:43:57Z"
+    "window_to": "2026-11-20T10:43:57Z",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "0d157e56ce13",
@@ -1267,7 +1357,9 @@
     "tone": "up",
     "why": "데이터센터 인허가가 빨라져 전력설비 수요가 앞당겨질 수 있다",
     "window_from": "2026-11-19T10:43:57Z",
-    "window_to": "2026-11-20T10:43:57Z"
+    "window_to": "2026-11-20T10:43:57Z",
+    "tier": 3,
+    "state": "reported"
    }
   ],
   "renew": [
@@ -1311,7 +1403,9 @@
     ],
     "why": "담합이 확인되면 과징금을 물 수 있다",
     "window_from": "2026-11-19T10:43:57Z",
-    "window_to": "2026-11-20T10:43:57Z"
+    "window_to": "2026-11-20T10:43:57Z",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "345793b7abe3",
@@ -1328,7 +1422,9 @@
     "date": "2026-11-20",
     "kind": "view",
     "window_from": "2026-11-19T10:43:57Z",
-    "window_to": "2026-11-20T10:43:57Z"
+    "window_to": "2026-11-20T10:43:57Z",
+    "tier": 3,
+    "state": "forecast"
    }
   ],
   "network": [
@@ -1362,7 +1458,9 @@
     "date": "2026-11-20",
     "kind": "deal",
     "window_from": "2026-11-19T10:43:57Z",
-    "window_to": "2026-11-20T10:43:57Z"
+    "window_to": "2026-11-20T10:43:57Z",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "9d89f314a06d",
@@ -1397,7 +1495,9 @@
     "date": "2026-11-20",
     "kind": "view",
     "window_from": "2026-11-19T10:43:57Z",
-    "window_to": "2026-11-20T10:43:57Z"
+    "window_to": "2026-11-20T10:43:57Z",
+    "tier": 3,
+    "state": "forecast"
    },
    {
     "id": "878f952aad59",
@@ -1416,7 +1516,9 @@
     "date": "2026-11-20",
     "kind": "partner",
     "window_from": "2026-11-19T10:43:57Z",
-    "window_to": "2026-11-20T10:43:57Z"
+    "window_to": "2026-11-20T10:43:57Z",
+    "tier": 3,
+    "state": "single"
    }
   ],
   "reit": [
@@ -1435,7 +1537,9 @@
     "date": "2026-11-20",
     "kind": "fund",
     "window_from": "2026-11-19T10:43:57Z",
-    "window_to": "2026-11-20T10:43:57Z"
+    "window_to": "2026-11-20T10:43:57Z",
+    "tier": 3,
+    "state": "single"
    }
   ],
   "semi": [
@@ -1463,7 +1567,9 @@
     ],
     "why": "키움증권이 4분기 이익이 컨센서스에 못 미칠 것으로 봄",
     "window_from": "2026-11-21T06:34:18Z",
-    "window_to": "2026-11-21T20:33:06Z"
+    "window_to": "2026-11-21T20:33:06Z",
+    "tier": 3,
+    "state": "forecast"
    }
   ],
   "display": [
@@ -1493,7 +1599,9 @@
     "kind": "invest",
     "event_date": "2026-11-19",
     "window_from": "2026-11-20T21:33:47Z",
-    "window_to": "2026-11-21T06:49:23Z"
+    "window_to": "2026-11-21T06:49:23Z",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "8424aa796533",
@@ -1529,7 +1637,9 @@
     ],
     "why": "대형 OLED 투자 철회로 장비 발주가 줄어든다",
     "window_from": "2026-11-19T10:43:57Z",
-    "window_to": "2026-11-20T10:43:57Z"
+    "window_to": "2026-11-20T10:43:57Z",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "a84d5624f664",
@@ -1557,7 +1667,9 @@
     ],
     "why": "공장 공사가 재개돼 설비 발주가 이어질 수 있다",
     "window_from": "2026-11-19T10:43:57Z",
-    "window_to": "2026-11-20T10:43:57Z"
+    "window_to": "2026-11-20T10:43:57Z",
+    "tier": 3,
+    "state": "single"
    }
   ],
   "fashion": [
@@ -1586,7 +1698,9 @@
     ],
     "why": "미국 고객사 파산으로 이익이 거의 사라졌다",
     "window_from": "2026-11-19T10:43:57Z",
-    "window_to": "2026-11-20T10:43:57Z"
+    "window_to": "2026-11-20T10:43:57Z",
+    "tier": 3,
+    "state": "single"
    }
   ],
   "ai-chip": [
@@ -1622,7 +1736,9 @@
     "date": "2026-11-21",
     "kind": "market",
     "window_from": "2026-11-20T21:33:47Z",
-    "window_to": "2026-11-21T06:49:23Z"
+    "window_to": "2026-11-21T06:49:23Z",
+    "tier": 2,
+    "state": "reported"
    },
    {
     "id": "56a3bdbf94fe",
@@ -1653,7 +1769,9 @@
     ],
     "why": "회계 관행 조사로 경영 불확실성이 커졌다",
     "window_from": "2026-11-20T10:28:53Z",
-    "window_to": "2026-11-20T21:48:41Z"
+    "window_to": "2026-11-20T21:48:41Z",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "7b31f594de45",
@@ -1690,7 +1808,9 @@
     ],
     "why": "구글 TPU 물량 일부가 브로드컴에서 미디어텍으로 옮겨 간다는 조사다",
     "window_from": "2026-11-20T10:28:53Z",
-    "window_to": "2026-11-20T21:48:41Z"
+    "window_to": "2026-11-20T21:48:41Z",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "ae6df70aaf7e",
@@ -1721,7 +1841,9 @@
     ],
     "why": "미국 규제로 중국 기업의 엔비디아 칩 사용 수요가 줄었다",
     "window_from": "2026-11-20T10:28:53Z",
-    "window_to": "2026-11-20T21:48:41Z"
+    "window_to": "2026-11-20T21:48:41Z",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "f0d489d43562",
@@ -1744,7 +1866,9 @@
     "date": "2026-11-20",
     "kind": "legal",
     "window_from": "2026-11-20T10:28:53Z",
-    "window_to": "2026-11-20T21:48:41Z"
+    "window_to": "2026-11-20T21:48:41Z",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "a34309dc3032",
@@ -1767,7 +1891,9 @@
     "date": "2026-11-21",
     "kind": "policy",
     "window_from": "2026-11-20T10:28:53Z",
-    "window_to": "2026-11-20T21:48:41Z"
+    "window_to": "2026-11-20T21:48:41Z",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "d80c097e15ca",
@@ -1807,7 +1933,9 @@
     ],
     "why": "중국 고객으로 가던 칩 판매 일부가 막혔다",
     "window_from": "2026-11-19T10:43:57Z",
-    "window_to": "2026-11-20T10:43:57Z"
+    "window_to": "2026-11-20T10:43:57Z",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "a21463499745",
@@ -1834,7 +1962,9 @@
     "date": "2026-11-20",
     "kind": "legal",
     "window_from": "2026-11-19T10:43:57Z",
-    "window_to": "2026-11-20T10:43:57Z"
+    "window_to": "2026-11-20T10:43:57Z",
+    "tier": 3,
+    "state": "denied"
    }
   ],
   "battery": [
@@ -1853,7 +1983,9 @@
     "date": "2026-11-20",
     "kind": "policy",
     "window_from": "2026-11-19T10:43:57Z",
-    "window_to": "2026-11-20T10:43:57Z"
+    "window_to": "2026-11-20T10:43:57Z",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "e33146927451",
@@ -1872,7 +2004,9 @@
     "date": "2026-11-20",
     "kind": "product",
     "window_from": "2026-11-19T10:43:57Z",
-    "window_to": "2026-11-20T10:43:57Z"
+    "window_to": "2026-11-20T10:43:57Z",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "6d4c984f0bef",
@@ -1891,7 +2025,9 @@
     "date": "2026-11-20",
     "kind": "order",
     "window_from": "2026-11-19T10:43:57Z",
-    "window_to": "2026-11-20T10:43:57Z"
+    "window_to": "2026-11-20T10:43:57Z",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "c18025bd53a3",
@@ -1914,7 +2050,9 @@
     "date": "2026-11-20",
     "kind": "order",
     "window_from": "2026-11-19T10:43:57Z",
-    "window_to": "2026-11-20T10:43:57Z"
+    "window_to": "2026-11-20T10:43:57Z",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "642f540ad8ab",
@@ -1931,7 +2069,9 @@
     "date": "2026-11-20",
     "kind": "market",
     "window_from": "2026-11-19T10:43:57Z",
-    "window_to": "2026-11-20T10:43:57Z"
+    "window_to": "2026-11-20T10:43:57Z",
+    "tier": 3,
+    "state": "single"
    }
   ],
   "devices": [
@@ -1954,7 +2094,9 @@
     "kind": "product",
     "basis": "title",
     "window_from": "2026-11-21T06:34:18Z",
-    "window_to": "2026-11-21T20:33:06Z"
+    "window_to": "2026-11-21T20:33:06Z",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "a09a3a058634",
@@ -1976,7 +2118,9 @@
     "tone": "down",
     "why": "유럽 스마트폰 수요가 크게 줄었다",
     "window_from": "2026-11-19T10:43:57Z",
-    "window_to": "2026-11-20T10:43:57Z"
+    "window_to": "2026-11-20T10:43:57Z",
+    "tier": 3,
+    "state": "single"
    }
   ],
   "auto": [
@@ -2001,7 +2145,9 @@
     "date": "2026-11-20",
     "kind": "product",
     "window_from": "2026-11-20T10:28:53Z",
-    "window_to": "2026-11-20T21:48:41Z"
+    "window_to": "2026-11-20T21:48:41Z",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "207207f0488b",
@@ -2020,7 +2166,9 @@
     "date": "2026-11-19",
     "kind": "invest",
     "window_from": "2026-11-20T10:28:53Z",
-    "window_to": "2026-11-20T21:48:41Z"
+    "window_to": "2026-11-20T21:48:41Z",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "aed6c376c718",
@@ -2062,7 +2210,9 @@
     ],
     "why": "국내 FSD 도입이 늦어진다",
     "window_from": "2026-11-19T10:43:57Z",
-    "window_to": "2026-11-20T10:43:57Z"
+    "window_to": "2026-11-20T10:43:57Z",
+    "tier": 3,
+    "state": "reported"
    }
   ],
   "machine": [
@@ -2099,7 +2249,9 @@
     "date": "2026-11-20",
     "kind": "earn",
     "window_from": "2026-11-19T10:43:57Z",
-    "window_to": "2026-11-20T10:43:57Z"
+    "window_to": "2026-11-20T10:43:57Z",
+    "tier": 3,
+    "state": "reported"
    }
   ],
   "pharma": [
@@ -2130,7 +2282,9 @@
     "update_of": "81dc38e32cab",
     "event_date": "2026-11-18",
     "window_from": "2026-11-21T06:34:18Z",
-    "window_to": "2026-11-21T20:33:06Z"
+    "window_to": "2026-11-21T20:33:06Z",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "3f40434d74bd",
@@ -2158,7 +2312,9 @@
     "why": "출시 초기 판매가 준비한 물량을 앞질러 매출이 빨리 붙고 있다",
     "event_date": "2026-11-20",
     "window_from": "2026-11-20T21:33:47Z",
-    "window_to": "2026-11-21T06:49:23Z"
+    "window_to": "2026-11-21T06:49:23Z",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "f25e787bf4cb",
@@ -2193,7 +2349,9 @@
     ],
     "why": "독일에서 팔 수 있게 돼 기술료 수입이 늘 수 있다",
     "window_from": "2026-11-19T10:43:57Z",
-    "window_to": "2026-11-20T10:43:57Z"
+    "window_to": "2026-11-20T10:43:57Z",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "b6e31e227794",
@@ -2210,7 +2368,9 @@
     "date": "2026-11-20",
     "kind": "product",
     "window_from": "2026-11-19T10:43:57Z",
-    "window_to": "2026-11-20T10:43:57Z"
+    "window_to": "2026-11-20T10:43:57Z",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "e5a3a28a11f5",
@@ -2231,7 +2391,9 @@
     "date": "2026-11-20",
     "kind": "product",
     "window_from": "2026-11-19T10:43:57Z",
-    "window_to": "2026-11-20T10:43:57Z"
+    "window_to": "2026-11-20T10:43:57Z",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "1bf131319602",
@@ -2250,7 +2412,9 @@
     "date": "2026-11-20",
     "kind": "order",
     "window_from": "2026-11-19T10:43:57Z",
-    "window_to": "2026-11-20T10:43:57Z"
+    "window_to": "2026-11-20T10:43:57Z",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "699d20b0f6f1",
@@ -2267,7 +2431,9 @@
     "date": "2026-11-20",
     "kind": "earn",
     "window_from": "2026-11-19T10:43:57Z",
-    "window_to": "2026-11-20T10:43:57Z"
+    "window_to": "2026-11-20T10:43:57Z",
+    "tier": 3,
+    "state": "single"
    }
   ],
   "internet": [
@@ -2289,7 +2455,9 @@
     "kind": "labor",
     "basis": "title",
     "window_from": "2026-11-21T06:34:18Z",
-    "window_to": "2026-11-21T20:33:06Z"
+    "window_to": "2026-11-21T20:33:06Z",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "4cb43abcbaf4",
@@ -2320,7 +2488,9 @@
     ],
     "why": "창업자 재판 부담이 줄었다",
     "window_from": "2026-11-19T10:43:57Z",
-    "window_to": "2026-11-20T10:43:57Z"
+    "window_to": "2026-11-20T10:43:57Z",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "4bfdd9af7e29",
@@ -2343,7 +2513,9 @@
     "date": "2026-11-20",
     "kind": "legal",
     "window_from": "2026-11-19T10:43:57Z",
-    "window_to": "2026-11-20T10:43:57Z"
+    "window_to": "2026-11-20T10:43:57Z",
+    "tier": 3,
+    "state": "reported"
    }
   ],
   "software": [
@@ -2369,7 +2541,9 @@
     "date": "2026-11-21",
     "kind": "deal",
     "window_from": "2026-11-20T10:28:53Z",
-    "window_to": "2026-11-20T21:48:41Z"
+    "window_to": "2026-11-20T21:48:41Z",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "cfb5cab5757a",
@@ -2390,7 +2564,9 @@
     "date": "2026-11-20",
     "kind": "people",
     "window_from": "2026-11-19T10:43:57Z",
-    "window_to": "2026-11-20T10:43:57Z"
+    "window_to": "2026-11-20T10:43:57Z",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "597f8820bb39",
@@ -2407,7 +2583,9 @@
     "date": "2026-11-20",
     "kind": "policy",
     "window_from": "2026-11-19T10:43:57Z",
-    "window_to": "2026-11-20T10:43:57Z"
+    "window_to": "2026-11-20T10:43:57Z",
+    "tier": 3,
+    "state": "single"
    }
   ],
   "recycle": [
@@ -2428,7 +2606,9 @@
     "date": "2026-11-20",
     "kind": "earn",
     "window_from": "2026-11-19T10:43:57Z",
-    "window_to": "2026-11-20T10:43:57Z"
+    "window_to": "2026-11-20T10:43:57Z",
+    "tier": 3,
+    "state": "single"
    }
   ],
   "food": [
@@ -2449,7 +2629,9 @@
     "date": "2026-11-20",
     "kind": "partner",
     "window_from": "2026-11-19T10:43:57Z",
-    "window_to": "2026-11-20T10:43:57Z"
+    "window_to": "2026-11-20T10:43:57Z",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "f3dd5cf8a7ac",
@@ -2472,7 +2654,9 @@
     "date": "2026-11-20",
     "kind": "product",
     "window_from": "2026-11-19T10:43:57Z",
-    "window_to": "2026-11-20T10:43:57Z"
+    "window_to": "2026-11-20T10:43:57Z",
+    "tier": 3,
+    "state": "reported"
    }
   ],
   "chem": [
@@ -2495,7 +2679,9 @@
     "kind": "deal",
     "basis": "title",
     "window_from": "2026-11-21T06:34:18Z",
-    "window_to": "2026-11-21T20:33:06Z"
+    "window_to": "2026-11-21T20:33:06Z",
+    "tier": 3,
+    "state": "single"
    }
   ]
  }

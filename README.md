@@ -204,6 +204,8 @@ Git 연동 빌드는 무료 월 500회인데 이 저장소는 하루 수십 번 
 | 공유 카드 | 사실 화면 '카드로 공유' | 사실·이유·번지는 곳을 1080×1350 그림으로. 휴대폰은 공유 창, 컴퓨터는 내려받기 |
 
 - 표시 형식과 검사: `digest.py` 의 `clean_impact` (`tone`·`impact`·`why`). 붙이는 기준은 `tools/digest_prompt.md` 6번.
+- 신뢰 등급·사건 상태: `tools/trust.py`. 모든 사실에 `tier`(1 공식: DART·SEC·정부 원문 링크나 DART 장부 확인 · 2 시세·통계 · 3 보도)와 `state`(denied 부인·해명 · forecast 전망 · official · reported · single)를 붙인다. 공급망 계산 화면(숨은 수혜·조용한 종목·해외→한국·번지는 곳·만약에)에는 화면이 '추정'(4)을 붙인다. 부인·해명 상태는 공급망으로 번지지 않는다(`spread_rules.json` 의 `hold_states`).
+- 발행 전 검사 3단계(`tools/trust.py`): 숫자는 같은데 단위(조·억·만)·통화(원·달러…)가 근거와 다르면, 대표·CEO 사임·선임 같은 경영진 변경인데 공식 원문도 없고 언론도 한 곳뿐이면 싣되 '근거 약함'(`weak: "leader"`)으로 표시하고 공급망으로 번지지 않는다. 저장 직전에는 모든 사실(지난 것 포함)에 등급·상태를 다시 붙이고 id·문장·출처·날짜·등급·상태가 하나라도 빠지면 저장하지 않는다(`digest.py` 의 `gate`). 지난 저장본을 다시 매기려면 `python tools/trust.py`, 검사만 `--check`.
 - 번지는 계산: `spread.js` (요약과 지도가 같이 씀). 지도의 거래 관계에는 매출 비중이 없어서, 공시로 확인된 짝(`data/weights.json`)만 크기를 보여 준다.
 - 공시 계약 장부와 가중치: `tools/weights.py` (매시간 수집 뒤, 주가 수집 뒤). 수주 공시를 `data/contracts.json` 에 3년 쌓고, 상대방 이름을 지도 회사와 맞춰(`config/party_alias.json`: 직접 지정·자회사→모회사·이름 숨긴 선주 묶음·비공개·공공 발주·회사 아님) '판 회사>산 회사' 짝마다 1년 건수·금액·매출 대비 비율을 센다 → `data/weights.json`. 정정 공시는 고친 값만, 지주회사가 다시 낸 자회사 계약은 한 번만. 못 맞춘 이름은 `unmatched` 에 남으니 가끔 보고 별칭을 더한다.
 - 지난 수주 공시 채우기: Actions 의 '지난 수주 공시 채우기'(`backfill.yml`, 손으로 실행) → `tools/contracts_backfill.py` 가 OpenDART 에서 지도 회사의 지난 3년 공급계약 공시를 받아 `data/contracts_old.json` 에 쌓는다. 하루 요청 한도에 걸리면 다음 날 다시 돌리면 이어서 받는다.

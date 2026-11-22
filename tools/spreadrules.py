@@ -77,10 +77,12 @@ def fact_text(f):
 
 
 def fact_hold(R, f):
-    """번질 자격이 없는 까닭: late | expected | title | single | '' (spread.js factHold)"""
+    """번질 자격이 없는 까닭: denied | weak | late | expected | title | single | '' (spread.js factHold)"""
     if not R or f.get("assume"):
         return ""
     g = R.gate
+    if (f.get("state") or "") in (g.get("hold_states") or []):
+        return f["state"]
     for fl in g.get("hold_flags") or []:
         if f.get(fl):
             return fl

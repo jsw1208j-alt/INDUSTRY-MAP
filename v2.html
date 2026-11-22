@@ -251,6 +251,12 @@ a.qm:hover { color: var(--accent); }
 .badge.ok, .badge.gen { color: var(--muted); }
 .badge.one, .badge.cross { color: var(--mx); font-weight: 600; }
 .badge.t1 { color: var(--accent); font-weight: 600; }
+/* 신뢰 등급 (tools/trust.py): 공식 · 시세·통계 · 보도 · 추정 */
+.badge.tier { font-size: 11.5px; font-weight: 700; padding: 0 6px; line-height: 1.7; border-radius: 5px; background: var(--surface-2); color: var(--muted); }
+.badge.tier.t1 { color: var(--accent); background: var(--accent-soft); }
+.badge.tier.t2 { color: var(--ink-2); }
+.badge.tier.t4 { color: var(--mx); background: transparent; box-shadow: inset 0 0 0 1px currentColor; }
+h1 .badge.tier, h2 .badge.tier { vertical-align: 2px; margin-left: 6px; }
 button.badge { border: 0; background: none; padding: 0; cursor: pointer; font-family: inherit; }
 .pill { display: inline-block; text-decoration: none; color: var(--ink-2); font-size: 12.5px; font-weight: 600; white-space: nowrap; }
 a.pill:hover { color: var(--accent); }
@@ -1312,9 +1318,21 @@ details.dx > .rw:first-of-type { border-top: 0; }
   function totalFacts() { return ORDER.reduce(function (n, id) { return n + facts(id).length; }, 0); }
 
   // 검사기(tools/factcheck.py)가 붙인 표시: 공시 확인 · 이미 공개된 일(처음 나온 날) · 제목만 확인 · 기대·관측 단계 · 이어 쓴 사실
+  // 신뢰 등급(tools/trust.py): 1 공식 · 2 시세·통계 · 3 보도. 4 추정은 공급망 계산 화면에 붙는다(T4)
+  function tierOf(f) { return f.dart ? 1 : (f.tier || 3); }
+  var T4 = '<span class="badge tier t4" title="한다리가 공급망 지도로 계산한 추정입니다. 기사나 공시에 나온 사실이 아닙니다">추정</span>';
+  function trustBadges(f) {
+    var t = tierOf(f), h;
+    if (t === 1) h = '<span class="badge tier t1" title="' + (f.dart ? "DART 공시로 같은 회사·같은 금액 계약이 확인됨" : "공시·SEC·정부 원문 링크가 출처에 있음") + '">공식' + (f.promoted === "dart" ? "(나중에 확인)" : "") + "</span>";
+    else if (t === 2) h = '<span class="badge tier t2" title="지수·유가·환율·수출입·거래가격처럼 숫자로 다시 맞춰 볼 수 있는 시세·통계입니다(언론이 전한 값)">시세·통계</span>';
+    else h = '<span class="badge tier t3" title="언론 보도입니다. 공식 원문으로 확인되기 전입니다">보도</span>';
+    if (f.state === "denied") h += '<span class="badge one" title="보도 뒤 당사자가 부인·일축·해명했습니다 — 공급망으로 번지지 않습니다">부인·해명</span>';
+    else if (f.state === "forecast" && f.basis !== "expected") h += '<span class="badge gen" title="전망·관측입니다. 일어난 일이 아닙니다">전망</span>';
+    if (f.weak === "leader") h += '<span class="badge one" title="경영진 변경인데 회사 발표·공시 원문이 없고 언론도 한 곳뿐입니다 — 공급망으로 번지지 않습니다">근거 약함</span>';
+    return h;
+  }
   function factFlags(f) {
     var t = "";
-    if (f.dart) t += '<span class="badge ok" title="DART 공시로 같은 회사·같은 금액 계약이 확인됨">공시 확인' + (f.promoted ? "(나중에)" : "") + "</span>";
     if (f.promoted === "outlets") t += '<span class="badge ok" title="처음엔 한 곳만 보도했지만 나중에 다른 언론도 같은 내용을 보도함 — 이제 공급망으로 번집니다">다른 언론도 확인</span>';
     if (f.late) t += '<span class="badge one" title="이미 공개된 일을 늦게 다룬 기사 — 공급망으로 번지지 않고 오늘의 핵심에 들지 않습니다">처음 나온 날 ' + esc(ymd(f.event_date)) + "</span>";
     else if (f.event_date && f.date && f.event_date !== f.date) t += '<span class="badge gen" title="처음 공개된 날">처음 ' + esc(ymd(f.event_date)) + "</span>";
@@ -1327,7 +1345,7 @@ details.dx > .rw:first-of-type { border-top: 0; }
     opt = opt || {};
     var pre = opt.prefix || "", chainTag = "", m = /\[([^\]]+)\]\s*/.exec(pre);
     if (m) { pre = pre.replace(m[0], ""); chainTag = CH[f.chain] ? '<a class="pill" href="#' + esc(f.chain) + '">' + esc(CH[f.chain].title) + "</a>" : '<span class="pill">' + esc(m[1]) + "</span>"; }
-    var st = (f.status === "confirmed" ? (f.promoted === "outlets" ? "" : '<span class="badge ok" title="출처로 적은 언론 수">확인 ' + (f.outlets || 2) + "곳</span>") : '<span class="badge one" title="한 곳만 보도 — 옆 회사로 번지지 않습니다">단독 보도</span>') + factFlags(f);
+    var st = trustBadges(f) + (f.status === "confirmed" ? (f.promoted === "outlets" ? "" : '<span class="badge ok" title="출처로 적은 언론 수">확인 ' + (f.outlets || 2) + "곳</span>") : tierOf(f) === 1 ? "" : '<span class="badge one" title="한 곳만 보도 — 옆 회사로 번지지 않습니다">단독 보도</span>') + factFlags(f);
     var win = f.date ? ymd(f.date) : "";
     if (!win && f.window_from && f.window_to) {
       var span = new Date(f.window_to) - new Date(f.window_from);
@@ -1659,7 +1677,7 @@ details.dx > .rw:first-of-type { border-top: 0; }
   function renderHidden() {
     var all = hiddenAgg(HIDDEN_DAYS);
     var kr = all.filter(function (a) { return isKRId(a.id); }), gl = all.filter(function (a) { return !isKRId(a.id); });
-    var h = crumbs("숨은 수혜주·피해주") + '<header class="ch-head"><h1>숨은 수혜주·피해주</h1><p class="sub">기사에 이름은 없지만 공급망으로 바로 이어진 회사. 최근 ' + HIDDEN_DAYS + "일 사실 기준.</p></header>";
+    var h = crumbs("숨은 수혜주·피해주") + '<header class="ch-head"><h1>숨은 수혜주·피해주' + T4 + '</h1><p class="sub">기사에 이름은 없지만 공급망으로 바로 이어진 회사. 최근 ' + HIDDEN_DAYS + "일 사실 기준.</p></header>";
     h += '<p class="rn">' + HIDDEN_NOTE + "</p>";
     function block(title, list) {
       var up = rankDir(list, "up"), dn = rankDir(list, "down");
@@ -1728,7 +1746,7 @@ details.dx > .rw:first-of-type { border-top: 0; }
     kind = kind === "down" ? "down" : "up";
     var all = quietAgg().filter(function (a) { return a.dir === kind; });
     var q = all.filter(function (a) { return a.quiet; }), ag = all.filter(function (a) { return a.against && !a.named; }), mv = all.filter(function (a) { return a.moved && !a.against && !a.named; }), loud = all.filter(function (a) { return !a.quiet && !a.moved && !a.against && (a.named || a.hot); });
-    var h = '<header class="ch-head"><h1>아직 조용한 연결 종목 <span class="tn trial">시험 중</span></h1><p class="sub">공급망으로 ' + (kind === "up" ? "호재" : "악재") + "가 이어졌는데 기사에도 안 나오고 주가도 아직 어느 쪽으로도 크게 움직이지 않은 곳. 최근 " + QUIET_DAYS + "일.</p></header>";
+    var h = '<header class="ch-head"><h1>아직 조용한 연결 종목 <span class="tn trial">시험 중</span>' + T4 + '</h1><p class="sub">공급망으로 ' + (kind === "up" ? "호재" : "악재") + "가 이어졌는데 기사에도 안 나오고 주가도 아직 어느 쪽으로도 크게 움직이지 않은 곳. 최근 " + QUIET_DAYS + "일.</p></header>";
     h += quietScore();
     h += segLinks("quiet", kind === "up" ? "" : "down", QUIET_K);
     h += q.length ? '<section class="sec"><h2>조용한 곳 · ' + q.length + '곳</h2><div class="box">' + q.slice(0, 30).map(function (a, i) { return quietRow(a, i, 2); }).join("") + "</div></section>"
@@ -1797,7 +1815,7 @@ details.dx > .rw:first-of-type { border-top: 0; }
   }
   function renderUS() {
     var l = usItems(US_DAYS);
-    return crumbs("해외 → 한국") + '<header class="ch-head"><h1>해외 소식 → 한국 종목</h1><p class="sub">해외 회사만 나온 최근 ' + US_DAYS + "일 사실과, 그 회사에 공급망으로 이어진 한국 종목입니다. ▲▼가 붙은 종목은 방향 표시가 번진 곳(점선은 거래 크기를 확인하지 못한 추정)이고, ‘거래로만 이어짐’은 거래 관계는 있지만 이 소식이 좋은지 나쁜지 판단하지 않은 곳입니다. 방향이 번진 사실을 먼저 보입니다.</p></header>" +
+    return crumbs("해외 → 한국") + '<header class="ch-head"><h1>해외 소식 → 한국 종목' + T4 + '</h1><p class="sub">해외 회사만 나온 최근 ' + US_DAYS + "일 사실과, 그 회사에 공급망으로 이어진 한국 종목입니다. ▲▼가 붙은 종목은 방향 표시가 번진 곳(점선은 거래 크기를 확인하지 못한 추정)이고, ‘거래로만 이어짐’은 거래 관계는 있지만 이 소식이 좋은지 나쁜지 판단하지 않은 곳입니다. 방향이 번진 사실을 먼저 보입니다.</p></header>" +
       (l.length && !l.some(function (it) { return it.kr.length; }) ? '<p class="sec-sub">최근 ' + US_DAYS + "일 해외 소식 가운데 한국 종목까지 방향이 번진 것은 없습니다. 아래는 거래 관계만 이어진 소식입니다.</p>" : "") +
       (l.length ? '<div class="box">' + l.map(function (it) { return usRow(it, 10); }).join("") + "</div>" : '<div class="empty"><b>최근 ' + US_DAYS + "일 안에 한국 종목과 이어진 해외 사실이 없습니다.</b></div>");
   }
@@ -1906,7 +1924,7 @@ details.dx > .rw:first-of-type { border-top: 0; }
     var mine = {}; watch().forEach(function (w) { mine[w] = 1; });
     function groups(list) { return spreadGroups(list, mine); }
     if (lv1.length) {
-      h += '<section class="sec"><h2>1단계 · 바로 옆으로 번지는 곳</h2><p class="sec-sub">기사에 이름은 없지만 공급망 지도에서 바로 이어진 회사입니다. 작은 글씨는 주고받는 품목입니다. 품목이 이 사실과 맞지 않는 거래는 뺐습니다. ‘확인’은 거래 크기가 공시·보고서로 확인된 곳, ‘추정’은 크기를 몰라 방향을 짐작한 곳, ‘연결만’은 사실이 아직 한 곳만 보도·기대 단계라 방향을 붙이지 않은 곳입니다.</p><div class="box"><div class="rp" style="padding:4px 14px 12px;border:0">' + groups(lv1) + "</div></div></section>";
+      h += '<section class="sec"><h2>1단계 · 바로 옆으로 번지는 곳' + T4 + '</h2><p class="sec-sub">기사에 이름은 없지만 공급망 지도에서 바로 이어진 회사입니다. 작은 글씨는 주고받는 품목입니다. 품목이 이 사실과 맞지 않는 거래는 뺐습니다. ‘확인’은 거래 크기가 공시·보고서로 확인된 곳, ‘추정’은 크기를 몰라 방향을 짐작한 곳, ‘연결만’은 사실이 아직 한 곳만 보도·기대 단계라 방향을 붙이지 않은 곳입니다.</p><div class="box"><div class="rp" style="padding:4px 14px 12px;border:0">' + groups(lv1) + "</div></div></section>";
       if (lv2.length) h += '<section class="sec"><details class="box"><summary class="bh">2단계 · 한 다리 더 (약한 연결)<span>' + lv2.length + '곳 ▾</span></summary><div class="rp" style="padding:4px 14px 12px;border:0;border-top:1px solid var(--line)">' + groups(lv2) + "</div></details></section>";
     } else {
       var body = "";
@@ -3415,6 +3433,7 @@ details.dx > .rw:first-of-type { border-top: 0; }
     return '<header class="ch-head"><h1>이 화면에 대해</h1></header><div class="about">' +
       "<p>개인판 2입니다. 2시간마다 모은 기사를 Claude가 하루 두 번(아침·저녁) 읽고, 기사에서 확인되는 사실만 골라 다시 쓴 요약이 중심입니다. ‘9월 이후 주요 사실’은 9월부터 나온 기사·실적 발표·정부 통계를 같은 규칙(근거 대조, 숫자 확인)으로 정리한 것입니다.</p>" +
       "<p>숫자는 원문과 대조를 통과한 것만 싣고, 한 곳만 쓴 내용은 ‘단독 보도’로 표시합니다. 공시(DART)와 정부 보도자료는 보조 자료로 붙입니다.</p>" +
+      "<p>모든 사실에는 무엇에 기댄 정보인지 등급이 붙습니다. <b>공식</b>은 DART·SEC·정부 원문 링크가 있거나 DART 공급계약 장부로 같은 계약이 확인된 것, <b>시세·통계</b>는 지수·유가·환율·수출입처럼 숫자로 다시 맞춰 볼 수 있는 값, <b>보도</b>는 그 밖의 언론 보도입니다. 기사가 ‘공시했다’고 써도 원문이 붙기 전에는 보도입니다. 공급망 지도로 계산한 수혜·피해와 ‘만약에’는 <b>추정</b>으로 표시합니다. 보도 뒤 당사자가 부인한 일은 ‘부인·해명’으로 남기고 옆 회사로 번지지 않게 합니다.</p>" +
       "<p>‘호재·악재’는 그 사실이 회사의 사업에 좋은 쪽인지 나쁜 쪽인지를 Claude가 표시한 것이고, 주가 전망이 아닙니다. 색은 한국 증권 화면처럼 빨강이 호재·상승, 파랑이 악재·하락입니다.</p>" +
       "<p>‘수혜 가능·피해 가능’은 그 표시를 공급망 지도의 거래 관계와 경쟁 묶음에 얹어 계산한 것입니다. 방향은 여러 언론·공시로 확인된 사실이 품목이 맞는 거래를 지날 때만 붙습니다. 거래 크기가 확인된 연결은 ‘확인’, 모르는 연결은 ‘추정’으로 표시하고, 알림과 ‘아직 조용한 종목’에는 ‘확인’만 씁니다. 경쟁사는 사고·파업·제재·입찰처럼 한쪽이 잃으면 다른 쪽이 얻는 일일 때만 반대로 셉니다. ‘공시 연매출의 X%’가 붙은 관계는 진행 중이거나 최근 1년 안에 맺은 DART 공급계약을 1년치로 환산한 것이고, ‘보고서 매출의 X%’·‘보고서 매입의 X%’가 붙은 관계는 사업·반기·분기보고서의 주요 매출처·매입처로 거래 규모가 확인된 것입니다.</p>" +
       "<p>이슈의 단계는 사실이 붙는 모양으로 정합니다. <b>발생</b>은 처음 나온 뒤 아직 번지지 않은 때, <b>확산</b>은 뒤 사실에 새 회사가 나오거나 공급망으로 옆 회사에 번진 때, <b>확인</b>은 실적·수주 사실이나 수주·투자 공시로 숫자가 나온 때, <b>마무리</b>는 이슈가 닫혔거나 " + ISSUE_QUIET + "일 동안 새 사실이 없을 때입니다. 주가 전망이 아닙니다.</p>" +
@@ -3494,7 +3513,7 @@ details.dx > .rw:first-of-type { border-top: 0; }
     ((card && card.whatif) || []).forEach(function (w) { own.push({ k: "x-" + w.k, t: w.t, d: w.d, sup: w.sup, cust: w.cust, peer: w.peer, why: w.why }); });
     ((card && card.futures && card.futures.items) || []).forEach(function (it) { var im = it.impact || {}; own.push({ k: "f-" + it.id, t: "미래 " + String(it.id).toUpperCase() + " · " + it.name, d: it.dir, sup: im.sup, cust: im.cust, peer: im.peer, why: it.story }); });
     var allSc = own.concat(WHATIF), sc = allSc.filter(function (w) { return w.k === p[1]; })[0] || allSc[0];
-    var h = crumbs("만약에") + '<header class="ch-head"><h1>만약에</h1><p class="sub">회사 하나에 일이 생겼다고 치면, 공급망 지도의 거래 관계로 어느 회사에 어느 쪽으로 번지는지 미리 봅니다. 실제 기사의 ‘번지는 곳’과 같은 계산입니다.</p></header>';
+    var h = crumbs("만약에") + '<header class="ch-head"><h1>만약에' + T4 + '</h1><p class="sub">회사 하나에 일이 생겼다고 치면, 공급망 지도의 거래 관계로 어느 회사에 어느 쪽으로 번지는지 미리 봅니다. 실제 기사의 ‘번지는 곳’과 같은 계산입니다.</p></header>';
     h += pickBox("wi", co ? [co] : [], 1, function () { return "whatif"; }, "회사 이름 · 종목 코드 (예: SK하이닉스)");
     if (!co) return h + '<div class="empty"><b>회사를 하나 골라 주세요.</b><span>기업 화면의 ‘만약에’를 눌러도 됩니다.</span></div>';
     function segOf(list) { return '<nav class="seg" aria-label="상황 고르기" style="margin-top:8px">' + list.map(function (w) { return '<a href="#whatif=' + esc(co) + "|" + esc(w.k) + '"' + (w === sc ? ' aria-current="true"' : "") + ">" + esc(w.t) + "</a>"; }).join("") + "</nav>"; }

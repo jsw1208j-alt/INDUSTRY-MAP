@@ -56,6 +56,30 @@ class Check(unittest.TestCase):
                                   {"name": "한국경제", "url": "https://example.com/b", "evidence": "영업익 10조"}]))
         self.assertEqual(ok[0]["status"], "confirmed")
 
+    def test_tier_and_state_attached(self):
+        ok, _ = run(fact())
+        self.assertEqual((ok[0]["tier"], ok[0]["state"]), (3, "single"))
+
+    def test_wrong_unit_rejected(self):
+        # 숫자 10 은 근거에 있지만 근거는 '10조', 문장은 '10억' → 단위 오류 (tools/trust.py)
+        ok, err = run(fact(text="SK하이닉스의 3분기 영업이익이 10억원을 넘었다."))
+        self.assertEqual(ok, [])
+        self.assertTrue(any("단위" in e for e in err))
+
+    def test_single_outlet_ceo_change_published_as_weak(self):
+        ok, err = run(fact(text="SK하이닉스 대표가 10일 사임했다.", sources=[
+            {"name": "연합뉴스", "url": "https://example.com/a", "evidence": "대표 10일 사임"}]))
+        self.assertEqual(err, [])
+        self.assertEqual(ok[0]["weak"], "leader")
+
+    def test_gate_blocks_missing_fields(self):
+        ok, _ = run(fact())
+        new = D.publish(ok, {"from": "2026-11-08T20:00:00Z", "to": "2026-11-08T23:44:30Z"},
+                        now=dt.datetime(2026, 11, 9, tzinfo=dt.timezone.utc))
+        self.assertTrue(D.gate(new))
+        new["chains"]["hbm"][0]["sources"] = []
+        self.assertFalse(D.gate(new))
+
     def test_made_up_number_rejected(self):
         ok, err = run(fact(text="SK하이닉스의 3분기 영업이익이 12조원을 넘었다."))
         self.assertEqual(ok, [])

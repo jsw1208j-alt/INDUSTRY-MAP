@@ -34,7 +34,9 @@
      }
     ],
     "date": "2026-11-21",
-    "kind": "market"
+    "kind": "market",
+    "tier": 2,
+    "state": "reported"
    },
    {
     "id": "622dc0ebe6fb",
@@ -55,7 +57,9 @@
      }
     ],
     "date": "2026-11-13",
-    "kind": "invest"
+    "kind": "invest",
+    "tier": 3,
+    "state": "forecast"
    },
    {
     "id": "dbe2c4c3402b",
@@ -92,7 +96,9 @@
      }
     ],
     "why": "창업자가 갑자기 물러나 엔비디아에 경영 공백 부담이 생김",
-    "kind": "people"
+    "kind": "people",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "c222bd4a1726",
@@ -117,7 +123,9 @@
      }
     ],
     "date": "2026-11-13",
-    "kind": "people"
+    "kind": "people",
+    "tier": 1,
+    "state": "official"
    },
    {
     "id": "eae20360e18d",
@@ -143,7 +151,9 @@
      }
     ],
     "date": "2026-11-13",
-    "kind": "policy"
+    "kind": "policy",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "3ee2df865efd",
@@ -180,7 +190,9 @@
      }
     ],
     "date": "2026-11-12",
-    "kind": "people"
+    "kind": "people",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "6763a3e7983e",
@@ -210,7 +222,9 @@
      }
     ],
     "date": "2026-11-12",
-    "kind": "people"
+    "kind": "people",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "dba02eb5d7e7",
@@ -235,7 +249,9 @@
      }
     ],
     "date": "2026-11-12",
-    "kind": "product"
+    "kind": "product",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "30af4fb0be6f",
@@ -264,7 +280,9 @@
      }
     ],
     "why": "AI 반도체 테스트 소켓 생산 능력이 늘어난다",
-    "kind": "invest"
+    "kind": "invest",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "360f684c8d12",
@@ -301,7 +319,9 @@
      }
     ],
     "why": "수출 통제의 허점이 드러나 엔비디아 칩의 중국 판매 심사가 까다로워질 수 있다",
-    "kind": "legal"
+    "kind": "legal",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "d9d0bb102d39",
@@ -326,7 +346,9 @@
      }
     ],
     "why": "칩 반출 조사가 넓어지면 엔비디아의 수출 규제 부담이 커진다",
-    "kind": "policy"
+    "kind": "policy",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "7a43829c073f",
@@ -364,7 +386,9 @@
      }
     ],
     "why": "회사가 부인해도 후계 논의가 공개적으로 나올 만큼 리더십 불확실성이 이어진다",
-    "kind": "people"
+    "kind": "people",
+    "tier": 3,
+    "state": "denied"
    },
    {
     "id": "5f58d6a84b82",
@@ -390,7 +414,9 @@
      }
     ],
     "why": "일본 공장을 첨단 공정으로 올리면 장비·소재 발주가 늘어난다",
-    "kind": "invest"
+    "kind": "invest",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "f2daee97fbd7",
@@ -416,7 +442,9 @@
      }
     ],
     "why": "큰 투자가 이어져 장비·소재와 메모리 주문이 늘어난다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "06809652aecc",
@@ -453,7 +481,9 @@
      }
     ],
     "why": "집단소송으로 배상과 평판 부담이 생겼다",
-    "kind": "legal"
+    "kind": "legal",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "f64c9ccb5cc1",
@@ -486,7 +516,9 @@
      }
     ],
     "why": "CEO 의혹 조사가 공식화돼 지배구조 불확실성이 커졌다",
-    "kind": "people"
+    "kind": "people",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "f792c5c8f1d6",
@@ -504,7 +536,9 @@
      }
     ],
     "date": "2026-11-09",
-    "kind": "deal"
+    "kind": "deal",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "13f23775d0af",
@@ -531,7 +565,9 @@
     ],
     "date": "2026-11-06",
     "tone": "mixed",
-    "why": "사실이라면 메모리 업체의 경쟁 구도가 바뀌지만 TSMC는 부인했다"
+    "why": "사실이라면 메모리 업체의 경쟁 구도가 바뀌지만 TSMC는 부인했다",
+    "tier": 3,
+    "state": "denied"
    },
    {
     "id": "e7117a4ce6a0",
@@ -560,7 +596,9 @@
      }
     ],
     "why": "의회의 조사 압박이 커져 경영 불확실성이 생겼다",
-    "kind": "legal"
+    "kind": "legal",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "627eece1322b",
@@ -594,7 +632,9 @@
      }
     ],
     "why": "데이터센터 매출이 급증해 파운드리·메모리 주문이 는다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "forecast"
    },
    {
     "id": "88f6a21814c6",
@@ -624,7 +664,9 @@
      }
     ],
     "why": "첨단 공정과 AI 칩 비중이 커져 장비·소재 수요가 는다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "cea81f8b58ad",
@@ -654,7 +696,9 @@
      }
     ],
     "why": "AI 칩 수요로 최대 실적이 이어져 증설과 발주가 는다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "reported"
    }
   ],
   "hbm": [
@@ -682,7 +726,9 @@
      }
     ],
     "date": "2026-11-21",
-    "kind": "deal"
+    "kind": "deal",
+    "tier": 3,
+    "state": "denied"
    },
    {
     "id": "61821a5bf4a1",
@@ -707,7 +753,9 @@
      }
     ],
     "date": "2026-11-20",
-    "kind": "people"
+    "kind": "people",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "8ef2b45fe661",
@@ -728,7 +776,9 @@
      }
     ],
     "date": "2026-11-13",
-    "kind": "order"
+    "kind": "order",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "261b172f5058",
@@ -749,7 +799,9 @@
     "date": "2026-11-13",
     "tone": "up",
     "why": "반도체 수출 가격과 물량이 함께 늘어남",
-    "kind": "market"
+    "kind": "market",
+    "tier": 2,
+    "state": "reported"
    },
    {
     "id": "57de6d214dab",
@@ -809,7 +861,9 @@
      }
     ],
     "why": "생산시설 투자가 늘어 장비·소재 공급사 주문이 늘 일이다",
-    "kind": "invest"
+    "kind": "invest",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "d96c1c2cf16f",
@@ -855,7 +909,9 @@
      }
     ],
     "why": "패키징 장비 투자 40조원이 이어져 장비 공급사 주문이 늘어난다",
-    "kind": "invest"
+    "kind": "invest",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "9058b13d7f4c",
@@ -889,7 +945,9 @@
      }
     ],
     "why": "용인 새 공장의 가동 준비가 진행돼 장비·소재 발주가 이어진다",
-    "kind": "invest"
+    "kind": "invest",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "2da8ec78ea30",
@@ -914,7 +972,9 @@
      }
     ],
     "why": "일본이 쥐고 있던 HBM 접합 소재를 국산으로 넓히는 움직임이다",
-    "kind": "product"
+    "kind": "product",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "f7d4a88d11f7",
@@ -937,7 +997,9 @@
     "date": "2026-11-10",
     "tone": "up",
     "why": "HBM 검사장비 공급 계약으로 장비 업체 매출이 는다",
-    "kind": "people"
+    "kind": "people",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "fa8ac928c02c",
@@ -966,7 +1028,9 @@
      }
     ],
     "why": "증권사가 내년 이익이 크게 늘 것으로 전망했다",
-    "kind": "view"
+    "kind": "view",
+    "tier": 3,
+    "state": "forecast"
    },
    {
     "id": "3cd79c9b90c0",
@@ -988,7 +1052,9 @@
      }
     ],
     "date": "2026-11-09",
-    "kind": "product"
+    "kind": "product",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "f03e50d9be3b",
@@ -1005,7 +1071,9 @@
     "date": "2026-11-09",
     "tone": "up",
     "why": "일반 D램 물량이 모자라면 값이 오르기 쉽다",
-    "kind": "invest"
+    "kind": "invest",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "ee43bd6b1dcf",
@@ -1039,7 +1107,9 @@
      }
     ],
     "why": "데이터센터 규제 우려가 메모리 수요 전망에 부담이 됐다",
-    "kind": "market"
+    "kind": "market",
+    "tier": 2,
+    "state": "reported"
    },
    {
     "id": "77e6f0ba6f74",
@@ -1069,7 +1139,9 @@
      }
     ],
     "why": "메모리 수출이 급증해 업황 호조가 숫자로 확인됐다",
-    "kind": "market"
+    "kind": "market",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "9da98367d088",
@@ -1099,7 +1171,9 @@
      }
     ],
     "why": "반도체에서 큰 이익을 내 투자 여력이 커지고 장비·소재 발주가 는다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "ec9b007ca8e7",
@@ -1124,7 +1198,9 @@
      }
     ],
     "why": "특별배당을 더해 주주환원이 커졌다",
-    "kind": "return"
+    "kind": "return",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "ea24e6c1d419",
@@ -1158,7 +1234,9 @@
      }
     ],
     "why": "분기 최대 실적으로 투자 여력이 커져 장비·소재 발주가 는다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "ac4aaa9a6366",
@@ -1185,7 +1263,9 @@
      }
     ],
     "why": "물량을 미리 팔았고 HBM 값을 올린다. 같은 제품을 파는 경쟁사에도 유리하다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "5774801ecb87",
@@ -1215,7 +1295,9 @@
      }
     ],
     "why": "매출이 급증했고 다음 분기 전망도 높아 장비 발주가 이어진다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "forecast"
    },
    {
     "id": "9d0026f47373",
@@ -1247,7 +1329,9 @@
      }
     ],
     "why": "PC용 D램 공급이 줄면 값이 오르기 쉽다. 사는 쪽은 원가가 오른다",
-    "kind": "view"
+    "kind": "view",
+    "tier": 3,
+    "state": "forecast"
    },
    {
     "id": "6b6e76629122",
@@ -1289,7 +1373,9 @@
      }
     ],
     "why": "D램 값 상승 전망이 커져 메모리 업체에 유리하고, 사는 쪽은 원가가 오른다",
-    "kind": "market"
+    "kind": "market",
+    "tier": 3,
+    "state": "forecast"
    },
    {
     "id": "e9b69cf5f7a4",
@@ -1327,7 +1413,9 @@
      }
     ],
     "why": "수요 증가가 공급 증가를 웃돌아 메모리 값에 유리하다는 전망이다",
-    "kind": "view"
+    "kind": "view",
+    "tier": 3,
+    "state": "forecast"
    }
   ],
   "battery": [
@@ -1354,7 +1442,9 @@
      }
     ],
     "date": "2026-11-13",
-    "kind": "product"
+    "kind": "product",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "7f5ad9679335",
@@ -1373,7 +1463,9 @@
      }
     ],
     "date": "2026-11-13",
-    "kind": "product"
+    "kind": "product",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "0b47c7b7a78a",
@@ -1396,7 +1488,9 @@
      }
     ],
     "date": "2026-11-12",
-    "kind": "partner"
+    "kind": "partner",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "9a92b06e5041",
@@ -1427,7 +1521,9 @@
      }
     ],
     "why": "유럽 완성차 업체에 셀을 대는 계약으로 판매처가 넓어진다",
-    "kind": "order"
+    "kind": "order",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "bc2e6bc785e6",
@@ -1446,7 +1542,9 @@
      }
     ],
     "date": "2026-11-10",
-    "kind": "fund"
+    "kind": "fund",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "96ae13d294b1",
@@ -1476,7 +1574,9 @@
      }
     ],
     "date": "2026-11-10",
-    "kind": "product"
+    "kind": "product",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "9cbfe95c6c2d",
@@ -1501,7 +1601,9 @@
      }
     ],
     "why": "출하가 늘어 내년 이익이 나아질 것이라는 전망이 나왔다",
-    "kind": "view"
+    "kind": "view",
+    "tier": 3,
+    "state": "forecast"
    },
    {
     "id": "3b00843958c0",
@@ -1516,7 +1618,9 @@
      }
     ],
     "date": "2026-11-09",
-    "kind": "invest"
+    "kind": "invest",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "9ebaf748ffe4",
@@ -1549,7 +1653,9 @@
      }
     ],
     "why": "양극재 출하 부진이 이어져 증권사 눈높이가 낮아졌다",
-    "kind": "view"
+    "kind": "view",
+    "tier": 3,
+    "state": "forecast"
    },
    {
     "id": "422a051a94b9",
@@ -1572,7 +1678,9 @@
      }
     ],
     "date": "2026-11-09",
-    "kind": "product"
+    "kind": "product",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "e05dbad90068",
@@ -1587,7 +1695,9 @@
      }
     ],
     "date": "2026-11-09",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "cb0ea6b63d1a",
@@ -1607,7 +1717,9 @@
     ],
     "date": "2026-11-09",
     "tone": "up",
-    "why": "배터리에 들어간 음극재 물량이 늘었다"
+    "why": "배터리에 들어간 음극재 물량이 늘었다",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "4b5b15128c61",
@@ -1637,7 +1749,9 @@
      }
     ],
     "why": "값 깎기 경쟁을 피했다. 경쟁사에는 수주 기회가 넓어진다",
-    "kind": "order"
+    "kind": "order",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "1ab8447d9f92",
@@ -1663,7 +1777,9 @@
      }
     ],
     "why": "ESS 물량이 미리 정해졌고 생산능력을 늘려 소재 발주가 는다",
-    "kind": "invest"
+    "kind": "invest",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "85f19544e31b",
@@ -1698,7 +1814,9 @@
      }
     ],
     "why": "삼성SDI는 흑자로 돌아섰고 SK온은 적자로 돌아섰다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "61241668cc04",
@@ -1723,7 +1841,9 @@
      }
     ],
     "why": "ESS 출하가 늘어 이익이 증가했다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "8d070d438133",
@@ -1754,7 +1874,9 @@
      }
     ],
     "why": "AI 데이터센터용 배터리 저장장치 판로가 열려 소재 발주도 는다",
-    "kind": "partner"
+    "kind": "partner",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "5c03c90584e2",
@@ -1788,7 +1910,9 @@
      }
     ],
     "why": "ESS 입찰 물량이 직전의 두 배가 넘어 수주 기회가 커졌다",
-    "kind": "order"
+    "kind": "order",
+    "tier": 3,
+    "state": "reported"
    }
   ],
   "money": [
@@ -1824,7 +1948,9 @@
      }
     ],
     "why": "AI 클라우드 매출이 크게 늘어 GPU 등 장비 수요가 이어짐",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "26424bddd583",
@@ -1858,7 +1984,9 @@
      }
     ],
     "why": "빌린 돈으로 데이터센터 투자 여력이 커진다",
-    "kind": "fund"
+    "kind": "fund",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "631b46761507",
@@ -1897,7 +2025,9 @@
      }
     ],
     "why": "칩을 만드는 TSMC가 주주로 들어와 두 회사의 자금과 칩 조달 기반이 넓어진다",
-    "kind": "invest"
+    "kind": "invest",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "4be2e63c8f8b",
@@ -1923,7 +2053,9 @@
      }
     ],
     "why": "공모가가 오르면 상장으로 조달하는 돈이 늘어 컴퓨팅 투자 여력이 커진다",
-    "kind": "fund"
+    "kind": "fund",
+    "tier": 3,
+    "state": "forecast"
    },
    {
     "id": "fba19b2061f9",
@@ -1941,7 +2073,9 @@
      }
     ],
     "date": "2026-11-11",
-    "kind": "partner"
+    "kind": "partner",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "b78963e18487",
@@ -1975,7 +2109,9 @@
      }
     ],
     "why": "상장으로 큰 자금을 조달하면 컴퓨팅 투자 여력이 커진다",
-    "kind": "fund"
+    "kind": "fund",
+    "tier": 3,
+    "state": "forecast"
    },
    {
     "id": "c389ee3f0304",
@@ -2018,7 +2154,9 @@
      }
     ],
     "why": "새 모델로 경쟁력은 높였지만 이용료를 내려 단가는 낮아진다. 쓰는 기업은 비용이 준다",
-    "kind": "product"
+    "kind": "product",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "667edfa8ab00",
@@ -2056,7 +2194,9 @@
      }
     ],
     "why": "보안 제품에 실려 기업 고객 판로가 넓어진다",
-    "kind": "product"
+    "kind": "product",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "0d85921c7fc8",
@@ -2081,7 +2221,9 @@
      }
     ],
     "date": "2026-11-09",
-    "kind": "partner"
+    "kind": "partner",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "ca407113f9bb",
@@ -2115,7 +2257,9 @@
      }
     ],
     "why": "데이터센터 전력을 직접 확보해 증설 병목을 줄인다",
-    "kind": "invest"
+    "kind": "invest",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "533b7c1e6d5e",
@@ -2148,7 +2292,9 @@
      }
     ],
     "why": "상장 일정은 빨라졌지만 몸값이 낮아질 수 있다는 관측이 붙었다",
-    "kind": "fund"
+    "kind": "fund",
+    "tier": 3,
+    "state": "forecast"
    },
    {
     "id": "e9c11f1a8407",
@@ -2178,7 +2324,9 @@
      }
     ],
     "why": "모은 돈이 목표에 못 미쳐 칩·클라우드 투자 여력이 줄 수 있다",
-    "kind": "invest"
+    "kind": "invest",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "3dddcb14b05f",
@@ -2221,7 +2369,9 @@
      }
     ],
     "why": "클라우드 3사는 장기 매출을 확보했고, 앤트로픽은 고정 지출 부담을 진다",
-    "kind": "order"
+    "kind": "order",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "fe323f42c414",
@@ -2247,7 +2397,9 @@
      }
     ],
     "why": "매출이 빠르게 늘고 영업흑자를 내 컴퓨팅 수요가 이어진다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "c278274674cb",
@@ -2276,7 +2428,9 @@
      }
     ],
     "why": "상장 절차는 진전됐지만 시장이 보는 몸값은 낮아졌다",
-    "kind": "view"
+    "kind": "view",
+    "tier": 3,
+    "state": "forecast"
    },
    {
     "id": "ee7d46f19fa5",
@@ -2310,7 +2464,9 @@
      }
     ],
     "why": "투자자 수요가 기대에 못 미쳐 몸값을 낮췄다. 투자 여력이 줄 수 있다",
-    "kind": "market"
+    "kind": "market",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "f6619c8b023e",
@@ -2340,7 +2496,9 @@
      }
     ],
     "why": "큰 자금을 모으면 칩·클라우드에 쓸 돈이 늘어난다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "d4a142b761b1",
@@ -2369,7 +2527,9 @@
      }
     ],
     "why": "상장이 늦어지면 바깥 자금 조달 일정도 밀린다",
-    "kind": "people"
+    "kind": "people",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "53c88dd3a199",
@@ -2395,7 +2555,9 @@
      }
     ],
     "why": "더 높은 몸값으로 자금을 모으면 칩·클라우드 투자 여력이 커진다",
-    "kind": "fund"
+    "kind": "fund",
+    "tier": 3,
+    "state": "single"
    }
   ],
   "semi": [
@@ -2419,7 +2581,9 @@
      }
     ],
     "date": "2026-11-17",
-    "kind": "market"
+    "kind": "market",
+    "tier": 2,
+    "state": "reported"
    },
    {
     "id": "6d2bd6bd4397",
@@ -2445,7 +2609,9 @@
      }
     ],
     "date": "2026-11-16",
-    "kind": "market"
+    "kind": "market",
+    "tier": 2,
+    "state": "reported"
    },
    {
     "id": "70cdf5e6334d",
@@ -2471,7 +2637,9 @@
      }
     ],
     "why": "장비 주문이 늘어 한국 부품 공급사 납품이 는다",
-    "kind": "market"
+    "kind": "market",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "099340279349",
@@ -2488,7 +2656,9 @@
     "date": "2026-11-13",
     "tone": "up",
     "why": "반도체 소재 생산 설비가 국내에서 늘어난다",
-    "kind": "invest"
+    "kind": "invest",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "508df3a17d51",
@@ -2503,7 +2673,9 @@
      }
     ],
     "date": "2026-11-13",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "0bba51a31d3b",
@@ -2524,7 +2696,9 @@
      }
     ],
     "date": "2026-11-12",
-    "kind": "order"
+    "kind": "order",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "931d5b6634db",
@@ -2557,7 +2731,9 @@
      }
     ],
     "why": "범용 석유화학 대신 반도체 소재로 사업 무게를 옮기고 있다",
-    "kind": "invest"
+    "kind": "invest",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "67e5aff60269",
@@ -2574,7 +2750,9 @@
     "date": "2026-11-11",
     "tone": "up",
     "why": "수출이 크게 늘었고 반도체 장비 수입 증가는 설비 투자가 이어진다는 신호다",
-    "kind": "market"
+    "kind": "market",
+    "tier": 2,
+    "state": "single"
    },
    {
     "id": "2c0762e674ba",
@@ -2603,7 +2781,9 @@
      }
     ],
     "why": "반도체 장비 신규 수주가 처음으로 큰 폭으로 늘었다",
-    "kind": "order"
+    "kind": "order",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "8596c644c764",
@@ -2632,7 +2812,9 @@
      }
     ],
     "why": "업황 정점 우려로 증권사 눈높이가 낮아졌고 신규 투자는 2027년으로 봤다",
-    "kind": "view"
+    "kind": "view",
+    "tier": 3,
+    "state": "forecast"
    },
    {
     "id": "1f18b7f9a7d1",
@@ -2650,7 +2832,9 @@
      }
     ],
     "date": "2026-11-09",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "97b83091ea79",
@@ -2667,7 +2851,9 @@
     "date": "2026-11-09",
     "tone": "down",
     "why": "중국 장비 국산화가 진전되면 해외 장비사의 중국 매출에 부담이 된다",
-    "kind": "product"
+    "kind": "product",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "56b3af0d8927",
@@ -2706,7 +2892,9 @@
      }
     ],
     "why": "장비가 모자라 ASML에는 유리하지만 메모리 업체 증설은 늦어질 수 있다",
-    "kind": "market"
+    "kind": "market",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "af003cbd2003",
@@ -2735,7 +2923,9 @@
      }
     ],
     "why": "반도체 업황이 좋아져 소재 실적이 늘었다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "daa347bc721b",
@@ -2766,7 +2956,9 @@
      }
     ],
     "why": "증설이 늦어지면 장비 발주가 밀리고, 경쟁사에는 유리하다",
-    "kind": "labor"
+    "kind": "labor",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "eaede03cce46",
@@ -2787,7 +2979,9 @@
     "date": "2026-11-05",
     "tone": "down",
     "why": "미국 선거 뒤 반도체 주가가 급락해 투자 심리가 나빠졌다",
-    "kind": "market"
+    "kind": "market",
+    "tier": 2,
+    "state": "reported"
    },
    {
     "id": "70758043c90f",
@@ -2821,7 +3015,9 @@
      }
     ],
     "why": "반도체가 수출의 절반 가까이를 차지할 만큼 호조다",
-    "kind": "market"
+    "kind": "market",
+    "tier": 3,
+    "state": "forecast"
    },
    {
     "id": "105ca1599044",
@@ -2850,7 +3046,9 @@
      }
     ],
     "why": "영업이익이 늘었고 4분기 최대 매출을 예상했다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "forecast"
    },
    {
     "id": "e1c78225230b",
@@ -2884,7 +3082,9 @@
      }
     ],
     "why": "반도체 수출이 월간 최대를 기록해 업황 호조가 확인됐다",
-    "kind": "market"
+    "kind": "market",
+    "tier": 1,
+    "state": "official"
    }
   ],
   "network": [
@@ -2911,7 +3111,9 @@
      }
     ],
     "date": "2026-11-13",
-    "kind": "partner"
+    "kind": "partner",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "b222551f6958",
@@ -2940,7 +3142,9 @@
      }
     ],
     "why": "기업용 AI 구축 사업을 따냈다",
-    "kind": "order"
+    "kind": "order",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "53f1c43400c9",
@@ -2969,7 +3173,9 @@
      }
     ],
     "date": "2026-11-10",
-    "kind": "invest"
+    "kind": "invest",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "b7930a17fe95",
@@ -2995,7 +3201,9 @@
      }
     ],
     "date": "2026-11-10",
-    "kind": "partner"
+    "kind": "partner",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "5f880aee7801",
@@ -3020,7 +3228,9 @@
      }
     ],
     "date": "2026-11-09",
-    "kind": "partner"
+    "kind": "partner",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "83811f73c54a",
@@ -3039,7 +3249,9 @@
      }
     ],
     "date": "2026-11-08",
-    "kind": "product"
+    "kind": "product",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "3e64153705c4",
@@ -3064,7 +3276,9 @@
      }
     ],
     "why": "매출은 조금 줄었지만 영업이익이 크게 늘었다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "3c72b3ecb572",
@@ -3097,7 +3311,9 @@
      }
     ],
     "why": "해킹 사고 전 수준의 실적을 되찾았다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "reported"
    }
   ],
   "nuclear": [
@@ -3124,7 +3340,9 @@
      }
     ],
     "date": "2026-11-13",
-    "kind": "order"
+    "kind": "order",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "06d2cdcfa525",
@@ -3143,7 +3361,9 @@
      }
     ],
     "date": "2026-11-13",
-    "kind": "legal"
+    "kind": "legal",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "335b9f513030",
@@ -3162,7 +3382,9 @@
      }
     ],
     "date": "2026-11-13",
-    "kind": "partner"
+    "kind": "partner",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "a868070b745b",
@@ -3195,7 +3417,9 @@
      }
     ],
     "date": "2026-11-12",
-    "kind": "order"
+    "kind": "order",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "e1aab8178587",
@@ -3222,7 +3446,9 @@
      }
     ],
     "date": "2026-11-12",
-    "kind": "policy"
+    "kind": "policy",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "3ee6c4da8eb4",
@@ -3240,7 +3466,9 @@
      }
     ],
     "date": "2026-11-12",
-    "kind": "order"
+    "kind": "order",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "06c0e1326fad",
@@ -3277,7 +3505,9 @@
      }
     ],
     "why": "시공 협상은 깨졌지만 기자재 공급 준비는 계속 진행하고 있다",
-    "kind": "partner"
+    "kind": "partner",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "2f50729cdb19",
@@ -3306,7 +3536,9 @@
      }
     ],
     "why": "원전 정비가 길어져 이익이 크게 줄었다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "forecast"
    },
    {
     "id": "b19cd5f7b171",
@@ -3335,7 +3567,9 @@
      }
     ],
     "why": "실적이 기대에 못 미쳐 증권사 눈높이가 낮아졌다",
-    "kind": "view"
+    "kind": "view",
+    "tier": 3,
+    "state": "forecast"
    },
    {
     "id": "ae1976cea0af",
@@ -3361,7 +3595,9 @@
      }
     ],
     "why": "SMR 기자재 제작을 위한 소재 발주가 시작됐다",
-    "kind": "order"
+    "kind": "order",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "a5d4161e9a3d",
@@ -3378,7 +3614,9 @@
     "date": "2026-11-10",
     "tone": "down",
     "why": "저장 공간이 차면 원전 가동에 제약이 생길 수 있다",
-    "kind": "view"
+    "kind": "view",
+    "tier": 3,
+    "state": "forecast"
    },
    {
     "id": "c62da70af11b",
@@ -3392,7 +3630,9 @@
       "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE10VUMzMEJQSFAyVEJQaG16ME8zZ2xJTVJLbWNuZ2hJSWUwdC1QSUxiTU4yQUkzd3VRTmlGN2tOT0h5eHc0X2g0ZXJSbWIyaXp4LWpn0gFTQVVfeXFMTXRVQzMwQlBIUDJUQlBobXowTzNnbElNUkttY25naElJZTB0LVBJTGJNTjJBSTN3dVFOaUY3a05PSHl4dzRfaDRlclJtYjJpengtamc?oc=5"
      }
     ],
-    "date": "2026-11-09"
+    "date": "2026-11-09",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "24cf9182607f",
@@ -3414,7 +3654,9 @@
      }
     ],
     "date": "2026-11-09",
-    "kind": "labor"
+    "kind": "labor",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "8f69f4f81e7f",
@@ -3437,7 +3679,9 @@
      }
     ],
     "date": "2026-11-08",
-    "kind": "accident"
+    "kind": "accident",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "ddb46f99deed",
@@ -3452,7 +3696,9 @@
      }
     ],
     "date": "2026-11-08",
-    "kind": "policy"
+    "kind": "policy",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "2f35ed6eba7f",
@@ -3469,7 +3715,9 @@
      }
     ],
     "date": "2026-11-06",
-    "kind": "order"
+    "kind": "order",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "8d3cbf5e20d2",
@@ -3500,7 +3748,9 @@
      }
     ],
     "why": "공사비 이견이 커 체코 원전 시공 계약이 불확실해졌다",
-    "kind": "order"
+    "kind": "order",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "d0347a5fd874",
@@ -3537,7 +3787,9 @@
      }
     ],
     "why": "시공 협상이 끝나 새 입찰에서 다시 경쟁해야 한다. 다른 건설사에는 기회다",
-    "kind": "order"
+    "kind": "order",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "eeb97747c37d",
@@ -3567,7 +3819,9 @@
      }
     ],
     "why": "수주가 연간 목표를 향해 순조롭고 수주잔고가 늘었다",
-    "kind": "order"
+    "kind": "order",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "491de1104efb",
@@ -3596,7 +3850,9 @@
      }
     ],
     "why": "원전·가스터빈 비중이 커지며 이익이 크게 늘었다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "290e7c1441e0",
@@ -3617,7 +3873,9 @@
     "date": "2026-10-01",
     "tone": "mixed",
     "why": "미국 원전 건설 참여 기회지만 한국은 아직 협의 과제로 두고 있다",
-    "kind": "invest"
+    "kind": "invest",
+    "tier": 3,
+    "state": "reported"
    }
   ],
   "refining": [
@@ -3634,7 +3892,9 @@
      }
     ],
     "date": "2026-11-13",
-    "kind": "product"
+    "kind": "product",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "f42023e07cf5",
@@ -3649,7 +3909,9 @@
      }
     ],
     "date": "2026-11-13",
-    "kind": "view"
+    "kind": "view",
+    "tier": 3,
+    "state": "forecast"
    },
    {
     "id": "26c5c019f398",
@@ -3672,7 +3934,9 @@
      }
     ],
     "date": "2026-11-13",
-    "kind": "policy"
+    "kind": "policy",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "cff6304daa57",
@@ -3689,7 +3953,9 @@
     "date": "2026-11-11",
     "tone": "mixed",
     "why": "유가 하락은 정유사에 재고 손실 요인이고, 화학·항공에는 원가 부담을 줄인다",
-    "kind": "market"
+    "kind": "market",
+    "tier": 2,
+    "state": "single"
    },
    {
     "id": "ebd5040908cf",
@@ -3706,7 +3972,9 @@
     "date": "2026-11-10",
     "tone": "mixed",
     "why": "유가 하락은 정유사에 재고 손실 요인이고, 화학·항공에는 원가 부담을 줄인다",
-    "kind": "market"
+    "kind": "market",
+    "tier": 2,
+    "state": "single"
    },
    {
     "id": "7b6d25169942",
@@ -3723,7 +3991,9 @@
      }
     ],
     "date": "2026-11-08",
-    "kind": "product"
+    "kind": "product",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "912e93ee098c",
@@ -3749,7 +4019,9 @@
      }
     ],
     "why": "자회사 지분을 활용해 투자 재원을 마련했다",
-    "kind": "fund"
+    "kind": "fund",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "5db53b05cbed",
@@ -3766,7 +4038,9 @@
     "date": "2026-11-08",
     "tone": "down",
     "why": "좋은 실적에도 정점을 지났다는 우려가 나왔다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "adfc6902d3bf",
@@ -3783,7 +4057,9 @@
     "date": "2026-11-08",
     "tone": "mixed",
     "why": "유가 하락은 정유사에 재고 손실 요인이고, 화학·항공에는 원가 부담을 줄인다",
-    "kind": "market"
+    "kind": "market",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "371405cc45ff",
@@ -3800,7 +4076,9 @@
     "date": "2026-11-04",
     "tone": "mixed",
     "why": "유가 급락은 정유사에 재고 손실 요인이고, 화학·항공에는 원가 부담을 줄인다",
-    "kind": "market"
+    "kind": "market",
+    "tier": 2,
+    "state": "single"
    },
    {
     "id": "f3c133e3acaa",
@@ -3817,7 +4095,9 @@
     "date": "2026-11-02",
     "tone": "mixed",
     "why": "유가 급락은 정유사에 재고 손실 요인이고, 화학·항공에는 원가 부담을 줄인다",
-    "kind": "market"
+    "kind": "market",
+    "tier": 2,
+    "state": "single"
    },
    {
     "id": "c3f5e8931dcc",
@@ -3842,7 +4122,9 @@
     "date": "2026-10-01",
     "tone": "mixed",
     "why": "가스관 투자 참여 기회지만 한국 정부는 확정하지 않았다",
-    "kind": "invest"
+    "kind": "invest",
+    "tier": 3,
+    "state": "reported"
    }
   ],
   "ship": [
@@ -3873,7 +4155,9 @@
       "dir": "up"
      }
     ],
-    "why": "선박 수주가 이어졌다"
+    "why": "선박 수주가 이어졌다",
+    "tier": 1,
+    "state": "official"
    },
    {
     "id": "8b68162ee745",
@@ -3896,7 +4180,9 @@
      }
     ],
     "date": "2026-11-13",
-    "kind": "order"
+    "kind": "order",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "9b5752a79791",
@@ -3924,7 +4210,9 @@
      }
     ],
     "why": "하청 인력과의 갈등이 길어지면 건조 일정에 부담이 된다",
-    "kind": "labor"
+    "kind": "labor",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "38d0c5cbf1a3",
@@ -3949,7 +4237,9 @@
      }
     ],
     "why": "설비를 늘려 생산능력을 키움",
-    "kind": "invest"
+    "kind": "invest",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "c352ed46bf31",
@@ -3990,7 +4280,9 @@
      }
     ],
     "why": "운임 강세와 벌크 사업 확대로 이익이 크게 늘었다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "936872409a86",
@@ -4019,7 +4311,9 @@
      }
     ],
     "date": "2026-11-12",
-    "kind": "return"
+    "kind": "return",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "12146d2ceb3c",
@@ -4053,7 +4347,9 @@
      }
     ],
     "why": "같은 선주의 추가 발주로 일감이 늘어 기자재 발주도 는다",
-    "kind": "order"
+    "kind": "order",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "c0da27906393",
@@ -4078,7 +4374,9 @@
      }
     ],
     "why": "LNG 저장 능력이 늘어 가스 사업 기반이 커진다",
-    "kind": "invest"
+    "kind": "invest",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "f0328412f98b",
@@ -4095,7 +4393,9 @@
     "date": "2026-11-10",
     "tone": "up",
     "why": "막혔던 해협의 LNG 운송이 회복되고 있다",
-    "kind": "market"
+    "kind": "market",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "90180073551a",
@@ -4131,7 +4431,9 @@
      }
     ],
     "why": "LNG선 수주로 일감이 늘어 기자재 발주도 는다",
-    "kind": "order"
+    "kind": "order",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "2b6e881085a2",
@@ -4171,7 +4473,9 @@
      }
     ],
     "why": "LNG선 수주로 연간 목표에 가까워졌고 기자재 발주도 는다",
-    "kind": "order"
+    "kind": "order",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "5763fd9a57d1",
@@ -4188,7 +4492,9 @@
     "date": "2026-11-09",
     "tone": "down",
     "why": "LNG선 수주에서 중국에 밀린 달이 나왔다",
-    "kind": "order"
+    "kind": "order",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "08a2141baf2a",
@@ -4212,7 +4518,9 @@
       "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9WS0t4SjNoaUxGQThRUm1uaWM4NFYyNTVibC05d1dEZHU4dHBXYXUwM2lRbjdja0Y1RTl3bGZqUkhQLWp2WXpjWlpxeTU3WTZuNUVTZi1qZ04ybzYwYWRDdw?oc=5"
      }
     ],
-    "date": "2026-11-09"
+    "date": "2026-11-09",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "35d6d661b179",
@@ -4233,7 +4541,9 @@
     "date": "2026-11-02",
     "tone": "up",
     "why": "미 해군 함정 건조를 따내 미국 사업이 넓어진다",
-    "kind": "order"
+    "kind": "order",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "dcb73cd7fcd2",
@@ -4252,7 +4562,9 @@
      }
     ],
     "date": "2026-10-30",
-    "kind": "order"
+    "kind": "order",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "01d5be6f87dc",
@@ -4291,7 +4603,9 @@
      }
     ],
     "why": "누적 이익이 이미 지난해 1년치를 넘었다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "3676927ec454",
@@ -4316,7 +4630,9 @@
      }
     ],
     "why": "중국 조선소가 LNG선에서 직접 경쟁하는 수준이 됐다",
-    "kind": "order"
+    "kind": "order",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "361400a6cf02",
@@ -4355,7 +4671,9 @@
      }
     ],
     "why": "조선 3사 이익이 크게 늘었다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "4423fe6fa2ff",
@@ -4392,7 +4710,9 @@
      }
     ],
     "why": "대형 수주로 일감이 늘어 기자재 발주도 는다",
-    "kind": "order"
+    "kind": "order",
+    "tier": 3,
+    "state": "reported"
    }
   ],
   "steel": [
@@ -4418,7 +4738,9 @@
      }
     ],
     "why": "주력 제품 판매가 계속 줄어 실적에 부담이 된다",
-    "kind": "market"
+    "kind": "market",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "2cbf80cf9d25",
@@ -4435,7 +4757,9 @@
     "date": "2026-11-12",
     "tone": "down",
     "why": "멕시코로 가는 한국산 철강 물량이 줄고 있다",
-    "kind": "market"
+    "kind": "market",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "6adba1e1fc6b",
@@ -4473,7 +4797,9 @@
      }
     ],
     "why": "데이터센터 건설이라는 새 철강 수요처를 확보한다",
-    "kind": "partner"
+    "kind": "partner",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "7ee622611356",
@@ -4506,7 +4832,9 @@
      }
     ],
     "why": "교섭이 다시 깨져 노사 갈등이 길어지고 생산 차질 위험이 커졌다",
-    "kind": "labor"
+    "kind": "labor",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "0a03f1501391",
@@ -4531,7 +4859,9 @@
      }
     ],
     "why": "증권사가 미국 제철소 완공 뒤 이익 기여를 전망했다",
-    "kind": "view"
+    "kind": "view",
+    "tier": 3,
+    "state": "forecast"
    },
    {
     "id": "bcfb02a4af48",
@@ -4550,7 +4880,9 @@
      }
     ],
     "date": "2026-11-10",
-    "kind": "accident"
+    "kind": "accident",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "52bedd1bb2fe",
@@ -4575,7 +4907,9 @@
      }
     ],
     "why": "연장·휴일근로 거부가 시작돼 생산 차질 위험이 있다",
-    "kind": "labor"
+    "kind": "labor",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "be4d24ac901e",
@@ -4598,7 +4932,9 @@
      }
     ],
     "date": "2026-11-09",
-    "kind": "invest"
+    "kind": "invest",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "7e72d418865a",
@@ -4619,7 +4955,9 @@
     "date": "2026-11-09",
     "tone": "down",
     "why": "환율이 오르면 원료를 수입하는 철강은 비용 부담이 커진다",
-    "kind": "policy"
+    "kind": "policy",
+    "tier": 3,
+    "state": "forecast"
    },
    {
     "id": "d9343abd100c",
@@ -4648,7 +4986,9 @@
      }
     ],
     "why": "임금안이 부결돼 노사 갈등과 생산 차질 위험이 커졌다",
-    "kind": "labor"
+    "kind": "labor",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "28e6df1483d1",
@@ -4674,7 +5014,9 @@
      }
     ],
     "why": "판매가격을 올려 이익이 늘었다. 강판을 사는 쪽은 원가가 오른다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "e19e0f207d6a",
@@ -4707,7 +5049,9 @@
      }
     ],
     "why": "영업이익이 늘어 시장 전망을 웃돌았다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "forecast"
    },
    {
     "id": "e353cc605a2f",
@@ -4725,7 +5069,9 @@
      }
     ],
     "date": "2026-11-02",
-    "kind": "partner"
+    "kind": "partner",
+    "tier": 3,
+    "state": "single"
    }
   ],
   "defense": [
@@ -4752,7 +5098,9 @@
      }
     ],
     "date": "2026-11-13",
-    "kind": "partner"
+    "kind": "partner",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "63f8c386858d",
@@ -4769,7 +5117,9 @@
      }
     ],
     "date": "2026-11-13",
-    "kind": "partner"
+    "kind": "partner",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "e30d7ee956ef",
@@ -4802,7 +5152,9 @@
      }
     ],
     "why": "수출 계약 체결이 내년으로 밀리면 수주 인식도 늦어진다",
-    "kind": "partner"
+    "kind": "partner",
+    "tier": 3,
+    "state": "forecast"
    },
    {
     "id": "f2fe00312774",
@@ -4823,7 +5175,9 @@
      }
     ],
     "date": "2026-11-10",
-    "kind": "product"
+    "kind": "product",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "2177a0c6f771",
@@ -4856,7 +5210,9 @@
      }
     ],
     "why": "국내 첫 형식승인으로 선박용 연료전지 사업 길이 열렸다",
-    "kind": "product"
+    "kind": "product",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "1b17d0c601a0",
@@ -4881,7 +5237,9 @@
      }
     ],
     "why": "올해 약속한 물량을 모두 인도했다",
-    "kind": "order"
+    "kind": "order",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "e6820b23c387",
@@ -4914,7 +5272,9 @@
      }
     ],
     "why": "미국 시장 진출을 위한 실증이 진행됐다",
-    "kind": "deal"
+    "kind": "deal",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "4a9c194afa79",
@@ -4934,7 +5294,9 @@
     "date": "2026-11-09",
     "tone": "up",
     "why": "미국 방산 시장 진출 움직임이 이어진다",
-    "kind": "deal"
+    "kind": "deal",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "56944a8c8e7f",
@@ -4959,7 +5321,9 @@
      }
     ],
     "why": "이익이 줄어 증권가 예상치에 못 미쳤다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "forecast"
    },
    {
     "id": "70226bdefeab",
@@ -4976,7 +5340,9 @@
      }
     ],
     "date": "2026-11-09",
-    "kind": "product"
+    "kind": "product",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "70835921e3b6",
@@ -5012,7 +5378,9 @@
      }
     ],
     "why": "3분기 실적은 기대에 못 미쳤지만 수주잔고는 두텁다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "ffee97d8ae59",
@@ -5041,7 +5409,9 @@
      }
     ],
     "why": "이익은 줄었지만 수주잔고가 두터워 일감은 충분하다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "2599fe3b0407",
@@ -5071,7 +5441,9 @@
      }
     ],
     "why": "방산 매출이 늘어 매출과 이익이 함께 증가했다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "eac94f315bfa",
@@ -5100,7 +5472,9 @@
      }
     ],
     "why": "인도가 4분기로 몰리고 사고 비용이 반영돼 이익이 줄었다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "reported"
    }
   ],
   "aero": [
@@ -5132,7 +5506,9 @@
      }
     ],
     "date": "2026-11-13",
-    "kind": "deal"
+    "kind": "deal",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "ac6a9c1958e5",
@@ -5166,7 +5542,9 @@
      }
     ],
     "why": "대형 데이터센터 투자로 서버·전력 장비 주문이 늘어남",
-    "kind": "invest"
+    "kind": "invest",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "8389ecf9764a",
@@ -5191,7 +5569,9 @@
      }
     ],
     "date": "2026-11-12",
-    "kind": "product"
+    "kind": "product",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "2fb2a663b134",
@@ -5216,7 +5596,9 @@
      }
     ],
     "why": "대규모 계정 유출로 보상과 평판 부담이 생겼다",
-    "kind": "accident"
+    "kind": "accident",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "37ac19c3d13b",
@@ -5235,7 +5617,9 @@
     "date": "2026-11-11",
     "tone": "up",
     "why": "AI 데이터센터와 자체 발전소에 큰 투자가 이어진다",
-    "kind": "invest"
+    "kind": "invest",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "82f95c1c4051",
@@ -5273,7 +5657,9 @@
      }
     ],
     "why": "증권사가 통합 효과를 반영해 눈높이를 올렸다",
-    "kind": "view"
+    "kind": "view",
+    "tier": 3,
+    "state": "forecast"
    },
    {
     "id": "949c56a76bc0",
@@ -5290,7 +5676,9 @@
      }
     ],
     "date": "2026-11-09",
-    "kind": "invest"
+    "kind": "invest",
+    "tier": 3,
+    "state": "forecast"
    },
    {
     "id": "7e97b591007e",
@@ -5311,7 +5699,9 @@
      }
     ],
     "date": "2026-11-09",
-    "kind": "deal"
+    "kind": "deal",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "3a21fcef8a63",
@@ -5330,7 +5720,10 @@
      }
     ],
     "date": "2026-11-09",
-    "kind": "people"
+    "kind": "people",
+    "tier": 3,
+    "state": "single",
+    "weak": "leader"
    },
    {
     "id": "297e3cd82fd6",
@@ -5348,7 +5741,9 @@
      }
     ],
     "date": "2026-11-08",
-    "kind": "market"
+    "kind": "market",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "0552c836d482",
@@ -5373,7 +5768,9 @@
      }
     ],
     "why": "누적 수주가 연간 목표에 크게 못 미친다",
-    "kind": "order"
+    "kind": "order",
+    "tier": 3,
+    "state": "single"
    }
   ],
   "auto": [
@@ -5413,7 +5810,9 @@
      }
     ],
     "why": "인도 생산능력이 늘어 부품 협력사 물량도 커진다",
-    "kind": "partner"
+    "kind": "partner",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "9383a09aff6e",
@@ -5434,7 +5833,9 @@
      }
     ],
     "date": "2026-11-11",
-    "kind": "invest"
+    "kind": "invest",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "972b0a91058e",
@@ -5459,7 +5860,9 @@
      }
     ],
     "why": "차세대 배터리 기술을 함께 확보하는 움직임이다",
-    "kind": "partner"
+    "kind": "partner",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "68b32d67516a",
@@ -5493,7 +5896,9 @@
      }
     ],
     "why": "수익성 저하가 길어진다며 증권사 눈높이가 낮아졌다",
-    "kind": "view"
+    "kind": "view",
+    "tier": 3,
+    "state": "forecast"
    },
    {
     "id": "1349d53bfd86",
@@ -5520,7 +5925,9 @@
      }
     ],
     "date": "2026-11-09",
-    "kind": "product"
+    "kind": "product",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "de41a38371f2",
@@ -5546,7 +5953,9 @@
      }
     ],
     "date": "2026-11-09",
-    "kind": "partner"
+    "kind": "partner",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "1b525bffe6b0",
@@ -5565,7 +5974,9 @@
      }
     ],
     "date": "2026-11-09",
-    "kind": "order"
+    "kind": "order",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "7327015fe33c",
@@ -5595,7 +6006,9 @@
      }
     ],
     "why": "유럽 완성차에 신차용 타이어를 공급하게 됐다",
-    "kind": "order"
+    "kind": "order",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "a92e2ffc8f74",
@@ -5630,7 +6043,9 @@
      }
     ],
     "why": "파업이 반복돼 근로손실이 크게 늘었다",
-    "kind": "labor"
+    "kind": "labor",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "03d3646b8e2b",
@@ -5656,7 +6071,9 @@
      }
     ],
     "why": "파업으로 생산 차질이 났다. 부품 물량도 줄었다",
-    "kind": "labor"
+    "kind": "labor",
+    "tier": 3,
+    "state": "forecast"
    },
    {
     "id": "08182cd20a05",
@@ -5681,7 +6098,9 @@
      }
     ],
     "why": "전기차 손익 부담으로 증권사 눈높이가 낮아졌다",
-    "kind": "view"
+    "kind": "view",
+    "tier": 3,
+    "state": "forecast"
    },
    {
     "id": "a746520ad787",
@@ -5713,7 +6132,9 @@
      }
     ],
     "why": "미국 판매가 늘어 부품 물량도 는다",
-    "kind": "market"
+    "kind": "market",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "83d91c4c7033",
@@ -5747,7 +6168,9 @@
      }
     ],
     "why": "기아 판매는 늘고 현대차 판매는 줄었다",
-    "kind": "market"
+    "kind": "market",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "79c2fbf69239",
@@ -5773,7 +6196,9 @@
      }
     ],
     "why": "전동화차 판매가 크게 늘고 점유율이 역대 최고였다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "db57e6febc76",
@@ -5798,7 +6223,9 @@
      }
     ],
     "why": "관세 인하 효과보다 인센티브·원자재 부담이 더 컸다",
-    "kind": "policy"
+    "kind": "policy",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "0d9ae2855d39",
@@ -5823,7 +6250,9 @@
      }
     ],
     "why": "매출은 최대였지만 영업이익이 시장 전망에 못 미쳤다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "forecast"
    },
    {
     "id": "d2657e376447",
@@ -5849,7 +6278,9 @@
      }
     ],
     "why": "판매·이익 목표와 투자 계획을 낮췄다. 부품 발주도 줄 수 있다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "303e59bf93ff",
@@ -5879,7 +6310,9 @@
      }
     ],
     "why": "이익은 늘었지만 생산 차질로 판매가 줄었다. 부품 물량도 준다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "reported"
    }
   ],
   "robot": [
@@ -5905,7 +6338,9 @@
      }
     ],
     "why": "휴머노이드 감속기 공급으로 매출이 크게 늘어남",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "c3b386245ac8",
@@ -5926,7 +6361,9 @@
     "date": "2026-11-12",
     "tone": "up",
     "why": "정부가 로봇 핵심부품 개발·실증에 예산을 붙임",
-    "kind": "policy"
+    "kind": "policy",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "3d9c2d48f58e",
@@ -5943,7 +6380,9 @@
     "date": "2026-11-11",
     "tone": "up",
     "why": "핵심 부품 국산화에 정부 지원이 붙는다",
-    "kind": "product"
+    "kind": "product",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "7e7d20a7e908",
@@ -5972,7 +6411,9 @@
      }
     ],
     "why": "진공로봇과 북미 ESS 사업이 커져 이익이 크게 늘었다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "f8b6fea366c7",
@@ -5997,7 +6438,9 @@
      }
     ],
     "date": "2026-11-10",
-    "kind": "product"
+    "kind": "product",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "cc2c6498d226",
@@ -6016,7 +6459,9 @@
      }
     ],
     "date": "2026-11-09",
-    "kind": "partner"
+    "kind": "partner",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "669454dfa8d5",
@@ -6046,7 +6491,9 @@
      }
     ],
     "why": "로봇 부품 생산이 시작돼 그룹 안에 공급망이 생긴다",
-    "kind": "product"
+    "kind": "product",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "4f8fdb857cdc",
@@ -6071,7 +6518,9 @@
      }
     ],
     "why": "로봇 생산 시간을 크게 줄이는 계획을 내놨다",
-    "kind": "invest"
+    "kind": "invest",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "73f673b4e240",
@@ -6096,7 +6545,9 @@
      }
     ],
     "why": "로봇 양산 체계를 갖추는 움직임이다",
-    "kind": "people"
+    "kind": "people",
+    "tier": 3,
+    "state": "single"
    }
   ],
   "devices": [
@@ -6115,7 +6566,9 @@
      }
     ],
     "date": "2026-11-16",
-    "kind": "invest"
+    "kind": "invest",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "787228ca67ac",
@@ -6135,7 +6588,9 @@
       "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE50X1VRbmdXa0pWOHh4UHJFaVloV1ZJcGh4REg2TkpieGsxeG9RMXNsdUFmaE9MMEhER3FhSTUxRzU2eWl5X2tPM3RqcXBBbXBjNGxYQ0dQZWhjWnR6SUlheVNac2QzVmRMWnU5NFJwb9IBZkFVX3lxTE9TS1lTX3hRdW1ZeGdXb0xMUDZmWUlRN3lCN0JaV2JlcTgwakJxeXc2QjNwUXBsR1lNNDIyT3NPV0lHT2lZYTQ3SnFOZWp1ZnVxcklwU3lLWFdZVUt4X3dGNjJFRWhJQQ?oc=5"
      }
     ],
-    "date": "2026-11-13"
+    "date": "2026-11-13",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "86b5427b2a39",
@@ -6177,7 +6632,9 @@
      }
     ],
     "why": "아이폰 신제품용 부품 공급이 늘었다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "forecast"
    },
    {
     "id": "3ab50106aef2",
@@ -6200,7 +6657,9 @@
     "date": "2026-11-11",
     "tone": "down",
     "why": "디스플레이 핵심 기술을 중국으로 빼내려는 시도가 이어진다",
-    "kind": "product"
+    "kind": "product",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "25aca09986e9",
@@ -6221,7 +6680,9 @@
      }
     ],
     "date": "2026-11-10",
-    "kind": "product"
+    "kind": "product",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "b3b6002bc3b5",
@@ -6250,7 +6711,9 @@
      }
     ],
     "why": "일부 기기에서 화면 균열이 보고돼 품질 우려가 생겼다",
-    "kind": "product"
+    "kind": "product",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "6cdd2de3c9a6",
@@ -6280,7 +6743,9 @@
      }
     ],
     "why": "정치권 조사 가능성이 생겨 규제 불확실성이 커졌다",
-    "kind": "policy"
+    "kind": "policy",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "789fa8095135",
@@ -6296,7 +6761,9 @@
       "url": "https://www.hankyung.com/article/202611094063i"
      }
     ],
-    "date": "2026-11-09"
+    "date": "2026-11-09",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "37d882a3a39a",
@@ -6321,7 +6788,9 @@
      }
     ],
     "date": "2026-11-08",
-    "kind": "product"
+    "kind": "product",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "0ae3e143682e",
@@ -6350,7 +6819,9 @@
      }
     ],
     "why": "전장이 최대 실적을 내고 TV가 흑자로 돌아서 이익이 늘었다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "reported"
    }
   ],
   "internet": [
@@ -6376,7 +6847,9 @@
      }
     ],
     "why": "보안 사고로 기업 고객 신뢰와 제재 부담이 생긴다",
-    "kind": "accident"
+    "kind": "accident",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "d4571bc503f0",
@@ -6393,7 +6866,9 @@
      }
     ],
     "date": "2026-11-13",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "974b1ce2cd8e",
@@ -6430,7 +6905,9 @@
      }
     ],
     "why": "매출은 늘었지만 AI 투자 비용이 이익을 깎았다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "2b8ba8654c15",
@@ -6476,7 +6953,9 @@
      }
     ],
     "why": "AI 인프라 매출이 새로 생기고 GPU 등 장비 주문이 늘어난다",
-    "kind": "order"
+    "kind": "order",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "c200900453c2",
@@ -6497,7 +6976,9 @@
      }
     ],
     "date": "2026-11-11",
-    "kind": "deal"
+    "kind": "deal",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "90679ce05413",
@@ -6532,7 +7013,9 @@
      }
     ],
     "why": "게임사마다 신작 성과에 따라 실적이 갈렸다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "be5ecf358954",
@@ -6554,7 +7037,9 @@
      }
     ],
     "date": "2026-11-10",
-    "kind": "partner"
+    "kind": "partner",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "184c08111f18",
@@ -6583,7 +7068,9 @@
      }
     ],
     "why": "신작 출시가 늦어져 이익이 줄 것이라는 전망이 나왔다",
-    "kind": "view"
+    "kind": "view",
+    "tier": 3,
+    "state": "forecast"
    },
    {
     "id": "0fca79ae28b2",
@@ -6607,7 +7094,9 @@
       "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1yRGh5UkRfZ2JEWTgyLU8wLTFYT2c4OXQ1YXVxT0U0Q1lzYUxxTmJQcGVIenFpUlJGaHVNeFZqTkdMX1kxVDhuYVNzUXBRdEVOdEVmZlhIRVM3TVRGUWI2NjZDLXZtMFlZWHc?oc=5"
      }
     ],
-    "date": "2026-11-09"
+    "date": "2026-11-09",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "6086d57dd24f",
@@ -6625,7 +7114,9 @@
      }
     ],
     "date": "2026-11-02",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "forecast"
    },
    {
     "id": "e39b34e5d93c",
@@ -6643,7 +7134,9 @@
      }
     ],
     "date": "2026-10-07",
-    "kind": "legal"
+    "kind": "legal",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "09a8f652aaed",
@@ -6669,7 +7162,9 @@
      }
     ],
     "why": "거래 종결이 또 미뤄져 불확실성이 길어진다",
-    "kind": "deal"
+    "kind": "deal",
+    "tier": 3,
+    "state": "single"
    }
   ],
   "content": [
@@ -6704,7 +7199,9 @@
      }
     ],
     "why": "분기 매출이 가장 컸고 이익도 함께 늘었다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "af0b33a25d49",
@@ -6732,7 +7229,9 @@
       "dir": "down"
      }
     ],
-    "why": "채널 송출이 끊기면 수신료·광고 매출이 줄 수 있다"
+    "why": "채널 송출이 끊기면 수신료·광고 매출이 줄 수 있다",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "798a64511a66",
@@ -6751,7 +7250,9 @@
      }
     ],
     "date": "2026-11-10",
-    "kind": "policy"
+    "kind": "policy",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "3ce93ae96fc0",
@@ -6776,7 +7277,9 @@
      }
     ],
     "date": "2026-11-09",
-    "kind": "product"
+    "kind": "product",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "4de38d2c4ec8",
@@ -6799,7 +7302,9 @@
      }
     ],
     "date": "2026-11-09",
-    "kind": "market"
+    "kind": "market",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "cacc0a89334e",
@@ -6824,7 +7329,9 @@
      }
     ],
     "why": "증권사가 수익성 회복을 예상해 눈높이를 올렸다",
-    "kind": "view"
+    "kind": "view",
+    "tier": 3,
+    "state": "forecast"
    },
    {
     "id": "2daa0f2bfbd0",
@@ -6858,7 +7365,9 @@
      }
     ],
     "why": "잇따른 해킹으로 보안 위험이 드러났다",
-    "kind": "accident"
+    "kind": "accident",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "3c0dca860ae9",
@@ -6883,7 +7392,9 @@
      }
     ],
     "why": "신보와 투어가 비어 매출과 이익이 줄었다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "46b1266dd572",
@@ -6912,7 +7423,9 @@
      }
     ],
     "why": "월드투어로 공연 매출이 커져 분기 최대 이익을 냈다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "reported"
    }
   ],
   "consumer": [
@@ -6946,7 +7459,9 @@
      }
     ],
     "why": "원재료 값 부담이 커져 이익이 줄었다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "forecast"
    },
    {
     "id": "83e6ec689859",
@@ -6983,7 +7498,9 @@
      }
     ],
     "why": "K뷰티 브랜드 주문이 크게 늘었다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "1c2f0888edc7",
@@ -7021,7 +7538,9 @@
      }
     ],
     "why": "해외 생산 거점을 늘려 공급 능력이 커지고 설비·원재료 발주도 는다",
-    "kind": "invest"
+    "kind": "invest",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "657b258203a1",
@@ -7046,7 +7565,9 @@
      }
     ],
     "why": "화장품 브랜드의 생산 주문이 늘어 이익이 크게 증가했다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "421262e73572",
@@ -7071,7 +7592,9 @@
      }
     ],
     "why": "증설로 이익이 늘 것이라는 전망이 나왔다",
-    "kind": "view"
+    "kind": "view",
+    "tier": 3,
+    "state": "forecast"
    },
    {
     "id": "6975567246b6",
@@ -7104,7 +7627,9 @@
      }
     ],
     "why": "미국 매장을 늘려 해외 판로가 넓어진다",
-    "kind": "invest"
+    "kind": "invest",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "8e8b9d671ed1",
@@ -7133,7 +7658,9 @@
      }
     ],
     "why": "수출 전용 공장이 가동돼 해외 공급 능력이 커졌다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "804dac91fa89",
@@ -7172,7 +7699,9 @@
      }
     ],
     "why": "화장품 회사들의 이익이 늘었다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "reported"
    }
   ],
   "finance": [
@@ -7191,7 +7720,9 @@
      }
     ],
     "date": "2026-11-13",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "caa052c4d691",
@@ -7206,7 +7737,9 @@
      }
     ],
     "date": "2026-11-13",
-    "kind": "product"
+    "kind": "product",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "4d26d62d4623",
@@ -7233,7 +7766,9 @@
      }
     ],
     "date": "2026-11-13",
-    "kind": "market"
+    "kind": "market",
+    "tier": 2,
+    "state": "reported"
    },
    {
     "id": "db36f1fad8c7",
@@ -7256,7 +7791,9 @@
      }
     ],
     "date": "2026-11-13",
-    "kind": "policy"
+    "kind": "policy",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "45dc928f7936",
@@ -7298,7 +7835,9 @@
      }
     ],
     "why": "보유한 스페이스X 지분 가치가 떨어져 분기 적자가 났다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "4ca862f3686b",
@@ -7331,7 +7870,9 @@
      }
     ],
     "date": "2026-11-12",
-    "kind": "return"
+    "kind": "return",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "0c35f57e18c0",
@@ -7356,7 +7897,9 @@
     "date": "2026-11-12",
     "tone": "down",
     "why": "과징금과 투자 평가손실이 겹쳤다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "dfcdee7dc2ce",
@@ -7379,7 +7922,9 @@
      }
     ],
     "date": "2026-11-12",
-    "kind": "people"
+    "kind": "people",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "e2f6bb8ece3d",
@@ -7400,7 +7945,9 @@
      }
     ],
     "date": "2026-11-12",
-    "kind": "return"
+    "kind": "return",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "5e0d51f5430e",
@@ -7429,7 +7976,9 @@
      }
     ],
     "why": "증시 침체로 이익이 크게 줄었다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "be88f40e8747",
@@ -7446,7 +7995,9 @@
     "date": "2026-11-11",
     "tone": "down",
     "why": "은행과 증권사들이 큰 과징금을 비용으로 떠안게 됐다",
-    "kind": "legal"
+    "kind": "legal",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "694f3be08726",
@@ -7470,7 +8021,9 @@
     "date": "2026-11-11",
     "tone": "up",
     "why": "급락했던 지수가 대형 반도체주를 중심으로 회복했다",
-    "kind": "market"
+    "kind": "market",
+    "tier": 2,
+    "state": "reported"
    },
    {
     "id": "d6c322052eb8",
@@ -7491,7 +8044,9 @@
       "url": "https://www.etoday.co.kr/news/view/2646052"
      }
     ],
-    "date": "2026-11-10"
+    "date": "2026-11-10",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "1b56ce65c922",
@@ -7525,7 +8080,9 @@
      }
     ],
     "why": "해외 특수보험사 경영권을 확보해 해외 사업이 커진다",
-    "kind": "deal"
+    "kind": "deal",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "0a82b5801d08",
@@ -7546,7 +8103,9 @@
     "date": "2026-11-10",
     "tone": "up",
     "why": "급락 뒤 지수가 크게 반등했다",
-    "kind": "market"
+    "kind": "market",
+    "tier": 2,
+    "state": "reported"
    },
    {
     "id": "31714b5cbcef",
@@ -7566,7 +8125,9 @@
     "date": "2026-11-09",
     "tone": "down",
     "why": "외국인이 대규모로 팔아 지수가 크게 밀렸다",
-    "kind": "market"
+    "kind": "market",
+    "tier": 2,
+    "state": "single"
    },
    {
     "id": "6e008a3b4e61",
@@ -7591,7 +8152,9 @@
      }
     ],
     "why": "증시 부진으로 이익이 줄 수 있다는 전망이 나왔다",
-    "kind": "view"
+    "kind": "view",
+    "tier": 3,
+    "state": "forecast"
    },
    {
     "id": "5577bbb0eedf",
@@ -7610,7 +8173,9 @@
      }
     ],
     "date": "2026-11-06",
-    "kind": "policy"
+    "kind": "policy",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "e68b40e15a0c",
@@ -7627,7 +8192,9 @@
     "date": "2026-11-06",
     "tone": "down",
     "why": "지수가 급락해 거래가 일시 중단됐다",
-    "kind": "market"
+    "kind": "market",
+    "tier": 2,
+    "state": "single"
    },
    {
     "id": "b0766dc4405b",
@@ -7646,7 +8213,9 @@
      }
     ],
     "date": "2026-10-29",
-    "kind": "policy"
+    "kind": "policy",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "2280d643aa2d",
@@ -7671,7 +8240,9 @@
      }
     ],
     "why": "두 분기 연속으로 큰 이익을 냈다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "56782df9f6b9",
@@ -7701,7 +8272,9 @@
      }
     ],
     "why": "조달비용이 올라 이자마진이 낮아지고 수수료 이익도 줄었다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "0f88106cb0cf",
@@ -7745,7 +8318,9 @@
      }
     ],
     "why": "누적 순이익이 역대 최대였다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "addabbd7bbcc",
@@ -7768,7 +8343,9 @@
      }
     ],
     "date": "2026-10-22",
-    "kind": "policy"
+    "kind": "policy",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "2b3765427cfb",
@@ -7789,7 +8366,9 @@
     "date": "2026-10-15",
     "tone": "down",
     "why": "물가가 예상보다 높아 금리 인상 우려로 지수가 급락했다",
-    "kind": "market"
+    "kind": "market",
+    "tier": 3,
+    "state": "forecast"
    },
    {
     "id": "2270225ccecb",
@@ -7809,7 +8388,9 @@
     "date": "2026-10-12",
     "tone": "down",
     "why": "외국인이 많이 팔아 지수가 크게 내렸다",
-    "kind": "market"
+    "kind": "market",
+    "tier": 2,
+    "state": "single"
    },
    {
     "id": "787eafac3a09",
@@ -7834,7 +8415,9 @@
     "date": "2026-09-17",
     "tone": "down",
     "why": "금리 인상은 증시와 자금 조달에 부담이다",
-    "kind": "policy"
+    "kind": "policy",
+    "tier": 3,
+    "state": "reported"
    }
   ],
   "pharma": [
@@ -7862,7 +8445,9 @@
      }
     ],
     "why": "출시 초기 판매가 준비한 물량을 앞질러 매출이 빨리 붙고 있다",
-    "event_date": "2026-11-20"
+    "event_date": "2026-11-20",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "702d21e12eb6",
@@ -7879,7 +8464,9 @@
      }
     ],
     "date": "2026-11-16",
-    "kind": "fund"
+    "kind": "fund",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "0b1105f91a58",
@@ -7912,7 +8499,9 @@
      }
     ],
     "why": "일본 판매가 시작돼 로열티 등 새 수입원이 생긴다",
-    "kind": "product"
+    "kind": "product",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "c1ee559be69f",
@@ -7937,7 +8526,9 @@
      }
     ],
     "date": "2026-11-13",
-    "kind": "accident"
+    "kind": "accident",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "d6462164f3bb",
@@ -7962,7 +8553,9 @@
      }
     ],
     "date": "2026-11-13",
-    "kind": "labor"
+    "kind": "labor",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "4d75d0a5986c",
@@ -7990,7 +8583,9 @@
      }
     ],
     "why": "비만약 후보의 부가 효과가 확인돼 개발 가치가 높아진다",
-    "kind": "product"
+    "kind": "product",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "81dc38e32cab",
@@ -8015,7 +8610,9 @@
      }
     ],
     "date": "2026-11-12",
-    "kind": "labor"
+    "kind": "labor",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "2fa4607344ab",
@@ -8037,7 +8634,9 @@
      }
     ],
     "date": "2026-11-12",
-    "kind": "return"
+    "kind": "return",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "c61001f13b37",
@@ -8058,7 +8657,9 @@
      }
     ],
     "date": "2026-11-12",
-    "kind": "product"
+    "kind": "product",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "7b810189ac3c",
@@ -8075,7 +8676,9 @@
      }
     ],
     "date": "2026-11-12",
-    "kind": "deal"
+    "kind": "deal",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "2ba91d464411",
@@ -8100,7 +8703,9 @@
      }
     ],
     "why": "증자 물량이 대부분 채워져 투자 재원 마련이 순조롭다",
-    "kind": "fund"
+    "kind": "fund",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "1a949d6e2e01",
@@ -8119,7 +8724,9 @@
      }
     ],
     "date": "2026-11-10",
-    "kind": "order"
+    "kind": "order",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "e29fc961f7bb",
@@ -8138,7 +8745,9 @@
      }
     ],
     "date": "2026-11-10",
-    "kind": "partner"
+    "kind": "partner",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "ac0b988798c0",
@@ -8159,7 +8768,9 @@
     "date": "2026-11-10",
     "tone": "up",
     "why": "신약 처방액이 빠르게 늘고 있다",
-    "kind": "product"
+    "kind": "product",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "55dca4d0835c",
@@ -8192,7 +8803,9 @@
      }
     ],
     "why": "임상 결과는 좋았지만 다른 개발 중단으로 증권사 눈높이는 낮아졌다",
-    "kind": "product"
+    "kind": "product",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "f64e59111b4a",
@@ -8225,7 +8838,9 @@
      }
     ],
     "why": "유럽에서 쓰임새를 넓히는 승인 권고를 받았다",
-    "kind": "product"
+    "kind": "product",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "ef87345233e9",
@@ -8254,7 +8869,9 @@
      }
     ],
     "why": "특허 분쟁 우려가 커졌다",
-    "kind": "legal"
+    "kind": "legal",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "02d588db4a55",
@@ -8287,7 +8904,9 @@
      }
     ],
     "why": "비만 신약의 국내 판매 준비에 들어갔다",
-    "kind": "product"
+    "kind": "product",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "5db5ccd11bcf",
@@ -8310,7 +8929,9 @@
      }
     ],
     "date": "2026-11-09",
-    "kind": "product"
+    "kind": "product",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "acb54149e1a5",
@@ -8329,7 +8950,9 @@
      }
     ],
     "date": "2026-11-09",
-    "kind": "product"
+    "kind": "product",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "a9a0cb057e8d",
@@ -8359,7 +8982,9 @@
      }
     ],
     "why": "특허 침해 판단으로 유럽 일부 나라에서 판매가 막혔다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "2b69b9f91431",
@@ -8388,7 +9013,9 @@
      }
     ],
     "why": "새 바이오시밀러 매출이 늘어 분기 최대 실적을 냈다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "a0962af90331",
@@ -8417,7 +9044,9 @@
      }
     ],
     "why": "새 공장 가동이 늘어 매출이 증가했다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "reported"
    }
   ],
   "software": [
@@ -8440,7 +9069,9 @@
     "date": "2026-11-11",
     "tone": "up",
     "why": "보안 사고가 잇따라 보안 제품과 서비스 수요가 커진다",
-    "kind": "accident"
+    "kind": "accident",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "f4a2c26a2e5c",
@@ -8455,7 +9086,9 @@
      }
     ],
     "date": "2026-11-10",
-    "kind": "product"
+    "kind": "product",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "5968d707b59a",
@@ -8488,7 +9121,9 @@
      }
     ],
     "why": "업무용 AI 에이전트 사용자가 빠르게 늘고 있다",
-    "kind": "product"
+    "kind": "product",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "13cc05487d7f",
@@ -8513,7 +9148,9 @@
      }
     ],
     "date": "2026-11-09",
-    "kind": "product"
+    "kind": "product",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "65c1879aec61",
@@ -8542,7 +9179,9 @@
      }
     ],
     "why": "AI·클라우드와 금융 시스템 매출이 늘어 이익이 증가했다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "d72955d2b8b2",
@@ -8563,7 +9202,9 @@
     "date": "2026-10-29",
     "tone": "up",
     "why": "클라우드 매출이 늘었고 AI 인프라 목표를 내놨다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "reported"
    }
   ],
   "renew": [
@@ -8590,7 +9231,9 @@
      }
     ],
     "why": "자회사를 넘겨 재무 부담을 덜게 된다",
-    "kind": "deal"
+    "kind": "deal",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "600cab2276bb",
@@ -8622,7 +9265,9 @@
      }
     ],
     "why": "개발한 태양광 사업권을 팔아 돈으로 바꿈",
-    "kind": "product"
+    "kind": "product",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "03db158e4baf",
@@ -8663,7 +9308,9 @@
      }
     ],
     "why": "해상풍력 단지 공사로 구조물용 철강재 수요가 생긴다",
-    "kind": "invest"
+    "kind": "invest",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "9d23ad3a3ae4",
@@ -8692,7 +9339,9 @@
      }
     ],
     "why": "미국 생산성이 좋아져 타워 이익이 크게 늘었다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "d82767f833af",
@@ -8711,7 +9360,9 @@
      }
     ],
     "date": "2026-11-08",
-    "kind": "view"
+    "kind": "view",
+    "tier": 3,
+    "state": "forecast"
    },
    {
     "id": "5fe6987de674",
@@ -8740,7 +9391,9 @@
      }
     ],
     "why": "미국 공장 가동으로 신재생 부문이 이익을 내 흑자로 돌아섰다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "reported"
    }
   ],
   "minerals": [
@@ -8779,7 +9432,9 @@
      }
     ],
     "why": "현대차그룹 쪽 지분이 유효로 남아 경영권 분쟁에서 고려아연 측이 유리해졌다",
-    "kind": "legal"
+    "kind": "legal",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "9425c191fe26",
@@ -8798,7 +9453,9 @@
      }
     ],
     "date": "2026-11-12",
-    "kind": "policy"
+    "kind": "policy",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "d936f8ba2321",
@@ -8832,7 +9489,9 @@
      }
     ],
     "date": "2026-11-12",
-    "kind": "legal"
+    "kind": "legal",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "43b550e04a54",
@@ -8862,7 +9521,9 @@
      }
     ],
     "date": "2026-11-12",
-    "kind": "legal"
+    "kind": "legal",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "75ac27e8a1e7",
@@ -8881,7 +9542,9 @@
      }
     ],
     "date": "2026-11-10",
-    "kind": "policy"
+    "kind": "policy",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "84eab62ff4d1",
@@ -8906,7 +9569,9 @@
      }
     ],
     "why": "미국의 희토류 규제로 중국 밖 공급처가 주목받는 가운데 양산을 시작한다",
-    "kind": "product"
+    "kind": "product",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "3795f6367cce",
@@ -8925,7 +9590,9 @@
      }
     ],
     "date": "2026-11-10",
-    "kind": "policy"
+    "kind": "policy",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "081d04faa4d5",
@@ -8942,7 +9609,9 @@
     "date": "2026-11-08",
     "tone": "down",
     "why": "희토류 수출 제한이 부품 공급망에 부담이 된다",
-    "kind": "market"
+    "kind": "market",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "1eaa815ec454",
@@ -8968,7 +9637,9 @@
      }
     ],
     "date": "2026-11-08",
-    "kind": "deal"
+    "kind": "deal",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "04f19fa605f8",
@@ -8989,7 +9660,9 @@
     "date": "2026-11-07",
     "tone": "up",
     "why": "희토류 수출통제가 미뤄져 공급 차질 위험이 줄었다",
-    "kind": "policy"
+    "kind": "policy",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "d16422d38cc4",
@@ -9010,7 +9683,9 @@
     "date": "2026-11-07",
     "tone": "down",
     "why": "희토류 공급을 둘러싼 미·중 갈등이 이어진다",
-    "kind": "policy"
+    "kind": "policy",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "21a8f54cf574",
@@ -9040,7 +9715,9 @@
      }
     ],
     "why": "매출이 급증해 흑자를 냈고, GM은 자석 공급처를 확보한다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "0a77348b96a8",
@@ -9055,7 +9732,9 @@
      }
     ],
     "date": "2026-11-06",
-    "kind": "policy"
+    "kind": "policy",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "bd5de0475ee7",
@@ -9072,7 +9751,9 @@
     "date": "2026-11-06",
     "tone": "down",
     "why": "희토류 공급 약속이 다 지켜지지 않아 수급 불안이 남았다",
-    "kind": "policy"
+    "kind": "policy",
+    "tier": 3,
+    "state": "single"
    }
   ],
   "build": [
@@ -9091,7 +9772,9 @@
      }
     ],
     "date": "2026-11-17",
-    "kind": "order"
+    "kind": "order",
+    "tier": 1,
+    "state": "official"
    },
    {
     "id": "412e1eb43745",
@@ -9108,7 +9791,9 @@
      }
     ],
     "date": "2026-11-16",
-    "kind": "order"
+    "kind": "order",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "a2dc814f2ac2",
@@ -9125,7 +9810,9 @@
      }
     ],
     "date": "2026-11-16",
-    "kind": "order"
+    "kind": "order",
+    "tier": 1,
+    "state": "official"
    },
    {
     "id": "1f2b2a3771d4",
@@ -9146,7 +9833,9 @@
      }
     ],
     "date": "2026-11-13",
-    "kind": "order"
+    "kind": "order",
+    "tier": 1,
+    "state": "official"
    },
    {
     "id": "6e71884d1785",
@@ -9178,7 +9867,9 @@
      }
     ],
     "why": "큰 일감이 늘어 앞으로의 매출 기반이 커진다",
-    "kind": "order"
+    "kind": "order",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "32448987e62f",
@@ -9195,7 +9886,9 @@
     "date": "2026-11-12",
     "tone": "up",
     "why": "반도체·AI 공장 투자가 건설 일감을 늘린다",
-    "kind": "order"
+    "kind": "order",
+    "tier": 3,
+    "state": "forecast"
    },
    {
     "id": "9dce259f43dd",
@@ -9210,7 +9903,9 @@
      }
     ],
     "date": "2026-11-12",
-    "kind": "market"
+    "kind": "market",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "922ee7e5086d",
@@ -9243,7 +9938,9 @@
      }
     ],
     "why": "해킹 사고로 정부 조사를 받게 돼 제재와 평판 부담이 생겼다",
-    "kind": "accident"
+    "kind": "accident",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "fb10e0c68c91",
@@ -9268,7 +9965,9 @@
      }
     ],
     "why": "수주를 위해 조합에 유리한 조건을 내걸어 수익성 부담이 생길 수 있다",
-    "kind": "order"
+    "kind": "order",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "47a343cc1a7e",
@@ -9297,7 +9996,9 @@
      }
     ],
     "date": "2026-11-10",
-    "kind": "order"
+    "kind": "order",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "7ed62637bd46",
@@ -9326,7 +10027,9 @@
      }
     ],
     "why": "공사비 갈등 속에서도 사업 절차가 진행됐다",
-    "kind": "policy"
+    "kind": "policy",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "ffd1ebedc704",
@@ -9359,7 +10062,9 @@
      }
     ],
     "why": "재개발 시공사로 뽑혀 일감이 늘었다",
-    "kind": "order"
+    "kind": "order",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "b09adf0aca5e",
@@ -9383,7 +10088,9 @@
       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9wN3h3YkZwWGtadU4tVnY4elpQaDlPWHBTLVBFSUhQSUVrQ1FDbUxmSy03bzNNNkFLRW1aWExXNS1NTThiNmxwcldFZ211ZEdoanQ5ZjlqS2JlQdIBWEFVX3lxTE8yUml5cEVaSUd5Vk5ndGRNZkVwd0VfQ0lTUzdzTXJrYlQyNjVOcHpoOGpCZkhhc0c3T19JeElxUnlJRE8xZGQ5amV3Nlp5NjVZUUw5SVNhR3Q?oc=5"
      }
     ],
-    "date": "2026-11-09"
+    "date": "2026-11-09",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "e8d6ffc902c1",
@@ -9398,7 +10105,9 @@
      }
     ],
     "date": "2026-11-09",
-    "kind": "fund"
+    "kind": "fund",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "a2f2f899a1b6",
@@ -9423,7 +10132,9 @@
      }
     ],
     "why": "매출은 줄었지만 이익이 크게 늘고 수주가 목표에 가까워졌다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "ff762de439c6",
@@ -9453,7 +10164,9 @@
      }
     ],
     "why": "반도체 공장 공사가 본격화했고 수주 목표를 높였다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "reported"
    }
   ],
   "display": [
@@ -9481,7 +10194,9 @@
     ],
     "date": "2026-11-20",
     "kind": "invest",
-    "event_date": "2026-11-19"
+    "event_date": "2026-11-19",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "8ccb43e2128f",
@@ -9506,7 +10221,9 @@
      }
     ],
     "why": "새 라인 양산이 다가와 재료 공급사 주문이 늘어난다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "d8955739094a",
@@ -9535,7 +10252,9 @@
      }
     ],
     "why": "새 OLED 라인을 지어 장비·소재 주문이 늘어남",
-    "kind": "invest"
+    "kind": "invest",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "3e8458c666c6",
@@ -9566,7 +10285,9 @@
     "date": "2026-11-10",
     "tone": "mixed",
     "why": "전체 출하는 줄지만 값이 비싼 폴더블 패널은 늘어난다",
-    "kind": "view"
+    "kind": "view",
+    "tier": 3,
+    "state": "forecast"
    },
    {
     "id": "b708aab3cfdd",
@@ -9591,7 +10312,9 @@
      }
     ],
     "why": "가속시험에서 화면 손상이 나타나 품질 우려가 생겼다",
-    "kind": "accident"
+    "kind": "accident",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "38e7f970d551",
@@ -9608,7 +10331,9 @@
       "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBXQk9FRGRaNE1MUzBjQUs5OFRhSk1zMHpZWmZ2T2dtcTFYRGxFVWZxemhCVGdNdks3dzBjVWxyNkN6NUp1MllyQS1IVnNJUQ?oc=5"
      }
     ],
-    "date": "2026-11-08"
+    "date": "2026-11-08",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "925d663d6d16",
@@ -9634,7 +10359,9 @@
      }
     ],
     "why": "고객사 신제품 공급이 늘어 이익을 냈다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "efe6de7e809f",
@@ -9667,7 +10394,9 @@
      }
     ],
     "why": "OLED 비중이 커지고 차입금이 줄었다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "54b117597a03",
@@ -9696,7 +10425,9 @@
      }
     ],
     "why": "흑자로 돌아섰지만 작년 같은 분기보다는 이익이 적다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "reported"
    }
   ],
   "retail": [
@@ -9723,7 +10454,9 @@
      }
     ],
     "date": "2026-11-12",
-    "kind": "market"
+    "kind": "market",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "2ecb726f0fe0",
@@ -9748,7 +10481,9 @@
      }
     ],
     "why": "과징금이 이익을 크게 깎는다",
-    "kind": "legal"
+    "kind": "legal",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "97e526c64279",
@@ -9773,7 +10508,9 @@
     "date": "2026-11-12",
     "tone": "up",
     "why": "명품 수요가 백화점 이익을 끌어올렸다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "78bb89c67c51",
@@ -9806,7 +10543,9 @@
      }
     ],
     "why": "마트 본업은 좋아졌지만 자회사 적자가 전체 이익을 깎았다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "c1a6c3ed01a8",
@@ -9844,7 +10583,9 @@
      }
     ],
     "why": "경쟁사의 경영난으로 남은 대형마트 두 곳에 손님이 몰렸다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "ac7802c8a45d",
@@ -9877,7 +10618,9 @@
      }
     ],
     "why": "백화점 호조로 이익은 늘었지만 증권사 눈높이는 낮아졌다",
-    "kind": "view"
+    "kind": "view",
+    "tier": 3,
+    "state": "forecast"
    },
    {
     "id": "df91ea599a87",
@@ -9898,7 +10641,9 @@
      }
     ],
     "date": "2026-11-09",
-    "kind": "return"
+    "kind": "return",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "d3e19d158892",
@@ -9931,7 +10676,9 @@
      }
     ],
     "why": "화재 손실을 빼도 적자가 이어졌다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "reported"
    }
   ],
   "travel": [
@@ -9948,7 +10695,9 @@
      }
     ],
     "date": "2026-11-13",
-    "kind": "view"
+    "kind": "view",
+    "tier": 3,
+    "state": "forecast"
    },
    {
     "id": "034b266172b7",
@@ -9969,7 +10718,9 @@
     "date": "2026-11-12",
     "tone": "up",
     "why": "방한객이 늘면 면세·호텔·카지노 수요가 커진다",
-    "kind": "market"
+    "kind": "market",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "205682915586",
@@ -10007,7 +10758,9 @@
      }
     ],
     "why": "같은 카지노 업종 안에서 홀드율과 비용 관리에 따라 실적이 갈렸다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "forecast"
    },
    {
     "id": "ea7c996145e5",
@@ -10022,7 +10775,9 @@
      }
     ],
     "date": "2026-11-10",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "1bc7a59f2916",
@@ -10047,7 +10802,9 @@
      }
     ],
     "date": "2026-11-10",
-    "kind": "order"
+    "kind": "order",
+    "tier": 3,
+    "state": "forecast"
    },
    {
     "id": "d44d40009b86",
@@ -10076,7 +10833,9 @@
      }
     ],
     "why": "노선을 늘리고 비용을 줄여 이익이 늘 것이라는 전망이 나왔다",
-    "kind": "view"
+    "kind": "view",
+    "tier": 3,
+    "state": "forecast"
    },
    {
     "id": "4652ddfbca0f",
@@ -10111,7 +10870,9 @@
      }
     ],
     "why": "저비용항공사들이 흑자로 돌아섰다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "f5e808d522f6",
@@ -10132,7 +10893,9 @@
      }
     ],
     "date": "2026-11-09",
-    "kind": "deal"
+    "kind": "deal",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "5ab752e9fffe",
@@ -10149,7 +10912,9 @@
     "date": "2026-10-29",
     "tone": "down",
     "why": "중국 보따리상 수요가 돌아오지 않아 면세 매출에 부담이다",
-    "kind": "view"
+    "kind": "view",
+    "tier": 3,
+    "state": "forecast"
    },
    {
     "id": "e5883fba6383",
@@ -10178,7 +10943,9 @@
      }
     ],
     "why": "면세 부문이 흑자로 돌아서 이익이 크게 늘었다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "reported"
    }
   ],
   "medtech": [
@@ -10213,7 +10980,9 @@
      }
     ],
     "why": "적자 폭이 빠르게 줄고 있다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "329056658ec1",
@@ -10246,7 +11015,9 @@
      }
     ],
     "why": "매출은 늘었지만 이익은 줄었다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "ad0b94caa81d",
@@ -10274,7 +11045,9 @@
     ],
     "date": "2026-11-11",
     "tone": "up",
-    "why": "공공병원에 의료 AI를 까는 정부 사업이 시작돼 관련 수요가 생긴다"
+    "why": "공공병원에 의료 AI를 까는 정부 사업이 시작돼 관련 수요가 생긴다",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "636dc52037ce",
@@ -10295,7 +11068,9 @@
     "date": "2026-11-11",
     "tone": "up",
     "why": "멕시코 판매 허가로 해외 판로가 열렸다",
-    "kind": "product"
+    "kind": "product",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "d69d1570e563",
@@ -10328,7 +11103,9 @@
      }
     ],
     "why": "사우디 의료기관에 AI 솔루션을 공급하게 됐다",
-    "kind": "order"
+    "kind": "order",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "bb885b2a4e66",
@@ -10345,7 +11122,9 @@
      }
     ],
     "date": "2026-11-09",
-    "kind": "product"
+    "kind": "product",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "1bcec30549d8",
@@ -10364,7 +11143,9 @@
      }
     ],
     "date": "2026-11-09",
-    "kind": "product"
+    "kind": "product",
+    "tier": 3,
+    "state": "reported"
    }
   ],
   "power": [
@@ -10396,7 +11177,9 @@
       "sup": "up"
      }
     ],
-    "why": "해외 전력망 수주가 늘었다"
+    "why": "해외 전력망 수주가 늘었다",
+    "tier": 1,
+    "state": "official"
    },
    {
     "id": "56bf234a4ae2",
@@ -10437,7 +11220,9 @@
      }
     ],
     "why": "설계·시험·품질 인력이 빠지면 납기와 고객 대응에 차질이 생길 수 있다",
-    "kind": "labor"
+    "kind": "labor",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "c5e3340f85b6",
@@ -10464,7 +11249,9 @@
     "date": "2026-11-12",
     "tone": "up",
     "why": "변압기 신규 발주로 전력기기 업체 일감이 늘어난다",
-    "kind": "order"
+    "kind": "order",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "be6f9efece8c",
@@ -10488,7 +11275,9 @@
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE42TkxWemVNTUcwUDJlZGwyMnlyVWFDajJSSnRWSUtDQndpT3hDTG5WVUNOQjMwTDc4YmNfbkFfTFBIOUw0NWtSY2VBTy1RR01fU2lZZmREeGNQVU0?oc=5"
      }
     ],
-    "date": "2026-11-12"
+    "date": "2026-11-12",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "91424b5ef3e1",
@@ -10517,7 +11306,9 @@
     "date": "2026-11-11",
     "tone": "up",
     "why": "변압기를 새로 발주하면 전력기기 업체의 일감이 늘어난다",
-    "kind": "order"
+    "kind": "order",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "0f1b98c10bc2",
@@ -10539,7 +11330,9 @@
      }
     ],
     "date": "2026-11-09",
-    "kind": "partner"
+    "kind": "partner",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "9bc87c8d2c71",
@@ -10565,7 +11358,9 @@
      }
     ],
     "why": "미국 물량 중심으로 신규 수주가 크게 늘어 자재 발주도 는다",
-    "kind": "order"
+    "kind": "order",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "99f6cfa66c3c",
@@ -10590,7 +11385,9 @@
      }
     ],
     "why": "분기 기준 최대 실적을 냈다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "be8962bae24a",
@@ -10628,7 +11425,9 @@
      }
     ],
     "why": "이익이 늘고 수주잔고가 두터워 자재 발주가 이어진다",
-    "kind": "order"
+    "kind": "order",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "5af333b222fc",
@@ -10663,7 +11462,9 @@
      }
     ],
     "why": "변압기·케이블 수출이 월간 최대를 기록했다",
-    "kind": "market"
+    "kind": "market",
+    "tier": 2,
+    "state": "single"
    },
    {
     "id": "8e094b633893",
@@ -10689,7 +11490,9 @@
      }
     ],
     "why": "가스터빈 수주가 쌓여 기자재 발주가 는다",
-    "kind": "order"
+    "kind": "order",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "6f5b23d7ca7b",
@@ -10715,7 +11518,9 @@
      }
     ],
     "why": "AI 데이터센터 냉각 수주가 늘어 부품 발주도 는다",
-    "kind": "order"
+    "kind": "order",
+    "tier": 3,
+    "state": "single"
    }
   ],
   "chem": [
@@ -10734,7 +11539,9 @@
      }
     ],
     "date": "2026-11-12",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "4ba4618e3a05",
@@ -10751,7 +11558,9 @@
      }
     ],
     "date": "2026-11-12",
-    "kind": "view"
+    "kind": "view",
+    "tier": 3,
+    "state": "forecast"
    },
    {
     "id": "525314d4d1b6",
@@ -10788,7 +11597,9 @@
      }
     ],
     "why": "고부가 제품 중심으로 사업을 바꾼 효과로 이익이 늘었다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "af6112351f39",
@@ -10809,7 +11620,9 @@
      }
     ],
     "date": "2026-11-10",
-    "kind": "deal"
+    "kind": "deal",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "219ae7832e77",
@@ -10830,7 +11643,9 @@
      }
     ],
     "date": "2026-11-10",
-    "kind": "deal"
+    "kind": "deal",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "766af37865a6",
@@ -10855,7 +11670,9 @@
      }
     ],
     "why": "원료값과 제품값이 엇갈려 영업손실을 냈다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "94f418924ea3",
@@ -10881,7 +11698,9 @@
      }
     ],
     "why": "이익이 줄었고 석유화학 부문이 적자로 돌아섰다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "49e25ebef0c7",
@@ -10910,7 +11729,9 @@
      }
     ],
     "why": "정부 지원으로 구조조정이 시작되지만 제품 마진은 아직 손익분기 아래다",
-    "kind": "invest"
+    "kind": "invest",
+    "tier": 3,
+    "state": "reported"
    }
   ],
   "food": [
@@ -10929,7 +11750,9 @@
      }
     ],
     "date": "2026-11-11",
-    "kind": "labor"
+    "kind": "labor",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "6e32111be3db",
@@ -10971,7 +11794,9 @@
      }
     ],
     "why": "연결 이익은 줄었지만 물류 자회사를 빼면 늘었다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "e68d3d74086a",
@@ -11000,7 +11825,9 @@
      }
     ],
     "why": "환율 영향으로 순이익이 증권가 예상에 못 미쳤다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "forecast"
    },
    {
     "id": "a63211ab23dc",
@@ -11025,7 +11852,9 @@
      }
     ],
     "why": "라면 수출을 이끌며 높은 이익률을 지켰다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "99a8eb6861a2",
@@ -11054,7 +11883,9 @@
      }
     ],
     "why": "해외 매출이 늘어 분기 최대 실적을 냈다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "reported"
    }
   ],
   "machine": [
@@ -11081,7 +11912,9 @@
      }
     ],
     "why": "누적 이익이 지난해 1년치에 가까워졌고 순현금이 늘었다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "6199e1579231",
@@ -11106,7 +11939,9 @@
      }
     ],
     "why": "북미 소형장비가 성장해 매출과 이익이 늘었다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "single"
    }
   ],
   "reit": [
@@ -11133,7 +11968,9 @@
      }
     ],
     "why": "자산 평가를 둘러싼 논란으로 당국의 회계 점검을 받게 됐다",
-    "kind": "legal"
+    "kind": "legal",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "1e7d42865a86",
@@ -11150,7 +11987,9 @@
     "date": "2026-11-03",
     "tone": "down",
     "why": "금리 인상기에 리츠 수익률이 나빴다",
-    "kind": "policy"
+    "kind": "policy",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "061a75e7e5af",
@@ -11195,7 +12034,9 @@
      }
     ],
     "why": "내년에 만기가 돌아오는 대출 비중이 커 다시 빌리는 부담이 있다",
-    "kind": "fund"
+    "kind": "fund",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "279b2b643765",
@@ -11212,7 +12053,9 @@
     "date": "2026-11-03",
     "tone": "down",
     "why": "대출을 더 높은 금리로 갈아타야 해 배당 여력이 줄어든다",
-    "kind": "policy"
+    "kind": "policy",
+    "tier": 3,
+    "state": "single"
    }
   ],
   "fashion": [
@@ -11239,7 +12082,9 @@
      }
     ],
     "why": "고객사 회생으로 받을 돈을 제때 받지 못할 수 있다",
-    "kind": "fund"
+    "kind": "fund",
+    "tier": 3,
+    "state": "single"
    },
    {
     "id": "cd68a334a320",
@@ -11276,7 +12121,9 @@
      }
     ],
     "why": "중국 출고를 줄이면서 이익이 감소했다",
-    "kind": "earn"
+    "kind": "earn",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "c1312834b803",
@@ -11305,7 +12152,9 @@
      }
     ],
     "why": "자사주를 없애 주주환원을 늘렸다",
-    "kind": "return"
+    "kind": "return",
+    "tier": 3,
+    "state": "reported"
    }
   ],
   "recycle": [
@@ -11338,7 +12187,9 @@
       "dir": "down"
      }
     ],
-    "why": "자회사 빚을 떠안아 현금 부담이 생긴다"
+    "why": "자회사 빚을 떠안아 현금 부담이 생긴다",
+    "tier": 3,
+    "state": "reported"
    },
    {
     "id": "c55c4b777c2d",
@@ -11353,7 +12204,9 @@
      }
     ],
     "date": "2026-11-12",
-    "kind": "market"
+    "kind": "market",
+    "tier": 3,
+    "state": "single"
    }
   ]
  }

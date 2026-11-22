@@ -71,10 +71,11 @@
     });
   }
   function factText(f) { return String((f.text || "") + " " + (f.why || "")); }
-  // 번질 자격이 없는 까닭: "late" | "expected" | "title" | "single" | ""
+  // 번질 자격이 없는 까닭: "denied" | "weak" | "late" | "expected" | "title" | "single" | ""
   function factHold(R, f) {
     if (!R || f.assume) return "";
     var g = R.gate;
+    if ((g.hold_states || []).indexOf(f.state || "") >= 0) return f.state;
     var flags = g.hold_flags || [];
     for (var i = 0; i < flags.length; i++) if (f[flags[i]]) return flags[i];
     if ((g.hold_basis || []).indexOf(f.basis || "") >= 0) return f.basis;
@@ -290,7 +291,7 @@
 
   var REL_TEXT = { sup: "공급사", cust: "고객사", peer: "경쟁사", sup2: "공급사", cust2: "고객사" };
   var DIR_TEXT = { up: "호재", down: "악재", mixed: "엇갈림" };
-  var HOLD_TEXT = { single: "한 곳만 보도", expected: "기대·전망 단계", title: "제목만 확인", late: "이미 공개된 일" };
+  var HOLD_TEXT = { denied: "당사자 부인·해명", weak: "근거 약함", single: "한 곳만 보도", expected: "기대·전망 단계", title: "제목만 확인", late: "이미 공개된 일" };
   // 성적 계산(알림·조용한 종목·공시보다 먼저)에 쓰는 '확인된 방향'인가
   function sure(r) { return !!r.dir && !r.est; }
 

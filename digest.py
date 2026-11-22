@@ -21,6 +21,10 @@
   - 2단계(tools/factcheck.py): 전망·계획·잠정·평가로 나온 숫자·사건을 끝난 사실처럼 씀, 전망의 주체가 없음,
     '파업 N일째'·'올해 N척째'가 지난 사실과 안 이어짐, 이미 실린 사실과 같음(update_of 없이),
     재보도 단서가 있는데 처음 공개된 날(event_date)이 없음, 원문 링크 없이 호재·악재 방향을 붙임
+  - 3단계(tools/trust.py): 숫자는 같은데 단위(조·억·만)나 통화(원·달러…)가 근거와 다름
+    (경영진 변경을 공식 원문 없이 언론 한 곳만 보도한 것은 떨어뜨리지 않고 weak='leader' 로 '근거 약함' 표시)
+  - 저장 직전(gate): 모든 사실에 등급(tier)·상태(state)를 다시 붙이고 id·문장·출처·날짜·등급·상태가
+    하나라도 빠지면 저장하지 않는다
 근거(evidence)는 검사에만 쓰고 data/digest.json 에는 싣지 않는다.
 실린 사실에 붙는 표시: dart(DART 공시로 확인) · basis(title=제목만 확인, expected=기대·관측 단계) ·
 event_date(처음 공개된 날) · late(이미 공개된 일을 늦게 다룸) · update_of(이어 쓴 지난 사실 id).
@@ -55,6 +59,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 from kinds import KINDS, guess as kinds_guess  # noqa: E402
 import factcheck  # noqa: E402  (2단계 검사: 재탕·전망을 사실처럼·누구 말인지·숫자 이어짐·원문 확인)
+import trust  # noqa: E402  (3단계: 단위·통화, 경영진 변경 출처, 신뢰 등급·상태, 실린 사실 형식)
 NEWS = os.path.join(ROOT, "data", "news.json")
 CHAINS = os.path.join(ROOT, "config", "chains.json")
 COMPANIES = os.path.join(ROOT, "config", "companies.json")
@@ -362,6 +367,7 @@ def check(draft, news, chains, companies, monthly=False, ctx=None):
             errs.extend(mark_errs)
             fc_errs, fc_add = factcheck.check_fact(f, fact_id(chain, text), evid + titles, draft.get("window"), ctx)
             errs.extend(fc_errs)
+            errs.extend(trust.unit_errors(text, evid + titles))
             if f.get("kind") and f["kind"] not in KINDS:
                 errs.append(f"kind 는 {', '.join(KINDS)} 중 하나: {f['kind']!r}")
             if errs:
@@ -386,6 +392,7 @@ def check(draft, news, chains, companies, monthly=False, ctx=None):
                 del row["kind"]
             row.update(marks)
             row.update(fc_add)            # dart · basis(title/expected) · event_date · late · update_of (화면과 번짐 계산이 쓴다)
+            row.update(trust.annotate(row))   # tier(1 공식·2 시세·통계·3 보도) · state(denied·forecast·official·reported·single)
             ok.append(row)
     return ok, errors
 
@@ -555,6 +562,17 @@ def note_changes(prev, new, store):
     return fixes.append(fixes.mark_changes(prev, new, "다시 실으면서 표시를 바꿈", "digest " + store))
 
 
+def gate(new, monthly=False):
+    """저장 직전 마지막 문: 모든 사실(지난 것 포함)에 등급·상태를 다시 붙이고, 형식이 하나라도 빠지면 저장하지 않는다."""
+    trust.stamp(new)
+    bad = trust.store_errors(new, monthly)
+    for e in bad[:30]:
+        print("✗ 발행 차단:", e)
+    if bad:
+        print(f"✗ 형식 오류 {len(bad)}건 — 저장하지 않음 (지난 저장본 그대로)")
+    return not bad
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -593,6 +611,8 @@ def main(argv=None):
     if a.publish and monthly:
         prev = load(MONTH_OUT) if os.path.exists(MONTH_OUT) else None
         new = publish_month(ok, prev)
+        if not gate(new, monthly=True):
+            return 3
         save(MONTH_OUT, new)
         print(f"저장 → {os.path.relpath(MONTH_OUT, ROOT)}")
         n = note_changes(prev, new, "month")
@@ -606,6 +626,8 @@ def main(argv=None):
             return 2
         prev = load(OUT) if os.path.exists(OUT) else None
         new = publish(ok, window, prev)
+        if not gate(new):
+            return 3
         save(OUT, new)
         print(f"저장 → {os.path.relpath(OUT, ROOT)}")
         n = note_changes(prev, new, "recent")

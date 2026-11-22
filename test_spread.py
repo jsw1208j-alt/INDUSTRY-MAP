@@ -134,7 +134,8 @@ class Rules(unittest.TestCase):
         self.assertEqual(by_id(S.spread(G(), f))["hanmi"]["dir"], "up")
 
     def test_expected_and_late_hold(self):
-        for extra, why in (({"basis": "expected"}, "expected"), ({"late": True}, "late"), ({"basis": "title"}, "title")):
+        for extra, why in (({"basis": "expected"}, "expected"), ({"late": True}, "late"), ({"basis": "title"}, "title"),
+                           ({"state": "denied"}, "denied"), ({"weak": "leader"}, "weak")):
             f = fact(text="SK하이닉스 HBM 증설 기대", kind="invest", companies=["skh"],
                      impact=[{"co": "skh", "dir": "up", "sup": "up"}], **extra)
             r = by_id(S.spread(G(), f))

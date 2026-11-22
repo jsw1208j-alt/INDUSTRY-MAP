@@ -44,6 +44,10 @@ jobs:
         continue-on-error: true
         run: python -m unittest -q test_signal_score.py && python tools/signal_score.py
 
+      - name: 추정 성적표 (T+14/30/90)
+        continue-on-error: true
+        run: python -m unittest -q test_track.py && python tools/track.py
+
       - name: 공시 원문 읽기 (수주·투자·자사주 금액)
         continue-on-error: true
         env:
@@ -58,7 +62,7 @@ jobs:
         run: |
           git config user.name "price-bot"
           git config user.email "price-bot@users.noreply.github.com"
-          git add data/prices data/deals.json data/holdings.json data/contracts.json data/weights.json data/quiet_hist.json data/signal_score.json
+          git add data/prices data/deals.json data/holdings.json data/contracts.json data/weights.json data/quiet_hist.json data/signal_score.json data/track.json
           if git diff --cached --quiet; then
             echo "바뀐 것 없음"
           else

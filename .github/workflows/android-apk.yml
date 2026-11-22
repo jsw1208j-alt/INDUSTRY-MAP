@@ -33,7 +33,14 @@ jobs:
           mkdir -p apk && cd apk
           mkdir -p app/src/main/java/kr/jsw/industrymap
           mkdir -p app/src/main/res/values app/src/main/res/values-night
-          mkdir -p app/src/main/res/drawable app/src/main/res/mipmap-anydpi-v26
+          mkdir -p app/src/main/res/drawable app/src/main/res/mipmap-anydpi-v26 app/src/main/res/xml
+
+          cat > app/src/main/res/xml/share_paths.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <paths>
+              <cache-path name="share" path="share/" />
+          </paths>
+          EOF
 
           cat > settings.gradle <<'EOF'
           pluginManagement {
@@ -69,8 +76,8 @@ jobs:
                   applicationId 'kr.jsw.industrymap'
                   minSdk 26
                   targetSdk 34
-                  versionCode 4
-                  versionName '4.0'
+                  versionCode 5
+                  versionName '5.0'
               }
               compileOptions {
                   sourceCompatibility JavaVersion.VERSION_17
@@ -79,6 +86,7 @@ jobs:
           }
           dependencies {
               implementation 'androidx.work:work-runtime:2.9.1'      // 30분마다 한 다리 알림 확인 (앱을 닫아도)
+              implementation 'androidx.core:core:1.13.1'             // 카드 그림 공유 (FileProvider)
           }
           tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
           EOF
@@ -104,6 +112,14 @@ jobs:
                           <category android:name="android.intent.category.LAUNCHER" />
                       </intent-filter>
                   </activity>
+                  <!-- 카드로 공유: 만든 그림을 다른 앱(카톡 등)에 넘길 때 쓰는 임시 파일 통로 -->
+                  <provider
+                      android:name="androidx.core.content.FileProvider"
+                      android:authorities="kr.jsw.industrymap.files"
+                      android:exported="false"
+                      android:grantUriPermissions="true">
+                      <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/share_paths" />
+                  </provider>
               </application>
           </manifest>
           EOF
@@ -291,8 +307,28 @@ jobs:
                       });
                   }
 
+                  // 카드로 공유: 화면이 만든 PNG(base64)를 임시 파일로 쓰고 안드로이드 공유 창을 연다 (웹뷰에는 navigator.share 가 없다)
                   @JavascriptInterface
-                  public int version() { return 4; }
+                  public boolean shareImage(String b64, String name, String text) {
+                      try {
+                          byte[] png = android.util.Base64.decode(b64, android.util.Base64.DEFAULT);
+                          java.io.File dir = new java.io.File(getCacheDir(), "share");
+                          dir.mkdirs();
+                          java.io.File f = new java.io.File(dir, "handari-card.png");
+                          try (java.io.FileOutputStream o = new java.io.FileOutputStream(f)) { o.write(png); }
+                          final Uri u = androidx.core.content.FileProvider.getUriForFile(MainActivity.this, "kr.jsw.industrymap.files", f);
+                          final Intent i = new Intent(Intent.ACTION_SEND).setType("image/png")
+                                  .putExtra(Intent.EXTRA_STREAM, u).putExtra(Intent.EXTRA_TEXT, text == null ? "" : text)
+                                  .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                          runOnUiThread(() -> startActivity(Intent.createChooser(i, "카드 공유")));
+                          return true;
+                      } catch (Exception e) {
+                          return false;
+                      }
+                  }
+
+                  @JavascriptInterface
+                  public int version() { return 5; }
               }
           }
           EOF

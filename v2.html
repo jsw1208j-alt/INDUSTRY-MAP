@@ -1248,6 +1248,14 @@ details.dx > .rw:first-of-type { border-top: 0; }
     else if (line && out.length === maxN) out[maxN - 1] = out[maxN - 1].slice(0, -1) + "…";
     return out;
   }
+  // 오래된 휴대폰 브라우저(아이폰 iOS 15 이하 등)에는 roundRect 가 없어 카드 그리기가 멈췄다
+  if (typeof CanvasRenderingContext2D !== "undefined" && !CanvasRenderingContext2D.prototype.roundRect) {
+    CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {
+      r = Math.min(Number(r) || 0, w / 2, h / 2);
+      this.moveTo(x + r, y); this.arcTo(x + w, y, x + w, y + h, r); this.arcTo(x + w, y + h, x, y + h, r);
+      this.arcTo(x, y + h, x, y, r); this.arcTo(x, y, x + w, y, r); this.closePath(); return this;
+    };
+  }
   function cardPill(c, x, y, text, fg, bg, size) {
     c.font = "700 " + size + "px " + CARD_F;
     var w = c.measureText(text).width + size * 1.1, h = size * 1.75;
@@ -1305,24 +1313,65 @@ details.dx > .rw:first-of-type { border-top: 0; }
     c.fillText((f.status === "confirmed" ? "언론 " + (f.outlets || 2) + "곳 확인" : "단독 보도") + " · 번지는 곳은 공급망 지도로 계산 · 투자 추천 아님", P, H - P - 22);
     return cv;
   }
+  // 공유: 누른 순간 바로 그림을 만들어 바로 공유 창을 연다.
+  //  - 아이폰 사파리·홈 화면 앱은 버튼을 누른 직후에만 공유 창을 허락한다. 글꼴을 기다리거나 toBlob 을 기다리면
+  //    그 사이 허락이 끝나 아무 일도 안 일어났다 → 그림은 toDataURL 로 그 자리에서 만들고, 글꼴은 미리 불러 둔다.
+  //  - 안드로이드 앱(웹뷰)은 navigator.share 가 없고 내려받기도 막혀 있다 → 앱의 HandariApp.shareImage 로 넘긴다.
+  //  - 둘 다 안 되면 카드 그림을 화면에 띄운다 (길게 눌러 저장 · 내려받기 · 링크 복사).
+  if (document.fonts && document.fonts.load) {
+    try { document.fonts.load("700 50px \"IBM Plex Sans KR\""); document.fonts.load("500 30px \"IBM Plex Sans KR\""); } catch (e) {}
+  }
+  function dataUrlFile(url, name) {
+    try {
+      if (typeof File !== "function") return null;
+      var bin = atob(url.split(",")[1]), arr = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      return new File([arr], name, { type: "image/png" });
+    } catch (e) { return null; }
+  }
+  function cardOverlay(url, name, link) {
+    var old = document.getElementById("card-ov"); if (old) old.remove();
+    var ov = document.createElement("div");
+    ov.id = "card-ov";
+    ov.setAttribute("style", "position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.72);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;gap:12px");
+    ov.innerHTML = '<img alt="공유 카드" style="max-width:100%;max-height:68vh;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.4)">' +
+      '<p style="color:#fff;font-size:14px;margin:0;text-align:center">그림을 길게 눌러 저장하거나 공유하세요</p>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">' +
+      '<a class="cta" data-ov="dl" style="background:#fff;color:#16201C">그림 내려받기</a>' +
+      '<button type="button" class="cta" data-ov="copy" style="background:#fff;color:#16201C">링크 복사</button>' +
+      '<button type="button" class="cta ghost" data-ov="close" style="color:#fff;border-color:#fff">닫기</button></div>';
+    ov.querySelector("img").src = url;
+    var dl = ov.querySelector('[data-ov="dl"]'); dl.href = url; dl.download = name;
+    ov.addEventListener("click", function (ev) {
+      var t = ev.target.getAttribute && ev.target.getAttribute("data-ov");
+      if (t === "close" || ev.target === ov) { ov.remove(); return; }
+      if (t === "copy") {
+        var ok = function () { ev.target.textContent = "복사됨"; };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(ok, function () { window.prompt("링크", link); });
+        else window.prompt("링크", link);
+      }
+    });
+    document.body.appendChild(ov);
+  }
   function shareCard(fid, btn) {
     var f = FBY[fid]; if (!f || !document.createElement("canvas").getContext) return;
-    var done = function () { if (btn) btn.disabled = false; };
-    if (btn) btn.disabled = true;
-    (document.fonts && document.fonts.load ? Promise.all([document.fonts.load("700 50px \"IBM Plex Sans KR\""), document.fonts.load("500 30px \"IBM Plex Sans KR\"")]).catch(function () {}) : Promise.resolve()).then(function () {
-      drawCard(f).toBlob(function (blob) {
-        if (!blob) return done();
-        var name = "한다리-" + (fKey(f) || "") + "-" + fid + ".png";
-        var file = typeof File === "function" ? new File([blob], name, { type: "image/png" }) : null;
-        var link = location.href.split("#")[0] + "#f-" + fid;
-        if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
-          navigator.share({ files: [file], title: "한다리", text: f.text + "\n" + link }).catch(function () {}).then(done);
-          return;
-        }
-        var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
-        document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500); done();
-      }, "image/png");
-    });
+    var url, name = "한다리-" + (fKey(f) || "") + "-" + fid + ".png", link = location.href.split("#")[0] + "#f-" + fid;
+    try { url = drawCard(f).toDataURL("image/png"); } catch (e) { window.alert("카드 그림을 만들지 못했습니다. 브라우저를 최신으로 바꿔 주세요."); return; }
+    var text = f.text + "\n" + link;
+    if (window.HandariApp && typeof HandariApp.shareImage === "function") {          // 안드로이드 앱
+      try { if (HandariApp.shareImage(url.split(",")[1], name, text)) return; } catch (e) {}
+    }
+    var file = dataUrlFile(url, name);
+    if (file && navigator.canShare && navigator.share) {
+      var can = false; try { can = navigator.canShare({ files: [file] }); } catch (e) {}
+      if (can) {
+        navigator.share({ files: [file], title: "한다리", text: text }).catch(function (e) {
+          if (!e || e.name !== "AbortError") cardOverlay(url, name, link);      // 사용자가 닫은 것이 아니면 그림을 띄운다
+        });
+        return;
+      }
+    }
+    cardOverlay(url, name, link);
   }
   function newPairsSection(n) {
     var L = ((WT && WT.new_pairs) || []).map(function (k) { return WT.pairs[k]; }).filter(function (p) { return p && coInfo(p.sup) && coInfo(p.cust); });

@@ -30,66 +30,79 @@
     "total": 1
    },
    {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "S-Oil",
+      "id": "soil",
+      "item": "납사",
+      "note": "DART 공급계약 1건 (최근 2026-01)",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
     "title": "경쟁·비교",
     "rows": [
      {
       "name": "LG화학",
       "id": "lgchem",
-      "item": "석유화학",
+      "item": "범용 석유화학(NCC)",
       "note": "",
       "ev": ""
      },
      {
       "name": "롯데케미칼",
       "id": "lotte",
-      "item": "석유화학",
+      "item": "범용 석유화학(NCC)",
       "note": "",
       "ev": ""
      },
      {
       "name": "한화솔루션",
       "id": "hsol",
-      "item": "석유화학",
-      "note": "",
-      "ev": ""
-     },
-     {
-      "name": "금호석유화학",
-      "id": "kumho",
-      "item": "석유화학",
+      "item": "범용 석유화학(NCC)",
       "note": "",
       "ev": ""
      },
      {
       "name": "다우",
       "id": "dow",
-      "item": "석유화학",
+      "item": "범용 석유화학(NCC)",
       "note": "",
       "ev": ""
      },
      {
       "name": "시노펙",
       "id": "sinopec",
-      "item": "석유화학",
+      "item": "범용 석유화학(NCC)",
       "note": "",
       "ev": ""
      },
      {
-      "name": "효성화학",
-      "id": "hschem",
-      "item": "석유화학",
+      "name": "라이온델바셀",
+      "id": "lyb",
+      "item": "범용 석유화학(NCC)",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "포모사플라스틱",
+      "id": "formosa",
+      "item": "범용 석유화학(NCC)",
       "note": "",
       "ev": ""
      },
      {
       "name": "BASF",
       "id": "basf",
-      "item": "석유화학",
+      "item": "범용 석유화학(NCC)",
       "note": "",
       "ev": ""
      }
     ],
-    "total": 16
+    "total": 8
    }
   ]
  },
@@ -368,7 +381,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-22T08:08:18+09:00"
+  "built_at": "2026-11-22T17:54:51+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {

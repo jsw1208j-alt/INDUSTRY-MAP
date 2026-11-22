@@ -93,8 +93,8 @@ def build(cos, chains, graph, weights, facts, deals, holds, earnings, cal, theme
     for cid, c in cos.items():
         card = card_of(cid) or {}
         es = by_co_edges.get(cid, [])
-        trade = [e for e in es if L.is_trade(e[2])]
-        other = [e for e in es if not L.is_trade(e[2])]
+        trade = [e for e in es if L.is_trade(e[2], e[4] if len(e) > 4 else None)]
+        other = [e for e in es if not L.is_trade(e[2], e[4] if len(e) > 4 else None)]
         sup, cust, seen = [], [], set()
         for e in trade:
             if e[1] == cid and ("s", e[0]) not in seen:

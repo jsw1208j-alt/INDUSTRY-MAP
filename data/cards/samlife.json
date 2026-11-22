@@ -17,19 +17,6 @@
  "chain": {
   "groups": [
    {
-    "title": "사는 곳 (공급사)",
-    "rows": [
-     {
-      "name": "한국 정부·국회",
-      "id": "korgov",
-      "item": "상법 개정·지배구조 규제",
-      "note": "이사 충실의무 확대(2025)",
-      "ev": "일반"
-     }
-    ],
-    "total": 1
-   },
-   {
     "title": "지분·협력·돈",
     "rows": [
      {
@@ -54,6 +41,13 @@
       "ev": "확인"
      },
      {
+      "name": "한국 정부·국회",
+      "id": "korgov",
+      "item": "상법 개정·지배구조 규제",
+      "note": "이사 충실의무 확대(2025)",
+      "ev": "일반"
+     },
+     {
       "name": "삼성카드",
       "id": "samcard",
       "item": "지분(최대주주)",
@@ -61,69 +55,34 @@
       "ev": "일반"
      }
     ],
-    "total": 4
+    "total": 5
    },
    {
     "title": "경쟁·비교",
     "rows": [
      {
-      "name": "삼성화재",
-      "id": "samfire",
-      "item": "보험",
-      "note": "",
-      "ev": ""
-     },
-     {
-      "name": "메리츠금융지주",
-      "id": "meritz",
-      "item": "보험",
-      "note": "",
-      "ev": ""
-     },
-     {
-      "name": "DB손해보험",
-      "id": "dbins",
-      "item": "보험",
-      "note": "",
-      "ev": ""
-     },
-     {
       "name": "한화생명",
       "id": "hanwhalife",
-      "item": "보험",
-      "note": "",
-      "ev": ""
-     },
-     {
-      "name": "현대해상",
-      "id": "hyundaimarine",
-      "item": "보험",
+      "item": "생명보험",
       "note": "",
       "ev": ""
      },
      {
       "name": "메트라이프",
       "id": "met",
-      "item": "보험",
-      "note": "",
-      "ev": ""
-     },
-     {
-      "name": "한화손해보험",
-      "id": "hanwhagi",
-      "item": "보험",
+      "item": "생명보험",
       "note": "",
       "ev": ""
      },
      {
       "name": "동양생명",
       "id": "tongyang",
-      "item": "보험",
+      "item": "생명보험",
       "note": "",
       "ev": ""
      }
     ],
-    "total": 9
+    "total": 3
    }
   ]
  },
@@ -335,7 +294,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-22T08:08:17+09:00"
+  "built_at": "2026-11-22T17:54:50+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {

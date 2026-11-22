@@ -54,6 +54,13 @@
     "title": "사는 곳 (공급사)",
     "rows": [
      {
+      "name": "현대로템",
+      "id": "rotem",
+      "item": "LNG 자가발전 설비",
+      "note": "DART 공급계약 1건 (최근 2024-12)",
+      "ev": "확인"
+     },
+     {
       "name": "발레",
       "id": "vale",
       "item": "철광석",
@@ -61,7 +68,7 @@
       "ev": "일반"
      }
     ],
-    "total": 1
+    "total": 2
    },
    {
     "title": "지분·협력·돈",
@@ -82,61 +89,61 @@
      {
       "name": "포스코홀딩스",
       "id": "posco",
-      "item": "철강",
-      "note": "",
-      "ev": ""
-     },
-     {
-      "name": "동국제강",
-      "id": "dongkuk",
-      "item": "철강",
-      "note": "",
-      "ev": ""
-     },
-     {
-      "name": "뉴코어",
-      "id": "nucor",
-      "item": "철강",
+      "item": "고로·판재",
       "note": "",
       "ev": ""
      },
      {
       "name": "일본제철",
       "id": "nippon",
-      "item": "철강",
+      "item": "고로·판재",
       "note": "",
       "ev": ""
      },
      {
       "name": "바오산강철",
       "id": "baosteel",
-      "item": "철강",
+      "item": "고로·판재",
       "note": "",
       "ev": ""
      },
      {
-      "name": "KG스틸",
-      "id": "kgsteel",
-      "item": "철강",
+      "name": "아르셀로미탈",
+      "id": "mt",
+      "item": "고로·판재",
       "note": "",
       "ev": ""
      },
      {
-      "name": "동국씨엠",
-      "id": "dkcm",
-      "item": "철강",
+      "name": "JFE홀딩스",
+      "id": "jfe",
+      "item": "고로·판재",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "클리블랜드클리프스",
+      "id": "clf",
+      "item": "고로·판재",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "동국제강",
+      "id": "dongkuk",
+      "item": "전기로·봉형강",
       "note": "",
       "ev": ""
      },
      {
       "name": "대한제강",
       "id": "dsr",
-      "item": "철강",
+      "item": "전기로·봉형강",
       "note": "",
       "ev": ""
      }
     ],
-    "total": 17
+    "total": 11
    }
   ]
  },
@@ -446,7 +453,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-22T08:08:16+09:00"
+  "built_at": "2026-11-22T17:54:50+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {

@@ -35,13 +35,16 @@ LOOKBACK = 30
 KST = dt.timezone(dt.timedelta(hours=9))
 
 # spread.js 와 같은 거래 구분
-RX_MONEY = re.compile(r"대금|요금|수수료|회사채|채권|자금|구독|광고비|약가|이자|비용|결정|배당")
+RX_MONEY = re.compile(r"대금|요금|수수료|회사채|채권|자금|구독|광고비|약가|이자|(?:^|[^장])비용|결정|배당")
 RX_STAKE = re.compile(r"최대주주|주주|지분|자회사|계열|투자|인수")
 RX_TECH = re.compile(r"라이선스|기술|옵션|IP|협력|공동|합작|협약|컨소시엄|의향서")
 NOT_RIVALS = re.compile(r"돈을 댄|투자한")
 
 
-def is_trade(w):
+def is_trade(w, m=None):
+    """거래인가. graph.json 거래 정보(e[4]['t'], tools/edge_types.py)가 있으면 그것을 따른다"""
+    if isinstance(m, dict) and m.get("t"):
+        return m["t"] == "trade"
     w = w or ""
     return not (RX_MONEY.search(w) or RX_STAKE.search(w) or RX_TECH.search(w))
 
@@ -214,7 +217,7 @@ def main(argv):
     facts = [(ch, f) for (ch, _), f in zip(facts, SR.apply_confirms([f for _, f in facts]))]   # 나중에 확인된 단독 보도
     old = W.load(ROOT / "data/lead.json", {}) or {}
     rows = dict(old.get("rows") or {})
-    new, start = judge(ledger, facts, SR.make(graph, [f for _, f in facts]), W.Resolver(companies, graph.get("names") or {}, alias), set(rows), today)
+    new, start = judge(ledger, facts, SR.make(graph, [f for _, f in facts]), W.Resolver(companies, graph.get("names") or {}, alias, graph.get("en")), set(rows), today)
     rows.update(new)
     G = SR.make(graph, [f for _, f in facts])
     sc = (W.load(ROOT / "config/score_rules.json", {}) or {}).get("lead") or {}

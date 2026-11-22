@@ -42,61 +42,40 @@
      {
       "name": "카카오페이",
       "id": "kakaopay",
-      "item": "결제·가상자산",
-      "note": "",
-      "ev": ""
-     },
-     {
-      "name": "두나무",
-      "id": "dunamu",
-      "item": "결제·가상자산",
-      "note": "",
-      "ev": ""
-     },
-     {
-      "name": "비자",
-      "id": "v",
-      "item": "결제·가상자산",
-      "note": "",
-      "ev": ""
-     },
-     {
-      "name": "마스터카드",
-      "id": "ma",
-      "item": "결제·가상자산",
-      "note": "",
-      "ev": ""
-     },
-     {
-      "name": "코인베이스",
-      "id": "coin",
-      "item": "결제·가상자산",
-      "note": "",
-      "ev": ""
-     },
-     {
-      "name": "서클",
-      "id": "crcl",
-      "item": "결제·가상자산",
+      "item": "국내 결제·카드",
       "note": "",
       "ev": ""
      },
      {
       "name": "KG이니시스",
       "id": "inicis",
-      "item": "결제·가상자산",
+      "item": "국내 결제·카드",
       "note": "",
       "ev": ""
      },
      {
       "name": "NHN KCP",
       "id": "kcp",
-      "item": "결제·가상자산",
+      "item": "국내 결제·카드",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "다날",
+      "id": "danal",
+      "item": "국내 결제·카드",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "삼성카드",
+      "id": "samcard",
+      "item": "국내 결제·카드",
       "note": "",
       "ev": ""
      }
     ],
-    "total": 14
+    "total": 5
    }
   ]
  },
@@ -364,7 +343,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-22T08:08:17+09:00"
+  "built_at": "2026-11-22T17:54:50+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {

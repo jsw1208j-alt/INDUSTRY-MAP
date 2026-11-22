@@ -17,7 +17,7 @@
  "chain": {
   "groups": [
    {
-    "title": "파는 곳 (고객)",
+    "title": "지분·협력·돈",
     "rows": [
      {
       "name": "한국 개인투자자",
@@ -33,63 +33,35 @@
     "title": "경쟁·비교",
     "rows": [
      {
-      "name": "SK리츠",
-      "id": "skreit",
-      "item": "리츠",
-      "note": "",
-      "ev": ""
-     },
-     {
-      "name": "롯데리츠",
-      "id": "lottereit",
-      "item": "리츠",
-      "note": "",
-      "ev": ""
-     },
-     {
-      "name": "ESR켄달스퀘어리츠",
-      "id": "esrks",
-      "item": "리츠",
-      "note": "",
-      "ev": ""
-     },
-     {
-      "name": "에퀴닉스",
-      "id": "eqix",
-      "item": "리츠",
-      "note": "",
-      "ev": ""
-     },
-     {
-      "name": "디지털리얼티",
-      "id": "dlr",
-      "item": "리츠",
-      "note": "",
-      "ev": ""
-     },
-     {
       "name": "신한알파리츠",
       "id": "shinhanalpha",
-      "item": "리츠",
-      "note": "",
-      "ev": ""
-     },
-     {
-      "name": "코람코라이프인프라리츠",
-      "id": "koramcolife",
-      "item": "리츠",
+      "item": "오피스 리츠",
       "note": "",
       "ev": ""
      },
      {
       "name": "한화리츠",
       "id": "hanwhareit",
-      "item": "리츠",
+      "item": "오피스 리츠",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "삼성FN리츠",
+      "id": "samsungfnreit",
+      "item": "오피스 리츠",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "KB스타리츠",
+      "id": "kbstar",
+      "item": "오피스 리츠",
       "note": "",
       "ev": ""
      }
     ],
-    "total": 11
+    "total": 4
    }
   ]
  },
@@ -307,7 +279,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-22T08:08:20+09:00"
+  "built_at": "2026-11-22T17:54:53+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {

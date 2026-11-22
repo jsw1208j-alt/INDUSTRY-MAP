@@ -10,6 +10,9 @@ E = json.loads(re.search(r"^const E = (\[.*?\]);$", s, re.M).group(1))
 INV = json.loads(re.search(r"^const INV = (\{.*?\});$", s, re.M).group(1))
 PEERS = json.loads(re.search(r"^const PEERS = (\[.*?\]);$", s, re.M).group(1))
 names = {k: [v[0], v[1], v[2], v[3]] for k, v in C.items()}
+# 영문 이름 (공시 상대방 이름 맞추기용: tools/weights.py Resolver)
+PROF = json.loads(re.search(r"^const PROF = (\{.*?\});$", s, re.M).group(1))
+en = {k: v[0] for k, v in PROF.items() if k in names and v and v[0]}
 # 설명(e[3])에 근거가 적힌 독점(대체 공급자가 없다 등)은 병목 계산이 '근거 있는 독점'으로 쓰게 표시한다
 SOLE = re.compile(r"(?<!비)독점\s*(공급|생산|기술|업체)|대체\s*공급(자|사)가\s*없|대체\s*불가|유일한\s*(공급|업체|회사)|단독\s*공급|하나뿐")
 ENDED = re.compile(r"공급\s*(종료|중단)|계약\s*(종료|해지)|거래\s*끊")
@@ -32,17 +35,29 @@ for c in (json.loads((ROOT / "config/core_edges.json").read_text(encoding="utf-8
         CORE[(c["sup"], c["cust"])] = c["src"]
 
 
-def meta2(e):
+import sys  # noqa: E402
+sys.path.insert(0, str(ROOT / "tools"))
+import edge_types as ET  # noqa: E402
+
+# 관계 종류(t)·표준 품목(it)·사람이 적은 시작·끝(since·until)·고객사 쪽 비중(cc): tools/edge_types.py 가 한 곳에서 정한다
+INFO = ET.classify(E)
+
+
+def meta2(e, info):
     m = meta(e)
     if (e[0], e[1]) in CORE:
         m["core"] = CORE[(e[0], e[1])]
+    m.update(info)
     return m
 
 
-edges = [[e[0], e[1], e[2], e[4] if isinstance(e[4], list) else [e[4]]] + ([meta2(e)] if meta2(e) else []) for e in E]
+edges = [[e[0], e[1], e[2], e[4] if isinstance(e[4], list) else [e[4]], meta2(e, i)] for e, i in zip(E, INFO)]
 missing = [k for k in CORE if not any((e[0], e[1]) == k for e in E)]
 if missing:
     print("핵심 거래 가운데 지도에 없는 짝:", missing)
 peers = [{"ch": p["ch"], "t": p["t"], "m": [x for x in p["m"] if x in names]} for p in PEERS]
-(ROOT / "data/graph.json").write_text(json.dumps({"names": names, "edges": edges, "inv": INV, "peers": peers}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+# 묶음 고객군과 그 안 회사 (config/entity_members.json): 번짐 계산이 묶음 칸 거래를 그 회사 거래로도 본다
+_gm = json.loads((ROOT / "config/entity_members.json").read_text(encoding="utf-8")).get("groups") if (ROOT / "config/entity_members.json").exists() else {}
+groups = {g: [m for m in ms if m in names] for g, ms in (_gm or {}).items() if g in names}
+(ROOT / "data/graph.json").write_text(json.dumps({"names": names, "edges": edges, "inv": INV, "peers": peers, "en": en, "groups": groups}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 print("graph", len(names), "회사", len(edges), "관계", len(peers), "경쟁 묶음")

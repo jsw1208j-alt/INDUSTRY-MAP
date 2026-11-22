@@ -54,6 +54,7 @@ def norm(s):
     t = unicodedata.normalize("NFKC", str(s)).replace("㈜", "(주)").strip().lower()
     t = re.sub(r"\(\s*(수요기관|구\s|舊)[^)]*\)", " ", t)
     t = KO_TAG.sub(" ", t)
+    t = re.sub(r"^the\s+", "", t)
     words = [w for w in re.split(r"[\s,]+", t) if w]
     while len(words) > 1 and re.sub(r"[.\-]", "", words[-1]) in EN_TAIL:
         words.pop()
@@ -92,7 +93,7 @@ def words(s):
 class Resolver:
     """계약 상대방 이름 → (id, 어떻게 맞췄는지)"""
 
-    def __init__(self, companies, graph_names, alias):
+    def __init__(self, companies, graph_names, alias, en_names=None):
         alias = alias or {}
         rx = lambda k: re.compile(alias[k]) if alias.get(k) else None  # noqa: E731
         self.skip, self.hidden, self.public = rx("skip"), rx("hidden"), rx("public")
@@ -109,6 +110,13 @@ class Resolver:
                 exact[norm(v[0])].add(cid)
         # 이름이 두 회사에 걸리면 자동 맞춤에서 뺀다
         self.exact = {k: next(iter(v)) for k, v in exact.items() if len(v) == 1}
+        # 영문 정식 이름 (지도 PROF, data/graph.json 의 en). 'The Boeing Company' 같은 해외 상대방을 맞춘다.
+        # 정확히 같을 때만 쓰고 앞부분 맞추기(_prefix)에는 넣지 않는다 (영문 낱말은 겹치기 쉽다)
+        en = defaultdict(set)
+        for cid, n in (en_names or {}).items():
+            if norm(n) and len(norm(n)) >= 3:
+                en[norm(n)].add(cid)
+        self.exact_en = {k: next(iter(v)) for k, v in en.items() if len(v) == 1 and k not in self.exact}
         self.prefix = sorted([k for k in self.exact if len(k) >= 2], key=len, reverse=True)
 
     def _direct(self, form):
@@ -122,6 +130,8 @@ class Resolver:
                 return sid, "sub"
         if k in self.exact:
             return self.exact[k], "exact"
+        if k in self.exact_en:
+            return self.exact_en[k], "exact"
         return None, None
 
     def _prefix(self, form):
@@ -426,7 +436,7 @@ def main(argv):
     rows, added = merge_ledger(ledger, deals, today)
     # 손으로 채운 지난 공시 (tools/contracts_backfill.py). 같은 접수번호는 매시간 장부 쪽을 쓴다.
     old = (load(ROOT / "data/contracts_old.json", {}) or {}).get("rows") or {}
-    resolve = Resolver(companies, graph.get("names") or {}, alias)
+    resolve = Resolver(companies, graph.get("names") or {}, alias, graph.get("en"))
     import customers as CU  # noqa: E402  (같은 그룹 이름: SK·LG·한화·HD현대 …)
     gnames = graph.get("names") or {}
 

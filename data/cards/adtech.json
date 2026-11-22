@@ -20,11 +20,31 @@
     "title": "파는 곳 (고객)",
     "rows": [
      {
+      "name": "지멘스",
+      "id": "siemens",
+      "item": "주문형 반도체(ASIC) 개발",
+      "note": "DART 공급계약 1건 (최근 2023-08)",
+      "ev": "확인"
+     },
+     {
       "name": "삼성전자",
       "id": "sec",
       "item": "파운드리 설계 대행",
       "note": "",
       "ev": "일반"
+     }
+    ],
+    "total": 2
+   },
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "오픈엣지테크놀로지",
+      "id": "openedges",
+      "item": "반도체 설계 IP 라이선스",
+      "note": "DART 공급계약 1건 (최근 2025-06)",
+      "ev": "확인"
      }
     ],
     "total": 1
@@ -77,19 +97,19 @@
      {
       "name": "오픈엣지테크놀로지",
       "id": "openedges",
-      "item": "국내 팹리스·반도체 IP",
+      "item": "반도체 IP·디자인하우스",
       "note": "",
       "ev": ""
      },
      {
       "name": "칩스앤미디어",
       "id": "chipsmedia",
-      "item": "국내 팹리스·반도체 IP",
+      "item": "반도체 IP·디자인하우스",
       "note": "",
       "ev": ""
      }
     ],
-    "total": 14
+    "total": 8
    }
   ]
  },
@@ -366,7 +386,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-22T10:45:59+09:00"
+  "built_at": "2026-11-22T17:54:51+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {

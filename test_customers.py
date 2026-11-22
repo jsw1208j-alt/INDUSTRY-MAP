@@ -139,5 +139,27 @@ class Run(unittest.TestCase):
         self.assertEqual(again[4]["docs"], 0)                       # 같은 보고서는 다시 읽지 않음
 
 
+class Precision(unittest.TestCase):
+    """2026-11-22 정밀도 점검에서 나온 오류들"""
+    def test_group_share_is_not_one_company(self):
+        t = "에너지소재사업부문은 Ultium Cells, LG에너지솔루션, 삼성SDI, SK온 등 53.7% 입니다. 내화물은 ㈜포스코 외 2개사 14.5%"
+        self.assertEqual(C.from_sentence(t, "revenue"), [])
+
+    def test_side_follows_nearest_keyword(self):
+        t = "주요 매출처는 한빛전자(38.2%)이며, 주요 원재료 매입처는 한빛소재(12.0%) 입니다."
+        got = {(n, sd) for n, _, sd, _ in C.from_sentence(t, "revenue")}
+        self.assertEqual(got, {("한빛전자", "revenue"), ("한빛소재", "cost")})
+
+    def test_quote_shows_name_and_number(self):
+        t = "가" * 300 + " 주요 매출처는 한빛전자(38.2%) 입니다."
+        q = C.from_sentence(t, "revenue")[0][3]
+        self.assertIn("한빛전자", q)
+        self.assertIn("38.2", q)
+
+    def test_other_bucket_dropped(self):
+        t = "주요 매출처 비중은 ㈜포스코 13%, 한국가스공사 12%, 기타거래처 64%"
+        self.assertEqual([n for n, *_ in C.from_sentence(t, "revenue")], ["포스코", "한국가스공사"])
+
+
 if __name__ == "__main__":
     unittest.main()

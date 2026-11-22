@@ -7,7 +7,10 @@
     "엘아이지디펜스앤에어로스페이스": "lignex1",
     "엘지유플러스": "lguplus",
     "한국수력원자력": "khnp",
-    "엘지씨엔에스": "lgcns"
+    "엘지씨엔에스": "lgcns",
+    "QatarEnergy LNG": "qatar",
+    "SAUDI ARABIAN OIL COMPANY": "aramco",
+    "JIANGSU YANGZIJIANG SHIPBUILDING": "yzj"
   },
   "_subs_설명": "자회사·지사 이름 → 모회사 id. 화면에는 '자회사 포함'으로 보인다. 회사가 실제로 그 모회사 아래에 있을 때만 적는다.",
   "subs": {
@@ -34,7 +37,20 @@
     "케이티클라우드": "kt",
     "Siemens Industry Software": "siemens",
     "앰코테크놀로지코리아": "amkor",
-    "포스코플로우": "posco"
+    "포스코플로우": "posco",
+    "Mitsubishi Power": "mhi",
+    "HD Hyundai Electric America": "hde",
+    "ILJIN Electric USA": "iljin",
+    "HICO America": "hyosung",
+    "Hanwha WB Advanced System": "hanwhaaero",
+    "HyAxiom": "doosanfc",
+    "TotalEnergies Trading": "tte",
+    "SK에너지": "skinno",
+    "에스케이에너지": "skinno",
+    "SK지오센트릭": "skinno",
+    "에스케이지오센트릭": "skinno",
+    "에스케이피아이씨글로벌": "skinno",
+    "SK피아이씨글로벌": "skinno"
   },
   "_groups_설명": "이름을 밝히지 않은 상대방을 지도의 묶음 칸으로 보낸다. 위에서부터 먼저 맞는 것.",
   "groups": [

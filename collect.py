@@ -106,32 +106,54 @@ HANGUL = re.compile(r"[가-힣]")
 LATIN_OR_DIGIT = re.compile(r"[A-Za-z0-9]")
 
 
+# 제목 끝에 붙는 출처 꼬리: 블로그·카페 글이 '… : 네이버 블로그'로 오면 네이버가 태그되던 것
+SOURCE_TAIL = re.compile(r"\s*[:|\-–]\s*(?:네이버|다음|티스토리|브런치)\s*(?:블로그|포스트|프리미엄\s*콘텐츠|카페|스토리)?\s*$")
+# 리포트 제목의 작성 증권사: '[리포트 브리핑]한세실업 … - NH투자증권' 의 NH투자증권은 기사 대상이 아니다
+REPORT = re.compile(r"목표가|투자의견|리포트|브리핑|커버리지|레이팅")
+# 그룹 이름만으로 된 지주사 별칭. 같은 제목에 그 그룹 계열사가 따로 나오면 지주사로 보지 않는다 ('LG전자 … LG 경쟁력')
+GROUP_WORDS = {"LG": "LG", "SK": "SK", "한화": "한화", "GS": "GS", "LS": "LS", "두산": "두산", "CJ": "CJ", "HD현대": "HD현대",
+               "롯데": "롯데", "효성": "효성", "카카오": "카카오", "삼성": "삼성", "현대": "현대", "포스코": "포스코"}
+
+
 class Tagger:
     """기사 제목에서 종목 이름을 찾는다.
 
     - 긴 이름부터 맞춘다: 'LG에너지솔루션'이 잡히면 그 안의 'LG'는 따로 잡지 않는다.
     - 영문 이름은 앞뒤가 영문·숫자가 아닐 때만 인정한다: 'KT'는 'KTX'에서 안 잡힌다.
-    - 두 글자 이하 한글 이름은 앞 글자가 한글이 아닐 때만 인정한다: '델'은 '모델'에서 안 잡힌다.
+    - 한글 이름은 앞 글자가 한글이 아닐 때만 인정한다: '델'은 '모델', '파라다이스'는 '펫파라다이스',
+      '클리오'는 '위클리오늘'에서 안 잡힌다 (2026-11-22부터 두 글자보다 긴 이름에도 적용).
     - block_after: 이름 바로 뒤에 이 글자가 오면 무시한다: '메타버스', 'LG트윈스'.
+    - en: 영문 정식 이름은 대소문자까지 같을 때만 ('Broadcom' 은 잡고 'broadcom' 은 안 잡는다).
+    - 제목 끝 출처 꼬리(': 네이버 블로그')는 보지 않는다.
+    - 리포트 제목에서 작성 증권사는 빼고(다른 회사가 같이 잡혔을 때), 그룹 이름만 잡힌 지주사는
+      같은 그룹 계열사가 따로 잡히면 뺀다.
+    정확도는 tools/tag_eval.py 가 config/tag_gold.json(사람이 확인한 제목 200건)으로 잰다.
     """
 
     def __init__(self, companies):
         self.entries = []
+        self.names = {}
         for cid, c in companies.items():
+            self.names[cid] = c.get("name") or ""
             for a in c.get("aliases", []):
                 if a:
-                    self.entries.append((a, cid, c.get("block_after", [])))
+                    self.entries.append((a, cid, c.get("block_after", []), False))
+            for a in c.get("en", []) or []:
+                if a and len(a) >= 3:
+                    self.entries.append((a, cid, c.get("block_after", []), True))
         self.entries.sort(key=lambda e: -len(e[0]))
 
     def tag(self, text):
+        text = SOURCE_TAIL.sub("", text or "")
         taken = [False] * len(text)
-        found = []
+        found, via = [], {}
         low = text.lower()
-        for alias, cid, block_after in self.entries:
-            a = alias.lower()
+        for alias, cid, block_after, exact in self.entries:
+            a = alias if exact else alias.lower()
+            hay = text if exact else low
             start = 0
             while True:
-                i = low.find(a, start)
+                i = hay.find(a, start)
                 if i < 0:
                     break
                 j = i + len(a)
@@ -143,7 +165,7 @@ class Tagger:
                 if not HANGUL.search(alias):
                     if (before and LATIN_OR_DIGIT.match(before)) or (after and LATIN_OR_DIGIT.match(after[0])):
                         continue
-                elif len(alias) <= 2 and before and HANGUL.match(before):
+                elif before and HANGUL.match(before) and HANGUL.match(alias[0]):
                     continue
                 if any(after.startswith(b) for b in block_after):
                     continue
@@ -151,10 +173,19 @@ class Tagger:
                     taken[k] = True
                 if cid not in found:
                     found.append(cid)
+                    via[cid] = alias
+        # 그룹 이름만으로 잡힌 지주사: 같은 그룹 계열사가 따로 잡혔으면 뺀다
+        for cid in list(found):
+            g = GROUP_WORDS.get(via.get(cid, ""))
+            if g and any(o != cid and self.names.get(o, "").startswith(g) for o in found):
+                found.remove(cid)
+        # 리포트 작성 증권사
+        if REPORT.search(text) and len(found) > 1:
+            for cid in list(found):
+                if self.names.get(cid, "").endswith("증권") and len(found) > 1:
+                    found.remove(cid)
         return found
 
-
-# ───────────────────────── 언론사 등급
 
 class Tiers:
     """언론사 이름이나 사이트 주소로 등급(1이 가장 높음)을 정한다."""

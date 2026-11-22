@@ -82,63 +82,56 @@
     "title": "경쟁·비교",
     "rows": [
      {
-      "name": "현대차",
-      "id": "hmc",
-      "item": "완성차",
-      "note": "",
-      "ev": ""
-     },
-     {
-      "name": "기아",
-      "id": "kia",
-      "item": "완성차",
-      "note": "",
-      "ev": ""
-     },
-     {
-      "name": "토요타",
-      "id": "toyota",
-      "item": "완성차",
-      "note": "",
-      "ev": ""
-     },
-     {
-      "name": "폭스바겐",
-      "id": "vw",
-      "item": "완성차",
-      "note": "",
-      "ev": ""
-     },
-     {
-      "name": "GM",
-      "id": "gm",
-      "item": "완성차",
-      "note": "",
-      "ev": ""
-     },
-     {
-      "name": "포드",
-      "id": "ford",
-      "item": "완성차",
-      "note": "",
-      "ev": ""
-     },
-     {
       "name": "BYD",
       "id": "byd",
-      "item": "완성차",
+      "item": "전기차 전문",
       "note": "",
       "ev": ""
      },
      {
-      "name": "스텔란티스",
-      "id": "stla",
-      "item": "완성차",
+      "name": "리비안",
+      "id": "rivian",
+      "item": "전기차 전문",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "레인보우로보틱스",
+      "id": "rainbow",
+      "item": "휴머노이드",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "피규어 AI",
+      "id": "figure",
+      "item": "휴머노이드",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "유비테크",
+      "id": "ubtech",
+      "item": "휴머노이드",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "유니트리",
+      "id": "unitree",
+      "item": "휴머노이드",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "보스턴 다이내믹스",
+      "id": "bd",
+      "item": "휴머노이드",
       "note": "",
       "ev": ""
      }
     ],
-    "total": 34
+    "total": 7
    }
   ]
  },
@@ -475,7 +468,7 @@
   "manual": true,
   "reviewed": false,
   "ai_assisted": true,
-  "built_at": "2026-11-22T08:08:16+09:00"
+  "built_at": "2026-11-22T17:54:49+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {

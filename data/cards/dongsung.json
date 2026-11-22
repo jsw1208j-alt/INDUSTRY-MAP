@@ -20,6 +20,20 @@
     "title": "파는 곳 (고객)",
     "rows": [
      {
+      "name": "HD현대삼호",
+      "id": "samho",
+      "item": "LNG 화물창 보냉재",
+      "note": "DART 공급계약 3건 (최근 2026-06)",
+      "ev": "확인"
+     },
+     {
+      "name": "한화오션",
+      "id": "hanwhaocean",
+      "item": "LNG 화물창 보냉재",
+      "note": "DART 공급계약 1건 (최근 2024-03)",
+      "ev": "확인"
+     },
+     {
       "name": "HD현대중공업",
       "id": "hhi",
       "item": "화물창 보냉재",
@@ -34,7 +48,7 @@
       "ev": "일반"
      }
     ],
-    "total": 2
+    "total": 4
    },
    {
     "title": "경쟁·비교",
@@ -309,7 +323,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-22T08:08:16+09:00"
+  "built_at": "2026-11-22T17:54:50+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {

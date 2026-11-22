@@ -14,13 +14,20 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 RULES = ROOT / "config/spread_rules.json"
 
-RX_MONEY = re.compile(r"대금|요금|수수료|회사채|채권|자금|구독|광고비|약가|이자|비용|결정|배당")
+RX_MONEY = re.compile(r"대금|요금|수수료|회사채|채권|자금|구독|광고비|약가|이자|(?:^|[^장])비용|결정|배당")   # '장비용'은 돈이 아니다
 RX_STAKE = re.compile(r"최대주주|주주|지분|자회사|계열|투자|인수")
 RX_TECH = re.compile(r"라이선스|기술|옵션|IP|협력|공동|합작|협약|컨소시엄|의향서")
 NOT_RIVALS = re.compile(r"돈을 댄|투자한")
+TODAY = __import__("datetime").date.today().isoformat()[:7]   # until(YYYY-MM)과 견준다
 
 
-def rel_type(w):
+TYPES = ("trade", "stake", "tech", "money", "policy")
+
+
+def rel_type(w, m=None):
+    """관계 종류. tools/edge_types.py 가 graph.json 거래 정보(e[4]['t'])에 넣은 값이 먼저, 없을 때만 낱말로 짐작"""
+    if isinstance(m, dict) and m.get("t") in TYPES:
+        return m["t"]
     w = w or ""
     if RX_MONEY.search(w):
         return "money"
@@ -96,6 +103,14 @@ def fact_hold(R, f):
     return "single"
 
 
+class Partner(tuple):
+    """(상대 id, 품목). grp: 묶음 고객군을 거쳐 잡혔으면 그 묶음 id (방향은 추정)"""
+    def __new__(cls, t, grp=None):
+        o = super().__new__(cls, t)
+        o.grp = grp
+        return o
+
+
 class Graph:
     def __init__(self, graph, rules=None, pair=None, direct=None, is_ent=None):
         self.ins, self.outs, self.peers_of = {}, {}, {}
@@ -107,10 +122,21 @@ class Graph:
         for e in (graph or {}).get("edges") or []:
             if len(e) > 4 and isinstance(e[4], dict) and e[4].get("ended"):
                 continue
+            if len(e) > 4 and isinstance(e[4], dict) and e[4].get("until") and str(e[4]["until"]) < TODAY:
+                continue
             if len(e) > 4 and isinstance(e[4], dict) and e[4].get("core"):
                 self.core[e[0] + ">" + e[1]] = e[4]["core"]
             self.outs.setdefault(e[0], []).append(e)
             self.ins.setdefault(e[1], []).append(e)
+        # 묶음 고객군(config/entity_members.json → graph.json groups): spread.js build 와 같은 순서로 붙인다
+        for g, members in ((graph or {}).get("groups") or {}).items():
+            for m in members:
+                for e in list(self.ins.get(g) or []):
+                    if e[0] != m:
+                        self.ins.setdefault(m, []).append([e[0], m, e[2], e[3], dict(e[4] if len(e) > 4 and isinstance(e[4], dict) else {}, grp=g)])
+                for e in list(self.outs.get(g) or []):
+                    if e[1] != m:
+                        self.outs.setdefault(m, []).append([m, e[1], e[2], e[3], dict(e[4] if len(e) > 4 and isinstance(e[4], dict) else {}, grp=g)])
         for p in (graph or {}).get("peers") or []:
             if NOT_RIVALS.search(p.get("t") or ""):
                 continue
@@ -119,7 +145,7 @@ class Graph:
 
     @staticmethod
     def _pick(lst, idx, chain, strict):
-        typed = [e for e in (lst or []) if rel_type(e[2]) == "trade"]
+        typed = [e for e in (lst or []) if rel_type(e[2], e[4] if len(e) > 4 else None) == "trade"]
         use = [e for e in typed if chain in (e[3] or [])] if chain else typed
         if not use and not strict:
             use = typed
@@ -128,7 +154,7 @@ class Graph:
             if e[idx] in seen:
                 continue
             seen.add(e[idx])
-            out.append((e[idx], e[2]))
+            out.append(Partner((e[idx], e[2]), (e[4] or {}).get("grp") if len(e) > 4 and isinstance(e[4], dict) else None))
         return out
 
     def partners(self, co, chain, strict=False):
@@ -257,15 +283,17 @@ def spread(G, fact):
         if e.get("sup") or e.get("cust"):
             p = G.partners(co, chain, False)
             if e.get("sup"):
-                for i, label in p["sup"]:
+                for x in p["sup"]:
+                    i, label = x
                     if not item_ok(R, fs, label):
                         continue
-                    put(i, "" if hold else e["sup"], 1, co, "sup", label, not strong(G, i, co))
+                    put(i, "" if hold else e["sup"], 1, co, "sup", label, bool(x.grp) or not strong(G, i, co))
             if e.get("cust"):
-                for i, label in p["cust"]:
+                for x in p["cust"]:
+                    i, label = x
                     if not item_ok(R, fs, label):
                         continue
-                    put(i, "" if hold else e["cust"], 1, co, "cust", label, not strong(G, co, i))
+                    put(i, "" if hold else e["cust"], 1, co, "cust", label, bool(x.grp) or not strong(G, co, i))
         if e.get("peer") and not hold and peer_ok(G, fact, e):
             for i, label in G.rivals(co, chain):
                 if fact.get("peer_only") is not None and i not in fact["peer_only"]:

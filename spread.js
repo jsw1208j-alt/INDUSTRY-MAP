@@ -25,10 +25,13 @@
   "use strict";
 
   // 관계 설명(품목)으로 거래·지분·기술·자금을 가른다. 번지는 계산에는 거래만 쓴다.
-  var RX_MONEY = /대금|요금|수수료|회사채|채권|자금|구독|광고비|약가|이자|비용|결정|배당/;
+  var RX_MONEY = /대금|요금|수수료|회사채|채권|자금|구독|광고비|약가|이자|(^|[^장])비용|결정|배당/;   // '장비용'은 돈이 아니다
   var RX_STAKE = /최대주주|주주|지분|자회사|계열|투자|인수/;
   var RX_TECH = /라이선스|기술|옵션|IP|협력|공동|합작|협약|컨소시엄|의향서/;
-  function relType(w) {
+  // 관계 종류는 tools/edge_types.py 가 정해 data/graph.json 거래 정보(e[4].t)에 넣는다. 그게 없을 때만 낱말로 짐작한다.
+  var TYPES = { trade: 1, stake: 1, tech: 1, money: 1, policy: 1 };
+  function relType(w, m) {
+    if (m && TYPES[m.t]) return m.t;
     w = w || "";
     if (RX_MONEY.test(w)) return "money";
     if (RX_STAKE.test(w)) return "stake";
@@ -37,6 +40,7 @@
   }
 
   var NOT_RIVALS = /돈을 댄|투자한/;
+  var TODAY = new Date().toISOString().slice(0, 7);   // until(YYYY-MM)과 견준다
 
   // ── 규칙 읽기
   function compile(rules) {
@@ -128,9 +132,25 @@
       R: compile(opts.rules), pair: opts.pair || null, direct: opts.direct || null, core: {} };
     (edges || []).forEach(function (e) {
       if (e[4] && e[4].ended) return;                 // 끝난 거래 (지도에 '종료'로 적힌 것)
+      if (e[4] && e[4].until && e[4].until < TODAY) return;   // 끝난 날이 적힌 거래 (config/edge_meta.json until)
       if (e[4] && e[4].core) G.core[e[0] + ">" + e[1]] = e[4].core;   // 사람이 출처를 붙여 지정한 핵심 거래 (config/core_edges.json)
       (G.outs[e[0]] = G.outs[e[0]] || []).push(e);
       (G.ins[e[1]] = G.ins[e[1]] || []).push(e);
+    });
+    // 묶음 고객군(하이퍼스케일러 등, config/entity_members.json): 묶음 칸의 거래를 그 안 회사의 거래로도 본다.
+    // 그 회사 쪽(ins/outs[회사])에만 넣는다. 공급사 쪽 사실이 고객 다섯 곳에 한꺼번에 퍼지지 않게.
+    var GRP = opts.groups || {};
+    Object.keys(GRP).forEach(function (g) {
+      (GRP[g] || []).forEach(function (m) {
+        (G.ins[g] || []).forEach(function (e) {
+          if (e[0] === m) return;
+          (G.ins[m] = G.ins[m] || []).push([e[0], m, e[2], e[3], Object.assign({}, e[4] || {}, { grp: g })]);
+        });
+        (G.outs[g] || []).forEach(function (e) {
+          if (e[1] === m) return;
+          (G.outs[m] = G.outs[m] || []).push([m, e[1], e[2], e[3], Object.assign({}, e[4] || {}, { grp: g })]);
+        });
+      });
     });
     (peers || []).forEach(function (p) {
       if (NOT_RIVALS.test(p.t || "")) return;         // 같은 일을 하는 회사가 아니라 같은 곳에 투자한 회사 묶음은 경쟁사로 보지 않는다
@@ -143,7 +163,7 @@
 
   // 거래 상대. strict 이면 그 산업 지도 안의 거래만, 아니면 그 산업 거래가 없을 때 전체 거래로 넓힌다.
   function pick(list, idx, chain, strict) {
-    var typed = (list || []).filter(function (e) { return relType(e[2]) === "trade"; });
+    var typed = (list || []).filter(function (e) { return relType(e[2], e[4]) === "trade"; });
     var use = chain ? typed.filter(function (e) { return inChain(e, chain); }) : typed;
     if (!use.length && !strict) use = typed;
     var seen = {}, out = [];
@@ -151,7 +171,9 @@
       var o = e[idx];
       if (seen[o]) return;
       seen[o] = 1;
-      out.push({ id: o, label: e[2] });
+      var x = { id: o, label: e[2] };
+      if (e[4] && e[4].grp) x.grp = e[4].grp;         // 묶음 고객군을 거쳐 잡힌 상대
+      out.push(x);
     });
     return out;
   }
@@ -221,11 +243,11 @@
         var p = partners(G, e.co, chain, false);
         if (e.sup) p.sup.forEach(function (x) {
           if (!itemOK(R, fs, x.label)) return;
-          put(x.id, hold ? "" : e.sup, 1, e.co, "sup", x.label, !strong(G, x.id, e.co));
+          put(x.id, hold ? "" : e.sup, 1, e.co, "sup", x.label, x.grp || !strong(G, x.id, e.co));
         });
         if (e.cust) p.cust.forEach(function (x) {
           if (!itemOK(R, fs, x.label)) return;
-          put(x.id, hold ? "" : e.cust, 1, e.co, "cust", x.label, !strong(G, e.co, x.id));
+          put(x.id, hold ? "" : e.cust, 1, e.co, "cust", x.label, x.grp || !strong(G, e.co, x.id));
         });
       }
       if (e.peer && !hold && peerOK(G, fact, e)) rivals(G, e.co, chain).forEach(function (x) {

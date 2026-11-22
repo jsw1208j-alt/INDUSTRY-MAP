@@ -27,6 +27,20 @@
       "ev": "확인"
      },
      {
+      "name": "CATL",
+      "id": "catl",
+      "item": "LFP 기술 라이선스",
+      "note": "미시간 공장",
+      "ev": "확인"
+     },
+     {
+      "name": "LG에너지솔루션",
+      "id": "lgensol",
+      "item": "전기차 배터리",
+      "note": "DART 공급계약 1건 (최근 2025-12)",
+      "ev": "확인"
+     },
+     {
       "name": "한온시스템",
       "id": "hanon",
       "item": "공조·열관리",
@@ -48,20 +62,7 @@
       "ev": "일반"
      }
     ],
-    "total": 4
-   },
-   {
-    "title": "지분·협력·돈",
-    "rows": [
-     {
-      "name": "CATL",
-      "id": "catl",
-      "item": "LFP 기술 라이선스",
-      "note": "미시간 공장",
-      "ev": "확인"
-     }
-    ],
-    "total": 1
+    "total": 6
    },
    {
     "title": "경쟁·비교",
@@ -69,61 +70,61 @@
      {
       "name": "현대차",
       "id": "hmc",
-      "item": "완성차",
+      "item": "대중 브랜드 완성차",
       "note": "",
       "ev": ""
      },
      {
       "name": "기아",
       "id": "kia",
-      "item": "완성차",
+      "item": "대중 브랜드 완성차",
       "note": "",
       "ev": ""
      },
      {
       "name": "토요타",
       "id": "toyota",
-      "item": "완성차",
+      "item": "대중 브랜드 완성차",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "혼다",
+      "id": "honda",
+      "item": "대중 브랜드 완성차",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "닛산",
+      "id": "nissan",
+      "item": "대중 브랜드 완성차",
       "note": "",
       "ev": ""
      },
      {
       "name": "폭스바겐",
       "id": "vw",
-      "item": "완성차",
+      "item": "대중 브랜드 완성차",
       "note": "",
       "ev": ""
      },
      {
       "name": "GM",
       "id": "gm",
-      "item": "완성차",
-      "note": "",
-      "ev": ""
-     },
-     {
-      "name": "테슬라",
-      "id": "tsla",
-      "item": "완성차",
-      "note": "",
-      "ev": ""
-     },
-     {
-      "name": "BYD",
-      "id": "byd",
-      "item": "완성차",
+      "item": "대중 브랜드 완성차",
       "note": "",
       "ev": ""
      },
      {
       "name": "스텔란티스",
       "id": "stla",
-      "item": "완성차",
+      "item": "대중 브랜드 완성차",
       "note": "",
       "ev": ""
      }
     ],
-    "total": 16
+    "total": 10
    }
   ]
  },
@@ -399,7 +400,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-22T08:08:16+09:00"
+  "built_at": "2026-11-22T17:54:50+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {

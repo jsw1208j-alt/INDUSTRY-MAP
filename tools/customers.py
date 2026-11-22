@@ -47,7 +47,7 @@ LOOK_MONTHS = 15            # 이만큼 안의 가장 최근 정기보고서
 KEY = re.compile(r"주요\s*(?:매출처|고객사?|거래처|판매처|매입처|공급처|공급업체)|(?:주요\s*)?원재료\s*매입처")
 COST = re.compile(r"매입처|공급처|공급업체|원재료")
 ANON = re.compile(r"^(?:고객사?|거래처|매출처|매입처|해외|국내)?\s*[A-Z](?:\s*사|社)?$|^[A-Z]\s*(?:고객|거래처)$")
-BAD = re.compile(r"^(?:합\s*계|총\s*계|소\s*계|계|기\s*타|기타\s*매출처|내수|수출|국내|해외|전체|매출액?|비중|비율|구\s*분|"
+BAD = re.compile(r"^(?:합\s*계|총\s*계|소\s*계|계|기\s*타|기타\s*(?:매출처|거래처|고객사?|매입처|업체)|내수|수출|국내|해외|전체|매출액?|비중|비율|구\s*분|"
                  r"제품|상품|용역|매출처|매입처|거래처|고객|주요\s*고객|당기|전기|전년)$")
 NOTNAME = re.compile(r"매출|비중|증가|감소|전년|대비|이상|이하|차지|억원|백만원|천원")
 PAIR = re.compile(r"(?P<name>[가-힣A-Za-z0-9&.\-·() ]{2,40}?)\s*[\(:：]?\s*(?:매출\s*비중\s*|약\s*)?"
@@ -90,14 +90,27 @@ def ok_name(n):
     return not re.fullmatch(r"[\d.,%\s]+", n)
 
 
+GROUP_SHARE = re.compile(r"(?:^|\s)등\s*$|외\s*\d*\s*(?:개\s*)?(?:사|곳)?\s*$")
+
+
 def from_sentence(s, side):
-    """문단 한 개에서 (이름, 비중, 쪽, 근거 문장)"""
+    """문단 한 개에서 (이름, 비중, 쪽, 근거 문장)
+    - 쪽(매출처/매입처)은 문단 전체가 아니라 그 숫자 바로 앞에 나온 마지막 '주요 매출처·매입처' 말로 정한다
+      (한 문단에 '주요 매출처'와 '원재료'가 같이 나오면 방향이 뒤집히던 것을 막는다)
+    - 'SK온 등 53.7%'·'포스코 외 2개사 30%' 처럼 여러 회사를 합친 비중은 한 회사 비중이 아니므로 버린다
+    - 근거는 문단 앞 200자가 아니라 그 숫자 주변 글이다 (화면에서 이름과 숫자가 같이 보이게)"""
     out = []
     for m in PAIR.finditer(s):
-        name, pct = clean_name(m.group("name")), float(m.group("pct"))
+        raw = re.split(r"[.。]\s|(?:는|은|로는|으로는|:)\s", m.group("name"))[-1].strip()   # 앞 문장·'매입처는' 같은 말은 이름이 아니다
+        name, pct = clean_name(raw), float(m.group("pct"))
         if not ok_name(name) or not (0 < pct <= 100):
             continue
-        out.append((name, pct, side, s[:200]))
+        if GROUP_SHARE.search(raw):
+            continue
+        keys = list(KEY.finditer(s, 0, m.start("pct")))
+        sd = ("cost" if COST.search(keys[-1].group(0)) else "revenue") if keys else side
+        a = max(0, m.start() - 80)
+        out.append((name, pct, sd, ("…" if a else "") + s[a:m.end() + 20]))
     return out
 
 
@@ -131,6 +144,8 @@ def from_table(tbl, side):
             continue
         name, pct = clean_name(r[nc]), _num(r[pc])
         if pct is None or not ok_name(name) or not (0 < pct <= 100):
+            continue
+        if GROUP_SHARE.search(r[nc].strip()):        # '풍산 등' 처럼 여러 회사를 합친 줄
             continue
         out.append((name, pct, side, ("표: " + " | ".join(r))[:200]))
     return out
@@ -177,7 +192,7 @@ def judge(pairs, companies, graph, holding_by):
     import lead as L
     lab = {}
     for e in graph.get("edges") or []:
-        lab.setdefault((e[0], e[1]), []).append(e[2])
+        lab.setdefault((e[0], e[1]), []).append((e[2], e[4] if len(e) > 4 else None))
     names = graph.get("names") or {}
 
     def nm(i):
@@ -185,7 +200,7 @@ def judge(pairs, companies, graph, holding_by):
     for k, v in pairs.items():
         s, c = k.split(">")
         ls = lab.get((s, c))
-        v["edge"] = (1 if any(L.is_trade(w) for w in ls) else 2) if ls else (-1 if (c, s) in lab else 0)
+        v["edge"] = (1 if any(L.is_trade(w, m) for w, m in ls) else 2) if ls else (-1 if (c, s) in lab else 0)
         gs, gc = group_of(nm(s)), group_of(nm(c))
         v["aff"] = 1 if gs and gs == gc else 0
         v["hold"] = 1 if holding_by.get(v.get("by")) else 0
@@ -312,7 +327,7 @@ def main(argv):
             only = set(argv[i + 1].split(","))
     companies = W.load(ROOT / "config/companies.json", {}) or {}
     graph = W.load(ROOT / "data/graph.json", {}) or {}
-    resolve = W.Resolver(companies, graph.get("names") or {}, W.load(ROOT / "config/party_alias.json", {}) or {})
+    resolve = W.Resolver(companies, graph.get("names") or {}, W.load(ROOT / "config/party_alias.json", {}) or {}, graph.get("en"))
     old = W.load(OUT, {}) or {}
     today = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date().isoformat()
     pairs, seen, unmatched, anon, st = run(key, companies, resolve, old, today, max_docs, only)

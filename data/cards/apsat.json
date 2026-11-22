@@ -20,6 +20,13 @@
     "title": "파는 곳 (고객)",
     "rows": [
      {
+      "name": "LIG D&A",
+      "id": "lignex1",
+      "item": "위성 탑재컴퓨터",
+      "note": "DART 공급계약 1건 (최근 2026-06)",
+      "ev": "확인"
+     },
+     {
       "name": "한국 정부·국회",
       "id": "korgov",
       "item": "위성 개발 사업",
@@ -27,7 +34,7 @@
       "ev": "일반"
      }
     ],
-    "total": 1
+    "total": 2
    },
    {
     "title": "경쟁·비교",
@@ -35,61 +42,26 @@
      {
       "name": "쎄트렉아이",
       "id": "satrec",
-      "item": "위성·우주",
+      "item": "위성 제조",
       "note": "",
       "ev": ""
      },
      {
       "name": "한화시스템",
       "id": "hanwhasys",
-      "item": "위성·우주",
+      "item": "위성 제조",
       "note": "",
       "ev": ""
      },
      {
-      "name": "스페이스X(xAI 포함)",
-      "id": "spacex",
-      "item": "위성·우주",
-      "note": "",
-      "ev": ""
-     },
-     {
-      "name": "인텔리안테크",
-      "id": "intellian",
-      "item": "위성·우주",
-      "note": "",
-      "ev": ""
-     },
-     {
-      "name": "이노스페이스",
-      "id": "innospace",
-      "item": "위성·우주",
-      "note": "",
-      "ev": ""
-     },
-     {
-      "name": "로켓랩",
-      "id": "rklb",
-      "item": "위성·우주",
-      "note": "",
-      "ev": ""
-     },
-     {
-      "name": "유텔샛(원웹)",
-      "id": "eutelsat",
-      "item": "위성·우주",
-      "note": "",
-      "ev": ""
-     },
-     {
-      "name": "컨텍",
-      "id": "contec",
-      "item": "위성·우주",
+      "name": "제노코",
+      "id": "genohco",
+      "item": "위성 제조",
       "note": "",
       "ev": ""
      }
     ],
-    "total": 10
+    "total": 3
    }
   ]
  },
@@ -364,7 +336,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-22T08:08:19+09:00"
+  "built_at": "2026-11-22T17:54:52+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {

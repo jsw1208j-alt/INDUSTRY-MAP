@@ -130,8 +130,8 @@ def _grab(src, name):
 
 def read_map(path=ROOT / "map.html"):
     src = path.read_text(encoding="utf-8")
-    m = {k: _grab(src, k) for k in ("C", "E", "ETAG", "PEERS", "CHAINS", "KOSDAQ", "DESC", "PROF")}
-    for k, empty in (("E", []), ("ETAG", {}), ("PEERS", []), ("CHAINS", []), ("KOSDAQ", []), ("DESC", {}), ("PROF", {})):
+    m = {k: _grab(src, k) for k in ("C", "E", "ETAG", "ETYPE", "PEERS", "CHAINS", "KOSDAQ", "DESC", "PROF")}
+    for k, empty in (("E", []), ("ETAG", {}), ("ETYPE", {}), ("PEERS", []), ("CHAINS", []), ("KOSDAQ", []), ("DESC", {}), ("PROF", {})):
         if m[k] is None:
             m[k] = empty
     cm = re.search(r"var\s+COUNTRY\s*=\s*\{([^}]*)\}", src)
@@ -245,9 +245,11 @@ def market_info(m, cid):
     return [], country + " · " + str(c[1])
 
 
-def rel_type(label):
-    """map.html 의 relType 과 같은 규칙."""
-    if re.search(r"대금|요금|수수료|회사채|채권|자금|구독|광고비|약가|이자|비용|결정", label):
+def rel_type(label, etype=None, key=None):
+    """map.html 의 relType 과 같은 규칙. 지도의 ETYPE(tools/edge_types.py 가 정함)이 먼저."""
+    if etype and key and etype.get(key):
+        return etype[key]
+    if re.search(r"대금|요금|수수료|회사채|채권|자금|구독|광고비|약가|이자|(?:^|[^장])비용|결정", label):
         return "money"
     if re.search(r"최대주주|주주|지분|자회사|계열|투자|인수", label):
         return "stake"
@@ -273,7 +275,7 @@ def map_chain(m, cid, limit=8):
     for e in m["E"]:
         if cid not in (e[0], e[1]) or e[0] not in C or e[1] not in C:
             continue
-        t = rel_type(e[2])
+        t = rel_type(e[2], m.get("ETYPE"), e[0] + ">" + e[1] + ">" + e[2])
         if t == "trade":
             (cust if e[0] == cid else sup).append(row(e[1] if e[0] == cid else e[0], e))
         else:

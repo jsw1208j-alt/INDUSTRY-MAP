@@ -47,6 +47,20 @@
       "ev": "확인"
      },
      {
+      "name": "지엔씨에너지",
+      "id": "gnc",
+      "item": "데이터센터 비상발전기",
+      "note": "DART 공급계약 2건 (최근 2026-08)",
+      "ev": "확인"
+     },
+     {
+      "name": "CJ대한통운",
+      "id": "cjlog",
+      "item": "AI 데이터센터 건설",
+      "note": "DART 공급계약 1건 (최근 2026-10)",
+      "ev": "확인"
+     },
+     {
       "name": "대한광통신",
       "id": "dhlight",
       "item": "광케이블",
@@ -68,7 +82,7 @@
       "ev": "일반"
      }
     ],
-    "total": 5
+    "total": 7
    },
    {
     "title": "지분·협력·돈",
@@ -96,61 +110,61 @@
      {
       "name": "NAVER",
       "id": "naver",
-      "item": "클라우드·IT 서비스",
+      "item": "국내 클라우드·데이터센터",
       "note": "",
       "ev": ""
      },
      {
-      "name": "삼성에스디에스",
-      "id": "sds",
-      "item": "클라우드·IT 서비스",
+      "name": "가비아",
+      "id": "gabia",
+      "item": "국내 클라우드·데이터센터",
       "note": "",
       "ev": ""
      },
      {
-      "name": "LG CNS",
-      "id": "lgcns",
-      "item": "클라우드·IT 서비스",
+      "name": "케이아이엔엑스",
+      "id": "kinx",
+      "item": "국내 클라우드·데이터센터",
       "note": "",
       "ev": ""
      },
      {
-      "name": "마이크로소프트",
-      "id": "msft",
-      "item": "클라우드·IT 서비스",
+      "name": "SK텔레콤",
+      "id": "sktel",
+      "item": "통신사",
       "note": "",
       "ev": ""
      },
      {
-      "name": "아마존(AWS)",
-      "id": "amzn",
-      "item": "클라우드·IT 서비스",
+      "name": "LG유플러스",
+      "id": "lguplus",
+      "item": "통신사",
       "note": "",
       "ev": ""
      },
      {
-      "name": "오라클",
-      "id": "orcl",
-      "item": "클라우드·IT 서비스",
+      "name": "버라이즌",
+      "id": "vz",
+      "item": "통신사",
       "note": "",
       "ev": ""
      },
      {
-      "name": "네비우스",
-      "id": "nbis",
-      "item": "클라우드·IT 서비스",
+      "name": "T모바일 US",
+      "id": "tmus",
+      "item": "통신사",
       "note": "",
       "ev": ""
      },
      {
-      "name": "롯데이노베이트",
-      "id": "lotteinno",
-      "item": "클라우드·IT 서비스",
+      "name": "AT&T",
+      "id": "att",
+      "item": "통신사",
       "note": "",
       "ev": ""
      }
     ],
-    "total": 17
+    "total": 8
    }
   ]
  },
@@ -454,7 +468,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-22T08:08:15+09:00"
+  "built_at": "2026-11-22T17:54:49+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {

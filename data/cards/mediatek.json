@@ -20,6 +20,13 @@
     "title": "파는 곳 (고객)",
     "rows": [
      {
+      "name": "알파벳(구글)",
+      "id": "googl",
+      "item": "TPU 설계 협력",
+      "note": "일부 세대 TPU 설계 참여 보도",
+      "ev": "보도"
+     },
+     {
       "name": "트랜션",
       "id": "transsion",
       "item": "스마트폰 칩",
@@ -27,20 +34,7 @@
       "ev": "일반"
      }
     ],
-    "total": 1
-   },
-   {
-    "title": "지분·협력·돈",
-    "rows": [
-     {
-      "name": "알파벳(구글)",
-      "id": "googl",
-      "item": "TPU 설계 협력",
-      "note": "일부 세대 TPU 설계 참여 보도",
-      "ev": "보도"
-     }
-    ],
-    "total": 1
+    "total": 2
    },
    {
     "title": "경쟁·비교",
@@ -126,7 +120,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-22T08:08:17+09:00"
+  "built_at": "2026-11-22T17:54:50+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
 }

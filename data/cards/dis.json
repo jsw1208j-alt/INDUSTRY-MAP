@@ -20,6 +20,13 @@
     "title": "사는 곳 (공급사)",
     "rows": [
      {
+      "name": "에이스토리",
+      "id": "astory",
+      "item": "드라마 방영권",
+      "note": "DART 공급계약 2건 (최근 2026-05)",
+      "ev": "확인"
+     },
+     {
       "name": "CJ ENM",
       "id": "cjenm",
       "item": "드라마·영화 판권",
@@ -27,69 +34,41 @@
       "ev": "일반"
      }
     ],
-    "total": 1
+    "total": 2
    },
    {
     "title": "경쟁·비교",
     "rows": [
      {
-      "name": "CJ ENM",
-      "id": "cjenm",
-      "item": "영상·OTT",
-      "note": "",
-      "ev": ""
-     },
-     {
-      "name": "스튜디오드래곤",
-      "id": "dragon",
-      "item": "영상·OTT",
-      "note": "",
-      "ev": ""
-     },
-     {
       "name": "넷플릭스",
       "id": "nflx",
-      "item": "영상·OTT",
-      "note": "",
-      "ev": ""
-     },
-     {
-      "name": "콘텐트리중앙",
-      "id": "contentree",
-      "item": "영상·OTT",
+      "item": "방송·OTT 플랫폼",
       "note": "",
       "ev": ""
      },
      {
       "name": "컴캐스트",
       "id": "cmcsa",
-      "item": "영상·OTT",
+      "item": "방송·OTT 플랫폼",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "CJ ENM",
+      "id": "cjenm",
+      "item": "방송·OTT 플랫폼",
       "note": "",
       "ev": ""
      },
      {
       "name": "SBS",
       "id": "sbs",
-      "item": "영상·OTT",
-      "note": "",
-      "ev": ""
-     },
-     {
-      "name": "에이스토리",
-      "id": "astory",
-      "item": "영상·OTT",
-      "note": "",
-      "ev": ""
-     },
-     {
-      "name": "덱스터",
-      "id": "dexter",
-      "item": "영상·OTT",
+      "item": "방송·OTT 플랫폼",
       "note": "",
       "ev": ""
      }
     ],
-    "total": 10
+    "total": 4
    }
   ]
  },
@@ -356,7 +335,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-22T08:08:17+09:00"
+  "built_at": "2026-11-22T17:54:50+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {

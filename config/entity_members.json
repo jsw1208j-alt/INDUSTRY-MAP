@@ -1,0 +1,9 @@
+{
+  "about": "지도에서 여러 회사를 한 칸으로 묶은 고객군(하이퍼스케일러·미국 유틸리티·선주·빅파마)과 그 안의 실제 회사. 묶음 칸에 붙은 공급사는 그 안의 회사에 대한 사실이 나왔을 때 그 회사의 공급사로도 계산된다(방향은 '추정'). 예: 마이크로소프트가 설비투자를 늘리면 '하이퍼스케일러'에 납품하는 SK하이닉스·일진전기가 공급사로 잡힌다. 반대로 공급사 쪽 사실은 묶음 칸 그대로 둔다(고객 다섯 곳에 한꺼번에 퍼지지 않게). tools/export_graph.py 가 data/graph.json groups 로 옮기고 spread.js·tools/spreadrules.py 가 같이 쓴다.",
+  "groups": {
+    "hyperscalers": ["msft", "googl", "amzn", "meta", "orcl"],
+    "usutil": ["nee", "so", "dom", "dte"],
+    "owners": ["hmm", "evergreen", "coscoship", "hlag", "zim", "maersk", "fro", "panocean"],
+    "bigpharma": ["pfe", "lly", "mrk", "jnj", "abbv", "nvs", "azn", "sny", "gsk", "bmy", "amgn", "gild", "nvo", "roche"]
+  }
+}

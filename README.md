@@ -240,3 +240,29 @@ Git 연동 빌드는 무료 월 500회인데 이 저장소는 하루 수십 번 
 1. ~~매시간 검색·분류~~ ← 지금 여기
 2. 핵심 문장 요약 (AI 없이: 기사 첫 문장 뽑기)
 3. 화면 (산업 탭, 종목 필터, 폰 홈 화면 앱)
+
+## 관계 정밀도 (2026-11-22)
+
+지도 선(거래 관계)과 뉴스 태그의 정확도를 높인 장치들. `map.html` 의 회사·관계(`C`·`E`·`PEERS`)를 고친 뒤에는 아래 순서로 다시 만든다.
+
+```
+python tools/edge_types.py      # 관계 종류(ETYPE)·표준 품목 다시 정하기 → map.html
+python tools/export_graph.py    # data/graph.json (관계 종류 t·품목 it·묶음 고객군 groups·영문 이름 en 포함)
+python tools/make_map2.py       # map2.html
+python -m unittest test_edge_types.py test_spread.py
+```
+
+| 파일 | 내용 |
+|---|---|
+| `tools/edge_types.py` | 관계 종류(거래·지분·기술·돈·정책)를 한 곳에서 정한다. 화면·파이썬 여러 곳이 각자 낱말로 짐작하던 것을 대신한다 |
+| `config/edge_meta.json` | 사람이 붙이는 관계 정보: 종류(t), 표준 품목(it), 시작·끝(since·until — 끝난 날이 지나면 번짐에서 빠짐), 고객사 쪽 비중(cc) |
+| `config/items.json` | 표준 품목표(HBM·변압기·조선 기자재 …). 관계마다 품목 코드가 붙는다 |
+| `config/entity_members.json` | 묶음 고객군(하이퍼스케일러·미국 유틸리티·선주·빅파마)과 그 안 회사. 마이크로소프트 사실이 '하이퍼스케일러' 납품사로 번진다(방향 추정) |
+| `config/spread_rules.json` | version 3: 반도체 장비·기판·디스플레이·방산·제약 품목 맞추기 추가 |
+| `data/edge_evidence.json` | 선마다 근거 등급과 함께 양쪽 비중: 공급사 매출 중 %(sr), 고객사 쪽 무게(cr, 공시 계약 ÷ 고객사 매출 짐작이면 cr_est) |
+| `config/tag_gold.json` · `tools/tag_eval.py` | 종목 태그 정답지 200건과 정확도 측정 (`data/tag_eval.json`). 별칭을 고친 뒤 `python -m unittest test_tag_eval.py` |
+| `config/companies.json` `en` | 영문 정식 이름. 대소문자까지 같을 때만 태그한다 |
+
+- 공시 상대방 이름은 영문 정식 이름으로도 맞춘다('The Boeing Company' → 보잉).
+- 정기보고서 매출처: '○○ 등 53.7%' 처럼 여러 회사를 합친 비중은 버리고, 매출처/매입처 방향은 숫자 바로 앞의 말로 정한다.
+- SEC 10-K: '…, respectively'·'percent'·'Revenue from X' 문장도 읽고, 이름 없는 큰 고객(Customer A 12%)은 `anon` 에 남긴다. 읽는 규칙(PARSER)이 바뀌면 지난 10-K 도 한 번 다시 읽는다.

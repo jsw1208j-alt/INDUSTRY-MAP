@@ -227,7 +227,7 @@ function pair(s, c) { const k = s + '>' + c; let p = wp[k], q = cp[k]; q = q && 
   if (!p && !q) return null; const dart = !!(p && p.n); return { dart: dart, ratio: Math.max(dart ? p.ratio || 0 : 0, q ? q.ratio || 0 : 0) }; }
 const names = inp.graph.names || {};
 const G = S.build(inp.graph.edges, inp.graph.peers || [], id => !!names[id] && names[id][1] === '—',
-  { rules: inp.rules, pair: pair, direct: S.directFn(inp.facts) });
+  { rules: inp.rules, pair: pair, direct: S.directFn(inp.facts), groups: inp.graph.groups || {} });
 process.stdout.write(JSON.stringify(inp.facts.map(f => S.spread(G, f))));
 """
 
@@ -263,6 +263,57 @@ class Parity(unittest.TestCase):
             fact(id="x", text="한화오션 파업", kind="labor", companies=["hanwhaocean"], impact=[{"co": "hanwhaocean", "dir": "down", "peer": "up", "sup": "down"}]),
         ]
         self.assertEqual(norm(py_all(GRAPH, WEIGHTS, CUST, facts)), norm(node_all(GRAPH, WEIGHTS, CUST, facts)))
+
+    def test_groups(self):
+        """묶음 고객군: 마이크로소프트 사실이 '하이퍼스케일러'에 납품하는 회사로 번진다 (방향 추정). 공급사 쪽 사실은 묶음 칸 그대로"""
+        graph = {"names": {"msft": ["마이크로소프트", "MSFT", "US", ""], "googl": ["알파벳", "GOOGL", "US", ""],
+                           "hyperscalers": ["하이퍼스케일러", "—", "GL", ""], "skh": ["SK하이닉스", "000660", "KR", ""],
+                           "iljin": ["일진전기", "103590", "KR", ""]},
+                 "edges": [["skh", "hyperscalers", "서버 D램", ["hbm"], {"t": "trade"}],
+                           ["iljin", "hyperscalers", "데이터센터용 초고압 변압기", ["power"], {"t": "trade"}],
+                           ["skh", "msft", "HBM", ["hbm"], {"t": "trade"}]],
+                 "peers": [], "groups": {"hyperscalers": ["msft", "googl"]}}
+        facts = [fact(id="m", text="마이크로소프트 데이터센터 투자 확대", kind="invest", companies=["msft"],
+                      impact=[{"co": "msft", "dir": "up", "sup": "up"}]),
+                 fact(id="s", text="SK하이닉스 감산", kind="market", companies=["skh"],
+                      impact=[{"co": "skh", "dir": "down", "cust": "down"}])]
+        py = py_all(graph, {}, {}, facts)
+        self.assertEqual(norm(py), norm(node_all(graph, {}, {}, facts)))
+        m = {r["id"]: r for r in py[0]}
+        self.assertEqual(m["iljin"]["dir"], "up")
+        self.assertTrue(m["iljin"].get("est"))
+        self.assertIn("skh", m)
+        s = {r["id"] for r in py[1]}
+        self.assertNotIn("googl", s)                         # 공급사 쪽 사실은 묶음 안 회사로 퍼지지 않는다
+
+    def test_item_scopes_v3(self):
+        """version 3 품목: 반도체 장비·방산·제약. 새 공장 사실은 장비 품목으로 가르지 않는다"""
+        graph = {"names": {"skh": ["SK하이닉스", "000660", "KR", ""], "asml": ["ASML", "ASML", "NL", ""], "nextin": ["넥스틴", "348210", "KR", ""],
+                           "hanwhaaero": ["한화에어로스페이스", "012450", "KR", ""], "snt": ["SNT다이내믹스", "003570", "KR", ""],
+                           "i3": ["아이쓰리시스템", "214430", "KR", ""], "lly": ["일라이릴리", "LLY", "US", ""],
+                           "pep": ["펩타이드사", "P", "US", ""], "cmo": ["위탁사", "C", "US", ""]},
+                 "edges": [["asml", "skh", "EUV 노광장비", ["semi"], {"t": "trade"}],
+                           ["nextin", "skh", "웨이퍼 패턴 검사장비", ["semi"], {"t": "trade"}],
+                           ["snt", "hanwhaaero", "K9 자주포 변속기", ["defense"], {"t": "trade"}],
+                           ["i3", "hanwhaaero", "적외선 영상센서(유도무기)", ["defense"], {"t": "trade"}],
+                           ["pep", "lly", "GLP-1 펩타이드 원료", ["pharma"], {"t": "trade"}],
+                           ["cmo", "lly", "항체 위탁생산", ["pharma"], {"t": "trade"}]],
+                 "peers": []}
+        facts = [fact(id="e", text="SK하이닉스가 EUV 노광장비를 추가로 들인다", kind="invest", companies=["skh"],
+                      impact=[{"co": "skh", "dir": "up", "sup": "up"}]),
+                 fact(id="f", text="SK하이닉스가 용인 팹 1기 착공, EUV 등 장비 발주", kind="invest", companies=["skh"],
+                      impact=[{"co": "skh", "dir": "up", "sup": "up"}]),
+                 fact(id="k", text="한화에어로스페이스 K9 자주포 수출 계약", kind="order", companies=["hanwhaaero"],
+                      impact=[{"co": "hanwhaaero", "dir": "up", "sup": "up"}]),
+                 fact(id="g", text="일라이릴리 GLP-1 비만약 판매 급증", kind="earnings", companies=["lly"],
+                      impact=[{"co": "lly", "dir": "up", "sup": "up"}])]
+        py = py_all(graph, {}, {}, facts)
+        self.assertEqual(norm(py), norm(node_all(graph, {}, {}, facts)))
+        ids = [{r["id"] for r in rows if r["lv"] == 1} for rows in py]
+        self.assertEqual(ids[0], {"asml"})                   # EUV 사실 → 검사장비 회사는 빠진다
+        self.assertEqual(ids[1], {"asml", "nextin"})         # 새 팹은 모든 장비
+        self.assertEqual(ids[2], {"snt"})                    # 자주포 → 유도무기 부품은 빠진다
+        self.assertEqual(ids[3], {"pep"})                    # GLP-1 → 항체 위탁생산은 빠진다
 
     def test_real_data(self):
         """저장소에 있는 지도·비중·사실 전부로 맞춰 본다"""

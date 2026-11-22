@@ -30,66 +30,65 @@
     "total": 1
    },
    {
+    "title": "사는 곳 (공급사)",
+    "rows": [
+     {
+      "name": "지엔씨에너지",
+      "id": "gnc",
+      "item": "데이터센터 비상발전기",
+      "note": "DART 공급계약 1건 (최근 2026-07)",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
+   },
+   {
     "title": "경쟁·비교",
     "rows": [
      {
-      "name": "NAVER",
-      "id": "naver",
-      "item": "클라우드·IT 서비스",
-      "note": "",
-      "ev": ""
-     },
-     {
       "name": "LG CNS",
       "id": "lgcns",
-      "item": "클라우드·IT 서비스",
-      "note": "",
-      "ev": ""
-     },
-     {
-      "name": "KT",
-      "id": "kt",
-      "item": "클라우드·IT 서비스",
-      "note": "",
-      "ev": ""
-     },
-     {
-      "name": "마이크로소프트",
-      "id": "msft",
-      "item": "클라우드·IT 서비스",
-      "note": "",
-      "ev": ""
-     },
-     {
-      "name": "아마존(AWS)",
-      "id": "amzn",
-      "item": "클라우드·IT 서비스",
-      "note": "",
-      "ev": ""
-     },
-     {
-      "name": "오라클",
-      "id": "orcl",
-      "item": "클라우드·IT 서비스",
-      "note": "",
-      "ev": ""
-     },
-     {
-      "name": "네비우스",
-      "id": "nbis",
-      "item": "클라우드·IT 서비스",
+      "item": "IT 서비스·SI",
       "note": "",
       "ev": ""
      },
      {
       "name": "롯데이노베이트",
       "id": "lotteinno",
-      "item": "클라우드·IT 서비스",
+      "item": "IT 서비스·SI",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "액센츄어",
+      "id": "acn",
+      "item": "IT 서비스·SI",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "현대오토에버",
+      "id": "autoever",
+      "item": "그룹 IT 서비스",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "포스코DX",
+      "id": "poscodx",
+      "item": "그룹 IT 서비스",
+      "note": "",
+      "ev": ""
+     },
+     {
+      "name": "신세계I&C",
+      "id": "ssgic",
+      "item": "그룹 IT 서비스",
       "note": "",
       "ev": ""
      }
     ],
-    "total": 15
+    "total": 6
    }
   ]
  },
@@ -397,7 +396,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-22T08:08:15+09:00"
+  "built_at": "2026-11-22T17:54:49+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {

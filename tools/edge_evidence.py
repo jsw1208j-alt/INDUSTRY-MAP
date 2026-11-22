@@ -11,6 +11,13 @@
   C 근거 미첨부 : 지도에만 있고 붙은 근거가 없음 — 틀렸다는 뜻이 아니다. 지우지 않고 그대로 보이되 등급을 붙인다
 마지막 확인일 last 가 365일보다 오래면 old=1 (다시 확인할 것). 지도에 '끝난 거래'로 적힌 선은 ended=1.
 
+양쪽 비중 (2026-11-22 추가) — 같은 거래도 공급사와 고객사에게 무게가 다르다
+  sr : 공급사 매출 중 이 고객 비중 %.  정기보고서 매출처 > 사람이 지정한 핵심 거래 > 공시 계약 연환산 순
+  cr : 고객사 쪽 무게 %.  정기보고서 매입처·사람이 적은 cc 가 있으면 그 값(고객 매입 중 %),
+       없으면 공시 계약 연환산 금액 ÷ 고객사 최근 4분기 매출 (cr_est=1, 매입이 아니라 매출로 나눈 짐작)
+  first : 이 거래가 처음 확인된 날 (공시 계약 첫 날). 사람이 적은 since 가 있으면 그 값
+  until : 사람이 적은 끝난 날 (config/edge_meta.json)
+
   python tools/edge_evidence.py
   python -m unittest test_edge_evidence.py
 """
@@ -68,7 +75,58 @@ def grade(ev):
     return "B" if ev else "C"
 
 
-def build(edges, weights, cus, sec, core_cfg, today):
+def rev4q(card):
+    """기업 카드의 최근 4분기 매출 합 (억 원). 원화 카드만"""
+    q = (card or {}).get("quarters") or {}
+    rows = [r.get("rev") for r in (q.get("rows") or [])[-4:] if isinstance(r.get("rev"), (int, float))]
+    if q.get("cur") != "KRW" or len(rows) < 4:
+        return None
+    return sum(rows)
+
+
+def card_of(cid):
+    return load(ROOT / "data" / "cards" / (cid + ".json"))
+
+
+def sides(key, e, weights, cus, sec, core, cards):
+    """(sr, cr, cr_est, first)"""
+    sup, cust = key.split(">")
+    m = e[4] if len(e) > 4 and isinstance(e[4], dict) else {}
+    sr = cr = first = None
+    est = 0
+    for src in (cus, sec):
+        c = (src.get("pairs") or {}).get(key)
+        if c and c.get("show") and c.get("ratio"):
+            if c.get("of") == "cust_cost":
+                cr = cr or c["ratio"]
+            else:
+                sr = sr or c["ratio"]
+    c = core.get(key) or {}
+    if c.get("ratio"):
+        if c.get("of") == "cust_cost":
+            cr = cr or c["ratio"]
+        else:
+            sr = sr or c["ratio"]
+    if m.get("cc"):
+        cr = cr or m["cc"]
+    p = (weights.get("pairs") or {}).get(key) or {}
+    if p.get("n"):
+        first = p.get("first")
+        if not sr and p.get("ratio") and p["ratio"] <= 100:
+            sr = p["ratio"]
+        if not cr and p.get("ratio"):
+            rs, rc = rev4q(cards(sup)), rev4q(cards(cust))
+            if rs and rc and rc > 0:
+                v = p["ratio"] / 100 * rs / rc * 100
+                if 0 < v <= 100:
+                    cr, est = round(v, 2), 1
+    if m.get("since"):
+        first = m["since"]
+    return sr, cr, est, first
+
+
+def build(edges, weights, cus, sec, core_cfg, today, cards=None):
+    cards = cards or (lambda cid: {})
     core = {}
     for c in (core_cfg.get("edges") or []):
         core[c["sup"] + ">" + c["cust"]] = c
@@ -87,6 +145,20 @@ def build(edges, weights, cus, sec, core_cfg, today):
                 del o["last"]
         if len(e) > 4 and (e[4] or {}).get("ended"):
             o["ended"] = 1
+        sr, cr, est, first = sides(key, e, weights, cus, sec, core, cards)
+        if sr:
+            o["sr"] = sr
+        if cr:
+            o["cr"] = cr
+            if est:
+                o["cr_est"] = 1
+        if first:
+            o["first"] = first
+        u = (e[4] or {}).get("until") if len(e) > 4 else None
+        if u:
+            o["until"] = u
+            if str(u) < today[:7]:
+                o["ended"] = 1
         if o == {"g": "C"}:
             continue                 # 근거 없는 선은 싣지 않는다(화면은 없으면 C 로 본다) — 파일을 작게
         out[key] = o
@@ -98,14 +170,16 @@ def main():
     graph = load(ROOT / "data/graph.json")
     edges = graph.get("edges") or []
     rows = build(edges, load(ROOT / "data/weights.json"), load(ROOT / "data/customers.json"),
-                 load(ROOT / "data/customers_sec.json"), load(ROOT / "config/core_edges.json"), today)
+                 load(ROOT / "data/customers_sec.json"), load(ROOT / "config/core_edges.json"), today, card_of)
     n = Counter(v["g"] for v in rows.values())
     n["C"] = len(edges) - n["A"] - n["B"]
     now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     OUT.write_text(json.dumps({"updated": now, "grades": GRADE, "stale_days": STALE_DAYS, "count": dict(n), "edges": rows},
                               ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    print("거래 선 %d개 · 공시 확인 %d · 출처 확인 %d · 근거 미첨부 %d · 오래됨 %d"
-          % (len(edges), n["A"], n["B"], n["C"], sum(1 for v in rows.values() if v.get("old"))))
+    print("거래 선 %d개 · 공시 확인 %d · 출처 확인 %d · 근거 미첨부 %d · 오래됨 %d · 공급사 쪽 비중 %d · 고객사 쪽 비중 %d(짐작 %d)"
+          % (len(edges), n["A"], n["B"], n["C"], sum(1 for v in rows.values() if v.get("old")),
+             sum(1 for v in rows.values() if v.get("sr")), sum(1 for v in rows.values() if v.get("cr")),
+             sum(1 for v in rows.values() if v.get("cr_est"))))
     return 0
 
 

@@ -76,6 +76,30 @@ class TestTagger(unittest.TestCase):
         self.assertEqual(self.tags("하이닉스 HBM4 양산"), ["skh"])
         self.assertEqual(self.tags("엔비디아·AMD 신제품"), ["nvda", "amd"])
 
+    # 2026-11-22 정밀도 점검 (config/tag_gold.json, tools/tag_eval.py)
+    def test_source_tail(self):
+        self.assertEqual(self.tags("람보르기니 신차 공개 : 네이버 블로그"), [])
+
+    def test_korean_inside_word(self):
+        self.assertEqual(self.tags("日 펫파라다이스, 반려견 침대 출시"), [])
+        self.assertEqual(self.tags("[위클리오늘] 산업일반 소식"), [])
+
+    def test_group_word_with_affiliate(self):
+        self.assertEqual(self.tags('LG전자 CEO "협력사 경쟁력이 곧 LG 경쟁력"'), ["lge"])
+        self.assertEqual(self.tags("LG, 지주사 배당 확대"), ["lg"])
+
+    def test_report_author(self):
+        self.assertEqual(self.tags("[리포트 브리핑]한세실업, 목표가 8,600원 - NH투자증권"), ["hansae"])
+
+    def test_short_names(self):
+        self.assertEqual(sorted(self.tags("SKT·효성중공업, 전력설비 맞손")), ["hyosung", "sktel"])
+        self.assertEqual(self.tags("삼성D, QD-OLED 모니터"), ["sdc"])
+        self.assertNotIn("sdc", self.tags("삼성D램 가격 상승"))
+
+    def test_english_exact_case(self):
+        self.assertIn("avgo", self.tags("Broadcom backstops Anthropic leases"))
+        self.assertNotIn("avgo", self.tags("broadcom chip"))
+
 
 class TestCollect(unittest.TestCase):
     def test_collect_and_merge(self):

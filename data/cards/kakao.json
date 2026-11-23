@@ -450,6 +450,12 @@
  "filings": {
   "items": [
    {
+    "date": "2026.11.23",
+    "title": "소송등의제기ㆍ신청(일정금액이상의청구)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261123800003",
+    "key": true
+   },
+   {
     "date": "2026.11.13",
     "title": "분기보고서 (2026.09)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113001344",
@@ -502,12 +508,6 @@
     "title": "[기재정정]주요사항보고서(회사합병결정)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261105000084",
     "key": true
-   },
-   {
-    "date": "2026.11.05",
-    "title": "주식소각결정",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261105800084",
-    "key": false
    }
   ],
   "note": "최근 90일 공시(임원 지분 신고처럼 매일 반복되는 공시는 뺌). '주요'는 실적·계약·배당·자사주·증자 같은 공시. 눌러서 원문을 본다."
@@ -915,7 +915,7 @@
   "manual": true,
   "reviewed": false,
   "ai_assisted": true,
-  "built_at": "2026-11-19T14:52:18+09:00"
+  "built_at": "2026-11-23T11:02:31+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -997,6 +997,12 @@
   },
   "filings": [
    {
+    "date": "2026.11.23",
+    "title": "소송등의제기ㆍ신청(일정금액이상의청구)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261123800003",
+    "key": true
+   },
+   {
     "date": "2026.11.13",
     "title": "분기보고서 (2026.09)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113001344",
@@ -1060,12 +1066,6 @@
     "date": "2026.11.05",
     "title": "주요사항보고서(자기주식취득결정)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261105000008",
-    "key": true
-   },
-   {
-    "date": "2026.11.05",
-    "title": "영업(잠정)실적(공정공시)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261105800008",
     "key": true
    }
   ],

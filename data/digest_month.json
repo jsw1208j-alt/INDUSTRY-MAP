@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-21T06:53:42Z",
+ "updated": "2026-11-24T09:33:05Z",
  "keep_days": 120,
  "note": "섹터·기업별 주요 사실. 기사를 Claude 가 읽고 사실만 골라 다시 쓴 요약. 개인판 전용.",
  "chains": {
@@ -1420,6 +1420,29 @@
   ],
   "battery": [
    {
+    "id": "ee487b40813b",
+    "text": "삼성SDI는 24일 2027년 정기 임원인사로 11명(부사장 4명·상무 6명·마스터 1명)을 승진시켰다. 극판·원형·파우치 전지 품질과 헝가리법인 생산을 맡던 인물들이 부사장이 됐다.",
+    "companies": [
+     "sdi"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "아시아경제",
+      "url": "https://view.asiae.co.kr/article/2026112410384193493"
+     },
+     {
+      "name": "데일리안",
+      "url": "https://www.dailian.co.kr/news/view/1718873"
+     }
+    ],
+    "date": "2026-11-24",
+    "kind": "people",
+    "tier": 3,
+    "state": "reported"
+   },
+   {
     "id": "192fdb9ae276",
     "text": "LG에너지솔루션 자회사 버테크가 ESS 운영을 최적화하는 소프트웨어 플랫폼 '에어로스 인텔리전스'를 내놨다.",
     "companies": [
@@ -1916,6 +1939,29 @@
    }
   ],
   "money": [
+   {
+    "id": "c1c5bf8be21a",
+    "text": "삼성자산운용의 액티브 ETF 'KODEX 미국AI에이전트액티브'가 나스닥에 갓 상장한 앤트로픽을 이틀 동안 사들여 비중을 약 19.4%로 맞췄다.",
+    "companies": [
+     "anthropic"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "헤럴드경제",
+      "url": "https://biz.heraldcorp.com/article/10947076"
+     },
+     {
+      "name": "한국경제",
+      "url": "https://www.hankyung.com/article/202611246855i"
+     }
+    ],
+    "date": "2026-11-24",
+    "kind": "market",
+    "tier": 2,
+    "state": "reported"
+   },
    {
     "id": "ebe9d9961539",
     "text": "코어위브의 3분기 매출이 36억6000만달러로 1년 새 168% 늘었다. 마이크 인트레이터 CEO는 보유 주식 826만주를 판 데 이어, 주가가 크게 바뀔 때까지 남은 매도 계획(10b5-1)을 멈추겠다고 했다.",
@@ -3880,6 +3926,31 @@
   ],
   "refining": [
    {
+    "id": "79ecd89f0e96",
+    "text": "23일(현지시간) 브렌트유 1월물은 3.46% 내린 배럴당 89.37달러, WTI 1월물은 3.88% 내린 80.17달러에 마감했다. 리비아 샤라라 유전 송유관이 다시 돌기 시작하고 중동 공급이 늘었다. 브렌트유 종가는 8월 31일 이후 가장 낮다.",
+    "companies": [],
+    "status": "confirmed",
+    "outlets": 3,
+    "sources": [
+     {
+      "name": "OBS경인TV",
+      "url": "https://www.obsnews.co.kr/news/articleView.html?idxno=1544758"
+     },
+     {
+      "name": "여성신문",
+      "url": "https://www.womennews.co.kr/news/articleView.html?idxno=284836"
+     },
+     {
+      "name": "미디어파인",
+      "url": "https://www.mediafine.co.kr/news/articleView.html?idxno=95782"
+     }
+    ],
+    "date": "2026-11-24",
+    "kind": "market",
+    "tier": 2,
+    "state": "reported"
+   },
+   {
     "id": "e391793a999c",
     "text": "정부가 국제유가와 국민 부담을 따져 12차 석유 최고가격을 공개했다.",
     "companies": [],
@@ -4128,6 +4199,33 @@
    }
   ],
   "ship": [
+   {
+    "id": "d0e534d27421",
+    "text": "삼성중공업 새 대표이사 사장에 이왕근 부사장이 23일 내정됐다. 1996년 입사해 해양설계·생산담당과 조선소장을 지냈고, 2025년 말부터는 COO로 조선해양부문을 이끌어 왔다.",
+    "companies": [
+     "shi"
+    ],
+    "status": "confirmed",
+    "outlets": 3,
+    "sources": [
+     {
+      "name": "지디넷코리아",
+      "url": "https://zdnet.co.kr/view/?no=20261123100344"
+     },
+     {
+      "name": "서울신문",
+      "url": "https://www.seoul.co.kr/news/economy/industry/2026/11/23/20261123500201"
+     },
+     {
+      "name": "아시아경제",
+      "url": "https://view.asiae.co.kr/article/2026112310181111630"
+     }
+    ],
+    "date": "2026-11-23",
+    "kind": "people",
+    "tier": 3,
+    "state": "reported"
+   },
    {
     "id": "e56b81224d5d",
     "text": "HD현대중공업이 오세아니아 선사와 LPG운반선 4척을 2721억원에 짓는 계약을 맺었다.",
@@ -5076,6 +5174,46 @@
   ],
   "defense": [
    {
+    "id": "4e5a4a3da3c4",
+    "text": "23일 방산 협력사 상생 무역금융 업무협약(MOU)이 맺어졌다. 무보 보증으로 하나은행이 현대로템 협력사에 3020억원, 우리은행이 한화에어로스페이스 협력사에 3020억원, KB국민은행이 KAI 협력사에 약 2200억원, 모두 8200억원을 빌려준다.",
+    "companies": [
+     "hanwhaaero",
+     "rotem",
+     "kai",
+     "hana",
+     "woori",
+     "kbfg"
+    ],
+    "status": "confirmed",
+    "outlets": 5,
+    "sources": [
+     {
+      "name": "이투데이",
+      "url": "https://www.etoday.co.kr/news/view/2651861"
+     },
+     {
+      "name": "이코노미사이언스",
+      "url": "https://www.e-science.co.kr/news/articleView.html?idxno=140523"
+     },
+     {
+      "name": "파이낸셜뉴스",
+      "url": "https://www.fnnews.com/news/202611241410573280"
+     },
+     {
+      "name": "데일리한국",
+      "url": "https://daily.hankooki.com/news/articleView.html?idxno=1428077"
+     },
+     {
+      "name": "테크M",
+      "url": "https://www.techm.kr/news/articleView.html?idxno=157751"
+     }
+    ],
+    "date": "2026-11-23",
+    "kind": "fund",
+    "tier": 3,
+    "state": "reported"
+   },
+   {
     "id": "bdf67cf53e54",
     "text": "LIG D&A가 성남시 수정구 시흥동에 방산 연구개발 단지를 짓기로 9일 성남시와 협약했다. 2028년 착공이 목표이며, 착공 전 약 1107억원(탁상감정 기준)의 공공기여금을 내고 준공 뒤 1년 안에 본사를 성남으로 옮긴다.",
     "companies": [
@@ -5479,6 +5617,42 @@
   ],
   "aero": [
    {
+    "id": "0a33d634d561",
+    "text": "KAI가 23일 산업통상부·경남도와 투자협약을 맺고 2027~2031년 5년 동안 미래 항공전투체계·우주시스템·차세대 민항기 개발과 항공부품 국산화에 1조5000억원을 넣기로 했다.",
+    "companies": [
+     "kai"
+    ],
+    "status": "confirmed",
+    "outlets": 3,
+    "sources": [
+     {
+      "name": "파이낸셜뉴스",
+      "url": "https://www.fnnews.com/news/202611231707501234"
+     },
+     {
+      "name": "이투데이",
+      "url": "https://www.etoday.co.kr/news/view/2651837"
+     },
+     {
+      "name": "헤럴드경제",
+      "url": "https://biz.heraldcorp.com/article/10946290"
+     }
+    ],
+    "date": "2026-11-23",
+    "kind": "invest",
+    "tone": "up",
+    "impact": [
+     {
+      "co": "kai",
+      "dir": "up",
+      "sup": "up"
+     }
+    ],
+    "why": "차세대 민항기·우주 분야 투자를 늘리면 부품 협력사 일감이 늘어난다",
+    "tier": 3,
+    "state": "reported"
+   },
+   {
     "id": "d22380821d74",
     "text": "블룸버그는 스페이스X와 테슬라가 이르면 12월 합병을 발표할 수 있다고 12일 보도했다. 양사 이사회가 지난달 특별위원회를 꾸렸고, 테슬라 주주에게 줄 스페이스X 주식 규모와 테슬라 중국 사업 분리가 쟁점이며, 발표가 내년 초로 밀릴 수도 있다.",
     "companies": [
@@ -5774,6 +5948,37 @@
    }
   ],
   "auto": [
+   {
+    "id": "00583ebaddc1",
+    "text": "현대모비스 임시주총이 24일 램프사업 물적분할 계획서를 가결했다(행사 주식 81.5% 찬성). 2027년 4월 1일 분할 뒤 약 6000억원에 OP모빌리티로 넘길 계획이며, 매수청구액이 2300억원을 넘으면 분할을 철회할 수 있다.",
+    "companies": [
+     "mobis"
+    ],
+    "status": "confirmed",
+    "outlets": 4,
+    "sources": [
+     {
+      "name": "신아일보",
+      "url": "https://www.shinailbo.co.kr/news/articleView.html?idxno=5087138"
+     },
+     {
+      "name": "MTN 머니투데이방송",
+      "url": "https://news.mtn.co.kr/article/2026112417313728384"
+     },
+     {
+      "name": "뉴스저널리즘",
+      "url": "https://www.ngetnews.com/news/articleView.html?idxno=556259"
+     },
+     {
+      "name": "지디넷코리아",
+      "url": "https://zdnet.co.kr/view/?no=20261124173747"
+     }
+    ],
+    "date": "2026-11-24",
+    "kind": "deal",
+    "tier": 3,
+    "state": "reported"
+   },
    {
     "id": "70ed5974db07",
     "text": "기아가 인도 안드라프라데시주와 아난타푸르 2공장 설립 MOU를 맺었다. 20억달러를 들여 2030년 가동하며, 완공되면 인도 연간 생산능력이 60만대로 늘어난다.",
@@ -6826,6 +7031,29 @@
   ],
   "internet": [
    {
+    "id": "828faa07d31d",
+    "text": "카카오게임즈가 자회사 라이온하트 스튜디오가 만드는 모바일·PC MMORPG '오딘Q: 발키리스콜'을 2027년 1월 26일 한국·대만·일본에 함께 내놓는다고 밝혔다. 사전예약은 12월 29일 시작한다.",
+    "companies": [
+     "kakaogames"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "지디넷코리아",
+      "url": "https://zdnet.co.kr/view/?no=20261124113235"
+     },
+     {
+      "name": "디일렉",
+      "url": "https://www.thelec.kr/news/articleView.html?idxno=65848"
+     }
+    ],
+    "date": "2026-11-24",
+    "kind": "product",
+    "tier": 3,
+    "state": "reported"
+   },
+   {
     "id": "8bc64acd0736",
     "text": "카카오의 업무용 메신저 카카오워크에서 개인정보 유출 사고가 났다. 메일과 첨부파일 본문까지 빠져나갔다고 머니투데이가 전했다.",
     "companies": [
@@ -7705,6 +7933,31 @@
    }
   ],
   "finance": [
+   {
+    "id": "49a785c55ea4",
+    "text": "금융투자협회가 13~18일 채권 보유·운용 종사자에게 물은 결과 54%가 26일 금통위의 기준금리 인상을, 46%가 동결을 예상했다. 직전 조사에서 인상을 점친 비율은 7%였다.",
+    "companies": [],
+    "status": "confirmed",
+    "outlets": 3,
+    "sources": [
+     {
+      "name": "네이트 뉴스(머니투데이)",
+      "url": "https://m.news.nate.com/view/20261124n15318"
+     },
+     {
+      "name": "이투데이",
+      "url": "https://www.etoday.co.kr/news/view/2652153"
+     },
+     {
+      "name": "EBN",
+      "url": "https://www.ebn.co.kr/news/articleView.html?idxno=1732813"
+     }
+    ],
+    "date": "2026-11-24",
+    "kind": "view",
+    "tier": 3,
+    "state": "forecast"
+   },
    {
     "id": "0cc56177370f",
     "text": "미래에셋생명의 3분기 순이익이 375억원으로 70% 줄었다. 스페이스X 등에 투자한 데서 손실이 났다.",

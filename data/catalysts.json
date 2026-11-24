@@ -1,39 +1,86 @@
 {
- "updated": "2026-11-13T09:30:00+09:00",
+ "updated": "2026-11-24T19:30:00+09:00",
  "note": "다가오는 일정과 결과별 시나리오. 시나리오는 Claude가 세운 것이며 예측이 아니다 (tools/events_check.py 로 검사).",
  "events": [
   {
-   "id": "seongsu2",
-   "date": "2026-11-21",
-   "what": "성수2지구 시공사 선정 총회",
-   "chain": "build",
+   "id": "bok-nov",
+   "date": "2026-11-26",
+   "what": "한국은행 금융통화위원회 기준금리 결정",
+   "chain": "finance",
    "companies": [
-    "dlenc"
+    "skreit",
+    "lottereit",
+    "hanwhareit",
+    "shinhanalpha"
    ],
+   "issue": "rates",
    "scenarios": [
     {
      "case": "good",
-     "label": "DL이앤씨 선정",
-     "why": "큰 재개발 일감을 따내고, 경쟁 건설사는 기회를 놓친다",
+     "label": "동결",
+     "tone": "up",
+     "why": "금리 부담이 커지지 않아 리츠의 차환 이자 걱정이 덜하다",
      "impact": [
       {
-       "co": "dlenc",
-       "dir": "up",
-       "peer": "down"
+       "co": "skreit",
+       "dir": "up"
+      },
+      {
+       "co": "lottereit",
+       "dir": "up"
+      },
+      {
+       "co": "hanwhareit",
+       "dir": "up"
+      },
+      {
+       "co": "shinhanalpha",
+       "dir": "up"
       }
      ]
     },
     {
      "case": "bad",
-     "label": "다른 건설사 선정",
-     "why": "홍보관과 조건 제시에 들인 비용만 남는다",
+     "label": "인상",
+     "tone": "down",
+     "why": "대출을 더 높은 금리로 갈아타야 해 배당 여력이 줄어든다",
      "impact": [
       {
-       "co": "dlenc",
+       "co": "skreit",
+       "dir": "down"
+      },
+      {
+       "co": "lottereit",
+       "dir": "down"
+      },
+      {
+       "co": "hanwhareit",
+       "dir": "down"
+      },
+      {
+       "co": "shinhanalpha",
        "dir": "down"
       }
      ]
     }
+   ]
+  },
+  {
+   "id": "mobis-appraisal",
+   "date": "2026-12-14",
+   "what": "현대모비스 램프 분할 반대 주주 주식매수청구 마감",
+   "chain": "auto",
+   "companies": [
+    "mobis"
+   ]
+  },
+  {
+   "id": "odinq-launch",
+   "date": "2027-01-26",
+   "what": "카카오게임즈 '오딘Q' 한국·대만·일본 출시",
+   "chain": "internet",
+   "companies": [
+    "kakaogames"
    ]
   },
   {

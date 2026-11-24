@@ -42,13 +42,6 @@
     "title": "사는 곳 (공급사)",
     "rows": [
      {
-      "name": "SK이노베이션",
-      "id": "skinno",
-      "item": "모회사",
-      "note": "",
-      "ev": "확인"
-     },
-     {
       "name": "중국 흑연·음극재 업체",
       "id": "cngraphite",
       "item": "음극재",
@@ -98,7 +91,20 @@
       "ev": "일반"
      }
     ],
-    "total": 8
+    "total": 7
+   },
+   {
+    "title": "지분·협력·돈",
+    "rows": [
+     {
+      "name": "SK이노베이션",
+      "id": "skinno",
+      "item": "모회사",
+      "note": "",
+      "ev": "확인"
+     }
+    ],
+    "total": 1
    },
    {
     "title": "경쟁·비교",
@@ -183,7 +189,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-24T14:29:53+09:00"
+  "built_at": "2026-11-24T18:45:28+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다."
 }

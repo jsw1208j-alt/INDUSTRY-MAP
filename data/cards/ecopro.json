@@ -20,13 +20,6 @@
     "title": "파는 곳 (고객)",
     "rows": [
      {
-      "name": "에코프로비엠",
-      "id": "ecoprobm",
-      "item": "지주",
-      "note": "",
-      "ev": "확인"
-     },
-     {
       "name": "비에이치아이",
       "id": "bhi",
       "item": "탈질 설비(SCR)",
@@ -41,11 +34,18 @@
       "ev": "일반"
      }
     ],
-    "total": 3
+    "total": 2
    },
    {
     "title": "지분·협력·돈",
     "rows": [
+     {
+      "name": "에코프로비엠",
+      "id": "ecoprobm",
+      "item": "지주",
+      "note": "",
+      "ev": "확인"
+     },
      {
       "name": "에코프로머티리얼즈",
       "id": "ecopromat",
@@ -54,7 +54,7 @@
       "ev": "확인"
      }
     ],
-    "total": 1
+    "total": 2
    },
    {
     "title": "경쟁·비교",
@@ -429,7 +429,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-24T14:29:54+09:00"
+  "built_at": "2026-11-24T18:45:28+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {

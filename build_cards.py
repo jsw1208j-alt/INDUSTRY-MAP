@@ -53,6 +53,7 @@ REPRT_Q = {"11013": 1, "11012": 2, "11014": 3, "11011": 4}
 REPRT_NAME = {"11013": "1분기보고서", "11012": "반기보고서", "11014": "3분기보고서", "11011": "사업보고서"}
 STALE_DAYS = 120
 QUARTERS_SHOWN = 5
+QHIST = 16          # 조건 검색 성적표(tools/screen_eval.py)용 분기 기록 (화면에는 안 보임, _fin.qhist)
 
 
 # ───────────────────────── 공통
@@ -641,6 +642,7 @@ def normalize_dart(rec, today):
         "src": "dart", "cur": "KRW", "fs_word": latest.get("_fs", "연결"),
         "period_name": "%s년 %s" % (ly, REPRT_NAME[lr]),
         "quarters": quarters_from(rec["periods"]),
+        "qhist": quarters_from(rec["periods"], n=QHIST),
         "annual": annual_margins(rec["annual"])[-10:],
         "bs": {f: eok((latest.get(f) or {}).get("amt")) for f in BS_FIELDS if f != "cash"},
         "cf": {"cfo": eok(al.get("cfo")), "capex": eok(abs(al["capex"])) if al.get("capex") is not None else None,
@@ -713,6 +715,8 @@ def collect_dart(d, m, ids, today, log=print, deadline=None):
     y = today.year
     wanted = [(str(yy), r) for yy in (y - 1, y) for r in ("11013", "11012", "11014", "11011")]
     wanted += [(str(yy), "11011") for yy in range(y - 11, y - 1)]
+    # 3년 전까지의 분기 보고서 (성적표용 분기 기록 qhist). 맨 뒤에 두어 시간 예산이 모자라면 이것부터 빠진다
+    wanted += [(str(yy), r) for yy in (y - 2, y - 3) for r in ("11013", "11012", "11014")]
     batches = [ids[i:i + 100] for i in range(0, len(ids), 100)]
     fails = 0
     for yy, r in wanted:

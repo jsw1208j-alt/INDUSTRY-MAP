@@ -158,8 +158,13 @@
     [1, 2, 3].forEach(function (lv) {
       var g = cs.groups["h" + lv];
       if (!g || !g.n) return;
+      var size = {};
+      ["s", "m", "l"].forEach(function (k) {                  // 수주 크기(매출 대비 <5%, 5~20%, 20%+)별 같은 단계
+        var x = cs.groups["h" + lv + "|" + k];
+        if (x && x.n) size[k] = { n: x.n, mean: x.mean, med: x.med, v: x.v };
+      });
       out[lv] = { n: g.n, med: g.med, mean: g.mean, hit: g.hit, v: g.v, text: (cs.text && cs.text.v && cs.text.v[g.v]) || "",
-        half: g.lag ? g.lag.half : null, pre: g.pre || null };
+        half: g.lag ? g.lag.half : null, pre: g.pre || null, size: size };
     });
     out.base = cs.base || null;
     out.horizon = cs.horizon || 20;

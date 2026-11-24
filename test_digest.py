@@ -125,6 +125,14 @@ class Publish(unittest.TestCase):
         again = D.publish(ok, win, out, now)        # 같은 사실을 또 올려도 하나만 남는다
         self.assertEqual(sum(1 for f in again["chains"]["hbm"] if f["id"] == ok[0]["id"]), 1)
 
+    def test_published_at_is_upload_time(self):
+        # 수집 구간이 오래됐어도 올린 시각이 찍혀야 화면 '새 사실'과 알림에 바로 뜬다
+        now = dt.datetime(2026, 11, 24, 9, 33, tzinfo=dt.timezone.utc)
+        ok, _ = run(fact())
+        win = {"from": "2026-11-23T04:50:00Z", "to": "2026-11-24T04:50:00Z"}
+        out = D.publish(ok, win, None, now)
+        self.assertEqual(out["chains"]["hbm"][0]["published_at"], "2026-11-24T09:33:00Z")
+
 
 class Month(unittest.TestCase):
     def mfact(self, **kw):

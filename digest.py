@@ -444,19 +444,20 @@ def publish(ok, window, prev=None, now=None):
     keep_from = now - dt.timedelta(hours=KEEP_HOURS)
     chains = {}
     for chain, facts in ((prev or {}).get("chains") or {}).items():
-        chains[chain] = [dict(f) for f in facts if parse_ts(f["window_to"]) >= keep_from]
+        chains[chain] = [dict(f) for f in facts if parse_ts(f.get("published_at") or f["window_to"]) >= keep_from]
     apply_confirms(chains, [f for f in ok if f.get("_confirm")], now)
     ok = [f for f in ok if not f.get("_confirm")]
     fresh = {}
     for f in ok:                                   # 초안에 적은 순서(중요한 것 먼저)를 지킨다
         row = {k: v for k, v in f.items() if k != "chain"}
         row["window_from"], row["window_to"] = window["from"], window["to"]
+        row["published_at"] = iso(now)             # 화면 '새 사실'·알림은 올린 시각 기준 (수집 구간이 오래돼도 올리자마자 뜬다)
         fresh.setdefault(f["chain"], []).append(row)
     for chain, rows in fresh.items():
         new_ids = {r["id"] for r in rows}
         chains[chain] = rows + [x for x in chains.get(chain, []) if x["id"] not in new_ids]
     for chain in list(chains):
-        chains[chain] = sorted(chains[chain], key=lambda x: x["window_to"], reverse=True)[:MAX_PER_CHAIN]
+        chains[chain] = sorted(chains[chain], key=lambda x: x.get("published_at") or x["window_to"], reverse=True)[:MAX_PER_CHAIN]
         if not chains[chain]:
             del chains[chain]
     return {

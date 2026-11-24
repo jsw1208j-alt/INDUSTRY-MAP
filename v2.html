@@ -3796,7 +3796,7 @@ details.dx > .rw:first-of-type { border-top: 0; }
     var y = addDays(d, -1);
     return { t: Date.parse(y + "T18:30:00+09:00"), label: "어제 18:30 이후", day: y };
   }
-  function factTime(f) { return f.window_to ? Date.parse(f.window_to) : f.date ? Date.parse(f.date + "T00:00:00+09:00") : 0; }
+  function factTime(f) { return f.published_at ? Date.parse(f.published_at) : f.window_to ? Date.parse(f.window_to) : f.date ? Date.parse(f.date + "T00:00:00+09:00") : 0; }
   function moodUntil(id, day) {                              // day 로 끝나는 30일 분위기
     var from = addDays(day, -(TEMP_DAYS - 1)), w = { up: 0, down: 0, mixed: 0, net: 0 };
     allFacts(id).forEach(function (f) { var d = fKey(f); if (f._repeat || d < from || d > day) return; if (w[f.tone] !== undefined) w[f.tone]++; });
@@ -3825,16 +3825,12 @@ details.dx > .rw:first-of-type { border-top: 0; }
   }
   function today0() { return today(0); }
   function deltaFactLink(f) { return '<a class="dl" href="#f-' + esc(f.id) + '">' + tone(f.tone) + "<span>" + esc(short(f.text, 46)) + "</span></a>"; }
-  // 팩트 요약은 Claude 예약 작업이 하루 두 번(06:47 · 18:47 시작, 10~15분 걸림) 만든다. 그 사이에는 새 사실이 0건일 수 있다
-  var DIGEST_AT = [[6, 47], [18, 47]];
+  // 새 사실은 '올린 시각'(published_at) 기준이라 요약을 올리자마자 여기 뜬다. 없을 때는 마지막 요약 시각을 그대로 알려 준다
   function nextDigestNote() {
-    var k = new Date(Date.now() + 9 * 3600e3), m = k.getUTCHours() * 60 + k.getUTCMinutes();
-    for (var i = 0; i < DIGEST_AT.length; i++) {
-      var t = DIGEST_AT[i][0] * 60 + DIGEST_AT[i][1];
-      if (m < t) return "아직 없습니다. 다음 사실 요약은 오늘 " + DIGEST_AT[i][0] + ":" + DIGEST_AT[i][1] + "에 시작해 15분쯤 뒤에 올라옵니다.";
-      if (m < t + 30) return "사실 요약을 만드는 중입니다. 15분쯤 뒤 다시 열어 보세요.";
-    }
-    return "아직 없습니다. 다음 사실 요약은 내일 아침 " + DIGEST_AT[0][0] + ":" + DIGEST_AT[0][1] + "에 시작합니다.";
+    if (!DIG || !DIG.updated) return "아직 사실 요약이 없습니다.";
+    var c = deltaCut();
+    if (Date.parse(DIG.updated) > c.t) return "이번 요약(" + md(DIG.updated) + " " + hm(DIG.updated) + ")에는 새로 실린 사실이 없습니다.";
+    return "아직 없습니다. 마지막 사실 요약은 " + md(DIG.updated) + " " + hm(DIG.updated) + "(" + ago(DIG.updated) + ")입니다.";
   }
   function deltaRows(D, full) {
     var n = full ? 50 : 3, rows = [];

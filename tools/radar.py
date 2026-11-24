@@ -41,7 +41,7 @@ def hits(G, f, chain):
 
 
 def shown_at(f):
-    return f.get("window_to") or ((f.get("date") or "") + "T00:00:00Z")
+    return f.get("published_at") or f.get("window_to") or ((f.get("date") or "") + "T00:00:00Z")
 
 
 def build(digest, graph, now, rules=None):

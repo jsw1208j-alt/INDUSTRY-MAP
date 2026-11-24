@@ -311,7 +311,7 @@
     };
   }
 
-  var REL_TEXT = { sup: "공급사", cust: "고객사", peer: "경쟁사", sup2: "공급사", cust2: "고객사" };
+  var REL_TEXT = { sup: "공급사", cust: "고객사", peer: "경쟁사", sup2: "공급사", cust2: "고객사", sup3: "공급사", cust3: "고객사" };
   var DIR_TEXT = { up: "호재", down: "악재", mixed: "엇갈림" };
   var HOLD_TEXT = { denied: "당사자 부인·해명", weak: "근거 약함", single: "한 곳만 보도", expected: "기대·전망 단계", title: "제목만 확인", late: "이미 공개된 일" };
   // 성적 계산(알림·조용한 종목·공시보다 먼저)에 쓰는 '확인된 방향'인가
@@ -320,5 +320,7 @@
   root.SPREAD = { relType: relType, build: build, partners: partners, rivals: rivals, around: around, spread: spread,
     directFn: directFn, factDay: factDay, sure: sure,
     scopesOf: function (G, t) { return scopesOf(G && G.R, t, "fact"); }, factHold: function (G, f) { return factHold(G && G.R, f); },
+    // ripple.js(1·2·3차 경로)가 같은 품목 규칙을 쓰도록: 사실 문장과 거래 품목 설명이 같은 갈래에서 어긋나지 않는가
+    itemOK: function (G, fact, label) { var R = G && G.R; return itemOK(R, scopesOf(R, factText(fact), "fact"), label); },
     REL_TEXT: REL_TEXT, DIR_TEXT: DIR_TEXT, HOLD_TEXT: HOLD_TEXT };
 })(typeof window !== "undefined" ? window : globalThis);

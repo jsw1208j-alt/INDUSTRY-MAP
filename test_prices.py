@@ -119,3 +119,43 @@ class Reactions(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class LongSeries(unittest.TestCase):
+    """긴 기록(long/) 앞에 최근 기록(c/)을 이어 붙이기 (tools/prices.py load_series)"""
+
+    def setUp(self):
+        import tempfile
+        self.tmp = tempfile.TemporaryDirectory()
+        self.base = Path(self.tmp.name) / "data" / "prices"
+        (self.base / "c").mkdir(parents=True)
+        (self.base / "long").mkdir()
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def put(self, sub, obj):
+        (self.base / sub / "x.json").write_text(json.dumps(obj), encoding="utf-8")
+
+    def test_stitch_prefers_recent(self):
+        self.put("long", {"id": "x", "s": "A", "d": ["2024-01-02", "2024-01-03", "2025-01-02"], "c": [10, 11, 12]})
+        self.put("c", {"id": "x", "s": "A", "b": "KOSPI", "d": ["2025-01-02", "2025-01-03"], "c": [12, 13]})
+        s = P.load_series("x", self.base.parent.parent)
+        self.assertEqual(s["d"], ["2024-01-02", "2024-01-03", "2025-01-02", "2025-01-03"])
+        self.assertEqual(s["c"], [10, 11, 12, 13])
+        self.assertEqual(s["b"], "KOSPI")
+
+    def test_rescale_on_split_mismatch(self):
+        self.put("long", {"id": "x", "s": "A", "d": ["2024-01-02", "2025-01-02"], "c": [100, 120]})
+        self.put("c", {"id": "x", "s": "A", "d": ["2025-01-02"], "c": [60]})   # 최근 기록만 2:1 분할 보정됨
+        s = P.load_series("x", self.base.parent.parent)
+        self.assertEqual(s["c"], [50.0, 60])
+
+    def test_symbol_change_not_mixed(self):
+        self.put("long", {"id": "x", "s": "OLD", "d": ["2024-01-02"], "c": [1]})
+        self.put("c", {"id": "x", "s": "NEW", "d": ["2025-01-02"], "c": [2]})
+        self.assertEqual(P.load_series("x", self.base.parent.parent)["d"], ["2025-01-02"])
+
+    def test_only_recent(self):
+        self.put("c", {"id": "x", "s": "A", "d": ["2025-01-02"], "c": [2]})
+        self.assertEqual(P.load_series("x", self.base.parent.parent)["c"], [2])

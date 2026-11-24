@@ -1,0 +1,255 @@
+"""조건 검색 갈래별 변별력 성적표 → data/screen_eval.json (조건 검색 화면의 '성적표' 줄, #cases)
+
+지난 날짜로 돌아가 그날 알 수 있었던 자료만으로 등급을 다시 매기고, 다음 20거래일 지수 대비 수익률을 잰다.
+  날짜      : 비교 지수(코스피) 거래일 10일 간격. 다음 거래일 종가에 사서 20거래일 뒤 종가까지 (그날 종가에는 못 산다)
+  갈래      : 주가 흐름(지금: 20일 지수 대비 / 시험: 6-1 추세), 업종 모멘텀(지금: 20일 순위 / 시험: 20·60일 순위 평균),
+              현재가치(PER 업종 대비 — 분기 실적은 분기 끝나고 45일(4분기 90일) 뒤부터 안 것으로 친다)
+  못 재는 것: 재무현황(기업 카드에 분기가 5개뿐이라 지난 날짜의 '전년 같은 분기'를 못 만든다),
+              공급망 신호(팩트 요약 보관이 30일뿐) — '기록 부족'으로 그대로 보인다
+  잰 값     : 날짜마다 상위(4·5등급) 평균 − 하위(1·2등급) 평균 (스프레드), 등급과 수익률의 순위 상관(IC)
+  판정      : 날짜 12개 미만이면 '판단 보류'. 스프레드 평균이 양수이고 날짜의 2/3 이상에서 양수면 '변별력 있음',
+              음수로 같은 조건이면 '거꾸로', 아니면 '구별 안 됨'. 기준은 결과를 보기 전에 정했다.
+  주의      : 10일 간격 날짜의 20일 구간은 서로 겹친다(독립 표본이 아니다). 같은 기간(최근 1년 남짓) 한 번의 장세다.
+
+  python tools/screen_eval.py
+"""
+import datetime as dt
+import json
+import statistics
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import screen  # noqa: E402
+
+OUT = ROOT / "data" / "screen_eval.json"
+STEP = 10
+FWD = 20
+MIN_DATES = 12
+
+
+def load(p, default=None):
+    try:
+        return json.loads(Path(p).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return default
+
+
+def q_available(p):
+    """'3Q26' → 실적을 알 수 있게 된 날 (분기 끝 + 45일, 4분기는 + 90일)"""
+    try:
+        qn, yy = int(p[0]), 2000 + int(p[2:4])
+    except (ValueError, IndexError, TypeError):
+        return None
+    end = dt.date(yy, qn * 3, 30 if qn in (2, 3) else 31)
+    return (end + dt.timedelta(days=90 if qn == 4 else 45)).isoformat()
+
+
+def ranks(xs):
+    order = sorted(range(len(xs)), key=lambda i: xs[i])
+    r = [0.0] * len(xs)
+    i = 0
+    while i < len(order):
+        j = i
+        while j + 1 < len(order) and xs[order[j + 1]] == xs[order[i]]:
+            j += 1
+        for k in range(i, j + 1):
+            r[order[k]] = (i + j) / 2
+        i = j + 1
+    return r
+
+
+def spearman(a, b):
+    if len(a) < 10:
+        return None
+    ra, rb = ranks(a), ranks(b)
+    ma, mb = statistics.fmean(ra), statistics.fmean(rb)
+    num = sum((x - ma) * (y - mb) for x, y in zip(ra, rb))
+    den = (sum((x - ma) ** 2 for x in ra) * sum((y - mb) ** 2 for y in rb)) ** 0.5
+    return num / den if den else None
+
+
+class Px:
+    def __init__(self, ids):
+        self.p, self.idx = {}, {}
+        for cid in ids:
+            s = screen.series(cid)
+            if s:
+                self.p[cid] = s
+                self.idx[cid] = {d: i for i, d in enumerate(s["d"])}
+        self.b = {}
+
+    def bench(self, key):
+        if key not in self.b:
+            self.b[key] = screen.series("_" + key)
+        return self.b[key]
+
+    def at(self, cid, day):
+        """day 에 그 종목 거래일 인덱스 (없으면 그 전 마지막 거래일)"""
+        s = self.p.get(cid)
+        if not s:
+            return None
+        i = self.idx[cid].get(day)
+        if i is not None:
+            return i
+        lo = [k for k, d in enumerate(s["d"]) if d <= day]
+        return lo[-1] if lo else None
+
+    def ret(self, cid, i0, i1):
+        s = self.p[cid]
+        if i0 < 0 or i1 >= len(s["c"]) or not s["c"][i0]:
+            return None
+        return (s["c"][i1] / s["c"][i0] - 1) * 100
+
+    def excess(self, cid, i0, i1):
+        s = self.p[cid]
+        b = self.bench(s.get("b"))
+        if not b or i0 < 0 or i1 >= len(s["d"]):
+            return None
+        return screen.excess_between(s, b, i0, i1)
+
+
+def grades_at(day, P, cos, chains, cards):
+    """day 종가까지 알 수 있었던 것으로 갈래별 등급: {갈래: {종목: 등급}}"""
+    out = {"trend_new": {}, "trend_old": {}, "ind_new": {}, "ind_old": {}, "val": {}}
+    r20, r60, per = {}, {}, {}
+    for cid in cos:
+        i = P.at(cid, day)
+        if i is None or i < 20:
+            continue
+        s = P.p[cid]
+        b = P.bench(s.get("b"))
+        if not b:
+            continue
+        x20 = P.excess(cid, i - 20, i)
+        if x20 is not None:
+            out["trend_old"][cid] = screen.trend_grade(None, x20)
+        m6 = screen.momentum(s, b, end=i) if i >= 120 else None
+        if m6 is not None:
+            out["trend_new"][cid] = screen.trend_grade(m6, None)
+        r20[cid] = P.ret(cid, i - 20, i)
+        if i >= 60:
+            r60[cid] = P.ret(cid, i - 60, i)
+        card = cards.get(cid)
+        if card:
+            q = [r for r in ((card.get("quarters") or {}).get("rows") or []) if (q_available(r.get("p")) or "9999") <= day]
+            if len(q) >= 4:
+                c2 = dict(card, quarters=dict(card.get("quarters") or {}, rows=q))
+                v = screen.valuation(c2, {"c": s["c"][i], "u": s.get("u")})
+                if v.get("per"):
+                    per[cid] = v["per"]
+    # 업종: 예전 = 20일 가운데값 순위, 새 = 20·60일 순위 평균 (screen.ind_grades 와 같은 계산)
+    pc = {c: {"r20": r20.get(c), "r60": r60.get(c)} for c in cos}
+    g_new, _, _ = screen.ind_grades(chains, pc, keys=("r20", "r60"))
+    g_old, _, _ = screen.ind_grades(chains, pc)
+    member = {}
+    for c in chains:
+        for co in c.get("companies") or []:
+            member.setdefault(co, []).append(c["id"])
+    for cid, chs in member.items():
+        if cid not in r20:
+            continue
+        for key, g in (("ind_new", g_new), ("ind_old", g_old)):
+            gs = [g[c] for c in chs if c in g]
+            if gs:
+                out[key][cid] = round(sum(gs) / len(gs))
+    # 가치: 같은 산업 PER 가운데값 대비 (screen.build 와 같은 기준)
+    by_ch = {}
+    for cid, v in per.items():
+        for c in member.get(cid, []):
+            by_ch.setdefault(c, []).append(v)
+    allv = list(per.values())
+    for cid, v in per.items():
+        meds = [statistics.median(by_ch[c]) for c in member.get(cid, []) if len(by_ch.get(c, [])) >= 5]
+        base = statistics.median(meds) if meds else (statistics.median(allv) if allv else v)
+        ratio = v / base
+        out["val"][cid] = 5 if ratio <= 0.5 else 4 if ratio <= 0.8 else 3 if ratio <= 1.25 else 2 if ratio <= 2 else 1
+    return out
+
+
+def verdict(spreads):
+    n = len(spreads)
+    if n < MIN_DATES:
+        return "hold"
+    m = statistics.fmean(spreads)
+    pos = sum(1 for x in spreads if x > 0) / n
+    if m > 0 and pos >= 2 / 3:
+        return "yes"
+    if m < 0 and pos <= 1 / 3:
+        return "reverse"
+    return "no"
+
+
+TEXT = {"hold": "판단 보류 (날짜 12개 미만)", "yes": "변별력 있음", "reverse": "거꾸로 (하위가 더 나음)", "no": "구별 안 됨", "none": "기록 부족"}
+LABEL = {"trend_old": "주가 흐름 · 20일 지수 대비 (지금 쓰는 것)", "trend_new": "주가 흐름 · 6개월 추세 6-1 (시험해 봄, 안 씀)",
+         "ind_old": "업종 모멘텀 · 20일 순위 (지금 쓰는 것)", "ind_new": "업종 모멘텀 · 20·60일 평균 (시험해 봄, 안 씀)",
+         "val": "현재가치 · PER 업종 대비 (지금 쓰는 것)"}
+USED = {"trend_old": "trend", "ind_old": "ind", "val": "val"}     # 화면 갈래와 짝
+
+
+def build(today=None):
+    cos = load(ROOT / "config" / "companies.json", {}) or {}
+    chains = (load(ROOT / "config" / "chains.json", {}) or {}).get("chains") or []
+    cards = {}
+    for p in (ROOT / "data" / "cards").glob("*.json"):
+        c = load(p)
+        if isinstance(c, dict) and c.get("id") in cos:
+            cards[c["id"]] = c
+    P = Px(list(cos))
+    cal = (screen.series("_KOSPI") or {}).get("d") or []
+    dates = [cal[i] for i in range(20, len(cal) - FWD - 1, STEP)]
+    per_date = {k: [] for k in LABEL}
+    pooled = {k: {g: [] for g in range(1, 6)} for k in LABEL}
+    for day in dates:
+        G = grades_at(day, P, cos, chains, cards)
+        for key, gm in G.items():
+            gx, fx = [], []
+            by = {g: [] for g in range(1, 6)}
+            for cid, g in gm.items():
+                if not g:
+                    continue
+                i = P.at(cid, day)
+                if i is None or P.p[cid]["d"][i] != day:
+                    continue                                   # 그날 거래가 없던 종목(해외 휴장 등)은 뺀다
+                f = P.excess(cid, i + 1, i + 1 + FWD)
+                if f is None:
+                    continue
+                by[g].append(f)
+                pooled[key][g].append(f)
+                gx.append(g)
+                fx.append(f)
+            top, bot = by[4] + by[5], by[1] + by[2]
+            if len(top) >= 5 and len(bot) >= 5:
+                per_date[key].append({"d": day, "spread": round(statistics.fmean(top) - statistics.fmean(bot), 2),
+                                      "ic": round(spearman(gx, fx), 3) if spearman(gx, fx) is not None else None, "n": len(gx)})
+    res = {}
+    for key in LABEL:
+        rows = per_date[key]
+        sp = [r["spread"] for r in rows]
+        ics = [r["ic"] for r in rows if r["ic"] is not None]
+        v = verdict(sp) if rows else "none"
+        res[key] = {"label": LABEL[key], "dates": len(rows), "v": v, "text": TEXT[v], "used": USED.get(key),
+                    "spread": round(statistics.fmean(sp), 2) if sp else None,
+                    "pos": round(sum(1 for x in sp if x > 0) / len(sp) * 100) if sp else None,
+                    "ic": round(statistics.fmean(ics), 3) if ics else None,
+                    "by_grade": {str(g): {"n": len(x), "mean": round(statistics.fmean(x), 2)} for g, x in pooled[key].items() if x},
+                    "from": rows[0]["d"] if rows else None, "to": rows[-1]["d"] if rows else None, "rows": rows}
+    res["fin"] = {"label": "재무현황", "used": "fin", "dates": 0, "v": "none", "text": TEXT["none"] + " — 기업 카드에 분기가 5개뿐이라 지난 날짜로 다시 매길 수 없음"}
+    res["sig"] = {"label": "공급망 신호", "used": "sig", "dates": 0, "v": "none", "text": TEXT["none"] + " — 팩트 요약 보관이 30일이라 20거래일 뒤를 잴 날짜가 모자람 (#track 성적표가 따로 잰다)"}
+    now = (today or dt.datetime.now(dt.timezone.utc)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return {"updated": now, "fwd": FWD, "step": STEP, "min_dates": MIN_DATES,
+            "about": "지난 날짜에 그날 알던 자료로 등급을 다시 매겨, 상위(4·5)와 하위(1·2) 등급의 다음 20거래일 지수 대비 수익률 차이를 잰 것. 겹치는 구간, 최근 1년 남짓 한 장세. 투자 추천이 아님.",
+            "groups": res}
+
+
+def main(argv=None):
+    res = build()
+    OUT.write_text(json.dumps(res, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    for k, g in res["groups"].items():
+        print("%-28s 날짜 %2s · 스프레드 %6s%%p · 양수 %4s%% · IC %6s → %s" % (g["label"], g.get("dates"), g.get("spread"), g.get("pos"), g.get("ic"), g["text"]))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

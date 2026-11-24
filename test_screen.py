@@ -99,5 +99,59 @@ class Grades(unittest.TestCase):
                 self.assertTrue(0 <= r["score"] <= 100)
 
 
+class Refined(unittest.TestCase):
+    """2026-11-24 정밀화: 직전 분기·현금 질·신호 신선도·업종 등급이 예전 정의와 같은가"""
+
+    def test_cash_quality_penalty(self):
+        c = card(Q_UP)
+        c["_fin"]["cf"] = str({"cfo": 5})                     # 올해(26년) 영업이익 10+10+20=40 인데 현금 5
+        g, d = screen.finance(c, ["hbm"])
+        self.assertEqual(d["cfq"], 0.12)
+        g0, _ = screen.finance(card(Q_UP), ["hbm"])
+        self.assertLess(g, g0 + 1)                             # 감점(-1)이 들어가 등급이 올라가지 않는다
+        self.assertIsNone(screen.cash_quality(card(Q_UP), card(Q_UP)["quarters"]["rows"]))   # 현금 자료 없으면 None
+
+    def test_qoq_persistence(self):
+        _, d = screen.finance(card(Q_UP), ["hbm"])
+        self.assertEqual(d["qq"], 100.0)                       # 직전 분기 10 → 20
+
+    def test_signal_weight_decay(self):
+        import datetime as dt
+        now = dt.datetime(2026, 11, 24, tzinfo=dt.timezone.utc)
+        w_new, _ = screen.fact_weight({"date": "2026-11-24", "status": "confirmed"}, now)
+        w_old, _ = screen.fact_weight({"date": "2026-11-14", "status": "confirmed"}, now)
+        w_one, _ = screen.fact_weight({"date": "2026-11-24", "status": "single"}, now)
+        self.assertAlmostEqual(w_new, 1.0)
+        self.assertAlmostEqual(w_old, 0.5)                     # 반감기 10일
+        self.assertAlmostEqual(w_one, 0.5)                     # 한 곳 보도는 절반
+        self.assertEqual(screen.sig_grade([1, 0, 0, 0], [1.0, 0, 0, 0]), 5)
+        self.assertEqual(screen.sig_grade([1, 0, 0, 0], [0.05, 0, 0, 0]), 0)   # 다 바랜 신호는 없음
+
+    def test_industry_grade_same_as_before(self):
+        chains = [{"id": "c%d" % i, "companies": ["a%d" % i, "b%d" % i, "d%d" % i]} for i in range(10)]
+        pcos = {}
+        for i in range(10):
+            for x in ("a", "b", "d"):
+                pcos["%s%d" % (x, i)] = {"r20": float(i), "r60": float(-i)}
+        g, med, br = screen.ind_grades(chains, pcos)
+        order = sorted(med, key=lambda k: med[k]["r20"])
+        self.assertEqual(g, {k: 1 + min(4, i * 5 // len(order)) for i, k in enumerate(order)})   # 예전 계산 그대로
+        self.assertEqual(g["c9"], 5)
+        g2, _, _ = screen.ind_grades(chains, pcos, keys=("r20", "r60"))
+        self.assertEqual(g2["c9"], 3)                          # 60일이 반대라 평균은 가운데 (시험용 정의)
+
+
+class Eval(unittest.TestCase):
+    def test_quarter_available(self):
+        sys.path.insert(0, str(Path(__file__).resolve().parent / "tools"))
+        import screen_eval
+        self.assertEqual(screen_eval.q_available("3Q26"), "2026-11-14")
+        self.assertEqual(screen_eval.q_available("4Q25"), "2026-03-31")
+        self.assertEqual(screen_eval.verdict([1.0] * 11), "hold")
+        self.assertEqual(screen_eval.verdict([1.0] * 9 + [-1.0] * 3), "yes")
+        self.assertEqual(screen_eval.verdict([1.0] * 6 + [-1.0] * 6), "no")
+        self.assertEqual(screen_eval.verdict([-1.0] * 12), "reverse")
+
+
 if __name__ == "__main__":
     unittest.main()

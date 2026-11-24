@@ -4,8 +4,8 @@
   날짜      : 비교 지수(코스피) 거래일 10일 간격. 다음 거래일 종가에 사서 20거래일 뒤 종가까지 (그날 종가에는 못 산다)
   갈래      : 주가 흐름(지금: 20일 지수 대비 / 시험: 6-1 추세), 업종 모멘텀(지금: 20일 순위 / 시험: 20·60일 순위 평균),
               현재가치(PER 업종 대비 — 분기 실적은 분기 끝나고 45일(4분기 90일) 뒤부터 안 것으로 친다)
-  못 재는 것: 재무현황(기업 카드에 분기가 5개뿐이라 지난 날짜의 '전년 같은 분기'를 못 만든다),
-              공급망 신호(팩트 요약 보관이 30일뿐) — '기록 부족'으로 그대로 보인다
+  재무현황  : 기업 카드 _fin.qhist(최대 16분기, build_cards.py)가 있으면 그날까지 나온 분기로 다시 매긴다(현금 질은 그날 값을 몰라 뺀다).
+  못 재는 것: 공급망 신호(팩트 요약 보관이 30일뿐) — '기록 부족'으로 그대로 보인다
   잰 값     : 날짜마다 상위(4·5등급) 평균 − 하위(1·2등급) 평균 (스프레드), 등급과 수익률의 순위 상관(IC)
   판정      : 날짜 12개 미만이면 '판단 보류'. 스프레드 평균이 양수이고 날짜의 2/3 이상에서 양수면 '변별력 있음',
               음수로 같은 조건이면 '거꾸로', 아니면 '구별 안 됨'. 기준은 결과를 보기 전에 정했다.
@@ -44,6 +44,14 @@ def q_available(p):
         return None
     end = dt.date(yy, qn * 3, 30 if qn in (2, 3) else 31)
     return (end + dt.timedelta(days=90 if qn == 4 else 45)).isoformat()
+
+
+def qrows(card):
+    """분기 실적: 긴 기록(_fin.qhist, build_cards.py QHIST)이 있으면 그것, 없으면 화면용 5분기"""
+    h = screen.pyval((card.get("_fin") or {}).get("qhist"))
+    if isinstance(h, list) and len(h) > len((card.get("quarters") or {}).get("rows") or []):
+        return h
+    return (card.get("quarters") or {}).get("rows") or []
 
 
 def ranks(xs):
@@ -112,7 +120,7 @@ class Px:
 
 def grades_at(day, P, cos, chains, cards):
     """day 종가까지 알 수 있었던 것으로 갈래별 등급: {갈래: {종목: 등급}}"""
-    out = {"trend_new": {}, "trend_old": {}, "ind_new": {}, "ind_old": {}, "val": {}}
+    out = {"trend_new": {}, "trend_old": {}, "ind_new": {}, "ind_old": {}, "val": {}, "fin": {}}
     r20, r60, per = {}, {}, {}
     for cid in cos:
         i = P.at(cid, day)
@@ -133,7 +141,13 @@ def grades_at(day, P, cos, chains, cards):
             r60[cid] = P.ret(cid, i - 60, i)
         card = cards.get(cid)
         if card:
-            q = [r for r in ((card.get("quarters") or {}).get("rows") or []) if (q_available(r.get("p")) or "9999") <= day]
+            q = [r for r in qrows(card) if (q_available(r.get("p")) or "9999") <= day]
+            if len(q) >= 5:                                   # 재무: 그날까지 나온 분기로 (현금 질은 그날 값을 몰라 뺀다)
+                c5 = dict(card, quarters=dict(card.get("quarters") or {}, rows=q), _fin=dict(card.get("_fin") or {}, cf=None))
+                chs = [c["id"] for c in chains if cid in (c.get("companies") or [])]
+                g, _ = screen.finance(c5, chs)
+                if g:
+                    out["fin"][cid] = g
             if len(q) >= 4:
                 c2 = dict(card, quarters=dict(card.get("quarters") or {}, rows=q))
                 v = screen.valuation(c2, {"c": s["c"][i], "u": s.get("u")})
@@ -184,8 +198,8 @@ def verdict(spreads):
 TEXT = {"hold": "판단 보류 (날짜 12개 미만)", "yes": "변별력 있음", "reverse": "거꾸로 (하위가 더 나음)", "no": "구별 안 됨", "none": "기록 부족"}
 LABEL = {"trend_old": "주가 흐름 · 20일 지수 대비 (지금 쓰는 것)", "trend_new": "주가 흐름 · 6개월 추세 6-1 (시험해 봄, 안 씀)",
          "ind_old": "업종 모멘텀 · 20일 순위 (지금 쓰는 것)", "ind_new": "업종 모멘텀 · 20·60일 평균 (시험해 봄, 안 씀)",
-         "val": "현재가치 · PER 업종 대비 (지금 쓰는 것)"}
-USED = {"trend_old": "trend", "ind_old": "ind", "val": "val"}     # 화면 갈래와 짝
+         "val": "현재가치 · PER 업종 대비 (지금 쓰는 것)", "fin": "재무현황 (현금 질 빼고)"}
+USED = {"trend_old": "trend", "ind_old": "ind", "val": "val", "fin": "fin"}     # 화면 갈래와 짝
 
 
 def build(today=None):
@@ -235,7 +249,8 @@ def build(today=None):
                     "ic": round(statistics.fmean(ics), 3) if ics else None,
                     "by_grade": {str(g): {"n": len(x), "mean": round(statistics.fmean(x), 2)} for g, x in pooled[key].items() if x},
                     "from": rows[0]["d"] if rows else None, "to": rows[-1]["d"] if rows else None, "rows": rows}
-    res["fin"] = {"label": "재무현황", "used": "fin", "dates": 0, "v": "none", "text": TEXT["none"] + " — 기업 카드에 분기가 5개뿐이라 지난 날짜로 다시 매길 수 없음"}
+    if not res["fin"]["dates"]:
+        res["fin"]["text"] = TEXT["none"] + " — 분기 기록(qhist)이 아직 쌓이지 않음 (기업 카드가 한 번 다시 만들어지면 생김)"
     res["sig"] = {"label": "공급망 신호", "used": "sig", "dates": 0, "v": "none", "text": TEXT["none"] + " — 팩트 요약 보관이 30일이라 20거래일 뒤를 잴 날짜가 모자람 (#track 성적표가 따로 잰다)"}
     now = (today or dt.datetime.now(dt.timezone.utc)).strftime("%Y-%m-%dT%H:%M:%SZ")
     return {"updated": now, "fwd": FWD, "step": STEP, "min_dates": MIN_DATES,

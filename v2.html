@@ -2201,7 +2201,14 @@ details.dx > .rw:first-of-type { border-top: 0; }
     var c = RP.cases && RP.cases[lv];
     if (!c) return "";
     return '<p class="rn"><b>닮은 과거</b> DART 수주 공시 뒤 ' + TIER_TXT[lv][0] + " 공급사 " + c.n + "건 · " + (RP.cases.horizon || 20) + "거래일 지수 대비 중앙값 " + esc(pct(c.med)) +
-      " · 오른 비율 " + Math.round(c.hit) + "% · <span class=\"tn kind\">" + esc(c.text || "") + "</span>" + (c.half ? " · 움직임의 절반은 평균 " + c.half + "거래일째" : "") + ' <a href="#cases">자세히</a></p>';
+      " · 오른 비율 " + Math.round(c.hit) + "% · <span class=\"tn kind\">" + esc(c.text || "") + "</span>" + (c.half ? " · 움직임의 절반은 평균 " + c.half + "거래일째" : "") + sizeNote(c.size) + ' <a href="#cases">자세히</a></p>';
+  }
+  var SIZE_TXT = { s: "매출 대비 5% 미만", m: "5~20%", l: "20% 이상" }, V_SHORT = { up: "기준선보다 높음", down: "기준선보다 낮음", same: "구별 안 됨", hold: "사례 부족" };
+  function sizeNote(sz) {                                    // 수주 크기별로 갈리면 그 차이를 함께 보여 준다 (판정이 하나라도 갈릴 때만)
+    if (!sz) return "";
+    var ks = ["l", "m", "s"].filter(function (k) { return sz[k]; });
+    if (!ks.some(function (k) { return sz[k].v === "up" || sz[k].v === "down"; })) return "";
+    return "<br>수주 크기별 평균 · " + ks.map(function (k) { return SIZE_TXT[k] + " " + esc(pct(sz[k].mean)) + "(" + sz[k].n + "건, " + V_SHORT[sz[k].v] + ")"; }).join(" · ");
   }
   function rippleTier(lv, RP) {
     var rows = RP.tiers[lv] || [], n = RP.counts[lv] || 0;

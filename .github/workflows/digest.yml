@@ -1,0 +1,62 @@
+name: 사실 요약 자동
+
+# 설계서 F2 · 1주차: 2시간마다 뉴스 수집(17분) 뒤에 사실 요약을 사람 손 없이 돌린다.
+# tools/auto_digest.py 가 Anthropic API 로 요약하고, 기존 검사기(digest.py check)를 통과한 사실만 싣는다.
+# Secret ANTHROPIC_API_KEY 가 없으면 아무것도 하지 않고 끝난다.
+# 최근 24시간 실린 사실이 30건 미만이면 마지막 단계가 실패로 끝나 GitHub 가 메일로 알린다.
+on:
+  schedule:
+    - cron: "47 */2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: digest
+  cancel-in-progress: false
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      HAS_KEY: ${{ secrets.ANTHROPIC_API_KEY != '' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 시험
+        run: python -m unittest -q test_auto_digest.py test_digest.py test_factcheck.py test_trust.py
+
+      - name: 요약
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL }}
+        run: python -u tools/auto_digest.py
+
+      - name: 결과 저장
+        run: |
+          git config user.name "digest-bot"
+          git config user.email "digest-bot@users.noreply.github.com"
+          git add data/digest.json data/digest_month.json data/digest_health.json data/corrections.json data/radar.json data/kb data/train 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "바뀐 것 없음"
+          else
+            git commit -q -m "팩트 요약 $(TZ=Asia/Seoul date '+%H:%M') (자동)"
+            for i in 1 2; do
+              if git pull --rebase -X theirs origin main && git push origin HEAD:main; then exit 0; fi
+              git rebase --abort 2>/dev/null || true
+              sleep 10
+            done
+            echo "다른 실행과 겹쳐 이번 저장은 건너뜀"
+          fi
+
+      - name: 하루 최소량 검사
+        if: env.HAS_KEY == 'true'
+        run: python tools/auto_digest.py --health

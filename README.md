@@ -282,3 +282,19 @@ python -m unittest test_edge_types.py test_spread.py
 - **긴 주가 기록 (`data/prices/long/`, `prices_long.yml`)** — 약 3년(780거래일)을 주 1회(일요일) 따로 받는다. 화면은 계속 `c/`(1년)만 읽고,
   닮은 과거 장부·조건 검색 성적표만 `long/` 앞부분에 `c/` 를 이어 붙여 쓴다(`tools/prices.py load_series`). 수주 공시 3년치(2023-11~)를 모두 사례로 쓸 수 있게 된다.
 - **관계 정리 (`config/edge_meta.json`)** — 지주·모회사·합병·제휴·시범 단계가 '거래'로 읽혀 번짐에 섞이던 선 11개를 지분·기술로 바로잡았다.
+
+## 80점 설계 1주차 (2026-11-24)
+
+설계서 '한다리 1순위 23개 기능 80점 설계서'의 1주차 작업.
+
+- **정직성 패치 (`v2.html`, `manifest.webmanifest`)**
+  - 산업 분위기는 호재·악재 표시 사실이 `MOOD_MIN`(8건) 이상일 때만 정한다. 모자라면 '자료 부족'으로 보이고, 온도 막대는 회색, '분위기가 바뀐 산업'·'달라진 것'에서 빠진다.
+  - 이름 바꿈: 숨은 수혜주·피해주 → 기사 밖 연결 회사, 핵심 연쇄 → 살펴볼 연쇄, 민감도 → 거래 비중, 왜 움직였나 → 그 무렵 나온 소식, 반응 괴리 → 시장이 다르게 본 소식, 확인 N곳 → 보도 N곳.
+  - '지도에 공급사가 한 곳만 적힌 거래'는 병목이 아니라서 숨긴다(`SHOW_MAP_GAPS`). 근거가 있는 독점만 보인다. 허브는 '지도에 그려진 관계가 많은 순서'라고 적는다.
+  - 한다리 점수에 '검증 안 됨', '호재 받았는데 아직 조용' 프리셋에 '(실험)'을 붙인다.
+  - 앱 소개 문구에서 '아직 조용한 종목을 먼저 찾아 줍니다'를 뺀다 (성적표가 기준선을 이기기 전까지).
+- **사실 요약 자동 실행 (`tools/auto_digest.py`, `.github/workflows/digest.yml`)**
+  - 2시간마다(수집 30분 뒤) `digest.py prep` → Anthropic API(웹 검색으로 원문 읽기, 지시문은 `tools/digest_prompt.md` 3~6번) → 기존 검사기 `digest.py check --publish` 순서로 사람 손 없이 돈다. 검사에서 떨어진 사실은 실리지 않는다.
+  - 회차마다 실린 수를 `data/digest_health.json` 에 남기고, 최근 24시간이 30건 미만이면 워크플로가 실패로 끝나 메일이 온다.
+  - 켜는 법: GitHub 저장소 Settings → Secrets and variables → Actions → `ANTHROPIC_API_KEY`. 모델을 바꾸려면 Variables 에 `ANTHROPIC_MODEL`.
+  - 시험: `python -m unittest test_auto_digest.py`, API 없이 나눌 묶음만 보기: `python tools/auto_digest.py --dry-run`.

@@ -1,0 +1,98 @@
+"""tools/auto_digest.py 시험 (인터넷·API 없이)"""
+import datetime as dt
+import os
+import sys
+import unittest
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools"))
+import auto_digest as ad  # noqa: E402
+
+
+class Rules(unittest.TestCase):
+    def test_rules_cut_session_steps(self):
+        with open(ad.PROMPT, encoding="utf-8") as f:
+            r = ad.rules_text(f.read())
+        self.assertTrue(r.startswith("3. "))
+        self.assertIn("호재·악재 표시", r)
+        self.assertNotIn("git pull --rebase", r)     # 커밋 단계(10번)는 빠진다
+
+    def test_system_has_draft_tag(self):
+        self.assertIn("<draft>", ad.system_prompt("3. a\n7. b"))
+
+
+class Batching(unittest.TestCase):
+    def inp(self):
+        cl = lambda n, c: [{"cluster_id": f"x{i}", "count": c, "articles": [{"title": "t", "link": "l"}] * 9} for i in range(n)]
+        return {"chains": {"a": cl(20, 1), "b": cl(15, 5), "c": cl(8, 1), "d": []}}
+
+    def test_size_and_order(self):
+        bs = ad.batches(self.inp(), 30)
+        self.assertEqual(list(bs[0]), ["b"])            # 기사 수가 많은 산업부터
+        self.assertTrue(all(sum(len(v) for v in b.values()) <= 30 for b in bs))
+        self.assertNotIn("d", [k for b in bs for k in b])
+
+    def test_trim_articles(self):
+        bs = ad.batches(self.inp(), 30)
+        self.assertEqual(len(bs[0]["b"][0]["articles"]), ad.MAX_ARTICLES)
+
+
+class Draft(unittest.TestCase):
+    def test_extract(self):
+        t = '읽었다.\n<draft>\n```json\n{"chains": {"hbm": [{"text": "a"}]}}\n```\n</draft>'
+        self.assertEqual(ad.extract_draft(t)["chains"]["hbm"][0]["text"], "a")
+
+    def test_extract_bad(self):
+        self.assertIsNone(ad.extract_draft("no tag"))
+        self.assertIsNone(ad.extract_draft("<draft>{broken</draft>"))
+        self.assertIsNone(ad.extract_draft('<draft>{"x": 1}</draft>'))
+
+    def test_merge_drops_unknown_chain(self):
+        m = ad.merge([{"chains": {"hbm": [{"text": "a"}], "made-up": [{"text": "b"}]}},
+                      {"chains": {"hbm": [{"text": "c"}, "junk"]}}], {"from": "f", "to": "t"}, {"hbm"})
+        self.assertEqual([f["text"] for f in m["chains"]["hbm"]], ["a", "c"])
+        self.assertNotIn("made-up", m["chains"])
+        self.assertEqual(m["window"]["to"], "t")
+
+
+class PauseTurn(unittest.TestCase):
+    def test_continues_after_pause(self):
+        calls = []
+
+        def post(body):
+            calls.append(body)
+            if len(calls) == 1:
+                return {"stop_reason": "pause_turn", "content": [{"type": "text", "text": "찾는 중"}]}
+            return {"stop_reason": "end_turn", "content": [{"type": "text", "text": '<draft>{"chains": {}}</draft>'}]}
+
+        out = ad.run_batch({"hbm": []}, {}, "sys", "k", "m", [], post=post)
+        self.assertEqual(len(calls), 2)
+        self.assertEqual(calls[1]["messages"][-1]["role"], "assistant")
+        self.assertIsNotNone(ad.extract_draft(out))
+
+
+class Health(unittest.TestCase):
+    def test_count_published(self):
+        a = {"chains": {"x": [{"id": "1"}]}}
+        b = {"chains": {"x": [{"id": "1"}, {"id": "2"}], "y": [{"id": "3"}]}}
+        self.assertEqual(ad.count_published(a, b), 2)
+        self.assertEqual(ad.count_published(None, b), 3)
+
+    def test_last24_and_trim(self):
+        t = dt.datetime(2026, 11, 24, 12, tzinfo=dt.timezone.utc)
+        h = {"runs": [{"at": (t - dt.timedelta(days=40)).isoformat(), "published": 99},
+                      {"at": (t - dt.timedelta(hours=30)).isoformat(), "published": 50}]}
+        h = ad.record_run(h, 12, 3, at=t - dt.timedelta(hours=2))
+        h = ad.record_run(h, 20, 1, at=t)
+        self.assertEqual(len(h["runs"]), 3)            # 30일 넘은 기록은 버린다
+        self.assertEqual(ad.last24(h, at=t), 32)
+        self.assertEqual(h["daily_min"], ad.DAILY_MIN)
+
+    def test_covers_day(self):
+        t = dt.datetime(2026, 11, 24, 12, tzinfo=dt.timezone.utc)
+        self.assertFalse(ad.covers_day({"runs": []}, at=t))
+        self.assertFalse(ad.covers_day({"runs": [{"at": (t - dt.timedelta(hours=3)).isoformat()}]}, at=t))
+        self.assertTrue(ad.covers_day({"runs": [{"at": (t - dt.timedelta(hours=25)).isoformat()}]}, at=t))
+
+
+if __name__ == "__main__":
+    unittest.main()

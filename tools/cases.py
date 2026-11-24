@@ -17,7 +17,7 @@
 판정: n<30 이면 '판단 보류'. 95% 구간이 기준선보다 위면 '반응 있음', 아래면 '역반응', 겹치면 '기준선과 구별 안 됨'.
 연쇄 카드는 이 판정을 그대로 보여 주고(숨기지 않는다), 순서를 정할 때 사례 수로 줄인 평균(shrink)을 약하게 쓴다.
 
-주가는 data/prices/c (최근 거래일만 있다 — prices.py KEEP). 기록이 짧으면 사례도 적다. 투자 추천이 아니다.
+주가는 data/prices/long(약 3년, 주 1회) 앞에 data/prices/c(최근 1년, 하루 두 번)를 이어 붙인 것. 긴 기록이 아직 없으면 1년치만. 투자 추천이 아니다.
 
   python tools/cases.py
 """
@@ -31,6 +31,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import spreadrules  # noqa: E402
+import prices as PR  # noqa: E402
 
 OUT = ROOT / "data" / "cases.json"
 HORIZONS = (1, 5, 20)
@@ -60,11 +61,7 @@ class Prices:
 
     def series(self, cid):
         if cid not in self.cache:
-            p = load(self.root / "data" / "prices" / "c" / (cid + ".json"))
-            if not p or not p.get("d") or not p.get("c") or len(p["d"]) != len(p["c"]):
-                self.cache[cid] = None
-            else:
-                self.cache[cid] = p
+            self.cache[cid] = PR.load_series(cid, self.root)      # 긴 기록(long/, 약 3년) + 최근(c/)
         return self.cache[cid]
 
     def bench(self, key):
@@ -285,7 +282,8 @@ def build(root=ROOT, today=None):
                     ex.append({"d": r["date"], "co": r["co"], "via": list(trail), "x": round(v, 1),
                                "what": (r.get("what") or "")[:40], "ratio": r.get("ratio")})
 
-    ids = sorted({p.stem for p in (root / "data" / "prices" / "c").glob("*.json") if not p.stem.startswith("_")})
+    ids = sorted({p.stem for p in (root / "data" / "prices" / "c").glob("*.json") if not p.stem.startswith("_")} |
+                 {p.stem for p in (root / "data" / "prices" / "long").glob("*.json") if not p.stem.startswith("_")})
     base = baseline(prices, ids, first_day or "0000")
     groups = {}
     for k in sorted(obs):

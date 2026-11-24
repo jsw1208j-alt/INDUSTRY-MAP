@@ -1,0 +1,59 @@
+name: 긴 주가 기록 (3년)
+
+# 닮은 과거 장부(tools/cases.py)와 조건 검색 성적표(tools/screen_eval.py)용 약 3년(780거래일) 주가 → data/prices/long/
+# 화면은 data/prices/c/(1년)만 읽는다. 하루 두 번 커밋되는 c/ 를 키우지 않으려고 주 1회 따로 받는다.
+# 일요일 아침(한국 09:20). 손으로도 돌릴 수 있다.
+on:
+  schedule:
+    - cron: "20 0 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: prices
+  cancel-in-progress: false
+
+jobs:
+  long:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 테스트
+        run: python -m unittest -q test_prices.py
+
+      - name: 긴 주가 받기
+        run: python -u tools/prices.py --long
+
+      - name: 닮은 과거 장부 · 조건 검색 성적표 다시 계산
+        continue-on-error: true
+        run: |
+          python -m unittest -q test_cases.py test_ripple.py test_screen.py
+          python tools/cases.py
+          python tools/screen_eval.py
+
+      - name: 결과 저장
+        run: |
+          git config user.name "price-bot"
+          git config user.email "price-bot@users.noreply.github.com"
+          git add data/prices/long data/prices/symbols.json data/cases.json data/screen_eval.json
+          if git diff --cached --quiet; then
+            echo "바뀐 것 없음"
+          else
+            git commit -q -m "긴 주가 기록 $(TZ=Asia/Seoul date '+%Y-%m-%d')"
+            if ! git pull --rebase -X theirs origin main; then
+              git rebase --abort || true
+              echo "다른 실행과 겹쳐 이번 저장은 건너뜀"
+              exit 0
+            fi
+            git push origin HEAD:main
+          fi

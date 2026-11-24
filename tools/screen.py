@@ -261,11 +261,10 @@ def sig_grade(s, w=None):
 
 
 def series(cid):
-    """data/prices/c/<id>.json → (날짜, 종가, 비교 지수 키) 또는 None"""
-    p = load(ROOT / "data" / "prices" / "c" / (cid + ".json"))
-    if not p or not p.get("d") or len(p["d"]) != len(p.get("c") or []):
-        return None
-    return p
+    """주가 시계열 {d, c, b, ...} 또는 None. 긴 기록(data/prices/long, 약 3년)이 있으면 앞에 이어 붙인다 (tools/prices.py load_series)"""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import prices as PR
+    return PR.load_series(cid, ROOT)
 
 
 def excess_between(p, b, i0, i1):

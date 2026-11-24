@@ -11,6 +11,10 @@
 받지 못한 종목은 이전 파일을 그대로 둔다. GitHub Actions에서 돈다 (이 작업 공간에서는 바깥 사이트가 막혀 있다).
 
   python tools/prices.py [--only id,id] [--range 1y]
+  python tools/prices.py --long        # 긴 기록(약 3년, 780거래일) → data/prices/long/ (주 1회, prices_long.yml)
+
+긴 기록은 화면이 읽지 않는다 (화면은 c/ 의 1년치만). 닮은 과거 장부(tools/cases.py)와 조건 검색 성적표(tools/screen_eval.py)가
+long/ 앞부분에 c/ 의 최근 값을 이어 붙여 쓴다(load_series). 하루 두 번 커밋되는 c/ 를 3배로 키우지 않으려고 따로 둔다.
 """
 import datetime as dt
 import glob
@@ -27,6 +31,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data/prices"
 KEEP = 260
+KEEP_LONG = 780                 # 약 3년 (--long)
+LONG = [False]
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
 SUF = {"JP": ".T", "HK": ".HK", "TW": ".TW", "DE": ".DE", "FR": ".PA", "NL": ".AS", "GB": ".L", "CH": ".SW",
        "DK": ".CO", "SE": ".ST", "IT": ".MI", "FI": ".HE", "AU": ".AX", "CA": ".TO", "BE": ".BR", "SA": ".SR",
@@ -119,8 +125,9 @@ def parse_naver(body):
     return sorted(rows.items())
 
 
-def merge(old_d, old_c, rows, keep=KEEP):
+def merge(old_d, old_c, rows, keep=None):
     """이전 시계열과 새로 받은 것을 날짜로 합친다 (새 값 우선)"""
+    keep = keep or (KEEP_LONG if LONG[0] else KEEP)
     m = dict(zip(old_d or [], old_c or []))
     for d, c in rows:
         m[d] = c
@@ -209,7 +216,8 @@ def parse_naver_foreign(body):
     return sorted(rows.items())
 
 
-def naver_range(days=380):
+def naver_range(days=None):
+    days = days or (1130 if LONG[0] else 380)
     end = dt.datetime.now(dt.timezone.utc) + dt.timedelta(days=1)
     start = end - dt.timedelta(days=days)
     return start.strftime("%Y%m%d0000"), end.strftime("%Y%m%d2359")
@@ -243,9 +251,10 @@ US_LINE = {"arm": "ARM", "asml": "ASML", "nok": "NOK", "eric": "ERIC", "ccj": "C
            "sny": "SNY", "nxp": "NXPI", "mobileye": "MBLY", "pdd": "PDD", "celestica": "CLS", "magna": "MGA", "sony": "SONY"}
 
 
-def fetch_twse(code, months=13):
+def fetch_twse(code, months=None):
     """대만 증권거래소(TWSE) 월별 일봉 → [(날짜, 종가)]  날짜는 민국 연도(115/11/12)"""
     rows = {}
+    months = months or (37 if LONG[0] else 13)
     today = dt.date.today()
     for k in range(months):
         y, m = today.year, today.month - k
@@ -283,7 +292,7 @@ def foreign_guesses(code, cc):
 
 
 def fetch_naver(code):
-    body = get("https://fchart.stock.naver.com/sise.nhn?symbol=%s&timeframe=day&count=%d&requestType=0" % (code, KEEP))
+    body = get("https://fchart.stock.naver.com/sise.nhn?symbol=%s&timeframe=day&count=%d&requestType=0" % (code, KEEP_LONG if LONG[0] else KEEP))
     return "KRW", parse_naver(body)
 
 
@@ -380,7 +389,11 @@ def main(argv):
             only = set(argv[i + 1].split(","))
         if a == "--range" and i + 1 < len(argv):
             rng = argv[i + 1]
-    (OUT / "c").mkdir(parents=True, exist_ok=True)
+    if "--long" in argv:
+        LONG[0] = True
+        rng = "3y"
+    sub = "long" if LONG[0] else "c"
+    (OUT / sub).mkdir(parents=True, exist_ok=True)
     cos = load(ROOT / "config/companies.json", {})
     mk = markets()
     known = load(OUT / "symbols.json", {}) or {}
@@ -403,7 +416,7 @@ def main(argv):
             if not sym:
                 fail.append(cid)
                 continue
-            p = OUT / "c" / ("%s.json" % cid)
+            p = OUT / sub / ("%s.json" % cid)
             old = load(p, {}) or {}
             if old.get("s") and old["s"] != sym:
                 old = {}
@@ -425,14 +438,15 @@ def main(argv):
                 cur, rows = fetch_yahoo(sym, rng)
             if len(rows) < 5:
                 raise RuntimeError("자료 없음")
-            p = OUT / "c" / ("_%s.json" % key)
+            p = OUT / sub / ("_%s.json" % key)
             old = load(p, {}) or {}
             days, closes = merge(old.get("d"), old.get("c"), [(d, round(c, 2)) for d, c in rows])
             save(p, {"id": "_" + key, "s": sym, "n": name, "u": cur, "d": days, "c": closes})
         except Exception as e:  # noqa: BLE001
             print("지수 실패", key, e)
     save(OUT / "symbols.json", dict(sorted(known.items())))
-    write_index()
+    if not LONG[0]:
+        write_index()
     print("주가: 성공 %d (야후 %d · 네이버 %d · 대만거래소 %d) · 실패 %d · %.0f초" % (ok, via.get("yahoo", 0), via.get("naver", 0), via.get("twse", 0), len(fail), time.time() - t0))
     if fail:
         print("실패:", ",".join(fail[:60]) + (" …" if len(fail) > 60 else ""))
@@ -440,6 +454,36 @@ def main(argv):
         print("✗ 성공이 30% 미만: 사이트가 막혔을 수 있음")
         return 1
     return 0
+
+
+def load_series(cid, root=None):
+    """긴 기록(long/) 앞부분 + 최근 기록(c/). 같은 날짜는 c/ 값. 둘 다 없으면 None.
+    닮은 과거 장부·조건 검색 성적표가 쓴다 (화면은 c/ 만 읽는다)."""
+    base = Path(root) if root else OUT
+    if base.name != "prices":
+        base = base / "data" / "prices"
+    c = load(base / "c" / (cid + ".json"))
+    lg = load(base / "long" / (cid + ".json"))
+    ok = lambda s: bool(s) and bool(s.get("d")) and len(s["d"]) == len(s.get("c") or [])   # noqa: E731
+    if not ok(lg):
+        return c if ok(c) else None
+    if not ok(c):
+        return lg
+    if lg.get("s") and c.get("s") and lg["s"] != c["s"]:
+        return c                                           # 심볼이 바뀌었으면 섞지 않는다
+    first = c["d"][0]
+    head = [(d, v) for d, v in zip(lg["d"], lg["c"]) if d < first]
+    if head:
+        # 이어 붙이는 자리에서 값이 크게 어긋나면(그 사이 액면분할 보정이 달랐다) 긴 기록 쪽을 비율로 맞춘다
+        both = {d: v for d, v in zip(lg["d"], lg["c"])}
+        if first in both and both[first]:
+            f = c["c"][0] / both[first]
+            if abs(f - 1) > 0.02:
+                head = [(d, v * f) for d, v in head]
+    out = dict(c)
+    out["d"] = [d for d, _ in head] + list(c["d"])
+    out["c"] = [v for _, v in head] + list(c["c"])
+    return out
 
 
 def write_index():

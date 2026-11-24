@@ -1,9 +1,37 @@
 {
- "updated": "2026-11-24T09:33:05Z",
+ "updated": "2026-11-24T21:22:24Z",
  "keep_days": 120,
  "note": "섹터·기업별 주요 사실. 기사를 Claude 가 읽고 사실만 골라 다시 쓴 요약. 개인판 전용.",
  "chains": {
   "ai-chip": [
+   {
+    "id": "5833a9479a79",
+    "text": "엔비디아 이사회가 23일(현지시간) 젠슨 황을 사장 겸 CEO와 이사로 다시 앉히기로 만장일치 결정했다. 12일 CEO·이사직에서 물러난 지 11일 만의 복귀다.",
+    "companies": [
+     "nvda"
+    ],
+    "status": "confirmed",
+    "outlets": 3,
+    "sources": [
+     {
+      "name": "한국경제",
+      "url": "https://www.hankyung.com/article/2026112454041"
+     },
+     {
+      "name": "머니투데이",
+      "url": "https://www.mt.co.kr/world/2026/11/23/2026112323105512065"
+     },
+     {
+      "name": "파이낸셜뉴스",
+      "url": "https://www.fnnews.com/news/202611232314440835"
+     }
+    ],
+    "date": "2026-11-24",
+    "kind": "people",
+    "event_date": "2026-11-23",
+    "tier": 3,
+    "state": "reported"
+   },
    {
     "id": "306d743d9c7b",
     "text": "20일(현지시간) 나스닥지수가 5.28% 떨어져 올해 오른 몫을 모두 내줬고 S&P500도 3.70% 내렸다. 엔비디아가 14.01% 급락했고 AMD·마이크론은 13%, SK하이닉스 미국 상장 주식은 13.11% 하락했다.",
@@ -702,6 +730,29 @@
    }
   ],
   "hbm": [
+   {
+    "id": "3d342e5922c0",
+    "text": "BNP파리바가 24일(현지시간) 마이크론 투자의견을 '시장수익률 상회'에서 '중립'으로 내리고 목표주가도 크게 낮췄다. 데이터센터 인허가 지연과 증설에 따른 공급과잉 위험을 이유로 들었다.",
+    "companies": [
+     "mu"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "이데일리",
+      "url": "https://edaily.co.kr/News/Read?mediaCodeNo=257&newsId=01095526645649328"
+     },
+     {
+      "name": "이데일리",
+      "url": "https://edaily.co.kr/News/Read?mediaCodeNo=257&newsId=01131606645649328"
+     }
+    ],
+    "date": "2026-11-24",
+    "kind": "view",
+    "tier": 3,
+    "state": "forecast"
+   },
    {
     "id": "9159feadbda7",
     "text": "디인포메이션은 손정의 소프트뱅크그룹 회장이 최근 월가 금융기관에 SK하이닉스를 약 1조달러에 사들일 자금을 구할 수 있는지 물었다고 20일 보도했다. 소프트뱅크 대변인은 이 거래를 더 이상 적극 검토하지 않는다고 밝혔다.",
@@ -1420,6 +1471,57 @@
   ],
   "battery": [
    {
+    "id": "4f7a1ec2ad80",
+    "text": "정부가 2030년까지 15조원을 들여 배터리 ESS를 13.6GW 확보하겠다고 밝혔다. 지난해 말 4GW 수준에서 3.4배로 늘리는 것이며, 2027년에만 1조1000억원으로 2.7GW를 새로 짓는다는 방침이다.",
+    "companies": [],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "서울경제",
+      "url": "https://m.sedaily.com/article/20118464"
+     },
+     {
+      "name": "서울경제",
+      "url": "https://m.sedaily.com/article/20118464"
+     },
+     {
+      "name": "서울경제",
+      "url": "https://m.sedaily.com/article/20118464"
+     }
+    ],
+    "date": "2026-11-24",
+    "kind": "policy",
+    "tone": "up",
+    "why": "정부가 ESS 설비를 크게 늘리기로 해 ESS용 배터리 수요가 커진다",
+    "tier": 3,
+    "state": "single"
+   },
+   {
+    "id": "25abdbac3b6f",
+    "text": "에코프로비엠이 싱가포르 자회사 에코프로 글로벌 인베스트먼트 유상증자에 약 6222억원을 넣기로 공시했다. 인도네시아 니켈 제련소 투자용 자금으로, 지난 10일 공시한 인도네시아 법인 직접 출자 구조를 바꾼 것이다.",
+    "companies": [
+     "ecoprobm"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "직썰",
+      "url": "https://www.ziksir.com/news/articleView.html?idxno=154547"
+     },
+     {
+      "name": "직썰",
+      "url": "https://www.ziksir.com/news/articleView.html?idxno=154547"
+     }
+    ],
+    "date": "2026-11-24",
+    "kind": "invest",
+    "event_date": "2026-11-24",
+    "tier": 3,
+    "state": "single"
+   },
+   {
     "id": "ee487b40813b",
     "text": "삼성SDI는 24일 2027년 정기 임원인사로 11명(부사장 4명·상무 6명·마스터 1명)을 승진시켰다. 극판·원형·파우치 전지 품질과 헝가리법인 생산을 맡던 인물들이 부사장이 됐다.",
     "companies": [
@@ -1939,6 +2041,30 @@
    }
   ],
   "money": [
+   {
+    "id": "15ec4485f0da",
+    "text": "앤트로픽이 코드 검토·수정·승인을 돕는 AI 에이전트 묶음 '클로드 쉽'을 내놨다. 코드 리뷰(정식 제공)와 PR 스튜어드·자동 승인(베타)으로 이뤄지며, 깃허브 저장소를 쓰는 팀·엔터프라이즈 요금제에 풀린다.",
+    "companies": [
+     "anthropic"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "TechCrunch",
+      "url": "https://techcrunch.com/2026/11/23/anthropic-launches-claude-ship-letting-ai-agents-review-fix-and-approve-code-changes/"
+     },
+     {
+      "name": "디지털투데이",
+      "url": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=717651"
+     }
+    ],
+    "date": "2026-11-24",
+    "kind": "product",
+    "event_date": "2026-11-23",
+    "tier": 3,
+    "state": "reported"
+   },
    {
     "id": "c1c5bf8be21a",
     "text": "삼성자산운용의 액티브 ETF 'KODEX 미국AI에이전트액티브'가 나스닥에 갓 상장한 앤트로픽을 이틀 동안 사들여 비중을 약 19.4%로 맞췄다.",
@@ -3135,6 +3261,25 @@
   ],
   "network": [
    {
+    "id": "a336985dd278",
+    "text": "LG유플러스 세 노조가 작년 평가등급분을 포함해 임금총액을 4.3% 올리는 중노위 권고안을 조합원 투표로 받아들였다. 노사는 25일 체결식을 열어 3월부터 약 8개월 끈 교섭을 끝낼 예정이다.",
+    "companies": [
+     "lguplus"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "시사저널e",
+      "url": "https://www.sisajournal-e.com/news/articleView.html?idxno=425283"
+     }
+    ],
+    "date": "2026-11-24",
+    "kind": "labor",
+    "tier": 3,
+    "state": "single"
+   },
+   {
     "id": "88b6c379ffbb",
     "text": "LG유플러스가 유럽 자동차·제조 데이터 공유망 카테나-X 측과 협약을 맺고, 국내 제조기업이 이 데이터 공급망에 들어가도록 돕기로 했다.",
     "companies": [
@@ -3363,6 +3508,28 @@
    }
   ],
   "nuclear": [
+   {
+    "id": "323a5a4686e1",
+    "text": "원전 확대 쪽 전문가로 원전 공론화위원회에 들어간 정범진·정용훈·최성열 교수 3명이 참여를 잠정 중단한다고 밝혔다. 2040년 이후 원전 비중을 수치로 정하지 않는 데 반발한 것이며, 공식 사퇴서는 내지 않았다.",
+    "companies": [],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "서울경제",
+      "url": "https://m.sedaily.com/article/20117738"
+     },
+     {
+      "name": "재경일보",
+      "url": "https://news.jkn.co.kr/post/1116921"
+     }
+    ],
+    "date": "2026-11-24",
+    "kind": "policy",
+    "event_date": "2026-11-23",
+    "tier": 3,
+    "state": "reported"
+   },
    {
     "id": "7362c3eaca83",
     "text": "한수원이 체코 발주사와 두코바니 원전 사업을 함께 점검했다. 내년 4월 건설허가 신청과 2029년 11월 착공 일정은 그대로라고 밝혔다.",
@@ -3926,6 +4093,29 @@
   ],
   "refining": [
    {
+    "id": "0ffe18139d2b",
+    "text": "중부발전·SK이노베이션 E&S가 공동 출자한 용인열병합이 현대엔지니어링과 용인 반도체클러스터 1050㎿급 열병합발전소 EPC 계약을 맺었고, 중부발전은 24일 이를 기념하는 행사를 열었다.",
+    "companies": [
+     "skinno"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "세계일보",
+      "url": "https://www.segye.com/newsView/20261124517789"
+     },
+     {
+      "name": "핀포인트뉴스",
+      "url": "https://www.pinpointnews.co.kr/news/articleView.html?idxno=507574"
+     }
+    ],
+    "date": "2026-11-24",
+    "kind": "invest",
+    "tier": 3,
+    "state": "reported"
+   },
+   {
     "id": "79ecd89f0e96",
     "text": "23일(현지시간) 브렌트유 1월물은 3.46% 내린 배럴당 89.37달러, WTI 1월물은 3.88% 내린 80.17달러에 마감했다. 리비아 샤라라 유전 송유관이 다시 돌기 시작하고 중동 공급이 늘었다. 브렌트유 종가는 8월 31일 이후 가장 낮다.",
     "companies": [],
@@ -4199,6 +4389,90 @@
    }
   ],
   "ship": [
+   {
+    "id": "bfe4935ee887",
+    "text": "거제·통영·고성 조선하청지회와 웰리브지회가 12월 9일 하루 24시간 공동파업을 예고했다. 노조는 36개 조항을 교섭하자고 했지만 한화오션은 6개 조항만 협의할 수 있다는 입장으로 전해졌다.",
+    "companies": [
+     "hanwhaocean"
+    ],
+    "status": "confirmed",
+    "outlets": 3,
+    "sources": [
+     {
+      "name": "아시아경제",
+      "url": "https://view.asiae.co.kr/article/2026112423173196190"
+     },
+     {
+      "name": "EBN",
+      "url": "https://www.ebn.co.kr/news/articleView.html?idxno=1732857"
+     },
+     {
+      "name": "부산일보",
+      "url": "https://www.busan.com/view/busan/view.php?code=2026112415043837392"
+     }
+    ],
+    "date": "2026-11-24",
+    "kind": "labor",
+    "tier": 3,
+    "state": "reported"
+   },
+   {
+    "id": "9e2048fa0263",
+    "text": "한국기업평가가 23일 한화오션 무보증사채 등급을 A-에서 A로 한 단계 올렸다. 한화오션의 3분기 누적 매출은 12조670억원으로 27.6% 늘었고, 9월 말 수주잔고는 31조7000억원이다.",
+    "companies": [
+     "hanwhaocean"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "아주경제",
+      "url": "https://www.ajunews.com/view/20261124110937722"
+     },
+     {
+      "name": "EBN",
+      "url": "https://www.ebn.co.kr/news/articleView.html?idxno=1732852"
+     }
+    ],
+    "date": "2026-11-24",
+    "kind": "fund",
+    "tone": "up",
+    "impact": [
+     {
+      "co": "hanwhaocean",
+      "dir": "up"
+     }
+    ],
+    "why": "수익성과 현금흐름이 좋아져 신용등급이 올라 자금 조달 여건이 나아진다",
+    "event_date": "2026-11-23",
+    "tier": 3,
+    "state": "reported"
+   },
+   {
+    "id": "dd0d7d2d35aa",
+    "text": "HMM이 미국 신재생에너지 기업 넥스트파워와, 저탄소 연료로 줄인 운송 온실가스 감축량을 화주에게 넘기는 '그린세일링 서비스' 계약을 맺었다. 앞서 헬만(2023년)·이케아(2024년)·나이키(지난해)와도 같은 계약을 맺었다.",
+    "companies": [
+     "hmm",
+     "nxt"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "FETV",
+      "url": "https://www.fetv.co.kr/news/articleView.html?idxno=314142"
+     },
+     {
+      "name": "서울파이낸스",
+      "url": "https://www.seoulfn.com/news/articleView.html?idxno=643594"
+     }
+    ],
+    "date": "2026-11-24",
+    "kind": "order",
+    "event_date": "2026-11-23",
+    "tier": 3,
+    "state": "reported"
+   },
    {
     "id": "d0e534d27421",
     "text": "삼성중공업 새 대표이사 사장에 이왕근 부사장이 23일 내정됐다. 1996년 입사해 해양설계·생산담당과 조선소장을 지냈고, 2025년 말부터는 COO로 조선해양부문을 이끌어 왔다.",
@@ -4815,6 +5089,46 @@
   ],
   "steel": [
    {
+    "id": "34602f7ef5c9",
+    "text": "포스코인터내셔널은 미국 코드에너지가 갖고 있던 펜실베이니아주 애팔래치안 셰일가스전 지분을 모두 넘겨받는 인수를 23일(현지시간) 마쳤다. 값은 5억5000만달러로, 9월 14일 본계약 뒤 약 2개월 만이다.",
+    "companies": [
+     "poscoint"
+    ],
+    "status": "confirmed",
+    "outlets": 3,
+    "sources": [
+     {
+      "name": "파이낸셜뉴스",
+      "url": "https://www.fnnews.com/news/202611241502472469"
+     },
+     {
+      "name": "파이낸셜뉴스",
+      "url": "https://www.fnnews.com/news/202611241502472469"
+     },
+     {
+      "name": "노컷뉴스",
+      "url": "https://www.nocutnews.co.kr/news/6611555"
+     },
+     {
+      "name": "비즈니스코리아",
+      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=281980"
+     }
+    ],
+    "date": "2026-11-24",
+    "kind": "deal",
+    "tone": "up",
+    "impact": [
+     {
+      "co": "poscoint",
+      "dir": "up"
+     }
+    ],
+    "why": "생산정을 갖춘 미국 가스전을 확보해 에너지 사업이 커진다",
+    "event_date": "2026-11-24",
+    "tier": 3,
+    "state": "reported"
+   },
+   {
     "id": "ef0d3af3fd71",
     "text": "현대제철의 봉형강 판매가 5년째 줄고 있다고 연합인포맥스가 전했다. AI 데이터센터 수요 기대에도 반등하지 못했다.",
     "companies": [
@@ -5173,6 +5487,33 @@
    }
   ],
   "defense": [
+   {
+    "id": "69e945cc0408",
+    "text": "한화에어로스페이스가 창원 사업장 근처에 국방 AI 데이터센터를 짓는다. 1단계에 10조원을 잡았고 2028년 7월 일부 시설을 먼저 돌린 뒤 GPU 서버를 갖춘 180MW 규모로 완성할 계획이다.",
+    "companies": [
+     "hanwhaaero"
+    ],
+    "status": "confirmed",
+    "outlets": 3,
+    "sources": [
+     {
+      "name": "이투데이",
+      "url": "https://www.etoday.co.kr/news/view/2652386"
+     },
+     {
+      "name": "뉴스1",
+      "url": "https://www.news1.kr/industry/general-industry/6364517"
+     },
+     {
+      "name": "한국경제TV",
+      "url": "https://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202611240170"
+     }
+    ],
+    "date": "2026-11-24",
+    "kind": "invest",
+    "tier": 3,
+    "state": "reported"
+   },
    {
     "id": "4e5a4a3da3c4",
     "text": "23일 방산 협력사 상생 무역금융 업무협약(MOU)이 맺어졌다. 무보 보증으로 하나은행이 현대로템 협력사에 3020억원, 우리은행이 한화에어로스페이스 협력사에 3020억원, KB국민은행이 KAI 협력사에 약 2200억원, 모두 8200억원을 빌려준다.",
@@ -5617,6 +5958,82 @@
   ],
   "aero": [
    {
+    "id": "302a469fe980",
+    "text": "FT 보도에 따르면 스페이스X·테슬라가 합병 협상을 맡을 독립 이사 5명을 정했다. 테슬라 쪽은 로빈 덴홈 의장·캐슬린 윌슨-톰슨·잭 하퉁, 스페이스X 쪽은 로엘로프 보타·랜디 글라인이며, 양사는 연내 마무리를 목표로 한다.",
+    "companies": [
+     "spacex",
+     "tsla"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "뉴스핌",
+      "url": "https://www.newspim.com/news/view/20261124001104"
+     },
+     {
+      "name": "파이낸셜뉴스",
+      "url": "https://www.fnnews.com/news/202611250327007129"
+     }
+    ],
+    "date": "2026-11-24",
+    "kind": "deal",
+    "tier": 3,
+    "state": "reported"
+   },
+   {
+    "id": "62a1761fea7a",
+    "text": "중국 샤먼항공이 보잉 B737-8 50대를 구매하기로 보잉과 계약했다고 공시했다. 관련 당국 비준을 거쳐야 정식으로 효력이 생긴다.",
+    "companies": [
+     "boeing"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "헤럴드경제",
+      "url": "https://biz.heraldcorp.com/article/10948055"
+     }
+    ],
+    "date": "2026-11-24",
+    "kind": "order",
+    "tone": "up",
+    "impact": [
+     {
+      "co": "boeing",
+      "dir": "up",
+      "sup": "up"
+     }
+    ],
+    "why": "중국 항공사가 보잉 여객기 50대 구매 계약을 맺어 보잉 수주가 늘었다",
+    "tier": 3,
+    "state": "single"
+   },
+   {
+    "id": "b687d3ac87e8",
+    "text": "대한항공 조종사노조 찬반투표에서 임단협 잠정합의안이 반대 61%로 부결됐다. 대한항공은 추후 교섭에도 성실히 임하겠다는 입장이다.",
+    "companies": [
+     "kal"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "파이낸셜뉴스",
+      "url": "https://www.fnnews.com/news/202611241712100001"
+     },
+     {
+      "name": "파이낸셜뉴스",
+      "url": "https://www.fnnews.com/news/202611232019298967"
+     }
+    ],
+    "date": "2026-11-24",
+    "kind": "labor",
+    "event_date": "2026-11-23",
+    "tier": 3,
+    "state": "single"
+   },
+   {
     "id": "0a33d634d561",
     "text": "KAI가 23일 산업통상부·경남도와 투자협약을 맺고 2027~2031년 5년 동안 미래 항공전투체계·우주시스템·차세대 민항기 개발과 항공부품 국산화에 1조5000억원을 넣기로 했다.",
     "companies": [
@@ -5948,6 +6365,42 @@
    }
   ],
   "auto": [
+   {
+    "id": "8be1b592597b",
+    "text": "ACEA 집계로 10월 유럽 판매는 현대차가 3만3245대로 18.8% 줄었고, 기아는 15.7% 늘어 4만6760대였다. 같은 달 유럽 전체 판매는 112만8252대로 3.4% 많아졌다.",
+    "companies": [
+     "hmc",
+     "kia"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "파이낸셜뉴스",
+      "url": "https://www.fnnews.com/news/202611241451223412"
+     },
+     {
+      "name": "매일일보",
+      "url": "https://www.m-i.kr/news/articleView.html?idxno=2022835"
+     }
+    ],
+    "date": "2026-11-24",
+    "kind": "market",
+    "tone": "mixed",
+    "impact": [
+     {
+      "co": "hmc",
+      "dir": "down"
+     },
+     {
+      "co": "kia",
+      "dir": "up"
+     }
+    ],
+    "why": "유럽 시장이 커졌는데 현대차 판매는 줄고 기아 판매는 늘었다",
+    "tier": 3,
+    "state": "reported"
+   },
    {
     "id": "00583ebaddc1",
     "text": "현대모비스 임시주총이 24일 램프사업 물적분할 계획서를 가결했다(행사 주식 81.5% 찬성). 2027년 4월 1일 분할 뒤 약 6000억원에 OP모빌리티로 넘길 계획이며, 매수청구액이 2300억원을 넘으면 분할을 철회할 수 있다.",
@@ -7934,6 +8387,54 @@
   ],
   "finance": [
    {
+    "id": "7d1d3f637543",
+    "text": "금감원이 랩어카운트를 운용하는 22개 증권사 임원들과 간담회를 열고 지점형 랩의 종목 쏠림, 무자격 운용, 목표전환형 랩의 선취수수료 반복 부과를 바로잡으라고 했다. 개인 랩 계좌는 3월 말 11만1979개다.",
+    "companies": [],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "매일일보",
+      "url": "https://www.m-i.kr/news/articleView.html?idxno=2022891"
+     },
+     {
+      "name": "매일일보",
+      "url": "https://www.m-i.kr/news/articleView.html?idxno=2022891"
+     },
+     {
+      "name": "동행미디어 시대",
+      "url": "https://www.sidae.com/article/2026112415230164773"
+     }
+    ],
+    "date": "2026-11-24",
+    "kind": "policy",
+    "tier": 3,
+    "state": "reported"
+   },
+   {
+    "id": "c7e5131b36d1",
+    "text": "골드만삭스는 원/달러 환율이 내년 말 1280원까지 내리고, 한국은행 기준금리 상단은 3.5%에 그치며 내년 한국 성장률은 3.2~3.5%가 될 것으로 내다봤다.",
+    "companies": [
+     "gs"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "아시아경제",
+      "url": "https://view.asiae.co.kr/article/2026112416083351793"
+     },
+     {
+      "name": "아시아경제",
+      "url": "https://view.asiae.co.kr/article/2026112416083351793"
+     }
+    ],
+    "date": "2026-11-24",
+    "kind": "view",
+    "tier": 3,
+    "state": "forecast"
+   },
+   {
     "id": "49a785c55ea4",
     "text": "금융투자협회가 13~18일 채권 보유·운용 종사자에게 물은 결과 54%가 26일 금통위의 기준금리 인상을, 46%가 동결을 예상했다. 직전 조사에서 인상을 점친 비율은 7%였다.",
     "companies": [],
@@ -8674,6 +9175,63 @@
    }
   ],
   "pharma": [
+   {
+    "id": "aacd1c288445",
+    "text": "보로노이가 국가신약개발사업단의 2026년 국가신약개발사업 과제 3건에 뽑혀 협약을 맺었다. 임상 1상 단계인 VRN11(EGFR 변이 비소세포폐암)·VRN10(HER2 고형암) 2건과 후보물질 단계 1건이다.",
+    "companies": [
+     "voronoi"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "뉴스핌",
+      "url": "https://www.newspim.com/news/view/20261123000463"
+     },
+     {
+      "name": "메디파나뉴스",
+      "url": "https://www.medipana.com/news/articleView.html?idxno=422374"
+     }
+    ],
+    "date": "2026-11-24",
+    "kind": "product",
+    "tone": "up",
+    "impact": [
+     {
+      "co": "voronoi",
+      "dir": "up"
+     }
+    ],
+    "why": "정부 과제로 뽑혀 두 임상 후보의 개발 자금을 지원받는다",
+    "event_date": "2026-11-23",
+    "tier": 3,
+    "state": "reported"
+   },
+   {
+    "id": "f71787cf28ff",
+    "text": "덴마크 콘테라파마의 RNA 치료제 부문을 떼어 세운 쓰리포인트 테라퓨틱스(TPT)가 24일 서울 IR에서 공식 출범을 알렸다. 연구 프로그램은 6개이고, 부광약품이 개발 단계별 목표에 맞춰 나눠 투자한다.",
+    "companies": [],
+    "status": "confirmed",
+    "outlets": 3,
+    "sources": [
+     {
+      "name": "메디파나뉴스",
+      "url": "https://medipana.com/news/articleView.html?idxno=422484"
+     },
+     {
+      "name": "헤럴드경제",
+      "url": "https://biz.heraldcorp.com/article/10947673"
+     },
+     {
+      "name": "아이뉴스24",
+      "url": "https://m.inews24.com/v/2029731"
+     }
+    ],
+    "date": "2026-11-24",
+    "kind": "invest",
+    "tier": 3,
+    "state": "reported"
+   },
    {
     "id": "3f40434d74bd",
     "text": "한미약품 비만 신약 '에페'는 지난달 22일 출하를 시작해 영업일 기준 2주 만에 초도 물량이 동났다. 공급가로 따지면 약 100억원어치다.",
@@ -9651,6 +10209,23 @@
   ],
   "minerals": [
    {
+    "id": "dbce18d72ccf",
+    "text": "중국 상무부가 갈륨·게르마늄·안티몬·초경질 소재의 대미 수출을 막는 이중용도 수출통제 조항의 시행을 이달 28일부터 내년 1월 27일까지 멈추기로 했다.",
+    "companies": [],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "헤럴드경제",
+      "url": "https://biz.heraldcorp.com/article/10948055"
+     }
+    ],
+    "date": "2026-11-24",
+    "kind": "policy",
+    "tier": 3,
+    "state": "single"
+   },
+   {
     "id": "71bed5976673",
     "text": "고려아연이 현대차그룹 해외법인 HMG글로벌에 5272억원 규모 신주를 발행한 것을 두고 영풍이 낸 무효 소송 2심에서 이겼다. 신주발행을 무효로 본 1심 판단이 뒤집혔다.",
     "companies": [
@@ -10010,6 +10585,43 @@
    }
   ],
   "build": [
+   {
+    "id": "69dfc38e720f",
+    "text": "DL이앤씨가 단독 응찰한 성수2지구 재개발 시공사로 뽑혔다. 조합 총회에서 조합원 757명 중 688명(90.9%)이 찬성했고 공사비는 약 2조137억원 규모다.",
+    "companies": [
+     "dlenc"
+    ],
+    "status": "confirmed",
+    "outlets": 3,
+    "sources": [
+     {
+      "name": "뉴스웨이",
+      "url": "https://newsway.co.kr/news/view?ud=2026112216062442878"
+     },
+     {
+      "name": "아시아경제",
+      "url": "https://view.asiae.co.kr/article/2026112309012289006"
+     },
+     {
+      "name": "인사이트",
+      "url": "https://www.insight.co.kr/news/583135"
+     }
+    ],
+    "date": "2026-11-24",
+    "kind": "order",
+    "tone": "up",
+    "impact": [
+     {
+      "co": "dlenc",
+      "dir": "up"
+     }
+    ],
+    "why": "2조원대 재개발 사업의 시공권을 확보해 수주가 늘었다",
+    "update_of": "47a343cc1a7e",
+    "event_date": "2026-11-21",
+    "tier": 3,
+    "state": "reported"
+   },
    {
     "id": "ad9c8b3fcb90",
     "text": "코오롱글로벌이 심텍의 청주 공장 신축공사를 수주했다. 최근 매출의 2.89%에 해당한다.",
@@ -10423,6 +11035,26 @@
    }
   ],
   "display": [
+   {
+    "id": "34040a3a594a",
+    "text": "디일렉에 따르면 중국 BOE가 비전옥스 인수를 추진하고 있다. 처음에는 OLED 생산라인 한 곳만 노렸지만 최근 회사 전체로 논의 범위를 넓혔고, 업계는 12월 중 인수 범위가 정해질 것으로 본다.",
+    "companies": [
+     "boe",
+     "visionox"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "디일렉",
+      "url": "https://www.thelec.kr/news/articleView.html?idxno=65798"
+     }
+    ],
+    "date": "2026-11-24",
+    "kind": "deal",
+    "tier": 3,
+    "state": "single"
+   },
    {
     "id": "8f2c42ae5980",
     "text": "LG디스플레이가 2019년에 정한 3조원 규모 파주 10.5세대 OLED 생산시설 투자 계획을 철회했다. 투자 종료일을 2028년 3월로 한 차례 미뤘다가 결국 접었고, OLED TV 성장 둔화 등 시장 환경 변화를 이유로 들었다.",
@@ -12411,6 +13043,30 @@
    }
   ],
   "recycle": [
+   {
+    "id": "0975350e0b8a",
+    "text": "BASF가 배터리 재활용 사업을 독일 사일립(cylib)에 넘기기로 20일 계약했다고 밝혔다. 배터리 소재 사업은 양극재(CAM)에만 집중하며, 거래는 당국 승인을 거쳐 2027년 2~3분기에 끝날 예정이다.",
+    "companies": [
+     "basf"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "BASF",
+      "url": "https://www.basf.com/global/en/media/news-releases/2026/11/p-26-192"
+     },
+     {
+      "name": "ICIS",
+      "url": "https://www.icis.com/explore/resources/news/2026/11/23/11243013/basf-to-sell-battery-recycling-business-to-cylib-focus-on-cathode-active-materials/"
+     }
+    ],
+    "date": "2026-11-24",
+    "kind": "deal",
+    "event_date": "2026-11-23",
+    "tier": 3,
+    "state": "reported"
+   },
    {
     "id": "bfd42a606556",
     "text": "GS건설이 휴업 중인 폐배터리 자회사 에너지머티리얼즈의 채무와 이자 1125억원을 대신 갚았다.",

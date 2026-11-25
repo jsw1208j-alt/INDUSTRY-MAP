@@ -316,6 +316,18 @@
  "filings": {
   "items": [
    {
+    "date": "2026.11.24",
+    "title": "타인에대한채무보증결정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261124800875",
+    "key": false
+   },
+   {
+    "date": "2026.11.24",
+    "title": "타인에대한채무보증결정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261124800860",
+    "key": false
+   },
+   {
     "date": "2026.11.19",
     "title": "단일판매ㆍ공급계약체결",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261119800079",
@@ -362,18 +374,6 @@
     "title": "[기재정정]단일판매ㆍ공급계약체결",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261030800168",
     "key": true
-   },
-   {
-    "date": "2026.10.26",
-    "title": "결산실적공시예고(안내공시)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261026800123",
-    "key": true
-   },
-   {
-    "date": "2026.10.07",
-    "title": "주요사항보고서(자기주식처분결정)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261007000347",
-    "key": true
    }
   ],
   "note": "최근 90일 공시(임원 지분 신고처럼 매일 반복되는 공시는 뺌). '주요'는 실적·계약·배당·자사주·증자 같은 공시. 눌러서 원문을 본다."
@@ -402,13 +402,13 @@
  "calendar_src": [
   "dart"
  ],
- "as_of": "2026-11-24",
+ "as_of": "2026-11-25",
  "generated": {
   "auto": true,
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-24T14:29:55+09:00"
+  "built_at": "2026-11-25T13:37:35+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -417,6 +417,113 @@
   "fs_word": "연결",
   "period_name": "2026년 3분기보고서",
   "quarters": [
+   {
+    "p": "3Q25",
+    "rev": 5970.2,
+    "op": 656.9,
+    "ni": 579.3,
+    "margin": 11.0
+   },
+   {
+    "p": "4Q25",
+    "rev": 7827.4,
+    "op": 701.6,
+    "ni": -1521.6,
+    "margin": 9.0
+   },
+   {
+    "p": "1Q26",
+    "rev": 7111.3,
+    "op": 742.9,
+    "ni": 438.6,
+    "margin": 10.4
+   },
+   {
+    "p": "2Q26",
+    "rev": 6864.0,
+    "op": 860.3,
+    "ni": 610.6,
+    "margin": 12.5
+   },
+   {
+    "p": "3Q26",
+    "rev": 6775.1,
+    "op": 806.7,
+    "ni": 479.7,
+    "margin": 11.9
+   }
+  ],
+  "qhist": [
+   {
+    "p": "1Q23",
+    "rev": 3504.7,
+    "op": 245.4,
+    "ni": 80.9,
+    "margin": 7.0
+   },
+   {
+    "p": "2Q23",
+    "rev": 4155.2,
+    "op": 418.3,
+    "ni": 210.1,
+    "margin": 10.1
+   },
+   {
+    "p": "3Q23",
+    "rev": 3805.0,
+    "op": 414.8,
+    "ni": 179.3,
+    "margin": 10.9
+   },
+   {
+    "p": "4Q23",
+    "rev": 3736.7,
+    "op": -31.8,
+    "ni": -280.9,
+    "margin": -0.9
+   },
+   {
+    "p": "1Q24",
+    "rev": 7367.0,
+    "op": -94.5,
+    "ni": -400.3,
+    "margin": -1.3
+   },
+   {
+    "p": "2Q24",
+    "rev": 8578.3,
+    "op": 1289.7,
+    "ni": 1082.1,
+    "margin": 15.0
+   },
+   {
+    "p": "3Q24",
+    "rev": 8054.7,
+    "op": 1096.5,
+    "ni": 734.6,
+    "margin": 13.6
+   },
+   {
+    "p": "4Q24",
+    "rev": 6725.3,
+    "op": 263.2,
+    "ni": 20.2,
+    "margin": 3.9
+   },
+   {
+    "p": "1Q25",
+    "rev": 9018.9,
+    "op": 1252.1,
+    "ni": 954.5,
+    "margin": 13.9
+   },
+   {
+    "p": "2Q25",
+    "rev": 6500.0,
+    "op": 592.7,
+    "ni": 389.2,
+    "margin": 9.1
+   },
    {
     "p": "3Q25",
     "rev": 5970.2,
@@ -510,6 +617,18 @@
   },
   "filings": [
    {
+    "date": "2026.11.24",
+    "title": "타인에대한채무보증결정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261124800875",
+    "key": false
+   },
+   {
+    "date": "2026.11.24",
+    "title": "타인에대한채무보증결정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261124800860",
+    "key": false
+   },
+   {
     "date": "2026.11.19",
     "title": "단일판매ㆍ공급계약체결",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261119800079",
@@ -568,18 +687,6 @@
     "title": "주요사항보고서(자기주식처분결정)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261007000347",
     "key": true
-   },
-   {
-    "date": "2026.09.14",
-    "title": "기업설명회(IR)개최(안내공시)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260914800122",
-    "key": false
-   },
-   {
-    "date": "2026.09.07",
-    "title": "기업설명회(IR)개최(안내공시)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260907800143",
-    "key": false
    }
   ],
   "calendar": [

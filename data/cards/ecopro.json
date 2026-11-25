@@ -337,6 +337,18 @@
  "filings": {
   "items": [
    {
+    "date": "2026.11.24",
+    "title": "유상증자결정(종속회사의주요경영사항)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261124900892",
+    "key": true
+   },
+   {
+    "date": "2026.11.24",
+    "title": "[기재정정]유상증자결정(종속회사의주요경영사항)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261124900874",
+    "key": true
+   },
+   {
     "date": "2026.11.16",
     "title": "분기보고서 (2026.09)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001839",
@@ -383,18 +395,6 @@
     "title": "[기재정정]특수관계인에대한출자",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261014000259",
     "key": false
-   },
-   {
-    "date": "2026.10.13",
-    "title": "[기재정정]타법인주식및출자증권취득결정",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261013900404",
-    "key": true
-   },
-   {
-    "date": "2026.10.13",
-    "title": "[기재정정]유상증자결정(종속회사의주요경영사항)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261013900396",
-    "key": true
    }
   ],
   "note": "최근 90일 공시(임원 지분 신고처럼 매일 반복되는 공시는 뺌). '주요'는 실적·계약·배당·자사주·증자 같은 공시. 눌러서 원문을 본다."
@@ -423,13 +423,13 @@
  "calendar_src": [
   "dart"
  ],
- "as_of": "2026-11-24",
+ "as_of": "2026-11-25",
  "generated": {
   "auto": true,
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-24T18:45:28+09:00"
+  "built_at": "2026-11-25T13:37:35+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -438,6 +438,113 @@
   "fs_word": "연결",
   "period_name": "2026년 3분기보고서",
   "quarters": [
+   {
+    "p": "3Q25",
+    "rev": 9593.8,
+    "op": 1493.9,
+    "ni": 1739.4,
+    "margin": 15.6
+   },
+   {
+    "p": "4Q25",
+    "rev": 7151.1,
+    "op": 467.8,
+    "ni": -2307.6,
+    "margin": 6.5
+   },
+   {
+    "p": "1Q26",
+    "rev": 8182.6,
+    "op": 563.9,
+    "ni": 2365.3,
+    "margin": 6.9
+   },
+   {
+    "p": "2Q26",
+    "rev": 8215.1,
+    "op": 335.8,
+    "ni": 518.0,
+    "margin": 4.1
+   },
+   {
+    "p": "3Q26",
+    "rev": 8106.5,
+    "op": 111.6,
+    "ni": -1350.7,
+    "margin": 1.4
+   }
+  ],
+  "qhist": [
+   {
+    "p": "1Q23",
+    "rev": 20644.1,
+    "op": 1823.7,
+    "ni": 4284.8,
+    "margin": 8.8
+   },
+   {
+    "p": "2Q23",
+    "rev": 20171.8,
+    "op": 1702.6,
+    "ni": -2172.3,
+    "margin": 8.4
+   },
+   {
+    "p": "3Q23",
+    "rev": 19038.1,
+    "op": 649.7,
+    "ni": 174.6,
+    "margin": 3.4
+   },
+   {
+    "p": "4Q23",
+    "rev": 12748.0,
+    "op": -1194.3,
+    "ni": -934.4,
+    "margin": -9.4
+   },
+   {
+    "p": "1Q24",
+    "rev": 10205.9,
+    "op": -298.4,
+    "ni": -425.2,
+    "margin": -2.9
+   },
+   {
+    "p": "2Q24",
+    "rev": 8640.9,
+    "op": -546.5,
+    "ni": -477.0,
+    "margin": -6.3
+   },
+   {
+    "p": "3Q24",
+    "rev": 5942.8,
+    "op": -1087.6,
+    "ni": -1194.2,
+    "margin": -18.3
+   },
+   {
+    "p": "4Q24",
+    "rev": 6488.9,
+    "op": -997.9,
+    "ni": -857.3,
+    "margin": -15.4
+   },
+   {
+    "p": "1Q25",
+    "rev": 8068.3,
+    "op": 13.7,
+    "ni": -107.6,
+    "margin": 0.2
+   },
+   {
+    "p": "2Q25",
+    "rev": 9317.0,
+    "op": 162.3,
+    "ni": -379.6,
+    "margin": 1.7
+   },
    {
     "p": "3Q25",
     "rev": 9593.8,
@@ -531,6 +638,18 @@
   },
   "filings": [
    {
+    "date": "2026.11.24",
+    "title": "유상증자결정(종속회사의주요경영사항)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261124900892",
+    "key": true
+   },
+   {
+    "date": "2026.11.24",
+    "title": "[기재정정]유상증자결정(종속회사의주요경영사항)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261124900874",
+    "key": true
+   },
+   {
     "date": "2026.11.16",
     "title": "분기보고서 (2026.09)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001839",
@@ -588,18 +707,6 @@
     "date": "2026.10.13",
     "title": "[기재정정]유상증자결정(종속회사의주요경영사항)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261013900396",
-    "key": true
-   },
-   {
-    "date": "2026.10.13",
-    "title": "기업설명회(IR)개최",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261013900386",
-    "key": false
-   },
-   {
-    "date": "2026.10.13",
-    "title": "결산실적공시예고",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261013900383",
     "key": true
    }
   ],

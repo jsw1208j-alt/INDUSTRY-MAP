@@ -318,6 +318,54 @@
  "filings": {
   "items": [
    {
+    "date": "2026.11.24",
+    "title": "[기재정정]타법인주식및출자증권취득결정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261124801000",
+    "key": true
+   },
+   {
+    "date": "2026.11.24",
+    "title": "[기재정정]주주총회소집결의",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261124800807",
+    "key": false
+   },
+   {
+    "date": "2026.11.24",
+    "title": "[기재정정]타법인주식및출자증권처분결정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261124800768",
+    "key": true
+   },
+   {
+    "date": "2026.11.24",
+    "title": "[기재정정]주식매수선택권부여에관한신고",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261124000430",
+    "key": false
+   },
+   {
+    "date": "2026.11.24",
+    "title": "[기재정정]주식매수선택권부여에관한신고",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261124000424",
+    "key": false
+   },
+   {
+    "date": "2026.11.24",
+    "title": "[기재정정]주식매수선택권부여에관한신고",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261124000419",
+    "key": false
+   },
+   {
+    "date": "2026.11.24",
+    "title": "[기재정정]주식매수선택권부여에관한신고",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261124000396",
+    "key": false
+   },
+   {
+    "date": "2026.11.24",
+    "title": "[기재정정]주식매수선택권부여에관한신고",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261124000383",
+    "key": false
+   },
+   {
     "date": "2026.11.19",
     "title": "자기주식처분결과보고서",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261119000249",
@@ -328,54 +376,6 @@
     "title": "타법인주식및출자증권취득결정(자율공시)(종속회사의주요경영사항)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261118800338",
     "key": true
-   },
-   {
-    "date": "2026.11.18",
-    "title": "주주명부폐쇄기간또는기준일설정",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261118800279",
-    "key": false
-   },
-   {
-    "date": "2026.11.18",
-    "title": "주주총회소집결의",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261118800277",
-    "key": false
-   },
-   {
-    "date": "2026.11.16",
-    "title": "분기보고서 (2026.09)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001746",
-    "key": false
-   },
-   {
-    "date": "2026.11.03",
-    "title": "연결재무제표기준영업(잠정)실적(공정공시)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261103800396",
-    "key": true
-   },
-   {
-    "date": "2026.10.27",
-    "title": "유상증자결정(종속회사의주요경영사항)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261027800573",
-    "key": true
-   },
-   {
-    "date": "2026.10.27",
-    "title": "타법인주식및출자증권취득결정",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261027800546",
-    "key": true
-   },
-   {
-    "date": "2026.10.27",
-    "title": "타법인주식및출자증권처분결정",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261027800539",
-    "key": true
-   },
-   {
-    "date": "2026.10.19",
-    "title": "기업설명회(IR)개최(안내공시)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261019800412",
-    "key": false
    }
   ],
   "note": "최근 90일 공시(임원 지분 신고처럼 매일 반복되는 공시는 뺌). '주요'는 실적·계약·배당·자사주·증자 같은 공시. 눌러서 원문을 본다."
@@ -414,13 +414,13 @@
  "calendar_src": [
   "dart"
  ],
- "as_of": "2026-11-24",
+ "as_of": "2026-11-25",
  "generated": {
   "auto": true,
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-24T14:29:54+09:00"
+  "built_at": "2026-11-25T13:37:35+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -429,6 +429,111 @@
   "fs_word": "연결",
   "period_name": "2026년 3분기보고서",
   "quarters": [
+   {
+    "p": "3Q25",
+    "rev": 7271.8,
+    "op": -422.0,
+    "ni": -520.3,
+    "margin": -5.8
+   },
+   {
+    "p": "4Q25",
+    "rev": 7164.3,
+    "op": 39.7,
+    "ni": -2722.0,
+    "margin": 0.6
+   },
+   {
+    "p": "1Q26",
+    "rev": 6983.5,
+    "op": -1965.7,
+    "ni": -1566.7,
+    "margin": -28.1
+   },
+   {
+    "p": "2Q26",
+    "rev": 14500.0,
+    "op": 1709.2,
+    "ni": 1097.7,
+    "margin": 11.8
+   },
+   {
+    "p": "3Q26",
+    "rev": 15256.8,
+    "op": 1885.0,
+    "ni": 113.3,
+    "margin": 12.4
+   }
+  ],
+  "qhist": [
+   {
+    "p": "1Q23",
+    "rev": 4106.3,
+    "op": 525.1,
+    "ni": 230.2,
+    "margin": 12.8
+   },
+   {
+    "p": "2Q23",
+    "rev": 6209.9,
+    "op": 813.4,
+    "ni": 1174.0,
+    "margin": 13.1
+   },
+   {
+    "p": "3Q23",
+    "rev": 5378.6,
+    "op": 726.5,
+    "margin": 13.5
+   },
+   {
+    "p": "4Q23",
+    "rev": 6086.0,
+    "op": 891.4,
+    "margin": 14.6
+   },
+   {
+    "p": "1Q24",
+    "rev": 3609.2,
+    "op": 143.8,
+    "ni": 111.0,
+    "margin": 4.0
+   },
+   {
+    "p": "2Q24",
+    "rev": 6404.6,
+    "op": 509.0,
+    "ni": 101.0,
+    "margin": 7.9
+   },
+   {
+    "p": "3Q24",
+    "rev": 5278.5,
+    "op": 541.9,
+    "ni": 14.4,
+    "margin": 10.3
+   },
+   {
+    "p": "4Q24",
+    "rev": 7264.2,
+    "op": 645.7,
+    "ni": -260.7,
+    "margin": 8.9
+   },
+   {
+    "p": "1Q25",
+    "rev": 5006.1,
+    "op": 216.2,
+    "ni": 543.9,
+    "margin": 4.3
+   },
+   {
+    "p": "2Q25",
+    "rev": 7056.5,
+    "op": 659.2,
+    "ni": 154.6,
+    "margin": 9.3
+   },
    {
     "p": "3Q25",
     "rev": 7271.8,
@@ -506,6 +611,54 @@
   },
   "filings": [
    {
+    "date": "2026.11.24",
+    "title": "[기재정정]타법인주식및출자증권취득결정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261124801000",
+    "key": true
+   },
+   {
+    "date": "2026.11.24",
+    "title": "[기재정정]주주총회소집결의",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261124800807",
+    "key": false
+   },
+   {
+    "date": "2026.11.24",
+    "title": "[기재정정]타법인주식및출자증권처분결정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261124800768",
+    "key": true
+   },
+   {
+    "date": "2026.11.24",
+    "title": "[기재정정]주식매수선택권부여에관한신고",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261124000430",
+    "key": false
+   },
+   {
+    "date": "2026.11.24",
+    "title": "[기재정정]주식매수선택권부여에관한신고",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261124000424",
+    "key": false
+   },
+   {
+    "date": "2026.11.24",
+    "title": "[기재정정]주식매수선택권부여에관한신고",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261124000419",
+    "key": false
+   },
+   {
+    "date": "2026.11.24",
+    "title": "[기재정정]주식매수선택권부여에관한신고",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261124000396",
+    "key": false
+   },
+   {
+    "date": "2026.11.24",
+    "title": "[기재정정]주식매수선택권부여에관한신고",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261124000383",
+    "key": false
+   },
+   {
     "date": "2026.11.19",
     "title": "자기주식처분결과보고서",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261119000249",
@@ -527,54 +680,6 @@
     "date": "2026.11.18",
     "title": "주주총회소집결의",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261118800277",
-    "key": false
-   },
-   {
-    "date": "2026.11.16",
-    "title": "분기보고서 (2026.09)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001746",
-    "key": false
-   },
-   {
-    "date": "2026.11.03",
-    "title": "연결재무제표기준영업(잠정)실적(공정공시)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261103800396",
-    "key": true
-   },
-   {
-    "date": "2026.10.27",
-    "title": "유상증자결정(종속회사의주요경영사항)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261027800573",
-    "key": true
-   },
-   {
-    "date": "2026.10.27",
-    "title": "타법인주식및출자증권취득결정",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261027800546",
-    "key": true
-   },
-   {
-    "date": "2026.10.27",
-    "title": "타법인주식및출자증권처분결정",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261027800539",
-    "key": true
-   },
-   {
-    "date": "2026.10.19",
-    "title": "기업설명회(IR)개최(안내공시)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261019800412",
-    "key": false
-   },
-   {
-    "date": "2026.10.07",
-    "title": "독립이사의선임ㆍ해임또는중도퇴임에관한신고",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261007000344",
-    "key": false
-   },
-   {
-    "date": "2026.09.28",
-    "title": "[기재정정]대규모기업집단현황공시[연1회공시및1/4분기용(대표회사)]",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260928000343",
     "key": false
    }
   ],

@@ -339,6 +339,24 @@
  "filings": {
   "items": [
    {
+    "date": "2026.11.25",
+    "title": "[기재정정]단일판매ㆍ공급계약체결",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261125800178",
+    "key": true
+   },
+   {
+    "date": "2026.11.24",
+    "title": "주주총회소집결의",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261124800830",
+    "key": false
+   },
+   {
+    "date": "2026.11.24",
+    "title": "주주명부폐쇄기간또는기준일설정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261124800696",
+    "key": false
+   },
+   {
     "date": "2026.11.23",
     "title": "소송등의판결ㆍ결정(일정금액이상의청구)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261123800639",
@@ -378,24 +396,6 @@
     "date": "2026.11.12",
     "title": "연결재무제표기준영업(잠정)실적(공정공시)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112800408",
-    "key": true
-   },
-   {
-    "date": "2026.10.30",
-    "title": "[기재정정]단일판매ㆍ공급계약체결",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261030801121",
-    "key": true
-   },
-   {
-    "date": "2026.10.26",
-    "title": "단일판매ㆍ공급계약체결",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261026800714",
-    "key": true
-   },
-   {
-    "date": "2026.10.26",
-    "title": "[기재정정]단일판매ㆍ공급계약체결",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261026800579",
     "key": true
    }
   ],
@@ -440,13 +440,13 @@
  "calendar_src": [
   "dart"
  ],
- "as_of": "2026-11-24",
+ "as_of": "2026-11-25",
  "generated": {
   "auto": true,
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-24T14:48:36+09:00"
+  "built_at": "2026-11-25T13:37:36+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -455,6 +455,113 @@
   "fs_word": "연결",
   "period_name": "2026년 3분기보고서",
   "quarters": [
+   {
+    "p": "3Q25",
+    "rev": 6073.6,
+    "op": 277.2,
+    "ni": 128.7,
+    "margin": 4.6
+   },
+   {
+    "p": "4Q25",
+    "rev": 6986.1,
+    "op": -527.4,
+    "ni": -1561.0,
+    "margin": -7.5
+   },
+   {
+    "p": "1Q26",
+    "rev": 6312.1,
+    "op": 220.1,
+    "ni": 108.9,
+    "margin": 3.5
+   },
+   {
+    "p": "2Q26",
+    "rev": 7504.9,
+    "op": 522.1,
+    "ni": 322.4,
+    "margin": 7.0
+   },
+   {
+    "p": "3Q26",
+    "rev": 7478.5,
+    "op": 342.4,
+    "ni": 96.7,
+    "margin": 4.6
+   }
+  ],
+  "qhist": [
+   {
+    "p": "1Q23",
+    "rev": 5866.1,
+    "op": 134.5,
+    "ni": 205.6,
+    "margin": 2.3
+   },
+   {
+    "p": "2Q23",
+    "rev": 7154.9,
+    "op": 129.9,
+    "ni": 87.4,
+    "margin": 1.8
+   },
+   {
+    "p": "3Q23",
+    "rev": 6239.9,
+    "op": 191.9,
+    "ni": 35.0,
+    "margin": 3.1
+   },
+   {
+    "p": "4Q23",
+    "rev": 7373.8,
+    "op": -328.4,
+    "ni": -329.2,
+    "margin": -4.5
+   },
+   {
+    "p": "1Q24",
+    "rev": 7024.5,
+    "op": 8.8,
+    "ni": -165.9,
+    "margin": 0.1
+   },
+   {
+    "p": "2Q24",
+    "rev": 7963.3,
+    "op": -3.7,
+    "ni": -251.9,
+    "margin": -0.0
+   },
+   {
+    "p": "3Q24",
+    "rev": 7097.9,
+    "op": -210.6,
+    "ni": -547.5,
+    "margin": -3.0
+   },
+   {
+    "p": "4Q24",
+    "rev": 7033.9,
+    "op": -361.3,
+    "ni": 1190.4,
+    "margin": -5.1
+   },
+   {
+    "p": "1Q25",
+    "rev": 6440.3,
+    "op": 95.9,
+    "ni": -368.7,
+    "margin": 1.5
+   },
+   {
+    "p": "2Q25",
+    "rev": 7344.3,
+    "op": 190.8,
+    "ni": -202.6,
+    "margin": 2.6
+   },
    {
     "p": "3Q25",
     "rev": 6073.6,
@@ -548,6 +655,24 @@
   },
   "filings": [
    {
+    "date": "2026.11.25",
+    "title": "[기재정정]단일판매ㆍ공급계약체결",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261125800178",
+    "key": true
+   },
+   {
+    "date": "2026.11.24",
+    "title": "주주총회소집결의",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261124800830",
+    "key": false
+   },
+   {
+    "date": "2026.11.24",
+    "title": "주주명부폐쇄기간또는기준일설정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261124800696",
+    "key": false
+   },
+   {
     "date": "2026.11.23",
     "title": "소송등의판결ㆍ결정(일정금액이상의청구)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261123800639",
@@ -599,24 +724,6 @@
     "date": "2026.10.26",
     "title": "단일판매ㆍ공급계약체결",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261026800714",
-    "key": true
-   },
-   {
-    "date": "2026.10.26",
-    "title": "[기재정정]단일판매ㆍ공급계약체결",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261026800579",
-    "key": true
-   },
-   {
-    "date": "2026.10.26",
-    "title": "단일판매ㆍ공급계약체결",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261026800503",
-    "key": true
-   },
-   {
-    "date": "2026.10.23",
-    "title": "단일판매ㆍ공급계약체결",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261023800781",
     "key": true
    }
   ],

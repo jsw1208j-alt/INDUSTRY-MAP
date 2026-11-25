@@ -231,6 +231,24 @@
  "filings": {
   "items": [
    {
+    "date": "2026.11.24",
+    "title": "일괄신고서(기타파생결합증권)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261124000100",
+    "key": false
+   },
+   {
+    "date": "2026.11.24",
+    "title": "일괄신고서(파생결합증권-주가연계증권)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261124000127",
+    "key": false
+   },
+   {
+    "date": "2026.11.24",
+    "title": "일괄신고서(파생결합증권-상장지수증권)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261124000330",
+    "key": false
+   },
+   {
     "date": "2026.11.23",
     "title": "기업설명회(IR)개최(안내공시)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261123800415",
@@ -271,24 +289,6 @@
     "title": "기업설명회(IR)개최(안내공시)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113801608",
     "key": false
-   },
-   {
-    "date": "2026.11.13",
-    "title": "[기재정정]일괄신고서(기타파생결합사채)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113001172",
-    "key": false
-   },
-   {
-    "date": "2026.11.13",
-    "title": "[기재정정]일괄신고서(파생결합증권-주가연계증권)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113001262",
-    "key": false
-   },
-   {
-    "date": "2026.11.13",
-    "title": "[기재정정]일괄신고서(기타파생결합증권)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113001122",
-    "key": false
    }
   ],
   "note": "최근 90일 공시(임원 지분 신고처럼 매일 반복되는 공시는 뺌). '주요'는 실적·계약·배당·자사주·증자 같은 공시. 눌러서 원문을 본다."
@@ -312,13 +312,13 @@
  "calendar_src": [
   "dart"
  ],
- "as_of": "2026-11-24",
+ "as_of": "2026-11-25",
  "generated": {
   "auto": true,
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-24T14:48:36+09:00"
+  "built_at": "2026-11-25T13:37:35+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -327,6 +327,68 @@
   "fs_word": "연결",
   "period_name": "2026년 3분기보고서",
   "quarters": [
+   {
+    "p": "3Q25",
+    "op": 3913.4,
+    "ni": 2830.8
+   },
+   {
+    "p": "4Q25",
+    "op": 4182.6,
+    "ni": 2833.6
+   },
+   {
+    "p": "1Q26",
+    "op": 6366.9,
+    "ni": 4756.9
+   },
+   {
+    "p": "2Q26",
+    "op": 6812.4,
+    "ni": 4894.4
+   },
+   {
+    "p": "3Q26",
+    "op": 5211.0,
+    "ni": 3836.4
+   }
+  ],
+  "qhist": [
+   {
+    "p": "4Q23",
+    "op": 1354.0,
+    "ni": 855.7
+   },
+   {
+    "p": "1Q24",
+    "op": 2768.7,
+    "ni": 2254.5
+   },
+   {
+    "p": "2Q24",
+    "op": 2688.3,
+    "ni": 1972.0
+   },
+   {
+    "p": "3Q24",
+    "op": 1881.9,
+    "ni": 1539.8
+   },
+   {
+    "p": "4Q24",
+    "op": 1671.7,
+    "ni": 1100.0
+   },
+   {
+    "p": "1Q25",
+    "op": 2890.4,
+    "ni": 2081.7
+   },
+   {
+    "p": "2Q25",
+    "op": 3219.3,
+    "ni": 2568.9
+   },
    {
     "p": "3Q25",
     "op": 3913.4,
@@ -369,6 +431,24 @@
   },
   "filings": [
    {
+    "date": "2026.11.24",
+    "title": "일괄신고서(기타파생결합증권)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261124000100",
+    "key": false
+   },
+   {
+    "date": "2026.11.24",
+    "title": "일괄신고서(파생결합증권-주가연계증권)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261124000127",
+    "key": false
+   },
+   {
+    "date": "2026.11.24",
+    "title": "일괄신고서(파생결합증권-상장지수증권)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261124000330",
+    "key": false
+   },
+   {
     "date": "2026.11.23",
     "title": "기업설명회(IR)개최(안내공시)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261123800415",
@@ -420,24 +500,6 @@
     "date": "2026.11.13",
     "title": "[기재정정]일괄신고서(파생결합증권-주가연계증권)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113001262",
-    "key": false
-   },
-   {
-    "date": "2026.11.13",
-    "title": "[기재정정]일괄신고서(기타파생결합증권)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113001122",
-    "key": false
-   },
-   {
-    "date": "2026.11.13",
-    "title": "분기보고서 (2026.09)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113000872",
-    "key": false
-   },
-   {
-    "date": "2026.11.11",
-    "title": "벌금등의부과",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261111800234",
     "key": false
    }
   ],

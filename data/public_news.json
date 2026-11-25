@@ -2,6 +2,32 @@
  "chains": {
   "money": [
    {
+    "id": "874f99049549",
+    "first_seen": "2026-11-25T02:31:48Z",
+    "companies": [
+     "googl"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 미국 SEC EDGAR",
+    "articles": [
+     {
+      "title": "알파벳(구글) · 8-K 기타 주요 사항",
+      "link": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526475973/0001193125-26-475973-index.htm",
+      "source": "SEC EDGAR",
+      "site": "https://www.sec.gov",
+      "tier": 5,
+      "published": "2026-11-24T21:49:44Z"
+     }
+    ],
+    "title": "알파벳(구글) · 8-K 기타 주요 사항",
+    "link": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526475973/0001193125-26-475973-index.htm",
+    "source": "SEC EDGAR",
+    "tier": 5,
+    "published": "2026-11-24T21:49:44Z",
+    "also": []
+   },
+   {
     "id": "7a46099b4a65",
     "first_seen": "2026-11-20T21:48:41Z",
     "companies": [
@@ -104,35 +130,85 @@
     "tier": 5,
     "published": "2026-11-20T10:43:57Z",
     "also": []
+   }
+  ],
+  "ai-chip": [
+   {
+    "id": "bf0e452b6e8a",
+    "first_seen": "2026-11-25T02:31:48Z",
+    "companies": [],
+    "count": 1,
+    "kind": "보도자료",
+    "license": "공공누리 제1유형",
+    "articles": [
+     {
+      "title": "AI 시대, K-팹리스 도약의 열쇠는 ‘상생’",
+      "link": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172450/view?mno=&pageIndex=1",
+      "source": "산업통상부",
+      "site": "https://www.motir.go.kr",
+      "tier": 5,
+      "published": "2026-11-25T02:31:48Z"
+     }
+    ],
+    "title": "AI 시대, K-팹리스 도약의 열쇠는 ‘상생’",
+    "link": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172450/view?mno=&pageIndex=1",
+    "source": "산업통상부",
+    "tier": 5,
+    "published": "2026-11-25T02:31:48Z",
+    "also": []
    },
    {
-    "id": "01b236f5ed09",
-    "first_seen": "2026-11-17T22:52:46Z",
+    "id": "874f99049549",
+    "first_seen": "2026-11-25T02:31:48Z",
     "companies": [
-     "nvda"
+     "googl"
     ],
     "count": 1,
     "kind": "공시",
     "license": "공시 · 미국 SEC EDGAR",
     "articles": [
      {
-      "title": "엔비디아 · 8-K 실적 발표",
-      "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088-index.htm",
+      "title": "알파벳(구글) · 8-K 기타 주요 사항",
+      "link": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526475973/0001193125-26-475973-index.htm",
       "source": "SEC EDGAR",
       "site": "https://www.sec.gov",
       "tier": 5,
-      "published": "2026-11-17T21:20:51Z"
+      "published": "2026-11-24T21:49:44Z"
      }
     ],
-    "title": "엔비디아 · 8-K 실적 발표",
-    "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088-index.htm",
+    "title": "알파벳(구글) · 8-K 기타 주요 사항",
+    "link": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526475973/0001193125-26-475973-index.htm",
     "source": "SEC EDGAR",
     "tier": 5,
-    "published": "2026-11-17T21:20:51Z",
+    "published": "2026-11-24T21:49:44Z",
     "also": []
-   }
-  ],
-  "ai-chip": [
+   },
+   {
+    "id": "ef1b1c44c6b3",
+    "first_seen": "2026-11-25T02:31:48Z",
+    "companies": [
+     "dell"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 미국 SEC EDGAR",
+    "articles": [
+     {
+      "title": "델 · 8-K 실적 발표",
+      "link": "https://www.sec.gov/Archives/edgar/data/1571996/000157199626000050/0001571996-26-000050-index.htm",
+      "source": "SEC EDGAR",
+      "site": "https://www.sec.gov",
+      "tier": 5,
+      "published": "2026-11-24T21:09:13Z"
+     }
+    ],
+    "title": "델 · 8-K 실적 발표",
+    "link": "https://www.sec.gov/Archives/edgar/data/1571996/000157199626000050/0001571996-26-000050-index.htm",
+    "source": "SEC EDGAR",
+    "tier": 5,
+    "published": "2026-11-24T21:09:13Z",
+    "also": []
+   },
    {
     "id": "1999f006a43d",
     "first_seen": "2026-11-23T20:15:38Z",
@@ -392,35 +468,35 @@
     "tier": 5,
     "published": "2026-11-18T11:48:54Z",
     "also": []
-   },
+   }
+  ],
+  "hbm": [
    {
-    "id": "01b236f5ed09",
-    "first_seen": "2026-11-17T22:52:46Z",
+    "id": "874f99049549",
+    "first_seen": "2026-11-25T02:31:48Z",
     "companies": [
-     "nvda"
+     "googl"
     ],
     "count": 1,
     "kind": "공시",
     "license": "공시 · 미국 SEC EDGAR",
     "articles": [
      {
-      "title": "엔비디아 · 8-K 실적 발표",
-      "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088-index.htm",
+      "title": "알파벳(구글) · 8-K 기타 주요 사항",
+      "link": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526475973/0001193125-26-475973-index.htm",
       "source": "SEC EDGAR",
       "site": "https://www.sec.gov",
       "tier": 5,
-      "published": "2026-11-17T21:20:51Z"
+      "published": "2026-11-24T21:49:44Z"
      }
     ],
-    "title": "엔비디아 · 8-K 실적 발표",
-    "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088-index.htm",
+    "title": "알파벳(구글) · 8-K 기타 주요 사항",
+    "link": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526475973/0001193125-26-475973-index.htm",
     "source": "SEC EDGAR",
     "tier": 5,
-    "published": "2026-11-17T21:20:51Z",
+    "published": "2026-11-24T21:49:44Z",
     "also": []
-   }
-  ],
-  "hbm": [
+   },
    {
     "id": "b058c9a00476",
     "first_seen": "2026-11-23T07:42:51Z",
@@ -706,35 +782,35 @@
     "tier": 5,
     "published": "2026-11-18T11:48:54Z",
     "also": []
-   },
+   }
+  ],
+  "semi": [
    {
-    "id": "01b236f5ed09",
-    "first_seen": "2026-11-17T22:52:46Z",
+    "id": "f9a3c8ab54c2",
+    "first_seen": "2026-11-25T02:31:48Z",
     "companies": [
-     "nvda"
+     "qcom"
     ],
     "count": 1,
     "kind": "공시",
     "license": "공시 · 미국 SEC EDGAR",
     "articles": [
      {
-      "title": "엔비디아 · 8-K 실적 발표",
-      "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088-index.htm",
+      "title": "퀄컴 · 8-K 경영진·이사 변경",
+      "link": "https://www.sec.gov/Archives/edgar/data/804328/000080432826000138/0000804328-26-000138-index.htm",
       "source": "SEC EDGAR",
       "site": "https://www.sec.gov",
       "tier": 5,
-      "published": "2026-11-17T21:20:51Z"
+      "published": "2026-11-24T21:32:06Z"
      }
     ],
-    "title": "엔비디아 · 8-K 실적 발표",
-    "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088-index.htm",
+    "title": "퀄컴 · 8-K 경영진·이사 변경",
+    "link": "https://www.sec.gov/Archives/edgar/data/804328/000080432826000138/0000804328-26-000138-index.htm",
     "source": "SEC EDGAR",
     "tier": 5,
-    "published": "2026-11-17T21:20:51Z",
+    "published": "2026-11-24T21:32:06Z",
     "also": []
-   }
-  ],
-  "semi": [
+   },
    {
     "id": "a3bd44fdc6c3",
     "first_seen": "2026-11-24T17:49:26Z",
@@ -1280,35 +1356,87 @@
     "tier": 5,
     "published": "2026-11-18T11:48:54Z",
     "also": []
+   }
+  ],
+  "network": [
+   {
+    "id": "9c832e5b0ce7",
+    "first_seen": "2026-11-25T02:31:48Z",
+    "companies": [
+     "seojin"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 금융감독원 DART",
+    "articles": [
+     {
+      "title": "서진시스템 · 단일판매ㆍ공급계약체결",
+      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261125900186",
+      "source": "DART 전자공시",
+      "site": "https://dart.fss.or.kr",
+      "tier": 5,
+      "published": "2026-11-25T02:31:48Z"
+     }
+    ],
+    "title": "서진시스템 · 단일판매ㆍ공급계약체결",
+    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261125900186",
+    "source": "DART 전자공시",
+    "tier": 5,
+    "published": "2026-11-25T02:31:48Z",
+    "also": []
    },
    {
-    "id": "01b236f5ed09",
-    "first_seen": "2026-11-17T22:52:46Z",
+    "id": "874f99049549",
+    "first_seen": "2026-11-25T02:31:48Z",
     "companies": [
-     "nvda"
+     "googl"
     ],
     "count": 1,
     "kind": "공시",
     "license": "공시 · 미국 SEC EDGAR",
     "articles": [
      {
-      "title": "엔비디아 · 8-K 실적 발표",
-      "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088-index.htm",
+      "title": "알파벳(구글) · 8-K 기타 주요 사항",
+      "link": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526475973/0001193125-26-475973-index.htm",
       "source": "SEC EDGAR",
       "site": "https://www.sec.gov",
       "tier": 5,
-      "published": "2026-11-17T21:20:51Z"
+      "published": "2026-11-24T21:49:44Z"
      }
     ],
-    "title": "엔비디아 · 8-K 실적 발표",
-    "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088-index.htm",
+    "title": "알파벳(구글) · 8-K 기타 주요 사항",
+    "link": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526475973/0001193125-26-475973-index.htm",
     "source": "SEC EDGAR",
     "tier": 5,
-    "published": "2026-11-17T21:20:51Z",
+    "published": "2026-11-24T21:49:44Z",
     "also": []
-   }
-  ],
-  "network": [
+   },
+   {
+    "id": "88c105c16c06",
+    "first_seen": "2026-11-25T02:31:48Z",
+    "companies": [
+     "aph"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 미국 SEC EDGAR",
+    "articles": [
+     {
+      "title": "암페놀 · 8-K 중요 계약 체결 · 기타 주요 사항",
+      "link": "https://www.sec.gov/Archives/edgar/data/820313/000110465926131603/0001104659-26-131603-index.htm",
+      "source": "SEC EDGAR",
+      "site": "https://www.sec.gov",
+      "tier": 5,
+      "published": "2026-11-24T21:15:25Z"
+     }
+    ],
+    "title": "암페놀 · 8-K 중요 계약 체결 · 기타 주요 사항",
+    "link": "https://www.sec.gov/Archives/edgar/data/820313/000110465926131603/0001104659-26-131603-index.htm",
+    "source": "SEC EDGAR",
+    "tier": 5,
+    "published": "2026-11-24T21:15:25Z",
+    "also": []
+   },
    {
     "id": "ca2f6cc94dc8",
     "first_seen": "2026-11-24T17:49:26Z",
@@ -1568,61 +1696,87 @@
     "tier": 5,
     "published": "2026-11-18T11:48:54Z",
     "also": []
-   },
-   {
-    "id": "01b236f5ed09",
-    "first_seen": "2026-11-17T22:52:46Z",
-    "companies": [
-     "nvda"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 미국 SEC EDGAR",
-    "articles": [
-     {
-      "title": "엔비디아 · 8-K 실적 발표",
-      "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088-index.htm",
-      "source": "SEC EDGAR",
-      "site": "https://www.sec.gov",
-      "tier": 5,
-      "published": "2026-11-17T21:20:51Z"
-     }
-    ],
-    "title": "엔비디아 · 8-K 실적 발표",
-    "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088-index.htm",
-    "source": "SEC EDGAR",
-    "tier": 5,
-    "published": "2026-11-17T21:20:51Z",
-    "also": []
-   },
-   {
-    "id": "68a2150695c5",
-    "first_seen": "2026-11-17T22:52:46Z",
-    "companies": [
-     "aaoi"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 미국 SEC EDGAR",
-    "articles": [
-     {
-      "title": "AAOI · 8-K 중요 계약 체결",
-      "link": "https://www.sec.gov/Archives/edgar/data/1158114/000110465926129055/0001104659-26-129055-index.htm",
-      "source": "SEC EDGAR",
-      "site": "https://www.sec.gov",
-      "tier": 5,
-      "published": "2026-11-17T21:09:50Z"
-     }
-    ],
-    "title": "AAOI · 8-K 중요 계약 체결",
-    "link": "https://www.sec.gov/Archives/edgar/data/1158114/000110465926129055/0001104659-26-129055-index.htm",
-    "source": "SEC EDGAR",
-    "tier": 5,
-    "published": "2026-11-17T21:09:50Z",
-    "also": []
    }
   ],
   "power": [
+   {
+    "id": "9c832e5b0ce7",
+    "first_seen": "2026-11-25T02:31:48Z",
+    "companies": [
+     "seojin"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 금융감독원 DART",
+    "articles": [
+     {
+      "title": "서진시스템 · 단일판매ㆍ공급계약체결",
+      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261125900186",
+      "source": "DART 전자공시",
+      "site": "https://dart.fss.or.kr",
+      "tier": 5,
+      "published": "2026-11-25T02:31:48Z"
+     }
+    ],
+    "title": "서진시스템 · 단일판매ㆍ공급계약체결",
+    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261125900186",
+    "source": "DART 전자공시",
+    "tier": 5,
+    "published": "2026-11-25T02:31:48Z",
+    "also": []
+   },
+   {
+    "id": "177bee837a8a",
+    "first_seen": "2026-11-25T02:31:48Z",
+    "companies": [
+     "gnc"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 금융감독원 DART",
+    "articles": [
+     {
+      "title": "지엔씨에너지 · 단일판매ㆍ공급계약체결",
+      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261125900184",
+      "source": "DART 전자공시",
+      "site": "https://dart.fss.or.kr",
+      "tier": 5,
+      "published": "2026-11-25T02:31:48Z"
+     }
+    ],
+    "title": "지엔씨에너지 · 단일판매ㆍ공급계약체결",
+    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261125900184",
+    "source": "DART 전자공시",
+    "tier": 5,
+    "published": "2026-11-25T02:31:48Z",
+    "also": []
+   },
+   {
+    "id": "20f3149aa676",
+    "first_seen": "2026-11-25T02:31:48Z",
+    "companies": [
+     "dte"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 미국 SEC EDGAR",
+    "articles": [
+     {
+      "title": "DTE 에너지 · 8-K 중요 계약 체결 · 채무 발생",
+      "link": "https://www.sec.gov/Archives/edgar/data/936340/000119312526475911/0001193125-26-475911-index.htm",
+      "source": "SEC EDGAR",
+      "site": "https://www.sec.gov",
+      "tier": 5,
+      "published": "2026-11-24T21:36:50Z"
+     }
+    ],
+    "title": "DTE 에너지 · 8-K 중요 계약 체결 · 채무 발생",
+    "link": "https://www.sec.gov/Archives/edgar/data/936340/000119312526475911/0001193125-26-475911-index.htm",
+    "source": "SEC EDGAR",
+    "tier": 5,
+    "published": "2026-11-24T21:36:50Z",
+    "also": []
+   },
    {
     "id": "87cd30bd7daa",
     "first_seen": "2026-11-24T17:49:26Z",
@@ -1934,35 +2088,35 @@
     "tier": 5,
     "published": "2026-11-18T11:48:54Z",
     "also": []
-   },
+   }
+  ],
+  "nuclear": [
    {
-    "id": "3beedc288e13",
-    "first_seen": "2026-11-17T22:52:46Z",
+    "id": "263f87fe1255",
+    "first_seen": "2026-11-25T02:31:48Z",
     "companies": [
-     "fix"
+     "leu"
     ],
     "count": 1,
     "kind": "공시",
     "license": "공시 · 미국 SEC EDGAR",
     "articles": [
      {
-      "title": "컴포트시스템즈 · 8-K 기타 주요 사항",
-      "link": "https://www.sec.gov/Archives/edgar/data/1035983/000110465926129104/0001104659-26-129104-index.htm",
+      "title": "센트러스 · 8-K 투자자 안내(Reg FD)",
+      "link": "https://www.sec.gov/Archives/edgar/data/1065059/000162828026075756/0001628280-26-075756-index.htm",
       "source": "SEC EDGAR",
       "site": "https://www.sec.gov",
       "tier": 5,
-      "published": "2026-11-17T21:43:54Z"
+      "published": "2026-11-24T21:37:02Z"
      }
     ],
-    "title": "컴포트시스템즈 · 8-K 기타 주요 사항",
-    "link": "https://www.sec.gov/Archives/edgar/data/1035983/000110465926129104/0001104659-26-129104-index.htm",
+    "title": "센트러스 · 8-K 투자자 안내(Reg FD)",
+    "link": "https://www.sec.gov/Archives/edgar/data/1065059/000162828026075756/0001628280-26-075756-index.htm",
     "source": "SEC EDGAR",
     "tier": 5,
-    "published": "2026-11-17T21:43:54Z",
+    "published": "2026-11-24T21:37:02Z",
     "also": []
-   }
-  ],
-  "nuclear": [
+   },
    {
     "id": "4252595cf676",
     "first_seen": "2026-11-24T21:02:01Z",
@@ -2534,35 +2688,35 @@
     "tier": 5,
     "published": "2026-11-18T04:22:39Z",
     "also": []
-   },
+   }
+  ],
+  "software": [
    {
-    "id": "c68bd6526829",
-    "first_seen": "2026-11-17T22:52:46Z",
+    "id": "874f99049549",
+    "first_seen": "2026-11-25T02:31:48Z",
     "companies": [
-     "oklo"
+     "googl"
     ],
     "count": 1,
     "kind": "공시",
     "license": "공시 · 미국 SEC EDGAR",
     "articles": [
      {
-      "title": "오클로 · 8-K 중요 계약 체결",
-      "link": "https://www.sec.gov/Archives/edgar/data/1849056/000184905626000055/0001849056-26-000055-index.htm",
+      "title": "알파벳(구글) · 8-K 기타 주요 사항",
+      "link": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526475973/0001193125-26-475973-index.htm",
       "source": "SEC EDGAR",
       "site": "https://www.sec.gov",
       "tier": 5,
-      "published": "2026-11-17T21:35:33Z"
+      "published": "2026-11-24T21:49:44Z"
      }
     ],
-    "title": "오클로 · 8-K 중요 계약 체결",
-    "link": "https://www.sec.gov/Archives/edgar/data/1849056/000184905626000055/0001849056-26-000055-index.htm",
+    "title": "알파벳(구글) · 8-K 기타 주요 사항",
+    "link": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526475973/0001193125-26-475973-index.htm",
     "source": "SEC EDGAR",
     "tier": 5,
-    "published": "2026-11-17T21:35:33Z",
+    "published": "2026-11-24T21:49:44Z",
     "also": []
-   }
-  ],
-  "software": [
+   },
    {
     "id": "36cd7450ee9f",
     "first_seen": "2026-11-23T20:15:38Z",
@@ -3058,35 +3212,35 @@
     "tier": 5,
     "published": "2026-11-19T08:37:19Z",
     "also": []
-   },
-   {
-    "id": "ac951ac1c782",
-    "first_seen": "2026-11-17T22:52:46Z",
-    "companies": [
-     "cheniere"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 미국 SEC EDGAR",
-    "articles": [
-     {
-      "title": "셰니어 · 8-K 중요 계약 체결 · 채무 발생",
-      "link": "https://www.sec.gov/Archives/edgar/data/3570/000119312526465510/0001193125-26-465510-index.htm",
-      "source": "SEC EDGAR",
-      "site": "https://www.sec.gov",
-      "tier": 5,
-      "published": "2026-11-17T21:06:06Z"
-     }
-    ],
-    "title": "셰니어 · 8-K 중요 계약 체결 · 채무 발생",
-    "link": "https://www.sec.gov/Archives/edgar/data/3570/000119312526465510/0001193125-26-465510-index.htm",
-    "source": "SEC EDGAR",
-    "tier": 5,
-    "published": "2026-11-17T21:06:06Z",
-    "also": []
    }
   ],
   "renew": [
+   {
+    "id": "85b12092a403",
+    "first_seen": "2026-11-25T02:31:48Z",
+    "companies": [
+     "kolonglobal"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 금융감독원 DART",
+    "articles": [
+     {
+      "title": "코오롱글로벌 · [기재정정]단일판매ㆍ공급계약체결",
+      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261125800178",
+      "source": "DART 전자공시",
+      "site": "https://dart.fss.or.kr",
+      "tier": 5,
+      "published": "2026-11-25T02:31:48Z"
+     }
+    ],
+    "title": "코오롱글로벌 · [기재정정]단일판매ㆍ공급계약체결",
+    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261125800178",
+    "source": "DART 전자공시",
+    "tier": 5,
+    "published": "2026-11-25T02:31:48Z",
+    "also": []
+   },
    {
     "id": "9292f2036989",
     "first_seen": "2026-11-24T17:49:26Z",
@@ -3323,6 +3477,32 @@
    }
   ],
   "ship": [
+   {
+    "id": "f9cae99529ae",
+    "first_seen": "2026-11-25T02:31:48Z",
+    "companies": [
+     "hanwhaocean"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 금융감독원 DART",
+    "articles": [
+     {
+      "title": "한화오션 · 풍문또는보도에대한해명",
+      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261125800147",
+      "source": "DART 전자공시",
+      "site": "https://dart.fss.or.kr",
+      "tier": 5,
+      "published": "2026-11-25T02:31:48Z"
+     }
+    ],
+    "title": "한화오션 · 풍문또는보도에대한해명",
+    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261125800147",
+    "source": "DART 전자공시",
+    "tier": 5,
+    "published": "2026-11-25T02:31:48Z",
+    "also": []
+   },
    {
     "id": "9cc0c5623fcb",
     "first_seen": "2026-11-24T17:49:26Z",
@@ -3944,35 +4124,35 @@
     "tier": 5,
     "published": "2026-11-18T04:22:39Z",
     "also": []
-   },
+   }
+  ],
+  "steel": [
    {
-    "id": "ac951ac1c782",
-    "first_seen": "2026-11-17T22:52:46Z",
+    "id": "5de73439cbe8",
+    "first_seen": "2026-11-25T02:31:48Z",
     "companies": [
-     "cheniere"
+     "vale"
     ],
     "count": 1,
     "kind": "공시",
     "license": "공시 · 미국 SEC EDGAR",
     "articles": [
      {
-      "title": "셰니어 · 8-K 중요 계약 체결 · 채무 발생",
-      "link": "https://www.sec.gov/Archives/edgar/data/3570/000119312526465510/0001193125-26-465510-index.htm",
+      "title": "발레 · 6-K 해외 발행사 보고",
+      "link": "https://www.sec.gov/Archives/edgar/data/917851/000129281426005390/0001292814-26-005390-index.htm",
       "source": "SEC EDGAR",
       "site": "https://www.sec.gov",
       "tier": 5,
-      "published": "2026-11-17T21:06:06Z"
+      "published": "2026-11-24T21:23:31Z"
      }
     ],
-    "title": "셰니어 · 8-K 중요 계약 체결 · 채무 발생",
-    "link": "https://www.sec.gov/Archives/edgar/data/3570/000119312526465510/0001193125-26-465510-index.htm",
+    "title": "발레 · 6-K 해외 발행사 보고",
+    "link": "https://www.sec.gov/Archives/edgar/data/917851/000129281426005390/0001292814-26-005390-index.htm",
     "source": "SEC EDGAR",
     "tier": 5,
-    "published": "2026-11-17T21:06:06Z",
+    "published": "2026-11-24T21:23:31Z",
     "also": []
-   }
-  ],
-  "steel": [
+   },
    {
     "id": "54f66b8f58e9",
     "first_seen": "2026-11-24T21:02:01Z",
@@ -4235,6 +4415,32 @@
    }
   ],
   "defense": [
+   {
+    "id": "f9cae99529ae",
+    "first_seen": "2026-11-25T02:31:48Z",
+    "companies": [
+     "hanwhaocean"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 금융감독원 DART",
+    "articles": [
+     {
+      "title": "한화오션 · 풍문또는보도에대한해명",
+      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261125800147",
+      "source": "DART 전자공시",
+      "site": "https://dart.fss.or.kr",
+      "tier": 5,
+      "published": "2026-11-25T02:31:48Z"
+     }
+    ],
+    "title": "한화오션 · 풍문또는보도에대한해명",
+    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261125800147",
+    "source": "DART 전자공시",
+    "tier": 5,
+    "published": "2026-11-25T02:31:48Z",
+    "also": []
+   },
    {
     "id": "4252595cf676",
     "first_seen": "2026-11-24T21:02:01Z",
@@ -4808,6 +5014,32 @@
   ],
   "aero": [
    {
+    "id": "cb80988385a1",
+    "first_seen": "2026-11-25T02:31:48Z",
+    "companies": [
+     "tway"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 금융감독원 DART",
+    "articles": [
+     {
+      "title": "트리니티항공 · 기업설명회(IR)개최(안내공시)",
+      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261125800050",
+      "source": "DART 전자공시",
+      "site": "https://dart.fss.or.kr",
+      "tier": 5,
+      "published": "2026-11-25T02:31:48Z"
+     }
+    ],
+    "title": "트리니티항공 · 기업설명회(IR)개최(안내공시)",
+    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261125800050",
+    "source": "DART 전자공시",
+    "tier": 5,
+    "published": "2026-11-25T02:31:48Z",
+    "also": []
+   },
+   {
     "id": "a69030025645",
     "first_seen": "2026-11-24T17:49:26Z",
     "companies": [
@@ -5037,32 +5269,6 @@
     "source": "DART 전자공시",
     "tier": 5,
     "published": "2026-11-18T11:48:54Z",
-    "also": []
-   },
-   {
-    "id": "cbc26bdbfec0",
-    "first_seen": "2026-11-17T22:52:46Z",
-    "companies": [
-     "asts"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 미국 SEC EDGAR",
-    "articles": [
-     {
-      "title": "AST스페이스모바일 · 8-K 기타 주요 사항",
-      "link": "https://www.sec.gov/Archives/edgar/data/1780312/000149315226052865/0001493152-26-052865-index.htm",
-      "source": "SEC EDGAR",
-      "site": "https://www.sec.gov",
-      "tier": 5,
-      "published": "2026-11-17T21:35:20Z"
-     }
-    ],
-    "title": "AST스페이스모바일 · 8-K 기타 주요 사항",
-    "link": "https://www.sec.gov/Archives/edgar/data/1780312/000149315226052865/0001493152-26-052865-index.htm",
-    "source": "SEC EDGAR",
-    "tier": 5,
-    "published": "2026-11-17T21:35:20Z",
     "also": []
    }
   ],
@@ -5670,6 +5876,32 @@
   ],
   "build": [
    {
+    "id": "85b12092a403",
+    "first_seen": "2026-11-25T02:31:48Z",
+    "companies": [
+     "kolonglobal"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 금융감독원 DART",
+    "articles": [
+     {
+      "title": "코오롱글로벌 · [기재정정]단일판매ㆍ공급계약체결",
+      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261125800178",
+      "source": "DART 전자공시",
+      "site": "https://dart.fss.or.kr",
+      "tier": 5,
+      "published": "2026-11-25T02:31:48Z"
+     }
+    ],
+    "title": "코오롱글로벌 · [기재정정]단일판매ㆍ공급계약체결",
+    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261125800178",
+    "source": "DART 전자공시",
+    "tier": 5,
+    "published": "2026-11-25T02:31:48Z",
+    "also": []
+   },
+   {
     "id": "42a9ed920132",
     "first_seen": "2026-11-24T17:49:26Z",
     "companies": [
@@ -6214,32 +6446,6 @@
     "tier": 5,
     "published": "2026-11-19T08:37:19Z",
     "also": []
-   },
-   {
-    "id": "3beedc288e13",
-    "first_seen": "2026-11-17T22:52:46Z",
-    "companies": [
-     "fix"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 미국 SEC EDGAR",
-    "articles": [
-     {
-      "title": "컴포트시스템즈 · 8-K 기타 주요 사항",
-      "link": "https://www.sec.gov/Archives/edgar/data/1035983/000110465926129104/0001104659-26-129104-index.htm",
-      "source": "SEC EDGAR",
-      "site": "https://www.sec.gov",
-      "tier": 5,
-      "published": "2026-11-17T21:43:54Z"
-     }
-    ],
-    "title": "컴포트시스템즈 · 8-K 기타 주요 사항",
-    "link": "https://www.sec.gov/Archives/edgar/data/1035983/000110465926129104/0001104659-26-129104-index.htm",
-    "source": "SEC EDGAR",
-    "tier": 5,
-    "published": "2026-11-17T21:43:54Z",
-    "also": []
    }
   ],
   "machine": [
@@ -6534,6 +6740,32 @@
   ],
   "auto": [
    {
+    "id": "52b7c54240ea",
+    "first_seen": "2026-11-25T02:31:48Z",
+    "companies": [
+     "stla"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 미국 SEC EDGAR",
+    "articles": [
+     {
+      "title": "스텔란티스 · 6-K 해외 발행사 보고",
+      "link": "https://www.sec.gov/Archives/edgar/data/1605484/000160548426000102/0001605484-26-000102-index.htm",
+      "source": "SEC EDGAR",
+      "site": "https://www.sec.gov",
+      "tier": 5,
+      "published": "2026-11-24T22:15:56Z"
+     }
+    ],
+    "title": "스텔란티스 · 6-K 해외 발행사 보고",
+    "link": "https://www.sec.gov/Archives/edgar/data/1605484/000160548426000102/0001605484-26-000102-index.htm",
+    "source": "SEC EDGAR",
+    "tier": 5,
+    "published": "2026-11-24T22:15:56Z",
+    "also": []
+   },
+   {
     "id": "38037ac2c002",
     "first_seen": "2026-11-24T17:49:26Z",
     "companies": [
@@ -6792,35 +7024,61 @@
     "tier": 5,
     "published": "2026-11-18T11:12:57Z",
     "also": []
-   },
+   }
+  ],
+  "battery": [
    {
-    "id": "01b236f5ed09",
-    "first_seen": "2026-11-17T22:52:46Z",
+    "id": "52b7c54240ea",
+    "first_seen": "2026-11-25T02:31:48Z",
     "companies": [
-     "nvda"
+     "stla"
     ],
     "count": 1,
     "kind": "공시",
     "license": "공시 · 미국 SEC EDGAR",
     "articles": [
      {
-      "title": "엔비디아 · 8-K 실적 발표",
-      "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088-index.htm",
+      "title": "스텔란티스 · 6-K 해외 발행사 보고",
+      "link": "https://www.sec.gov/Archives/edgar/data/1605484/000160548426000102/0001605484-26-000102-index.htm",
       "source": "SEC EDGAR",
       "site": "https://www.sec.gov",
       "tier": 5,
-      "published": "2026-11-17T21:20:51Z"
+      "published": "2026-11-24T22:15:56Z"
      }
     ],
-    "title": "엔비디아 · 8-K 실적 발표",
-    "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088-index.htm",
+    "title": "스텔란티스 · 6-K 해외 발행사 보고",
+    "link": "https://www.sec.gov/Archives/edgar/data/1605484/000160548426000102/0001605484-26-000102-index.htm",
     "source": "SEC EDGAR",
     "tier": 5,
-    "published": "2026-11-17T21:20:51Z",
+    "published": "2026-11-24T22:15:56Z",
     "also": []
-   }
-  ],
-  "battery": [
+   },
+   {
+    "id": "20f3149aa676",
+    "first_seen": "2026-11-25T02:31:48Z",
+    "companies": [
+     "dte"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 미국 SEC EDGAR",
+    "articles": [
+     {
+      "title": "DTE 에너지 · 8-K 중요 계약 체결 · 채무 발생",
+      "link": "https://www.sec.gov/Archives/edgar/data/936340/000119312526475911/0001193125-26-475911-index.htm",
+      "source": "SEC EDGAR",
+      "site": "https://www.sec.gov",
+      "tier": 5,
+      "published": "2026-11-24T21:36:50Z"
+     }
+    ],
+    "title": "DTE 에너지 · 8-K 중요 계약 체결 · 채무 발생",
+    "link": "https://www.sec.gov/Archives/edgar/data/936340/000119312526475911/0001193125-26-475911-index.htm",
+    "source": "SEC EDGAR",
+    "tier": 5,
+    "published": "2026-11-24T21:36:50Z",
+    "also": []
+   },
    {
     "id": "e69a142d7b86",
     "first_seen": "2026-11-24T17:49:26Z",
@@ -7442,32 +7700,6 @@
     "tier": 5,
     "published": "2026-11-18T17:09:29Z",
     "also": []
-   },
-   {
-    "id": "ea1fd2f025f1",
-    "first_seen": "2026-11-17T22:52:46Z",
-    "companies": [
-     "rivian"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 미국 SEC EDGAR",
-    "articles": [
-     {
-      "title": "리비안 · 8-K 주주 권리 변경 · 정관 변경 · 기타 주요 사항",
-      "link": "https://www.sec.gov/Archives/edgar/data/1874178/000187417826000073/0001874178-26-000073-index.htm",
-      "source": "SEC EDGAR",
-      "site": "https://www.sec.gov",
-      "tier": 5,
-      "published": "2026-11-17T22:00:08Z"
-     }
-    ],
-    "title": "리비안 · 8-K 주주 권리 변경 · 정관 변경 · 기타 주요 사항",
-    "link": "https://www.sec.gov/Archives/edgar/data/1874178/000187417826000073/0001874178-26-000073-index.htm",
-    "source": "SEC EDGAR",
-    "tier": 5,
-    "published": "2026-11-17T22:00:08Z",
-    "also": []
    }
   ],
   "robot": [
@@ -7547,32 +7779,6 @@
     "source": "SEC EDGAR",
     "tier": 5,
     "published": "2026-11-18T13:15:03Z",
-    "also": []
-   },
-   {
-    "id": "01b236f5ed09",
-    "first_seen": "2026-11-17T22:52:46Z",
-    "companies": [
-     "nvda"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 미국 SEC EDGAR",
-    "articles": [
-     {
-      "title": "엔비디아 · 8-K 실적 발표",
-      "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088-index.htm",
-      "source": "SEC EDGAR",
-      "site": "https://www.sec.gov",
-      "tier": 5,
-      "published": "2026-11-17T21:20:51Z"
-     }
-    ],
-    "title": "엔비디아 · 8-K 실적 발표",
-    "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088-index.htm",
-    "source": "SEC EDGAR",
-    "tier": 5,
-    "published": "2026-11-17T21:20:51Z",
     "also": []
    }
   ],
@@ -7709,6 +7915,84 @@
    }
   ],
   "devices": [
+   {
+    "id": "f9a3c8ab54c2",
+    "first_seen": "2026-11-25T02:31:48Z",
+    "companies": [
+     "qcom"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 미국 SEC EDGAR",
+    "articles": [
+     {
+      "title": "퀄컴 · 8-K 경영진·이사 변경",
+      "link": "https://www.sec.gov/Archives/edgar/data/804328/000080432826000138/0000804328-26-000138-index.htm",
+      "source": "SEC EDGAR",
+      "site": "https://www.sec.gov",
+      "tier": 5,
+      "published": "2026-11-24T21:32:06Z"
+     }
+    ],
+    "title": "퀄컴 · 8-K 경영진·이사 변경",
+    "link": "https://www.sec.gov/Archives/edgar/data/804328/000080432826000138/0000804328-26-000138-index.htm",
+    "source": "SEC EDGAR",
+    "tier": 5,
+    "published": "2026-11-24T21:32:06Z",
+    "also": []
+   },
+   {
+    "id": "cd9173ebf29d",
+    "first_seen": "2026-11-25T02:31:48Z",
+    "companies": [
+     "hp"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 미국 SEC EDGAR",
+    "articles": [
+     {
+      "title": "HP · 8-K 실적 발표 · 투자자 안내(Reg FD)",
+      "link": "https://www.sec.gov/Archives/edgar/data/47217/000004721726000054/0000047217-26-000054-index.htm",
+      "source": "SEC EDGAR",
+      "site": "https://www.sec.gov",
+      "tier": 5,
+      "published": "2026-11-24T21:17:57Z"
+     }
+    ],
+    "title": "HP · 8-K 실적 발표 · 투자자 안내(Reg FD)",
+    "link": "https://www.sec.gov/Archives/edgar/data/47217/000004721726000054/0000047217-26-000054-index.htm",
+    "source": "SEC EDGAR",
+    "tier": 5,
+    "published": "2026-11-24T21:17:57Z",
+    "also": []
+   },
+   {
+    "id": "ef1b1c44c6b3",
+    "first_seen": "2026-11-25T02:31:48Z",
+    "companies": [
+     "dell"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 미국 SEC EDGAR",
+    "articles": [
+     {
+      "title": "델 · 8-K 실적 발표",
+      "link": "https://www.sec.gov/Archives/edgar/data/1571996/000157199626000050/0001571996-26-000050-index.htm",
+      "source": "SEC EDGAR",
+      "site": "https://www.sec.gov",
+      "tier": 5,
+      "published": "2026-11-24T21:09:13Z"
+     }
+    ],
+    "title": "델 · 8-K 실적 발표",
+    "link": "https://www.sec.gov/Archives/edgar/data/1571996/000157199626000050/0001571996-26-000050-index.htm",
+    "source": "SEC EDGAR",
+    "tier": 5,
+    "published": "2026-11-24T21:09:13Z",
+    "also": []
+   },
    {
     "id": "9c260916a2c9",
     "first_seen": "2026-11-24T04:50:37Z",
@@ -7944,6 +8228,32 @@
   ],
   "internet": [
    {
+    "id": "874f99049549",
+    "first_seen": "2026-11-25T02:31:48Z",
+    "companies": [
+     "googl"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 미국 SEC EDGAR",
+    "articles": [
+     {
+      "title": "알파벳(구글) · 8-K 기타 주요 사항",
+      "link": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526475973/0001193125-26-475973-index.htm",
+      "source": "SEC EDGAR",
+      "site": "https://www.sec.gov",
+      "tier": 5,
+      "published": "2026-11-24T21:49:44Z"
+     }
+    ],
+    "title": "알파벳(구글) · 8-K 기타 주요 사항",
+    "link": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526475973/0001193125-26-475973-index.htm",
+    "source": "SEC EDGAR",
+    "tier": 5,
+    "published": "2026-11-24T21:49:44Z",
+    "also": []
+   },
+   {
     "id": "ac444c63ea88",
     "first_seen": "2026-11-23T20:15:38Z",
     "companies": [
@@ -8046,35 +8356,61 @@
     "tier": 5,
     "published": "2026-11-20T19:28:10Z",
     "also": []
+   }
+  ],
+  "content": [
+   {
+    "id": "42b9b60b367e",
+    "first_seen": "2026-11-25T02:31:48Z",
+    "companies": [
+     "contentree"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 금융감독원 DART",
+    "articles": [
+     {
+      "title": "콘텐트리중앙 · 풍문또는보도에대한해명(미확정)",
+      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261125800142",
+      "source": "DART 전자공시",
+      "site": "https://dart.fss.or.kr",
+      "tier": 5,
+      "published": "2026-11-25T02:31:48Z"
+     }
+    ],
+    "title": "콘텐트리중앙 · 풍문또는보도에대한해명(미확정)",
+    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261125800142",
+    "source": "DART 전자공시",
+    "tier": 5,
+    "published": "2026-11-25T02:31:48Z",
+    "also": []
    },
    {
-    "id": "01b236f5ed09",
-    "first_seen": "2026-11-17T22:52:46Z",
+    "id": "874f99049549",
+    "first_seen": "2026-11-25T02:31:48Z",
     "companies": [
-     "nvda"
+     "googl"
     ],
     "count": 1,
     "kind": "공시",
     "license": "공시 · 미국 SEC EDGAR",
     "articles": [
      {
-      "title": "엔비디아 · 8-K 실적 발표",
-      "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088-index.htm",
+      "title": "알파벳(구글) · 8-K 기타 주요 사항",
+      "link": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526475973/0001193125-26-475973-index.htm",
       "source": "SEC EDGAR",
       "site": "https://www.sec.gov",
       "tier": 5,
-      "published": "2026-11-17T21:20:51Z"
+      "published": "2026-11-24T21:49:44Z"
      }
     ],
-    "title": "엔비디아 · 8-K 실적 발표",
-    "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088-index.htm",
+    "title": "알파벳(구글) · 8-K 기타 주요 사항",
+    "link": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526475973/0001193125-26-475973-index.htm",
     "source": "SEC EDGAR",
     "tier": 5,
-    "published": "2026-11-17T21:20:51Z",
+    "published": "2026-11-24T21:49:44Z",
     "also": []
-   }
-  ],
-  "content": [
+   },
    {
     "id": "a8242363cdec",
     "first_seen": "2026-11-24T17:49:26Z",
@@ -8207,6 +8543,58 @@
    }
   ],
   "consumer": [
+   {
+    "id": "da72293adfc1",
+    "first_seen": "2026-11-25T02:31:48Z",
+    "companies": [
+     "lottewf"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 금융감독원 DART",
+    "articles": [
+     {
+      "title": "롯데웰푸드 · 기업설명회(IR)개최(안내공시)",
+      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261125800154",
+      "source": "DART 전자공시",
+      "site": "https://dart.fss.or.kr",
+      "tier": 5,
+      "published": "2026-11-25T02:31:48Z"
+     }
+    ],
+    "title": "롯데웰푸드 · 기업설명회(IR)개최(안내공시)",
+    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261125800154",
+    "source": "DART 전자공시",
+    "tier": 5,
+    "published": "2026-11-25T02:31:48Z",
+    "also": []
+   },
+   {
+    "id": "436ee7373c62",
+    "first_seen": "2026-11-25T02:31:48Z",
+    "companies": [
+     "kolmar"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 금융감독원 DART",
+    "articles": [
+     {
+      "title": "한국콜마 · 기업설명회(IR)개최(안내공시)",
+      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261125800103",
+      "source": "DART 전자공시",
+      "site": "https://dart.fss.or.kr",
+      "tier": 5,
+      "published": "2026-11-25T02:31:48Z"
+     }
+    ],
+    "title": "한국콜마 · 기업설명회(IR)개최(안내공시)",
+    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261125800103",
+    "source": "DART 전자공시",
+    "tier": 5,
+    "published": "2026-11-25T02:31:48Z",
+    "also": []
+   },
    {
     "id": "a52590319f32",
     "first_seen": "2026-11-24T17:49:26Z",
@@ -8576,6 +8964,32 @@
   ],
   "travel": [
    {
+    "id": "cb80988385a1",
+    "first_seen": "2026-11-25T02:31:48Z",
+    "companies": [
+     "tway"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 금융감독원 DART",
+    "articles": [
+     {
+      "title": "트리니티항공 · 기업설명회(IR)개최(안내공시)",
+      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261125800050",
+      "source": "DART 전자공시",
+      "site": "https://dart.fss.or.kr",
+      "tier": 5,
+      "published": "2026-11-25T02:31:48Z"
+     }
+    ],
+    "title": "트리니티항공 · 기업설명회(IR)개최(안내공시)",
+    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261125800050",
+    "source": "DART 전자공시",
+    "tier": 5,
+    "published": "2026-11-25T02:31:48Z",
+    "also": []
+   },
+   {
     "id": "9ac44207b4b5",
     "first_seen": "2026-11-20T10:43:57Z",
     "companies": [
@@ -8707,6 +9121,58 @@
    }
   ],
   "food": [
+   {
+    "id": "da72293adfc1",
+    "first_seen": "2026-11-25T02:31:48Z",
+    "companies": [
+     "lottewf"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 금융감독원 DART",
+    "articles": [
+     {
+      "title": "롯데웰푸드 · 기업설명회(IR)개최(안내공시)",
+      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261125800154",
+      "source": "DART 전자공시",
+      "site": "https://dart.fss.or.kr",
+      "tier": 5,
+      "published": "2026-11-25T02:31:48Z"
+     }
+    ],
+    "title": "롯데웰푸드 · 기업설명회(IR)개최(안내공시)",
+    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261125800154",
+    "source": "DART 전자공시",
+    "tier": 5,
+    "published": "2026-11-25T02:31:48Z",
+    "also": []
+   },
+   {
+    "id": "02dfd6387c2a",
+    "first_seen": "2026-11-25T02:31:48Z",
+    "companies": [
+     "spc"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 금융감독원 DART",
+    "articles": [
+     {
+      "title": "삼립 · 최대주주등소유주식변동신고서",
+      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261125800084",
+      "source": "DART 전자공시",
+      "site": "https://dart.fss.or.kr",
+      "tier": 5,
+      "published": "2026-11-25T02:31:48Z"
+     }
+    ],
+    "title": "삼립 · 최대주주등소유주식변동신고서",
+    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261125800084",
+    "source": "DART 전자공시",
+    "tier": 5,
+    "published": "2026-11-25T02:31:48Z",
+    "also": []
+   },
    {
     "id": "0c47f32c3652",
     "first_seen": "2026-11-24T21:02:01Z",
@@ -8917,6 +9383,58 @@
    }
   ],
   "finance": [
+   {
+    "id": "da72293adfc1",
+    "first_seen": "2026-11-25T02:31:48Z",
+    "companies": [
+     "lottewf"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 금융감독원 DART",
+    "articles": [
+     {
+      "title": "롯데웰푸드 · 기업설명회(IR)개최(안내공시)",
+      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261125800154",
+      "source": "DART 전자공시",
+      "site": "https://dart.fss.or.kr",
+      "tier": 5,
+      "published": "2026-11-25T02:31:48Z"
+     }
+    ],
+    "title": "롯데웰푸드 · 기업설명회(IR)개최(안내공시)",
+    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261125800154",
+    "source": "DART 전자공시",
+    "tier": 5,
+    "published": "2026-11-25T02:31:48Z",
+    "also": []
+   },
+   {
+    "id": "1abd18628c0f",
+    "first_seen": "2026-11-25T02:31:48Z",
+    "companies": [
+     "pypl"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 미국 SEC EDGAR",
+    "articles": [
+     {
+      "title": "페이팔 · 8-K 정정 경영진·이사 변경",
+      "link": "https://www.sec.gov/Archives/edgar/data/1633917/000119312526476056/0001193125-26-476056-index.htm",
+      "source": "SEC EDGAR",
+      "site": "https://www.sec.gov",
+      "tier": 5,
+      "published": "2026-11-24T22:04:16Z"
+     }
+    ],
+    "title": "페이팔 · 8-K 정정 경영진·이사 변경",
+    "link": "https://www.sec.gov/Archives/edgar/data/1633917/000119312526476056/0001193125-26-476056-index.htm",
+    "source": "SEC EDGAR",
+    "tier": 5,
+    "published": "2026-11-24T22:04:16Z",
+    "also": []
+   },
    {
     "id": "e69a142d7b86",
     "first_seen": "2026-11-24T17:49:26Z",
@@ -10036,35 +10554,35 @@
     "tier": 5,
     "published": "2026-11-18T11:48:54Z",
     "also": []
-   },
+   }
+  ],
+  "pharma": [
    {
-    "id": "3fbdf885333e",
-    "first_seen": "2026-11-17T22:52:46Z",
+    "id": "262945984392",
+    "first_seen": "2026-11-25T02:31:48Z",
     "companies": [
-     "o"
+     "amgn"
     ],
     "count": 1,
     "kind": "공시",
     "license": "공시 · 미국 SEC EDGAR",
     "articles": [
      {
-      "title": "리얼티인컴 · 8-K 경영진·이사 변경 · 투자자 안내(Reg FD)",
-      "link": "https://www.sec.gov/Archives/edgar/data/726728/000110465926129070/0001104659-26-129070-index.htm",
+      "title": "암젠 · 8-K 투자자 안내(Reg FD)",
+      "link": "https://www.sec.gov/Archives/edgar/data/318154/000119312526475833/0001193125-26-475833-index.htm",
       "source": "SEC EDGAR",
       "site": "https://www.sec.gov",
       "tier": 5,
-      "published": "2026-11-17T21:16:42Z"
+      "published": "2026-11-24T21:25:29Z"
      }
     ],
-    "title": "리얼티인컴 · 8-K 경영진·이사 변경 · 투자자 안내(Reg FD)",
-    "link": "https://www.sec.gov/Archives/edgar/data/726728/000110465926129070/0001104659-26-129070-index.htm",
+    "title": "암젠 · 8-K 투자자 안내(Reg FD)",
+    "link": "https://www.sec.gov/Archives/edgar/data/318154/000119312526475833/0001193125-26-475833-index.htm",
     "source": "SEC EDGAR",
     "tier": 5,
-    "published": "2026-11-17T21:16:42Z",
+    "published": "2026-11-24T21:25:29Z",
     "also": []
-   }
-  ],
-  "pharma": [
+   },
    {
     "id": "f10a625ac092",
     "first_seen": "2026-11-24T17:49:26Z",
@@ -10664,36 +11182,10 @@
     "tier": 5,
     "published": "2026-11-18T13:30:07Z",
     "also": []
-   },
-   {
-    "id": "f03f373360ed",
-    "first_seen": "2026-11-17T22:52:46Z",
-    "companies": [
-     "bsx"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 미국 SEC EDGAR",
-    "articles": [
-     {
-      "title": "보스턴사이언티픽 · 8-K 경영진·이사 변경 · 기타 주요 사항",
-      "link": "https://www.sec.gov/Archives/edgar/data/885725/000088572526000073/0000885725-26-000073-index.htm",
-      "source": "SEC EDGAR",
-      "site": "https://www.sec.gov",
-      "tier": 5,
-      "published": "2026-11-17T21:08:58Z"
-     }
-    ],
-    "title": "보스턴사이언티픽 · 8-K 경영진·이사 변경 · 기타 주요 사항",
-    "link": "https://www.sec.gov/Archives/edgar/data/885725/000088572526000073/0000885725-26-000073-index.htm",
-    "source": "SEC EDGAR",
-    "tier": 5,
-    "published": "2026-11-17T21:08:58Z",
-    "also": []
    }
   ]
  },
- "updated": "2026-11-24T21:02:01Z",
+ "updated": "2026-11-25T02:31:48Z",
  "chain_titles": {
   "money": "AI 돈의 순환",
   "ai-chip": "AI 가속기·서버",

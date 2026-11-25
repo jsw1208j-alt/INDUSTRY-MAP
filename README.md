@@ -298,3 +298,14 @@ python -m unittest test_edge_types.py test_spread.py
   - 회차마다 실린 수를 `data/digest_health.json` 에 남기고, 최근 24시간이 30건 미만이면 워크플로가 실패로 끝나 메일이 온다.
   - 켜는 법: GitHub 저장소 Settings → Secrets and variables → Actions → `ANTHROPIC_API_KEY`. 모델을 바꾸려면 Variables 에 `ANTHROPIC_MODEL`.
   - 시험: `python -m unittest test_auto_digest.py`, API 없이 나눌 묶음만 보기: `python tools/auto_digest.py --dry-run`.
+
+## 80점 설계 2주차 · 관계선 검수 (2026-11-25)
+
+설계서 F1(관계 원장). 근거 없는 선(C)을 화면에 많이 쓰이는 순서로 검수해 A·B로 올리거나 기각한다.
+
+- `tools/edge_queue.py` → `data/edge_queue.json`: 근거 없는 거래 선을 쓰임(최근 사실에 양 끝 회사가 나온 횟수, 호재·악재 표시는 2배) 순으로 줄 세우고, 이미 가진 자료(정기보고서·10-K 매출처, 3년 공급계약 공시의 상대방 이름)에서 찾은 근거 후보와 네이버·구글·DART 검색 링크를 붙인다. 진행판: 쓰임 상위 300개 선의 A·B 비율 (시작 시점 A 50 · B 8 · C 242).
+- `review.html`: 한 줄씩 원문을 열어 보고 승인·기각. 판정은 이 기기에 모였다가 '내보내기'로 `config/edge_review.json` 전체 내용을 만든다 → GitHub 파일 편집 화면에 붙여 넣고 저장. 출시판에는 들어가지 않는다.
+- `config/edge_review.json` + `tools/edge_review.py`: 승인 등급 — 공시·보고서는 DART·SEC·정부 원문이면 A, IR 자료는 B, 보도는 서로 다른 언론 두 곳이면 B. 조건을 못 채운 줄은 등급을 올리지 못한다. `--check` 로 형식 검사.
+- 기각한 선: `edge_evidence.json` 에 g="X", `data/graph.json` 거래 정보에 rej=1 → `spread.js`·`tools/spreadrules.py` 번짐에서 빠진다. 지도에서 지우지는 않는다(기각을 지우면 되돌아온다). `export_graph.py` 로 다시 뽑아도 남는다.
+- 주가 수집 워크플로(`prices.yml`)가 매번 검사 → 등급 → 대기열을 다시 계산한다.
+- `tools/edge_review_prompt.md`: Claude 세션(8팀)이 근거를 찾아 승인 후보를 채우는 지시문. 기각은 사람만 한다.

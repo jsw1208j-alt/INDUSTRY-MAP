@@ -122,6 +122,8 @@ class Graph:
         for e in (graph or {}).get("edges") or []:
             if len(e) > 4 and isinstance(e[4], dict) and e[4].get("ended"):
                 continue
+            if len(e) > 4 and isinstance(e[4], dict) and e[4].get("rej"):     # 관계선 검수에서 기각 (spread.js 와 같게)
+                continue
             if len(e) > 4 and isinstance(e[4], dict) and e[4].get("until") and str(e[4]["until"]) < TODAY:
                 continue
             if len(e) > 4 and isinstance(e[4], dict) and e[4].get("core"):

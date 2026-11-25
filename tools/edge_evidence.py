@@ -4,6 +4,8 @@
   공시   : data/weights.json  짝(DART 단일판매·공급계약, 진행 중이거나 1년 안)        → 접수번호 링크, 마지막 공시일
   보고서 : data/customers.json · customers_sec.json (정기보고서·10-K 주요 매출처/매입처) → 원문 링크, 보고서 기준일
   출처   : config/core_edges.json (사람이 출처를 보고 지정한 핵심 거래)                  → 출처 링크, 확인한 날(checked)
+  검수   : config/edge_review.json (2주차 관계선 검수, tools/edge_review.py)              → 원문 링크·구절, 검수한 날(at)
+           기각된 선은 g="X", rej=1 로 남고 data/graph.json 거래 정보에 rej=1 을 붙여 번짐에서 뺀다
 
 확인 등급 g
   A 공시 확인   : 공시·정기보고서로 이 거래가 확인됨 (또는 core 출처가 DART·SEC·정부 원문)
@@ -30,10 +32,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import trust  # noqa: E402
+import edge_review  # noqa: E402
 
 OUT = ROOT / "data" / "edge_evidence.json"
 STALE_DAYS = 365
-GRADE = {"A": "공시 확인", "B": "출처 확인", "C": "근거 미첨부"}
+GRADE = {"A": "공시 확인", "B": "출처 확인", "C": "근거 미첨부", "X": "검수에서 기각"}
 
 
 def dart(rcp):
@@ -47,9 +50,14 @@ def load(p):
         return {}
 
 
-def evidence(key, weights, cus, sec, core):
-    """한 선의 근거 목록: [{k: 공시|보고서|출처, d: 날짜, u: 링크, t: 짧은 설명, off: 공식 원문인가}]"""
+def evidence(key, weights, cus, sec, core, rev=None):
+    """한 선의 근거 목록: [{k: 공시|보고서|출처|검수, d: 날짜, u: 링크, t: 짧은 설명, off: 공식 원문인가}]"""
     ev = []
+    r = (rev or {}).get(key)
+    if r:
+        g = edge_review.grade_of(r)
+        ev.append({"k": "검수", "d": r.get("at") or "", "u": r.get("src") or "",
+                   "t": (r.get("kind") or "") + " · " + (r.get("quote") or "")[:120], "off": 1 if g == "A" else 0})
     p = (weights.get("pairs") or {}).get(key)
     if p and p.get("n"):
         ids = p.get("ids") or []
@@ -88,7 +96,7 @@ def card_of(cid):
     return load(ROOT / "data" / "cards" / (cid + ".json"))
 
 
-def sides(key, e, weights, cus, sec, core, cards):
+def sides(key, e, weights, cus, sec, core, cards, rev=None):
     """(sr, cr, cr_est, first)"""
     sup, cust = key.split(">")
     m = e[4] if len(e) > 4 and isinstance(e[4], dict) else {}
@@ -107,6 +115,12 @@ def sides(key, e, weights, cus, sec, core, cards):
             cr = cr or c["ratio"]
         else:
             sr = sr or c["ratio"]
+    r = (rev or {}).get(key) or {}
+    if r.get("ratio"):
+        if r.get("of") == "cust_cost":
+            cr = cr or r["ratio"]
+        else:
+            sr = sr or r["ratio"]
     if m.get("cc"):
         cr = cr or m["cc"]
     p = (weights.get("pairs") or {}).get(key) or {}
@@ -125,8 +139,10 @@ def sides(key, e, weights, cus, sec, core, cards):
     return sr, cr, est, first
 
 
-def build(edges, weights, cus, sec, core_cfg, today, cards=None):
+def build(edges, weights, cus, sec, core_cfg, today, cards=None, review=None):
     cards = cards or (lambda cid: {})
+    review = review or {"ok": [], "rej": []}
+    rev, rej = edge_review.approved(review), edge_review.rejected(review)
     core = {}
     for c in (core_cfg.get("edges") or []):
         core[c["sup"] + ">" + c["cust"]] = c
@@ -134,8 +150,12 @@ def build(edges, weights, cus, sec, core_cfg, today, cards=None):
     out = {}
     for e in edges:
         key = e[0] + ">" + e[1]
-        ev = evidence(key, weights, cus, sec, core)
+        ev = evidence(key, weights, cus, sec, core, rev)
         o = {"g": grade(ev)}
+        if key in rej:
+            o = {"g": "X", "rej": 1, "why": rej[key].get("why") or "", "last": rej[key].get("at") or ""}
+            out[key] = o
+            continue
         if ev:
             o["ev"] = [{k: v for k, v in x.items() if v not in ("", None)} for x in sorted(ev, key=lambda x: x["d"], reverse=True)]
             o["last"] = max(x["d"] for x in ev) or None
@@ -145,7 +165,7 @@ def build(edges, weights, cus, sec, core_cfg, today, cards=None):
                 del o["last"]
         if len(e) > 4 and (e[4] or {}).get("ended"):
             o["ended"] = 1
-        sr, cr, est, first = sides(key, e, weights, cus, sec, core, cards)
+        sr, cr, est, first = sides(key, e, weights, cus, sec, core, cards, rev)
         if sr:
             o["sr"] = sr
         if cr:
@@ -169,15 +189,18 @@ def main():
     today = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date().isoformat()
     graph = load(ROOT / "data/graph.json")
     edges = graph.get("edges") or []
+    review = edge_review.load()
     rows = build(edges, load(ROOT / "data/weights.json"), load(ROOT / "data/customers.json"),
-                 load(ROOT / "data/customers_sec.json"), load(ROOT / "config/core_edges.json"), today, card_of)
+                 load(ROOT / "data/customers_sec.json"), load(ROOT / "config/core_edges.json"), today, card_of, review)
     n = Counter(v["g"] for v in rows.values())
-    n["C"] = len(edges) - n["A"] - n["B"]
+    n["C"] = len(edges) - n["A"] - n["B"] - n["X"]
+    if graph and edge_review.flag_graph(graph, review):       # 기각 표시를 거래 정보에 반영 (번짐에서 빠짐)
+        (ROOT / "data/graph.json").write_text(json.dumps(graph, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     OUT.write_text(json.dumps({"updated": now, "grades": GRADE, "stale_days": STALE_DAYS, "count": dict(n), "edges": rows},
                               ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    print("거래 선 %d개 · 공시 확인 %d · 출처 확인 %d · 근거 미첨부 %d · 오래됨 %d · 공급사 쪽 비중 %d · 고객사 쪽 비중 %d(짐작 %d)"
-          % (len(edges), n["A"], n["B"], n["C"], sum(1 for v in rows.values() if v.get("old")),
+    print("거래 선 %d개 · 공시 확인 %d · 출처 확인 %d · 근거 미첨부 %d · 기각 %d · 오래됨 %d · 공급사 쪽 비중 %d · 고객사 쪽 비중 %d(짐작 %d)"
+          % (len(edges), n["A"], n["B"], n["C"], n["X"], sum(1 for v in rows.values() if v.get("old")),
              sum(1 for v in rows.values() if v.get("sr")), sum(1 for v in rows.values() if v.get("cr")),
              sum(1 for v in rows.values() if v.get("cr_est"))))
     return 0

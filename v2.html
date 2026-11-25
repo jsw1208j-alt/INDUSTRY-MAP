@@ -684,6 +684,13 @@ details.dx > .rw:first-of-type { border-top: 0; }
 .sgt { font-size: 14px; font-weight: 700; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
 .sgt .rn { font-weight: 400; }
 .sfs { display: flex; flex-wrap: wrap; gap: 6px; }
+.lib .libd { display: flex; gap: 8px; align-items: center; }
+.lib .sf.on .due { color: inherit; opacity: .85; }
+.lib .libd .inp { padding: 9px 10px; font-size: 15px; }
+.lib select.inp { padding: 10px 12px; }
+.lib .sgrp:first-child { border-top: 0; }
+#libcores { display: flex; flex-wrap: wrap; gap: 6px; }
+a.sp, span.sp { display: inline-block; border-radius: 999px; padding: 6px 13px; font-size: 13.5px; font-weight: 600; box-shadow: inset 0 0 0 1px var(--line-2); background: var(--surface); color: var(--ink); text-decoration: none; }
 .sfs.five { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; border-radius: var(--r-s); overflow: hidden; box-shadow: inset 0 0 0 1px var(--line-2); }
 .sfs.five .sf { border-radius: 0; box-shadow: none; border-left: 1px solid var(--line-2); padding: 9px 2px; font-size: 13px; }
 .sfs.five .sf:first-child { border-left: 0; }
@@ -1587,7 +1594,8 @@ details.dx > .rw:first-of-type { border-top: 0; }
     var wy = whyMoved(cid);
     if (wy) h += '<section class="sec"><h2>최근 움직임과 이유</h2><div class="box">' + whyCard(wy, false) + '</div><p class="sec-sub">' + WHY_NOTE + "</p></section>";
     h += buzzFlag(cid) + priceSection(cid) + '<section class="sec"><h2>최근 사실 · ' + list.length + "건</h2>" + (list.length ? '<div class="facts">' + monRows(tlRows.slice(0, 5)) + "</div>" +
-      (list.length > 5 ? '<details class="box"><summary class="bh">나머지 ' + (list.length - 5) + '건 더 보기<span>▾</span></summary><div class="facts">' + monRows(tlRows.slice(5)) + "</div></details>" : "") : '<div class="empty"><b>아직 이 기업이 나온 사실이 없습니다.</b></div>') + "</section>" + futuresSection(cid) + flowSection(cid);
+      (list.length > 5 ? '<details class="box"><summary class="bh">나머지 ' + (list.length - 5) + '건 더 보기<span>▾</span></summary><div class="facts">' + monRows(tlRows.slice(5)) + "</div></details>" : "") : '<div class="empty"><b>아직 이 기업이 나온 사실이 없습니다.</b></div>') +
+      '<p class="rn"><a href="#lib=co=' + encodeURIComponent(cid) + '">사건 도서관에서 이 회사의 지난 사건 모두 보기 (공시 포함) →</a> · <a href="#lib=co=' + encodeURIComponent(cid) + '&lk=1">거래 상대 사건까지</a></p>' + "</section>" + futuresSection(cid) + flowSection(cid);
     var er = eaFor(function (r) { return r.id === cid; });
     if (er.length) h += '<section class="sec"><h2>실적 · ' + esc(EA.quarter || "") + '</h2><div class="box">' + er.map(function (r) { return seasonCard(r, true); }).join("") + "</div></section>";
     var ce = calItems().filter(function (ev) { return ev.cos.indexOf(cid) >= 0 || (ev.due && ev.due.indexOf(cid) >= 0) || ev.sc.some(function (sc) { return scSpread(ev, sc).some(function (r) { return r.lv <= 1 && r.id === cid; }); }); });
@@ -2267,6 +2275,176 @@ details.dx > .rw:first-of-type { border-top: 0; }
         }).join("") + "</div><p class=\"rn\">날짜마다 20거래일 구간이 겹쳐 독립된 표본이 아니고, 최근 1년 남짓 한 번의 장세입니다.</p></section>";
     }
     h += '<p class="rn">주가 기록이 최근 1년 남짓이라 사례가 쌓이는 중입니다. 판정은 사례 30건 이상일 때만 붙이고, 95% 구간이 기준선과 겹치면 ‘구별 안 됨’으로 그대로 보여 줍니다. 과거 결과가 앞날을 말하지 않습니다. 투자 추천이 아닙니다.</p>';
+    return h;
+  }
+  // ── 사건 도서관 (data/events/, tools/event_lib.py): 보도·공시를 날짜별로 모아 기업·기간·종류·산업·확인 여부·낱말로 찾는다
+  //    상태는 주소에 둔다: #lib=co=skh&lk=1&from=2026-01-01&to=2026-11-25&k=order,earn&ch=hbm&cf=filed&dn=0&q=낱말&n=50
+  var LIB_QUICK = [["1m", "1개월", 31], ["3m", "3개월", 92], ["1y", "1년", 366], ["all", "전체", 0]];
+  var LIB_CF = [["", "전체"], ["filed", "공시 확인"], ["news", "보도만"]];
+  var LIB_STAGE_CLS = { filed: "acc", confirmed: "kind", reported: "kind", denied: "down" };
+  function libParse(q) {
+    var o = { n: 50 };
+    String(q || "").split("&").forEach(function (kv) {
+      if (!kv) return;
+      var i = kv.indexOf("="), k = i < 0 ? kv : kv.slice(0, i), v = i < 0 ? "1" : decodeURIComponent(kv.slice(i + 1));
+      o[k] = k === "n" ? Math.max(50, parseInt(v, 10) || 50) : v;
+    });
+    o.k = o.k ? String(o.k).split(",").filter(Boolean) : [];
+    return o;
+  }
+  function libHash(o) {
+    var out = [];
+    ["co", "lk", "from", "to", "ch", "cf", "dn", "q"].forEach(function (k) { if (o[k]) out.push(k + "=" + encodeURIComponent(o[k])); });
+    if (o.k && o.k.length) out.push("k=" + o.k.join(","));
+    if (o.n && o.n > 50) out.push("n=" + o.n);
+    return "lib" + (out.length ? "=" + out.join("&") : "");
+  }
+  function libGo(o) { location.hash = libHash(o); }
+  function libNeighbors(id) {                                // 거래로 이어진 회사 (공급사·고객사)
+    var o = {};
+    (OUTS[id] || []).forEach(function (e) { var m = e[4] || {}; if ((m.t || "trade") === "trade" && !m.rej) o[e[1]] = 1; });
+    (INS[id] || []).forEach(function (e) { var m = e[4] || {}; if ((m.t || "trade") === "trade" && !m.rej) o[e[0]] = 1; });
+    delete o[id];
+    return o;
+  }
+  function libDaysAgo(n) { var d = new Date(Date.now() - n * 864e5); return d.toISOString().slice(0, 10); }
+  function libFilter(IX, o) {
+    var C = {}; IX.cols.forEach(function (c, i) { C[c] = i; });
+    var nb = o.co && o.lk ? libNeighbors(o.co) : {}, q = String(o.q || "").trim().toLowerCase(), ks = o.k || [];
+    var out = [];
+    IX.rows.forEach(function (r) {
+      var d = r[C.d] || "";
+      if (o.from && d < o.from) return;
+      if (o.to && d > o.to) return;
+      if (ks.length && ks.indexOf(r[C.k]) < 0) return;
+      if (o.ch && (r[C.ch] || []).indexOf(o.ch) < 0) return;
+      if (o.cf === "filed" && r[C.stage] !== "filed") return;
+      if (o.cf === "news" && String(r[C.src]).indexOf("n") < 0) return;
+      if (o.dn === "0" && r[C.stage] === "denied") return;
+      var via = null;
+      if (o.co) {
+        var cos = r[C.co] || [];
+        if (cos.indexOf(o.co) < 0) {
+          if (!o.lk) return;
+          via = cos.filter(function (c) { return nb[c]; })[0];
+          if (!via) return;
+        }
+      }
+      if (q && String(r[C.title]).toLowerCase().indexOf(q) < 0) return;
+      out.push({ r: r, via: via });
+    });
+    return { C: C, list: out };
+  }
+  function libChip(attr, val, on, label) { return '<button type="button" class="sf' + (on ? " on" : "") + '" ' + attr + '="' + esc(val) + '" aria-pressed="' + (on ? "true" : "false") + '">' + label + "</button>"; }
+  function renderLib(qs) {
+    var IX = need("data/events/index.json"), o = libParse(qs);
+    var h = '<header class="ch-head"><h1>사건 도서관</h1><p class="sub">보도(팩트 요약)와 DART 공시를 날짜별로 모은 곳입니다. 같은 사건의 보도·공시는 카드 하나로 묶었습니다. 회사·기간·종류·산업·낱말로 찾습니다.</p></header>';
+    if (IX === undefined) return h + '<p class="sec-sub">불러오는 중…</p>';
+    if (!IX || !IX.rows) return h + '<div class="empty"><b>아직 도서관이 비어 있습니다.</b><span>tools/event_lib.py 가 돌면 생깁니다.</span></div>';
+    var K = IX.kinds || {}, KC = IX.kind_count || {};
+    // 회사
+    h += '<section class="sec lib"><div class="sgrp"><p class="sgt">회사</p>';
+    if (o.co && coInfo(o.co)) {
+      h += '<div class="sfs">' + libChip("data-lib", "co=", true, esc(nameOf(o.co)) + " ×") + libChip("data-lib", "lk=" + (o.lk ? "" : "1"), !!o.lk, "연결 회사 포함 (" + Object.keys(libNeighbors(o.co)).length + "곳)") + "</div>" +
+        (o.lk ? '<p class="rn">이 회사와 거래로 이어진 고객사·공급사의 사건까지 함께 봅니다. 지도에 적힌 관계 기준입니다(근거 약한 선 포함).</p>' : "");
+    } else {
+      h += '<div class="search">' + svg(IC.search) + '<input class="inp" id="libco" type="search" autocomplete="off" placeholder="회사 이름·종목코드" aria-label="회사 고르기"></div><div class="res" id="libcores"></div>';
+    }
+    h += "</div>";
+    // 기간
+    var today = new Date().toISOString().slice(0, 10);
+    h += '<div class="sgrp"><p class="sgt">기간</p><div class="sfs">' + LIB_QUICK.map(function (b) {
+      var from = b[2] ? libDaysAgo(b[2]) : "", on = (b[2] ? o.from === from : !o.from) && !o.to;
+      return libChip("data-libq", b[0], on, b[1]);
+    }).join("") + '</div><div class="libd"><input type="date" class="inp" data-libd="from" value="' + esc(o.from || "") + '" aria-label="시작일"> ~ <input type="date" class="inp" data-libd="to" value="' + esc(o.to || "") + '" max="' + today + '" aria-label="끝일"></div></div>';
+    // 종류
+    var kinds = Object.keys(K).filter(function (k) { return KC[k]; }).sort(function (a, b) { return (KC[b] || 0) - (KC[a] || 0); });
+    h += '<div class="sgrp"><p class="sgt">사건 종류 <span class="rn">여럿 고를 수 있습니다</span></p><div class="sfs">' + kinds.map(function (k) {
+      return libChip("data-libk", k, o.k.indexOf(k) >= 0, esc(K[k]) + ' <span class="due">' + KC[k] + "</span>");
+    }).join("") + "</div></div>";
+    // 산업 · 확인 여부 · 낱말
+    h += '<div class="sgrp"><p class="sgt">산업</p><select class="inp" data-libch aria-label="산업"><option value="">전체 산업</option>' +
+      ORDER.map(function (c) { return '<option value="' + esc(c) + '"' + (o.ch === c ? " selected" : "") + ">" + esc(CH[c].title) + "</option>"; }).join("") + "</select></div>";
+    h += '<div class="sgrp"><p class="sgt">확인 여부</p><div class="sfs">' + LIB_CF.map(function (b) { return libChip("data-lib", "cf=" + b[0], (o.cf || "") === b[0], b[1]); }).join("") +
+      libChip("data-lib", "dn=" + (o.dn === "0" ? "" : "0"), o.dn === "0", "부인·해명 숨기기") + "</div></div>";
+    h += '<div class="sgrp"><p class="sgt">낱말</p><div class="search">' + svg(IC.search) + '<input class="inp" id="libq" type="search" autocomplete="off" enterkeyhint="search" value="' + esc(o.q || "") + '" placeholder="예: HBM, 화재, 파업, 수주" aria-label="사건 낱말"></div></div>';
+    h += '<p class="rn"><a href="#lib">조건 모두 지우기</a></p></section>';
+    h += '<div id="libres">' + libResults(IX, o) + "</div>";
+    return h;
+  }
+  function libResults(IX, o) {
+    var F = libFilter(IX, o), C = F.C, list = F.list, K = IX.kinds || {}, ST = IX.stages || {};
+    var h = '<section class="sec"><div class="sh"><h2>사건 ' + list.length.toLocaleString() + "건</h2><span class=\"due\">전체 " + (IX.count || 0).toLocaleString() + "건 중</span></div>";
+    if (!list.length) return h + '<div class="empty"><b>조건에 맞는 사건이 없습니다.</b><span>기간을 넓히거나 종류를 줄여 보세요.</span></div></section>';
+    var shown = list.slice(0, o.n || 50), last = "";
+    h += '<div class="box">';
+    shown.forEach(function (x) {
+      var r = x.r, d = r[C.d] || "", stage = r[C.stage];
+      if (d.slice(0, 7) !== last) { last = d.slice(0, 7); h += '<p class="bh" style="padding:10px 14px 4px">' + esc(last.replace("-", "년 ")) + "월</p>"; }
+      h += '<a class="rw" href="#ev=' + encodeURIComponent(r[C.id]) + '"><div class="rt"><span class="due">' + esc(d.slice(5).replace("-", ".")) + '</span><span class="tn kind">' + esc(K[r[C.k]] || r[C.k]) + '</span><span class="tn ' + (LIB_STAGE_CLS[stage] || "kind") + '">' + esc(ST[stage] || stage) + "</span>" +
+        (r[C.n] > 1 ? '<span class="due">기록 ' + r[C.n] + "</span>" : "") + (x.via ? '<span class="tn kind">연결 · ' + esc(nameOf(x.via) || x.via) + "</span>" : "") + "</div>" +
+        '<p class="rs">' + esc(r[C.title]) + "</p>" +
+        ((r[C.co] || []).length ? '<p class="rs"><span class="due">' + esc((r[C.co] || []).slice(0, 4).map(function (c) { return nameOf(c) || c; }).join(" · ")) + "</span></p>" : "") + "</a>";
+    });
+    h += "</div>";
+    if (list.length > shown.length) h += '<p class="rn" style="text-align:center"><button type="button" class="sf" data-lib="n=' + ((o.n || 50) + 100) + '">100건 더 보기 (남은 ' + (list.length - shown.length).toLocaleString() + "건)</button></p>";
+    return h + "</section>";
+  }
+  function libRowOf(IX, id) {
+    if (!IX || !IX.rows) return null;
+    var i = IX.cols.indexOf("id");
+    for (var j = 0; j < IX.rows.length; j++) if (IX.rows[j][i] === id) return IX.rows[j];
+    return null;
+  }
+  function libX(v) { return v == null ? "–" : (v > 0 ? "+" : "") + v.toFixed(1) + "%"; }
+  function renderEv(id) {
+    id = decodeURIComponent(id || "");
+    var IX = need("data/events/index.json");
+    if (IX === undefined) return '<p class="sec-sub">불러오는 중…</p>';
+    var row = libRowOf(IX, id);
+    if (!row) return '<div class="empty"><b>사건을 찾지 못했습니다.</b><span><a href="#lib">사건 도서관</a>으로 돌아가기</span></div>';
+    var m = (row[IX.cols.indexOf("d")] || "").slice(0, 7), SH = need("data/events/lib/" + m + ".json");
+    if (SH === undefined) return '<p class="sec-sub">불러오는 중…</p>';
+    var e = SH && (SH.events || []).filter(function (x) { return x.id === id; })[0];
+    if (!e) return '<div class="empty"><b>사건 내용을 불러오지 못했습니다.</b></div>';
+    var K = IX.kinds || {}, ST = IX.stages || {}, R = SH.recs || {};
+    var h = '<header class="ch-head"><p class="sub"><a href="#lib">사건 도서관</a> · ' + esc(K[e.k] || e.k) + "</p><h1 style=\"font-size:20px;line-height:1.45\">" + esc(e.title) + '</h1><p class="sub">' + esc(e.d) + (e.d2 && e.d2 !== e.d ? " ~ " + esc(e.d2) : "") + "</p></header>";
+    // 단계
+    var order = ["reported", "denied", "confirmed", "filed"], have = {};
+    e.recs.forEach(function (rid) { var r = R[rid]; if (!r) return; have[r.src === "dart" ? "filed" : r.st] = 1; });
+    h += '<section class="sec"><div class="sh"><h2>진행</h2></div><div class="sfs">' + order.filter(function (k) { return have[k] || k === e.stage; }).map(function (k) {
+      return '<span class="tn ' + (k === e.stage ? (LIB_STAGE_CLS[k] || "kind") : "kind") + '">' + esc(ST[k] || k) + "</span>";
+    }).join(" → ") + "</div>" + (e.issue ? '<p class="rn">이 사건이 든 이슈 · <a href="#i-' + esc(e.issue) + '">' + esc((ISF && ISF._byId && ISF._byId[e.issue] && ISF._byId[e.issue].title) || "이슈 보기") + "</a></p>" : "") + "</section>";
+    // 회사
+    if (e.co.length) h += '<section class="sec"><div class="sh"><h2>관련 회사</h2></div><div class="sfs">' + e.co.map(function (c) {
+      return coInfo(c) ? '<a class="sf" href="#co-' + encodeURIComponent(c) + '">' + esc(nameOf(c)) + "</a>" : '<span class="sf">' + esc(c) + "</span>";
+    }).join("") + '</div><p class="rn"><a href="#lib=co=' + encodeURIComponent(e.co[0]) + '">' + esc(nameOf(e.co[0]) || e.co[0]) + " 사건 모두 보기</a> · <a href=\"#lib=co=" + encodeURIComponent(e.co[0]) + '&lk=1">연결 회사 포함</a></p></section>';
+    // 기록 (시간 순)
+    h += '<section class="sec"><div class="sh"><h2>기록 ' + e.recs.length + "</h2></div><div class=\"box\">" + e.recs.map(function (rid) {
+      var r = R[rid]; if (!r) return "";
+      var src = r.src === "dart" ? '<span class="tn acc">공시</span>' : '<span class="tn kind">보도</span>';
+      var st = r.st === "denied" ? '<span class="tn down">부인·해명</span>' : r.st === "confirmed" ? '<span class="tn kind">여러 곳 보도</span>' : "";
+      var fid = rid.indexOf("f:") === 0 ? rid.slice(2) : "";
+      return '<div class="rw"><div class="rt"><span class="due">' + esc((r.d || "").slice(5).replace("-", ".")) + "</span>" + src + st + "</div><p class=\"rs\">" + esc(r.t) + "</p>" +
+        ((r.links || []).length ? '<p class="rs"><span class="due">' + (r.links || []).map(function (l) { return '<a href="' + esc(l.u) + '" target="_blank" rel="noopener">' + esc(l.n || "원문") + " ↗</a>"; }).join(" · ") + "</span></p>" : "") +
+        (fid && FBY && FBY[fid] ? '<p class="rs"><a href="#f-' + esc(fid) + '">연쇄 카드 (1·2·3차 공급망) →</a></p>' : "") + "</div>";
+    }).join("") + "</div></section>";
+    // 그 뒤 기록
+    if (e.co.length && (e.x5 != null || e.x20 != null)) {
+      h += '<section class="sec"><div class="sh"><h2>그 뒤 기록</h2></div><div class="box"><div class="rw"><p class="rs">' + esc(nameOf(e.co[0]) || e.co[0]) + " · 사건 다음 거래일 종가부터 비교 지수 대비 · 5거래일 " + esc(libX(e.x5)) + " · 20거래일 " + esc(libX(e.x20)) +
+        '</p></div></div><p class="rn">있었던 일을 적은 기록입니다. 이 사건 때문에 움직였다는 뜻이 아니고, 앞날을 말하지 않습니다.</p></section>';
+    }
+    // 닮은 과거
+    var sim = e.sim || [];
+    h += '<section class="sec"><div class="sh"><h2>닮은 과거 사건</h2></div>';
+    if (!sim.length) h += '<p class="sec-sub">같은 종류이면서 같은 회사·같은 산업인 더 이른 사건이 아직 없습니다.</p>';
+    else {
+      h += '<p class="sec-sub">같은 종류의 더 이른 사건 가운데 같은 회사(가장 비슷) → 같은 산업 → 같은 크기(매출 대비) → 거래로 이어진 회사 순으로 골랐습니다.</p><div class="box">' + sim.map(function (x) {
+        return '<a class="rw" href="#ev=' + encodeURIComponent(x.id) + '"><div class="rt"><span class="due">' + esc(x.d) + "</span>" + (x.co && x.co[0] === e.co[0] ? '<span class="tn kind">같은 회사</span>' : "") + "</div><p class=\"rs\">" + esc(x.t) + "</p>" +
+          '<p class="rs"><span class="due">그 뒤 · 5거래일 ' + esc(libX(x.x5)) + " · 20거래일 " + esc(libX(x.x20)) + "</span></p></a>";
+      }).join("") + '</div><p class="rn">사례 몇 건으로는 경향을 말할 수 없습니다. 공급망 지도는 지금 지도 기준이라, 그때 공개돼 있던 관계인지는 아직 따지지 않았습니다.</p>';
+    }
+    h += "</section>";
     return h;
   }
   function renderFact(fid) {
@@ -4314,6 +4492,7 @@ details.dx > .rw:first-of-type { border-top: 0; }
   function renderFind(q) {
     return '<header class="ch-head"><h1>찾기</h1></header>' +
       '<div class="search">' + svg(IC.search) + '<input class="inp" id="fq" type="search" autocomplete="off" enterkeyhint="search" value="' + esc(q) + '" placeholder="회사 이름·종목코드, 사건 낱말" aria-label="회사나 사건 찾기"></div>' +
+      '<p class="rn" style="margin:4px 2px 0"><a href="#lib">사건 도서관 — 회사·기간·사건 종류로 지난 사건과 공시 찾기 →</a></p>' +
       '<div class="presets" id="fpre"' + (q ? " hidden" : "") + ">" + presetLinks() + "</div>" +
       '<div id="fres" style="display:grid;gap:24px">' + findAll(q) + "</div>";
   }
@@ -4897,6 +5076,8 @@ details.dx > .rw:first-of-type { border-top: 0; }
     if (x === "scan") return [renderScan(), "사이클 괴리 스캐너", "sectors"];
     if (x === "track") return [renderTrack(), "성적표", "home"];
     if (x === "cases") return [renderCases(), "닮은 과거 · 성적표", "find"];
+    if (x === "lib" || x.indexOf("lib=") === 0) return [renderLib(x.slice(4)), "사건 도서관", "find"];
+    if (x.indexOf("ev=") === 0) return [renderEv(x.slice(3)), "사건 카드", "find"];
     if (x === "calendar" || x.indexOf("calendar=") === 0) return [renderCalendar(x.slice(9)), "캘린더", "agenda"];
     if (x === "about") return [renderAbout(), "이 화면에 대해", "home"];
     if (x === "terms" || x.indexOf("terms=") === 0) return [renderTerms(x.slice(6)), "용어 풀이", "find"];
@@ -5016,6 +5197,8 @@ details.dx > .rw:first-of-type { border-top: 0; }
     if (so) { var dt0 = so.parentNode; store("v2.screen.open", dt0 && dt0.open ? "0" : "1"); return; }
     var fold = ev.target.closest ? ev.target.closest(".sub.fold") : null;
     if (fold) { fold.classList.toggle("open"); return; }
+    var lb = ev.target.closest ? ev.target.closest("[data-lib],[data-libk],[data-libq],[data-libco]") : null;
+    if (lb) { libClick(lb); return; }
     var jb = ev.target.closest ? ev.target.closest("[data-jump]") : null;
     if (jb) { var tg = document.getElementById(jb.getAttribute("data-jump")); if (tg) tg.scrollIntoView({ block: "start", behavior: "smooth" }); return; }
     var ob = ev.target.closest ? ev.target.closest("[data-onb]") : null;
@@ -5070,6 +5253,23 @@ details.dx > .rw:first-of-type { border-top: 0; }
     if (t.id === "wq") { var box = document.getElementById("wres"); if (box) box.innerHTML = watchResults(t.value); }
     if (t.id === "gq") { var gb = document.getElementById("gres"); if (gb) gb.innerHTML = gSearch(t.value, "graph"); }
     if (t.id === "wiq" || t.id === "lkq") { var kb = document.getElementById(t.id.slice(0, 2) + "res"); if (kb) kb.innerHTML = gSearch(t.value, t.id.slice(0, 2)); }
+    if (t.id === "libco") { var lr = document.getElementById("libcores"); if (lr) lr.innerHTML = coMatches(t.value).map(function (id) { return '<button type="button" class="sf" data-libco="' + esc(id) + '">' + esc(nameOf(id)) + '</button>'; }).join(""); return; }
+    if (t.id === "libq") {
+      clearTimeout(findTimer);
+      findTimer = setTimeout(function () {
+        var o = libParse(hashKey().replace(/^lib=?/, "")); o.q = t.value.trim(); o.n = 50;
+        var IX = need("data/events/index.json"), box = document.getElementById("libres");
+        if (IX && box) box.innerHTML = libResults(IX, o);
+        var hk = libHash(o); STACK[STACK.length - 1] = hk;
+        try { history.replaceState(null, "", "#" + hk); } catch (e) {}
+      }, 250);
+      return;
+    }
+    if (t.hasAttribute && (t.hasAttribute("data-libch") || t.hasAttribute("data-libd"))) {
+      var o2 = libParse(hashKey().replace(/^lib=?/, "")); o2.n = 50;
+      if (t.hasAttribute("data-libch")) o2.ch = t.value; else o2[t.getAttribute("data-libd")] = t.value;
+      libGo(o2); return;
+    }
     if (t.id === "fq") {
       clearTimeout(findTimer);
       findTimer = setTimeout(function () {
@@ -5082,6 +5282,19 @@ details.dx > .rw:first-of-type { border-top: 0; }
     }
   });
 
+  function libClick(b) {
+    var o = libParse(hashKey().replace(/^lib=?/, ""));
+    if (b.hasAttribute("data-libco")) { o.co = b.getAttribute("data-libco"); o.n = 50; return libGo(o); }
+    if (b.hasAttribute("data-libk")) { var k = b.getAttribute("data-libk"), i = o.k.indexOf(k); if (i >= 0) o.k.splice(i, 1); else o.k.push(k); o.n = 50; return libGo(o); }
+    if (b.hasAttribute("data-libq")) {
+      var q = b.getAttribute("data-libq"), n = { "1m": 31, "3m": 92, "1y": 366 }[q];
+      o.from = n ? libDaysAgo(n) : ""; o.to = ""; o.n = 50; return libGo(o);
+    }
+    var kv = b.getAttribute("data-lib"), j = kv.indexOf("="), key = kv.slice(0, j), val = kv.slice(j + 1);
+    if (key === "n") o.n = parseInt(val, 10) || 50; else { o[key] = val; o.n = 50; }
+    if (key === "co" && !val) o.lk = "";
+    libGo(o);
+  }
   function toolClick(g) {
     var gk = g.getAttribute("data-g");
     if (gk === "wi") { var pr = hashKey().replace(/^whatif=?/, "").split("|")[1]; location.hash = "whatif=" + g.getAttribute("data-id") + (pr ? "|" + pr : ""); return; }

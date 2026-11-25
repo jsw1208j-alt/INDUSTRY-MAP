@@ -48,6 +48,11 @@ jobs:
         continue-on-error: true
         run: python -m unittest -q test_track.py && python tools/track.py
 
+      # 사건 도서관(#lib): 장부 갱신 + 사건마다 '그 뒤 기록'(5·20거래일)을 새 주가로 다시 채운다
+      - name: 사건 도서관
+        continue-on-error: true
+        run: python -m unittest -q test_event_lib.py && python tools/event_lib.py
+
       # 수주 공시 뒤 0·1·2·3차 공급사가 실제로 어땠나 (연쇄 카드 '닮은 과거', #cases)
       - name: 닮은 과거 장부
         continue-on-error: true
@@ -67,7 +72,7 @@ jobs:
         run: |
           git config user.name "price-bot"
           git config user.email "price-bot@users.noreply.github.com"
-          git add data/prices data/deals.json data/holdings.json data/contracts.json data/weights.json data/edge_evidence.json data/edge_queue.json data/graph.json data/quiet_hist.json data/signal_score.json data/track.json data/cases.json
+          git add data/prices data/deals.json data/holdings.json data/contracts.json data/weights.json data/edge_evidence.json data/edge_queue.json data/graph.json data/quiet_hist.json data/signal_score.json data/track.json data/cases.json data/events
           if git diff --cached --quiet; then
             echo "바뀐 것 없음"
           else

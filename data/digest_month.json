@@ -1,9 +1,64 @@
 {
- "updated": "2026-11-25T09:39:05Z",
+ "updated": "2026-11-25T21:37:12Z",
  "keep_days": 120,
  "note": "섹터·기업별 주요 사실. 기사를 Claude 가 읽고 사실만 골라 다시 쓴 요약. 개인판 전용.",
  "chains": {
   "ai-chip": [
+   {
+    "id": "6f6063a9c5d3",
+    "text": "엔비디아 신용등급(AA)이 25일(현지시간) S&P글로벌레이팅스의 '부정적 관찰대상'에 올랐다. S&P는 경영·지배구조 평가를 낮췄고, 90일 동안 한 단계(AA-) 강등을 검토한다고 밝혔다.",
+    "companies": [
+     "nvda"
+    ],
+    "status": "confirmed",
+    "outlets": 3,
+    "sources": [
+     {
+      "name": "뉴스핌",
+      "url": "https://newspim.com/news/view/20261126000031"
+     },
+     {
+      "name": "뉴스1",
+      "url": "https://www.news1.kr/world/usa-canada/6366299"
+     },
+     {
+      "name": "SBS",
+      "url": "https://news.sbs.co.kr/english/article.do?news_id=N1008863913"
+     }
+    ],
+    "date": "2026-11-26",
+    "kind": "fund",
+    "tone": "down",
+    "impact": [
+     {
+      "co": "nvda",
+      "dir": "down"
+     }
+    ],
+    "why": "지배구조 문제로 신용등급 강등 검토에 들어가 자금 조달 여건이 나빠질 수 있다",
+    "basis": "expected",
+    "tier": 3,
+    "state": "forecast"
+   },
+   {
+    "id": "670efaedf598",
+    "text": "미 상무부 산업안보국이 16일 엔비디아 첨단 칩 수출통제 규정을 내놓고(19일 시행) 중국 기업의 원격 접속까지 막은 뒤, B300 GPU 수천 개가 매물로 나왔다고 CNBC가 보도했다.",
+    "companies": [
+     "nvda"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "파이낸셜뉴스",
+      "url": "https://www.fnnews.com/news/202611260306473924"
+     }
+    ],
+    "date": "2026-11-26",
+    "kind": "market",
+    "tier": 3,
+    "state": "single"
+   },
    {
     "id": "9b4ca8be374c",
     "text": "델은 8~10월(2027회계연도 3분기)에 매출 549억3700만달러를 올려 전년보다 103% 늘었고, AI 서버 매출은 291% 뛰었다. AI 서버 수주잔고는 1323억달러로 가장 많았고, 이사회는 250억달러 규모 자사주 매입을 승인했다.",
@@ -786,6 +841,54 @@
    }
   ],
   "hbm": [
+   {
+    "id": "1cd3e220f93b",
+    "text": "SK하이닉스가 25일 '2026 기업가치 제고 이행 현황'을 공시하며 현금배당 30조원 이상과 자사주 매입·소각 60조원 이상으로 짠 올해 100조 규모 주주환원 계획을 재확인했다. 지금까지 공개된 환원은 64조6000억원이다.",
+    "companies": [
+     "skh"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "아이뉴스24",
+      "url": "https://m.inews24.com/v/2030461"
+     },
+     {
+      "name": "뉴스핌",
+      "url": "https://www.newspim.com/news/view/20261125001253"
+     }
+    ],
+    "date": "2026-11-25",
+    "kind": "return",
+    "update_of": "ec9b007ca8e7",
+    "tier": 3,
+    "state": "reported"
+   },
+   {
+    "id": "a4b629acdaac",
+    "text": "대만 마이크론 타오위안 공장 노조가 21~24일 투표에서 사측 제안을 거부했다. 조합원 2384명 중 1852명이 투표해 1567표(84.6%)가 반대였다. 마이크론은 D램의 60% 이상을 대만에서 만드는 것으로 알려져 있다.",
+    "companies": [
+     "mu"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "디지털타임스",
+      "url": "https://www.dt.co.kr/article/12097291"
+     },
+     {
+      "name": "아이뉴스24",
+      "url": "https://inews24.com/view/2030308"
+     }
+    ],
+    "date": "2026-11-25",
+    "kind": "labor",
+    "event_date": "2026-11-24",
+    "tier": 3,
+    "state": "reported"
+   },
    {
     "id": "05c9d32f8bcc",
     "text": "25일 오전 11시51분께 SK하이닉스 용인 반도체클러스터 안 폐수처리장 건물을 짓던 현장에서 협력업체 노동자가 5층 높이에서 떨어져 숨졌다. 사고 직후 그 현장 작업은 멈췄고, 경찰과 소방당국이 경위를 조사하고 있다.",
@@ -2185,6 +2288,49 @@
    }
   ],
   "money": [
+   {
+    "id": "1c730b0f0e7e",
+    "text": "코어위브의 5년 만기 CDS 스프레드가 1,314bp로 한 달 전(1,167bp)보다 높아졌고, 소프트뱅크의 5년물 CDS 스프레드도 501bp까지 뛰었다.",
+    "companies": [
+     "crwv",
+     "softbank"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "한국경제",
+      "url": "https://www.hankyung.com/article/202611250492i"
+     }
+    ],
+    "date": "2026-11-25",
+    "kind": "market",
+    "tier": 3,
+    "state": "single"
+   },
+   {
+    "id": "5dd2a93bddbf",
+    "text": "오픈AI가 24일(현지시간) GPT-6를 단백질 생물학 범용 기반 모델로 쓴 연구 논문을 공개했다. 파트너 오나바와 실험실에서 후보 322개를 검증해 35개(10.9%)가 표적과 결합했고, 표적 5종 모두에서 성공 사례가 나왔다.",
+    "companies": [
+     "openai"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "AI타임스",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=217758"
+     },
+     {
+      "name": "지디넷코리아",
+      "url": "https://zdnet.co.kr/view/?no=20261125132424"
+     }
+    ],
+    "date": "2026-11-25",
+    "kind": "product",
+    "tier": 3,
+    "state": "reported"
+   },
    {
     "id": "15ec4485f0da",
     "text": "앤트로픽이 코드 검토·수정·승인을 돕는 AI 에이전트 묶음 '클로드 쉽'을 내놨다. 코드 리뷰(정식 제공)와 PR 스튜어드·자동 승인(베타)으로 이뤄지며, 깃허브 저장소를 쓰는 팀·엔터프라이즈 요금제에 풀린다.",
@@ -4282,6 +4428,54 @@
   ],
   "refining": [
    {
+    "id": "27412e77ddf4",
+    "text": "후티 반군이 사우디 라스 타누라 정유시설과 리야드 금융지구를 공격했다고 밝힌 날, 브렌트유 1월물은 3.5% 오른 배럴당 94.61달러, WTI 1월물은 2% 오른 83.68달러에 마감했다. 사우디는 정유시설 피격 여부를 확인하지 않았다.",
+    "companies": [],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "뉴스핌",
+      "url": "https://www.newspim.com/news/view/20261126000032"
+     },
+     {
+      "name": "VOA 한국어",
+      "url": "https://www.voakorea.com/a/8227954.html"
+     }
+    ],
+    "date": "2026-11-26",
+    "kind": "market",
+    "tier": 2,
+    "state": "reported"
+   },
+   {
+    "id": "94c25cfb3ef9",
+    "text": "나이스신용평가가 25일 LG화학 무보증사채 신용등급을 AA+에서 AA로 한 단계 내리고 전망은 '부정적'에서 '안정적'으로 바꿨다. LG화학 영업이익률은 2024년 1.9%·2025년 2.6%·올해 3분기 누적 2.7%에 그쳤다.",
+    "companies": [
+     "lgchem"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "이데일리",
+      "url": "https://edaily.co.kr/News/Read?mediaCodeNo=257&newsId=04080326645649328"
+     }
+    ],
+    "date": "2026-11-25",
+    "kind": "fund",
+    "tone": "down",
+    "impact": [
+     {
+      "co": "lgchem",
+      "dir": "down"
+     }
+    ],
+    "why": "수익성 부진으로 신용등급이 내려가 자금 조달 비용이 오를 수 있다",
+    "tier": 3,
+    "state": "forecast"
+   },
+   {
     "id": "9b667726c522",
     "text": "에쓰오일이 25일 창립 50주년과 샤힌 프로젝트 준공 기념식을 열었다. 울산 온산공단에 9조2580억원을 들인 석유화학 단지로 연 에틸렌 180만t·프로필렌 77만t을 만들 수 있고, 시운전을 거쳐 내년 중 상업가동에 들어갈 계획이다.",
     "companies": [
@@ -4630,6 +4824,73 @@
    }
   ],
   "ship": [
+   {
+    "id": "55616c72d2fb",
+    "text": "이란군이 25일(현지시간) 성명에서 호르무즈 해협 제한 구역에서 LNG 운반선과 유조선이 기뢰와 부딪혀 불이 났다고 밝혔다.",
+    "companies": [],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "SBS",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008863830"
+     }
+    ],
+    "date": "2026-11-26",
+    "kind": "accident",
+    "tier": 3,
+    "state": "single"
+   },
+   {
+    "id": "eea703106ba0",
+    "text": "한화오션이 태국 해군 호위함 사업에서 우선협상대상자 자격을 잃었다고 공시했다. 태국 해군이 입찰 절차상 하자를 이유로 조달을 취소했고, 제안액은 약 6833억원이었다. 태국 해군은 내년 9월까지 재입찰과 계약을 마칠 계획이다.",
+    "companies": [
+     "hanwhaocean"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "한국경제",
+      "url": "https://www.hankyung.com/article/202611250461i"
+     },
+     {
+      "name": "아주경제",
+      "url": "https://www.ajunews.com/view/20261125211938686"
+     }
+    ],
+    "date": "2026-11-25",
+    "kind": "order",
+    "tone": "down",
+    "impact": [
+     {
+      "co": "hanwhaocean",
+      "dir": "down"
+     }
+    ],
+    "why": "약 6833억원 규모 호위함 수주가 무산돼 재입찰을 다시 거쳐야 한다",
+    "tier": 3,
+    "state": "reported"
+   },
+   {
+    "id": "15a6d4770249",
+    "text": "금속노조 현대중공업지부 대의원 85명 중 49명(57.6%)이 기업지부 체제를 풀고 지역지부 산하 지회로 바꾸는 안건을 다룰 임시대의원대회를 열자고 집행부에 요청했다. 절차와 방식은 아직 정해지지 않았다.",
+    "companies": [
+     "hhi"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "머니투데이",
+      "url": "https://www.mt.co.kr/industry/2026/11/25/2026112514185319617"
+     }
+    ],
+    "date": "2026-11-25",
+    "kind": "labor",
+    "tier": 3,
+    "state": "single"
+   },
    {
     "id": "b53f1c5de976",
     "text": "HMM이 25일 부산 본사에서 임시주총과 이사회를 열어 최원혁 대표이사 재선임을 확정했다. 임기는 2027년 3월에서 2028년 3월로 늘었다. HMM은 2030년까지 중장기 투자를 29조원으로 늘릴 계획이다.",
@@ -6329,6 +6590,69 @@
   ],
   "aero": [
    {
+    "id": "dc868526bb3c",
+    "text": "미국 FCC가 25일(현지시간) 스페이스X의 궤도 데이터센터 위성군 '스타마인드' 100만기 발사·운용을 승인했다. 1월 신청 뒤 약 10개월 만이며, 10만기는 2035년 11월, 전체는 2040년 11월까지 배치해야 한다.",
+    "companies": [
+     "spacex"
+    ],
+    "status": "confirmed",
+    "outlets": 3,
+    "sources": [
+     {
+      "name": "SBS Biz",
+      "url": "https://biz.sbs.co.kr/article/20000348924"
+     },
+     {
+      "name": "재경일보",
+      "url": "https://news.jkn.co.kr/post/1123182"
+     },
+     {
+      "name": "TechCrunch",
+      "url": "https://techcrunch.com/2026/11/25/fcc-approves-spacex-plan-to-put-ai-data-centers-in-space/"
+     }
+    ],
+    "date": "2026-11-26",
+    "kind": "policy",
+    "tone": "up",
+    "impact": [
+     {
+      "co": "spacex",
+      "dir": "up"
+     }
+    ],
+    "why": "우주 데이터센터 위성 사업이 규제 승인 관문을 넘었다",
+    "tier": 3,
+    "state": "reported"
+   },
+   {
+    "id": "de28c21bc8f5",
+    "text": "대한항공 최두환 통합추진TF 상무가 주주간담회에서 통합 LCC의 일회성 비용을 뺀 순시너지가 약 1778억원이라고 밝혔다. 박희돈 부사장은 한진칼-대한항공-LCC로 이어지는 지배구조가 흔들림 없다고 했다.",
+    "companies": [
+     "kal",
+     "jinair"
+    ],
+    "status": "confirmed",
+    "outlets": 3,
+    "sources": [
+     {
+      "name": "머니투데이",
+      "url": "https://www.mt.co.kr/industry/2026/11/25/2026112516401424112"
+     },
+     {
+      "name": "한국경제",
+      "url": "https://www.hankyung.com/article/202611250361i"
+     },
+     {
+      "name": "아주경제",
+      "url": "https://www.ajunews.com/view/20261125165009046"
+     }
+    ],
+    "date": "2026-11-25",
+    "kind": "deal",
+    "tier": 3,
+    "state": "reported"
+   },
+   {
     "id": "302a469fe980",
     "text": "FT 보도에 따르면 스페이스X·테슬라가 합병 협상을 맡을 독립 이사 5명을 정했다. 테슬라 쪽은 로빈 덴홈 의장·캐슬린 윌슨-톰슨·잭 하퉁, 스페이스X 쪽은 로엘로프 보타·랜디 글라인이며, 양사는 연내 마무리를 목표로 한다.",
     "companies": [
@@ -6736,6 +7060,57 @@
    }
   ],
   "auto": [
+   {
+    "id": "d3e400d41379",
+    "text": "GM이 테슬라와 국내 전기차 충전을 위한 북미충전표준(NACS) 협약을 맺었다고 25일 밝혔다. 2023년 북미 협약을 한국으로 넓힌 것으로, CCS 방식 GM 전기차도 어댑터로 NACS 충전망을 쓸 수 있게 된다.",
+    "companies": [
+     "gm",
+     "tsla"
+    ],
+    "status": "confirmed",
+    "outlets": 3,
+    "sources": [
+     {
+      "name": "FETV",
+      "url": "https://www.fetv.co.kr/news/articleView.html?idxno=314268"
+     },
+     {
+      "name": "인사이트",
+      "url": "https://www.insight.co.kr/news/583474"
+     },
+     {
+      "name": "김한용의모카",
+      "url": "https://www.mocar.kr/news/articleView.html?idxno=1723"
+     }
+    ],
+    "date": "2026-11-25",
+    "kind": "partner",
+    "tier": 3,
+    "state": "forecast"
+   },
+   {
+    "id": "09f5f366ffca",
+    "text": "현대차그룹이 충전 커넥터만 꽂으면 인증과 결제가 자동으로 되는 7·11kW급 'HMG 글로벌 완속충전기'를 공개했다. 2027년 국내에 먼저 내놓고 미국·유럽·인도 등으로 넓힐 계획이며, 양산은 현대케피코가 맡는다.",
+    "companies": [
+     "hmc"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "현대차그룹",
+      "url": "https://www.hyundaimotorgroup.com/ko/news/hyundai-motor-group-hmg-global-slow-ev-charger-unveiled"
+     },
+     {
+      "name": "노컷뉴스",
+      "url": "https://www.nocutnews.co.kr/news/6612357"
+     }
+    ],
+    "date": "2026-11-25",
+    "kind": "product",
+    "tier": 3,
+    "state": "reported"
+   },
    {
     "id": "3a0ef7164b1f",
     "text": "현대모비스가 유럽 완성차에 회생제동 브레이크(iMEB)를, 북미 완성차에 전자식 조향장치(EPS)를 대는 수주를 따냈다. 두 품목을 합친 규모는 약 1조원으로 알려졌으며 고객사 이름은 밝히지 않았다.",
@@ -7378,6 +7753,29 @@
   ],
   "robot": [
    {
+    "id": "fb033f53d213",
+    "text": "샤오펑이 AI 데이 행사에서 휴머노이드 로봇 '아이언(IRON)'의 하드웨어 양산을 2027년 1월 시작한다고 밝혔다.",
+    "companies": [
+     "xpev"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "CnEVPost",
+      "url": "https://cnevpost.com/2026/11/25/xpeng-ramps-up-physical-ai-push-2026-ai-day/"
+     },
+     {
+      "name": "Tech Edition",
+      "url": "https://www.techedt.com/xpeng-targets-january-2027-for-mass-production-of-its-iron-humanoid-robot"
+     }
+    ],
+    "date": "2026-11-25",
+    "kind": "product",
+    "tier": 3,
+    "state": "reported"
+   },
+   {
     "id": "bc19e1090ff9",
     "text": "에스비비테크의 3분기 누적 매출이 93억6000만원으로 86.1% 늘었다. 휴머노이드용 하모닉 감속기 공급이 반영되며 감속기 매출이 331.9% 뛰었고, 올해 국내 휴머노이드 고객사와 맺은 감속기 공급계약은 42억원이다.",
     "companies": [
@@ -7612,6 +8010,74 @@
    }
   ],
   "devices": [
+   {
+    "id": "db04cbe63383",
+    "text": "카운터포인트리서치 기준 3분기 글로벌 TV 출하량 점유율은 LG전자가 10%로 1년 새 3%p 올랐고, TCL은 12%에서 10%로 내려 두 회사가 같아졌다. 지난해 4분기 6%p였던 격차가 분기마다 줄었다.",
+    "companies": [
+     "lge",
+     "tcl"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "머니투데이",
+      "url": "https://www.mt.co.kr/industry/2026/11/26/2026112513245164090"
+     }
+    ],
+    "date": "2026-11-26",
+    "kind": "market",
+    "impact": [
+     {
+      "co": "lge",
+      "dir": "up"
+     },
+     {
+      "co": "tcl",
+      "dir": "down"
+     }
+    ],
+    "why": "TV 출하 점유율에서 LG전자가 오르고 TCL이 내려 같은 수준이 됐다",
+    "tier": 3,
+    "state": "single"
+   },
+   {
+    "id": "e9c1193b8f73",
+    "text": "방미통위가 10월 28일 의결한 구글·애플 인앱결제 시정명령 의결서를 23일 두 회사에 보냈다. 받은 날부터 1개월 안에 이행계획서를 내고 3개월 안에 개선을 마쳐야 하며, 과징금은 구글 429억원·애플 208억1000만원이다.",
+    "companies": [
+     "googl",
+     "aapl"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "디지털데일리",
+      "url": "https://www.ddaily.co.kr/page/view/2026112514585211205"
+     },
+     {
+      "name": "데일리안",
+      "url": "https://www.dailian.co.kr/news/view/1719549/"
+     }
+    ],
+    "date": "2026-11-25",
+    "kind": "legal",
+    "tone": "down",
+    "impact": [
+     {
+      "co": "googl",
+      "dir": "down"
+     },
+     {
+      "co": "aapl",
+      "dir": "down"
+     }
+    ],
+    "why": "시정명령에 따라 앱 결제 정책을 고쳐야 하고 과징금도 내야 한다",
+    "event_date": "2026-11-23",
+    "tier": 3,
+    "state": "reported"
+   },
    {
     "id": "e28589262abf",
     "text": "샤오미의 3분기 매출은 1072억4000만위안으로 5.2% 줄었고 순이익은 38억8000만위안으로 68.4% 급감했다. 조정 순이익도 56.8% 감소했으며, 국내 언론은 메모리값 급등을 이익 감소 원인으로 짚었다.",
@@ -7918,6 +8384,58 @@
    }
   ],
   "internet": [
+   {
+    "id": "cca70f9cab52",
+    "text": "네이버클라우드가 24일 경주 한수원 본사에서 한수원·한전KDN과 원전 분야 AI 기술협력 업무협약(MOU)을 맺었다. 세 회사는 업무혁신 전략과 AI 에이전트 기반 AX 과제를 함께 찾고, AI 인프라·서비스 기술도 지원한다.",
+    "companies": [
+     "naver",
+     "khnp"
+    ],
+    "status": "confirmed",
+    "outlets": 3,
+    "sources": [
+     {
+      "name": "파이낸셜뉴스",
+      "url": "https://www.fnnews.com/news/202611251020514854"
+     },
+     {
+      "name": "지디넷코리아",
+      "url": "https://zdnet.co.kr/view/?no=20261125124028"
+     },
+     {
+      "name": "뉴스핌",
+      "url": "https://newspim.com/news/view/20261125000895"
+     }
+    ],
+    "date": "2026-11-25",
+    "kind": "partner",
+    "event_date": "2026-11-24",
+    "tier": 3,
+    "state": "reported"
+   },
+   {
+    "id": "f6cbb83c7633",
+    "text": "네이버페이가 25일 코리아 핀테크 위크 2026 행사에서 손바닥 정맥으로 본인을 확인하는 'Npay 핸드사인' 시제품을 선보였다. 병원비 결제 뒤 실손보험금 청구까지 잇는 서비스를 시연했고, 사내 기술 검증을 하고 있다.",
+    "companies": [
+     "naver"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "아이티데일리",
+      "url": "https://www.itdaily.kr/news/articleView.html?idxno=243188"
+     },
+     {
+      "name": "이코노미사이언스",
+      "url": "https://www.e-science.co.kr/news/articleView.html?idxno=140721"
+     }
+    ],
+    "date": "2026-11-25",
+    "kind": "product",
+    "tier": 3,
+    "state": "reported"
+   },
    {
     "id": "828faa07d31d",
     "text": "카카오게임즈가 자회사 라이온하트 스튜디오가 만드는 모바일·PC MMORPG '오딘Q: 발키리스콜'을 2027년 1월 26일 한국·대만·일본에 함께 내놓는다고 밝혔다. 사전예약은 12월 29일 시작한다.",
@@ -8568,6 +9086,29 @@
    }
   ],
   "consumer": [
+   {
+    "id": "280b3fc17f44",
+    "text": "서경배 아모레퍼시픽그룹 회장이 다음 달 28일 아모레퍼시픽홀딩스 전환우선주 136만8881주를 차녀 서호정씨와 사위 이정우씨에게 증여한다고 25일 공시했다. 이날 종가 기준 301억8383만원어치다.",
+    "companies": [
+     "amoreg"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "이투데이",
+      "url": "https://www.etoday.co.kr/news/view/2653028"
+     },
+     {
+      "name": "청년일보",
+      "url": "https://www.youthdaily.co.kr/news/article.html?no=230326"
+     }
+    ],
+    "date": "2026-11-25",
+    "kind": "deal",
+    "tier": 3,
+    "state": "reported"
+   },
    {
     "id": "5ce515f2da4e",
     "text": "농심의 3분기 영업이익이 497억원으로 1년 전보다 8.6% 줄었다. 원부재료 값이 오른 탓이며 시장 예상치에도 못 미쳤다.",
@@ -9677,6 +10218,57 @@
   ],
   "pharma": [
    {
+    "id": "fbaf793926b3",
+    "text": "유한양행이 김열홍 R&D 총괄 사장과 강대식 생산본부장(전무)을 총괄 공동부대표로 선임했다. 두 사람은 내년 3월 주총·이사회를 거쳐 대표이사에 오를 예정이며, 그러면 2009~2012년 이후 15년 만에 공동대표 체제가 된다.",
+    "companies": [
+     "yuhan"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "비즈워치",
+      "url": "https://news.bizwatch.co.kr/article/healthcare/2026/11/25/0020"
+     },
+     {
+      "name": "아시아경제",
+      "url": "https://view.asiae.co.kr/article/2026112513154187520"
+     }
+    ],
+    "date": "2026-11-25",
+    "kind": "people",
+    "tier": 3,
+    "state": "reported"
+   },
+   {
+    "id": "5b6b43824212",
+    "text": "암젠이 BMS·오노와 옵디보 바이오시밀러(ABP 206) 특허 분쟁을 합의했다. FDA 승인을 받으면 2028년 10월 1일부터 미국에서 팔 수 있고, 로열티율은 미국 내 바이오시밀러 보급 정도에 따라 2~4%로 정해진다.",
+    "companies": [
+     "amgn",
+     "bmy"
+    ],
+    "status": "confirmed",
+    "outlets": 3,
+    "sources": [
+     {
+      "name": "암젠",
+      "url": "https://investors.amgen.com/news-releases/news-release-details/amgen-secures-pathway-us-launch-biosimilar-opdivor-following"
+     },
+     {
+      "name": "비건뉴스",
+      "url": "https://www.vegannews.co.kr/news/article.html?no=411193"
+     },
+     {
+      "name": "pharmaphorum",
+      "url": "https://pharmaphorum.com/news/amgen-reaches-deal-bring-biosimilar-opdivo-us-market"
+     }
+    ],
+    "date": "2026-11-25",
+    "kind": "legal",
+    "tier": 3,
+    "state": "reported"
+   },
+   {
     "id": "8e7f03a9a961",
     "text": "대웅제약이 TEAD1·TEAD2만 골라 막도록 설계한 표적항암 후보물질 'DWP216262'의 국내 임상 1상 계획을 식약처에서 승인받았다고 25일 밝혔다. 진행성 고형암 환자 약 40~50명에게서 안전성과 초기 항종양 효과 등을 본다.",
     "companies": [
@@ -10543,6 +11135,25 @@
    }
   ],
   "renew": [
+   {
+    "id": "a66a9dc8c7d3",
+    "text": "FETV에 따르면 현대차그룹의 새만금 투자 9조원 가운데 태양광 몫 1조3000억원의 1단계 사업을 현대엔지니어링이 혼자 수행한다. 현대엔지니어링은 3분기에 '알에이치1단계새만금태양광'을 세우고 45억원을 넣어 지분 100%를 가졌다.",
+    "companies": [
+     "hmc"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "FETV",
+      "url": "https://www.fetv.co.kr/news/articleView.html?idxno=314326"
+     }
+    ],
+    "date": "2026-11-25",
+    "kind": "order",
+    "tier": 3,
+    "state": "single"
+   },
    {
     "id": "699d568f59c5",
     "text": "한화오션이 25일 공시로 한수원이 이끄는 컨소시엄의 서남권 해상풍력 확산1단지(전북 부안 앞바다, 800MW) 사업에 빠지기로 했다고 밝혔다. 이 컨소시엄은 우선협상대상자였고, 회사는 사업 여건을 두루 따졌다고만 설명했다.",
@@ -11995,6 +12606,29 @@
   ],
   "retail": [
    {
+    "id": "9473bbd917a4",
+    "text": "폭스뉴스는 백악관 당국자가 한국이 미국 기술기업을 공정하게 대하겠다는 트럼프 대통령과의 약속을 어겼다며 쿠팡 과징금을 비판했다고 전했다. 쿠팡 관련 과징금은 폭스뉴스 집계로 약 6억8800만달러이며, 주미 한국대사관은 적법한 절차였다고 반박했다.",
+    "companies": [
+     "cpng"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "Fox News",
+      "url": "https://www.foxnews.com/politics/exclusive-white-house-accuses-south-korea-breaking-promise-trump-us-tech-giant-faces-688m-fines"
+     },
+     {
+      "name": "블루밍비트",
+      "url": "https://bloomingbit.io/feed/news/125249"
+     }
+    ],
+    "date": "2026-11-26",
+    "kind": "policy",
+    "tier": 3,
+    "state": "reported"
+   },
+   {
     "id": "363bef727eea",
     "text": "배달의민족이 할인 금액에는 수수료를 물리지 않기로 하자, 소상공인 5개 단체가 환영하며 쿠팡이츠도 같은 개선을 하라고 요구했다.",
     "companies": [
@@ -12245,6 +12879,37 @@
    }
   ],
   "travel": [
+   {
+    "id": "7d91e0a025e9",
+    "text": "제주항공의 올해 1~10월 외국인 탑승객은 276만여명으로 1년 전(217만여명)보다 27.1% 늘었다. 국적별로는 일본인(약 104만명, 37.8%)이 1위였고, 지방발 국제선 외국인은 68만여명으로 34.6% 많아졌다.",
+    "companies": [
+     "jeju"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "디지털데일리",
+      "url": "https://www.ddaily.co.kr/page/view/2026112509334523808"
+     },
+     {
+      "name": "이데일리",
+      "url": "https://edaily.co.kr/News/Read?mediaCodeNo=257&newsId=04398486645649328"
+     }
+    ],
+    "date": "2026-11-25",
+    "kind": "market",
+    "tone": "up",
+    "impact": [
+     {
+      "co": "jeju",
+      "dir": "up"
+     }
+    ],
+    "why": "외국인 승객이 크게 늘어 국제선 수요가 커졌다",
+    "tier": 3,
+    "state": "reported"
+   },
    {
     "id": "a84304b46298",
     "text": "한국은행이 중국을 찾는 외국인 여행객 가운데 한국인이 가장 많다며 중국의 무비자 입국 연장 가능성이 높다고 봤다.",

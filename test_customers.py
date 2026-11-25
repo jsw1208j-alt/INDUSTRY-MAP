@@ -161,5 +161,60 @@ class Precision(unittest.TestCase):
         self.assertEqual([n for n, *_ in C.from_sentence(t, "revenue")], ["포스코", "한국가스공사"])
 
 
+class RulesV2(unittest.TestCase):
+    """읽기 규칙 2판: 실제 보고서에서 짝을 놓치던 경우 (data/customers.json unmatched 에서 가져온 모양, 회사는 가상)"""
+    COS = {"me": {"name": "새벽부품", "code": "000001", "country": "KR"},
+           "disp": {"name": "한빛디스플레이", "code": "000006", "country": "KR"},
+           "pay": {"name": "가온페이", "code": "000007", "country": "KR"},
+           "sdi": {"name": "한빛SDI", "code": "000008", "country": "KR"},
+           "lmt": {"name": "Northwind Martin", "code": "LMTX", "country": "US"}}
+
+    def resolver(self):
+        return W.Resolver(self.COS, {}, {})
+
+    def pairs(self, text):
+        return C.pairs_of("me", C.from_sentence(text, "revenue"), self.resolver(), "r", "2026-11-25", "분기보고서")
+
+    def test_name_ending_in_i_ga_is_kept(self):
+        p, um, _ = self.pairs("당사의 주요 매출처는 한빛디스플레이(31.2%), 가온페이 12.0% 입니다.")
+        self.assertEqual(p["me>disp"]["ratio"], 31.2)          # '한빛디스플레' 로 잘리지 않는다
+        self.assertEqual(p["me>pay"]["ratio"], 12.0)
+
+    def test_latin_name_with_sa(self):
+        p, _, _ = self.pairs("주요 고객은 Northwind Martin사(22.5%)입니다.")
+        self.assertEqual(p["me>lmt"]["ratio"], 22.5)
+
+    def test_spelled_out_english(self):
+        p, _, _ = self.pairs("주요 매출처는 한빛에스디아이(18.0%)입니다.")
+        self.assertEqual(p["me>sdi"]["ratio"], 18.0)
+
+    def test_far_percent_is_not_a_customer(self):
+        t = "주요 매출처는 한빛디스플레이(31.2%)입니다. " + "가" * 220 + " 세계 시장은 2030년까지 연평균 12.3% 성장할 전망입니다."
+        names = [n for n, *_ in C.from_sentence(t, "revenue")]
+        self.assertEqual(names, ["한빛디스플레이"])
+
+    def test_sentence_fragments_dropped(self):
+        for t in ("주요 고객사 설비의 가동률 85.2%를 기록했습니다.",
+                  "주요 매출처 관련 글로벌 방산 수출은 2027년까지 연평균 7.5% 늘어납니다.",
+                  "주요 매출처의 경우 3분기 누적 기준으로 Compact Equipment 제품군에서 가동률 91.0%"):
+            self.assertEqual(C.from_sentence(t, "revenue"), [], t)
+
+    def test_more_anonymous_forms(self):
+        _, um, anon = self.pairs("주요 매출처는 A 계열(40.1%), 기업 B 20.0%, C사(社) 10.0% 입니다.")
+        self.assertEqual(anon, 3)
+        self.assertEqual(um, [])
+
+    def test_variants(self):
+        v = C.variants("주식회사 한빛에스디아이")
+        self.assertIn("한빛SDI", v)
+        self.assertEqual(v[0], "주식회사 한빛에스디아이")
+        self.assertIn("가온페이", C.variants("가온페이"))
+        self.assertIn("가온페", C.variants("가온페이"))      # 조사 '이' 를 뗀 것도 뒤에서 맞춰 본다
+
+    def test_sub_match_still_not_used(self):
+        p, um, _ = self.pairs("주요 매출처는 한빛디스플레이 베트남법인(30.0%)입니다.")
+        self.assertEqual(p, {})
+
+
 if __name__ == "__main__":
     unittest.main()

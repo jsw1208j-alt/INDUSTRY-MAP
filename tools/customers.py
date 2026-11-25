@@ -21,6 +21,15 @@
   - 보고서를 낸 회사가 지주회사가 아니다 (지주회사 보고서의 표는 자회사 것이다)
   - 두 회사가 같은 그룹 이름(SK·LG·현대·삼성 등)으로 시작하지 않는다 (계열사 거래는 따로 표시)
 
+읽기 규칙 2판 (2026-11-25, 설계서 F3 노출도 · 3주차) — 559개 보고서에서 짝이 25개뿐이던 원인 정리
+  - 이름 끝 '이'·'가' 를 조사로 보고 잘라 '삼성디스플레'·'카카오페' 가 되던 것: 자르지 않은 이름부터 맞춰 본다
+  - 'Lockheed Martin사' 처럼 영문 이름 뒤 '사', '주식회사·(유)' 같은 꼬리표, 한글로 풀어 쓴 영문
+    ('삼성에스디아이' → 삼성SDI) 를 맞춰 본다
+  - 시장 전망·가동률·성장률처럼 매출처와 상관없는 % 를 이름으로 잡던 것: % 가 '주요 매출처·매입처' 말에서
+    200자 안에 있을 때만 읽고, 문장 조각·숫자가 섞인 이름은 버린다
+  - 'A 계열'·'기업 B'·'A사(社)' 도 이름을 숨긴 상대방으로 센다
+  - 규칙이 바뀌면(PARSER_V) 지난번에 읽은 보고서도 다시 읽는다
+
   DART_API_KEY=... python tools/customers.py [--max-docs 600] [--only skh,sec]
 """
 import datetime as dt
@@ -43,18 +52,24 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data/customers.json"
 DOC = "https://opendart.fss.or.kr/api/document.xml"
 LOOK_MONTHS = 15            # 이만큼 안의 가장 최근 정기보고서
+PARSER_V = 2                # 읽기 규칙이 바뀌면 올린다 → 다음 실행에서 모든 보고서를 다시 읽는다
+NEAR = 200                  # % 는 '주요 매출처·매입처' 말에서 이만큼(글자) 안에 있어야 읽는다
 
 KEY = re.compile(r"주요\s*(?:매출처|고객사?|거래처|판매처|매입처|공급처|공급업체)|(?:주요\s*)?원재료\s*매입처")
 COST = re.compile(r"매입처|공급처|공급업체|원재료")
-ANON = re.compile(r"^(?:고객사?|거래처|매출처|매입처|해외|국내)?\s*[A-Z](?:\s*사|社)?$|^[A-Z]\s*(?:고객|거래처)$")
+ANON = re.compile(r"^(?:고객사?|거래처|매출처|매입처|해외|국내|기업|회사)?\s*[A-Z](?:\s*사|社|\s*사\s*\(社\))?$|^[A-Z]\s*(?:고객|거래처|계열|업체)$")
 BAD = re.compile(r"^(?:합\s*계|총\s*계|소\s*계|계|기\s*타|기타\s*(?:매출처|거래처|고객사?|매입처|업체)|내수|수출|국내|해외|전체|매출액?|비중|비율|구\s*분|"
                  r"제품|상품|용역|매출처|매입처|거래처|고객|주요\s*고객|당기|전기|전년)$")
-NOTNAME = re.compile(r"매출|비중|증가|감소|전년|대비|이상|이하|차지|억원|백만원|천원")
-PAIR = re.compile(r"(?P<name>[가-힣A-Za-z0-9&.\-·() ]{2,40}?)\s*[\(:：]?\s*(?:매출\s*비중\s*|약\s*)?"
+NOTNAME = re.compile(r"매출|비중|증가|감소|전년|대비|이상|이하|차지|억원|백만원|천원|억\s*원|"
+                     r"연평균|시장|가동률|점유|성장|생산량|수익|비율|매입액|기준|공시|대금|결제|계약금액|기록|판매|원가|"
+                     r"세율|적립금|교환|배출량|규모|전망|평가|분기|누계|누적|합니다|습니다|하였|하고|되어|있으며|이며|됨|"
+                     r"\d+\s*(?:년|억|만|대|개사|곳)")
+PAIR = re.compile(r"(?P<name>[가-힣A-Za-z0-9&.\-·() 社]{2,40}?)\s*[\(:：]?\s*(?:매출\s*비중\s*|약\s*)?"
                   r"(?P<pct>\d{1,3}(?:\.\d+)?)\s*%\s*\)?")
 LEAD = re.compile(r"^(?:당사의?|회사의?|연결실체의?|(?:주요\s*)?(?:원재료\s*|제품\s*)?"
                   r"(?:매출처|고객사?|거래처|판매처|매입처|공급처|공급업체)(?:는|은|로는|으로는)?|및|그리고|와|과|등|각각)\s*")
-TAIL = re.compile(r"\s*(?:등|이며|이고|로|으로|에|의|가|이|는|은|를|을|와|과|및)$")
+TAIL = re.compile(r"\s*(?:등|이며|이고|로|으로|에|의|는|은|를|을|와|과|및)$")      # '이'·'가'는 회사 이름 끝일 수 있어 맞출 때 따로 본다
+PARTICLE_END = "이가"
 
 
 def _txt(s):
@@ -83,6 +98,10 @@ HOLDING = re.compile(r"순수\s*지주회사|사업\s*지주회사|지주회사�
 def ok_name(n):
     if not n or len(n) < 2 and not ANON.match(n):
         return False
+    if len(n) > 40 or n[0] in "(（[" or len(re.findall(r"\s", n)) > 5:
+        return False
+    if re.search(r"[가-힣]", n) and len(re.findall(r"\s", n)) > 2:     # 한글 이름에 띄어쓰기가 많으면 문장 조각이다
+        return False
     if MULTI.search(n):
         return False
     if BAD.match(n) or NOTNAME.search(n):
@@ -108,7 +127,9 @@ def from_sentence(s, side):
         if GROUP_SHARE.search(raw):
             continue
         keys = list(KEY.finditer(s, 0, m.start("pct")))
-        sd = ("cost" if COST.search(keys[-1].group(0)) else "revenue") if keys else side
+        if not keys or m.start("pct") - keys[-1].end() > NEAR:       # 매출처 말에서 먼 % 는 시장·가동률 같은 다른 숫자다
+            continue
+        sd = "cost" if COST.search(keys[-1].group(0)) else "revenue"
         a = max(0, m.start() - 80)
         out.append((name, pct, sd, ("…" if a else "") + s[a:m.end() + 20]))
     return out
@@ -208,6 +229,41 @@ def judge(pairs, companies, graph, holding_by):
     return pairs
 
 
+SPELL = [("에스디아이", "SDI"), ("에스케이", "SK"), ("엘지", "LG"), ("케이티", "KT"), ("씨제이", "CJ"), ("지에스", "GS"),
+         ("에이치디", "HD"), ("엘에스", "LS"), ("에이치엘", "HL"), ("디엘", "DL"), ("디비", "DB"), ("케이씨씨", "KCC")]
+LEGAL = re.compile(r"^\s*(?:주식회사|\(주\)|㈜)\s*|\s*(?:\(주\)|㈜|\(유\)|주식회사|유한회사)\s*$")
+
+
+def variants(name):
+    """맞춰 볼 이름들 (앞에 있을수록 먼저). 원래 이름 → 끝 조사 뗀 것 → 영문 뒤 '사' 뗀 것 → 꼬리표 뗀 것 → 영문 풀어쓰기"""
+    out = [name]
+    if name and name[-1] in PARTICLE_END and len(name) > 2:
+        out.append(name[:-1])
+    out += [re.sub(r"(?<=[A-Za-z.])\s*사$", "", v) for v in list(out)]
+    out += [LEGAL.sub("", v).strip() for v in list(out)]
+    for v in list(out):
+        w = v
+        for ko, en in SPELL:
+            w = w.replace(ko, en)
+        out.append(w)
+    seen, uniq = set(), []
+    for v in out:
+        if v and v not in seen:
+            seen.add(v)
+            uniq.append(v)
+    return uniq
+
+
+def resolve_name(resolve, name):
+    """정확히 같거나 별칭일 때만 (앞부분만 같은 자회사 추정은 쓰지 않는다). 못 맞추면 (None, 마지막 how)"""
+    how = "none"
+    for v in variants(name):
+        pid, how = resolve(v)
+        if pid and how in ("exact", "alias"):
+            return pid, how
+    return None, how if how in ("none", "unnamed") else "none"
+
+
 def pairs_of(cid, cands, resolve, rcp, date, kind):
     """후보 → 지도 회사 짝. (짝 dict, 못 맞춘 이름, 익명 수)"""
     pairs, unmatched, anon = {}, [], 0
@@ -215,9 +271,7 @@ def pairs_of(cid, cands, resolve, rcp, date, kind):
         if ANON.match(name):
             anon += 1
             continue
-        pid, how = resolve(name)
-        if pid and how not in ("exact", "alias"):    # 앞부분만 같은 이름·묶음은 쓰지 않는다
-            pid, how = None, "none"
+        pid, how = resolve_name(resolve, name)        # 앞부분만 같은 이름·묶음은 쓰지 않는다
         if not pid or pid == cid:
             if how in ("none", "unnamed"):
                 unmatched.append(name)
@@ -329,13 +383,15 @@ def main(argv):
     graph = W.load(ROOT / "data/graph.json", {}) or {}
     resolve = W.Resolver(companies, graph.get("names") or {}, W.load(ROOT / "config/party_alias.json", {}) or {}, graph.get("en"))
     old = W.load(OUT, {}) or {}
+    if old.get("v") != PARSER_V:                      # 읽기 규칙이 바뀌었으면 지난 보고서도 다시 읽는다
+        old = dict(old, seen={})
     today = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date().isoformat()
     pairs, seen, unmatched, anon, st = run(key, companies, resolve, old, today, max_docs, only)
     holding = st.pop("holding")
     judge(pairs, companies, graph, holding)
     now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     um = sorted(unmatched.items(), key=lambda kv: -kv[1])[:200]
-    W.save(OUT, {"updated": now, "pairs": pairs, "seen": seen, "holding": holding,
+    W.save(OUT, {"updated": now, "v": PARSER_V, "pairs": pairs, "seen": seen, "holding": holding,
                  "unmatched": [n for n, _ in um], "anon": anon})
     shown = [k for k, v in pairs.items() if v["show"]]
     print("정기보고서 매출처: 회사 %(companies)d곳 · 원문 %(docs)d건 · 새로 찾은 짝 %(found)d개" % st,

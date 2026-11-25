@@ -132,6 +132,7 @@
       R: compile(opts.rules), pair: opts.pair || null, direct: opts.direct || null, core: {} };
     (edges || []).forEach(function (e) {
       if (e[4] && e[4].ended) return;                 // 끝난 거래 (지도에 '종료'로 적힌 것)
+      if (e[4] && e[4].rej) return;                   // 관계선 검수에서 기각된 거래 (config/edge_review.json → tools/edge_evidence.py)
       if (e[4] && e[4].until && e[4].until < TODAY) return;   // 끝난 날이 적힌 거래 (config/edge_meta.json until)
       if (e[4] && e[4].core) G.core[e[0] + ">" + e[1]] = e[4].core;   // 사람이 출처를 붙여 지정한 핵심 거래 (config/core_edges.json)
       (G.outs[e[0]] = G.outs[e[0]] || []).push(e);

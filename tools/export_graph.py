@@ -59,5 +59,7 @@ peers = [{"ch": p["ch"], "t": p["t"], "m": [x for x in p["m"] if x in names]} fo
 # 묶음 고객군과 그 안 회사 (config/entity_members.json): 번짐 계산이 묶음 칸 거래를 그 회사 거래로도 본다
 _gm = json.loads((ROOT / "config/entity_members.json").read_text(encoding="utf-8")).get("groups") if (ROOT / "config/entity_members.json").exists() else {}
 groups = {g: [m for m in ms if m in names] for g, ms in (_gm or {}).items() if g in names}
+import edge_review  # noqa: E402  (관계선 검수에서 기각된 선은 rej=1 — 다시 뽑아도 남게)
+edge_review.flag_graph({"edges": edges}, edge_review.load())
 (ROOT / "data/graph.json").write_text(json.dumps({"names": names, "edges": edges, "inv": INV, "peers": peers, "en": en, "groups": groups}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 print("graph", len(names), "회사", len(edges), "관계", len(peers), "경쟁 묶음")

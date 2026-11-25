@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
-      BR: main
+      BR: ${{ github.ref_name }}     # 예약 실행은 main, 수동 실행은 고른 브랜치에 저장 (읽기 규칙을 바꾼 브랜치에서 먼저 돌려 볼 수 있게)
     steps:
       - uses: actions/checkout@v4
         with:

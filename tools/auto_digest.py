@@ -11,8 +11,10 @@
        python digest.py check --publish
        python digest.py check --draft work/digest_draft.json --store month --publish
      검사에서 떨어진 사실은 실리지 않는다 (지어서 통과시키는 길은 없다).
-  4) data/digest_health.json 에 회차마다 실린 수를 남긴다. 최근 24시간 합이 DAILY_MIN 보다 적으면
-     `--health` 가 1 을 돌려줘서 워크플로가 실패로 끝난다 → GitHub 가 저장소 주인에게 메일을 보낸다.
+  4) data/digest_health.json 에 회차마다 실린 수·버린 수·실패한 묶음 수를 남긴다.
+     하루 몇 건을 채워야 한다는 기준은 두지 않는다 (2026-11-25 제거: 소식이 적은 날 건수를 채우려 덜 중요한 사실을
+     끌어올리게 만드는 지표라서). 대신 `--health` 는 요약이 '고장'났을 때만 1 을 돌려준다:
+     최근 3회차 연속으로 묶음이 실패하고 하나도 못 실었을 때 → 워크플로 실패 → GitHub 가 저장소 주인에게 메일.
 
 환경 변수
   ANTHROPIC_API_KEY  (필수, GitHub Secrets)
@@ -22,7 +24,7 @@
 
   python tools/auto_digest.py            # 한 회차 실행
   python tools/auto_digest.py --dry-run  # API 를 부르지 않고 나눌 묶음만 출력
-  python tools/auto_digest.py --health   # 최근 24시간 실린 수 검사 (모자라면 종료 코드 1)
+  python tools/auto_digest.py --health   # 고장 검사 (최근 3회차 연속 묶음 실패 + 실린 것 0 이면 종료 코드 1)
 """
 import argparse
 import datetime as dt
@@ -46,7 +48,7 @@ HEALTH = os.path.join(ROOT, "data", "digest_health.json")
 API_URL = "https://api.anthropic.com/v1/messages"
 DEFAULT_MODEL = "claude-sonnet-5-5"
 DEFAULT_TOOLS = [{"type": "web_search_20250305", "name": "web_search", "max_uses": 12}]
-DAILY_MIN = 30          # 설계서 F2 판정 조건: 하루 30건 이상
+BROKEN_RUNS = 3         # 이 회차 수만큼 연속으로 '묶음 실패 + 실린 것 0' 이면 고장으로 본다
 KEEP_RUNS_DAYS = 30
 MAX_ARTICLES = 5        # 묶음마다 모델에게 보여 줄 기사 수
 MAX_TURNS = 6           # 서버 도구가 pause_turn 으로 멈추면 이어서 부르는 횟수
@@ -200,24 +202,23 @@ def count_published(before, after):
     return len(ids(after) - ids(before))
 
 
-def record_run(health, n, dropped, at=None):
+def record_run(health, n, dropped, at=None, failed=0):
     at = at or now_utc()
     runs = [r for r in (health or {}).get("runs", []) if r.get("at", "") >= (at - dt.timedelta(days=KEEP_RUNS_DAYS)).isoformat()]
-    runs.append({"at": at.isoformat(timespec="seconds"), "published": n, "dropped": dropped})
-    return {"daily_min": DAILY_MIN, "runs": runs}
+    runs.append({"at": at.isoformat(timespec="seconds"), "published": n, "dropped": dropped, "failed": failed})
+    return {"runs": runs}
+
+
+def broken(health):
+    """최근 BROKEN_RUNS 회차가 모두 '묶음 실패 1개 이상 + 실린 것 0' 이면 고장 (소식이 적어 0건인 것과 구별)"""
+    runs = (health or {}).get("runs", [])[-BROKEN_RUNS:]
+    return len(runs) == BROKEN_RUNS and all(r.get("failed", 0) > 0 and r.get("published", 0) == 0 for r in runs)
 
 
 def last24(health, at=None):
     at = at or now_utc()
     cut = (at - dt.timedelta(hours=24)).isoformat()
     return sum(r.get("published", 0) for r in (health or {}).get("runs", []) if r.get("at", "") >= cut)
-
-
-def covers_day(health, at=None):
-    """첫 회차부터 24시간이 지나야 하루 최소량을 판정한다 (켠 첫날 거짓 경보 방지)."""
-    at = at or now_utc()
-    runs = (health or {}).get("runs", [])
-    return bool(runs) and runs[0].get("at", "") <= (at - dt.timedelta(hours=24)).isoformat()
 
 
 def sh(*args):
@@ -235,12 +236,11 @@ def main(argv=None):
 
     if a.health:
         h = load(HEALTH, {}) or {}
-        n = last24(h)
-        print(f"최근 24시간 실린 사실 {n}건 (기준 {DAILY_MIN}건)")
-        if not covers_day(h):
-            print("기록이 아직 24시간이 안 돼 판정하지 않음")
-            return 0
-        return 0 if n >= DAILY_MIN else 1
+        print(f"최근 24시간 실린 사실 {last24(h)}건 (참고용, 기준 없음)")
+        if broken(h):
+            print(f"최근 {BROKEN_RUNS}회차 연속으로 묶음이 실패하고 하나도 싣지 못함 — 요약이 고장났을 수 있음")
+            return 1
+        return 0
 
     key = os.environ.get("ANTHROPIC_API_KEY", "")
     if not key and not a.dry_run:
@@ -285,7 +285,7 @@ def main(argv=None):
         sh("digest.py", "check", "--publish")
         sh("digest.py", "check", "--draft", DRAFT, "--store", "month", "--publish")
     n = count_published(before, load(MONTH, {}))
-    save(HEALTH, record_run(load(HEALTH, {}), n, total - n))
+    save(HEALTH, record_run(load(HEALTH, {}), n, total - n, failed=failed))
     print(f"초안 {total}개 → 실림 {n}개 (묶음 실패 {failed}) · 최근 24시간 {last24(load(HEALTH, {}))}건")
     return 0
 

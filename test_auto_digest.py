@@ -85,13 +85,16 @@ class Health(unittest.TestCase):
         h = ad.record_run(h, 20, 1, at=t)
         self.assertEqual(len(h["runs"]), 3)            # 30일 넘은 기록은 버린다
         self.assertEqual(ad.last24(h, at=t), 32)
-        self.assertEqual(h["daily_min"], ad.DAILY_MIN)
+        self.assertNotIn("daily_min", h)                # 하루 최소 건수 기준은 없앴다 (2026-11-25)
 
-    def test_covers_day(self):
-        t = dt.datetime(2026, 11, 24, 12, tzinfo=dt.timezone.utc)
-        self.assertFalse(ad.covers_day({"runs": []}, at=t))
-        self.assertFalse(ad.covers_day({"runs": [{"at": (t - dt.timedelta(hours=3)).isoformat()}]}, at=t))
-        self.assertTrue(ad.covers_day({"runs": [{"at": (t - dt.timedelta(hours=25)).isoformat()}]}, at=t))
+    def test_broken_only_on_failures(self):
+        quiet = {"runs": [{"published": 0, "failed": 0}] * 5}          # 소식이 없어 0건 — 고장 아님
+        self.assertFalse(ad.broken(quiet))
+        bad = {"runs": [{"published": 3, "failed": 0}] + [{"published": 0, "failed": 2}] * 3}
+        self.assertTrue(ad.broken(bad))
+        mixed = {"runs": [{"published": 0, "failed": 2}, {"published": 1, "failed": 1}, {"published": 0, "failed": 2}]}
+        self.assertFalse(ad.broken(mixed))
+        self.assertFalse(ad.broken({"runs": [{"published": 0, "failed": 1}] * 2}))   # 3회차가 안 됨
 
 
 if __name__ == "__main__":

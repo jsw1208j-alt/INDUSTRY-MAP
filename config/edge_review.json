@@ -1,10 +1,5 @@
 {
  "about": "관계선 검수 기록 (설계서 F1). 형식과 등급 규칙은 tools/edge_review.py 맨 위 설명. review.html 의 '내보내기' 내용을 통째로 붙여 넣으면 된다.",
- "ok": [],
- "rej": []
-}
-{
- "about": "관계선 검수 기록 (설계서 F1). 형식과 등급 규칙은 tools/edge_review.py 맨 위 설명. review.html 의 '내보내기' 내용을 통째로 붙여 넣으면 된다.",
  "ok": [
   {
    "sup": "adtech",
@@ -173,6 +168,145 @@
    "src": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240812800236",
    "quote": "사우디 아람코 HUGRS(Hawiyah Unayzah Gas Reservoir Storage) 프로젝트 · 상대방 Aramco Asia Japan K.K. (Saudi Aramco 자회사)",
    "by": "web",
+   "at": "2026-11-25"
+  },
+  {
+   "sup": "skh",
+   "cust": "nvda",
+   "kind": "IR",
+   "src": "https://nvidianews.nvidia.com/news/sk-group-and-nvidia-expand-strategic-partnership-across-ai-factories-and-next-generation-memory",
+   "quote": "deploy NVIDIA Vera Rubin accelerated computing powered by SK hynix HBM4, with the first AI factory planned to come online in 2027.",
+   "by": "claude-8팀",
+   "at": "2026-11-25"
+  },
+  {
+   "sup": "nvda",
+   "cust": "sec",
+   "kind": "IR",
+   "src": "https://investor.nvidia.com/news/press-release-details/2025/NVIDIA-South-Korea-Government-and-Industrial-Giants-Build-AI-Infrastructure-and-Ecosystem-to-Fuel-Korea-Innovation-Industries-and-Jobs/",
+   "quote": "Samsung Electronics is building an AI factory with over 50,000 GPUs",
+   "by": "claude-8팀",
+   "at": "2026-11-25"
+  },
+  {
+   "sup": "sec",
+   "cust": "nvda",
+   "kind": "IR",
+   "src": "https://news.samsung.com/kr/삼성전자-gtc서-hbm4e-최초-공개토털-솔루션으로-엔비",
+   "quote": "삼성전자, Vera Rubin 플랫폼용 메모리 토털 솔루션 유일하게 공급 · 한편 삼성전자는 Vera Rubin 플랫폼에 탑재될 HBM4 칩과 Foundry 4나노 베이스 다이 웨이퍼를 전면에 배치해",
+   "by": "claude-8팀",
+   "at": "2026-11-25"
+  },
+  {
+   "sup": "nvda",
+   "cust": "hmc",
+   "kind": "IR",
+   "src": "https://investor.nvidia.com/news/press-release-details/2025/NVIDIA-South-Korea-Government-and-Industrial-Giants-Build-AI-Infrastructure-and-Ecosystem-to-Fuel-Korea-Innovation-Industries-and-Jobs/",
+   "quote": "Hyundai Motor Group is collaborating with NVIDIA and the Korean government in building an NVIDIA AI factory with 50,000 NVIDIA Blackwell GPUs",
+   "by": "claude-8팀",
+   "at": "2026-11-25"
+  },
+  {
+   "sup": "mu",
+   "cust": "sec",
+   "kind": "IR",
+   "src": "https://investors.micron.com/news/press-release/2025/Fueled-by-Micron-Mobile-Solutions-Samsung-Galaxy-S25-Series-Raises-the-Bar-for-AI-Experiences-02-20-2025/default.aspx",
+   "quote": "Micron’s high-bandwidth LPDDR5X memory and advanced UFS 4.0 storage are embedded into select Galaxy S25 Ultra, Galaxy S25+ and Galaxy S25 devices",
+   "by": "claude-8팀",
+   "at": "2026-11-25"
+  },
+  {
+   "sup": "tsmc",
+   "cust": "skh",
+   "kind": "IR",
+   "src": "https://news.skhynix.com/en/sk-hynix-partners-with-tsmc-to-strengthen-hbm-technological-leadership/",
+   "quote": "SK hynix and TSMC sign MOU to collaborate on HBM4 development and next-generation packaging technology · plans to adopt TSMC’s advanced logic process for HBM4’s base die",
+   "by": "claude-8팀",
+   "at": "2026-11-25"
+  },
+  {
+   "sup": "skh",
+   "cust": "aapl",
+   "kind": "보도",
+   "src": "https://wccftech.com/apple-iphone-17-dram-and-nand-supply-chain-increased-to-four-companies/",
+   "src2": "https://www.macrumors.com/2024/12/22/apple-clings-to-samsung-as-ram-prices-soar",
+   "quote": "Samsung and SK hynix, two household names in the memory business, will supply both the DRAM and NAND chips to Apple",
+   "by": "claude-8팀",
+   "at": "2026-11-25"
+  },
+  {
+   "sup": "sec",
+   "cust": "aapl",
+   "kind": "보도",
+   "src": "https://www.macrumors.com/2024/12/22/apple-clings-to-samsung-as-ram-prices-soar",
+   "src2": "https://www.trendforce.com/news/2025/12/24/news-apple-reportedly-sources-60-70-of-iphone-17-lpddr5x-from-samsung-eyeing-iphone-18-volumes/",
+   "quote": "Samsung supplying roughly 60% to 70% of the low-power DRAM used in the iPhone 17",
+   "by": "claude-8팀",
+   "at": "2026-11-25"
+  },
+  {
+   "sup": "nvda",
+   "cust": "openai",
+   "kind": "IR",
+   "src": "https://nvidianews.nvidia.com/news/openai-and-nvidia-announce-strategic-partnership-to-deploy-10gw-of-nvidia-systems",
+   "quote": "to deploy at least 10 gigawatts of NVIDIA systems for OpenAI's next-generation AI infrastructure · NVIDIA intends to invest up to $100 billion in OpenAI as the new NVIDIA systems are deployed.",
+   "by": "claude-8팀",
+   "at": "2026-11-25"
+  },
+  {
+   "sup": "mu",
+   "cust": "nvda",
+   "kind": "IR",
+   "src": "https://www.nasdaq.com/press-release/micron-innovates-data-center-edge-nvidia-2025-03-18",
+   "quote": "The Micron HBM3E 12H 36GB is also designed into the NVIDIA HGX™ B300 NVL16 and GB300 NVL72 platforms",
+   "by": "claude-8팀",
+   "at": "2026-11-25"
+  },
+  {
+   "sup": "sec",
+   "cust": "amd",
+   "kind": "보도",
+   "src": "https://www.tweaktown.com/news/105767/amd-confirms-its-using-samsungs-latest-hbm3e-12-hi-memory-for-new-instinct-mi350-ai-gpus/index.html",
+   "src2": "https://wccftech.com/samsung-hbm3e-process-witnesses-a-massive-breakthrough-as-it-sees-adoption-from-amd/",
+   "quote": "AMD announced that the firm utilized Samsung's HBM3E 12-Hi stacks for its newest AI accelerator.",
+   "by": "claude-8팀",
+   "at": "2026-11-25"
+  },
+  {
+   "sup": "asml",
+   "cust": "skh",
+   "kind": "보도",
+   "src": "https://ca.news.yahoo.com/sk-hynix-signs-five-deal-091243779.html",
+   "src2": "https://www.koreatimes.co.kr/www/tech/2021/03/693_304731.html",
+   "quote": "agreed a five-year procurement contract worth 4.8 trillion won ($4.34 billion) with ASML Holding N.V.",
+   "by": "claude-8팀",
+   "at": "2026-11-25"
+  },
+  {
+   "sup": "lgensol",
+   "cust": "hmc",
+   "kind": "IR",
+   "src": "https://www.hyundai.com/worldwide/en/newsroom/detail/hyundai-motor-group-and-lg-energy-solution-to-establish-battery-cell-manufacturing-joint-venture-in-the-us-0000000254",
+   "quote": "Hyundai Mobis will assemble battery packs using cells from the plant",
+   "by": "claude-8팀",
+   "at": "2026-11-25"
+  },
+  {
+   "sup": "asml",
+   "cust": "sec",
+   "kind": "IR",
+   "src": "https://news.samsung.com/global/samsung-electronics-and-asml-expand-strategic-collaboration-for-next-generation-semiconductor-manufacturing",
+   "quote": "Samsung also plans to introduce ASML’s High NA extreme ultraviolet (EUV) lithography into future DRAM high-volume manufacturing",
+   "by": "claude-8팀",
+   "at": "2026-11-25"
+  },
+  {
+   "sup": "lam",
+   "cust": "skh",
+   "kind": "IR",
+   "src": "https://script.finanzen.at/nachrichten/aktien/lam-research-teams-up-with-sk-hynix-to-enhance-dram-production-cost-efficiency-with-breakthrough-dry-resist-euv-technology-1031527930",
+   "quote": "SK hynix intends to use Lam's dry resist underlayer and dry development processes for advanced DRAM patterning.",
+   "by": "claude-8팀",
    "at": "2026-11-25"
   }
  ],

@@ -776,7 +776,7 @@ a.sp, span.sp { display: inline-block; border-radius: 999px; padding: 6px 13px; 
 .mapbox iframe { display: block; width: 100%; height: calc(100dvh - var(--toph) - var(--tabh) - 160px); min-height: 420px; border: 0; border-radius: var(--r); background: var(--surface); }
 body.onmap main.wrap { padding-bottom: 12px; }
 @media (min-width: 900px) { .mapbox { padding-bottom: 24px; } .mapbox iframe { height: calc(100dvh - var(--toph) - 170px); } }
-.usheet { position: fixed; inset: 0; z-index: 60; background: var(--bg); overflow-y: auto; -webkit-overflow-scrolling: touch; padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px); }
+.usheet { word-break: keep-all; overflow-wrap: anywhere; position: fixed; inset: 0; z-index: 60; background: var(--bg); overflow-y: auto; -webkit-overflow-scrolling: touch; padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px); }
 body.sheet-on { overflow: hidden; }
 .ush { max-width: 560px; margin: 0 auto; padding: 12px 16px 24px; display: grid; gap: 14px; }
 .ush-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 40px; }
@@ -787,17 +787,17 @@ body.sheet-on { overflow: hidden; }
 .ucard { display: grid; grid-template-columns: minmax(0, 1fr) 132px; gap: 12px; padding: 14px; border-radius: 16px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
 .ucard.on { box-shadow: inset 0 0 0 2px var(--accent); background: var(--accent-soft); }
 .ucard-b { display: grid; gap: 6px; align-content: start; text-align: left; font: inherit; color: var(--ink); background: none; border: 0; padding: 0; cursor: pointer; }
-.ucard-b .ut { display: flex; align-items: center; gap: 8px; }
-.ucard-b .ut b { font-size: 16px; }
+.ucard-b .ut { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.ucard-b .ut b { font-size: 16px; white-space: nowrap; }
 .ucard-b .tx { font-size: 14px; line-height: 1.5; }
 .ucard-b .rs { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
-.utag { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--surface-2); color: var(--ink-2); }
+.utag { flex: none; white-space: nowrap; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--surface-2); color: var(--ink-2); }
 .ucard.on .utag { background: var(--accent); color: var(--on-accent); }
-.rad { margin-left: auto; width: 20px; height: 20px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--line-2); background: var(--surface); flex: none; }
+.rad { display: none; margin-left: auto; width: 20px; height: 20px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--line-2); background: var(--surface); flex: none; }
 .ucard.on .rad { box-shadow: inset 0 0 0 6px var(--accent); }
 .pv { position: relative; display: block; width: 132px; height: 236px; padding: 0; border-radius: 12px; overflow: hidden; background: var(--bg); box-shadow: inset 0 0 0 1px var(--line-2); cursor: zoom-in; font: inherit; }
 .pv-in { position: absolute; top: 0; left: 0; width: 390px; box-sizing: border-box; padding: 10px 12px; transform: scale(.3385); transform-origin: 0 0; pointer-events: none; display: grid; gap: 22px; text-align: left; color: var(--ink); font-size: 15px; }
-.pv-l { position: absolute; left: 6px; right: 6px; bottom: 6px; min-height: 32px; padding: 4px 0; border: 0; border-radius: 8px; background: var(--bar-bg); font: inherit; font-size: 11.5px; font-weight: 700; color: var(--accent); text-align: center; cursor: pointer; box-shadow: 0 0 0 1px var(--line); }
+.pv-l { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; position: absolute; left: 6px; right: 6px; bottom: 6px; min-height: 32px; padding: 4px 0; border: 0; border-radius: 8px; background: var(--bar-bg); font: inherit; font-size: 11.5px; font-weight: 700; color: var(--accent); text-align: center; cursor: pointer; box-shadow: 0 0 0 1px var(--line); }
 .pvbig { border-radius: 16px; box-shadow: inset 0 0 0 1px var(--line-2); background: var(--bg); max-height: 68vh; overflow-y: auto; }
 .pvbig-in { padding: 12px 14px; display: grid; gap: 24px; pointer-events: none; }
 .ush-cta { position: sticky; bottom: 0; display: grid; gap: 6px; padding: 12px 0 4px; background: var(--bg); }
@@ -5550,7 +5550,7 @@ body.sheet-on { overflow: hidden; }
         return '<div class="ucard' + (on ? " on" : "") + '"><button type="button" class="ucard-b" data-us="pick" data-k="' + u.k + '" aria-pressed="' + (on ? "true" : "false") + '">' +
           '<span class="ut"><span class="utag">' + esc(u.t) + "</span><b>" + esc(u.n) + '</b><span class="rad" aria-hidden="true"></span></span>' +
           '<span class="tx">' + esc(u.say) + '</span><span class="rs">' + esc(u.see) + "</span></button>" +
-          '<div class="pv" data-us="big" data-k="' + u.k + '"><div class="pv-in t-' + u.k + '" aria-hidden="true">' + previewHome(u.k) + '</div><button type="button" class="pv-l" data-us="big" data-k="' + u.k + '">' + esc(u.t) + ' 예시 크게 보기</button></div></div>';
+          '<div class="pv" data-us="big" data-k="' + u.k + '"><div class="pv-in t-' + u.k + '" aria-hidden="true">' + previewHome(u.k) + '</div><button type="button" class="pv-l" data-us="big" data-k="' + u.k + '" aria-label="' + esc(u.t) + ' 예시 크게 보기"><span aria-hidden="true">크게 보기</span></button></div></div>';
       }).join("");
       h += '<div class="ush-cta"><button type="button" class="cta wide" data-us="' + (v.first ? "next" : "pick-go") + '" data-k="' + v.pick + '">' + (v.first ? "다음 · 관심 산업 고르기" : esc(UT_BY[v.pick].t) + "으로 바꾸기") + "</button>" + (v.first ? '<p class="rn" style="text-align:center">고르기 어려우면 \'실전\'으로 시작하세요</p>' : "") + "</div>";
     } else if (v.step === 1) {

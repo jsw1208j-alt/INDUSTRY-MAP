@@ -23,7 +23,7 @@ async def serve(route):
 async def main(plan):
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path="/usr/bin/google-chrome")
-        ctx = await b.new_context(viewport={"width": 390, "height": 844})
+        ctx = await b.new_context(viewport={"width": int(__import__("os").environ.get("VW", "390")), "height": 844})
         await ctx.route("**/*", serve)
         pg = await ctx.new_page()
         errs = []

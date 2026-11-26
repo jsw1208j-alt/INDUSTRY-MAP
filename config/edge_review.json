@@ -369,3 +369,408 @@
  ],
  "rej": []
 }
+
+{
+ "about": "관계선 검수 기록 (설계서 F1). 형식과 등급 규칙은 tools/edge_review.py 맨 위 설명. review.html 의 '내보내기' 내용을 통째로 붙여 넣으면 된다.",
+ "ok": [
+  {
+   "sup": "skh",
+   "cust": "nvda",
+   "kind": "IR",
+   "src": "https://nvidianews.nvidia.com/news/sk-group-and-nvidia-expand-strategic-partnership-across-ai-factories-and-next-generation-memory",
+   "quote": "deploy NVIDIA Vera Rubin accelerated computing powered by SK hynix HBM4, with the first AI factory planned to come online in 2027.",
+   "by": "claude-8팀",
+   "at": "2026-11-25"
+  },
+  {
+   "sup": "nvda",
+   "cust": "sec",
+   "kind": "IR",
+   "src": "https://investor.nvidia.com/news/press-release-details/2025/NVIDIA-South-Korea-Government-and-Industrial-Giants-Build-AI-Infrastructure-and-Ecosystem-to-Fuel-Korea-Innovation-Industries-and-Jobs/",
+   "quote": "Samsung Electronics is building an AI factory with over 50,000 GPUs",
+   "by": "claude-8팀",
+   "at": "2026-11-25"
+  },
+  {
+   "sup": "sec",
+   "cust": "nvda",
+   "kind": "IR",
+   "src": "https://news.samsung.com/kr/삼성전자-gtc서-hbm4e-최초-공개토털-솔루션으로-엔비",
+   "quote": "삼성전자, Vera Rubin 플랫폼용 메모리 토털 솔루션 유일하게 공급 · 한편 삼성전자는 Vera Rubin 플랫폼에 탑재될 HBM4 칩과 Foundry 4나노 베이스 다이 웨이퍼를 전면에 배치해",
+   "by": "claude-8팀",
+   "at": "2026-11-25"
+  },
+  {
+   "sup": "nvda",
+   "cust": "hmc",
+   "kind": "IR",
+   "src": "https://investor.nvidia.com/news/press-release-details/2025/NVIDIA-South-Korea-Government-and-Industrial-Giants-Build-AI-Infrastructure-and-Ecosystem-to-Fuel-Korea-Innovation-Industries-and-Jobs/",
+   "quote": "Hyundai Motor Group is collaborating with NVIDIA and the Korean government in building an NVIDIA AI factory with 50,000 NVIDIA Blackwell GPUs",
+   "by": "claude-8팀",
+   "at": "2026-11-25"
+  },
+  {
+   "sup": "mu",
+   "cust": "sec",
+   "kind": "IR",
+   "src": "https://investors.micron.com/news/press-release/2025/Fueled-by-Micron-Mobile-Solutions-Samsung-Galaxy-S25-Series-Raises-the-Bar-for-AI-Experiences-02-20-2025/default.aspx",
+   "quote": "Micron’s high-bandwidth LPDDR5X memory and advanced UFS 4.0 storage are embedded into select Galaxy S25 Ultra, Galaxy S25+ and Galaxy S25 devices",
+   "by": "claude-8팀",
+   "at": "2026-11-25"
+  },
+  {
+   "sup": "tsmc",
+   "cust": "skh",
+   "kind": "IR",
+   "src": "https://news.skhynix.com/en/sk-hynix-partners-with-tsmc-to-strengthen-hbm-technological-leadership/",
+   "quote": "SK hynix and TSMC sign MOU to collaborate on HBM4 development and next-generation packaging technology · plans to adopt TSMC’s advanced logic process for HBM4’s base die",
+   "by": "claude-8팀",
+   "at": "2026-11-25"
+  },
+  {
+   "sup": "skh",
+   "cust": "aapl",
+   "kind": "보도",
+   "src": "https://wccftech.com/apple-iphone-17-dram-and-nand-supply-chain-increased-to-four-companies/",
+   "src2": "https://www.macrumors.com/2024/12/22/apple-clings-to-samsung-as-ram-prices-soar",
+   "quote": "Samsung and SK hynix, two household names in the memory business, will supply both the DRAM and NAND chips to Apple",
+   "by": "claude-8팀",
+   "at": "2026-11-25"
+  },
+  {
+   "sup": "sec",
+   "cust": "aapl",
+   "kind": "보도",
+   "src": "https://www.macrumors.com/2024/12/22/apple-clings-to-samsung-as-ram-prices-soar",
+   "src2": "https://www.trendforce.com/news/2025/12/24/news-apple-reportedly-sources-60-70-of-iphone-17-lpddr5x-from-samsung-eyeing-iphone-18-volumes/",
+   "quote": "Samsung supplying roughly 60% to 70% of the low-power DRAM used in the iPhone 17",
+   "by": "claude-8팀",
+   "at": "2026-11-25"
+  },
+  {
+   "sup": "nvda",
+   "cust": "openai",
+   "kind": "IR",
+   "src": "https://nvidianews.nvidia.com/news/openai-and-nvidia-announce-strategic-partnership-to-deploy-10gw-of-nvidia-systems",
+   "quote": "to deploy at least 10 gigawatts of NVIDIA systems for OpenAI's next-generation AI infrastructure · NVIDIA intends to invest up to $100 billion in OpenAI as the new NVIDIA systems are deployed.",
+   "by": "claude-8팀",
+   "at": "2026-11-25"
+  },
+  {
+   "sup": "mu",
+   "cust": "nvda",
+   "kind": "IR",
+   "src": "https://www.nasdaq.com/press-release/micron-innovates-data-center-edge-nvidia-2025-03-18",
+   "quote": "The Micron HBM3E 12H 36GB is also designed into the NVIDIA HGX™ B300 NVL16 and GB300 NVL72 platforms",
+   "by": "claude-8팀",
+   "at": "2026-11-25"
+  },
+  {
+   "sup": "sec",
+   "cust": "amd",
+   "kind": "보도",
+   "src": "https://www.tweaktown.com/news/105767/amd-confirms-its-using-samsungs-latest-hbm3e-12-hi-memory-for-new-instinct-mi350-ai-gpus/index.html",
+   "src2": "https://wccftech.com/samsung-hbm3e-process-witnesses-a-massive-breakthrough-as-it-sees-adoption-from-amd/",
+   "quote": "AMD announced that the firm utilized Samsung's HBM3E 12-Hi stacks for its newest AI accelerator.",
+   "by": "claude-8팀",
+   "at": "2026-11-25"
+  },
+  {
+   "sup": "asml",
+   "cust": "skh",
+   "kind": "보도",
+   "src": "https://ca.news.yahoo.com/sk-hynix-signs-five-deal-091243779.html",
+   "src2": "https://www.koreatimes.co.kr/www/tech/2021/03/693_304731.html",
+   "quote": "agreed a five-year procurement contract worth 4.8 trillion won ($4.34 billion) with ASML Holding N.V.",
+   "by": "claude-8팀",
+   "at": "2026-11-25"
+  },
+  {
+   "sup": "lgensol",
+   "cust": "hmc",
+   "kind": "IR",
+   "src": "https://www.hyundai.com/worldwide/en/newsroom/detail/hyundai-motor-group-and-lg-energy-solution-to-establish-battery-cell-manufacturing-joint-venture-in-the-us-0000000254",
+   "quote": "Hyundai Mobis will assemble battery packs using cells from the plant",
+   "by": "claude-8팀",
+   "at": "2026-11-25"
+  },
+  {
+   "sup": "asml",
+   "cust": "sec",
+   "kind": "IR",
+   "src": "https://news.samsung.com/global/samsung-electronics-and-asml-expand-strategic-collaboration-for-next-generation-semiconductor-manufacturing",
+   "quote": "Samsung also plans to introduce ASML’s High NA extreme ultraviolet (EUV) lithography into future DRAM high-volume manufacturing",
+   "by": "claude-8팀",
+   "at": "2026-11-25"
+  },
+  {
+   "sup": "lam",
+   "cust": "skh",
+   "kind": "IR",
+   "src": "https://script.finanzen.at/nachrichten/aktien/lam-research-teams-up-with-sk-hynix-to-enhance-dram-production-cost-efficiency-with-breakthrough-dry-resist-euv-technology-1031527930",
+   "quote": "SK hynix intends to use Lam's dry resist underlayer and dry development processes for advanced DRAM patterning.",
+   "by": "claude-8팀",
+   "at": "2026-11-25"
+  },
+  {
+   "sup": "tsmc",
+   "cust": "nvda",
+   "kind": "보고서",
+   "src": "https://sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+   "quote": "We utilize foundries, such as Taiwan Semiconductor Manufacturing Company Limited, or TSMC,",
+   "by": "claude-8팀",
+   "at": "2026-11-26"
+  },
+  {
+   "sup": "nvda",
+   "cust": "naver",
+   "kind": "IR",
+   "src": "https://investor.nvidia.com/news/press-release-details/2025/NVIDIA-South-Korea-Government-and-Industrial-Giants-Build-AI-Infrastructure-and-Ecosystem-to-Fuel-Korea-Innovation-Industries-and-Jobs/default.aspx",
+   "quote": "NAVER Cloud is expanding its NVIDIA AI infrastructure with over 60,000 GPUs for enterprise and physical AI workloads.",
+   "by": "claude-8팀",
+   "at": "2026-11-26"
+  },
+  {
+   "sup": "sec",
+   "cust": "tsla",
+   "kind": "보도",
+   "src": "https://www.koreatimes.co.kr/business/tech-science/20250728/samsung-foundry-wins-165-bil-chip-order-from-tesla",
+   "src2": "https://techcrunch.com/2025/07/28/tesla-signs-16-5b-deal-with-samsung-to-make-ai-chips",
+   "quote": "Tesla CEO Elon Musk confirmed that Samsung will fabricate Tesla's AI6 chip for its full self-driving (FSD) system.",
+   "by": "claude-8팀",
+   "at": "2026-11-26"
+  },
+  {
+   "sup": "tcl",
+   "cust": "sec",
+   "kind": "보도",
+   "src": "https://www.slashgear.com/2290817/samsung-tv-display-made-by-tcl/",
+   "src2": "https://8kassociation.com/tcl-csot-supplying-8k-lcds-to-samsung/",
+   "quote": "Omdia expects CSOT to supply around 7.3 million LCD panels for Samsung TVs in 2026",
+   "by": "claude-8팀",
+   "at": "2026-11-26"
+  },
+  {
+   "sup": "asmpt",
+   "cust": "skh",
+   "kind": "보도",
+   "src": "https://dealsite.co.kr/articles/155085",
+   "src2": "https://www.trendforce.com/news/2025/12/12/news-sk-hynix-reportedly-places-hbm4-tc-bonder-order-with-asmpt-as-hanmi-hanwha-patent-clash-heats-up/",
+   "quote": "SK하이닉스는 HBM4용 TC본더와 관련해 지난해 11월 ASMPT에 약 7대 규모의 발주를 진행한 이후 추가 주문은 내지 않은 상태다.",
+   "by": "claude-8팀",
+   "at": "2026-11-26"
+  },
+  {
+   "sup": "form",
+   "cust": "skh",
+   "kind": "IR",
+   "src": "https://www.globenewswire.com/news-release/2024/11/18/2983144/0/en/FormFactor-Receives-SK-hynix-Best-Partner-Award.html",
+   "quote": "As a trusted supplier, FormFactor provides SK hynix with advanced wafer probe cards for high-bandwidth memory (HBM) testing",
+   "by": "claude-8팀",
+   "at": "2026-11-26"
+  },
+  {
+   "sup": "adtech",
+   "cust": "sec",
+   "kind": "공시",
+   "src": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241010900625",
+   "quote": "메모리 SSD 컨트롤러 설계 용역 · 상대방 삼성전자(주)",
+   "by": "web",
+   "at": "2026-11-25",
+   "ratio": 12.9,
+   "of": "sup_rev"
+  },
+  {
+   "sup": "auros",
+   "cust": "skh",
+   "kind": "공시",
+   "src": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250207900177",
+   "quote": "장비수주 · 상대방 SK하이닉스",
+   "by": "web",
+   "at": "2026-11-25",
+   "ratio": 13.17,
+   "of": "sup_rev"
+  },
+  {
+   "sup": "jusung",
+   "cust": "skh",
+   "kind": "공시",
+   "src": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240814902954",
+   "quote": "반도체 제조장비 · 상대방 SK하이닉스",
+   "by": "web",
+   "at": "2026-11-25",
+   "ratio": 6.82,
+   "of": "sup_rev"
+  },
+  {
+   "sup": "tes",
+   "cust": "sec",
+   "kind": "공시",
+   "src": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250530901168",
+   "quote": "반도체 제조장비 · 상대방 삼성전자 Samsung (China) Semiconductor Co.Ltd",
+   "by": "web",
+   "at": "2026-11-25"
+  },
+  {
+   "sup": "clobot",
+   "cust": "hmc",
+   "kind": "공시",
+   "src": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241223900320",
+   "quote": "현대자동차 울산/아산공장 SPOT 외 페이로드 공급 · 상대방 현대자동차(주)",
+   "by": "web",
+   "at": "2026-11-25"
+  },
+  {
+   "sup": "hanwhaaero",
+   "cust": "poland",
+   "kind": "공시",
+   "src": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251222800329",
+   "quote": "[수정계약] 폴란드 K9 자주포 등 1차 실행계약 · 상대방 폴란드 정부",
+   "by": "web",
+   "at": "2026-11-25",
+   "ratio": 49.96,
+   "of": "sup_rev"
+  },
+  {
+   "sup": "apsys",
+   "cust": "sdc",
+   "kind": "공시",
+   "src": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240621900544",
+   "quote": "디스플레이 제조장비 · 상대방 삼성디스플레이 주식회사",
+   "by": "web",
+   "at": "2026-11-25",
+   "ratio": 3.7,
+   "of": "sup_rev"
+  },
+  {
+   "sup": "hhme",
+   "cust": "hhi",
+   "kind": "보고서",
+   "src": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001343",
+   "quote": "표: 에이치디현대중공업 주식회사 | 계열 | 86,533 | 18.29% | -",
+   "by": "web",
+   "at": "2026-11-25",
+   "ratio": 18.29,
+   "of": "sup_rev"
+  },
+  {
+   "sup": "hims",
+   "cust": "sdc",
+   "kind": "공시",
+   "src": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240701900330",
+   "quote": "디스플레이 제조장비 · 상대방 삼성디스플레이",
+   "by": "web",
+   "at": "2026-11-25",
+   "ratio": 19.15,
+   "of": "sup_rev"
+  },
+  {
+   "sup": "glovis",
+   "cust": "hmc",
+   "kind": "공시",
+   "src": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250117800487",
+   "quote": "완성차 해상운송계약 · 상대방 현대자동차(주)",
+   "by": "web",
+   "at": "2026-11-25",
+   "ratio": 10,
+   "of": "sup_rev"
+  },
+  {
+   "sup": "cis",
+   "cust": "lgensol",
+   "kind": "공시",
+   "src": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251230901109",
+   "quote": "2차전지 전극공정 제조장비 · 상대방 LG에너지솔루션",
+   "by": "web",
+   "at": "2026-11-25"
+  },
+  {
+   "sup": "lotteem",
+   "cust": "sdi",
+   "kind": "공시",
+   "src": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251230801063",
+   "quote": "2차전지용 일렉포일 장기공급계약 · 상대방 삼성에스디아이 주식회사(삼성SDI)",
+   "by": "web",
+   "at": "2026-11-25"
+  },
+  {
+   "sup": "rotem",
+   "cust": "poland",
+   "kind": "공시",
+   "src": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250804800039",
+   "quote": "폴란드 K2전차사업 2차 이행계약 · 상대방 폴란드 군비청(Agencja Uzbrojenia)",
+   "by": "web",
+   "at": "2026-11-25"
+  },
+  {
+   "sup": "victek",
+   "cust": "lignex1",
+   "kind": "공시",
+   "src": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250918900145",
+   "quote": "SONATA 방향탐지장치 외(KDX-III Batch-II) · 상대방 LIG넥스원(주)",
+   "by": "web",
+   "at": "2026-11-25"
+  },
+  {
+   "sup": "poscofm",
+   "cust": "gm",
+   "kind": "공시",
+   "src": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251231800772",
+   "quote": "EV용 하이니켈계 NCM 양극소재 중장기 공급계약 체결 · 상대방 General Motors",
+   "by": "web",
+   "at": "2026-11-25"
+  },
+  {
+   "sup": "poscodx",
+   "cust": "poscofm",
+   "kind": "공시",
+   "src": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260728800266",
+   "quote": "(광양 양극재 5단계)EIC설비 · 상대방 (주)포스코퓨처엠",
+   "by": "web",
+   "at": "2026-11-25"
+  },
+  {
+   "sup": "samsungea",
+   "cust": "aramco",
+   "kind": "공시",
+   "src": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240812800236",
+   "quote": "사우디 아람코 HUGRS(Hawiyah Unayzah Gas Reservoir Storage) 프로젝트 · 상대방 Aramco Asia Japan K.K. (Saudi Aramco 자회사)",
+   "by": "web",
+   "at": "2026-11-25"
+  },
+  {
+   "sup": "posco",
+   "cust": "kgsteel",
+   "kind": "보고서",
+   "src": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113001097",
+   "quote": "2026년 3분기 주요 매출처는 현대중공업그룹(3%), 현대기아차그룹(3%), KG스틸(2%) 등 입니다.",
+   "by": "web",
+   "at": "2026-11-26",
+   "ratio": 2,
+   "of": "sup_rev"
+  },
+  {
+   "sup": "gsh",
+   "cust": "kepco",
+   "kind": "보고서",
+   "src": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001026",
+   "quote": "표: 한국전력 | 32,363 | 26.5 | 38,959 | 23.4",
+   "by": "web",
+   "at": "2026-11-26",
+   "ratio": 23.4,
+   "of": "sup_rev"
+  },
+  {
+   "sup": "skinno",
+   "cust": "taekwangind",
+   "kind": "보고서",
+   "src": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116000957",
+   "quote": "표: 태광산업(주) | 6.3%",
+   "by": "web",
+   "at": "2026-11-26",
+   "ratio": 6.3,
+   "of": "sup_rev"
+  }
+ ],
+ "rej": []
+}

@@ -256,6 +256,30 @@ s = exact_once('    if (t.hasAttribute("data-unfocus")) {',
                '    if (t.hasAttribute("data-fact")) { FXID = t.getAttribute("data-fact"); fxPending = true; state.focus = null; draw(); fxJump(); return; }\n'
                '    if (t.hasAttribute("data-unfocus")) {', s)
 
+# 한다리 2.0: 한다리 '지도' 탭 안(iframe)에서 열리면 뒤로 가기를 숨기고, 한다리 화면으로 가는 링크는 바깥 창에서 연다
+EMBED_JS = """<script>
+(function () {
+  var inFrame = false; try { inFrame = window.self !== window.top; } catch (e) { inFrame = true; }
+  if (!inFrame) return;
+  document.documentElement.classList.add("embed");
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest("a[href]") : null; if (!a) return;
+    var h = a.getAttribute("href") || "";
+    if (h.indexOf("v2.html") !== 0) return;
+    e.preventDefault();
+    var hs = h.slice(7);
+    try {
+      var top = window.top;
+      if (/\\/v2(\\.html)?$/.test(top.location.pathname) && hs.charAt(0) === "#") top.location.hash = hs.slice(1);
+      else top.location.href = h;
+    } catch (x) { window.open(h, "_top"); }
+  }, true);
+})();
+</script>
+<style>.embed .hback { display: none; }</style>
+</body>"""
+s = exact_once("</body>", EMBED_JS, s)
+
 left = [m.start() for m in re.finditer(r"index\.html|company\.html", s)]
 if left:
     sys.exit("남은 뉴스 링크: %d곳" % len(left))

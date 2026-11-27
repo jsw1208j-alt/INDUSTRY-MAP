@@ -279,7 +279,7 @@ def cal_dates(q, cal, today, n=4):
     out = []
     for e in (cal or {}).get("events") or []:
         if e.get("date", "") >= today and any(m in e.get("what", "") for m in q.get("cal") or []):
-            out.append({k: e[k] for k in ("date", "what", "st", "src", "time") if e.get(k)})
+            out.append({k: e[k] for k in ("date", "what", "st", "src", "time", "approx") if e.get(k)})
     for e in q.get("dates") or []:
         if e.get("date", "") >= today:
             out.append(dict(e))
@@ -321,7 +321,7 @@ def build(spec, readings, cycle, cal, old=None, today=None, prices=PRICES, now=N
             n = {k: sum(1 for c in conds if c["s"] == k) for k in STATES}
             qs.append(dict({k: s[k] for k in ("k", "name", "line", "hits", "checks") if k in s}, n=n, conds=conds))
         t = tops({s["k"]: s["conds"] for s in qs})
-        out_q.append(dict({k: q[k] for k in ("id", "name", "q", "easy", "why", "now", "chains", "words", "mkt", "pivot", "links") if k in q},
+        out_q.append(dict({k: q[k] for k in ("id", "name", "q", "easy", "why", "now", "chains", "words", "mkt", "pivot", "links", "cal") if k in q},
                           top=t, dates=cal_dates(q, cal, today), s=qs))
     keep = [x for x in oldlog if days(x["d"], today) <= 120]
     return {"updated": (now or dt.datetime.now(dt.timezone.utc)).strftime("%Y-%m-%dT%H:%M:%SZ"), "asof": today,

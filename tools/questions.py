@@ -96,6 +96,10 @@ def num(x, u=""):
     return s + u
 
 
+def ymd_short(d):
+    return "%d/%d" % (int(d[5:7]), int(d[8:10]))
+
+
 def rule_text(rule, u=""):
     if not rule:
         return ""
@@ -211,7 +215,7 @@ def eval_bench(cond, ctx):
     win = [(d, c) for d, c in zip(ds, cs) if d >= cut and c]
     hi_d, hi = max(win, key=lambda x: x[1])
     v = round((cs[-1] / hi - 1) * 100, 1)
-    out = {"v": v, "vt": "1년 고점(%s, %s)보다 %+.1f%%" % (num(round(hi, 2)), hi_d[5:].replace("-", "/"), v), "d": ds[-1],
+    out = {"v": v, "vt": "1년 고점(%s, %s)보다 %+.1f%%" % (num(round(hi)), ymd_short(hi_d), v), "d": ds[-1],
            "src": "주가 · " + (p.get("n") or src["id"]), "url": ""}
     s = judge(cond, v)
     if days(ds[-1], ctx["today"]) > cond.get("ttl", 7):

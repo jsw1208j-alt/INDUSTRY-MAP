@@ -338,6 +338,30 @@
  "filings": {
   "items": [
    {
+    "date": "2026.11.26",
+    "title": "주요사항보고서(자본으로인정되는채무증권발행결정)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261126000735",
+    "key": false
+   },
+   {
+    "date": "2026.11.26",
+    "title": "주요사항보고서(신주인수권부사채권발행결정)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261126000721",
+    "key": true
+   },
+   {
+    "date": "2026.11.26",
+    "title": "주요사항보고서(전환사채권발행결정)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261126000689",
+    "key": true
+   },
+   {
+    "date": "2026.11.26",
+    "title": "주요사항보고서(자본으로인정되는채무증권발행결정)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261126000700",
+    "key": false
+   },
+   {
     "date": "2026.11.13",
     "title": "분기보고서 (2026.09)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113000938",
@@ -372,18 +396,6 @@
     "title": "전환청구권행사",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261008900522",
     "key": false
-   },
-   {
-    "date": "2026.09.04",
-    "title": "전환청구권행사",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260904900533",
-    "key": false
-   },
-   {
-    "date": "2026.08.25",
-    "title": "신규시설투자등",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260825900407",
-    "key": false
    }
   ],
   "note": "최근 90일 공시(임원 지분 신고처럼 매일 반복되는 공시는 뺌). '주요'는 실적·계약·배당·자사주·증자 같은 공시. 눌러서 원문을 본다."
@@ -412,13 +424,13 @@
  "calendar_src": [
   "dart"
  ],
- "as_of": "2026-11-26",
+ "as_of": "2026-11-27",
  "generated": {
   "auto": true,
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-26T12:45:08+09:00"
+  "built_at": "2026-11-27T13:13:42+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -427,6 +439,113 @@
   "fs_word": "연결",
   "period_name": "2026년 3분기보고서",
   "quarters": [
+   {
+    "p": "3Q25",
+    "rev": 3728.4,
+    "op": 123.9,
+    "ni": 67.0,
+    "margin": 3.3
+   },
+   {
+    "p": "4Q25",
+    "rev": 3933.6,
+    "op": 102.6,
+    "ni": -1167.6,
+    "margin": 2.6
+   },
+   {
+    "p": "1Q26",
+    "rev": 4223.7,
+    "op": 137.1,
+    "ni": 144.5,
+    "margin": 3.2
+   },
+   {
+    "p": "2Q26",
+    "rev": 5145.6,
+    "op": 628.9,
+    "ni": 449.5,
+    "margin": 12.2
+   },
+   {
+    "p": "3Q26",
+    "rev": 5359.3,
+    "op": 1017.9,
+    "ni": 254.8,
+    "margin": 19.0
+   }
+  ],
+  "qhist": [
+   {
+    "p": "1Q23",
+    "rev": 2039.4,
+    "op": -321.7,
+    "ni": -222.3,
+    "margin": -15.8
+   },
+   {
+    "p": "2Q23",
+    "rev": 2537.3,
+    "op": -216.0,
+    "ni": -178.6,
+    "margin": -8.5
+   },
+   {
+    "p": "3Q23",
+    "rev": 2871.9,
+    "op": -55.6,
+    "ni": -60.7,
+    "margin": -1.9
+   },
+   {
+    "p": "4Q23",
+    "rev": 2970.4,
+    "op": -288.0,
+    "ni": -689.8,
+    "margin": -9.7
+   },
+   {
+    "p": "1Q24",
+    "rev": 2938.7,
+    "op": -149.3,
+    "ni": -152.3,
+    "margin": -5.1
+   },
+   {
+    "p": "2Q24",
+    "rev": 3116.6,
+    "op": 36.1,
+    "ni": -159.2,
+    "margin": 1.2
+   },
+   {
+    "p": "3Q24",
+    "rev": 3247.8,
+    "op": 5.1,
+    "ni": 213.7,
+    "margin": 0.2
+   },
+   {
+    "p": "4Q24",
+    "rev": 3011.1,
+    "op": -361.6,
+    "ni": -212.6,
+    "margin": -12.0
+   },
+   {
+    "p": "1Q25",
+    "rev": 3036.0,
+    "op": -163.2,
+    "ni": -358.0,
+    "margin": -5.4
+   },
+   {
+    "p": "2Q25",
+    "rev": 3407.7,
+    "op": 55.4,
+    "ni": -187.2,
+    "margin": 1.6
+   },
    {
     "p": "3Q25",
     "rev": 3728.4,
@@ -520,6 +639,30 @@
   },
   "filings": [
    {
+    "date": "2026.11.26",
+    "title": "주요사항보고서(자본으로인정되는채무증권발행결정)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261126000735",
+    "key": false
+   },
+   {
+    "date": "2026.11.26",
+    "title": "주요사항보고서(신주인수권부사채권발행결정)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261126000721",
+    "key": true
+   },
+   {
+    "date": "2026.11.26",
+    "title": "주요사항보고서(전환사채권발행결정)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261126000689",
+    "key": true
+   },
+   {
+    "date": "2026.11.26",
+    "title": "주요사항보고서(자본으로인정되는채무증권발행결정)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261126000700",
+    "key": false
+   },
+   {
     "date": "2026.11.13",
     "title": "분기보고서 (2026.09)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113000938",
@@ -559,12 +702,6 @@
     "date": "2026.09.04",
     "title": "전환청구권행사",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260904900533",
-    "key": false
-   },
-   {
-    "date": "2026.08.25",
-    "title": "신규시설투자등",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260825900407",
     "key": false
    }
   ],

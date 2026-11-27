@@ -117,6 +117,22 @@ button.iconbtn { font-family: inherit; cursor: pointer; border: 0; }
 .c-market { background: #6b7a75; } .c-filing { background: #3b82c4; } .c-deal { background: #1f9aa8; } .c-issue { background: #e07b39; }
 .cal-ev .rt { align-items: center; }
 .cal-ev.mine { box-shadow: inset 3px 0 0 var(--up); }
+.nwd h3 { display: flex; align-items: baseline; gap: 8px; font-size: 15px; font-weight: 700; margin: 16px 2px 7px; }
+.nwd h3 .due { margin-left: auto; font-weight: 500; }
+.nw .rt { align-items: center; }
+.nw .rt .tx { flex: 1 1 11em; min-width: 0; font-size: 15px; line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere; }
+.nw .rt .tx a { color: var(--ink); }
+.nw .rs a, .nwf .rs a { color: var(--accent); text-decoration: none; white-space: nowrap; }
+.nwsub { word-break: keep-all; }
+.nw.mine, .nwf[open] .nwc.mine { box-shadow: inset 3px 0 0 var(--up); }
+.nwf { border-top: 1px solid var(--line); }
+.nwf:first-child { border-top: 0; }
+.nwf summary { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; padding: 13px 16px; cursor: pointer; list-style: none; font-size: 15px; }
+.nwf summary::-webkit-details-marker { display: none; }
+.nwf summary .tx { flex: 1 1 auto; }
+.nwf .ar { margin-left: auto; color: var(--muted); transition: transform .15s; }
+.nwf[open] .ar { transform: rotate(180deg); }
+.nwf .nwc { padding: 9px 16px 9px 31px; }
 .cal-f button { display: inline-flex; align-items: center; gap: 5px; font: inherit; font-size: 13.5px; font-weight: 600; border: 0; background: var(--surface); color: var(--ink); padding: 7px 13px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
 .cal-f button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
 .cal-tg { display: flex; gap: 8px; align-items: center; font-size: 13.5px; color: var(--ink-2); margin: 4px 2px 10px; }
@@ -2664,7 +2680,7 @@ body.sheet-on { overflow: hidden; }
     return last && last < t ? last : t;
   }
   function inWatch(ids) { var W = watch(); return ids.some(function (c) { return W.indexOf(c) >= 0; }); }
-  function mdLabel(d, approx) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || ""); if (!m) return ""; return approx === "month" ? (+m[2]) + "월 중" : (+m[2]) + "." + (+m[3]); }
+  function mdLabel(d, approx) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || ""); if (!m) return ""; return approx === "month" ? (+m[2]) + "월 중" : (+m[2]) + "." + (+m[3]) + (approx === "week" ? " 무렵" : ""); }
   function nLv1(f) { var n = 0; sp(f).forEach(function (r) { if (r.lv === 1 && r.dir && !isEntId(r.id)) n++; }); return n; }
 
   // ── 8. 오늘의 호재·악재 순위
@@ -4396,10 +4412,93 @@ body.sheet-on { overflow: hidden; }
     if (!l.length) return "";
     return '<section class="sec">' + secHead("해외 소식 → 한국 종목", "#us", "전체 " + all.length) + '<div class="box">' + l.slice(0, 2).map(function (it) { return usRow(it, 4); }).join("") + "</div></section>";
   }
-  function calBlock(n, days, title) {
-    var t = today(0), until = addDays(t, days), all = calItems(), l = all.filter(function (x) { return x.date <= until && !x.approx; });
-    if (!l.length) return "";
-    return '<section class="sec">' + secHead(title || "다가오는 일정", "#cal", "전체 " + all.length) + '<div class="box">' + l.slice(0, n).map(function (ev) { return evBox(ev, false); }).join("") + "</div></section>";
+  // 사건 탭 '앞으로': 2주 안의 일을 날마다 묶는다. 화면 일정(calItems: 시나리오·이슈·실적)과 캘린더(data/calendar.json: 금리·지표·실적·행사·만기·IR·계약)를 합치고,
+  //   같은 일이 두 곳에 있으면(±2일, 같은 핵심 낱말) 하나로 합친다. 날짜·시각·출처는 캘린더 쪽(한국 시간, 출처 확인)을 따른다.
+  var NW_TOK = ["FOMC", "CPI", "고용보고서", "동시만기", "금통위", "OPEC"];
+  var NW_REG = { US: "미국", KR: "한국", CN: "중국", EU: "유럽", JP: "일본", INT: "국제" };
+  var NW_ORD = { rate: 0, macro: 1, earn: 2, event: 3, market: 4, issue: 5, filing: 6, deal: 7 };
+  function nwQ(what) {                                       // 일정 → 시장 질문: 질문마다 정해 둔 일정 이름 조각(config/questions.json 의 cal)이 들어 있으면
+    return qList().filter(function (q) { return (q.cal || []).some(function (m) { return m && String(what || "").indexOf(m) >= 0; }); }).map(function (q) { return q.id; });
+  }
+  function nwItems(days) {
+    var t = today(0), until = addDays(t, days);
+    var l = calAll().filter(function (e) { return (e.end || e.date) >= t && e.date <= until && e.approx !== "month"; });
+    var own = l.filter(function (e) { return e.own; }), fix = l.filter(function (e) { return !e.own; }), gone = {};
+    own.forEach(function (o) {
+      fix.forEach(function (f, i) {
+        if (gone[i] || Math.abs(Date.parse(f.date) - Date.parse(o.date)) > 2 * 864e5) return;
+        if (f.what !== o.what && !NW_TOK.some(function (k) { return o.what.indexOf(k) >= 0 && f.what.indexOf(k) >= 0; })) return;
+        gone[i] = 1;
+        o.date = f.date; o.cat = f.cat; o.st = f.st; o.src = f.src || o.src; o.time = f.time || o.time; o.region = f.region || o.region; o.approx = f.approx;
+        o.note = [o.note, f.note].filter(Boolean).join(" · ");
+        o.qs = (o.qs || []).concat(nwQ(f.what));
+        if (!(o.cos || []).length) o.cos = f.cos || [];
+      });
+    });
+    l = own.concat(fix.filter(function (f, i) { return !gone[i]; }));
+    l.forEach(function (e) { e.qs = (e.qs || []).concat(nwQ(e.what)).filter(function (v, i, a) { return a.indexOf(v) === i; }); });
+    return l;
+  }
+  function nwMine(e, W) { return W.length > 0 && (e.cos || []).some(function (c) { return W.indexOf(c) >= 0; }); }
+  function nwQLinks(e) {
+    var l = (e.qs || []).map(function (id) { var q = qById(id); return q ? '<a href="#q=' + esc(id) + '">' + esc(q.name) + "</a>" : ""; }).filter(Boolean);
+    return l.length ? "질문 " + l.join(", ") : "";
+  }
+  function nwRow(e, W) {
+    var cos = (e.cos || []).filter(function (c) { return coInfo(c); }), mine = nwMine(e, W);
+    var stc = e.st === "확정" ? "acc" : e.st === "예정" ? "kind" : "mixed";
+    var tag2 = mine ? '<span class="tn new">내 종목</span>' : e.sc && e.sc.length ? '<span class="tn kind">시나리오 ' + e.sc.length + "</span>" : "";
+    var md = +e.date.slice(5, 7) * 100 + +e.date.slice(8, 10), tm = String(e.time || "");
+    if (md >= 1108 || md < 308) tm = tm.replace(/\s*\(서머타임[^)]*\)/, "");   // 미국 겨울 시간(11월 첫 일요일~3월 둘째 일요일)엔 서머타임 시각이 필요 없다
+    var meta = esc([CAL_CAT[e.cat] || "", NW_REG[e.region] || "", e.approx === "week" ? "날짜 미정 · 이 무렵" : "", e.end && e.end !== e.date ? "~" + mdLabel(e.end) : "", tm, e.note || ""].filter(Boolean).join(" · "));
+    var ql = nwQLinks(e), src = e.src ? '<a href="' + esc(safeUrl(e.src) || "#") + '" target="_blank" rel="noopener">출처 ↗</a>' : "";
+    return '<div class="rw nw' + (mine ? " mine" : "") + '"><div class="rt"><span class="cal-dot c-' + esc(e.cat) + '"></span><span class="tx">' + (e.own ? '<a href="#cal=' + esc(e.key) + '">' + esc(e.what) + "</a>" : esc(e.what)) + "</span>" +
+      '<span class="tn ' + stc + '" title="확정: 기관·회사가 정함 · 예정: 잠정 일정 · 예상: 관행·계산">' + esc(e.st || "예정") + "</span>" + tag2 + "</div>" +
+      (meta || ql || src ? '<p class="rs">' + [meta, ql, src].filter(Boolean).join(" · ") + "</p>" : "") +
+      (cos.length ? '<div class="chips sm">' + cos.slice(0, 6).map(function (c) { return chip(c); }).join("") + (cos.length > 6 ? '<span class="more-n">외 ' + (cos.length - 6) + "곳</span>" : "") + "</div>" : "") + "</div>";
+  }
+  function nwIR(list, W) {                                   // 기업설명회는 하루에 한 줄: 회사 칩만
+    var cos = [];
+    list.forEach(function (e) { (e.cos || []).forEach(function (c) { if (cos.indexOf(c) < 0 && coInfo(c)) cos.push(c); }); });
+    var mine = cos.some(function (c) { return W.indexOf(c) >= 0; });
+    return '<div class="rw nw' + (mine ? " mine" : "") + '"><div class="rt"><span class="cal-dot c-earn"></span><span class="tx">기업설명회(IR) ' + list.length + '곳</span><span class="tn acc">확정</span>' + (mine ? '<span class="tn new">내 종목</span>' : "") + "</div>" +
+      '<p class="rs">실적·IR · 한국 · DART 기업설명회 개최 공시</p><div class="chips sm">' + cos.map(function (c) { return chip(c); }).join("") + "</div></div>";
+  }
+  function nwDeals(list, W) {                                // 공급계약 기간 끝은 접어 둔다. 매출 10% 넘는 계약과 내 종목은 머리에 센다
+    var big = list.filter(function (e) { return e.w >= 10; }).length, mine = list.some(function (e) { return nwMine(e, W); });
+    var rows = list.slice().sort(function (a, b) { return (nwMine(b, W) ? 1 : 0) - (nwMine(a, W) ? 1 : 0) || (b.w || 0) - (a.w || 0); }).map(function (e) {
+      var c = (e.cos || [])[0];
+      return '<div class="rw nwc"><div class="rt">' + (c && coInfo(c) ? chip(c) : "") + (nwMine(e, W) ? '<span class="tn new">내 종목</span>' : "") + '</div><p class="rs">' + esc(String(e.what || "").replace(/^공급계약 기간 끝 · /, "")) + (e.note ? " · " + esc(e.note) : "") +
+        (e.src ? ' · <a href="' + esc(safeUrl(e.src) || "#") + '" target="_blank" rel="noopener">공시 ↗</a>' : "") + "</p></div>";
+    }).join("");
+    return '<details class="nwf"' + (mine ? " open" : "") + '><summary><span class="cal-dot c-deal"></span><span class="tx">공급계약 기간 끝 ' + list.length + "건</span>" + (big ? '<span class="due">매출 10% 넘는 계약 ' + big + "건</span>" : "") + (mine ? '<span class="tn new">내 종목</span>' : "") + '<span class="ar" aria-hidden="true">▾</span></summary>' +
+      rows + "</details>";
+  }
+  function nextBlock(days) {
+    var d = need("data/calendar.json"), W = watch(), t = today(0), l = nwItems(days);
+    if (!l.length) return '<div class="empty"><b>앞으로 2주 안의 일정이 없습니다.</b></div>';
+    var by = {}, order = [], st = { "확정": 0, "예정": 0, "예상": 0 }, nMine = 0;
+    l.forEach(function (e) {
+      var k = e.date < t ? t : e.date;
+      if (!by[k]) { by[k] = []; order.push(k); }
+      by[k].push(e);
+      if (st[e.st] != null) st[e.st]++;
+      if (nwMine(e, W)) nMine++;
+    });
+    order.sort();
+    var big = l.filter(function (e) { return e.cat !== "deal" && !(e.cat === "earn" && e.rule === "ir"); }).length;
+    var h = '<section class="sec">' + secHead("앞으로 2주", "#calendar", "캘린더 전체") +
+      '<p class="sec-sub nwsub">' + l.length + "건 (계약 끝·IR 빼면 " + big + "건) · 확정 " + st["확정"] + " · 예정 " + st["예정"] + " · 예상 " + st["예상"] + (nMine ? " · 내\u00a0종목\u00a0" + nMine + "건" : "") + "</p>";
+    order.forEach(function (k) {
+      var L = by[k], ir = L.filter(function (e) { return e.cat === "earn" && e.rule === "ir"; }), dl = L.filter(function (e) { return e.cat === "deal"; });
+      var rest = L.filter(function (e) { return ir.indexOf(e) < 0 && dl.indexOf(e) < 0; }).sort(function (a, b) {
+        return (nwMine(b, W) ? 1 : 0) - (nwMine(a, W) ? 1 : 0) || (NW_ORD[a.cat] == null ? 9 : NW_ORD[a.cat]) - (NW_ORD[b.cat] == null ? 9 : NW_ORD[b.cat]) || (b.sc || []).length - (a.sc || []).length;
+      });
+      h += '<div class="nwd"><h3>' + esc(mdLabel(k)) + " " + WD[new Date(k + "T00:00:00Z").getUTCDay()] + '<span class="due">' + dLeft(k) + " · " + L.length + "건</span></h3>" +
+        '<div class="box">' + rest.map(function (e) { return nwRow(e, W); }).join("") + (ir.length ? nwIR(ir, W) : "") + (dl.length ? nwDeals(dl, W) : "") + "</div></div>";
+    });
+    if (d === undefined) h += '<p class="sec-sub">캘린더를 불러오는 중…</p>';
+    return h + "</section>" + noteP("날짜는 한국 시간입니다. 미국 장 마감 뒤 실적과 FOMC 결정은 한국 시간 다음 날 새벽에 나옵니다. 확정은 기관·회사가 정한 날, 예정은 발표 일정표에 잡힌 날(바뀔 수 있음), 예상은 관행으로 짐작한 날입니다. 일정마다 날짜를 확인한 출처를 붙였습니다. 공급계약 기간 끝은 DART 공시의 계약 종료일로, 연장·재계약 공시가 나오는지 볼 날이지 매출이 줄어든다는 뜻은 아닙니다." + (d && d.checked ? " 고정 일정 확인일 " + esc(d.checked) + "." : ""));
   }
   function shiftBlock(n, link) {
     var sh = heatShifts();
@@ -4488,7 +4587,7 @@ body.sheet-on { overflow: hidden; }
   function calRow(e) {
     var cos = (e.cos || []).filter(function (c) { return coInfo(c); }), W = watch();
     var stc = e.st === "확정" ? "acc" : e.st === "예정" ? "kind" : "mixed";
-    return '<div class="rw cal-ev' + (e.mine === 2 ? " mine" : "") + '"><div class="rt"><span class="cal-dot c-' + esc(e.cat) + '"></span><span class="due">' + esc(mdLabel(e.date, e.approx === "month" ? "month" : "") + (e.end ? "~" + mdLabel(e.end) : "")) + " · " + dLeft(e.date) + "</span>" +
+    return '<div class="rw cal-ev' + (e.mine === 2 ? " mine" : "") + '"><div class="rt"><span class="cal-dot c-' + esc(e.cat) + '"></span><span class="due">' + esc(mdLabel(e.date, e.approx) + (e.end ? "~" + mdLabel(e.end) : "")) + " · " + dLeft(e.date) + "</span>" +
       '<span class="tn ' + stc + '" title="확정: 기관·회사가 정함 · 예정: 잠정 일정 · 예상: 관행·계산">' + esc(e.st || "예정") + "</span>" + '<span class="tn kind">' + esc(CAL_CAT[e.cat] || "") + "</span>" + (e.mine === 1 ? '<span class="tn kind" title="관심종목이 속한 산업의 일">내 종목 산업</span>' : "") + "</div>" +
       '<p class="tx">' + (e.own ? '<a href="#cal=' + esc(e.key) + '" style="color:inherit">' + esc(e.what) + "</a>" : esc(e.what)) + "</p>" +
       ((e.time || e.note) ? '<p class="rs">' + esc([e.time ? "시각 " + e.time : "", e.note || ""].filter(Boolean).join(" · ")) + "</p>" : "") +
@@ -4542,7 +4641,7 @@ body.sheet-on { overflow: hidden; }
   function renderAgenda() {
     var h = '<header class="ch-head"><h1>일정</h1><p class="sub">앞으로 올 일과 이어지는 이슈, 실적 시즌을 모았습니다.</p></header>';
     h += '<div class="colinks"><a class="go" href="#calendar">캘린더 · 금리·지표·만기·실적·행사</a><a class="go" href="#calendar=my">내 종목 캘린더</a><a class="go" href="#am">아침 브리핑 · 장 마감 뒤 나온 것만</a></div>';
-    h += calBlock(8, 14, "앞으로 2주") || '<div class="empty"><b>앞으로 2주 안의 일정이 없습니다.</b></div>';
+    h += nextBlock(14);
     var open = ISSL.filter(function (i) { return i.status === "open"; });
     if (watch().length) open = open.slice().sort(function (a, b) { return (inWatch(b.companies || []) ? 1 : 0) - (inWatch(a.companies || []) ? 1 : 0); });
     if (open.length) h += '<section class="sec">' + secHead("이어지는 이슈", "#issues", "전체 " + ISSL.length) + '<div class="box">' + open.slice(0, 5).map(issueRow).join("") + "</div></section>";
@@ -5458,7 +5557,7 @@ body.sheet-on { overflow: hidden; }
     var h = '<header class="ch-head"><h1>사건</h1>' + (isBeg() ? '<p class="sub">같은 일을 다룬 사실을 하나로 묶은 것이 사건이에요. 발생 → 확산 → 확인 → 마무리 순서로 커집니다.</p>' : "") + "</header>";
     h += segLinks("events", seg, [["", "지금"], ["next", "앞으로"], ["past", "지난"]]);
     if (seg === "next") {
-      h += calBlock(8, 14, "앞으로 2주") || '<div class="empty"><b>앞으로 2주 안의 일정이 없습니다.</b></div>';
+      h += nextBlock(14);
       var rows = ((EA && EA.rows) || []).slice().sort(function (a, b) { return b.date.localeCompare(a.date); });
       if (rows.length) h += '<section class="sec">' + secHead("실적 시즌 · " + esc(EA.quarter || ""), "#season", "자세히") + '<div class="box">' + rows.slice(0, 3).map(function (r) { return seasonCard(r, false); }).join("") + "</div></section>";
       var nx = nextItems();
@@ -5904,7 +6003,7 @@ body.sheet-on { overflow: hidden; }
     var iss = qIssues(q);
     h += sx(6, "관련 사건", iss.length ? '<div class="box">' + iss.slice(0, 4).map(issueRow).join("") + "</div>" : '<p class="rs">이 질문의 낱말·산업에 걸린 사건이 지금은 없습니다.</p>', open.iss, iss.length ? iss.length + "건" : "없음");
     var ds = q.dates || [];
-    h += sx(7, "다음 결정 일정", ds.length ? '<div class="box">' + ds.map(function (e) { return '<div class="rw"><span class="rt"><b>' + esc(mdLabel(e.date)) + "</b><span>" + esc(e.what) + '</span><span class="tn kind">' + esc(e.st || "") + "</span></span>" + (e.time ? '<span class="rs">' + esc(e.time) + "</span>" : "") + "</div>"; }).join("") + "</div>" : '<p class="rs">날짜가 정해진 다음 일정이 없습니다. 조건의 \'발표 전\' 표시에 대략의 시기를 적어 두었습니다.</p>', open.cal, ds.length ? esc(mdLabel(ds[0].date)) + " " + esc(short(ds[0].what, 14)) : "");
+    h += sx(7, "다음 결정 일정", ds.length ? '<div class="box">' + ds.map(function (e) { return '<div class="rw"><span class="rt"><b>' + esc(mdLabel(e.date, e.approx)) + "</b><span>" + esc(e.what) + '</span><span class="tn kind">' + esc(e.st || "") + "</span></span>" + (e.time ? '<span class="rs">' + esc(e.time) + "</span>" : "") + "</div>"; }).join("") + "</div>" : '<p class="rs">날짜가 정해진 다음 일정이 없습니다. 조건의 \'발표 전\' 표시에 대략의 시기를 적어 두었습니다.</p>', open.cal, ds.length ? esc(mdLabel(ds[0].date)) + " " + esc(short(ds[0].what, 14)) : "");
     h += sx(8, "읽는 법과 근거", '<p class="rs">' + ["on", "part", "off", "unk"].map(function (k) { return '<span class="qm ' + k + '">' + QMARK[k] + "</span> " + QWORD[k]; }).join(" · ") + "</p>" +
       '<p class="rs">' + QNOTE + "</p><p class=\"rs\">조건마다 출처와 날짜를 붙였습니다. 기사 값은 정해진 기간이 지나면 '오래됨'으로 바뀌어 세지 않습니다. 지표 값(환율·원자재·D램 고정가)과 지수는 자동으로 다시 읽습니다.</p>", false, "");
     var lk = qLinks(q);

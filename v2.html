@@ -805,6 +805,69 @@ body.sheet-on { overflow: hidden; }
 .ush .sgt { margin: 6px 0 0; font-size: 12.5px; font-weight: 700; color: var(--muted); }
 .ush .more { border: 0; background: none; font: inherit; color: var(--muted); cursor: pointer; padding: 8px; }
 .ush .chip { cursor: pointer; font: inherit; font-size: 13.5px; }
+/* ══ 시장 질문: 시나리오 · 켜지는 조건 (●켜짐 ◐일부 ○아직 ?모름 — 좋다·나쁘다의 색을 쓰지 않는다) ══ */
+.qdots { display: inline-flex; gap: 3px; align-items: center; vertical-align: middle; }
+.qd { width: 9px; height: 9px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--line-2); }
+.qd.on { background: var(--accent); box-shadow: none; }
+.qd.part { background: linear-gradient(90deg, var(--mx) 50%, transparent 50%); box-shadow: inset 0 0 0 1.5px var(--mx); }
+.qd.unk { background: repeating-linear-gradient(45deg, var(--line-2) 0 1.5px, transparent 1.5px 3.5px); }
+.qm { display: inline-grid; place-items: center; width: 20px; height: 20px; flex: none; font-size: 13px; font-weight: 700; line-height: 1; border-radius: 50%; }
+.qm.on { color: var(--accent); } .qm.part { color: var(--mx); } .qm.off { color: var(--muted); } .qm.unk { color: var(--muted); background: var(--surface-2); font-size: 11.5px; }
+.qverdict { background: var(--accent-soft); border-radius: var(--r); padding: 14px 16px; display: grid; gap: 6px; }
+.qverdict p { margin: 0; }
+.qv-l { font-size: 12px; font-weight: 700; color: var(--accent); }
+.qv-t { font-size: 19px; font-weight: 700; line-height: 1.4; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.qv-and { font-size: 14px; color: var(--muted); font-weight: 600; }
+.qv-s { font-size: 14px; line-height: 1.55; color: var(--ink-2); }
+.qv-p { font-size: 13.5px; line-height: 1.5; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.qv-p b { color: var(--accent); }
+.qk { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 6px; background: var(--accent); color: var(--on-accent); font-size: 12.5px; font-weight: 700; }
+.qs { display: grid; gap: 6px; padding: 12px 0; border-top: 1px solid var(--line); min-width: 0; }
+.qs:first-child { border-top: 0; padding-top: 2px; }
+.qs-h { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.qs-h b { font-size: 15.5px; }
+.qs:not(.top) .qk { background: var(--surface-2); color: var(--ink-2); }
+.qs-n { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted); font-weight: 600; }
+.qs .rs { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--muted); }
+.qcd > summary { cursor: pointer; font-size: 13px; font-weight: 700; color: var(--accent); padding: 4px 0; list-style: none; }
+.qcd > summary::-webkit-details-marker { display: none; }
+.qcd > summary::after { content: " ▾"; } .qcd[open] > summary::after { content: " ▴"; }
+.qc { display: flex; gap: 8px; align-items: flex-start; padding: 8px 0; border-top: 1px dashed var(--line); }
+.qcb { display: grid; gap: 2px; min-width: 0; }
+.qcb p { margin: 0; }
+.qct { font-size: 14px; line-height: 1.5; color: var(--ink); }
+.qcv { font-size: 12.5px; color: var(--ink-2); font-weight: 600; }
+.qcn, .qcw { font-size: 12.5px; line-height: 1.5; color: var(--muted); overflow-wrap: anywhere; }
+.qcs { font-size: 12px; color: var(--muted); } .qcs a { color: var(--accent); text-decoration: none; }
+.qnow .rw { display: grid; gap: 2px; margin: 0; } .qnow .rw:first-child { border-top: 0; } .qnow .tx { font-size: 14px; } .qnow a.rs { font-size: 12px; color: var(--accent); }
+.qh { display: grid; gap: 3px; padding: 8px 0; border-top: 1px solid var(--line); }
+.qh p { margin: 0; }
+.qh-t { display: flex; align-items: center; gap: 6px; } .qh-t a { font-weight: 700; color: var(--ink); text-decoration: none; }
+.qh-m, .qh-k { font-size: 13px; line-height: 1.5; } .qh-m { color: var(--ink); font-weight: 600; } .qh-k { color: var(--muted); }
+.qh-m a, .qh-k a { color: inherit; }
+.qmore > summary { cursor: pointer; font-size: 13px; font-weight: 700; color: var(--muted); padding: 8px 0 2px; }
+.qck { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 14px; line-height: 1.5; } .qck a { color: var(--accent); }
+.qmkt { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.qmc { display: grid; gap: 2px; padding: 10px; border-radius: 12px; background: var(--surface-2); text-decoration: none; color: var(--ink); min-width: 0; }
+.qmc span { font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.qmc b { font-size: 14px; line-height: 1.35; overflow-wrap: anywhere; }
+.qmc em { font-style: normal; font-size: 11.5px; color: var(--muted); }
+.qrow { text-decoration: none; color: inherit; }
+.qrow .tx { font-size: 14.5px; }
+.qmini { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.qmi { display: inline-flex; align-items: center; gap: 5px; } .qmi i { font-style: normal; font-size: 11.5px; font-weight: 700; color: var(--muted); }
+.qmi.top i { color: var(--accent); }
+.qarr { font-style: normal; color: var(--muted); }
+.qstrip { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
+.qchip { flex: none; scroll-snap-align: start; display: grid; gap: 4px; width: 148px; padding: 11px 12px; border-radius: 14px; background: var(--surface); text-decoration: none; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+.qchip b { font-size: 14px; display: flex; align-items: center; gap: 6px; }
+.qchip .qtx { font-size: 12.5px; line-height: 1.4; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 35px; }
+.qnew { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); display: inline-block; }
+.qbeg { font-size: 17px; font-weight: 700; line-height: 1.45; display: block; }
+.qgo { font-size: 13.5px; font-weight: 700; color: var(--accent); }
+.qtab td { vertical-align: middle; } .qtab td.qtop .qdots { outline: 2px solid var(--accent-line); outline-offset: 3px; border-radius: 6px; }
+.qline { gap: 6px; } .qline .chip { background: var(--surface); }
+.sx > summary b { flex: none; }
 </style>
 </head>
 <body>
@@ -1671,6 +1734,7 @@ body.sheet-on { overflow: hidden; }
       (GR && GR.names[cid] && GR.names[cid][3] ? '<p class="sub">' + esc(GR.names[cid][3]) + "</p>" : "") +
       '<div class="colinks">' + watchBtn(cid) + '<a href="#map=co-' + encodeURIComponent(cid) + '">지도에서 보기</a>' + (c.ent ? "" : '<a href="#whatif=' + encodeURIComponent(cid) + '">만약에</a><a href="#link=' + encodeURIComponent(cid) + '">다른 회사와 잇기</a>') +
       (kr && /^\d{6}$/.test(c.code || "") ? '<a href="https://finance.naver.com/item/main.naver?code=' + esc(c.code) + '" target="_blank" rel="noopener">네이버 증권</a>' : "") + "</div></header>";
+    if (!c.ent) h += qLine(coHome(cid), "이 회사");
     var tlRows = list.map(function (f) { return Object.assign({}, f, { _opt: { prefix: CH[f.chain] ? "[" + CH[f.chain].title + "] " : "" } }); });
     // 늘 보이는 것: 왜 움직였나 · 주가와 사실 · 최근 사실 · 실적 · 다가오는 일정 · 공급망 연결.
     // 나머지(사전·재무·비교·공시 거래·테마·이슈·지분)는 '더 보기' 안에 그대로 둔다. '늘 펼쳐 보기'를 누르면 처음부터 펼친다
@@ -1875,9 +1939,9 @@ body.sheet-on { overflow: hidden; }
       if (pop.length) h += '<p class="rn" style="margin:0">요즘 사실에 많이 나온 종목</p><div class="chips">' + pop.map(function (x) { return '<button type="button" class="chip kr" data-add="' + esc(x[0]) + '">+ ' + esc(CO[x[0]].name) + "</button>"; }).join("") + "</div>";
     }
     h += "</div></div></section>";
-    if (!W.length) return h + '<div class="empty"><b>관심종목을 담으면 여기에 내 피드가 생깁니다.</b><span>관심종목은 이 기기(브라우저)에만 저장됩니다.</span></div>' + followList(true) + pracLog() + hypoSection();
+    if (!W.length) return h + '<div class="empty"><b>관심종목을 담으면 여기에 내 피드가 생깁니다.</b><span>관심종목은 이 기기(브라우저)에만 저장됩니다.</span></div>' + followList(true) + qMyList() + pracLog() + hypoSection();
     h += notifyCard() + alertCard() + overlapCard();
-    h += myCalBlock(4) + followList(false);
+    h += myCalBlock(4) + followList(false) + qMyList();
     var mi = ISSL.filter(function (i) { return issueStage(i).k !== "end" && issueTouches(i, W); });
     if (mi.length) h += '<section class="sec">' + secHead("내 종목에 걸린 진행 중 사건", "#issues", "전체 이슈") + '<p class="sec-sub">내 종목이 나오거나 공급망으로 내 종목까지 번진 이슈입니다. 발생 → 확산 → 확인 → 마무리 가운데 지금 단계를 붙였습니다.</p><div class="box">' + mi.slice(0, 5).map(issueRow).join("") + "</div></section>";
     var n = { direct: 0, radar: 0, near: 0 };
@@ -5165,15 +5229,15 @@ body.sheet-on { overflow: hidden; }
   function homeDaily() {
     var W = watch(), fm = W.length ? "" : firstMap();
     var radar = fm || (W.length ? '<div class="zone">' + zoneHead(1, "내 종목 레이더", "#my", "내 종목") + (whyBlock(W, 2) || "") + myStrip(2) + "</div>" : "");
-    return [radar + alertCard(), deltaBlock(2), followBlock(3), chainTop(3, 4), calBlock(3, 14)];
+    return [radar + alertCard(), deltaBlock(2), followBlock(3), chainTop(3, 4), qMineBlock(5)];
   }
   function homePro() {
     var W = watch();
-    return [eventTable(6), W.length ? myStrip(3) : "", hiddenDuo(), dealsRecent(4), cycleTrackZone(4), usBlock()];
+    return [eventTable(6), qTable(2), W.length ? myStrip(3) : "", hiddenDuo(), dealsRecent(4), cycleTrackZone(3)];
   }
   function homeBeginner() {
     var f = storyFact();
-    return [storyBlock(f), f ? practiceBox(f, storyTarget(f), true) : "", industryStart(), productEntry(), wordOfDay()];
+    return [storyBlock(f), f ? practiceBox(f, storyTarget(f), true) : "", industryStart(), productEntry(), qBegBlock(5) || wordOfDay()];
   }
 
   // ── 입문: 오늘의 공급망 이야기 — 한 사건이 누구에게 번지는지 그림 세 칸으로
@@ -5406,6 +5470,7 @@ body.sheet-on { overflow: hidden; }
     }
     var W = watch(), open = ISSL.filter(function (i) { return issueStage(i).k !== "end"; }), done = ISSL.filter(function (i) { return issueStage(i).k === "end"; });
     if (W.length) open = open.slice().sort(function (a, b) { return (issueTouches(b, W) ? 1 : 0) - (issueTouches(a, W) ? 1 : 0); });
+    h += qStrip();
     h += '<section class="sec">' + secHead("진행 중 " + open.length + "건") +
       (open.length ? '<div class="box">' + open.slice(0, 12).map(followRow).join("") + "</div>" : '<div class="empty"><b>진행 중인 사건이 없습니다.</b></div>') + "</section>";
     h += '<section class="sec"><h2>다른 눈으로 보기</h2>' + menuRows([["us", "해외 → 한국", "해외 회사 소식이 공급망으로 이어진 한국 종목", "us"], ["hidden", "기사 밖 연결 회사", "기사에 이름 없이 공급망으로 이어진 종목", "hidden"], ["buzz", "시끄러운 곳", "기사가 평소보다 크게 늘어난 회사", "buzz"]]) + "</section>";
@@ -5485,6 +5550,7 @@ body.sheet-on { overflow: hidden; }
     if (CH[f.chain]) l.push('<a class="chip" href="#' + esc(f.chain) + '">산업 · ' + esc(CH[f.chain].title) + "</a>");
     if (i) l.push('<a class="chip" href="#i-' + esc(i.id) + '">사건 흐름 · 사실 ' + i.list.length + "건</a>");
     if (CH[f.chain] && (f.impact || []).length) l.push('<a class="chip" href="#map=f-' + esc(f.chain) + "-" + esc(f.id) + '">지도에서 번지는 모습</a>');
+    var qc = qFactChip(f); if (qc) l.push(qc);
     return '<section class="sec nexthop"><p class="eyebrow2">다음 한 다리</p><div class="chips">' + l.join("") + "</div></section>";
   }
   function reportBtn(what) {
@@ -5628,6 +5694,10 @@ body.sheet-on { overflow: hidden; }
       jset("v2.prac", pracAll().filter(function (p) { return !(p.f === b.getAttribute("data-f") && p.c === b.getAttribute("data-c")); }));
     } else if (a === "hypo-del") {
       jset("v2.hypo", hypos().filter(function (h) { return h.id !== b.getAttribute("data-h"); }));
+    } else if (a === "qfollow") {
+      var qf = qFollows(), qid = b.getAttribute("data-q"), qi = qf.indexOf(qid);
+      if (qi >= 0) qf.splice(qi, 1); else if (qById(qid)) qf.push(qid);
+      jset("v2.qfollow", qf);
     } else if (a === "type") { sheetOpen(false); return; }
     else if (a === "csv") { scCsv(); return; }
     else if (a === "sc-seen") {
@@ -5651,7 +5721,8 @@ body.sheet-on { overflow: hidden; }
     return '<header class="ch-head"><h1>찾기</h1></header>' + seg + body.replace(/^<header class="ch-head"><h1>[^<]*<\/h1>(<\/header>)?/, function (m, end) { return end ? "" : '<header class="ch-head">'; });
   }
   function chainWithIntro(id) {
-    var h = renderChain(id);
+    var h = renderChain(id), ql = qLine([id], "이 산업");
+    if (ql) { var k0 = h.indexOf("</header>"); h = k0 < 0 ? ql + h : h.slice(0, k0 + 9) + ql + h.slice(k0 + 9); }
     if (!isBeg()) return h;
     var c = CH[id], krs = chainKR(id, 6);
     var intro = '<div class="minebox"><p class="eyebrow2">처음 보는 분께</p><p>' + esc(c.sub || c.title) + "</p>" +
@@ -5659,6 +5730,271 @@ body.sheet-on { overflow: hidden; }
       '<p><a href="#map=' + esc(id) + '">누가 누구에게 파는지 흐름도로 보기 →</a></p></div>';
     var k = h.indexOf("</header>");
     return k < 0 ? intro + h : h.slice(0, k + 9) + intro + h.slice(k + 9);
+  }
+
+  // ══ 시장 질문: 질문 8개 · 시나리오 3개 · 켜지는 조건 4개 (data/questions.json ← tools/questions.py ← config/questions.json)
+  // 켜진 조건 수는 가능성이 아니다. 지금 숫자가 어느 쪽을 더 많이 가리키는지만 센다. 매수·매도 판단을 하지 않는다.
+  var QS = null;
+  var QMARK = { on: "●", part: "◐", off: "○", unk: "?" };
+  var QWORD = { on: "켜짐", part: "일부", off: "아직", unk: "모름" };
+  var QROLE = { price: "매출 쪽", cost: "원가 쪽", demand: "수요 쪽", fund: "자금 쪽", rule: "규제 쪽" };
+  var QNOTE = "켜진 조건 수는 가능성이 아닙니다. 지금 숫자가 어느 쪽을 더 많이 가리키는지만 셉니다. 매수·매도 판단이 아닙니다.";
+  function qList() { return (QS && QS.q) || []; }
+  function qById(id) { return qList().filter(function (q) { return q.id === id; })[0] || null; }
+  function qNo(q) { return qList().indexOf(q) + 1; }
+  function qScen(q, k) { return (q.s || []).filter(function (s) { return s.k === k; })[0] || null; }
+  function qTops(q) { return (q.top || []).map(function (k) { return qScen(q, k); }).filter(Boolean); }
+  function qK(k) { return String(k || "").toUpperCase(); }
+  function qDots(s) {
+    var c = s.conds || [];
+    return '<span class="qdots" role="img" aria-label="조건 ' + c.length + "개 가운데 켜짐 " + s.n.on + ", 일부 " + s.n.part + ", 모름 " + s.n.unk + '">' +
+      c.map(function (x) { return '<i class="qd ' + x.s + '"></i>'; }).join("") + "</span>";
+  }
+  function qCnt(s) { return (s.conds || []).length + "개 중 " + s.n.on + "개" + (s.n.part ? " + 일부 " + s.n.part : ""); }
+  function qTopText(q, short) {
+    var t = qTops(q);
+    if (!t.length) return "아직 켜진 조건이 없음";
+    if (t.length > 1) return t.map(function (s) { return qK(s.k) + (short ? "" : ". " + s.name); }).join(short ? "·" : " / ") + (short ? " 같음" : "");
+    return qK(t[0].k) + ". " + t[0].name;
+  }
+  // 바뀐 조건: 이 기기에서 그 질문을 마지막으로 본 날 뒤의 것만 '새로'
+  function qSeen() { var o = jget("v2.qseen", {}); return o && typeof o === "object" ? o : {}; }
+  function qLog(q) { return ((QS && QS.log) || []).filter(function (x) { return x.q === q.id; }).slice().reverse(); }
+  function qNew(q) { var s = qSeen()[q.id]; return s ? qLog(q).filter(function (x) { return x.d > s; }).length : 0; }
+  function qMarkSeen(q) { var o = qSeen(); if (QS && o[q.id] !== QS.asof) { o[q.id] = QS.asof; jset("v2.qseen", o); } }
+  function qFollows() { var a = jget("v2.qfollow", []); return Array.isArray(a) ? a : []; }
+  function qIsFollow(id) { return qFollows().indexOf(id) >= 0; }
+  function qFollowBtn(q) {
+    var on = qIsFollow(q.id);
+    return '<button type="button" class="fbtn' + (on ? " on" : "") + '" data-x="qfollow" data-q="' + esc(q.id) + '" aria-pressed="' + (on ? "true" : "false") + '">' + (on ? "챙기는 중" : "챙겨 보기") + "</button>";
+  }
+  // 내 종목이 걸린 곳: 시나리오가 닿는 산업에 들어 있는 관심종목 (산업으로만 걸림 · 거래 비중은 모름)
+  // 회사가 '파는' 산업: 공급망 지도의 거래 관계에서 그 회사가 파는 쪽인 산업. 거래 관계가 없으면 산업 목록에 두 곳 이하로 나오는 경우만 쓴다
+  var QHOME = null;
+  function coHome(id) {
+    if (!QHOME) {
+      QHOME = {};
+      ((GR && GR.edges) || []).forEach(function (e) { var m = e[4] || {}; if (m.t && m.t !== "trade") return; (e[3] || []).forEach(function (c) { var o = QHOME[e[0]] || (QHOME[e[0]] = []); if (o.indexOf(c) < 0) o.push(c); }); });
+    }
+    var h = QHOME[id]; if (h && h.length) return h;
+    var cs = coChains(id); return cs.length <= 2 ? cs : [];
+  }
+  function qHits(scens) { var o = []; scens.forEach(function (s) { (s.hits || []).forEach(function (h) { if (CH[h.c] && !o.some(function (x) { return x.c === h.c; })) o.push(h); }); }); return o; }
+  function qMine(q, scens) {
+    var W = watch(), cs = qHits(scens || qTops(q)).map(function (h) { return h.c; });
+    return W.filter(function (id) { return coHome(id).some(function (c) { return cs.indexOf(c) >= 0; }); });
+  }
+  // 시장은 이미 얼마나 움직였나: 지수·대표 종목의 1년 고점 대비, 지표의 3달 변화
+  function qMkt(m) {
+    if (m.k === "co" || m.k === "bench") {
+      var p = m.k === "co" ? pxOf(m.id) : PIX && PIX.bench && PIX.bench[m.id];
+      if (!p || !p.hi || !p.c) return null;
+      return { n: m.k === "co" ? nameOf(m.id) : (p.n || m.id).replace("KOSPI", "코스피"), v: (p.c / p.hi - 1) * 100, t: "1년 고점보다", href: m.k === "co" ? "#co-" + encodeURIComponent(m.id) : "", d: p.dt };
+    }
+    var d = cyData(), x = d && d.ind && d.ind[m.id];
+    if (!x || x.last == null || x.err) return null;
+    return { n: x.name, last: cyNum(x.last, x.unit), v: x.chg3m, t: "3달", href: "#cycle", d: x.asof, diff: x.diff };
+  }
+  function qMktBox(q) {
+    var l = (q.mkt || []).map(qMkt).filter(Boolean);
+    if (!l.length) return "";
+    return '<div class="qmkt">' + l.map(function (x) {
+      var v = x.v == null ? "–" : x.diff ? (x.v > 0 ? "+" : x.v < 0 ? "−" : "") + Math.abs(x.v).toFixed(2) + "%p" : pct(x.v, Math.abs(x.v) >= 10 ? 0 : 1);
+      return (x.href ? '<a class="qmc" href="' + x.href + '">' : '<div class="qmc">') + "<span>" + esc(x.n) + "</span><b>" + (x.last ? esc(x.last) : esc(x.t) + " " + v) + "</b>" +
+        '<em>' + (x.last ? esc(x.t) + " " + v + " · " : "") + esc(ymd(x.d)) + "</em>" + (x.href ? "</a>" : "</div>");
+    }).join("") + "</div>";
+  }
+  function qWhen(c) {
+    if (c.why === "before") return "발표 전" + (c.when ? " · " + c.when : "") + (c.prev ? " (지난 값 " + (c.prev.vt || "") + " · " + ymd(c.prev.d) + ")" : "");
+    if (c.why === "old") return "오래됨 · 마지막 " + QMARK[c.last] + " " + ymd(c.d) + " — 새 값을 기다리는 중";
+    if (c.why === "fail") return "이번에 받지 못함";
+    if (c.when) return "아직 자료 없음 · " + c.when;
+    return c.note ? "" : "아직 자료 없음";
+  }
+  function qCond(c, q, s) {
+    var link = c.link ? c.link.split(".")[0] : "", lq = link && qById(link);
+    var val = c.vt ? "지금 " + esc(c.vt) : "";
+    var rule = c.rule ? "기준 " + esc(c.rule) + (c.rulep ? " (◐ " + esc(c.rulep) + ")" : "") : "";
+    var src = c.url && /^https?:/.test(c.url) ? '<a href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(c.src || "출처") + "</a>" : c.url === "#cycle" ? '<a href="#cycle">' + esc(c.src) + "</a>" : esc(c.src || "");
+    var w = c.s === "unk" ? qWhen(c) : "";
+    return '<div class="qc"><span class="qm ' + c.s + '" aria-label="' + QWORD[c.s] + '">' + QMARK[c.s] + '</span><div class="qcb">' +
+      '<p class="qct">' + esc(c.t) + "</p>" +
+      (val || rule ? '<p class="qcv">' + [val, rule].filter(Boolean).join(" · ") + "</p>" : "") +
+      (!isPro() && c.why ? '<p class="qcw">왜 보나 · ' + esc(c.why) + "</p>" : "") +
+      (c.note ? '<p class="qcn">' + esc(c.note) + "</p>" : "") +
+      (w ? '<p class="qcn">' + esc(w) + "</p>" : "") +
+      (lq ? '<p class="qcs"><a href="#q=' + esc(lq.id) + '">' + qNo(lq) + ". " + esc(lq.name) + " 보기 →</a></p>" : src || c.d ? '<p class="qcs">' + [src, c.d ? ymd(c.d) : ""].filter(Boolean).join(" · ") + "</p>" : "") +
+      "</div></div>";
+  }
+  function qScenBlock(q, s, open) {
+    var top = (q.top || []).indexOf(s.k) >= 0;
+    return '<div class="qs' + (top ? " top" : "") + '"><div class="qs-h"><span class="qk">' + qK(s.k) + "</span><b>" + esc(s.name) + "</b>" + (top ? '<span class="tn acc">가장 많이 켜짐</span>' : "") + "</div>" +
+      '<div class="qs-n">' + qDots(s) + "<span>" + esc(qCnt(s)) + "</span></div>" +
+      '<p class="rs">' + esc(s.line) + "</p>" +
+      '<details class="qcd"' + (open ? " open" : "") + "><summary>조건 " + (s.conds || []).length + "개 보기</summary>" +
+      (s.conds || []).map(function (c) { return qCond(c, q, s); }).join("") + "</details></div>";
+  }
+  function qHitRows(q, scens) {
+    var W = watch();
+    return qHits(scens).map(function (h) {
+      var c = CH[h.c], mine = W.filter(function (id) { return coHome(id).indexOf(h.c) >= 0; }), kr = mine.length ? [] : chainKR(h.c, 3);
+      return '<div class="qh"><div class="qh-t"><a href="#' + esc(h.c) + '">' + esc(c.title) + '</a><span class="tn kind">' + esc(QROLE[h.r] || "") + '</span></div><p class="rs">' + esc(h.t) + "</p>" +
+        (mine.length ? '<p class="qh-m">내 종목 · ' + mine.map(function (id) { return '<a href="#co-' + encodeURIComponent(id) + '">' + esc(nameOf(id)) + "</a>"; }).join(", ") + "</p>" :
+          kr.length ? '<p class="qh-k">대표 한국 회사 · ' + kr.map(function (id) { return '<a href="#co-' + encodeURIComponent(id) + '">' + esc(nameOf(id)) + "</a>"; }).join(", ") + "</p>" : "") + "</div>";
+    }).join("");
+  }
+  function qChecks(s) {
+    return '<ul class="qck">' + (s.checks || []).map(function (c) { return "<li>" + (c.href ? '<a href="' + esc(c.href) + '">' + esc(c.t) + "</a>" : esc(c.t)) + "</li>"; }).join("") + "</ul>";
+  }
+  function qIssues(q) {
+    var ws = (q.words || []).map(function (w) { return w.toLowerCase(); }), cs = q.chains || [];
+    function hit(t) { t = String(t || "").toLowerCase(); return ws.some(function (w) { return t.indexOf(w) >= 0; }); }
+    return ISSL.filter(function (i) { return hit(i.title) || hit(i.line) || (i.chains || []).some(function (c) { return cs.indexOf(c) >= 0; }); })
+      .sort(function (a, b) { return (issueStage(a).k === "end" ? 1 : 0) - (issueStage(b).k === "end" ? 1 : 0) || String(b.last).localeCompare(String(a.last)); });
+  }
+  function qLogRow(x) {
+    var q = qById(x.q), s = q && qScen(q, x.c.charAt(0)), c = s && (s.conds || []).filter(function (y) { return y.id === x.c; })[0];
+    if (!c) return "";
+    return '<div class="rw"><span class="rt"><span class="qm ' + x.from + '">' + QMARK[x.from] + '</span><i class="qarr" aria-hidden="true">→</i><span class="qm ' + x.to + '">' + QMARK[x.to] + "</span><b>" + qK(s.k) + ". " + esc(s.name) + '</b><span class="rs">' + esc(ymd(x.d)) + "</span></span>" +
+      '<span class="rs">' + esc(c.t) + (c.vt ? " · 지금 " + esc(c.vt) : "") + "</span></div>";
+  }
+  function qLinks(q) {
+    var seen = {}, out = [];
+    (q.links || []).forEach(function (l) { var t = qById(l.to); if (t && !seen[t.id]) { seen[t.id] = 1; out.push('<a class="chip" href="#q=' + esc(t.id) + '">→ ' + esc(t.name) + ' <span class="code">' + esc(l.t) + "</span></a>"); } });
+    qList().forEach(function (o) { (o.links || []).forEach(function (l) { if (l.to === q.id && !seen[o.id]) { seen[o.id] = 1; out.push('<a class="chip" href="#q=' + esc(o.id) + '">← ' + esc(o.name) + ' <span class="code">' + esc(l.t) + "</span></a>"); } }); });
+    return out.join("");
+  }
+  function renderQ(id) {
+    if (QS === null) return '<header class="ch-head"><h1>시장 질문</h1></header><div class="empty"><b>시장 질문 자료를 아직 받지 못했습니다.</b><span>잠시 뒤 다시 열어 보세요.</span></div>';
+    var q = id && qById(id);
+    if (!q) return renderQList();
+    var nNew = qNew(q);
+    qMarkSeen(q);
+    var t = ut(), tops = qTops(q), W = watch();
+    var h = '<header class="ch-head evh"><p class="eyebrow2">시장 질문 ' + qNo(q) + " · " + esc(q.name) + '</p><h1 class="evt-h">' + esc(q.q) + "</h1>" +
+      '<p class="sub">' + esc(t === "beginner" ? q.easy : q.why) + "</p>" +
+      '<div class="colinks">' + qFollowBtn(q) + '<a href="#q">질문 8개</a></div></header>';
+    // 판독: 지금 가장 많이 켜진 쪽과 다음에 볼 것 하나
+    var pv = q.pivot || {}, pc = null;
+    (q.s || []).forEach(function (s) { (s.conds || []).forEach(function (c) { if (c.id === pv.c) pc = c; }); });
+    h += '<section class="sec"><div class="qverdict"><p class="qv-l">지금 조건이 가장 많이 켜진 쪽 · ' + esc(ymd(QS.asof)) + " 아침 기준</p>" +
+      (tops.length === 1 ? '<p class="qv-t"><span class="qk">' + qK(tops[0].k) + "</span>" + esc(tops[0].name) + '</p><div class="qs-n">' + qDots(tops[0]) + "<span>" + esc(qCnt(tops[0])) + '</span></div><p class="qv-s">' + esc(tops[0].line) + "</p>"
+        : tops.length ? '<p class="qv-t">' + tops.map(function (s) { return '<span class="qk">' + qK(s.k) + "</span>" + esc(s.name); }).join(' <span class="qv-and">와</span> ') + '</p><p class="qv-s">켜진 조건 수가 ' + tops[0].n.on + "개로 같습니다. 아래 '다음에 볼 것'이 갈림길입니다.</p>"
+        : '<p class="qv-t">아직 켜진 조건이 없습니다</p>') +
+      (pv.t ? '<p class="qv-p"><b>다음에 볼 것</b> ' + esc(pv.t) + (pv.when ? " · " + esc(pv.when) : "") + (pc ? ' <span class="qm ' + pc.s + '">' + QMARK[pc.s] + "</span>" : "") + "</p>" : "") +
+      (nNew ? '<p class="qv-p"><span class="tn new">새로 바뀐 조건 ' + nNew + "개</span></p>" : "") +
+      "</div></section>";
+    if ((q.now || []).length) h += '<section class="sec"><div class="box qnow">' + q.now.map(function (n) { return '<p class="rw"><span class="tx">' + esc(n.t) + '</span><a class="rs" href="' + esc(n.url) + '" target="_blank" rel="noopener">' + esc(n.src) + " ↗</a></p>"; }).join("") + "</div></section>";
+    // 칸: 유형마다 처음에 세 칸만 펼친다
+    var open = t === "beginner" ? { sc: 1, hit: 1, iss: 1 } : t === "pro" ? { sc: 1, mkt: 1, log: 1 } : { sc: 1, hit: 1, log: 1 };
+    var sc = (q.s || []).map(function (s) { return qScenBlock(q, s, t === "pro" || (t === "daily" && (q.top || []).indexOf(s.k) >= 0)); }).join("");
+    h += sx(1, "시나리오 3개", sc, open.sc, "켜진 조건 " + (q.s || []).map(function (s) { return qK(s.k) + " " + s.n.on; }).join(" · "));
+    var mine = qMine(q, q.s || []), topMine = qMine(q);
+    var hitBody = tops.length ? '<p class="h3">' + tops.map(function (s) { return qK(s.k) + ". " + esc(s.name); }).join(" · ") + "로 가면</p>" + qHitRows(q, tops) : "";
+    var rest = (q.s || []).filter(function (s) { return tops.indexOf(s) < 0; });
+    if (rest.length) hitBody += '<details class="qmore"><summary>다른 시나리오가 닿는 곳</summary>' + rest.map(function (s) { return '<p class="h3">' + qK(s.k) + ". " + esc(s.name) + "</p>" + qHitRows(q, [s]); }).join("") + "</details>";
+    hitBody += '<p class="rn">' + (W.length ? "공급망 지도에서 관심종목이 그 산업에 물건을 파는 회사이면 '내 종목'으로 보여 줍니다. 산업으로 걸린 것이라 거래 비중은 모릅니다." : "관심종목을 담으면 여기서 내 종목이 걸린 곳을 따로 보여 줍니다.") + " 매출 쪽·원가 쪽 같은 말은 닿는 길이지 좋다·나쁘다가 아닙니다.</p>";
+    h += sx(2, W.length ? "내 종목·산업에 닿는 곳" : "산업에 닿는 곳", hitBody, open.hit, W.length ? (topMine.length ? "내 종목 " + topMine.length + "개" : mine.length ? "다른 시나리오에 " + mine.length + "개" : "내 종목 없음") : "산업 " + qHits(tops.length ? tops : q.s).length + "곳");
+    var ck = (tops.length ? tops : []).concat(rest).map(function (s) { return '<p class="h3">' + qK(s.k) + ". " + esc(s.name) + "로 가면</p>" + qChecks(s); }).join("");
+    h += sx(3, "점검할 것", ck + '<p class="rn">사라·팔라는 뜻이 아니라, 내 종목이 어디에 걸렸는지와 다음에 무엇을 볼지를 적은 목록입니다.</p>', open.ck, "시나리오마다 " + ((q.s || [])[0] && (q.s[0].checks || []).length) + "개");
+    var mk = qMktBox(q);
+    h += sx(4, "시장은 이미 얼마나 움직였나", mk ? mk + '<p class="rn">조건(숫자)과 주가는 따로 움직일 수 있습니다. 주가는 앞날을 미리 반영하기도 해서, 둘이 엇갈리면 그 자체가 볼거리입니다.</p>' : "", open.mkt, mk ? "대표 " + (q.mkt || []).length + "개" : "");
+    var lg = qLog(q);
+    h += sx(5, "바뀐 조건", lg.length ? '<div class="box">' + lg.slice(0, 8).map(qLogRow).join("") + "</div>" : '<p class="rs">조건은 매일 아침(8시 20분) 다시 매깁니다. 지난번과 달라진 조건이 생기면 여기에 날짜와 함께 남습니다.</p>', open.log, lg.length ? "최근 " + ymd(lg[0].d) + (nNew ? " · 새로 " + nNew + "개" : "") : "아직 없음");
+    var iss = qIssues(q);
+    h += sx(6, "관련 사건", iss.length ? '<div class="box">' + iss.slice(0, 4).map(issueRow).join("") + "</div>" : '<p class="rs">이 질문의 낱말·산업에 걸린 사건이 지금은 없습니다.</p>', open.iss, iss.length ? iss.length + "건" : "없음");
+    var ds = q.dates || [];
+    h += sx(7, "다음 결정 일정", ds.length ? '<div class="box">' + ds.map(function (e) { return '<div class="rw"><span class="rt"><b>' + esc(mdLabel(e.date)) + "</b><span>" + esc(e.what) + '</span><span class="tn kind">' + esc(e.st || "") + "</span></span>" + (e.time ? '<span class="rs">' + esc(e.time) + "</span>" : "") + "</div>"; }).join("") + "</div>" : '<p class="rs">날짜가 정해진 다음 일정이 없습니다. 조건의 \'발표 전\' 표시에 대략의 시기를 적어 두었습니다.</p>', open.cal, ds.length ? esc(mdLabel(ds[0].date)) + " " + esc(short(ds[0].what, 14)) : "");
+    h += sx(8, "읽는 법과 근거", '<p class="rs">' + ["on", "part", "off", "unk"].map(function (k) { return '<span class="qm ' + k + '">' + QMARK[k] + "</span> " + QWORD[k]; }).join(" · ") + "</p>" +
+      '<p class="rs">' + QNOTE + "</p><p class=\"rs\">조건마다 출처와 날짜를 붙였습니다. 기사 값은 정해진 기간이 지나면 '오래됨'으로 바뀌어 세지 않습니다. 지표 값(환율·원자재·D램 고정가)과 지수는 자동으로 다시 읽습니다.</p>", false, "");
+    var lk = qLinks(q);
+    if (lk) h += '<section class="sec nexthop"><p class="eyebrow2">이어지는 질문</p><div class="chips">' + lk + "</div></section>";
+    return h;
+  }
+  function qRow(q, opt) {
+    opt = opt || {};
+    var n = qNew(q), mine = opt.mine ? qMine(q) : [];
+    return '<a class="rw qrow" href="#q=' + esc(q.id) + '"><span class="rt"><b>' + qNo(q) + ". " + esc(q.name) + "</b>" + (n ? '<span class="tn new">새로 ' + n + "</span>" : "") + (qIsFollow(q.id) && !n ? '<span class="tn acc">챙기는 중</span>' : "") + "</span>" +
+      (opt.q === false ? "" : '<span class="tx">' + esc(q.q) + "</span>") +
+      '<span class="qmini">' + (q.s || []).map(function (s) { return '<span class="qmi' + ((q.top || []).indexOf(s.k) >= 0 ? " top" : "") + '"><i>' + qK(s.k) + "</i>" + qDots(s) + "</span>"; }).join("") + "</span>" +
+      '<span class="rs">가장 많이 켜진 쪽 · ' + esc(qTopText(q)) + (mine.length ? " · 내 종목 " + mine.slice(0, 3).map(nameOf).map(esc).join(", ") + (mine.length > 3 ? " 외 " + (mine.length - 3) : "") : "") + "</span></a>";
+  }
+  function renderQList() {
+    var h = '<header class="ch-head"><h1>시장 질문</h1><p class="sub">사건 하나로는 안 보이는, 시장 전체를 흔드는 질문 8개입니다. 질문마다 일어날 수 있는 시나리오 3개를 두고, 시나리오마다 켜지는 조건 4개를 출처와 함께 매일 아침 다시 매깁니다.</p></header>';
+    if (QS === null) return h + '<div class="empty"><b>시장 질문 자료를 아직 받지 못했습니다.</b></div>';
+    h += '<section class="sec"><div class="box">' + qList().map(function (q) { return qRow(q, { mine: true }); }).join("") + '</div><p class="rn">' + ["on", "part", "off", "unk"].map(function (k) { return '<span class="qm ' + k + '">' + QMARK[k] + "</span> " + QWORD[k]; }).join(" · ") + " · " + QNOTE + " " + esc(ymd(QS.asof)) + " 아침 기준.</p></section>";
+    var lg = ((QS && QS.log) || []).slice().reverse();
+    if (lg.length) h += '<section class="sec">' + secHead("최근 바뀐 조건") + '<div class="box">' + lg.slice(0, 6).map(qLogRow).join("") + "</div></section>";
+    var paths = [];
+    qList().forEach(function (q) { (q.links || []).forEach(function (l) { var t = qById(l.to); if (t) paths.push('<div class="rw"><span class="rt"><a href="#q=' + esc(q.id) + '"><b>' + esc(q.name) + '</b></a><i class="qarr" aria-hidden="true">→</i><a href="#q=' + esc(t.id) + '"><b>' + esc(t.name) + '</b></a></span><span class="rs">' + esc(l.t) + "</span></div>"); }); });
+    if (paths.length) h += '<details class="box"><summary class="bh">질문끼리 이어진 길 ' + paths.length + "개<span>▾</span></summary>" + paths.join("") + "</details>";
+    return h;
+  }
+  // 사건 탭 '지금' 맨 위: 질문 8개를 한 줄로
+  function qStrip() {
+    if (!qList().length) return "";
+    return '<section class="sec">' + secHead("시장 질문", "#q", "전체 보기") + '<div class="qstrip">' + qList().map(function (q) {
+      var t = qTops(q), n = qNew(q);
+      return '<a class="qchip" href="#q=' + esc(q.id) + '"><b>' + esc(q.name) + (n ? '<i class="qnew" aria-label="새로 바뀜"></i>' : "") + "</b><span class=\"qtx\">" + (t.length === 1 ? qK(t[0].k) + " " + esc(t[0].name) : t.length ? esc(qTopText(q, true)) : "켜진 조건 없음") + "</span>" + (t[0] ? qDots(t[0]) : "") + "</a>";
+    }).join("") + "</div></section>";
+  }
+  // 오늘 탭 칸: 입문 · 실전 · 전문
+  function qBegBlock(z) {
+    var L = qList(); if (!L.length) return "";
+    var d = Math.floor(Date.now() / 864e5), ch = L.filter(function (q) { return qLog(q).some(function (x) { return x.d >= today(-7); }); });
+    var q = ch.length ? ch[d % ch.length] : L[d % L.length], t = qTops(q);
+    return '<section class="sec zone">' + zoneHead(z, "요즘 시장이 묻는 질문", "#q", "질문 8개") + '<div class="box"><a class="rw" href="#q=' + esc(q.id) + '" style="text-decoration:none;color:inherit">' +
+      '<p class="eyebrow2">' + esc(q.name) + '</p><span class="st-q qbeg">' + esc(q.q) + "</span>" +
+      '<span class="rs"><b class="ink">쉽게 말하면</b> ' + esc(q.easy) + "</span>" +
+      (t.length ? '<span class="rs"><b class="ink">지금 숫자가 가리키는 쪽</b> ' + esc(qTopText(q)) + " (" + esc(qCnt(t[0])) + ")</span>" : "") +
+      '<span class="qgo">시나리오 3개 보기 →</span></a></div></section>';
+  }
+  function qMineBlock(z) {
+    var L = qList(); if (!L.length) return "";
+    var W = watch(), F = qFollows();
+    var mine = L.filter(function (q) { return F.indexOf(q.id) >= 0 || (W.length && qMine(q).length); });
+    var l = mine.length ? mine : L.slice().sort(function (a, b) { return qNew(b) - qNew(a) || qLog(b).length - qLog(a).length; }).slice(0, 3);
+    return '<section class="sec zone">' + zoneHead(z, mine.length ? "내 종목이 걸린 질문" : "시장 질문", "#q", "질문 8개") + (mine.length ? "" : '<p class="sec-sub">관심종목이 시나리오가 닿는 산업에 들어 있으면 여기에 모아 드려요.</p>') +
+      '<div class="box">' + l.slice(0, 4).map(function (q) { return qRow(q, { mine: true, q: false }); }).join("") + "</div></section>";
+  }
+  function qTable(z) {
+    var L = qList(); if (!L.length) return "";
+    return '<section class="sec zone">' + zoneHead(z, "질문 8개 상태표", "#q", "자세히") + '<div class="box"><table class="evt qtab"><thead><tr><th>질문</th><th>A</th><th>B</th><th>C</th><th class="nr">바뀜</th></tr></thead><tbody>' +
+      L.map(function (q) {
+        var lg = qLog(q).filter(function (x) { return x.d >= today(-7); }).length;
+        return '<tr><td><a href="#q=' + esc(q.id) + '">' + esc(q.name) + '</a><span class="evd">' + esc(qTopText(q, true)) + "</span></td>" +
+          (q.s || []).map(function (s) { return '<td class="' + ((q.top || []).indexOf(s.k) >= 0 ? "qtop" : "") + '">' + qDots(s) + "</td>"; }).join("") + '<td class="nr">' + (lg || "–") + "</td></tr>";
+      }).join("") + '</tbody></table></div><p class="rn">칸의 점 4개 = 시나리오마다 켜지는 조건 4개. ' + esc(ymd(QS.asof)) + " 아침 기준 · 바뀜은 7일.</p></section>";
+  }
+  // 내 종목 탭 · 회사 카드 · 산업 카드 · 사건 카드에 붙는 작은 표시
+  function qMyList() {
+    var L = qList(), W = watch(), F = qFollows(); if (!L.length) return "";
+    var l = L.filter(function (q) { return F.indexOf(q.id) >= 0 || (W.length && qMine(q).length); });
+    return '<section class="sec" id="qmy">' + secHead("내 종목이 걸린 시장 질문 " + l.length + "개", "#q", "질문 8개") +
+      (l.length ? '<div class="box">' + l.map(function (q) { return qRow(q, { mine: true, q: false }); }).join("") + '</div><p class="rn">지금 가장 많이 켜진 시나리오가 닿는 산업에 관심종목이 물건을 파는 회사로 들어 있거나(공급망 지도 기준), \'챙겨 보기\'를 누른 질문입니다.</p>'
+        : '<div class="empty"><b>내 종목이 걸린 질문이 아직 없습니다.</b><span>질문 카드에서 \'챙겨 보기\'를 누르면 여기에 모입니다.</span></div>') + "</section>";
+  }
+  function qOfChains(cs) {
+    return qList().map(function (q) {
+      var t = qTops(q), all = q.s || [];
+      var top = qHits(t).filter(function (h) { return cs.indexOf(h.c) >= 0; });
+      var any = top.length ? top : qHits(all).filter(function (h) { return cs.indexOf(h.c) >= 0; });
+      return any.length ? { q: q, onTop: !!top.length } : null;
+    }).filter(Boolean).sort(function (a, b) { return (b.onTop ? 1 : 0) - (a.onTop ? 1 : 0); });
+  }
+  function qLine(cs, what) {
+    var l = qOfChains(cs); if (!l.length) return "";
+    return '<div class="minebox qline"><p class="eyebrow2">' + esc(what) + "이 걸린 시장 질문</p><div class=\"chips sm\">" + l.slice(0, 4).map(function (x) {
+      return '<a class="chip" href="#q=' + esc(x.q.id) + '">' + esc(x.q.name) + ' <span class="code">' + (x.onTop ? esc(qTopText(x.q, true)) + " 쪽" : "다른 시나리오") + "</span></a>";
+    }).join("") + "</div></div>";
+  }
+  function qFactChip(f) {
+    var t = String(f.text || "").toLowerCase(), best = null;
+    qList().forEach(function (q) {
+      if (best) return;
+      if ((q.words || []).some(function (w) { return t.indexOf(w.toLowerCase()) >= 0; }) || (q.chains || []).indexOf(f.chain) >= 0) best = q;
+    });
+    return best ? '<a class="chip" href="#q=' + esc(best.id) + '">질문 · ' + esc(best.name) + "</a>" : "";
   }
 
   function hashKey() { try { return decodeURIComponent((location.hash || "").replace(/^#/, "")); } catch (e) { return ""; } }
@@ -5679,6 +6015,7 @@ body.sheet-on { overflow: hidden; }
     if (x === "find" || x.indexOf("find=") === 0) return [findPage("", renderFind(x.slice(5))), "찾기", "find"];
     if (x === "trust") return [findPage("trust", renderTrust()), "믿을 만한가", "find"];
     if (x === "prod" || x.indexOf("prod=") === 0) return [renderProd(x.slice(5)), "제품으로 찾기", "find"];
+    if (x === "q" || x.indexOf("q=") === 0) return [renderQ(x.slice(2)), qById(x.slice(2)) ? qById(x.slice(2)).name : "시장 질문", "events"];
     if (x.indexOf("co-") === 0 && coInfo(x.slice(3))) return [renderCompany(x.slice(3)), nameOf(x.slice(3)), null];
     if (x.indexOf("f-") === 0) return [renderFact(x.slice(2)), "사건 카드", null];
     if (x.indexOf("vs=") === 0) return [renderVs(x.slice(3)), "나란히 보기", null];
@@ -5955,16 +6292,16 @@ body.sheet-on { overflow: hidden; }
   function load(first) {
     return Promise.all([getJSON("config/chains.json"), getJSON("config/companies.json"),
       opt("data/digest.json"), opt("data/public_news.json"), opt("data/digest_month.json"), opt("data/brief.json"), opt("data/graph.json"), opt("data/earnings.json"), opt("data/metrics.json"), opt("data/reported.json"), opt("data/issues.json"), opt("data/catalysts.json"),
-      opt("data/prices/index.json"), opt("data/prices/reactions.json"), opt("data/deals.json"), opt("data/holdings.json"), opt("data/buzz.json"), opt("data/trends.json"), opt("data/themes.json"), opt("data/outlook_track.json"), opt("data/outlook.json"), opt("data/weights.json"), opt("data/lead.json"), opt("data/corrections.json"), opt("data/customers.json"), opt("config/spread_rules.json"), opt("data/customers_sec.json"), opt("data/confirm.json"), opt("config/score_rules.json"), opt("data/signal_score.json"), opt("config/glossary.json")])
+      opt("data/prices/index.json"), opt("data/prices/reactions.json"), opt("data/deals.json"), opt("data/holdings.json"), opt("data/buzz.json"), opt("data/trends.json"), opt("data/themes.json"), opt("data/outlook_track.json"), opt("data/outlook.json"), opt("data/weights.json"), opt("data/lead.json"), opt("data/corrections.json"), opt("data/customers.json"), opt("config/spread_rules.json"), opt("data/customers_sec.json"), opt("data/confirm.json"), opt("config/score_rules.json"), opt("data/signal_score.json"), opt("config/glossary.json"), opt("data/questions.json")])
       .then(function (r) {
         // 10분마다 다시 받되, 바뀐 것이 없거나 입력 중이면 화면을 건드리지 않는다
         var sig = r.slice(2).map(function (d) { return d && d.updated ? d.updated : (d ? "1" : "0"); }).join("|") + "|" + r[0].chains.length + "|" + Object.keys(r[1]).length;
         if (!first && (sig === SIG || typing())) return;
         SIG = sig;
         CHAINS = r[0].chains; CH = {}; ORDER = []; CHAINS.forEach(function (c) { CH[c.id] = c; ORDER.push(c.id); });
-        CO = r[1]; DIG = r[2]; AUX = r[3]; MON = r[4]; BRF = r[5]; GR = r[6]; EA = r[7]; MET = r[8]; REP = r[9]; ISS = r[10]; CAT = r[11]; SCC = {}; LADJ = null; ASK_NAMES = null; delete LZ["data/kb/index.json"]; delete LZP["data/kb/index.json"]; delete LZ["data/screen.json"]; delete LZP["data/screen.json"];
+        CO = r[1]; DIG = r[2]; AUX = r[3]; MON = r[4]; BRF = r[5]; GR = r[6]; EA = r[7]; MET = r[8]; REP = r[9]; ISS = r[10]; CAT = r[11]; SCC = {}; LADJ = null; QHOME = null; ASK_NAMES = null; delete LZ["data/kb/index.json"]; delete LZP["data/kb/index.json"]; delete LZ["data/screen.json"]; delete LZP["data/screen.json"];
         if (PIX && r[12] && PIX.updated !== r[12].updated) { LZ = {}; LZP = {}; }   // 주가가 새로 받아지면 종목별 주가 파일도 다시 받는다
-        PIX = r[12]; RX = r[13]; DEALS = r[14]; HOLD = r[15]; BUZZ = r[16]; TRN = r[17]; THM = r[18]; OTR = r[19]; OUTL = r[20]; WT = r[21]; LEAD = r[22]; FIX = r[23]; CU = r[24]; SPR = r[25]; SECU = r[26]; CONF = r[27]; SCR = r[28]; SIGS = r[29]; GLO = r[30]; if (SCR && SCR.quiet) { QUIET_MOVE = SCR.quiet.move_5d; QUIET_A20 = SCR.quiet.against_20d; QUIET_A60 = SCR.quiet.against_60d; } FIXBY = {}; ((FIX && FIX.rows) || []).forEach(function (x) { (FIXBY[x.id] = FIXBY[x.id] || []).push(x); });
+        PIX = r[12]; RX = r[13]; DEALS = r[14]; HOLD = r[15]; BUZZ = r[16]; TRN = r[17]; THM = r[18]; OTR = r[19]; OUTL = r[20]; WT = r[21]; LEAD = r[22]; FIX = r[23]; CU = r[24]; SPR = r[25]; SECU = r[26]; CONF = r[27]; SCR = r[28]; SIGS = r[29]; GLO = r[30]; QS = r[31]; if (SCR && SCR.quiet) { QUIET_MOVE = SCR.quiet.move_5d; QUIET_A20 = SCR.quiet.against_20d; QUIET_A60 = SCR.quiet.against_60d; } FIXBY = {}; ((FIX && FIX.rows) || []).forEach(function (x) { (FIXBY[x.id] = FIXBY[x.id] || []).push(x); });
         buildGraph();
         G = GR && window.SPREAD ? SPREAD.build(GR.edges, GR.peers || [], function (id) { var g = GR.names[id]; return !!g && g[1] === "—"; }, { rules: SPR, pair: spPair, groups: GR.groups || {} }) : null;
         indexFacts();

@@ -1,6 +1,7 @@
 name: 사이클 지표
 
 # 원자재·물가·환율 같은 산업 사이클 지표를 매일 받는다 (tools/cycle.py → data/cycle.json).
+# 받은 지표와 기사 값(data/q_readings.json)으로 시장 질문 시나리오 조건을 다시 매긴다 (tools/questions.py → data/questions.json).
 # 한국 시간 08:20 (FRED 는 미국 밤사이 갱신, 중국 선물은 전날 마감값). 지표 목록·받는 코드가 바뀌면 바로 한 번 돈다.
 on:
   schedule:
@@ -11,6 +12,9 @@ on:
       - "config/cycle.json"
       - "tools/cycle.py"
       - "data/cycle_readings.json"
+      - "config/questions.json"
+      - "data/q_readings.json"
+      - "tools/questions.py"
   workflow_dispatch:
 
 permissions:
@@ -34,7 +38,7 @@ jobs:
           python-version: "3.12"
 
       - name: 테스트
-        run: python -m unittest -q test_cycle.py
+        run: python -m unittest -q test_cycle.py test_questions.py
 
       - name: 지표 받기
         timeout-minutes: 14
@@ -42,11 +46,14 @@ jobs:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: python -u tools/cycle.py
 
+      - name: 시장 질문 조건 다시 매기기
+        run: python -u tools/questions.py
+
       - name: 결과 저장
         run: |
           git config user.name "cycle-bot"
           git config user.email "cycle-bot@users.noreply.github.com"
-          git add data/cycle.json
+          git add data/cycle.json data/questions.json
           if git diff --cached --quiet; then
             echo "바뀐 것 없음"
           else

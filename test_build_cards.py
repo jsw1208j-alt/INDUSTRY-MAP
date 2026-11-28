@@ -340,6 +340,14 @@ class TestFinV2(unittest.TestCase):
         self.assertEqual(ys, [2020, 2019, 2018])                                  # 2022(2곳)·2021(1곳)은 뒤로, SEC 는 안 셈
         self.assertEqual(bc.pick_hist_years([], TODAY, 2), [2022, 2021])
 
+    def test_stock_kind_free_text(self):
+        self.assertEqual(bc.stock_kind("보통주식"), "보통주")
+        self.assertEqual(bc.stock_kind("의결권 없는 주식"), "우선주")
+        self.assertEqual(bc.stock_kind("합 계"), "합계")
+        self.assertIsNone(bc.stock_kind("비고"))
+        st = bc.stock_from([{"se": "합 계", "istc_totqy": "1,000", "tesstk_co": "10", "distb_stock_co": "990"}])
+        self.assertEqual(st["보통주"]["float"], 990)                            # 한 종류만 있으면 합계 = 보통주
+
     def test_shares_struct(self):
         st = {"보통주": {"issued": 100, "treasury": 10, "float": 90}, "우선주": {"issued": 20, "treasury": None, "float": 20}, "_date": "20260930"}
         self.assertEqual(bc.shares_struct(st), {"date": "20260930", "common": 100, "common_treasury": 10, "common_float": 90,

@@ -720,13 +720,37 @@ def dividends_from(rows):
     return out
 
 
+STOCK_SEEN = {}     # 알아보지 못한 '구분' 글자 → 횟수 (Actions 기록으로 확인용)
+
+
+def stock_kind(se):
+    """주식의 총수 현황 '구분' 칸 → 보통주·우선주·합계. 회사가 직접 적는 칸이라 '보통주식', '의결권 있는 주식', '합 계' 처럼 제각각이다"""
+    nm = re.sub(r"\s", "", se or "")
+    if not nm:
+        return None
+    if "합계" in nm or nm in ("계", "총계"):
+        return "합계"
+    if "우선" in nm or "종류" in nm or "의결권없는" in nm:
+        return "우선주"
+    if "보통" in nm or "의결권있는" in nm:
+        return "보통주"
+    return None
+
+
 def stock_from(rows):
     out = {}
     for r in rows:
-        se = (r.get("se") or "").strip()
-        if se in ("보통주", "우선주", "합계"):
-            out[se] = {"issued": amt(r.get("istc_totqy")), "treasury": amt(r.get("tesstk_co")),
-                       "float": amt(r.get("distb_stock_co"))}
+        kind = stock_kind(r.get("se"))
+        if kind is None:
+            k = re.sub(r"\s", "", r.get("se") or "")[:20]
+            STOCK_SEEN[k] = STOCK_SEEN.get(k, 0) + 1
+            continue
+        if kind in out:                                  # 같은 종류가 두 줄이면 처음 것
+            continue
+        out[kind] = {"issued": amt(r.get("istc_totqy")), "treasury": amt(r.get("tesstk_co")),
+                     "float": amt(r.get("distb_stock_co"))}
+    if "보통주" not in out and "우선주" not in out and "합계" in out:
+        out["보통주"] = out["합계"]                       # 한 종류만 발행한 회사는 합계 = 보통주
     if out and rows and rows[0].get("stlm_dt"):
         out["_date"] = str(rows[0]["stlm_dt"]).replace("-", "")
     return out or None
@@ -988,6 +1012,9 @@ def collect_dart(d, m, ids, today, log=print, deadline=None, hist_years=None, ha
                     rec["stock"] = stock_from(st.get("list", []))
                 except FetchError:
                     pass
+            if not rec["stock"] and cid not in have_shares:
+                k = "(빈 응답)" if not st.get("list") else "(읽은 줄 없음)"
+                STOCK_SEEN[k] = STOCK_SEEN.get(k, 0) + 1
             if annual:
                 ay = max(annual, key=int)
                 al = d.get("alotMatter.json", corp_code=corp[cid], bsns_year=ay, reprt_code="11011")
@@ -1001,6 +1028,8 @@ def collect_dart(d, m, ids, today, log=print, deadline=None, hist_years=None, ha
     out = run_parallel(ids, detail, deadline, log, "DART")
     log("DART 호출 %d회, 숫자 채운 회사 %d곳 (%.0f초)" % (d.calls, len(out), time.monotonic() - t0))
     log_coverage(out, "DART", log)
+    if STOCK_SEEN:
+        log("  주식 수 '구분' 못 읽은 글자: %s" % ", ".join("%s %d" % kv for kv in sorted(STOCK_SEEN.items(), key=lambda kv: -kv[1])[:15]))
     return out
 
 

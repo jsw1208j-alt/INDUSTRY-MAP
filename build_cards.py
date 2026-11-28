@@ -53,7 +53,9 @@ REPRT_Q = {"11013": 1, "11012": 2, "11014": 3, "11011": 4}
 REPRT_NAME = {"11013": "1분기보고서", "11012": "반기보고서", "11014": "3분기보고서", "11011": "사업보고서"}
 STALE_DAYS = 120
 QUARTERS_SHOWN = 5
-QHIST = 16          # 조건 검색 성적표(tools/screen_eval.py)용 분기 기록 (화면에는 안 보임, _fin.qhist)
+QHIST = 48          # 조건 검색 성적표(tools/screen_eval.py)용 분기 기록 (화면에는 안 보임, _fin.qhist). 2015년부터 약 12년
+HIST_FROM = 2015    # DART 주요계정(fnlttMultiAcnt)이 주는 가장 오래된 해
+HIST_SHARE = 0.25   # 오래된 분기 받기에 쓰는 시간: 전체 예산의 이 비율까지
 
 
 # ───────────────────────── 공통
@@ -489,6 +491,9 @@ def extract_main(rows):
                 out[f] = {"amt": a, "cum": c if (f in IS_FIELDS and c is not None) else a}
                 break
     out["_fs"] = "연결" if has_cfs else "별도"
+    rc = next((str(r.get("rcept_no") or "") for r in use if re.fullmatch(r"\d{14}", str(r.get("rcept_no") or ""))), "")
+    if rc:                                          # 접수번호 앞 8자리 = 공시 접수일 (그날부터 시장이 안 숫자)
+        out["_filed"] = "%s-%s-%s" % (rc[:4], rc[4:6], rc[6:8])
     return out
 
 
@@ -505,9 +510,10 @@ def plabel(y, r):
     return "%dQ%02d" % (REPRT_Q[r], int(y) % 100)
 
 
-def quarters_from(periods, n=QUARTERS_SHOWN):
+def quarters_from(periods, n=QUARTERS_SHOWN, filed=False):
     """periods: {(연도, 보고서코드): extract_main 결과} → 분기 단독 실적 목록(억 원).
-    분기 값은 누적 값의 차이로 만든다: 2Q = 반기누적 − 1Q누적, 4Q = 연간 − 3Q누적."""
+    분기 값은 누적 값의 차이로 만든다: 2Q = 반기누적 − 1Q누적, 4Q = 연간 − 3Q누적.
+    filed=True 면 그 분기 보고서의 접수일(f)도 붙인다 (성적표가 '그날 알 수 있었던 숫자'만 쓰게)."""
     order = ["11013", "11012", "11014", "11011"]
     rows = []
     years = sorted({int(y) for y, _ in periods})
@@ -520,6 +526,8 @@ def quarters_from(periods, n=QUARTERS_SHOWN):
                 prev_ok = {f: False for f in IS_FIELDS}
                 continue
             row = {"p": plabel(y, r), "_y": y, "_q": REPRT_Q[r]}
+            if filed and p.get("_filed"):
+                row["f"] = p["_filed"]
             for f in IS_FIELDS:
                 cum = (p.get(f) or {}).get("cum")
                 if cum is not None and prev_ok[f]:
@@ -554,21 +562,144 @@ def annual_margins(annual):
     return rows
 
 
+# 전체 재무제표(fnlttSinglAcntAll)에서 뽑을 계정 (2026-11-28 재무 v2).
+# 한국 회사는 표준계정 ID 대신 회사 자체 ID('-표준계정코드 미사용-', 'entity…')를 쓰는 일이 많아
+# ID 로 못 찾으면 띄어쓰기를 지운 계정명 정규식으로 찾는다.
+#   이름: (재무제표 종류, 표준 ID들, 계정명 정규식, 방식)
+#   방식 first = 처음 맞는 한 줄, sum = 맞는 줄을 (같은 이름은 한 번만) 더함, abs = 처음 한 줄의 절댓값
+IS_SJ = ("IS", "CIS")
+ALL_ACCOUNTS = {
+    "cash": (("BS",), ("ifrs-full_CashAndCashEquivalents",), r"^현금및현금성자산$", "first"),
+    "cfo": (("CF",), ("ifrs-full_CashFlowsFromUsedInOperatingActivities",), r"^영업활동.*현금흐름$", "first"),
+    "capex": (("CF",), ("ifrs-full_PurchaseOfPropertyPlantAndEquipment",
+                         "ifrs-full_PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities",
+                         "dart_PurchaseOfPropertyPlantAndEquipment"), r"^유형자산의?(취득|구입|증가)", "abs"),
+    "capex_int": (("CF",), ("ifrs-full_PurchaseOfIntangibleAssets",
+                             "ifrs-full_PurchaseOfIntangibleAssetsClassifiedAsInvestingActivities",
+                             "dart_PurchaseOfIntangibleAssets"), r"^무형자산의?(취득|구입|증가)", "abs"),
+    "lease_pay": (("CF",), ("ifrs-full_PaymentsOfLeaseLiabilitiesClassifiedAsFinancingActivities",
+                             "ifrs-full_PaymentsOfFinanceLeaseLiabilitiesClassifiedAsFinancingActivities",
+                             "dart_RepaymentsOfLeaseLiabilities"), r"^(금융)?리스(부채|료)의?(상환|지급|감소)", "abs"),
+    "int_paid": (("CF",), ("ifrs-full_InterestPaidClassifiedAsOperatingActivities",
+                            "ifrs-full_InterestPaidClassifiedAsFinancingActivities"), r"^이자(의)?지급(액)?$", "abs"),
+    "dna": (("CF",), ("ifrs-full_AdjustmentsForDepreciationAndAmortisationExpense",
+                       "ifrs-full_AdjustmentsForDepreciationExpense", "ifrs-full_AdjustmentsForAmortisationExpense"),
+            r"^(유형자산|사용권자산|투자부동산)?감가상각비$|^(무형자산)?상각비$", "sum"),
+    "debt": (("BS",), ("ifrs-full_ShortTermBorrowings", "ifrs-full_LongtermBorrowings",
+                        "ifrs-full_CurrentPortionOfLongtermBorrowings", "dart_ShortTermBorrowings",
+                        "dart_LongTermBorrowingsGross", "dart_BondsIssued", "dart_CurrentPortionOfLongTermBorrowings"),
+             r"^(단기|장기|유동성장기|유동|비유동)?차입금$|^유동성장기부채$|^(유동성)?(사채|전환사채|신주인수권부사채|교환사채)$", "sum"),
+    "lease_liab": (("BS",), ("ifrs-full_LeaseLiabilities", "ifrs-full_CurrentLeaseLiabilities",
+                              "ifrs-full_NoncurrentLeaseLiabilities"), r"^(유동|비유동)?리스부채$", "sum"),
+    "contract_liab": (("BS",), ("ifrs-full_ContractLiabilities", "ifrs-full_CurrentContractLiabilities",
+                                 "ifrs-full_NoncurrentContractLiabilities"),
+                      r"^(유동|비유동)?(계약부채|선수금|초과청구공사)$", "sum"),
+    "contract_asset": (("BS",), ("ifrs-full_ContractAssets", "ifrs-full_CurrentContractAssets",
+                                  "ifrs-full_NoncurrentContractAssets"), r"^(유동|비유동)?(계약자산|미청구공사)$", "sum"),
+    "equity_parent": (("BS",), ("ifrs-full_EquityAttributableToOwnersOfParent",), r"^지배기업.*(소유주|지분)", "first"),
+    "ni_parent": (IS_SJ, ("ifrs-full_ProfitLossAttributableToOwnersOfParent",), r"^지배기업.*(소유주|지분)", "first"),
+    "tax": (IS_SJ, ("ifrs-full_IncomeTaxExpenseContinuingOperations",), r"^(계속영업)?법인세(비용|수익)(\((수익|이익|비용)\))?$", "first"),
+    "pretax": (IS_SJ, ("ifrs-full_ProfitLossBeforeTax",), r"^(계속영업)?법인세(비용)?차감전.*(이익|손익|손실)", "first"),
+    "int_exp": (IS_SJ, ("ifrs-full_InterestExpense", "dart_InterestExpenseFinanceExpense"), r"^이자비용$", "first"),
+}
+# 유형자산 취득을 한 줄로 안 적고 토지·건물·기계장치 … 로 나눠 적는 회사
+CAPEX_PARTS = re.compile(r"^(토지|건물|구축물|기계장치|차량운반구|공구와기구|공구기구|공기구비품|비품|집기비품|"
+                         r"건설중인자산|시설장치|선박|기타유형자산)의?(취득|구입|증가)$")
+FLOW_FIELDS = ("cfo", "capex", "capex_int", "lease_pay", "int_paid", "dna", "ni_parent", "tax", "pretax", "int_exp")
+FIN_SECTION = re.compile(r"^재무활동.*현금흐름$")
+INV_SECTION = re.compile(r"^투자활동.*현금흐름$")
+CF_ABS = ("capex", "capex_int", "lease_pay", "int_paid")
+
+
+def _nm(r):
+    return re.sub(r"\s", "", r.get("account_nm") or "")
+
+
+def _vals(r, sj):
+    """한 줄 → (이번 값, 작년 같은 시점 값). 손익은 누적(add) 칸이 있으면 누적, 현금흐름은 원래 누적, 재무상태는 기말."""
+    if sj in IS_SJ:
+        cur = amt(r.get("thstrm_add_amount"))
+        prev = amt(r.get("frmtrm_add_amount"))
+        return (cur if cur is not None else amt(r.get("thstrm_amount")),
+                prev if prev is not None else amt(r.get("frmtrm_amount")))
+    return amt(r.get("thstrm_amount")), amt(r.get("frmtrm_amount"))
+
+
 def extract_all(rows):
-    """전체 재무제표 → 현금, 영업활동 현금흐름(누적), 유형자산 취득(누적). 원 단위."""
-    want = {
-        "cash": ("BS", "ifrs-full_CashAndCashEquivalents"),
-        "cfo": ("CF", "ifrs-full_CashFlowsFromUsedInOperatingActivities"),
-        "capex": ("CF", "ifrs-full_PurchaseOfPropertyPlantAndEquipment"),
-    }
-    out = {}
-    for k, (sj, aid) in want.items():
-        for r in rows:
-            if r.get("sj_div") == sj and r.get("account_id") == aid:
-                v = amt(r.get("thstrm_amount"))
-                if v is not None:
-                    out[k] = v
-                    break
+    """전체 재무제표 → {이름: 이번 값(원)} + _prev(작년 같은 시점 누적, 흐름 항목만) + _how(찾은 방법) + int_cls(이자 지급 분류).
+    재무제표 종류는 연결(CFS)을 먼저 쓰고, 이 함수에는 한 종류의 행만 넘어온다고 본다."""
+    out, prev, how = {}, {}, {}
+    if not rows:
+        return out
+    rows = list(rows)                               # DART 가 주는 순서 = 재무제표에 적힌 순서
+    section, sec_of = None, []
+    for r in rows:                                  # 현금흐름표의 각 줄이 어느 활동 구간인지 (이자 지급 분류용)
+        if r.get("sj_div") == "CF":
+            nm = _nm(r)
+            if INV_SECTION.match(nm):
+                section = "inv"
+            elif FIN_SECTION.match(nm):
+                section = "fin"
+            elif re.match(r"^영업활동.*현금흐름$", nm):
+                section = "op"
+        sec_of.append(section)
+    for name, (sjs, ids, pat, mode) in ALL_ACCOUNTS.items():
+        rx = re.compile(pat)
+        if mode == "sum":                           # 더하는 항목은 ID·이름 어느 쪽으로 잡혀도 모은다 (같은 이름은 한 번)
+            hit = [i for i, r in enumerate(rows) if r.get("sj_div") in sjs and (r.get("account_id") in ids or rx.search(_nm(r)))]
+            by = "id" if hit and all(rows[i].get("account_id") in ids for i in hit) else "nm"
+        else:
+            hit = [i for i, r in enumerate(rows) if r.get("sj_div") in sjs and r.get("account_id") in ids]
+            by = "id"
+            if not hit:
+                hit = [i for i, r in enumerate(rows) if r.get("sj_div") in sjs and rx.search(_nm(r))]
+                by = "nm"
+        if sjs == IS_SJ and hit:                    # 손익계산서(IS)를 포괄손익계산서(CIS)보다 먼저
+            hit.sort(key=lambda i: (rows[i].get("sj_div") != "IS", i))
+        if not hit and name == "capex":
+            hit = [i for i, r in enumerate(rows) if r.get("sj_div") == "CF" and CAPEX_PARTS.match(_nm(r))]
+            by, mode = "parts", "sum"
+        if not hit:
+            continue
+        if mode == "sum":
+            seen, cur, pv, ok_prev = set(), None, None, True
+            for i in hit:
+                key = _nm(rows[i]) or rows[i].get("account_id")
+                if key in seen:
+                    continue
+                seen.add(key)
+                c, p = _vals(rows[i], rows[i].get("sj_div"))
+                if c is None:
+                    continue
+                cur = (cur or 0) + (abs(c) if name == "capex" else c)
+                if p is None:
+                    ok_prev = False
+                else:
+                    pv = (pv or 0) + (abs(p) if name == "capex" else p)
+            if name == "dna" and any(rows[i].get("account_id") == ids[0] for i in hit):
+                i = next(i for i in hit if rows[i].get("account_id") == ids[0])   # 감가상각+상각 합계 줄이 있으면 그것만
+                cur, pv = _vals(rows[i], "CF")
+                ok_prev = pv is not None
+            if cur is None:
+                continue
+            out[name], how[name] = cur, by
+            if name in FLOW_FIELDS and ok_prev and pv is not None:
+                prev[name] = pv
+        else:
+            for i in hit:
+                c, p = _vals(rows[i], rows[i].get("sj_div"))
+                if c is None:
+                    continue
+                if name in CF_ABS:
+                    c, p = abs(c), (abs(p) if p is not None else None)
+                out[name], how[name] = c, by
+                if name in FLOW_FIELDS and p is not None:
+                    prev[name] = p
+                if name == "int_paid":
+                    out["int_cls"] = ("fin" if rows[i].get("account_id") == ids[1] else "op") if by == "id" \
+                        else ("fin" if sec_of[i] == "fin" else "op")
+                break
+    out["_prev"], out["_how"] = prev, how
     return out
 
 
@@ -630,6 +761,43 @@ def kr_deadline(latest, today):
             "status": "법정 기한 · 12월 결산 기준"}
 
 
+BS_X_FIELDS = ("debt", "lease_liab", "contract_liab", "contract_asset", "equity_parent")
+
+
+def ttm_from(cur, annual_prev, is_annual):
+    """흐름 항목의 최근 4분기 합(TTM) = 올해 누적 + 작년 연간 − 작년 같은 시점 누적.
+    최신 보고서가 사업보고서면 그 연간 값. 셋 중 하나라도 없으면 None (부분 연환산은 하지 않는다)."""
+    out = {}
+    prev = (cur or {}).get("_prev") or {}
+    for f in FLOW_FIELDS:
+        c = (cur or {}).get(f)
+        if c is None:
+            continue
+        if is_annual:
+            out[f] = c
+            continue
+        a, p = (annual_prev or {}).get(f), prev.get(f)
+        if a is not None and p is not None:
+            out[f] = c + a - p
+    return out
+
+
+def shares_struct(st):
+    """stock_from 결과 → 계산용 주식 수 {date, common, common_treasury, common_float, pref, pref_treasury, pref_float}"""
+    if not st:
+        return None
+    out = {"date": st.get("_date", "")}
+    for k, key in (("보통주", "common"), ("우선주", "pref")):
+        v = st.get(k) or {}
+        if v.get("issued"):
+            out[key] = v["issued"]
+            if v.get("treasury") is not None:
+                out[key + "_treasury"] = v["treasury"]
+            if v.get("float"):
+                out[key + "_float"] = v["float"]
+    return out if len(out) > 1 else None
+
+
 def normalize_dart(rec, today):
     ly, lr = rec["latest"]
     latest = rec["periods"][rec["latest"]]
@@ -642,7 +810,7 @@ def normalize_dart(rec, today):
         "src": "dart", "cur": "KRW", "fs_word": latest.get("_fs", "연결"),
         "period_name": "%s년 %s" % (ly, REPRT_NAME[lr]),
         "quarters": quarters_from(rec["periods"]),
-        "qhist": quarters_from(rec["periods"], n=QHIST),
+        "qhist": quarters_from(rec["periods"], n=QHIST, filed=True),
         "annual": annual_margins(rec["annual"])[-10:],
         "bs": {f: eok((latest.get(f) or {}).get("amt")) for f in BS_FIELDS if f != "cash"},
         "cf": {"cfo": eok(al.get("cfo")), "capex": eok(abs(al["capex"])) if al.get("capex") is not None else None,
@@ -651,6 +819,22 @@ def normalize_dart(rec, today):
         "calendar": [x for x in [kr_deadline(rec["latest"], today)] if x],
     }
     fin["bs"]["cash"] = eok(al.get("cash"))
+    if latest.get("_filed"):
+        fin["filed"] = latest["_filed"]
+    # 재무 v2 재료 (화면에는 안 나옴): 재무상태 추가 항목, 최근 4분기 흐름 합, 계정을 찾은 방법
+    bx = {f: eok(al.get(f)) for f in BS_X_FIELDS if al.get(f) is not None}
+    if bx:
+        fin["bs_x"] = bx
+    tt = ttm_from(al, rec.get("all_annual"), lr == "11011")
+    if tt:
+        fin["ttm"] = dict({f: eok(v) for f, v in tt.items()}, end=plabel(ly, lr))
+        if al.get("int_cls") and "int_paid" in tt:
+            fin["ttm"]["int_cls"] = al["int_cls"]
+    if al.get("_how"):
+        fin["_cov"] = al["_how"]
+    sh = shares_struct(rec.get("stock"))
+    if sh:
+        fin["shares"] = sh
     dv = rec.get("div")
     if dv:
         fin["div"] = {"years": dv["years"], "unit": "원",
@@ -717,11 +901,18 @@ def collect_dart(d, m, ids, today, log=print, deadline=None):
     wanted += [(str(yy), "11011") for yy in range(y - 11, y - 1)]
     # 3년 전까지의 분기 보고서 (성적표용 분기 기록 qhist). 맨 뒤에 두어 시간 예산이 모자라면 이것부터 빠진다
     wanted += [(str(yy), r) for yy in (y - 2, y - 3) for r in ("11013", "11012", "11014")]
+    # 그보다 오래된 분기 (DART 주요계정은 2015년부터). 끝난 해라 숫자가 안 바뀌므로 지난번 카드 기록과 합쳐 쓰고(merge_qhist),
+    # 회사별 상세를 받을 시간을 뺏지 않게 전체 예산의 HIST_SHARE 까지만 쓴다
+    old = [(str(yy), r) for yy in range(y - 4, HIST_FROM - 1, -1) for r in ("11013", "11012", "11014")]
+    hist_deadline = (t0 + (deadline - t0) * HIST_SHARE) if deadline else None
     batches = [ids[i:i + 100] for i in range(0, len(ids), 100)]
     fails = 0
-    for yy, r in wanted:
+    for yy, r in wanted + old:
         if deadline and time.monotonic() > deadline:
             log("  주요계정: 시간 예산이 다 돼 멈춤")
+            break
+        if (yy, r) in old and hist_deadline and time.monotonic() > hist_deadline:
+            log("  주요계정: 오래된 분기는 %s년 %s 에서 멈춤 (다음 실행에 이어 받음)" % (yy, REPRT_NAME[r]))
             break
         if fails >= 5:
             raise FetchError("주요계정 요청이 연달아 실패함")
@@ -737,7 +928,7 @@ def collect_dart(d, m, ids, today, log=print, deadline=None):
                 ex = extract_main(rows)
                 if ex.get("rev") or ex.get("op") or ex.get("assets"):
                     periods[cid][(yy, r)] = ex
-    log("DART 주요계정 %d개 기간 받음 (%.0f초)" % (len(wanted), time.monotonic() - t0))
+    log("DART 주요계정 %d개 기간 받음 (%.0f초)" % (len(wanted) + len(old), time.monotonic() - t0))
 
     since = (today - timedelta(days=90)).strftime("%Y%m%d")
 
@@ -749,10 +940,20 @@ def collect_dart(d, m, ids, today, log=print, deadline=None):
         annual = {k[0]: v for k, v in ps.items() if k[1] == "11011"}
         rec = {"periods": ps, "latest": latest, "annual": annual}
         try:
+            fs_div = "CFS"
             fs = d.get("fnlttSinglAcntAll.json", corp_code=corp[cid], bsns_year=latest[0], reprt_code=latest[1], fs_div="CFS")
             if not fs.get("list"):
+                fs_div = "OFS"
                 fs = d.get("fnlttSinglAcntAll.json", corp_code=corp[cid], bsns_year=latest[0], reprt_code=latest[1], fs_div="OFS")
             rec["all"] = extract_all(fs.get("list", []))
+            if latest[1] != "11011" and rec["all"]:
+                # 최근 4분기 합(TTM)용 작년 사업보고서. 작년 같은 시점 누적은 이번 보고서의 전기 칸에 이미 있다
+                try:
+                    fa = d.get("fnlttSinglAcntAll.json", corp_code=corp[cid], bsns_year=str(int(latest[0]) - 1),
+                               reprt_code="11011", fs_div=fs_div)
+                    rec["all_annual"] = extract_all(fa.get("list", []))
+                except FetchError as e:
+                    log("  %s 작년 사업보고서 실패: %s" % (cid, e))
             st = d.get("stockTotqySttus.json", corp_code=corp[cid], bsns_year=latest[0], reprt_code=latest[1])
             rec["stock"] = stock_from(st.get("list", []))
             if annual:
@@ -767,7 +968,29 @@ def collect_dart(d, m, ids, today, log=print, deadline=None):
 
     out = run_parallel(ids, detail, deadline, log, "DART")
     log("DART 호출 %d회, 숫자 채운 회사 %d곳 (%.0f초)" % (d.calls, len(out), time.monotonic() - t0))
+    log_coverage(out, "DART", log)
     return out
+
+
+def log_coverage(out, label, log):
+    """재무 v2 재료가 몇 곳에서 채워졌나 (계정 매핑이 실제 공시에서 먹히는지 Actions 기록으로 확인)"""
+    if not out:
+        return
+    n = len(out)
+    c = {}
+    for fin in out.values():
+        for f, v in (fin.get("ttm") or {}).items():
+            if f not in ("end", "int_cls") and v is not None:
+                c["ttm." + f] = c.get("ttm." + f, 0) + 1
+        for f in (fin.get("bs_x") or {}):
+            c["bs." + f] = c.get("bs." + f, 0) + 1
+        for f, how in (fin.get("_cov") or {}).items():
+            c["by_%s.%s" % (how, f)] = c.get("by_%s.%s" % (how, f), 0) + 1
+        if fin.get("shares"):
+            c["shares"] = c.get("shares", 0) + 1
+        if len(fin.get("qhist") or []) >= 20:
+            c["qhist>=20"] = c.get("qhist>=20", 0) + 1
+    log("%s 재무 v2 채움 (%d곳 중): %s" % (label, n, ", ".join("%s %d" % (k, v) for k, v in sorted(c.items()))))
 
 
 # ───────────────────────── SEC 해석
@@ -783,7 +1006,25 @@ SEC_DUR = {
               ("ifrs-full", "PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities"),
               ("ifrs-full", "PurchaseOfPropertyPlantAndEquipment")],
     "dps": [("us-gaap", "CommonStockDividendsPerShareDeclared"), ("us-gaap", "CommonStockDividendsPerShareCashPaid")],
+    # 재무 v2 재료 (최근 4분기 합 TTM 으로 저장)
+    "capex_int": [("us-gaap", "PaymentsToAcquireIntangibleAssets"),
+                  ("ifrs-full", "PurchaseOfIntangibleAssetsClassifiedAsInvestingActivities")],
+    "lease_pay": [("us-gaap", "FinanceLeasePrincipalPayments"),
+                  ("ifrs-full", "PaymentsOfLeaseLiabilitiesClassifiedAsFinancingActivities")],
+    "int_paid": [("us-gaap", "InterestPaidNet"), ("us-gaap", "InterestPaid"),
+                 ("ifrs-full", "InterestPaidClassifiedAsOperatingActivities"),
+                 ("ifrs-full", "InterestPaidClassifiedAsFinancingActivities")],
+    "dna": [("us-gaap", "DepreciationDepletionAndAmortization"), ("us-gaap", "DepreciationAmortizationAndAccretionNet"),
+            ("us-gaap", "DepreciationAndAmortization"), ("us-gaap", "Depreciation"),
+            ("ifrs-full", "AdjustmentsForDepreciationAndAmortisationExpense")],
+    "tax": [("us-gaap", "IncomeTaxExpenseBenefit"), ("ifrs-full", "IncomeTaxExpenseContinuingOperations")],
+    "pretax": [("us-gaap", "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest"),
+               ("us-gaap", "IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments"),
+               ("ifrs-full", "ProfitLossBeforeTax")],
+    "int_exp": [("us-gaap", "InterestExpense"), ("us-gaap", "InterestExpenseNonoperating"),
+                ("us-gaap", "InterestExpenseDebt")],
 }
+SEC_TTM = ("cfo", "capex", "capex_int", "lease_pay", "int_paid", "dna", "ni", "tax", "pretax", "int_exp")
 SEC_INST = {
     "assets": [("us-gaap", "Assets"), ("ifrs-full", "Assets")],
     "liab": [("us-gaap", "Liabilities"), ("ifrs-full", "Liabilities")],
@@ -792,6 +1033,20 @@ SEC_INST = {
     "cur_assets": [("us-gaap", "AssetsCurrent"), ("ifrs-full", "CurrentAssets")],
     "cur_liab": [("us-gaap", "LiabilitiesCurrent"), ("ifrs-full", "CurrentLiabilities")],
     "cash": [("us-gaap", "CashAndCashEquivalentsAtCarryingValue"), ("ifrs-full", "CashAndCashEquivalents")],
+    # 재무 v2 재료: 차입금은 조각별로 받아 normalize_sec 에서 더한다
+    "debt_lt": [("us-gaap", "LongTermDebt"), ("us-gaap", "LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities")],
+    "debt_lt_nc": [("us-gaap", "LongTermDebtNoncurrent"), ("us-gaap", "LongTermDebtAndCapitalLeaseObligations")],
+    "debt_lt_c": [("us-gaap", "LongTermDebtCurrent"), ("us-gaap", "LongTermDebtAndCapitalLeaseObligationsCurrent")],
+    "debt_st": [("us-gaap", "ShortTermBorrowings"), ("us-gaap", "CommercialPaper")],
+    "debt_ifrs": [("ifrs-full", "Borrowings")],
+    "oplease_liab": [("us-gaap", "OperatingLeaseLiability")],
+    "finlease_liab": [("us-gaap", "FinanceLeaseLiability")],
+    "lease_ifrs": [("ifrs-full", "LeaseLiabilities")],
+    "contract_liab": [("us-gaap", "ContractWithCustomerLiability"), ("us-gaap", "ContractWithCustomerLiabilityCurrent"),
+                      ("ifrs-full", "ContractLiabilities")],
+    "contract_asset": [("us-gaap", "ContractWithCustomerAssetNet"), ("us-gaap", "ContractWithCustomerAssetNetCurrent"),
+                       ("ifrs-full", "ContractAssets")],
+    "equity_parent": [("us-gaap", "StockholdersEquity"), ("ifrs-full", "EquityAttributableToOwnersOfParent")],
 }
 
 
@@ -817,7 +1072,7 @@ def extract_sec(facts_json):
     cur = sec_currency(facts)
     if not cur:
         return None
-    q, a, inst = {}, {}, {}
+    q, a, inst, ytd, first = {}, {}, {}, {}, {}
 
     def put(store, field, key, val, start, prio, filed):
         old = store.setdefault(field, {}).get(key)
@@ -834,6 +1089,12 @@ def extract_sec(facts_json):
                 store = q if 80 <= days <= 100 else (a if 350 <= days <= 380 else None)
                 if store is not None:
                     put(store, field, e["end"][:10], e["val"], e["start"][:10], prio, e.get("filed", ""))
+                if field in SEC_TTM and 80 <= days <= 380:     # 10-Q 현금흐름은 연초부터 누적(3·6·9개월)이라 기간별로 모아 둔다
+                    put(ytd, field, (e["start"][:10], e["end"][:10]), e["val"], e["start"][:10], prio, e.get("filed", ""))
+                if field in IS_FIELDS and e.get("filed") and 80 <= days <= 100:   # 그 분기 숫자가 처음 공시된 날
+                    k = e["end"][:10]
+                    if k not in first or e["filed"] < first[k]:
+                        first[k] = e["filed"]
     for field, tags in SEC_INST.items():
         for prio, (tax, tag) in enumerate(tags):
             for e in (((facts.get(tax) or {}).get(tag) or {}).get("units", {}).get(cur) or []):
@@ -857,7 +1118,38 @@ def extract_sec(facts_json):
             inside = [v[0] for k, v in qs.items() if s + timedelta(days=60) < _d(k) <= e - timedelta(days=60)]
             if len(inside) == 3:
                 qs[end] = (val - sum(inside), None, 9, "")
-    return {"cur": cur, "q": q, "a": a, "i": inst, "shares": shares}
+                af = ann[end][3]
+                if af and (end not in first or af < first[end]):
+                    first[end] = af
+    return {"cur": cur, "q": q, "a": a, "i": inst, "shares": shares, "ytd": ytd, "first": first}
+
+
+def sec_ttm(entries):
+    """{(시작, 끝): (값, …)} (한 항목의 연초부터 누적 사실들) → (TTM 값, 끝 날짜).
+    TTM = 올해 누적 + 작년 연간 − 작년 같은 기간 누적. 가장 최근 끝 날짜가 연간이면 그 값."""
+    if not entries:
+        return None, None
+    end = max(k[1] for k in entries)
+    E = _d(end)
+    ann = sorted((k for k in entries if 350 <= (_d(k[1]) - _d(k[0])).days <= 380), key=lambda k: k[1])
+    for k in ann:
+        if abs((_d(k[1]) - E).days) <= 7:
+            return entries[k][0], end
+    prior = [k for k in ann if _d(k[1]) < E]
+    if not prior:
+        return None, None
+    A = prior[-1]
+    fy_start = _d(A[1]) + timedelta(days=1)
+    cur = [k for k in entries if k[1] == end and abs((_d(k[0]) - fy_start).days) <= 10]
+    if not cur:
+        return None, None
+    c = cur[0]
+    length = (E - _d(c[0])).days
+    py = [k for k in entries if abs((_d(k[1]) - (E - timedelta(days=364))).days) <= 10
+          and abs((_d(k[1]) - _d(k[0])).days - length) <= 10]
+    if not py:
+        return None, None
+    return entries[c][0] + entries[A][0] - entries[py[0]][0], end
 
 
 def cal_label(end):
@@ -921,7 +1213,15 @@ def normalize_sec(ex, subs, cik, today):
         if r["p"] not in seen:
             seen.add(r["p"])
             uniq.append(r)
-    rows = sorted(uniq, key=lambda r: r["_end"])[-QUARTERS_SHOWN:]
+    allq = sorted(uniq, key=lambda r: r["_end"])
+    first = ex.get("first") or {}
+    qhist = []
+    for r in allq[-QHIST:]:             # 성적표용 긴 기록 + 처음 공시된 날(f)
+        h = {k: v for k, v in r.items() if k != "_end"}
+        if first.get(r["_end"]):
+            h["f"] = first[r["_end"]][:10]
+        qhist.append(h)
+    rows = [dict(r) for r in allq[-QUARTERS_SHOWN:]]
     for r in rows:
         r.pop("_end")
 
@@ -934,7 +1234,8 @@ def normalize_sec(ex, subs, cik, today):
     dedup = {r["y"]: r for r in annual}
     annual = [dedup[k] for k in sorted(dedup)][-10:]
 
-    fin = {"src": "sec", "cur": cur, "fs_word": "연결", "quarters": rows, "annual": annual, "filings": sec_filings(subs, cik, today)}
+    fin = {"src": "sec", "cur": cur, "fs_word": "연결", "quarters": rows, "qhist": qhist, "annual": annual,
+           "filings": sec_filings(subs, cik, today)}
     ia = ex["i"].get("assets", {})
     if ia:
         bend = max(ia)
@@ -959,6 +1260,44 @@ def normalize_sec(ex, subs, cik, today):
     if ex.get("shares"):
         end, n = ex["shares"]
         fin["stock_rows"] = [["발행주식 수 (%s)" % end.replace("-", "."), format(int(n), ",") + "주"]]
+        fin["shares"] = {"date": end.replace("-", ""), "common": int(n), "outstanding": True}   # SEC 값은 이미 자사주를 뺀 유통 주식 수
+    # 재무 v2 재료: 최근 4분기 합(TTM)과 재무상태 추가 항목
+    tt, tend = {}, None
+    for f in SEC_TTM:
+        v, e = sec_ttm((ex.get("ytd") or {}).get(f))
+        if v is None:
+            continue
+        if tend is None or e > tend:
+            tend = e
+        tt[f] = (v, e)
+    if tt:
+        tt = {f: v for f, (v, e) in tt.items() if e == tend}          # 모두 같은 끝 날짜의 TTM 만
+        fin["ttm"] = dict({("ni_parent" if f == "ni" else f): mil(abs(v) if f in CF_ABS else v) for f, v in tt.items()},
+                          end=cal_label(tend))
+    if ia:
+        def iv(f):
+            return (ex["i"].get(f, {}).get(bend) or (None,))[0]
+        bx = {}
+        lt = iv("debt_lt")
+        if lt is None and (iv("debt_lt_nc") is not None or iv("debt_lt_c") is not None):
+            lt = (iv("debt_lt_nc") or 0) + (iv("debt_lt_c") or 0)
+        debt = None
+        if lt is not None or iv("debt_st") is not None:
+            debt = (lt or 0) + (iv("debt_st") or 0)
+        elif iv("debt_ifrs") is not None:
+            debt = iv("debt_ifrs")
+        if debt is not None:
+            bx["debt"] = mil(debt)
+        ll = iv("lease_ifrs")
+        if ll is None and (iv("oplease_liab") is not None or iv("finlease_liab") is not None):
+            ll = (iv("oplease_liab") or 0) + (iv("finlease_liab") or 0)   # IFRS 16 과 맞추려고 운용리스 부채도 넣는다
+        if ll is not None:
+            bx["lease_liab"] = mil(ll)
+        for f in ("contract_liab", "contract_asset", "equity_parent"):
+            if iv(f) is not None:
+                bx[f] = mil(iv(f))
+        if bx:
+            fin["bs_x"] = bx
     return fin
 
 
@@ -994,6 +1333,7 @@ def collect_sec(s, m, ids, today, log=print, deadline=None):
 
     out = run_parallel(ids, work, deadline, log, "SEC")
     log("SEC 호출 %d회, 숫자 채운 회사 %d곳 (%.0f초)" % (s.calls, len(out), time.monotonic() - t0))
+    log_coverage(out, "SEC", log)
     return out
 
 
@@ -1297,6 +1637,27 @@ def check(card, banned, today):
 
 # ───────────────────────── 실행
 
+def _qkey(p):
+    m = re.fullmatch(r"(\d)Q(\d\d)", str(p or ""))
+    return (int(m.group(2)), int(m.group(1))) if m else None
+
+
+def merge_qhist(new_fin, old_fin, n=QHIST):
+    """이번에 받은 분기 기록에 지난번 카드에만 있던 (더 오래된) 분기를 붙인다. 같은 분기는 이번 값이 이긴다.
+    출처(DART·SEC)가 다르면 합치지 않는다."""
+    if not new_fin or not old_fin or new_fin.get("src") != old_fin.get("src"):
+        return new_fin
+    old = old_fin.get("qhist")
+    if not isinstance(old, list) or not old:
+        return new_fin
+    rows = {r["p"]: r for r in old if isinstance(r, dict) and _qkey(r.get("p"))}
+    for r in new_fin.get("qhist") or []:
+        if _qkey(r.get("p")):
+            rows[r["p"]] = r
+    new_fin["qhist"] = sorted(rows.values(), key=lambda r: _qkey(r["p"]))[-n:]
+    return new_fin
+
+
 def _same_except_time(a, b):
     def strip(c):
         c = json.loads(json.dumps(c))
@@ -1336,6 +1697,8 @@ def build(only=None, dry_run=False, online=True, today=None, log=print, m=None, 
         path = OUT_DIR / (cid + ".json")
         prev = load_json(path)
         fin = fins.get(cid)
+        if fin is not None and prev:
+            fin = merge_qhist(fin, prev.get("_fin"))
         if fin is None and prev:
             fin = prev.get("_fin")          # 이번에 못 받았으면 지난번 숫자를 그대로 쓴다
             if not prev_fin_ok(m, cid, fin):  # 상장폐지됐거나 다른 미국 회사 숫자였으면 버린다

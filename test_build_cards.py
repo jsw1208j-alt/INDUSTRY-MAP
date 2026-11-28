@@ -54,10 +54,17 @@ def fake_open(url):
         rows = multi_rows(q["bsns_year"], q["reprt_code"])
         body = {"status": "000", "list": rows} if rows else {"status": "013", "message": "조회된 데이타가 없습니다."}
     elif ep == "fnlttSinglAcntAll.json":
-        body = {"status": "000", "list": [
-            {"sj_div": "BS", "account_id": "ifrs-full_CashAndCashEquivalents", "thstrm_amount": format(90 * JO, ",")},
-            {"sj_div": "CF", "account_id": "ifrs-full_CashFlowsFromUsedInOperatingActivities", "thstrm_amount": format(250 * JO, ",")},
-            {"sj_div": "CF", "account_id": "ifrs-full_PurchaseOfPropertyPlantAndEquipment", "thstrm_amount": "-" + format(60 * JO, ",")}]}
+        if q.get("reprt_code") == "11011":          # 작년 사업보고서 (TTM 용)
+            body = {"status": "000", "list": [
+                {"sj_div": "CF", "account_id": "ifrs-full_CashFlowsFromUsedInOperatingActivities", "thstrm_amount": format(300 * JO, ",")},
+                {"sj_div": "CF", "account_id": "-표준계정코드 미사용-", "account_nm": "유형자산의 취득", "thstrm_amount": "-" + format(70 * JO, ",")}]}
+        else:
+            body = {"status": "000", "list": [
+                {"sj_div": "BS", "account_id": "ifrs-full_CashAndCashEquivalents", "thstrm_amount": format(90 * JO, ",")},
+                {"sj_div": "CF", "account_id": "ifrs-full_CashFlowsFromUsedInOperatingActivities", "thstrm_amount": format(250 * JO, ","),
+                 "frmtrm_amount": format(200 * JO, ",")},
+                {"sj_div": "CF", "account_id": "ifrs-full_PurchaseOfPropertyPlantAndEquipment", "thstrm_amount": "-" + format(60 * JO, ","),
+                 "frmtrm_amount": "-" + format(50 * JO, ",")}]}
     elif ep == "stockTotqySttus.json":
         body = {"status": "000", "list": [
             {"se": "보통주", "istc_totqy": "5,846,278,608", "tesstk_co": "136,727,099", "distb_stock_co": "5,709,551,509", "stlm_dt": "2026-09-30"},
@@ -209,6 +216,129 @@ class TestBuild(unittest.TestCase):
         self.assertEqual(card["returns"]["dividends"]["rows"][0], ["2025", "1,668원", "1,669원"])
         self.assertIn("자기주식", card["stock"]["rows"][1][0])
 
+    def test_fin_v2_materials_from_fake_dart(self):
+        """재무 v2: TTM(올해 누적 + 작년 연간 − 작년 같은 시점 누적), 주식 수, 접수일"""
+        fin = bc.collect_dart(bc.Dart("TEST", pause=0, opener=fake_open), self.m, ["sec"], TODAY, log=lambda *_: None)["sec"]
+        self.assertEqual(fin["ttm"]["cfo"], (250 + 300 - 200) * 10000.0)       # 억 원
+        self.assertEqual(fin["ttm"]["capex"], (60 + 70 - 50) * 10000.0)
+        self.assertEqual(fin["ttm"]["end"], "3Q26")
+        self.assertEqual(fin["cf"]["capex"], 60 * 10000.0)                      # 화면용 누적값은 예전 그대로
+        self.assertEqual(fin["shares"]["common_float"], 5709551509)
+        self.assertEqual(fin["shares"]["pref"], 802371203)
+        self.assertEqual(fin["filed"], "2026-11-14")
+        self.assertTrue(all(r.get("f") for r in fin["qhist"]))
+        self.assertNotIn("f", fin["quarters"][-1])                              # 화면용 분기 표는 그대로
+
+
+# ───────── 재무 v2: 한국 회사 자체 계정 ID·계정명으로 찾기
+def _r(sj, nm, cur, prev=None, add=None, padd=None, aid="-표준계정코드 미사용-"):
+    r = {"sj_div": sj, "account_id": aid, "account_nm": nm, "thstrm_amount": format(cur, ",")}
+    if prev is not None:
+        r["frmtrm_amount"] = format(prev, ",")
+    if add is not None:
+        r["thstrm_add_amount"] = format(add, ",")
+    if padd is not None:
+        r["frmtrm_add_amount"] = format(padd, ",")
+    return r
+
+
+KR_ALL = [
+    _r("BS", "현금및현금성자산", 70),
+    _r("BS", "단기차입금", 10), _r("BS", "유동성장기부채", 5), _r("BS", "장기차입금", 20), _r("BS", "사채", 15),
+    _r("BS", "유동리스부채", 2), _r("BS", "비유동리스부채", 6),
+    _r("BS", "계약부채", 50), _r("BS", "선수금", 5), _r("BS", "계약자산", 12),
+    _r("BS", "지배기업의 소유주에게 귀속되는 자본", 300),
+    _r("IS", "법인세비용차감전순이익(손실)", 13, add=40, padd=30),
+    _r("IS", "법인세비용", 3, add=9, padd=7),
+    _r("IS", "이자비용", 1, add=2, padd=2),
+    _r("IS", "지배기업의 소유주에게 귀속되는 당기순이익(손실)", 10, add=30, padd=20),
+    _r("CIS", "지배기업의 소유주에게 귀속되는 총포괄손익", 99, add=99),
+    _r("CF", "영업활동현금흐름", 100, 80),
+    _r("CF", "감가상각비", 30, 25), _r("CF", "무형자산상각비", 5, 4),
+    _r("CF", "이자의 지급", -3, -2),
+    _r("CF", "투자활동현금흐름", -50, -40),
+    _r("CF", "유형자산의 취득", -40, -35), _r("CF", "무형자산의 취득", -6, -5),
+    _r("CF", "재무활동현금흐름", -10, -5),
+    _r("CF", "리스부채의 상환", -4, -3),
+]
+
+
+class TestFinV2(unittest.TestCase):
+    def test_extract_all_by_account_name(self):
+        a = bc.extract_all(KR_ALL)
+        self.assertEqual(a["cash"], 70)
+        self.assertEqual(a["cfo"], 100)
+        self.assertEqual(a["capex"], 40)                     # 지급은 절댓값
+        self.assertEqual(a["capex_int"], 6)
+        self.assertEqual(a["lease_pay"], 4)
+        self.assertEqual(a["int_paid"], 3)
+        self.assertEqual(a["int_cls"], "op")                 # 영업활동 구간에 적힌 이자 지급
+        self.assertEqual(a["dna"], 35)                       # 감가상각비 + 무형자산상각비
+        self.assertEqual(a["debt"], 10 + 5 + 20 + 15)
+        self.assertEqual(a["lease_liab"], 8)
+        self.assertEqual(a["contract_liab"], 55)             # 계약부채 + 선수금
+        self.assertEqual(a["contract_asset"], 12)
+        self.assertEqual(a["equity_parent"], 300)
+        self.assertEqual(a["ni_parent"], 30)                 # 누적 칸, 총포괄손익 줄이 아님
+        self.assertEqual(a["tax"], 9)                        # '법인세비용차감전…' 줄과 헷갈리지 않는다
+        self.assertEqual(a["pretax"], 40)
+        self.assertEqual(a["int_exp"], 2)
+        self.assertEqual(a["_prev"]["cfo"], 80)
+        self.assertEqual(a["_prev"]["capex"], 35)
+        self.assertEqual(a["_prev"]["dna"], 29)
+        self.assertEqual(a["_prev"]["ni_parent"], 20)
+        self.assertNotIn("debt", a["_prev"])                 # 재무상태 항목은 흐름이 아니다
+        self.assertEqual(a["_how"]["capex"], "nm")
+
+    def test_standard_ids_still_win(self):
+        a = bc.extract_all([_r("CF", "아무 이름", -9, aid="ifrs-full_PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities"),
+                            _r("CF", "유형자산의 취득", -1)])
+        self.assertEqual(a["capex"], 9)
+        self.assertEqual(a["_how"]["capex"], "id")
+
+    def test_capex_split_into_parts(self):
+        a = bc.extract_all([_r("CF", "토지의 취득", -5, -1), _r("CF", "기계장치의 취득", -7, -2), _r("CF", "유형자산의 처분", 3, 1)])
+        self.assertEqual(a["capex"], 12)
+        self.assertEqual(a["_prev"]["capex"], 3)
+        self.assertEqual(a["_how"]["capex"], "parts")
+
+    def test_interest_paid_in_financing(self):
+        a = bc.extract_all([_r("CF", "영업활동으로 인한 현금흐름", 10), _r("CF", "재무활동으로 인한 현금흐름", -2),
+                            _r("CF", "이자의 지급", -1)])
+        self.assertEqual(a["int_cls"], "fin")
+
+    def test_combined_dna_line_used_alone(self):
+        a = bc.extract_all([_r("CF", "감가상각비와 상각비", 40, 30, aid="ifrs-full_AdjustmentsForDepreciationAndAmortisationExpense"),
+                            _r("CF", "감가상각비", 35, 26)])
+        self.assertEqual(a["dna"], 40)
+
+    def test_ttm(self):
+        cur = {"cfo": 100, "capex": 40, "_prev": {"cfo": 80, "capex": 35}}
+        ann = {"cfo": 150, "capex": 70}
+        t = bc.ttm_from(cur, ann, False)
+        self.assertEqual(t, {"cfo": 170, "capex": 75})
+        self.assertEqual(bc.ttm_from(cur, None, False), {})                       # 작년 연간이 없으면 만들지 않는다
+        self.assertEqual(bc.ttm_from({"cfo": 150}, None, True), {"cfo": 150})     # 사업보고서면 그대로
+        self.assertEqual(bc.ttm_from({"cfo": 100, "_prev": {}}, ann, False), {})  # 작년 같은 시점이 없으면 없음
+
+    def test_filed_date_from_rcept_no(self):
+        ex = bc.extract_main([{"fs_div": "CFS", "account_nm": "매출액", "thstrm_amount": "1", "rcept_no": "20260514000123"}])
+        self.assertEqual(ex["_filed"], "2026-05-14")
+
+    def test_merge_qhist_keeps_older_quarters(self):
+        new = {"src": "dart", "qhist": [{"p": "3Q26", "rev": 2}, {"p": "2Q26", "rev": 1.5}]}
+        old = {"src": "dart", "qhist": [{"p": "1Q15", "rev": 0.1}, {"p": "2Q26", "rev": 9}]}
+        out = bc.merge_qhist(new, old)
+        self.assertEqual([r["p"] for r in out["qhist"]], ["1Q15", "2Q26", "3Q26"])
+        self.assertEqual(out["qhist"][1]["rev"], 1.5)                             # 이번 값이 이긴다
+        self.assertEqual(bc.merge_qhist({"src": "sec", "qhist": []}, old)["qhist"], [])   # 출처가 다르면 안 합침
+
+    def test_shares_struct(self):
+        st = {"보통주": {"issued": 100, "treasury": 10, "float": 90}, "우선주": {"issued": 20, "treasury": None, "float": 20}, "_date": "20260930"}
+        self.assertEqual(bc.shares_struct(st), {"date": "20260930", "common": 100, "common_treasury": 10, "common_float": 90,
+                                                "pref": 20, "pref_float": 20})
+        self.assertIsNone(bc.shares_struct({}))
+
 
 # ───────── SEC 가짜 응답 (엔비디아처럼 1월 말 결산)
 def _q(start, end, val, filed="2026-01-01", form="10-Q"):
@@ -238,6 +368,16 @@ SEC_FACTS_JSON = {"cik": 1045810, "entityName": "NVIDIA", "facts": {
     }}}
 for y in range(2015, 2024):
     SEC_FACTS_JSON["facts"]["us-gaap"]["Revenues"]["units"]["USD"].append(_q("%d-01-28" % y, "%d-01-27" % (y + 1), (20 + y - 2015) * B, form="10-K"))
+# 재무 v2: 10-Q 현금흐름은 연초부터 누적 (3·6개월), 10-K 는 연간
+SEC_FACTS_JSON["facts"]["us-gaap"].update({
+    "NetCashProvidedByUsedInOperatingActivities": {"units": {"USD": [
+        _q("2025-01-27", "2026-01-25", 100 * B, "2026-02-25", "10-K"),
+        _q("2025-01-27", "2025-07-27", 45 * B, "2025-08-27"),
+        _q("2026-01-26", "2026-04-26", 30 * B, "2026-05-28"),
+        _q("2026-01-26", "2026-07-26", 65 * B, "2026-08-27")]}},
+    "LongTermDebt": {"units": {"USD": [{"end": "2026-07-26", "val": 20 * B, "filed": "2026-08-27"}]}},
+    "OperatingLeaseLiability": {"units": {"USD": [{"end": "2026-07-26", "val": 3 * B, "filed": "2026-08-27"}]}},
+})
 SEC_SUBS_JSON = {"filings": {"recent": {
     "accessionNumber": ["0001045810-26-000100", "0001045810-26-000090", "0001045810-26-000001"],
     "filingDate": ["2026-10-30", "2026-08-27", "2026-01-02"],
@@ -276,6 +416,26 @@ class TestSec(unittest.TestCase):
         self.assertTrue(fin["filings"][0]["key"])
         self.assertEqual(len(fin["filings"]), 2)                            # 90일 넘은 것·Form 4 제외
         self.assertEqual(fin["div"]["rows"]["보통주"], [0.04])
+
+    def test_fin_v2_sec(self):
+        fin = bc.normalize_sec(bc.extract_sec(SEC_FACTS_JSON), SEC_SUBS_JSON, 1045810, TODAY)
+        self.assertEqual(fin["ttm"]["cfo"], (65 + 100 - 45) * 1000.0)           # 6개월 누적 + 작년 연간 − 작년 6개월
+        self.assertEqual(fin["ttm"]["end"], "2Q26")
+        self.assertEqual(fin["bs_x"]["debt"], 20000.0)
+        self.assertEqual(fin["bs_x"]["lease_liab"], 3000.0)                     # 운용리스 부채 포함 (IFRS 16 과 맞춤)
+        self.assertEqual(fin["bs_x"]["equity_parent"], 150000.0)
+        self.assertTrue(fin["shares"]["outstanding"])
+        self.assertGreater(len(fin["qhist"]), len(fin["quarters"]))             # 성적표용 긴 기록
+        self.assertEqual(fin["qhist"][-1]["p"], "2Q26")
+        self.assertEqual(fin["qhist"][-1]["f"], "2026-01-01")
+        self.assertEqual(fin["quarters"][-1]["p"], "2Q26")
+        self.assertNotIn("f", fin["quarters"][-1])
+
+    def test_sec_ttm_needs_prior_year_same_period(self):
+        e = {("2025-01-27", "2026-01-25"): (100,), ("2026-01-26", "2026-07-26"): (65,)}
+        self.assertEqual(bc.sec_ttm(e), (None, None))
+        e[("2025-01-27", "2025-07-27")] = (45,)
+        self.assertEqual(bc.sec_ttm(e), (120, "2026-07-26"))
 
     def test_us_card_end_to_end(self):
         m = bc.read_map()

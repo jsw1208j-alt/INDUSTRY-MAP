@@ -203,6 +203,50 @@ class Weights(unittest.TestCase):
         self.assertEqual(self.build([original, notice, correction], "2026-10-01")["pairs"], {})
         self.assertEqual(self.build([original, notice, correction])["pairs"], {})
 
+    def test_cancel_without_effective_date_cuts_on_disclosure(self):
+        """원계약과 이어졌는데 효력일을 못 읽은 해지: 해지 공시일부터 뺀다 (예전엔 계속 셌다)"""
+        original = deal("1", "hj", "2026-08-01", "LS ELECTRIC", 100, 5.0, what="변전소")
+        notice = deal("2", "hj", "2026-10-01", "LS ELECTRIC", None, None, kind="수주 해지")
+        notice["x"].update(original_date="2026-08-01")
+        self.assertIn("hj>lselec", self.build([original, notice], "2026-09-30")["pairs"])
+        self.assertEqual(self.build([original, notice], "2026-10-01")["pairs"], {})
+        rows, _ = W.merge_ledger({}, [original, notice], "2026-11-13")
+        st = W.status(rows, "2026-11-13")
+        self.assertEqual((st["1"]["st"], st["1"]["cut_basis"], st["1"]["excluded_on"]), ("해지됨", "공시일", "2026-10-01"))
+
+    def test_holding_dup_only_same_group(self):
+        """실사 ⑤: 지주회사 재공시(같은 날·같은 금액)만 지운다. 다른 그룹·다른 상대방의 우연히 같은 금액 계약은 남긴다"""
+        ds = [deal("1", "tes", "2026-10-01", "SK하이닉스", 500, 3.0),
+              deal("2", "hj", "2026-10-01", "LS ELECTRIC", 500, 4.0, title="단일판매ㆍ공급계약체결(자회사의 주요경영사항)")]
+        rows, _ = W.merge_ledger({}, ds, "2026-11-13")
+        same = W.build(rows, R(), self.edges, "2026-11-13", aff=lambda a, b: True)
+        other = W.build(rows, R(), self.edges, "2026-11-13", aff=lambda a, b: False)
+        self.assertNotIn("hj>lselec", same["pairs"])
+        self.assertEqual(other["pairs"]["hj>lselec"]["n"], 1)
+        ds[1]["x"]["party"] = "SK하이닉스"                                   # 상대방까지 같으면 그룹을 몰라도 재공시
+        rows, _ = W.merge_ledger({}, ds, "2026-11-13")
+        self.assertNotIn("hj>skh", W.build(rows, R(), self.edges, "2026-11-13", aff=lambda a, b: False)["pairs"])
+
+    def test_joint_counterparties(self):
+        """실사 ⑥: '및'으로 묶인 상대방을 모두 잇고 비율을 나눈다"""
+        ds = [deal("1", "tes", "2026-10-01", "SK하이닉스 및 대한항공 주식회사", 100, 10.0)]
+        p = self.build(ds)["pairs"]
+        self.assertEqual((p["tes>skh"]["ratio"], p["tes>kal"]["ratio"]), (5.0, 5.0))
+        self.assertEqual((p["tes>skh"]["joint"], p["tes>kal"]["joint"]), (1, 1))
+        self.assertEqual(R()("SK하이닉스 및 대한항공 주식회사")[0], "skh")
+        self.assertEqual([x[0] for x in R().all("LG유플러스 및 계약상대방의 자회사")], ["lguplus", None])
+
+    def test_future_rows_ignored(self):
+        w = self.build([deal("1", "tes", "2026-12-01", "SK하이닉스", 100, 10.0)], today="2026-11-13")
+        self.assertNotIn("tes>skh", w["pairs"])
+
+    def test_merge_rows_fills_blanks(self):
+        old = {"c": {"co": "a", "date": "2026-06-01", "kind": "수주 해지", "party": "Y", "original_date": "2026-02-02"}}
+        new = {"c": {"co": "a", "date": "2026-06-01", "kind": "수주 해지", "party": None}, "d": {"co": "b"}}
+        m = W.merge_rows(old, new)
+        self.assertEqual((m["c"]["party"], m["c"]["original_date"]), ("Y", "2026-02-02"))
+        self.assertIn("d", m)
+
     def test_multi_year_contract_is_annualized(self):
         # 4년짜리 계약 134%는 1년치로 약 34%. 원래 값은 raw 에 남는다 (유비쿼스>LG유플러스 같은 경우)
         w = self.build([deal("1", "tes", "2026-09-29", "SK하이닉스", 1794, 134.18, what="가입자망용 EPON/스위치 단가계약", fix=1,
@@ -285,7 +329,9 @@ class Status(unittest.TestCase):
         del rows["2"]
         self.assertEqual(W.status(rows, "2026-06-01")["1"]["st"], "해지됨")
         del rows["c"]["cut_on"]
-        self.assertEqual(W.status(rows), {"c": {"st": "해지 공시", "orig": "1"}})
+        # 2026-12-01: 효력일을 못 읽어도 이어진 해지는 해지 공시일부터 뺀다 (예전엔 이어 놓고 계속 셌다)
+        self.assertEqual(W.status(rows), {"c": {"st": "해지 공시", "orig": "1", "cut_basis": "공시일"},
+                                          "1": {"st": "해지됨", "by": "c", "cut_basis": "공시일", "excluded_on": "2026-06-01"}})
 
     def test_rev_unknown_on_new_rows(self):
         o = W.slim({"co": "a", "date": "2026-01-02", "kind": "수주", "x": {"amt": 1}})
@@ -318,7 +364,7 @@ class Backfill(unittest.TestCase):
         self.assertEqual((a["co"], a["date"], a["party"], a["amt"]), ("tes", "2025-01-01", "SK하이닉스", 4808000000))
         self.assertEqual(new["20250102000002"]["fix"], 1)
         self.assertEqual(new["20250104000004"]["kind"], "수주 해지")
-        self.assertEqual((st["docs"], st["stop"]), (2, None))
+        self.assertEqual((st["docs"], st["stop"]), (3, None))   # 해지 공시 원문도 읽는다
 
     def test_limit_stops(self):
         def fetch(path, key, **q):

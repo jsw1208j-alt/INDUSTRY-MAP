@@ -118,7 +118,7 @@ def run(key, companies, have, years=3, max_docs=3000, only=None, today=None, fet
             if rcp in have or rcp in new:
                 continue
             x = None
-            if kind == "수주" and docs < max_docs:
+            if kind in W.KINDS and docs < max_docs:      # 해지 공시도 원문을 읽는다 (원래 계약과 잇는 최초 공시일·상대방)
                 try:
                     x = F.parse_doc(fetch_doc(key, rcp), kind)
                     docs += 1
@@ -129,7 +129,7 @@ def run(key, companies, have, years=3, max_docs=3000, only=None, today=None, fet
                         break
                     log("  원문 실패 %s %s" % (rcp, str(e)[:80]))
                     continue
-            elif kind == "수주":
+            elif kind in W.KINDS:
                 continue  # 이번엔 원문 몫을 다 썼다: 다음 실행에서 받는다
             new[rcp] = row_of(cid, rcp, date, title, kind, x)
         if stop:
@@ -155,7 +155,14 @@ def main(argv):
     companies = W.load(ROOT / "config/companies.json", {}) or {}
     old = W.load(OUT, {}) or {}
     rows = dict(old.get("rows") or {})
-    have = set(rows) | set(((W.load(ROOT / "data/contracts.json", {}) or {}).get("rows") or {}))
+    ledger = (W.load(ROOT / "data/contracts.json", {}) or {}).get("rows") or {}
+    have = set(rows) | set(ledger)
+    # 2026-11-28: 원문을 안 읽고 쌓인 해지 공시(상대방·최초 공시일 없음)는 다시 받는다
+    redo = {k for k, r in W.merge_rows(rows, ledger).items()
+            if r.get("kind") == "수주 해지" and not r.get("original_date")}
+    have -= redo
+    if redo:
+        print("원문을 다시 읽을 해지 공시 %d건" % len(redo))
     today = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date().isoformat()
     new, st = run(key, companies, have, years, max_docs, only, today)
     rows.update(new)

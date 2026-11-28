@@ -55,6 +55,7 @@ class Rules:
                        for s in (raw.get("item") or {}).get("scopes") or []]
         self.cond = {k: re.compile(v) for k, v in (self.peer.get("cond_kinds") or {}).items()}
         self.sector = re.compile(self.peer["sector_words"]) if self.peer.get("sector_words") else None
+        self.item_unknown = (raw.get("item") or {}).get("unknown") or ""
 
 
 def scopes_of(R, text, which="fact"):
@@ -68,15 +69,34 @@ def scopes_of(R, text, which="fact"):
     return out
 
 
-def item_ok(R, fact_scopes, label):
+def item_state(R, fact_scopes, label):
+    """거래 품목이 사실과 맞나: "ok" 맞음(또는 거래 쪽 품목이 없음) · "off" 같은 갈래에서 어긋남 · "unk" 거래는 품목이 있는데 사실이 그 갈래 품목을 말하지 않음.
+    2026-11-28 실사: 예전에는 "unk" 를 표시 없이 맞음으로 통과시켰다. 규칙 item.unknown 으로 다룬다:
+      "flag" = 그대로 번지되 '품목 미확인'(why.iu)을 붙인다 · "est" = 방향은 붙이되 '추정'(성적 계산·2단계에서 빠짐).
+    30일 사실 540건으로 재 보니 "est" 로 바꾸면 확인된 번짐 113 → 99, 내려간 14건을 보니 HBM 공장 착공 → HBM 검사장비,
+    VLCC 수주 → 선박 엔진처럼 맞는 번짐이었다(새 공장·선박 엔진은 원래 품목을 가리지 않는 거래). 그래서 지금은 "flag" 로 두고,
+    tools/cases.py 성적표에서 '품목 미확인' 번짐이 실제로 더 자주 틀리는지 쌓이면 "est" 로 바꾼다."""
     if not R:
-        return True
+        return "ok"
     es = scopes_of(R, label, "edge")
+    unk = False
     for fam, ids in es.items():
         fs = fact_scopes.get(fam)
         if fs and not any(i in fs for i in ids):
-            return False
-    return True
+            return "off"
+        if not fs:
+            unk = True
+    # 사실이 어떤 품목도 말하지 않으면(실적·투자 계획처럼 회사 전체 소식) 품목으로 가를 일이 아니라 "ok".
+    # 사실이 다른 갈래의 품목만 말할 때(예: HBM 공장 소식 ↔ 비메모리 테스트 거래)가 "unk".
+    return "unk" if unk and fact_scopes and R.item_unknown in ("est", "flag") else "ok"
+
+
+def unk_est(R, ist):
+    return ist == "unk" and R is not None and R.item_unknown == "est"
+
+
+def item_ok(R, fact_scopes, label):
+    return item_state(R, fact_scopes, label) != "off"
 
 
 def fact_text(f):
@@ -236,7 +256,7 @@ def spread(G, fact):
     hold = fact_hold(R, fact)
     fs = scopes_of(R, fact_text(fact), "fact")
 
-    def put(i, d, lv, via, rel, label, est=False):
+    def put(i, d, lv, via, rel, label, est=False, iu=False):
         r = res.get(i)
         if r and r["lv"] == 0:
             return
@@ -270,6 +290,8 @@ def spread(G, fact):
         w = {"via": via, "rel": rel, "label": label or "", "dir": d}
         if est:
             w["est"] = True
+        if iu:
+            w["iu"] = True                              # 품목 미확인 (사실이 이 거래의 품목을 말하지 않음)
         r["why"].append(w)
 
     marks = {e.get("co"): e for e in fact.get("impact") or []}
@@ -287,22 +309,25 @@ def spread(G, fact):
             if e.get("sup"):
                 for x in p["sup"]:
                     i, label = x
-                    if not item_ok(R, fs, label):
+                    ist = item_state(R, fs, label)
+                    if ist == "off":
                         continue
-                    put(i, "" if hold else e["sup"], 1, co, "sup", label, bool(x.grp) or not strong(G, i, co))
+                    put(i, "" if hold else e["sup"], 1, co, "sup", label, bool(x.grp) or unk_est(R, ist) or not strong(G, i, co), ist == "unk")
             if e.get("cust"):
                 for x in p["cust"]:
                     i, label = x
-                    if not item_ok(R, fs, label):
+                    ist = item_state(R, fs, label)
+                    if ist == "off":
                         continue
-                    put(i, "" if hold else e["cust"], 1, co, "cust", label, bool(x.grp) or not strong(G, co, i))
+                    put(i, "" if hold else e["cust"], 1, co, "cust", label, bool(x.grp) or unk_est(R, ist) or not strong(G, co, i), ist == "unk")
         if e.get("peer") and not hold and peer_ok(G, fact, e):
             for i, label in G.rivals(co, chain):
                 if fact.get("peer_only") is not None and i not in fact["peer_only"]:
                     continue
-                if not item_ok(R, fs, label):
+                ist = item_state(R, fs, label)
+                if ist == "off":
                     continue
-                put(i, e["peer"], 1, co, "peer", label, bool(R))      # 경쟁사 번짐은 크기를 모르니 추정
+                put(i, e["peer"], 1, co, "peer", label, bool(R), ist == "unk")      # 경쟁사 번짐은 크기를 모르니 추정
     if hold:
         for r in order:
             if r["lv"] == 1:
@@ -325,7 +350,8 @@ def spread(G, fact):
             seen.add(w["rel"] + w["dir"])
             p = G.partners(r["id"], chain, True)
             for i, label in (p["sup"] if w["rel"] == "sup" else p["cust"]):
-                if not item_ok(R, fs, label):
+                ist = item_state(R, fs, label)
+                if ist == "off" or unk_est(R, ist):             # 2단계: 품목 어긋남은 빼고, "est" 규칙이면 미확인도 뺀다
                     continue
                 if R and not (strong(G, i, r["id"]) if w["rel"] == "sup" else strong(G, r["id"], i)):
                     continue

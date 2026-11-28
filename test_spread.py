@@ -210,6 +210,28 @@ class Rules(unittest.TestCase):
         f = fact(text="SK하이닉스 HBM 증설", kind="invest", companies=["skh"], impact=[{"co": "skh", "dir": "up", "sup": "up"}])
         self.assertTrue(S.sure(by_id(S.spread(g, f))["hanmi"]))
 
+    def test_dart_small_ratio_is_estimate(self):
+        """2026-11-28 실사 ②: DART 계약이 있어도 연환산 비중이 strong_ratio 미만이면 '추정' (공시 존재 ≠ 거래 크기)"""
+        w = {"pairs": {"hyosung>kepco": {"n": 1, "ratio": 0.4, "dart": True},
+                       "lscable>kepco": {"n": 2, "ratio": 6.0, "dart": True}}}
+        g = S.Graph(GRAPH, rules=RULES, pair=S.pair_fn(w, {}))
+        f = fact(text="한국전력이 송배전망 투자를 늘린다.", kind="invest", companies=["kepco"],
+                 impact=[{"co": "kepco", "dir": "up", "sup": "up"}])
+        r = by_id(S.spread(g, f))
+        self.assertTrue(r["hyosung"].get("est"))
+        self.assertNotIn("est", r["lscable"])
+
+    def test_item_unknown_flagged(self):
+        """2026-11-28 실사 ③: 거래는 다른 갈래 품목(반도체 본딩)을 갖는데 사실은 그 갈래를 말하지 않음 → 번지되 '품목 미확인'"""
+        f = fact(text="SK하이닉스가 HBM 출하를 늘린다.", kind="earnings", companies=["skh"],
+                 impact=[{"co": "skh", "dir": "up", "sup": "up"}])
+        r = by_id(S.spread(G(), f))
+        self.assertEqual(r["hanmi"]["dir"], "up")
+        self.assertTrue(any(w.get("iu") for w in r["hanmi"]["why"]))
+        g = by_id(S.spread(G(), fact(text="SK하이닉스 3분기 실적 개선", kind="earnings", companies=["skh"],
+                                     impact=[{"co": "skh", "dir": "up", "sup": "up"}])))
+        self.assertFalse(any(w.get("iu") for w in g["hanmi"]["why"]))       # 품목을 말하지 않는 회사 전체 소식은 표시 없음
+
     def test_no_rules_is_legacy(self):
         g = S.Graph(GRAPH)
         f = fact(text="한화오션 VLCC 수주", status="single", kind="deal", companies=["hanwhaocean"],
@@ -314,6 +336,18 @@ class Parity(unittest.TestCase):
         self.assertEqual(ids[1], {"asml", "nextin"})         # 새 팹은 모든 장비
         self.assertEqual(ids[2], {"snt"})                    # 자주포 → 유도무기 부품은 빠진다
         self.assertEqual(ids[3], {"pep"})                    # GLP-1 → 항체 위탁생산은 빠진다
+
+    def test_audit_cases(self):
+        """실사 ②③ 사례가 화면과 파이썬에서 같게 나온다"""
+        w = {"pairs": {"hyosung>kepco": {"n": 1, "ratio": 0.4, "dart": True}, "hanmi>skh": {"n": 3, "ratio": 30.0, "dart": True}}}
+        facts = [fact(id="d", text="한국전력이 송배전망 투자를 늘린다.", kind="invest", companies=["kepco"],
+                      impact=[{"co": "kepco", "dir": "up", "sup": "up"}]),
+                 fact(id="u", text="SK하이닉스가 HBM 출하를 늘린다.", kind="earnings", companies=["skh"],
+                      impact=[{"co": "skh", "dir": "up", "sup": "up"}])]
+        py = py_all(GRAPH, w, {}, facts)
+        self.assertEqual(norm(py), norm(node_all(GRAPH, w, {}, facts)))
+        self.assertTrue({r["id"]: r for r in py[0]}["hyosung"].get("est"))
+        self.assertTrue(any(w.get("iu") for w in {r["id"]: r for r in py[1]}["hanmi"]["why"]))
 
     def test_real_data(self):
         """저장소에 있는 지도·비중·사실 전부로 맞춰 본다"""

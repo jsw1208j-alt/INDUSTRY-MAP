@@ -78,13 +78,21 @@ def save(p, obj):
 
 
 def clean(raw):
-    """공시 원문의 상대방 칸 정리: 첫 번째 상대방만, 괄호 설명과 회사 꼬리표는 뺀다"""
+    """공시 원문의 상대방 칸 정리: 첫 번째 상대방, 괄호 설명과 회사 꼬리표는 뺀다 (여러 상대방은 parties())"""
+    return parties(raw)[0]
+
+
+def parties(raw):
+    """상대방 칸 → [(이름, 괄호 안 설명들)] — '현대자동차 및 기아', '한전 및 구역전기사업자' 처럼 여럿이면 모두.
+    2026-11-28 실사: 예전에는 '및' 뒤를 잘라 첫 상대방만 셌다 (공동 발주·컨소시엄 누락)."""
     t = unicodedata.normalize("NFKC", str(raw or "")).replace("㈜", "(주)")
-    t = re.split(r"\s및\s", t)[0]
-    inner = [m.strip() for m in re.findall(r"\(([^()]*)\)", t) if len(m.strip()) > 3]
-    t = re.sub(r"\([^()]*\)", " ", t)
-    t = KO_TAG.sub(" ", t)
-    return re.sub(r"\s+", " ", t).strip(" ,"), inner
+    out = []
+    for part in re.split(r"\s및\s", t):
+        inner = [m.strip() for m in re.findall(r"\(([^()]*)\)", part) if len(m.strip()) > 3]
+        x = re.sub(r"\([^()]*\)", " ", part)
+        x = KO_TAG.sub(" ", x)
+        out.append((re.sub(r"\s+", " ", x).strip(" ,"), inner))
+    return out or [("", [])]
 
 
 def words(s):
@@ -152,12 +160,31 @@ class Resolver:
         return ids.pop() if len(ids) == 1 else None
 
     def __call__(self, raw):
+        """상대방 칸 → (id, 맞춘 방법). 여러 상대방이면 처음 맞는 회사 (전부는 all())"""
+        got = self.all(raw)
+        for pid, how in got:
+            if pid:
+                return pid, how
+        return got[0]
+
+    def all(self, raw):
+        """상대방 칸 → [(id, 맞춘 방법)] 상대방마다. 회사로 맞춘 것은 같은 id 를 한 번만"""
         if not raw or not str(raw).strip():
-            return None, "unnamed"
+            return [(None, "unnamed")]
         raw = str(raw).strip()
         if self.skip and self.skip.search(raw):
-            return None, "skip"
-        base, inner = clean(raw)
+            return [(None, "skip")]
+        out, seen = [], set()
+        for base, inner in parties(raw):
+            pid, how = self._one(raw, base, inner)
+            if pid and pid in seen:
+                continue
+            if pid:
+                seen.add(pid)
+            out.append((pid, how))
+        return out or [(None, "none")]
+
+    def _one(self, raw, base, inner):
         for form in [base] + inner:
             pid, how = self._direct(form)
             if pid:
@@ -244,6 +271,10 @@ def status(rows, as_of=None):
         if effective and effective >= original_date:
             info[rcp]["effective_on"] = effective
             linked[original] = (rcp, effective, max(effective, disclosed))
+        elif disclosed:
+            # 효력일을 못 읽어도 원계약과 이어진 해지는 해지다. 그 공시가 나온 날부터 뺀다 (그날 처음 알 수 있었다).
+            info[rcp]["cut_basis"] = "공시일"
+            linked[original] = (rcp, None, disclosed)
 
     for original, (notice, effective, cutoff) in linked.items():
         current = original
@@ -254,8 +285,20 @@ def status(rows, as_of=None):
         info.setdefault(original, {})["excluded_on"] = cutoff
         if current not in ambiguous_corrections:
             info[current] = dict(info.get(current) or {}, by=notice, effective_on=effective,
+                                 cut_basis=None if effective else "공시일",
                                  excluded_on=cutoff, st="해지 예정" if as_of and cutoff > as_of else "해지됨")
     return {k: {a: b for a, b in v.items() if b is not None} for k, v in info.items()}
+
+
+def merge_rows(old, new):
+    """지난 공시(contracts_old)와 매시간 장부(contracts)를 접수번호로 합친다. 같은 접수번호는 장부 값이 이기되,
+    장부에 비어 있는 칸은 지난 공시 쪽 값으로 채운다 (나중에 원문을 다시 읽은 해지 공시의 상대방·최초 공시일 등)."""
+    out = {k: dict(v) for k, v in (old or {}).items()}
+    for k, v in (new or {}).items():
+        base = out.get(k) or {}
+        base.update({a: b for a, b in v.items() if b not in (None, "")})
+        out[k] = base
+    return out
 
 
 def merge_ledger(ledger, deals, today):
@@ -328,8 +371,21 @@ def build(rows, resolve, edges, today, window=WINDOW_DAYS, aff=None, statuses=No
     by_co = defaultdict(lambda: {"n": 0, "amt": 0, "ratio": 0.0, "named": 0, "public": 0, "hidden": 0})
     unmatched = Counter()
     how_n = Counter()
-    # 자회사가 직접 낸 공시와 같은 계약(같은 날, 같은 금액)을 지주회사가 다시 낸 것은 한 번만 센다
-    direct = {(r.get("date"), r.get("amt")) for r in rows.values() if not r.get("via") and r.get("amt")}
+    # 자회사가 직접 낸 공시와 같은 계약(같은 날, 같은 금액)을 지주회사가 다시 낸 것은 한 번만 센다.
+    # 2026-11-28 실사: (날짜, 금액)만 보면 우연히 같은 날·같은 금액인 다른 회사 계약도 지웠다.
+    #   같은 제출 회사 · 상대방이 같거나 한쪽이 비었음 · 같은 그룹(aff)일 때만 같은 계약으로 본다.
+    #   (그룹만 보면 하림지주→팬오션처럼 이름으로 그룹이 안 잡히는 지주회사 재공시를 두 번 세서 상대방도 함께 본다)
+    direct = defaultdict(list)
+    for r in rows.values():
+        if not r.get("via") and r.get("amt") and r.get("kind") == "수주" and (r.get("date") or "") <= today:
+            direct[(r.get("date"), r.get("amt"))].append((r.get("co"), norm(r.get("party"))))
+
+    def dup_of(r):
+        mine = norm(r.get("party"))
+        for c, pt in direct.get((r.get("date"), r.get("amt"))) or []:
+            if c == r.get("co") or not mine or not pt or pt == mine or (aff and aff(c, r.get("co"))):
+                return True
+        return False
     if statuses is None:
         statuses = status(rows, today)
     how_n["superseded"] = sum(v["st"] == "정정됨" for v in statuses.values())
@@ -340,14 +396,17 @@ def build(rows, resolve, edges, today, window=WINDOW_DAYS, aff=None, statuses=No
         if st in ("정정됨", "해지됨") or not counts(r, since, today):
             continue
         recent = (r.get("date") or "") >= since          # 회사별 새 공시 통계(by_co)는 공시일 기준 그대로
-        if r.get("via") and (r.get("date"), r.get("amt")) in direct:
+        if r.get("via") and r.get("amt") and dup_of(r):
             how_n["dup"] += 1
             continue
         if r.get("via") and r.get("amt"):
             # 여러 지주회사가 같은 자회사 계약을 낸 경우: 먼저 낸 곳(바로 위 지주회사인 경우가 많다)만 센다
-            direct.add((r.get("date"), r.get("amt")))
+            direct[(r.get("date"), r.get("amt"))].append((r.get("co"), norm(r.get("party"))))
         co = r.get("co")
-        pid, how = resolve(r.get("party"))
+        # 2026-11-28 실사: '현대자동차 및 기아' 처럼 여러 상대방이면 모두 잇는다 (예전엔 '및' 뒤를 버렸다)
+        got = resolve.all(r.get("party")) if hasattr(resolve, "all") else [resolve(r.get("party"))]
+        named = [(p_, h_) for p_, h_ in got if p_ and p_ != co]
+        pid, how = named[0] if named else got[0]
         how_n[how] += 1
         if r.get("kind") == "수주" and recent:
             b = by_co[co]
@@ -364,44 +423,47 @@ def build(rows, resolve, edges, today, window=WINDOW_DAYS, aff=None, statuses=No
                 b["other"] = b.get("other", 0) + 1
         if how == "none" and recent:
             unmatched[r.get("party")] += 1
-        if not pid or pid == co:
-            continue
-        key = co + ">" + pid
-        p = pairs.get(key)
-        d = signed(r)
-        if p is None:
-            p = pairs[key] = {"sup": co, "cust": pid, "n": 0, "amt": 0, "ratio": 0.0, "raw": 0.0, "max": 0.0,
-                              "first": d, "last": d, "ids": [], "what": [],
-                              "how": how, "edge": 1 if (co, pid) in E else (-1 if (pid, co) in E else 0)}
-        p["n"] += 1
-        p["amt"] += int(r.get("amt") or 0)
-        if r.get("via"):
-            p["via"] = r["via"]  # 비율은 자회사 매출 기준이라 이 회사 비율 합계에 넣지 않는다
-            raw = 0.0
-        else:
-            raw = float(r.get("ratio") or 0)
-        rt = round(raw * yearly(r), 2)                       # 여러 해짜리 계약은 1년치로
-        p["ratio"] = round(p["ratio"] + rt, 2)
-        p["raw"] = round(p["raw"] + raw, 2)
-        p["max"] = max(p["max"], rt)
-        if yearly(r) < 1:
-            p["yr"] = 1                                       # 연환산한 계약이 있다
-        if "단가" in (r.get("what") or ""):
-            p["est"] = 1                                      # 단가계약: 금액은 예상 상한
-        _, en, _ = term(r)
-        if en and en >= today:
-            p["live"] = p.get("live", 0) + 1                  # 지금 진행 중인 계약 수
-        p["last"] = max(p["last"] or "", d)
-        p["seen"] = max(p.get("seen") or "", r.get("date") or "")  # 가장 최근 공시일 (정정 포함)
-        p["first"] = min(p["first"] or "9999", d)
-        if not r.get("fix"):
-            p["new"] = max(p.get("new") or "", r.get("date") or "")  # 새 계약 공시가 마지막으로 나온 날
-        p["ids"] = ([rcp] + p["ids"])[:5]
-        w = (r.get("what") or "").strip()
-        if w and w not in p["what"] and len(p["what"]) < 3:
-            p["what"].append(w[:60])
-        if how == "exact":
-            p["how"] = "exact"
+        # 공동 상대방: 공시에 몫이 없어서 금액·비율을 상대방 수로 똑같이 나눈다 (추정 표시 joint)
+        share = 1.0 / len(named) if len(named) > 1 else 1.0
+        for pid, how in named:
+            key = co + ">" + pid
+            p = pairs.get(key)
+            d = signed(r)
+            if p is None:
+                p = pairs[key] = {"sup": co, "cust": pid, "n": 0, "amt": 0, "ratio": 0.0, "raw": 0.0, "max": 0.0,
+                                  "first": d, "last": d, "ids": [], "what": [],
+                                  "how": how, "edge": 1 if (co, pid) in E else (-1 if (pid, co) in E else 0)}
+            p["n"] += 1
+            p["amt"] += int((r.get("amt") or 0) * share)
+            if share < 1:
+                p["joint"] = 1                                # 공동 상대방 계약: 나눈 추정
+            if r.get("via"):
+                p["via"] = r["via"]  # 비율은 자회사 매출 기준이라 이 회사 비율 합계에 넣지 않는다
+                raw = 0.0
+            else:
+                raw = float(r.get("ratio") or 0) * share
+            rt = round(raw * yearly(r), 2)                       # 여러 해짜리 계약은 1년치로
+            p["ratio"] = round(p["ratio"] + rt, 2)
+            p["raw"] = round(p["raw"] + raw, 2)
+            p["max"] = max(p["max"], rt)
+            if yearly(r) < 1:
+                p["yr"] = 1                                       # 연환산한 계약이 있다
+            if "단가" in (r.get("what") or ""):
+                p["est"] = 1                                      # 단가계약: 금액은 예상 상한
+            _, en, _ = term(r)
+            if en and en >= today:
+                p["live"] = p.get("live", 0) + 1                  # 지금 진행 중인 계약 수
+            p["last"] = max(p["last"] or "", d)
+            p["seen"] = max(p.get("seen") or "", r.get("date") or "")  # 가장 최근 공시일 (정정 포함)
+            p["first"] = min(p["first"] or "9999", d)
+            if not r.get("fix"):
+                p["new"] = max(p.get("new") or "", r.get("date") or "")  # 새 계약 공시가 마지막으로 나온 날
+            p["ids"] = ([rcp] + p["ids"])[:5]
+            w = (r.get("what") or "").strip()
+            if w and w not in p["what"] and len(p["what"]) < 3:
+                p["what"].append(w[:60])
+            if how == "exact":
+                p["how"] = "exact"
     for p in pairs.values():
         if aff and aff(p["sup"], p["cust"]):
             p["aff"] = 1
@@ -462,11 +524,11 @@ def main(argv):
     def aff(s, c):
         gs, gc = CU.group_of(nm(s)), CU.group_of(nm(c))
         return bool(gs) and gs == gc
-    all_rows = dict(old, **rows)
+    all_rows = merge_rows(old, rows)            # 같은 접수번호는 장부 값, 장부 빈칸은 지난 공시 값 (다시 읽은 해지 원문 등)
     st = status(all_rows, today)
     w = build(all_rows, resolve, graph.get("edges") or [], today, aff=aff, statuses=st)
     for k, r in rows.items():                       # 장부 줄에도 칸을 붙인다 (원공시·정정·해지, 매출 인식)
-        for f in ("st", "orig", "by", "m", "cand", "effective_on", "excluded_on"):
+        for f in ("st", "orig", "by", "m", "cand", "effective_on", "excluded_on", "cut_basis"):
             r.pop(f, None)
         r.update(st.get(k) or {})
         if r.get("kind") == "수주":

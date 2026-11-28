@@ -2013,7 +2013,7 @@ body.sheet-on { overflow: hidden; }
     return '<div class="rw"><div class="rt">' + chip(a.id, key) + '<span class="tn ' + key + '">' + DIRT[key] + " 가능 " + its.length + "건</span>" +
       (ns ? '<span class="tn acc" title="공시·보고서·핵심 거래로 크기가 확인된 연결">확인 ' + ns + "</span>" : "") + (its.length > ns ? '<span class="tn kind" title="거래 크기를 모르는 연결 — 방향은 추정">추정 ' + (its.length - ns) + "</span>" : "") + "</div>" +
       its.sort(function (x, y) { return (x.r.est ? 1 : 0) - (y.r.est ? 1 : 0); }).slice(0, 3).map(function (x) {
-        return '<a class="rs" href="#f-' + esc(x.f.id) + '"><b>' + esc(relPhrase(x.r.why[0])) + "</b>" + (x.r.est ? " (추정)" : "") + " · " + esc(x.f.why || short(x.f.text, 70)) + "</a>";
+        return '<a class="rs" href="#f-' + esc(x.f.id) + '"><b>' + esc(relPhrase(x.r.why[0])) + "</b>" + (x.r.est ? " (추정)" : "") + (iuOf(x.r) ? " (품목 미확인)" : "") + " · " + esc(x.f.why || short(x.f.text, 70)) + "</a>";
       }).join("") + (its.length > 3 ? '<span class="rs">외 ' + (its.length - 3) + "건</span>" : "") + "</div>";
   }
   function hiddenBox(title, list, key, n) {
@@ -2123,6 +2123,8 @@ body.sheet-on { overflow: hidden; }
       q.slice(0, n).map(function (a, i) { return quietRow(a, i, 1); }).join("") + "</div></section>";
   }
 
+  function iuOf(r) { return !!(r && r.why && r.why.some(function (w) { return w.iu; })); }   // 품목 미확인 번짐 (spread.js why.iu)
+
   // ── 해외에서 한국으로: 해외 회사가 나온 사실에 이어진 한국 종목
   var US_DAYS = 3;
   function usItems(days) {
@@ -2134,12 +2136,13 @@ body.sheet-on { overflow: hidden; }
       var foreign = named.filter(function (c) { return !isKRId(c); });
       if (!foreign.length || foreign.length < named.length) return;      // 한국 회사가 직접 나온 사실은 한국 소식이다
       var seen = {}, kr = [], link = [];
-      function add(id, dir, rel, via, est) {
+      function add(id, dir, rel, via, est, iu) {
         if (isEntId(id) || !isKRId(id) || seen[id]) return; seen[id] = 1;
-        (dir === "up" || dir === "down" ? kr : link).push({ id: id, dir: dir === "up" || dir === "down" ? dir : "", rel: rel, via: via, est: !!est });
+        (dir === "up" || dir === "down" ? kr : link).push({ id: id, dir: dir === "up" || dir === "down" ? dir : "", rel: rel, via: via, est: !!est, iu: !!iu });
       }
-      sp(f).forEach(function (r) { if (r.lv === 1) add(r.id, r.dir, r.why[0].rel, r.why[0].via, r.est); });
-      foreign.slice(0, 2).forEach(function (c) {
+      sp(f).forEach(function (r) { if (r.lv === 1) add(r.id, r.dir, r.why[0].rel, r.why[0].via, r.est, iuOf(r)); });
+      // 2026-11-28 실사: 예전에는 해외 회사 앞 2곳만 봐서 세 번째 회사부터의 한국 거래처가 빠졌다. 모두 보고 seen 으로 중복만 막는다
+      foreign.forEach(function (c) {
         var p = SPREAD.partners(G, c, f.chain, false);
         p.sup.forEach(function (x) { add(x.id, "", "sup", c); });
         p.cust.forEach(function (x) { add(x.id, "", "cust", c); });
@@ -2157,7 +2160,7 @@ body.sheet-on { overflow: hidden; }
     return '<div class="rw"><div class="rt">' + tone(f.tone) + '<span class="due">' + esc(ymd(fKey(f))) + "</span>" + (CH[f.chain] ? '<a class="pill" href="#' + esc(f.chain) + '">' + esc(CH[f.chain].title) + "</a>" : "") + "</div>" +
       '<p class="tx"><a href="#f-' + esc(f.id) + '">' + esc(f.text) + "</a></p>" +
       (it.kr.length ? '<div class="rcs">' + it.kr.slice(0, n).map(function (k) {
-        return '<span class="rc' + (k.est ? " est" : "") + '">' + chip(k.id, k.dir) + "<small>" + esc(nameOf(k.via) + "의 " + SPREAD.REL_TEXT[k.rel]) + (k.est ? " · 추정" : "") + "</small></span>";
+        return '<span class="rc' + (k.est ? " est" : "") + '">' + chip(k.id, k.dir) + "<small>" + esc(nameOf(k.via) + "의 " + SPREAD.REL_TEXT[k.rel]) + (k.est ? " · 추정" : "") + (k.iu ? " · 품목 미확인" : "") + "</small></span>";
       }).join("") + (it.kr.length > n ? '<span class="more-n">외 ' + (it.kr.length - n) + "곳</span>" : "") + "</div>" : "") + lk + "</div>";
   }
   function renderUS() {
@@ -2321,7 +2324,7 @@ body.sheet-on { overflow: hidden; }
   function rippleRow(r) {
     var w = r.why[0], e = expo(r), lv = sensLv(e), off = offsets(r);
     return '<div class="rw"><div class="rt">' + chip(r.id, r.dir) + '<span class="tn sens s' + lv + '" title="이 거래가 그 회사 매출·매입에서 차지하는 비중: 10% 이상 상 · 2~10% 중 · 2% 미만 하 · 모르면 미확인">거래 비중 ' + SENS_TXT[lv] + "</span>" +
-      (r.est ? '<span class="tn kind" title="거래 크기를 몰라 방향을 짐작했습니다">방향 추정</span>' : "") + "</div>" +
+      (r.est ? '<span class="tn kind" title="거래 크기를 몰라 방향을 짐작했습니다">방향 추정</span>' : "") + (iuOf(r) ? '<span class="tn kind" title="사실이 이 거래의 품목을 말하지 않아 품목이 맞는지 확인하지 못했습니다(예: HBM 소식 ↔ 반도체 본딩 장비 거래)">품목 미확인</span>' : "") + "</div>" +
       '<p class="rs">' + esc(relPhrase(w)) + (w.label ? " · " + esc(w.label) : "") + "</p>" +
       '<p class="rs"><span class="due">근거 · </span>' + (e ? esc(e.t) : "거래 비중 모름") + "</p>" + edgeLine(r) +
       (off.length ? '<p class="rs"><span class="due">상쇄 요인 · </span>' + esc(off.join(" · ")) + "</p>" : "") + "</div>";
@@ -2397,7 +2400,7 @@ body.sheet-on { overflow: hidden; }
     var w = r.why[0], e = expo(r), lv = sensLv(e);
     return '<div class="rw"><div class="rt">' + chip(r.id, r.dir) + '<span class="tn sens s' + lv + '" title="이 거래가 그 회사 매출·매입에서 차지하는 비중: 10% 이상 상 · 2~10% 중 · 2% 미만 하 · 모르면 미확인">거래 비중 ' + SENS_TXT[lv] + "</span>" +
       (r.weak ? '<span class="tn eg C" title="이 단계 거래에 아직 근거가 붙지 않았습니다. 틀렸다는 뜻은 아닙니다">근거 약함</span>' : "") +
-      (r.est ? '<span class="tn kind" title="거래 크기를 모르는 연결이 섞여 방향을 짐작했습니다">방향 추정</span>' : "") + "</div>" +
+      (r.est ? '<span class="tn kind" title="거래 크기를 모르는 연결이 섞여 방향을 짐작했습니다">방향 추정</span>' : "") + (iuOf(r) ? '<span class="tn kind" title="사실이 이 거래의 품목을 말하지 않아 품목이 맞는지 확인하지 못했습니다(예: HBM 소식 ↔ 반도체 본딩 장비 거래)">품목 미확인</span>' : "") + "</div>" +
       '<p class="rs"><span class="due">경로 · </span>' + esc(RIPPLE.pathText(r, nameOf)) + "</p>" +
       '<p class="rs"><span class="due">근거 · </span>' + (e ? esc(e.t) : "거래 비중 모름") + "</p>" + edgeLine(r) + "</div>";
   }
@@ -3636,12 +3639,13 @@ body.sheet-on { overflow: hidden; }
     var s = dealSt(r), t = [];
     if (s && s.st === "정정본") t.push(s.orig ? '<a href="' + esc(dartUrl(s.orig)) + '" target="_blank" rel="noopener">원공시 ↗</a>' : "원공시는 장부에 없음 — 원문에서 확인");
     if (s && s.st === "정정됨") t.push('<span class="dn">뒤에 정정됨</span> · <a href="' + esc(dartUrl(s.by)) + '" target="_blank" rel="noopener">고친 공시 ↗</a> (금액·기간은 고친 쪽을 보세요)');
-    if (s && s.effective_on && (s.st === "해지됨" || s.st === "해지 예정")) {
-      t.push('<span class="dn">' + esc(s.st) + '</span> · <a href="' + esc(dartUrl(s.by)) + '" target="_blank" rel="noopener">해지 공시 ↗</a> · 효력일 ' + esc(s.effective_on));
+    if (s && (s.effective_on || s.cut_basis) && (s.st === "해지됨" || s.st === "해지 예정")) {
+      t.push('<span class="dn">' + esc(s.st) + '</span> · <a href="' + esc(dartUrl(s.by)) + '" target="_blank" rel="noopener">해지 공시 ↗</a> · ' +
+        (s.effective_on ? "효력일 " + esc(s.effective_on) : "효력일 미확인 — 해지 공시일(" + esc(s.excluded_on || "") + ")부터 뺌"));
     }
     if (s && s.st === "해지 공시") {
       t.push(s.orig && s.m !== "유일 후보"
-        ? '<a href="' + esc(dartUrl(s.orig)) + '" target="_blank" rel="noopener">원공시 ↗</a>' + (s.effective_on ? " · 효력일 " + esc(s.effective_on) : " · 효력일 미확인")
+        ? '<a href="' + esc(dartUrl(s.orig)) + '" target="_blank" rel="noopener">원공시 ↗</a>' + (s.effective_on ? " · 효력일 " + esc(s.effective_on) : " · 효력일 미확인 (공시일부터 뺌)")
         : "해지 대상 계약 미확인 · 공시 원문 참고");
     }
     if (r.kind === "수주") t.push("매출 반영 " + esc((WT && WT.rev) || "미확인"));

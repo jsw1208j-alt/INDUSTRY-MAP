@@ -64,16 +64,23 @@
     });
     return out;
   }
-  // 같은 갈래에서 둘 다 품목이 있는데 하나도 안 겹치면 false
-  function itemOK(R, factScopes, label) {
-    if (!R) return true;
-    var es = scopesOf(R, label, "edge");
-    return Object.keys(es).every(function (fam) {
-      var fs = factScopes[fam];
-      if (!fs) return true;
-      return Object.keys(es[fam]).some(function (id) { return fs[id]; });
-    });
+  // 거래 품목이 사실과 맞나: "ok" 맞음(또는 거래 쪽 품목이 없음) · "off" 같은 갈래에서 어긋남 · "unk" 거래는 품목이 있는데 사실이 그 갈래 품목을 말하지 않음.
+  // 2026-11-28 실사: 예전에는 "unk" 를 표시 없이 통과시켰다. 규칙 item.unknown: "flag" = 번지되 '품목 미확인'(why.iu) 표시,
+  //   "est" = 추정으로 (성적 계산·2단계에서 빠짐). 지금은 "flag" — 까닭은 tools/spreadrules.py item_state
+  function unkEst(R, ist) { return ist === "unk" && !!R && (R.raw.item || {}).unknown === "est"; }
+  function itemState(R, factScopes, label) {
+    if (!R) return "ok";
+    var es = scopesOf(R, label, "edge"), unk = false, fams = Object.keys(es);
+    for (var i = 0; i < fams.length; i++) {
+      var fs = factScopes[fams[i]];
+      if (fs && !Object.keys(es[fams[i]]).some(function (id) { return fs[id]; })) return "off";
+      if (!fs) unk = true;
+    }
+    // 사실이 어떤 품목도 말하지 않으면(실적·투자 계획처럼 회사 전체 소식) "ok". 다른 갈래 품목만 말할 때가 "unk"
+    var pol = (R.raw.item || {}).unknown;
+    return unk && Object.keys(factScopes).length && (pol === "est" || pol === "flag") ? "unk" : "ok";
   }
+  function itemOK(R, factScopes, label) { return itemState(R, factScopes, label) !== "off"; }
   function factText(f) { return String((f.text || "") + " " + (f.why || "")); }
   // 번질 자격이 없는 까닭: "denied" | "weak" | "late" | "expected" | "title" | "single" | ""
   function factHold(R, f) {
@@ -213,7 +220,7 @@
   function spread(G, fact) {
     var R = G.R, res = {}, order = [], chain = fact.chain || null;
     var hold = factHold(R, fact), fs = scopesOf(R, factText(fact), "fact");
-    function put(id, dir, lv, via, rel, label, est) {
+    function put(id, dir, lv, via, rel, label, est, iu) {
       var r = res[id];
       if (r && r.lv === 0) return;                    // 기사에 이름이 나온 회사는 직접 표시를 따른다
       est = !!(dir && est);
@@ -229,6 +236,7 @@
       }
       var w = { via: via, rel: rel, label: label || "", dir: dir };
       if (est) w.est = true;
+      if (iu) w.iu = true;                            // 품목 미확인 (사실이 이 거래의 품목을 말하지 않음)
       r.why.push(w);
     }
     var marks = {};
@@ -243,18 +251,21 @@
       if (e.sup || e.cust) {
         var p = partners(G, e.co, chain, false);
         if (e.sup) p.sup.forEach(function (x) {
-          if (!itemOK(R, fs, x.label)) return;
-          put(x.id, hold ? "" : e.sup, 1, e.co, "sup", x.label, x.grp || !strong(G, x.id, e.co));
+          var ist = itemState(R, fs, x.label);
+          if (ist === "off") return;
+          put(x.id, hold ? "" : e.sup, 1, e.co, "sup", x.label, x.grp || unkEst(R, ist) || !strong(G, x.id, e.co), ist === "unk");
         });
         if (e.cust) p.cust.forEach(function (x) {
-          if (!itemOK(R, fs, x.label)) return;
-          put(x.id, hold ? "" : e.cust, 1, e.co, "cust", x.label, x.grp || !strong(G, e.co, x.id));
+          var ist = itemState(R, fs, x.label);
+          if (ist === "off") return;
+          put(x.id, hold ? "" : e.cust, 1, e.co, "cust", x.label, x.grp || unkEst(R, ist) || !strong(G, e.co, x.id), ist === "unk");
         });
       }
       if (e.peer && !hold && peerOK(G, fact, e)) rivals(G, e.co, chain).forEach(function (x) {
         if (fact.peer_only && fact.peer_only.indexOf(x.id) < 0) return;   // 입찰처럼 참가자가 정해진 일은 참가자에게만
-        if (!itemOK(R, fs, x.label)) return;
-        put(x.id, e.peer, 1, e.co, "peer", x.label, !!R);          // 경쟁사 번짐은 크기를 모르니 추정
+        var ist = itemState(R, fs, x.label);
+        if (ist === "off") return;
+        put(x.id, e.peer, 1, e.co, "peer", x.label, !!R, ist === "unk");          // 경쟁사 번짐은 크기를 모르니 추정
       });
     });
     if (hold) order.forEach(function (r) { if (r.lv === 1) r.hold = hold; });
@@ -273,7 +284,8 @@
         seen[w.rel + w.dir] = 1;
         var p = partners(G, r.id, chain, true);
         (w.rel === "sup" ? p.sup : p.cust).forEach(function (x) {
-          if (!itemOK(R, fs, x.label)) return;
+          var ist = itemState(R, fs, x.label);
+          if (ist === "off" || unkEst(R, ist)) return;            // 2단계: 품목 어긋남은 빼고, "est" 규칙이면 미확인도 뺀다
           if (R && !(w.rel === "sup" ? strong(G, x.id, r.id) : strong(G, r.id, x.id))) return;   // 2단계는 확인된 거래만
           put(x.id, w.dir, 2, r.id, w.rel + "2", x.label);
         });

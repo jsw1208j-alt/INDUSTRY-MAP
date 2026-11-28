@@ -788,10 +788,11 @@ a.sp, span.sp { display: inline-block; border-radius: 999px; padding: 6px 13px; 
 .h3 { font-size: 14px; font-weight: 700; margin: 6px 0 0; }
 .nexthop { gap: 8px; }
 .chips .chip.on, .chips .chip[aria-current="true"] { background: var(--accent); color: var(--on-accent); }
-.mapbox { display: block; margin-top: -16px; padding-bottom: calc(var(--tabh) + env(safe-area-inset-bottom, 0px) + 8px); }
-.mapbox iframe { display: block; width: 100%; height: calc(100dvh - var(--toph) - var(--tabh) - 160px); min-height: 420px; border: 0; border-radius: var(--r); background: var(--surface); }
-body.onmap main.wrap { padding-bottom: 12px; }
-@media (min-width: 900px) { .mapbox { padding-bottom: 24px; } .mapbox iframe { height: calc(100dvh - var(--toph) - 170px); } }
+.mapbox { display: block; margin-top: 12px; padding: 0; max-width: 720px; }
+.mapbox iframe { display: block; width: 100%; height: calc(100dvh - var(--toph) - var(--tabh) - 70px); min-height: 360px; border: 0; border-top: 1px solid var(--line); background: var(--bg); }
+body.onmap main.wrap { padding-bottom: 0; }
+body.onmap { overscroll-behavior-y: none; }
+@media (min-width: 900px) { .mapbox iframe { border: 1px solid var(--line); border-radius: var(--r); } }
 .usheet { word-break: keep-all; overflow-wrap: anywhere; position: fixed; inset: 0; z-index: 60; background: var(--bg); overflow-y: auto; -webkit-overflow-scrolling: touch; padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px); }
 body.sheet-on { overflow: hidden; }
 .ush { max-width: 560px; margin: 0 auto; padding: 12px 16px 24px; display: grid; gap: 14px; }
@@ -5585,7 +5586,7 @@ body.sheet-on { overflow: hidden; }
   // ══ 지도 탭: 지도(앱 안) · 산업 · 도구
   function renderMapTab(arg) {
     var seg = arg === "list" || arg === "tools" ? arg : "";
-    var h = '<header class="ch-head"><h1>지도</h1>' + (isBeg() && !seg ? '<p class="sub">산업 이름을 누르면 누가 누구에게 파는지 흐름도가 열려요. 회사를 누르면 거래처가 보여요.</p>' : "") + "</header>";
+    var h = seg ? '<header class="ch-head"><h1>지도</h1></header>' : "";   // 지도 화면은 제목을 빼고 지도 칸을 화면 끝까지 넓힌다(화면 안의 화면처럼 보이지 않게)
     h += segLinks("map", seg, [["", "지도"], ["list", "산업 " + ORDER.length], ["tools", "산업 도구"]]);
     if (seg === "list") return h + renderSectors().replace(/^<header class="ch-head">[\s\S]*?<\/header>/, "").replace(/<section class="sec"><h2>산업 도구<\/h2>[\s\S]*$/, "");
     if (seg === "tools") return h + menuRows(SECT_MENU.filter(function (t) { return t[0] !== "map2.html"; }));
@@ -5605,7 +5606,19 @@ body.sheet-on { overflow: hidden; }
     if (!on) return;
     var src = "map2.html" + (frag ? "#" + frag : "");
     if (src !== MAPSRC) { MAPSRC = src; MAPBOX.firstChild.src = src; }
+    window.scrollTo(0, 0);
+    mapFit();
   }
+  // 지도 칸 높이를 남은 화면에 딱 맞춘다 — 바깥 화면은 움직이지 않고 지도 안에서만 스크롤
+  function mapFit() {
+    if (!MAPBOX || MAPBOX.hidden) return;
+    var f = MAPBOX.firstChild, top = f.getBoundingClientRect().top + (window.scrollY || 0);
+    var tb = document.querySelector(".tabs"), tr = tb ? tb.getBoundingClientRect() : null;
+    var bottom = tr && tr.top > window.innerHeight / 2 ? tr.height : 0;   // 아래 탭 바(넓은 화면에서는 왼쪽에 있어 빼지 않음)
+    f.style.height = Math.max(360, Math.floor(window.innerHeight - top - bottom - (bottom ? 0 : 16))) + "px";
+  }
+  window.addEventListener("resize", mapFit);
+  window.addEventListener("orientationchange", function () { setTimeout(mapFit, 200); });
 
   // ══ 찾기 탭: 찾기 · 조건 검색 · 믿을 만한가
   var TOOL_MENU = [

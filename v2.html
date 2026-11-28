@@ -3159,7 +3159,7 @@ body.sheet-on { overflow: hidden; }
   // ── 조건 검색: 재무·가치·업종 모멘텀·주가 흐름·공급망 신호 등급으로 거르기 (data/screen.json, tools/screen.py)
   var SC_GROUPS = [
     ["fin", "재무현황", "최근 분기 영업이익 증감(전년 같은 분기)·직전 분기보다도 늘었나·흑자전환·이익률·부채비율·영업현금흐름이 이익만큼 들어오나", ["매우우수", "우수", "평범", "저조", "매우저조"]],
-    ["val", "현재가치", "PER을 같은 산업 PER 가운데값과 견줌 (발행주식 수가 있는 종목만). 판가 지표가 5년 중 높은 곳에 있는 산업은 이익 고점일 수 있어 ‘저평가’를 ‘평범’으로 낮춤", ["매우 저평가", "저평가", "평범", "고평가", "높은 고평가"]],
+    ["val", "가치 위치", "PER을 같은 산업 PER 가운데값과 견줌 (발행주식 수가 있는 종목만). 판가 지표가 5년 중 높은 곳에 있는 산업은 이익 고점일 수 있어 ‘저평가’를 ‘평범’으로 낮춤", ["매우 저평가", "저평가", "평범", "고평가", "높은 고평가"]],
     ["ind", "업종 모멘텀", "속한 산업의 20거래일 등락이 35개 산업 중 어디쯤인가", ["매우강함", "강함", "평범", "약함", "매우약함"]],
     ["trend", "주가 흐름", "20거래일 등락에서 지수 등락을 뺀 값 (±3%p·±10%p로 나눔)", ["매우강함", "강함", "평범", "약함", "매우약함"]],
     ["sig", "공급망 신호", "최근 30일 팩트 요약의 호재·악재 표시 + 공급망으로 번져 온 방향. 오래된 표시는 약하게(10일마다 절반), 한 곳 보도는 절반 무게, 같은 소식 되풀이는 한 번만", ["호재 뚜렷", "호재 우세", "엇갈림", "악재 우세", "악재 뚜렷"]]
@@ -3167,7 +3167,7 @@ body.sheet-on { overflow: hidden; }
   var SC_SCORE = [["80", "80점 이상", 80, 101], ["70", "70~79점", 70, 80], ["60", "60~69점", 60, 70], ["50", "50~59점", 50, 60], ["0", "50점 미만", 0, 50]];
   var SC_MK = [["", "전체"], ["kr", "한국"], ["kospi", "코스피"], ["kosdaq", "코스닥"], ["us", "미국"], ["etc", "그 밖의 해외"]];
   var SC_PRESETS = [
-    ["cheap", "실적 좋고 싼 종목", "재무 우수 이상 + 현재가치 저평가 이상", function (r) { return r.g_fin >= 4 && r.g_val >= 4; }],
+    ["cheap", "실적 좋고 싼 종목", "재무 우수 이상 + 가치 위치 저평가 이상", function (r) { return r.g_fin >= 4 && r.g_val >= 4; }],
     ["turn", "흑자전환", "전년 같은 분기 영업적자 → 이번 분기 흑자", function (r) { return !!r.turn; }],
     ["strong", "업종도 종목도 강세", "업종 모멘텀 강함 이상 + 주가 흐름 강함 이상", function (r) { return r.g_ind >= 4 && r.g_trend >= 4; }],
     ["quiet", "호재 받았는데 아직 조용 (실험)", "공급망 신호 호재 우세 이상 + 마지막 호재가 나온 다음 날부터 지금까지 지수 대비 +2%p 미만 + 그 뒤 20거래일 안 (보통 반응할 시간이 아직 안 지남)", function (r) { return r.g_sig >= 4 && r.qs != null && r.qs < 2 && r.qd != null && r.qd <= 20; }],
@@ -3232,6 +3232,27 @@ body.sheet-on { overflow: hidden; }
     if (v == null) return "";
     return u === "KRW" ? Math.round(v).toLocaleString("ko-KR") + "원" : (u === "USD" ? "$" : "") + v.toLocaleString("en-US", { maximumFractionDigits: 2 }) + (u && u !== "USD" ? " " + u : "");
   }
+  // 재무 v2 (tools/fin_v2.py, 검증 중): 등급은 아직 v1. 비교 묶음(템플릿)과 점수에 안 넣는 상태 표시만 보여 준다
+  var SC_TPL = { O: ["수주형", "계약자산(미청구공사)이 매출의 8% 이상인 회사 — 조선·건설·방산·플랜트처럼 공정률로 매출을 잡는 구조. 선수금을 빚으로 보지 않고 같은 구조끼리 견줍니다"],
+    F: ["금융", "은행·보험·증권 — 재무제표 구조가 달라 ROE·자본비율로 같은 금융끼리 견줍니다"],
+    R: ["리츠", "부동산 투자회사 — 순이익+감가상각(FFO 대용)·차입 비율로 견줍니다"],
+    L: ["적자 성장형", "최근 4분기 합 영업손실이 이어지는 회사 — 이익 대신 현금이 몇 분기 버티는지(런웨이)·적자가 줄어드는 속도로 견줍니다"] };
+  var SC_FLAG = { oneoff: ["영업외 손익 큼", "최근 4분기 순이익이 영업이익(세후)과 매출의 5% 넘게 다릅니다 — 일회성 이익·손실이 섞였을 수 있습니다"],
+    unexpl: ["이익률 급변", "이번 분기 영업이익률이 자기 최근 12분기 평균에서 크게(2σ, 1%p 넘게) 벗어났습니다 — 원인을 공시에서 확인해 보세요"],
+    base: ["기저효과", "1년 전 영업이익이 매출의 2%도 안 돼 증가율이 크게 보일 수 있습니다"],
+    qold: ["재무 숫자 오래됨", "최신 분기 실적이 1년 넘게 갱신되지 않았습니다"] };
+  function scV2Bits(r) {
+    var v = r.v2, out = [];
+    if (!v) return out;
+    if (SC_TPL[v.tpl]) out.push('<span class="tn kind" title="' + esc("비교 묶음 · " + SC_TPL[v.tpl][1]) + '">' + esc(SC_TPL[v.tpl][0]) + "</span>");
+    (v.flags || []).filter(function (f) { return SC_FLAG[f]; }).slice(0, 2).forEach(function (f) {
+      out.push('<span class="tn kind" title="' + esc(SC_FLAG[f][1]) + '">' + esc(SC_FLAG[f][0]) + "</span>");
+    });
+    return out;
+  }
+  function scParts(r) {                                      // 종합점수가 다섯 갈래 중 몇 갈래로 계산됐나
+    return SC_GROUPS.filter(function (g) { return r["g_" + g[0]]; }).length;
+  }
   function scRow(id, r) {
     var c = coInfo(id), bits = [];
     if (r.turn) bits.push('<span class="tn up">흑자전환</span>');
@@ -3243,11 +3264,13 @@ body.sheet-on { overflow: hidden; }
     if (r.dy != null && r.dy >= 1 && r.dy <= 30) bits.push("배당 " + r.dy.toFixed(1) + "%");
     if (r.trap) bits.push('<span class="tn kind" title="' + esc("판가 지표가 5년 중 높은 곳: " + (r.peak || []).join(", ") + " — 이익이 고점일 수 있어 낮은 PER을 저평가로 보지 않았습니다") + '">판가 고점권</span>');
     if (r.cfq != null && r.cfq < 0.5) bits.push('<span class="tn kind" title="올해 영업현금흐름이 영업이익의 절반이 안 됩니다">현금 < 이익</span>');
+    bits = bits.concat(scV2Bits(r));
+    var np = scParts(r);
     var px = r.r20 != null ? "20일 " + pctTag(r.r20) + (r.x20 != null ? ' <span class="rn">지수 대비 ' + pp(r.x20) + "</span>" : "") : "";
     var sg = r.sig ? '<span class="rn">호재 ' + (r.sig[0] + r.sig[2]) + " · 악재 " + (r.sig[1] + r.sig[3]) + (r.sd && r.qs != null ? " · 마지막 호재(" + esc(r.sd.slice(5).replace("-", ".")) + ") 뒤 지수 대비 " + pp(r.qs) : "") + "</span>" : "";
     var code = c.country === "KR" ? c.code : c.code + " " + c.country;
     return '<a class="srow" href="#co-' + encodeURIComponent(id) + '">' +
-      '<span class="ssc' + (r.score == null ? " none" : r.score >= 70 ? " hi" : r.score < 40 ? " lo" : "") + '">' + (r.score == null ? "–" : r.score) + "<small>점</small></span>" +
+      '<span class="ssc' + (r.score == null ? " none" : r.score >= 70 ? " hi" : r.score < 40 ? " lo" : "") + '" title="' + esc(r.score == null ? "다섯 갈래 중 " + np + "갈래만 있어 점수를 매기지 않았습니다 (3갈래 이상 필요)" : "다섯 갈래 중 " + np + "갈래로 계산") + '">' + (r.score == null ? "–" : r.score) + "<small>" + (r.score != null && np < 5 ? np + "/5" : "점") + "</small></span>" +
       '<span class="sbody"><span class="st"><b>' + esc(c.name) + '</b><em>' + esc(code) + "</em>" + scGradeDots(r) + "</span>" +
       '<span class="sm">' + bits.join(" · ") + "</span>" +
       '<span class="sm">' + [px, sg].filter(Boolean).join(" · ") + "</span></span></a>";
@@ -3285,7 +3308,7 @@ body.sheet-on { overflow: hidden; }
     h += "</details>";
     if (nf) h += scNewBox(ids, s);
     h += '<div class="sh" style="margin-top:4px"><h2>결과</h2></div><div class="seg">' + SC_SORT.map(function (x) { return '<a href="#screen" data-ssort="' + x[0] + '"' + (s.sort === x[0] ? ' aria-current="true"' : "") + ">" + esc(x[1]) + "</a>"; }).join("") + "</div>";
-    h += '<p class="rn sleg"><span class="sgd"><i class="g5"></i><i class="g4"></i><i class="g3"></i><i class="g2"></i><i class="g1"></i><i class="g0"></i></span> 점 다섯 개는 차례로 재무 · 가치 · 업종 · 주가 · 공급망 신호. 빨강은 좋은 쪽, 파랑은 나쁜 쪽, 빈 점은 자료 없음.</p>';
+    h += '<p class="rn sleg"><span class="sgd"><i class="g5"></i><i class="g4"></i><i class="g3"></i><i class="g2"></i><i class="g1"></i><i class="g0"></i></span> 점 다섯 개는 차례로 재무 · 가치 · 업종 · 주가 · 공급망 신호. 빨강은 좋은 쪽, 파랑은 나쁜 쪽, 빈 점은 자료 없음. 점수 칸의 ‘3/5’는 다섯 갈래 중 세 갈래만으로 계산했다는 뜻입니다. ‘수주형·금융·리츠·적자 성장형’은 재무제표 구조로 나눈 비교 묶음이고, ‘영업외 손익 큼’ 같은 표시는 점수에 넣지 않는 참고입니다 (재무 v2, 검증 중).</p>';
     if (!ids.length) h += '<div class="empty"><b>조건에 맞는 종목이 없습니다.</b><span>칸 하나를 풀어 보세요.</span></div>';
     else {
       h += '<div class="box slist">' + ids.slice(0, s.n).map(function (id) { return scRow(id, S.rows[id]); }).join("") + "</div>";

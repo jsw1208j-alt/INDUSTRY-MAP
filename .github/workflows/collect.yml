@@ -71,7 +71,7 @@ jobs:
           python -m unittest -q test_promote.py && python tools/promote.py
           python -m unittest -q test_lead.py && python tools/lead.py
           python -m unittest -q test_radar.py && python tools/radar.py
-          python -m unittest -q test_screen.py && python tools/screen.py && python tools/screen_eval.py
+          python -m unittest -q test_screen.py test_fin_v2.py && python tools/screen.py && python tools/screen_eval.py
           python -m unittest -q test_event_lib.py && python tools/event_lib.py --no-prices
           python -m unittest -q test_kb.py && python tools/kinds.py && python tools/kb.py
           python -m unittest -q test_ir_events.py test_calendar.py && python tools/ir_events.py --max-docs 40 && python tools/cal_build.py

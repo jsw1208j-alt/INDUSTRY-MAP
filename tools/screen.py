@@ -438,7 +438,23 @@ def build(now=None):
             w = sum(WEIGHTS[k] for k in have)
             r["score"] = round(sum(WEIGHTS[k] * (g - 1) / 4 for k, g in have.items()) / w * 100)
 
+    # 재무 v2 (tools/fin_v2.py): 템플릿별 재무 체력·가치 위치를 v1 옆에 나란히 둔다 (화면은 아직 v1)
+    v2meta = None
+    try:
+        import fin_v2
+        v2cards = {}
+        for path in glob.glob(str(ROOT / "data" / "cards" / "*.json")):
+            c = load(path)
+            if isinstance(c, dict) and c.get("id") in rows:
+                v2cards[c["id"]] = c
+        v2, v2meta = fin_v2.build(v2cards, member, pcos, now, cfg=load(ROOT / "config" / "fin_v2.json", {}))
+        for cid, x in v2.items():
+            rows[cid]["v2"] = x
+    except Exception as e:                                   # v2 가 실패해도 v1 조건 검색은 그대로 나간다
+        print("재무 v2 계산 실패: %s" % e, file=sys.stderr)
+
     return {
+        "v2": v2meta,
         "updated": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "prices_at": px.get("updated"),
         "weights": WEIGHTS,

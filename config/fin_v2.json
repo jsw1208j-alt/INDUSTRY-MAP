@@ -1,0 +1,44 @@
+{
+ "_설명": "조건 검색 재무 v2 (tools/fin_v2.py) 템플릿을 사람이 정하는 목록. 은행·보험·증권·카드는 재무제표 구조가 달라 '금융(F)' 지표(ROE·자본비율·ROE 대비 P/B)로 본다. 리츠는 reit 산업이면 자동. 부채/자산 비율로 자동 판별해 보니 보험사(0.70~0.84)는 빠지고 마스터카드·MSCI(자본잠식)는 들어가서 목록으로 정한다 (2026-11-28). 금융은 은행·보험·증권(카드 포함)으로 나눠, 순위를 그 안에서 먼저 매기고 금융 전체 쪽으로 보정한다 (보험사 자본비율 10~30% 와 은행 6~8% 를 그대로 견주지 않게).",
+ "F": {
+  "bank": [
+   "kbfg",
+   "shinhan",
+   "hana",
+   "woori",
+   "ibk",
+   "bnk",
+   "jb",
+   "im",
+   "kakaobank",
+   "jpm",
+   "bac",
+   "mufg"
+  ],
+  "ins": [
+   "samlife",
+   "hanwhalife",
+   "tongyang",
+   "met",
+   "samfire",
+   "dbins",
+   "hyundaimarine",
+   "hanwhagi",
+   "koreanre"
+  ],
+  "sec": [
+   "mirae",
+   "kiwoom",
+   "kih",
+   "samsec",
+   "nhsec",
+   "meritz",
+   "daishin",
+   "hanwhasec",
+   "ms",
+   "gs",
+   "samcard"
+  ]
+ },
+ "R": []
+}

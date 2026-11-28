@@ -236,6 +236,12 @@
  "filings": {
   "items": [
    {
+    "date": "2026.11.23",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1577552/000110465926130757/tm2630460d1_6k.htm",
+    "key": false
+   },
+   {
     "date": "2026.11.19",
     "title": "6-K 수시보고",
     "url": "https://www.sec.gov/Archives/edgar/data/1577552/000110465926130115/tm2630263d1_6k.htm",
@@ -282,18 +288,6 @@
     "title": "6-K 수시보고",
     "url": "https://www.sec.gov/Archives/edgar/data/1577552/000110465926105208/tm2624818d1_6k.htm",
     "key": false
-   },
-   {
-    "date": "2026.08.26",
-    "title": "6-K 수시보고",
-    "url": "https://www.sec.gov/Archives/edgar/data/1577552/000119312526365894/project_turing_closing.htm",
-    "key": false
-   },
-   {
-    "date": "2026.08.26",
-    "title": "6-K 수시보고",
-    "url": "https://www.sec.gov/Archives/edgar/data/1577552/000110465926101020/tm2624074d1_6k.htm",
-    "key": false
    }
   ],
   "note": "최근 90일 공시(임원 지분 신고처럼 매일 반복되는 공시는 뺌). '주요'는 실적·계약·배당·자사주·증자 같은 공시. 눌러서 원문을 본다."
@@ -313,7 +307,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-28T11:37:37+09:00"
+  "built_at": "2026-11-28T12:39:11+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -321,6 +315,7 @@
   "cur": "USD",
   "fs_word": "연결",
   "quarters": [],
+  "qhist": [],
   "annual": [
    {
     "y": "2017",
@@ -365,6 +360,12 @@
   ],
   "filings": [
    {
+    "date": "2026.11.23",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1577552/000110465926130757/tm2630460d1_6k.htm",
+    "key": false
+   },
+   {
     "date": "2026.11.19",
     "title": "6-K 수시보고",
     "url": "https://www.sec.gov/Archives/edgar/data/1577552/000110465926130115/tm2630263d1_6k.htm",
@@ -411,30 +412,6 @@
     "title": "6-K 수시보고",
     "url": "https://www.sec.gov/Archives/edgar/data/1577552/000110465926105208/tm2624818d1_6k.htm",
     "key": false
-   },
-   {
-    "date": "2026.08.26",
-    "title": "6-K 수시보고",
-    "url": "https://www.sec.gov/Archives/edgar/data/1577552/000119312526365894/project_turing_closing.htm",
-    "key": false
-   },
-   {
-    "date": "2026.08.26",
-    "title": "6-K 수시보고",
-    "url": "https://www.sec.gov/Archives/edgar/data/1577552/000110465926101020/tm2624074d1_6k.htm",
-    "key": false
-   },
-   {
-    "date": "2026.08.24",
-    "title": "6-K 수시보고",
-    "url": "https://www.sec.gov/Archives/edgar/data/1577552/000110465926099873/tm2623867d1_6k.htm",
-    "key": false
-   },
-   {
-    "date": "2026.08.24",
-    "title": "6-K 수시보고",
-    "url": "https://www.sec.gov/Archives/edgar/data/1577552/000119312526361715/project_turing_launch__p.htm",
-    "key": false
    }
   ],
   "bs": {
@@ -457,6 +434,23 @@
     "1,858,037,427주"
    ]
   ],
+  "shares": {
+   "date": "20260331",
+   "common": 1858037427,
+   "outstanding": true
+  },
+  "ttm": {
+   "cfo": 11049.0,
+   "capex_int": 127.0,
+   "ni_parent": 15018.0,
+   "tax": 4356.0,
+   "pretax": 18757.0,
+   "int_exp": 1420.0,
+   "end": "1Q26"
+  },
+  "bs_x": {
+   "equity_parent": 153796.0
+  },
   "sec_name": "Alibaba Group Holding Ltd"
  }
 }

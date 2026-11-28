@@ -191,6 +191,10 @@
     [
      "영업활동 현금흐름",
      "−666억"
+    ],
+    [
+     "유형자산 취득",
+     "225억"
     ]
    ]
   }
@@ -305,7 +309,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-28T11:37:40+09:00"
+  "built_at": "2026-11-28T12:39:13+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -336,6 +340,32 @@
     "margin": 23.8
    }
   ],
+  "qhist": [
+   {
+    "p": "1Q26",
+    "f": "2026-05-15",
+    "rev": 4538.9,
+    "op": 905.5,
+    "ni": 994.6,
+    "margin": 19.9
+   },
+   {
+    "p": "2Q26",
+    "f": "2026-08-14",
+    "rev": 3918.9,
+    "op": 587.4,
+    "ni": 858.1,
+    "margin": 15.0
+   },
+   {
+    "p": "3Q26",
+    "f": "2026-11-13",
+    "rev": 4419.1,
+    "op": 1050.9,
+    "ni": 962.6,
+    "margin": 23.8
+   }
+  ],
   "annual": [
    {
     "y": "2025",
@@ -352,7 +382,7 @@
   },
   "cf": {
    "cfo": -665.9,
-   "capex": null,
+   "capex": 224.6,
    "label": "2026년 3분기보고서 (연초부터 누적)"
   },
   "filings": [
@@ -436,6 +466,31 @@
     "status": "법정 기한 · 12월 결산 기준"
    }
   ],
+  "filed": "2026-11-13",
+  "bs_x": {
+   "debt": 6050.0,
+   "lease_liab": 19.8,
+   "contract_liab": 328.4,
+   "contract_asset": 66.7,
+   "equity_parent": 61773.5
+  },
+  "_cov": {
+   "cash": "id",
+   "cfo": "id",
+   "capex": "id",
+   "capex_int": "id",
+   "lease_pay": "nm",
+   "int_paid": "id",
+   "dna": "id",
+   "debt": "nm",
+   "lease_liab": "id",
+   "contract_liab": "id",
+   "contract_asset": "id",
+   "equity_parent": "id",
+   "ni_parent": "id",
+   "tax": "id",
+   "pretax": "id"
+  },
   "div": {
    "years": [
     2025,

@@ -205,6 +205,18 @@
  "filings": {
   "items": [
    {
+    "date": "2026.11.27",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1131399/000165495426010146/a8367e.htm",
+    "key": false
+   },
+   {
+    "date": "2026.11.27",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1131399/000165495426010144/a7209e.htm",
+    "key": false
+   },
+   {
     "date": "2026.11.25",
     "title": "6-K 수시보고",
     "url": "https://www.sec.gov/Archives/edgar/data/1131399/000165495426010109/a6084e.htm",
@@ -251,18 +263,6 @@
     "title": "6-K 수시보고",
     "url": "https://www.sec.gov/Archives/edgar/data/1131399/000165495426009585/a1986c.htm",
     "key": false
-   },
-   {
-    "date": "2026.11.02",
-    "title": "6-K 수시보고",
-    "url": "https://www.sec.gov/Archives/edgar/data/1131399/000165495426009362/a4168b.htm",
-    "key": false
-   },
-   {
-    "date": "2026.10.28",
-    "title": "6-K 수시보고",
-    "url": "https://www.sec.gov/Archives/edgar/data/1131399/000165495426009181/a6993a.htm",
-    "key": false
    }
   ],
   "note": "최근 90일 공시(임원 지분 신고처럼 매일 반복되는 공시는 뺌). '주요'는 실적·계약·배당·자사주·증자 같은 공시. 눌러서 원문을 본다."
@@ -292,7 +292,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-28T11:37:37+09:00"
+  "built_at": "2026-11-28T12:39:11+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -300,6 +300,7 @@
   "cur": "GBP",
   "fs_word": "연결",
   "quarters": [],
+  "qhist": [],
   "annual": [
    {
     "y": "2016",
@@ -344,6 +345,18 @@
   ],
   "filings": [
    {
+    "date": "2026.11.27",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1131399/000165495426010146/a8367e.htm",
+    "key": false
+   },
+   {
+    "date": "2026.11.27",
+    "title": "6-K 수시보고",
+    "url": "https://www.sec.gov/Archives/edgar/data/1131399/000165495426010144/a7209e.htm",
+    "key": false
+   },
+   {
     "date": "2026.11.25",
     "title": "6-K 수시보고",
     "url": "https://www.sec.gov/Archives/edgar/data/1131399/000165495426010109/a6084e.htm",
@@ -402,18 +415,6 @@
     "title": "6-K 수시보고",
     "url": "https://www.sec.gov/Archives/edgar/data/1131399/000165495426009181/a6993a.htm",
     "key": false
-   },
-   {
-    "date": "2026.10.26",
-    "title": "6-K 수시보고",
-    "url": "https://www.sec.gov/Archives/edgar/data/1131399/000165495426009141/a4463a.htm",
-    "key": false
-   },
-   {
-    "date": "2026.10.26",
-    "title": "6-K 수시보고",
-    "url": "https://www.sec.gov/Archives/edgar/data/1131399/000165495426009139/a4458a.htm",
-    "key": false
    }
   ],
   "bs": {
@@ -436,6 +437,28 @@
     "4,315,445,026주"
    ]
   ],
+  "shares": {
+   "date": "20251231",
+   "common": 4315445026,
+   "outstanding": true
+  },
+  "ttm": {
+   "cfo": 7741.0,
+   "capex": 1348.0,
+   "capex_int": 1637.0,
+   "lease_pay": 241.0,
+   "int_paid": 679.0,
+   "ni_parent": 6289.0,
+   "tax": 1112.0,
+   "pretax": 7401.0,
+   "end": "4Q25"
+  },
+  "bs_x": {
+   "debt": 14453.0,
+   "lease_liab": 830.0,
+   "contract_liab": 153.0,
+   "equity_parent": 16377.0
+  },
   "sec_name": "GSK plc"
  }
 }

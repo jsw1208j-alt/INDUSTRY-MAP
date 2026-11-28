@@ -280,7 +280,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-28T11:37:37+09:00"
+  "built_at": "2026-11-28T12:39:11+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -288,6 +288,7 @@
   "cur": "CNY",
   "fs_word": "연결",
   "quarters": [],
+  "qhist": [],
   "annual": [
    {
     "y": "2016",
@@ -396,6 +397,27 @@
     "3,147,809,000주"
    ]
   ],
+  "shares": {
+   "date": "20251231",
+   "common": 3147809000,
+   "outstanding": true
+  },
+  "ttm": {
+   "cfo": 10275.0,
+   "capex": 319.0,
+   "capex_int": 713.0,
+   "lease_pay": 134.0,
+   "int_paid": 119.0,
+   "dna": 978.0,
+   "ni_parent": 7109.0,
+   "tax": 1603.0,
+   "pretax": 8712.0,
+   "end": "4Q24"
+  },
+  "bs_x": {
+   "contract_liab": 3275.0,
+   "equity_parent": 67863.0
+  },
   "sec_name": "Tencent Music Entertainment Group"
  }
 }

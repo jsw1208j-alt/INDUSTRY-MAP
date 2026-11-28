@@ -273,7 +273,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-28T11:37:39+09:00"
+  "built_at": "2026-11-28T12:39:12+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -281,6 +281,7 @@
   "cur": "USD",
   "fs_word": "연결",
   "quarters": [],
+  "qhist": [],
   "annual": [
    {
     "y": "2016",
@@ -417,6 +418,28 @@
     "722,766,139주"
    ]
   ],
+  "shares": {
+   "date": "20251231",
+   "common": 722766139,
+   "outstanding": true
+  },
+  "ttm": {
+   "cfo": 870.0,
+   "capex": 187.2,
+   "capex_int": 296.7,
+   "lease_pay": 23.8,
+   "int_paid": 157.9,
+   "dna": 259.5,
+   "ni_parent": 359.0,
+   "tax": -91.4,
+   "pretax": 267.6,
+   "end": "4Q25"
+  },
+  "bs_x": {
+   "contract_liab": 3435.1,
+   "contract_asset": 562.0,
+   "equity_parent": 3444.7
+  },
   "sec_name": "EMBRAER S.A."
  }
 }

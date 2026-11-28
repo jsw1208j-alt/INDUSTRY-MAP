@@ -207,12 +207,6 @@
     "title": "6-K 수시보고",
     "url": "https://www.sec.gov/Archives/edgar/data/924613/000110465926105772/tm2624968d1_6k.htm",
     "key": false
-   },
-   {
-    "date": "2026.08.27",
-    "title": "6-K 수시보고",
-    "url": "https://www.sec.gov/Archives/edgar/data/924613/000110465926102322/tm2624213d1_6k.htm",
-    "key": false
    }
   ],
   "note": "최근 90일 공시(임원 지분 신고처럼 매일 반복되는 공시는 뺌). '주요'는 실적·계약·배당·자사주·증자 같은 공시. 눌러서 원문을 본다."
@@ -223,7 +217,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-28T11:37:36+09:00"
+  "built_at": "2026-11-28T12:39:10+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -231,6 +225,7 @@
   "cur": "EUR",
   "fs_word": "연결",
   "quarters": [],
+  "qhist": [],
   "annual": [
    {
     "y": "2015",
@@ -275,12 +270,6 @@
     "title": "6-K 수시보고",
     "url": "https://www.sec.gov/Archives/edgar/data/924613/000110465926105772/tm2624968d1_6k.htm",
     "key": false
-   },
-   {
-    "date": "2026.08.27",
-    "title": "6-K 수시보고",
-    "url": "https://www.sec.gov/Archives/edgar/data/924613/000110465926102322/tm2624213d1_6k.htm",
-    "key": false
    }
   ],
   "bs": {
@@ -303,6 +292,25 @@
     "5,742,239,696주"
    ]
   ],
+  "shares": {
+   "date": "20251231",
+   "common": 5742239696,
+   "outstanding": true
+  },
+  "ttm": {
+   "cfo": 2071.0,
+   "lease_pay": 221.0,
+   "int_paid": 212.0,
+   "dna": 1119.0,
+   "ni_parent": 660.0,
+   "tax": 277.0,
+   "pretax": 915.0,
+   "end": "4Q25"
+  },
+  "bs_x": {
+   "debt": 3413.0,
+   "equity_parent": 20967.0
+  },
   "sec_name": "NOKIA CORP"
  }
 }

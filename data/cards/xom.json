@@ -218,12 +218,6 @@
     "title": "8-K 수시공시: 기타 사건",
     "url": "https://www.sec.gov/Archives/edgar/data/2115436/000119312526402986/d15072d8k.htm",
     "key": false
-   },
-   {
-    "date": "2026.08.28",
-    "title": "8-K 수시공시: 기타 사건",
-    "url": "https://www.sec.gov/Archives/edgar/data/2115436/000119312526373026/d82162d8k.htm",
-    "key": false
    }
   ],
   "note": "최근 90일 공시(임원 지분 신고처럼 매일 반복되는 공시는 뺌). '주요'는 실적·계약·배당·자사주·증자 같은 공시. 눌러서 원문을 본다."
@@ -234,7 +228,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-28T11:37:37+09:00"
+  "built_at": "2026-11-28T12:39:10+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -263,6 +257,32 @@
     "ni": 15413.0
    }
   ],
+  "qhist": [
+   {
+    "p": "2Q25",
+    "rev": 81506.0,
+    "ni": 7082.0,
+    "f": "2026-08-03"
+   },
+   {
+    "p": "3Q25",
+    "rev": 85294.0,
+    "ni": 7548.0,
+    "f": "2026-11-02"
+   },
+   {
+    "p": "2Q26",
+    "rev": 116017.0,
+    "ni": 14525.0,
+    "f": "2026-08-03"
+   },
+   {
+    "p": "3Q26",
+    "rev": 113164.0,
+    "ni": 15413.0,
+    "f": "2026-11-02"
+   }
+  ],
   "annual": [],
   "filings": [
    {
@@ -288,12 +308,6 @@
     "title": "8-K 수시공시: 기타 사건",
     "url": "https://www.sec.gov/Archives/edgar/data/2115436/000119312526402986/d15072d8k.htm",
     "key": false
-   },
-   {
-    "date": "2026.08.28",
-    "title": "8-K 수시공시: 기타 사건",
-    "url": "https://www.sec.gov/Archives/edgar/data/2115436/000119312526373026/d82162d8k.htm",
-    "key": false
    }
   ],
   "bs": {
@@ -311,6 +325,15 @@
     "4,079,222,444주"
    ]
   ],
+  "shares": {
+   "date": "20260930",
+   "common": 4079222444,
+   "outstanding": true
+  },
+  "bs_x": {
+   "debt": 29727.0,
+   "equity_parent": 265789.0
+  },
   "sec_name": "ExxonMobil Holdings Corp"
  }
 }

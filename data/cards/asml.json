@@ -268,7 +268,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-28T11:37:36+09:00"
+  "built_at": "2026-11-28T12:39:10+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -276,6 +276,7 @@
   "cur": "EUR",
   "fs_word": "연결",
   "quarters": [],
+  "qhist": [],
   "annual": [
    {
     "y": "2016",
@@ -361,6 +362,30 @@
     "385,417,665주"
    ]
   ],
+  "shares": {
+   "date": "20251231",
+   "common": 385417665,
+   "outstanding": true
+  },
+  "ttm": {
+   "cfo": 12658.5,
+   "capex": 1573.6,
+   "capex_int": 57.6,
+   "int_paid": 114.5,
+   "dna": 1025.9,
+   "ni_parent": 9609.4,
+   "tax": 2013.4,
+   "pretax": 11406.1,
+   "int_exp": 118.3,
+   "end": "4Q25"
+  },
+  "bs_x": {
+   "debt": 4390.9,
+   "lease_liab": 16.5,
+   "contract_liab": 19372.6,
+   "contract_asset": 440.6,
+   "equity_parent": 19612.2
+  },
   "sec_name": "ASML HOLDING NV"
  }
 }

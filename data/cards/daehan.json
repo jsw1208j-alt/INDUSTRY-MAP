@@ -198,6 +198,10 @@
     [
      "영업활동 현금흐름",
      "2,963억"
+    ],
+    [
+     "유형자산 취득",
+     "176억"
     ]
    ]
   }
@@ -308,7 +312,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-28T11:37:38+09:00"
+  "built_at": "2026-11-28T12:39:11+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -353,6 +357,48 @@
     "margin": 25.3
    }
   ],
+  "qhist": [
+   {
+    "p": "3Q25",
+    "f": "2025-11-14",
+    "rev": 2739.7,
+    "op": 665.7,
+    "ni": 658.2,
+    "margin": 24.3
+   },
+   {
+    "p": "4Q25",
+    "f": "2026-03-23",
+    "rev": 3504.1,
+    "op": 953.3,
+    "ni": 787.1,
+    "margin": 27.2
+   },
+   {
+    "p": "1Q26",
+    "f": "2026-05-15",
+    "rev": 3082.7,
+    "op": 826.4,
+    "ni": 773.9,
+    "margin": 26.8
+   },
+   {
+    "p": "2Q26",
+    "f": "2026-08-14",
+    "rev": 3544.4,
+    "op": 952.5,
+    "ni": 787.2,
+    "margin": 26.9
+   },
+   {
+    "p": "3Q26",
+    "f": "2026-11-16",
+    "rev": 3276.8,
+    "op": 827.5,
+    "ni": 369.1,
+    "margin": 25.3
+   }
+  ],
   "annual": [
    {
     "y": "2025",
@@ -369,7 +415,7 @@
   },
   "cf": {
    "cfo": 2963.4,
-   "capex": null,
+   "capex": 176.4,
    "label": "2026년 3분기보고서 (연초부터 누적)"
   },
   "filings": [
@@ -447,6 +493,40 @@
     "status": "법정 기한 · 12월 결산 기준"
    }
   ],
+  "filed": "2026-11-16",
+  "bs_x": {
+   "lease_liab": 1.9,
+   "contract_liab": 2838.5,
+   "contract_asset": 4204.5,
+   "equity_parent": 12357.5
+  },
+  "ttm": {
+   "cfo": 2832.7,
+   "capex": 195.3,
+   "capex_int": 10.2,
+   "lease_pay": 2.1,
+   "int_paid": 2.1,
+   "ni_parent": 2717.4,
+   "tax": 888.5,
+   "pretax": 3605.9,
+   "end": "3Q26",
+   "int_cls": "op"
+  },
+  "_cov": {
+   "cash": "id",
+   "cfo": "id",
+   "capex": "id",
+   "capex_int": "nm",
+   "lease_pay": "id",
+   "int_paid": "id",
+   "lease_liab": "id",
+   "contract_liab": "id",
+   "contract_asset": "id",
+   "equity_parent": "id",
+   "ni_parent": "id",
+   "tax": "id",
+   "pretax": "id"
+  },
   "div": {
    "years": [
     2025,

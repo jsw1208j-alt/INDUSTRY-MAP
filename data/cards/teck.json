@@ -228,7 +228,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-28T11:37:39+09:00"
+  "built_at": "2026-11-28T12:39:12+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -236,6 +236,7 @@
   "cur": "CAD",
   "fs_word": "연결",
   "quarters": [],
+  "qhist": [],
   "annual": [
    {
     "y": "2016",
@@ -313,6 +314,22 @@
    "cfo": 1479.0,
    "capex": 1838.0,
    "label": "2025년 회계연도"
+  },
+  "ttm": {
+   "cfo": 1479.0,
+   "capex": 1838.0,
+   "lease_pay": 112.0,
+   "int_paid": 686.0,
+   "dna": 1757.0,
+   "ni_parent": 1072.0,
+   "tax": 584.0,
+   "pretax": 1656.0,
+   "end": "4Q25"
+  },
+  "bs_x": {
+   "debt": 3904.0,
+   "lease_liab": 958.0,
+   "equity_parent": 25096.0
   },
   "sec_name": "TECK RESOURCES LTD"
  }

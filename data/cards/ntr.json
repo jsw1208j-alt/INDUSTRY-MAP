@@ -198,7 +198,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-28T11:37:38+09:00"
+  "built_at": "2026-11-28T12:39:12+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -206,6 +206,7 @@
   "cur": "USD",
   "fs_word": "연결",
   "quarters": [],
+  "qhist": [],
   "annual": [],
   "filings": [
    {
@@ -247,6 +248,28 @@
     "569,260,406주"
    ]
   ],
+  "shares": {
+   "date": "20201231",
+   "common": 569260406,
+   "outstanding": true
+  },
+  "ttm": {
+   "cfo": 4007.0,
+   "capex": 1882.0,
+   "capex_int": 123.0,
+   "lease_pay": 419.0,
+   "int_paid": 738.0,
+   "dna": 2369.0,
+   "ni_parent": 2297.0,
+   "tax": 752.0,
+   "pretax": 3049.0,
+   "end": "4Q25"
+  },
+  "bs_x": {
+   "debt": 9863.0,
+   "lease_liab": 1283.0,
+   "equity_parent": 25323.0
+  },
   "sec_name": "Nutrien Ltd."
  }
 }

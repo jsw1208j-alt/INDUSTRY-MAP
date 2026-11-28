@@ -236,7 +236,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-28T11:37:39+09:00"
+  "built_at": "2026-11-28T12:39:13+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -244,6 +244,7 @@
   "cur": "USD",
   "fs_word": "연결",
   "quarters": [],
+  "qhist": [],
   "annual": [
    {
     "y": "2020",
@@ -357,6 +358,22 @@
    "cfo": -1231.4,
    "capex": null,
    "label": "2025년 회계연도"
+  },
+  "ttm": {
+   "cfo": -1231.4,
+   "lease_pay": 95.0,
+   "int_paid": 20.4,
+   "dna": 662.8,
+   "ni_parent": 162.9,
+   "tax": 22.6,
+   "pretax": 185.5,
+   "int_exp": 24.0,
+   "end": "4Q25"
+  },
+  "bs_x": {
+   "debt": 1360.9,
+   "contract_liab": 231.9,
+   "equity_parent": 10384.4
   },
   "sec_name": "Li Auto Inc."
  }

@@ -232,7 +232,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-28T11:37:39+09:00"
+  "built_at": "2026-11-28T12:39:13+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -240,6 +240,7 @@
   "cur": "USD",
   "fs_word": "연결",
   "quarters": [],
+  "qhist": [],
   "annual": [
    {
     "y": "2016",
@@ -315,6 +316,21 @@
    "cfo": 2716.0,
    "capex": null,
    "label": "2025년 회계연도"
+  },
+  "ttm": {
+   "cfo": 2716.0,
+   "int_paid": 384.0,
+   "dna": 1394.0,
+   "ni_parent": 3309.0,
+   "tax": 312.0,
+   "pretax": 3621.0,
+   "int_exp": 401.0,
+   "end": "4Q25"
+  },
+  "bs_x": {
+   "debt": 1146.0,
+   "contract_liab": 384.0,
+   "equity_parent": 32180.0
   },
   "sec_name": "JD.com, Inc."
  }

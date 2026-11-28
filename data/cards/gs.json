@@ -220,7 +220,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-28T11:37:37+09:00"
+  "built_at": "2026-11-28T12:39:10+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -228,6 +228,7 @@
   "cur": "USD",
   "fs_word": "연결",
   "quarters": [],
+  "qhist": [],
   "annual": [],
   "filings": [
    {
@@ -284,6 +285,26 @@
     "288,434,583주"
    ]
   ],
+  "shares": {
+   "date": "20261016",
+   "common": 288434583,
+   "outstanding": true
+  },
+  "ttm": {
+   "cfo": -37858.0,
+   "capex": 2123.0,
+   "int_paid": 68090.0,
+   "dna": 2068.0,
+   "ni_parent": 22169.0,
+   "tax": 5738.0,
+   "pretax": 27907.0,
+   "end": "3Q26"
+  },
+  "bs_x": {
+   "lease_liab": 2017.0,
+   "contract_liab": 158.0,
+   "equity_parent": 124929.0
+  },
   "sec_name": "GOLDMAN SACHS GROUP INC"
  }
 }

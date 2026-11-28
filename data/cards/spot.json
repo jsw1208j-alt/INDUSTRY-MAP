@@ -223,7 +223,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-28T11:37:37+09:00"
+  "built_at": "2026-11-28T12:39:11+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -231,6 +231,7 @@
   "cur": "EUR",
   "fs_word": "연결",
   "quarters": [],
+  "qhist": [],
   "annual": [
    {
     "y": "2016",
@@ -313,6 +314,25 @@
     "205,832,527주"
    ]
   ],
+  "shares": {
+   "date": "20251231",
+   "common": 205832527,
+   "outstanding": true
+  },
+  "ttm": {
+   "cfo": 2933.0,
+   "capex": 61.0,
+   "lease_pay": 73.0,
+   "int_paid": 36.0,
+   "ni_parent": 2212.0,
+   "tax": 12.0,
+   "pretax": 2224.0,
+   "end": "4Q25"
+  },
+  "bs_x": {
+   "lease_liab": 498.0,
+   "equity_parent": 8329.0
+  },
   "sec_name": "Spotify Technology S.A."
  }
 }

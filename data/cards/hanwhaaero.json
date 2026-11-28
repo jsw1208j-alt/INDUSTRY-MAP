@@ -539,6 +539,10 @@
     [
      "영업활동 현금흐름",
      "−2.2조"
+    ],
+    [
+     "유형자산 취득",
+     "1.6조"
     ]
    ]
   }
@@ -574,6 +578,24 @@
  },
  "filings": {
   "items": [
+   {
+    "date": "2026.11.27",
+    "title": "[기재정정]단일판매ㆍ공급계약체결",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127800994",
+    "key": true
+   },
+   {
+    "date": "2026.11.25",
+    "title": "특수관계인에대한자산양도",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261125000535",
+    "key": false
+   },
+   {
+    "date": "2026.11.25",
+    "title": "특수관계인에대한출자",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261125000526",
+    "key": false
+   },
    {
     "date": "2026.11.12",
     "title": "분기보고서 (2026.09)",
@@ -615,24 +637,6 @@
     "title": "[기재정정]단일판매ㆍ공급계약체결",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261022800491",
     "key": true
-   },
-   {
-    "date": "2026.10.19",
-    "title": "타법인주식및출자증권처분결정(종속회사의주요경영사항)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261019800494",
-    "key": true
-   },
-   {
-    "date": "2026.10.08",
-    "title": "기업설명회(IR)개최(안내공시)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261008800488",
-    "key": false
-   },
-   {
-    "date": "2026.10.08",
-    "title": "기업설명회(IR)개최(안내공시)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261008800486",
-    "key": false
    }
   ],
   "note": "최근 90일 공시(임원 지분 신고처럼 매일 반복되는 공시는 뺌). '주요'는 실적·계약·배당·자사주·증자 같은 공시. 눌러서 원문을 본다."
@@ -1017,7 +1021,7 @@
   "manual": true,
   "reviewed": false,
   "ai_assisted": true,
-  "built_at": "2026-11-22T17:54:50+09:00"
+  "built_at": "2026-11-28T12:39:11+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -1056,6 +1060,128 @@
    },
    {
     "p": "3Q26",
+    "rev": 60539.0,
+    "op": 4520.5,
+    "ni": -366.7,
+    "margin": 7.5
+   }
+  ],
+  "qhist": [
+   {
+    "p": "1Q23",
+    "f": "2023-05-12",
+    "rev": 19270.3,
+    "op": 2285.4,
+    "ni": 4752.1,
+    "margin": 11.9
+   },
+   {
+    "p": "2Q23",
+    "f": "2023-08-11",
+    "rev": 17979.0,
+    "op": 829.4,
+    "ni": 3020.6,
+    "margin": 4.6
+   },
+   {
+    "p": "3Q23",
+    "f": "2023-11-14",
+    "rev": 22023.6,
+    "op": 1038.7,
+    "ni": 18.4,
+    "margin": 4.7
+   },
+   {
+    "p": "4Q23",
+    "f": "2024-03-29",
+    "rev": 34317.2,
+    "op": 2757.5,
+    "ni": 1978.1,
+    "margin": 8.0
+   },
+   {
+    "p": "1Q24",
+    "f": "2024-05-14",
+    "rev": 18483.4,
+    "op": 374.1,
+    "ni": 26.2,
+    "margin": 2.0
+   },
+   {
+    "p": "2Q24",
+    "f": "2024-08-14",
+    "rev": 27859.7,
+    "op": 3587.7,
+    "ni": 1599.2,
+    "margin": 12.9
+   },
+   {
+    "p": "3Q24",
+    "f": "2024-11-13",
+    "rev": 17807.9,
+    "op": 4360.3,
+    "ni": 3183.2,
+    "margin": 24.5
+   },
+   {
+    "p": "4Q24",
+    "f": "2025-03-17",
+    "rev": 48250.2,
+    "op": 8996.7,
+    "ni": 20590.2,
+    "margin": 18.6
+   },
+   {
+    "p": "1Q25",
+    "f": "2025-05-13",
+    "rev": 54842.2,
+    "op": 5607.5,
+    "ni": 2093.5,
+    "margin": 10.2
+   },
+   {
+    "p": "2Q25",
+    "f": "2025-08-14",
+    "rev": 63109.6,
+    "op": 8645.2,
+    "ni": 2864.3,
+    "margin": 13.7
+   },
+   {
+    "p": "3Q25",
+    "f": "2025-11-13",
+    "rev": 64864.9,
+    "op": 8564.3,
+    "ni": 7122.4,
+    "margin": 13.2
+   },
+   {
+    "p": "4Q25",
+    "f": "2026-03-16",
+    "rev": 84212.4,
+    "op": 8076.3,
+    "ni": 9939.6,
+    "margin": 9.6
+   },
+   {
+    "p": "1Q26",
+    "f": "2026-05-13",
+    "rev": 57510.2,
+    "op": 6388.9,
+    "ni": 5262.6,
+    "margin": 11.1
+   },
+   {
+    "p": "2Q26",
+    "f": "2026-08-14",
+    "rev": 92928.6,
+    "op": 13654.8,
+    "ni": 10805.5,
+    "margin": 14.7
+   },
+   {
+    "p": "3Q26",
+    "f": "2026-11-12",
     "rev": 60539.0,
     "op": 4520.5,
     "ni": -366.7,
@@ -1114,10 +1240,28 @@
   },
   "cf": {
    "cfo": -21991.7,
-   "capex": null,
+   "capex": 15914.8,
    "label": "2026년 3분기보고서 (연초부터 누적)"
   },
   "filings": [
+   {
+    "date": "2026.11.27",
+    "title": "[기재정정]단일판매ㆍ공급계약체결",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127800994",
+    "key": true
+   },
+   {
+    "date": "2026.11.25",
+    "title": "특수관계인에대한자산양도",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261125000535",
+    "key": false
+   },
+   {
+    "date": "2026.11.25",
+    "title": "특수관계인에대한출자",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261125000526",
+    "key": false
+   },
    {
     "date": "2026.11.12",
     "title": "분기보고서 (2026.09)",
@@ -1171,24 +1315,6 @@
     "title": "기업설명회(IR)개최(안내공시)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261008800488",
     "key": false
-   },
-   {
-    "date": "2026.10.08",
-    "title": "기업설명회(IR)개최(안내공시)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261008800486",
-    "key": false
-   },
-   {
-    "date": "2026.10.08",
-    "title": "결산실적공시예고(안내공시)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261008800483",
-    "key": true
-   },
-   {
-    "date": "2026.10.07",
-    "title": "특수관계인과의수익증권거래",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261007000413",
-    "key": false
    }
   ],
   "calendar": [
@@ -1198,6 +1324,44 @@
     "status": "법정 기한 · 12월 결산 기준"
    }
   ],
+  "filed": "2026-11-12",
+  "bs_x": {
+   "debt": 60309.2,
+   "lease_liab": 858.9,
+   "contract_liab": 136930.7,
+   "contract_asset": 70505.3,
+   "equity_parent": 111371.8
+  },
+  "ttm": {
+   "cfo": 19337.4,
+   "capex": 24282.1,
+   "capex_int": 1963.2,
+   "lease_pay": 1004.3,
+   "int_paid": 5594.0,
+   "ni_parent": 14625.6,
+   "tax": -2739.8,
+   "pretax": 23301.0,
+   "int_exp": 5723.8,
+   "end": "3Q26",
+   "int_cls": "op"
+  },
+  "_cov": {
+   "cash": "id",
+   "cfo": "id",
+   "capex": "id",
+   "capex_int": "id",
+   "lease_pay": "nm",
+   "int_paid": "id",
+   "debt": "id",
+   "lease_liab": "id",
+   "contract_liab": "id",
+   "contract_asset": "id",
+   "equity_parent": "id",
+   "ni_parent": "id",
+   "tax": "id",
+   "pretax": "id",
+   "int_exp": "id"
+  },
   "div": {
    "years": [
     2025,

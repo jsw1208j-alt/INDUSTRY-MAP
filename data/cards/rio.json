@@ -243,7 +243,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-28T11:37:37+09:00"
+  "built_at": "2026-11-28T12:39:11+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -251,6 +251,7 @@
   "cur": "USD",
   "fs_word": "연결",
   "quarters": [],
+  "qhist": [],
   "annual": [
    {
     "y": "2016",
@@ -339,6 +340,27 @@
     "1,256,010,314주"
    ]
   ],
+  "shares": {
+   "date": "20251231",
+   "common": 1256010314,
+   "outstanding": true
+  },
+  "ttm": {
+   "cfo": 16832.0,
+   "lease_pay": 522.0,
+   "int_paid": 862.0,
+   "dna": 6577.0,
+   "ni_parent": 10249.0,
+   "tax": 4319.0,
+   "pretax": 14568.0,
+   "end": "4Q25"
+  },
+  "bs_x": {
+   "debt": 21931.0,
+   "lease_liab": 1586.0,
+   "contract_liab": 414.0,
+   "equity_parent": 62203.0
+  },
   "sec_name": "RIO TINTO PLC"
  }
 }

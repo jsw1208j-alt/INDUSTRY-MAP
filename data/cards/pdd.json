@@ -188,15 +188,15 @@
  "filings": {
   "items": [
    {
-    "date": "2026.11.19",
+    "date": "2026.11.24",
     "title": "6-K 수시보고",
-    "url": "https://www.sec.gov/Archives/edgar/data/1737806/000110465926130116/tm2630261d1_6k.htm",
+    "url": "https://www.sec.gov/Archives/edgar/data/1737806/000110465926131295/tm2630451d1_6k.htm",
     "key": false
    },
    {
-    "date": "2026.08.25",
+    "date": "2026.11.19",
     "title": "6-K 수시보고",
-    "url": "https://www.sec.gov/Archives/edgar/data/1737806/000110465926100534/tm2623874d1_6k.htm",
+    "url": "https://www.sec.gov/Archives/edgar/data/1737806/000110465926130116/tm2630261d1_6k.htm",
     "key": false
    }
   ],
@@ -217,7 +217,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-28T11:37:38+09:00"
+  "built_at": "2026-11-28T12:39:11+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -225,6 +225,7 @@
   "cur": "USD",
   "fs_word": "연결",
   "quarters": [],
+  "qhist": [],
   "annual": [
    {
     "y": "2018",
@@ -261,15 +262,15 @@
   ],
   "filings": [
    {
-    "date": "2026.11.19",
+    "date": "2026.11.24",
     "title": "6-K 수시보고",
-    "url": "https://www.sec.gov/Archives/edgar/data/1737806/000110465926130116/tm2630261d1_6k.htm",
+    "url": "https://www.sec.gov/Archives/edgar/data/1737806/000110465926131295/tm2630451d1_6k.htm",
     "key": false
    },
    {
-    "date": "2026.08.25",
+    "date": "2026.11.19",
     "title": "6-K 수시보고",
-    "url": "https://www.sec.gov/Archives/edgar/data/1737806/000110465926100534/tm2623874d1_6k.htm",
+    "url": "https://www.sec.gov/Archives/edgar/data/1737806/000110465926130116/tm2630261d1_6k.htm",
     "key": false
    }
   ],
@@ -286,6 +287,19 @@
    "cfo": 15292.0,
    "capex": null,
    "label": "2025년 회계연도"
+  },
+  "ttm": {
+   "cfo": 15292.0,
+   "dna": 86.0,
+   "ni_parent": 13991.3,
+   "tax": 3107.7,
+   "pretax": 17099.0,
+   "end": "4Q25"
+  },
+  "bs_x": {
+   "lease_liab": 769.2,
+   "contract_liab": 1534.1,
+   "equity_parent": 59113.3
   },
   "sec_name": "PDD Holdings Inc."
  }

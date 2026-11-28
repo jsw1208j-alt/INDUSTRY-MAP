@@ -258,7 +258,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-28T11:37:37+09:00"
+  "built_at": "2026-11-28T12:39:10+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -266,6 +266,7 @@
   "cur": "CAD",
   "fs_word": "연결",
   "quarters": [],
+  "qhist": [],
   "annual": [
    {
     "y": "2016",
@@ -360,6 +361,27 @@
     "435,457,978주"
    ]
   ],
+  "shares": {
+   "date": "20251231",
+   "common": 435457978,
+   "outstanding": true
+  },
+  "ttm": {
+   "cfo": 1408.4,
+   "capex": 333.0,
+   "lease_pay": 2.7,
+   "int_paid": 52.6,
+   "ni_parent": 589.5,
+   "tax": 187.7,
+   "pretax": 777.3,
+   "end": "4Q25"
+  },
+  "bs_x": {
+   "debt": 996.3,
+   "lease_liab": 14.9,
+   "contract_liab": 81.8,
+   "equity_parent": 6903.4
+  },
   "sec_name": "CAMECO CORP"
  }
 }

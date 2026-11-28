@@ -174,7 +174,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-28T11:37:38+09:00"
+  "built_at": "2026-11-28T12:39:12+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -182,6 +182,7 @@
   "cur": "USD",
   "fs_word": "연결",
   "quarters": [],
+  "qhist": [],
   "annual": [
    {
     "y": "2017",
@@ -216,6 +217,23 @@
     "1,228,504,232주"
    ]
   ],
+  "shares": {
+   "date": "20251231",
+   "common": 1228504232,
+   "outstanding": true
+  },
+  "ttm": {
+   "cfo": 6065.0,
+   "int_paid": 241.0,
+   "dna": 1529.0,
+   "ni_parent": 4876.0,
+   "tax": 1167.0,
+   "pretax": 6043.0,
+   "end": "4Q17"
+  },
+  "bs_x": {
+   "equity_parent": 30667.0
+  },
   "sec_name": "SAP SE"
  }
 }

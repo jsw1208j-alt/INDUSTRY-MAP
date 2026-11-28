@@ -271,7 +271,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-28T11:37:36+09:00"
+  "built_at": "2026-11-28T12:39:10+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -279,6 +279,7 @@
   "cur": "SEK",
   "fs_word": "연결",
   "quarters": [],
+  "qhist": [],
   "annual": [
    {
     "y": "2016",
@@ -408,6 +409,24 @@
    "cfo": 32954.0,
    "capex": 2630.0,
    "label": "2025년 회계연도"
+  },
+  "ttm": {
+   "cfo": 32954.0,
+   "capex": 2630.0,
+   "capex_int": 1138.0,
+   "lease_pay": 2115.0,
+   "int_paid": 2205.0,
+   "ni_parent": 28714.0,
+   "tax": 9588.0,
+   "pretax": 38302.0,
+   "end": "4Q25"
+  },
+  "bs_x": {
+   "debt": 32703.0,
+   "lease_liab": 7561.0,
+   "contract_liab": 36867.0,
+   "contract_asset": 7333.0,
+   "equity_parent": 109535.0
   },
   "sec_name": "ERICSSON LM TELEPHONE CO"
  }

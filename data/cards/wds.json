@@ -216,12 +216,6 @@
     "title": "6-K 수시보고",
     "url": "https://www.sec.gov/Archives/edgar/data/844551/000119312526379269/d120676d6k.htm",
     "key": false
-   },
-   {
-    "date": "2026.08.26",
-    "title": "6-K 수시보고",
-    "url": "https://www.sec.gov/Archives/edgar/data/844551/000119312526365795/d162773d6k.htm",
-    "key": false
    }
   ],
   "note": "최근 90일 공시(임원 지분 신고처럼 매일 반복되는 공시는 뺌). '주요'는 실적·계약·배당·자사주·증자 같은 공시. 눌러서 원문을 본다."
@@ -241,7 +235,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-28T11:37:39+09:00"
+  "built_at": "2026-11-28T12:39:12+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -249,6 +243,7 @@
   "cur": "USD",
   "fs_word": "연결",
   "quarters": [],
+  "qhist": [],
   "annual": [
    {
     "y": "2020",
@@ -329,18 +324,6 @@
     "title": "6-K 수시보고",
     "url": "https://www.sec.gov/Archives/edgar/data/844551/000119312526379269/d120676d6k.htm",
     "key": false
-   },
-   {
-    "date": "2026.08.26",
-    "title": "6-K 수시보고",
-    "url": "https://www.sec.gov/Archives/edgar/data/844551/000119312526365795/d162773d6k.htm",
-    "key": false
-   },
-   {
-    "date": "2026.08.25",
-    "title": "6-K 수시보고",
-    "url": "https://www.sec.gov/Archives/edgar/data/844551/000119312526364293/d344470d6k.htm",
-    "key": false
    }
   ],
   "bs": {
@@ -363,6 +346,24 @@
     "1,901,100,143주"
    ]
   ],
+  "shares": {
+   "date": "20251231",
+   "common": 1901100143,
+   "outstanding": true
+  },
+  "ttm": {
+   "cfo": 7192.0,
+   "lease_pay": 233.0,
+   "dna": 5070.0,
+   "ni_parent": 2737.0,
+   "tax": 763.0,
+   "pretax": 3849.0,
+   "end": "4Q25"
+  },
+  "bs_x": {
+   "lease_liab": 1759.0,
+   "equity_parent": 35914.0
+  },
   "sec_name": "WOODSIDE ENERGY GROUP LTD"
  }
 }

@@ -307,6 +307,10 @@
     [
      "영업활동 현금흐름",
      "3.5조"
+    ],
+    [
+     "유형자산 취득",
+     "9,902억"
     ]
    ]
   }
@@ -343,6 +347,36 @@
  "filings": {
   "items": [
    {
+    "date": "2026.11.27",
+    "title": "대규모기업집단현황공시[분기별공시(개별회사용)]",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127001747",
+    "key": false
+   },
+   {
+    "date": "2026.11.26",
+    "title": "주주명부폐쇄기간또는기준일설정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261126800627",
+    "key": false
+   },
+   {
+    "date": "2026.11.26",
+    "title": "주주총회소집결의",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261126800604",
+    "key": false
+   },
+   {
+    "date": "2026.11.26",
+    "title": "대표이사(대표집행임원)변경(안내공시)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261126800558",
+    "key": false
+   },
+   {
+    "date": "2026.11.24",
+    "title": "임시주주총회결과",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261124800759",
+    "key": false
+   },
+   {
     "date": "2026.11.19",
     "title": "기업설명회(IR)개최(안내공시)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261119800372",
@@ -370,36 +404,6 @@
     "date": "2026.11.03",
     "title": "기업설명회(IR)개최(안내공시)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261103800425",
-    "key": false
-   },
-   {
-    "date": "2026.10.30",
-    "title": "주요사항보고서(자기주식처분결정)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261030000571",
-    "key": true
-   },
-   {
-    "date": "2026.10.30",
-    "title": "기업설명회(IR)개최(안내공시)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261030800645",
-    "key": false
-   },
-   {
-    "date": "2026.10.30",
-    "title": "기업설명회(IR)개최(안내공시)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261030800253",
-    "key": false
-   },
-   {
-    "date": "2026.10.30",
-    "title": "연결재무제표기준영업(잠정)실적(공정공시)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261030800221",
-    "key": true
-   },
-   {
-    "date": "2026.10.29",
-    "title": "약관에의한금융거래시계열금융회사의거래상대방의공시",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029000561",
     "key": false
    }
   ],
@@ -430,7 +434,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-28T11:37:37+09:00"
+  "built_at": "2026-11-28T12:39:11+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -469,6 +473,128 @@
    },
    {
     "p": "3Q26",
+    "rev": 157233.2,
+    "op": 9141.3,
+    "ni": 5984.2,
+    "margin": 5.8
+   }
+  ],
+  "qhist": [
+   {
+    "p": "1Q23",
+    "f": "2023-05-15",
+    "rev": 146669.7,
+    "op": 4180.9,
+    "ni": 8418.0,
+    "margin": 2.9
+   },
+   {
+    "p": "2Q23",
+    "f": "2023-08-14",
+    "rev": 156849.4,
+    "op": 6637.7,
+    "ni": 9320.1,
+    "margin": 4.2
+   },
+   {
+    "p": "3Q23",
+    "f": "2023-11-14",
+    "rev": 142302.4,
+    "op": 6902.1,
+    "ni": 9981.1,
+    "margin": 4.9
+   },
+   {
+    "p": "4Q23",
+    "f": "2024-03-19",
+    "rev": 146722.0,
+    "op": 5232.2,
+    "ni": 6513.9,
+    "margin": 3.6
+   },
+   {
+    "p": "1Q24",
+    "f": "2024-05-16",
+    "rev": 138692.2,
+    "op": 5426.6,
+    "ni": 8623.7,
+    "margin": 3.9
+   },
+   {
+    "p": "2Q24",
+    "f": "2024-08-14",
+    "rev": 146553.1,
+    "op": 6361.1,
+    "ni": 9976.7,
+    "margin": 4.3
+   },
+   {
+    "p": "3Q24",
+    "f": "2024-11-14",
+    "rev": 140018.1,
+    "op": 9085.6,
+    "ni": 9212.3,
+    "margin": 6.5
+   },
+   {
+    "p": "4Q24",
+    "f": "2025-03-11",
+    "rev": 147106.6,
+    "op": 9861.3,
+    "ni": 12788.9,
+    "margin": 6.7
+   },
+   {
+    "p": "1Q25",
+    "f": "2025-05-15",
+    "rev": 147520.3,
+    "op": 7766.8,
+    "ni": 10317.5,
+    "margin": 5.3
+   },
+   {
+    "p": "2Q25",
+    "f": "2025-08-14",
+    "rev": 159362.4,
+    "op": 8700.0,
+    "ni": 9344.1,
+    "margin": 5.5
+   },
+   {
+    "p": "3Q25",
+    "f": "2025-11-14",
+    "rev": 150319.3,
+    "op": 7803.0,
+    "ni": 9305.0,
+    "margin": 5.2
+   },
+   {
+    "p": "4Q25",
+    "f": "2026-03-09",
+    "rev": 153979.2,
+    "op": 9304.7,
+    "ni": 7680.8,
+    "margin": 6.0
+   },
+   {
+    "p": "1Q26",
+    "f": "2026-05-15",
+    "rev": 155605.1,
+    "op": 8026.5,
+    "ni": 8830.5,
+    "margin": 5.2
+   },
+   {
+    "p": "2Q26",
+    "f": "2026-08-14",
+    "rev": 163247.0,
+    "op": 9751.6,
+    "ni": 10602.3,
+    "margin": 6.0
+   },
+   {
+    "p": "3Q26",
+    "f": "2026-11-16",
     "rev": 157233.2,
     "op": 9141.3,
     "ni": 5984.2,
@@ -527,10 +653,40 @@
   },
   "cf": {
    "cfo": 35406.3,
-   "capex": null,
+   "capex": 9902.3,
    "label": "2026년 3분기보고서 (연초부터 누적)"
   },
   "filings": [
+   {
+    "date": "2026.11.27",
+    "title": "대규모기업집단현황공시[분기별공시(개별회사용)]",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127001747",
+    "key": false
+   },
+   {
+    "date": "2026.11.26",
+    "title": "주주명부폐쇄기간또는기준일설정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261126800627",
+    "key": false
+   },
+   {
+    "date": "2026.11.26",
+    "title": "주주총회소집결의",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261126800604",
+    "key": false
+   },
+   {
+    "date": "2026.11.26",
+    "title": "대표이사(대표집행임원)변경(안내공시)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261126800558",
+    "key": false
+   },
+   {
+    "date": "2026.11.24",
+    "title": "임시주주총회결과",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261124800759",
+    "key": false
+   },
    {
     "date": "2026.11.19",
     "title": "기업설명회(IR)개최(안내공시)",
@@ -572,36 +728,6 @@
     "title": "기업설명회(IR)개최(안내공시)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261030800645",
     "key": false
-   },
-   {
-    "date": "2026.10.30",
-    "title": "기업설명회(IR)개최(안내공시)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261030800253",
-    "key": false
-   },
-   {
-    "date": "2026.10.30",
-    "title": "연결재무제표기준영업(잠정)실적(공정공시)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261030800221",
-    "key": true
-   },
-   {
-    "date": "2026.10.29",
-    "title": "약관에의한금융거래시계열금융회사의거래상대방의공시",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029000561",
-    "key": false
-   },
-   {
-    "date": "2026.10.29",
-    "title": "약관에의한금융거래시계열금융회사의거래상대방의공시",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029000538",
-    "key": false
-   },
-   {
-    "date": "2026.10.28",
-    "title": "의결권대리행사권유참고서류",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261028000162",
-    "key": false
    }
   ],
   "calendar": [
@@ -611,6 +737,38 @@
     "status": "법정 기한 · 12월 결산 기준"
    }
   ],
+  "filed": "2026-11-16",
+  "bs_x": {
+   "debt": 7925.4,
+   "lease_liab": 7613.8,
+   "equity_parent": 495020.3
+  },
+  "ttm": {
+   "cfo": 42785.4,
+   "capex": 13821.1,
+   "capex_int": 1443.0,
+   "lease_pay": 2041.8,
+   "int_paid": 2351.2,
+   "ni_parent": 33008.8,
+   "tax": 12949.4,
+   "pretax": 46047.2,
+   "end": "3Q26",
+   "int_cls": "op"
+  },
+  "_cov": {
+   "cash": "id",
+   "cfo": "id",
+   "capex": "id",
+   "capex_int": "id",
+   "lease_pay": "nm",
+   "int_paid": "id",
+   "debt": "id",
+   "lease_liab": "id",
+   "equity_parent": "id",
+   "ni_parent": "id",
+   "tax": "id",
+   "pretax": "id"
+  },
   "div": {
    "years": [
     2025,

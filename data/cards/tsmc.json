@@ -399,7 +399,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-28T11:37:36+09:00"
+  "built_at": "2026-11-28T12:39:10+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -407,6 +407,7 @@
   "cur": "USD",
   "fs_word": "연결",
   "quarters": [],
+  "qhist": [],
   "annual": [
    {
     "y": "2017",
@@ -535,6 +536,25 @@
     "25,932,524,521주"
    ]
   ],
+  "shares": {
+   "date": "20251231",
+   "common": 25932524521,
+   "outstanding": true
+  },
+  "ttm": {
+   "cfo": 55693.1,
+   "capex": 29155.4,
+   "capex_int": 270.7,
+   "lease_pay": 87.6,
+   "int_paid": 571.9,
+   "ni_parent": 35301.1,
+   "tax": 7572.9,
+   "pretax": 42874.0,
+   "end": "4Q24"
+  },
+  "bs_x": {
+   "equity_parent": 129437.8
+  },
   "sec_name": "TAIWAN SEMICONDUCTOR MANUFACTURING CO LTD"
  }
 }

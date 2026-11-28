@@ -273,7 +273,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-28T11:37:40+09:00"
+  "built_at": "2026-11-28T12:39:13+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -282,6 +282,7 @@
   "fs_word": "별도",
   "period_name": "2026년 사업보고서",
   "quarters": [],
+  "qhist": [],
   "annual": [
    {
     "y": "2023",
@@ -394,6 +395,31 @@
     "status": "법정 기한 · 12월 결산 기준"
    }
   ],
+  "filed": "2026-10-07",
+  "bs_x": {
+   "debt": 6293.3
+  },
+  "ttm": {
+   "cfo": 82.6,
+   "int_paid": 63.0,
+   "tax": 0.0,
+   "pretax": 29.0,
+   "end": "4Q26",
+   "int_cls": "op"
+  },
+  "_cov": {
+   "cash": "id",
+   "cfo": "id",
+   "int_paid": "id",
+   "debt": "nm",
+   "tax": "id",
+   "pretax": "id"
+  },
+  "shares": {
+   "date": "20260131",
+   "common": 91050000,
+   "common_float": 91050000
+  },
   "div": {
    "years": [
     2026,

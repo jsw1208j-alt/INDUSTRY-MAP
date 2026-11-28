@@ -275,7 +275,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-28T11:37:37+09:00"
+  "built_at": "2026-11-28T12:39:11+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -283,6 +283,7 @@
   "cur": "DKK",
   "fs_word": "연결",
   "quarters": [],
+  "qhist": [],
   "annual": [
    {
     "y": "2016",
@@ -412,6 +413,20 @@
    "cfo": 119102.0,
    "capex": 60140.0,
    "label": "2025년 회계연도"
+  },
+  "ttm": {
+   "cfo": 119102.0,
+   "capex": 60140.0,
+   "capex_int": 29973.0,
+   "int_paid": 3419.0,
+   "ni_parent": 102434.0,
+   "tax": 28106.0,
+   "pretax": 130540.0,
+   "end": "4Q25"
+  },
+  "bs_x": {
+   "debt": 130958.0,
+   "lease_liab": 8572.0
   },
   "sec_name": "NOVO NORDISK A S"
  }

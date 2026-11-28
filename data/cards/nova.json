@@ -266,7 +266,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-28T11:37:38+09:00"
+  "built_at": "2026-11-28T12:39:12+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -274,6 +274,7 @@
   "cur": "USD",
   "fs_word": "연결",
   "quarters": [],
+  "qhist": [],
   "annual": [
    {
     "y": "2016",
@@ -368,6 +369,25 @@
     "29,278,401주"
    ]
   ],
+  "shares": {
+   "date": "20241231",
+   "common": 29278401,
+   "outstanding": true
+  },
+  "ttm": {
+   "cfo": 245.6,
+   "capex": 27.7,
+   "dna": 13.5,
+   "ni_parent": 259.2,
+   "tax": 44.1,
+   "pretax": 303.3,
+   "int_exp": 2.0,
+   "end": "4Q25"
+  },
+  "bs_x": {
+   "lease_liab": 67.5,
+   "equity_parent": 1318.2
+  },
   "sec_name": "NOVA LTD."
  }
 }

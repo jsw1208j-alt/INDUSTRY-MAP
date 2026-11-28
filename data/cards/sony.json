@@ -362,7 +362,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-28T11:37:37+09:00"
+  "built_at": "2026-11-28T12:39:11+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -370,6 +370,7 @@
   "cur": "JPY",
   "fs_word": "연결",
   "quarters": [],
+  "qhist": [],
   "annual": [
    {
     "y": "2016",
@@ -521,6 +522,26 @@
     "1,250,746,867주"
    ]
   ],
+  "shares": {
+   "date": "20190331",
+   "common": 1250746867,
+   "outstanding": true
+  },
+  "ttm": {
+   "cfo": 2321675.0,
+   "dna": 1152987.0,
+   "ni_parent": 1159887.0,
+   "tax": 313839.0,
+   "pretax": 1473726.0,
+   "end": "1Q25"
+  },
+  "bs_x": {
+   "debt": 2354287.0,
+   "lease_liab": 599470.0,
+   "contract_liab": 632912.0,
+   "contract_asset": 7973.0,
+   "equity_parent": 8179745.0
+  },
   "sec_name": "Sony Group Corp"
  }
 }

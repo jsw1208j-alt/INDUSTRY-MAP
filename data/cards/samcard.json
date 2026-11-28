@@ -189,6 +189,10 @@
     [
      "영업활동 현금흐름",
      "−2.9조"
+    ],
+    [
+     "유형자산 취득",
+     "53억"
     ]
    ]
   }
@@ -225,6 +229,24 @@
  "filings": {
   "items": [
    {
+    "date": "2026.11.27",
+    "title": "특수관계인과의수익증권거래",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127000375",
+    "key": false
+   },
+   {
+    "date": "2026.11.27",
+    "title": "특수관계인과의보험거래",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127000301",
+    "key": false
+   },
+   {
+    "date": "2026.11.26",
+    "title": "기업가치제고계획(자율공시)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261126800570",
+    "key": false
+   },
+   {
     "date": "2026.11.16",
     "title": "[기재정정]일괄신고서",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001998",
@@ -265,24 +287,6 @@
     "title": "기업설명회(IR)개최(안내공시)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261020800355",
     "key": false
-   },
-   {
-    "date": "2026.09.29",
-    "title": "특수관계인과의수익증권거래",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260929000321",
-    "key": false
-   },
-   {
-    "date": "2026.08.31",
-    "title": "대규모기업집단현황공시[분기별공시(개별회사용)]",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260831000919",
-    "key": false
-   },
-   {
-    "date": "2026.08.26",
-    "title": "특수관계인과의수익증권거래",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260826000359",
-    "key": false
    }
   ],
   "note": "최근 90일 공시(임원 지분 신고처럼 매일 반복되는 공시는 뺌). '주요'는 실적·계약·배당·자사주·증자 같은 공시. 눌러서 원문을 본다."
@@ -312,7 +316,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-28T11:37:40+09:00"
+  "built_at": "2026-11-28T12:39:13+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -347,6 +351,92 @@
     "ni": 1398.2
    }
   ],
+  "qhist": [
+   {
+    "p": "4Q23",
+    "f": "2024-03-12",
+    "rev": 9333.2,
+    "op": 2388.0,
+    "ni": 1793.5,
+    "margin": 25.6
+   },
+   {
+    "p": "1Q24",
+    "f": "2024-05-16",
+    "rev": 11060.0,
+    "op": 2411.9,
+    "ni": 1778.7,
+    "margin": 21.8
+   },
+   {
+    "p": "2Q24",
+    "f": "2024-08-14",
+    "rev": 10897.0,
+    "op": 2486.3,
+    "ni": 1849.0,
+    "margin": 22.8
+   },
+   {
+    "p": "3Q24",
+    "f": "2024-11-14",
+    "rev": 8832.7,
+    "op": 2238.4,
+    "ni": 1687.0,
+    "margin": 25.3
+   },
+   {
+    "p": "4Q24",
+    "f": "2025-03-12",
+    "rev": 13042.4,
+    "op": 1717.7,
+    "ni": 1331.2,
+    "margin": 13.2
+   },
+   {
+    "p": "1Q25",
+    "f": "2025-05-15",
+    "rev": 10674.1,
+    "op": 2449.2,
+    "ni": 1844.4,
+    "margin": 22.9
+   },
+   {
+    "p": "2Q25",
+    "f": "2025-08-14",
+    "op": 2004.9,
+    "ni": 1512.0
+   },
+   {
+    "p": "3Q25",
+    "f": "2025-11-14",
+    "op": 2136.4,
+    "ni": 1616.9
+   },
+   {
+    "p": "4Q25",
+    "f": "2026-03-11",
+    "op": 1946.5,
+    "ni": 1485.9
+   },
+   {
+    "p": "1Q26",
+    "f": "2026-05-15",
+    "op": 2100.2,
+    "ni": 1562.8
+   },
+   {
+    "p": "2Q26",
+    "f": "2026-08-14",
+    "op": 2086.4,
+    "ni": 1542.0
+   },
+   {
+    "p": "3Q26",
+    "f": "2026-11-16",
+    "op": 1870.8,
+    "ni": 1398.2
+   }
+  ],
   "annual": [
    {
     "y": "2023",
@@ -367,10 +457,28 @@
   },
   "cf": {
    "cfo": -29412.7,
-   "capex": null,
+   "capex": 53.2,
    "label": "2026년 3분기보고서 (연초부터 누적)"
   },
   "filings": [
+   {
+    "date": "2026.11.27",
+    "title": "특수관계인과의수익증권거래",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127000375",
+    "key": false
+   },
+   {
+    "date": "2026.11.27",
+    "title": "특수관계인과의보험거래",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127000301",
+    "key": false
+   },
+   {
+    "date": "2026.11.26",
+    "title": "기업가치제고계획(자율공시)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261126800570",
+    "key": false
+   },
    {
     "date": "2026.11.16",
     "title": "[기재정정]일괄신고서",
@@ -424,12 +532,6 @@
     "title": "대규모기업집단현황공시[분기별공시(개별회사용)]",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260831000919",
     "key": false
-   },
-   {
-    "date": "2026.08.26",
-    "title": "특수관계인과의수익증권거래",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260826000359",
-    "key": false
    }
   ],
   "calendar": [
@@ -439,6 +541,39 @@
     "status": "법정 기한 · 12월 결산 기준"
    }
   ],
+  "filed": "2026-11-16",
+  "bs_x": {
+   "debt": 234653.6,
+   "lease_liab": 700.6,
+   "equity_parent": 90669.6
+  },
+  "ttm": {
+   "cfo": -27277.6,
+   "capex": 100.2,
+   "capex_int": 684.9,
+   "lease_pay": 277.2,
+   "int_paid": 5971.4,
+   "dna": 715.0,
+   "tax": 2046.7,
+   "pretax": 8035.7,
+   "int_exp": 6907.6,
+   "end": "3Q26",
+   "int_cls": "op"
+  },
+  "_cov": {
+   "cfo": "id",
+   "capex": "id",
+   "capex_int": "id",
+   "lease_pay": "id",
+   "int_paid": "id",
+   "dna": "nm",
+   "debt": "nm",
+   "lease_liab": "id",
+   "equity_parent": "id",
+   "tax": "id",
+   "pretax": "id",
+   "int_exp": "id"
+  },
   "div": {
    "years": [
     2025,

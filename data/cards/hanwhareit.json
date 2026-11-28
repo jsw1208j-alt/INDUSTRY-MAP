@@ -273,7 +273,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-28T11:37:40+09:00"
+  "built_at": "2026-11-28T12:39:13+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -395,6 +395,33 @@
     "status": "법정 기한 · 12월 결산 기준"
    }
   ],
+  "filed": "2026-07-13",
+  "bs_x": {
+   "debt": 8034.2
+  },
+  "ttm": {
+   "cfo": 230.0,
+   "int_paid": 148.9,
+   "dna": 62.4,
+   "tax": 0.0,
+   "pretax": 174.1,
+   "end": "4Q26",
+   "int_cls": "op"
+  },
+  "_cov": {
+   "cash": "id",
+   "cfo": "id",
+   "int_paid": "id",
+   "dna": "nm",
+   "debt": "nm",
+   "tax": "id",
+   "pretax": "id"
+  },
+  "shares": {
+   "date": "20260430",
+   "common": 179600000,
+   "common_float": 179600000
+  },
   "div": {
    "years": [
     2026,

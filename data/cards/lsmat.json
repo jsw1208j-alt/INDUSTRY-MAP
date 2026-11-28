@@ -235,6 +235,10 @@
     [
      "영업활동 현금흐름",
      "−109억"
+    ],
+    [
+     "유형자산 취득",
+     "61억"
     ]
    ]
   }
@@ -271,6 +275,12 @@
  "filings": {
   "items": [
    {
+    "date": "2026.11.26",
+    "title": "대규모기업집단현황공시[분기별공시(개별회사용)]",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261126000522",
+    "key": false
+   },
+   {
     "date": "2026.11.13",
     "title": "분기보고서 (2026.09)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113001401",
@@ -281,12 +291,6 @@
     "title": "단일판매ㆍ공급계약체결",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261013900067",
     "key": true
-   },
-   {
-    "date": "2026.08.27",
-    "title": "대규모기업집단현황공시[분기별공시(개별회사용)]",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260827000190",
-    "key": false
    }
   ],
   "note": "최근 90일 공시(임원 지분 신고처럼 매일 반복되는 공시는 뺌). '주요'는 실적·계약·배당·자사주·증자 같은 공시. 눌러서 원문을 본다."
@@ -374,7 +378,7 @@
   "manual": true,
   "reviewed": false,
   "ai_assisted": true,
-  "built_at": "2026-11-22T08:08:18+09:00"
+  "built_at": "2026-11-28T12:39:12+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -419,6 +423,96 @@
     "margin": -0.6
    }
   ],
+  "qhist": [
+   {
+    "p": "1Q24",
+    "f": "2024-05-14",
+    "rev": 326.3,
+    "op": 12.4,
+    "ni": 16.7,
+    "margin": 3.8
+   },
+   {
+    "p": "2Q24",
+    "f": "2024-08-14",
+    "rev": 389.2,
+    "op": 19.5,
+    "ni": 14.9,
+    "margin": 5.0
+   },
+   {
+    "p": "3Q24",
+    "f": "2024-11-14",
+    "rev": 333.1,
+    "op": 10.6,
+    "ni": 10.8,
+    "margin": 3.2
+   },
+   {
+    "p": "4Q24",
+    "f": "2025-03-14",
+    "rev": 372.2,
+    "op": 19.5,
+    "ni": 14.4,
+    "margin": 5.2
+   },
+   {
+    "p": "1Q25",
+    "f": "2025-05-15",
+    "rev": 353.3,
+    "op": -10.8,
+    "ni": -11.3,
+    "margin": -3.1
+   },
+   {
+    "p": "2Q25",
+    "f": "2025-08-14",
+    "rev": 391.9,
+    "op": 0.4,
+    "ni": -1.9,
+    "margin": 0.1
+   },
+   {
+    "p": "3Q25",
+    "f": "2025-11-14",
+    "rev": 385.0,
+    "op": -2.1,
+    "ni": -5.8,
+    "margin": -0.5
+   },
+   {
+    "p": "4Q25",
+    "f": "2026-06-04",
+    "rev": 405.6,
+    "op": 11.1,
+    "ni": 8.9,
+    "margin": 2.7
+   },
+   {
+    "p": "1Q26",
+    "f": "2026-05-15",
+    "rev": 430.5,
+    "op": -11.5,
+    "ni": -17.4,
+    "margin": -2.7
+   },
+   {
+    "p": "2Q26",
+    "f": "2026-08-14",
+    "rev": 513.0,
+    "op": 5.3,
+    "ni": -2.9,
+    "margin": 1.0
+   },
+   {
+    "p": "3Q26",
+    "f": "2026-11-13",
+    "rev": 568.5,
+    "op": -3.5,
+    "ni": -8.6,
+    "margin": -0.6
+   }
+  ],
   "annual": [
    {
     "y": "2023",
@@ -443,10 +537,16 @@
   },
   "cf": {
    "cfo": -109.2,
-   "capex": null,
+   "capex": 61.4,
    "label": "2026년 3분기보고서 (연초부터 누적)"
   },
   "filings": [
+   {
+    "date": "2026.11.26",
+    "title": "대규모기업집단현황공시[분기별공시(개별회사용)]",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261126000522",
+    "key": false
+   },
    {
     "date": "2026.11.13",
     "title": "분기보고서 (2026.09)",
@@ -458,12 +558,6 @@
     "title": "단일판매ㆍ공급계약체결",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261013900067",
     "key": true
-   },
-   {
-    "date": "2026.08.27",
-    "title": "대규모기업집단현황공시[분기별공시(개별회사용)]",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260827000190",
-    "key": false
    }
   ],
   "calendar": [
@@ -473,6 +567,42 @@
     "status": "법정 기한 · 12월 결산 기준"
    }
   ],
+  "filed": "2026-11-13",
+  "bs_x": {
+   "debt": 667.7,
+   "lease_liab": 11.8,
+   "contract_liab": 44.6,
+   "contract_asset": 6.2,
+   "equity_parent": 1836.2
+  },
+  "ttm": {
+   "cfo": -80.8,
+   "capex": 82.4,
+   "capex_int": 6.4,
+   "lease_pay": 17.3,
+   "int_paid": 15.5,
+   "ni_parent": 12.9,
+   "tax": 21.6,
+   "pretax": 1.7,
+   "end": "3Q26",
+   "int_cls": "op"
+  },
+  "_cov": {
+   "cash": "id",
+   "cfo": "id",
+   "capex": "id",
+   "capex_int": "id",
+   "lease_pay": "nm",
+   "int_paid": "id",
+   "debt": "nm",
+   "lease_liab": "id",
+   "contract_liab": "id",
+   "contract_asset": "id",
+   "equity_parent": "id",
+   "ni_parent": "id",
+   "tax": "id",
+   "pretax": "id"
+  },
   "div": {
    "years": [
     2025,

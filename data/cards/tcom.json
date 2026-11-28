@@ -218,7 +218,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-11-28T11:37:40+09:00"
+  "built_at": "2026-11-28T12:39:13+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -226,6 +226,7 @@
   "cur": "USD",
   "fs_word": "연결",
   "quarters": [],
+  "qhist": [],
   "annual": [
    {
     "y": "2016",
@@ -314,6 +315,26 @@
     "649,583,574주"
    ]
   ],
+  "shares": {
+   "date": "20251231",
+   "common": 649583574,
+   "outstanding": true
+  },
+  "ttm": {
+   "cfo": 2059.0,
+   "capex": 114.0,
+   "int_paid": 122.0,
+   "dna": 93.0,
+   "ni_parent": 4762.0,
+   "tax": 832.0,
+   "pretax": 5557.0,
+   "int_exp": 121.0,
+   "end": "4Q25"
+  },
+  "bs_x": {
+   "debt": 1634.0,
+   "equity_parent": 24427.0
+  },
   "sec_name": "Trip.com Group Ltd"
  }
 }

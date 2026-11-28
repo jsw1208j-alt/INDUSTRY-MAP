@@ -129,6 +129,9 @@ class Config(unittest.TestCase):
         for i in conf["ind"]:
             self.assertIn((i.get("src") or {}).get("type"), ("fred", "sina", "manual", "derived"), i["id"])
             self.assertTrue(i.get("why"), i["id"])
+            r = i.get("rights") or {}
+            self.assertTrue(r.get("owner"), i["id"])             # 원자료 소유자와 이용 조건을 적어 둔다 (출시 전 점검표)
+            self.assertIn(r.get("use"), ("공공", "확인 전", "제한"), i["id"])
             for ch, role in (i.get("chains") or {}).items():
                 self.assertIn(ch, chains, i["id"])
                 self.assertIn(role, roles, i["id"])

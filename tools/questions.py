@@ -29,6 +29,25 @@ PRICES = ROOT / "data/prices/c"
 CAL = ROOT / "config/calendar_fixed.json"
 OUT = ROOT / "data/questions.json"
 STATES = ("on", "part", "off", "unk")
+# 근거의 종류 (config rules.tier). 가중치가 아니라, 켜진 근거가 공식 숫자인지 기사·전망인지 보여 주려는 표시
+TIERS = ("공식", "공시", "시장", "조사", "보도", "전망", "연결")
+
+
+def spec_problems(spec):
+    """설정 점검: 근거 종류가 빠졌거나, 한 질문 안에서 같은 근거(같은 값·같은 기준)가 두 번 들어간 곳."""
+    out = []
+    for q in spec["q"]:
+        seen = {}
+        for s in q["s"]:
+            for c in s["conds"]:
+                fid = "%s.%s" % (q["id"], c["id"])
+                if c.get("tier") not in TIERS:
+                    out.append("%s: 근거 종류(tier)가 없거나 틀림 %r" % (fid, c.get("tier")))
+                sig = json.dumps([c["src"], c.get("on")], sort_keys=True, ensure_ascii=False)
+                if sig in seen:
+                    out.append("%s: %s 와 같은 근거" % (fid, seen[sig]))
+                seen.setdefault(sig, fid)
+    return out
 DEFAULT_TTL = 90
 CALC_KEYS = {"rate_gap": ("fed_upper", "bok_rate")}
 OPW = {">=": "이상", "<=": "이하", ">": "초과", "<": "미만"}
@@ -305,12 +324,16 @@ def build(spec, readings, cycle, cal, old=None, today=None, prices=PRICES, now=N
                 fid = "%s.%s" % (q["id"], c["id"])
                 e = {k: c[k] for k in ("id", "t", "why", "u", "when") if c.get(k)}
                 e["kind"] = c["src"]["k"]
+                if c.get("tier"):
+                    e["tier"] = c["tier"]
                 if c.get("on"):
                     e["rule"] = rule_text(c["on"], c.get("u", ""))
                 if c.get("part"):
                     e["rulep"] = rule_text(c["part"], c.get("u", ""))
                 e.update(r)
                 o = oldc.get(fid)
+                if o and o.get("t") != e.get("t"):
+                    o = None                                   # 조건 자체를 바꿨으면 바뀐 기록으로 세지 않고 새로 시작
                 if o and o.get("s") == e["s"]:
                     e["since"] = o.get("since") or today
                 else:
@@ -398,6 +421,8 @@ def main(argv):
         save_readings(READ, readings)
         print("넣음:", argv[1:4])
         return 0
+    for p in spec_problems(spec):
+        print("설정 점검:", p)
     out = build(spec, readings, load(CYCLE, {}), load(CAL, {}), load(OUT, {}))
     if argv[:1] == ["todo"]:
         print("\n".join(todo(out, spec)) or "할 일 없음")

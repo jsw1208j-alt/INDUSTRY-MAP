@@ -98,6 +98,42 @@ class Grades(unittest.TestCase):
             if "score" in r:
                 self.assertTrue(0 <= r["score"] <= 100)
 
+    def test_build_skips_stale_quarters_on_repo_data(self):
+        # 실사(2026-11-27): JPM 카드는 4Q14 에서 멈췄는데 PER 39.6 이 조건 검색에 나왔다
+        import datetime as dt
+        res = screen.build(dt.datetime(2026, 11, 28, tzinfo=dt.timezone.utc))
+        for r in res["rows"].values():
+            if r.get("qold"):
+                self.assertEqual(r["g_fin"], 0)
+                for k in ("per", "pbr", "dy", "g_val"):
+                    self.assertFalse(r.get(k), k)
+        jpm = res["rows"].get("jpm")
+        if jpm and jpm.get("qold"):
+            self.assertNotIn("per", jpm)
+
+
+class Stale(unittest.TestCase):
+    def test_quarter_end(self):
+        import datetime as dt
+        self.assertEqual(screen.q_end("3Q26"), dt.date(2026, 9, 30))
+        self.assertEqual(screen.q_end("4Q14"), dt.date(2014, 12, 31))
+        self.assertIsNone(screen.q_end("FY26"))
+
+    def test_stale_after_a_year(self):
+        q = [{"p": "4Q14"}]
+        self.assertEqual(screen.stale_quarters(q, "2026-11-28"), "4Q14")
+        self.assertIsNone(screen.stale_quarters([{"p": "3Q26"}], "2026-11-28"))
+        self.assertIsNone(screen.stale_quarters([{"p": "1Q26"}], "2026-11-28"))       # 242일: 늦지만 1년 안
+        self.assertEqual(screen.stale_quarters([{"p": "2Q25"}], "2026-11-28"), "2Q25")   # 516일
+
+    def test_unknown_label_keeps_old_behaviour(self):
+        self.assertIsNone(screen.stale_quarters([{"p": "?"}], "2026-11-28"))
+        self.assertIsNone(screen.stale_quarters([], "2026-11-28"))
+
+    def test_past_day_for_eval(self):
+        # 성적표는 그날 기준으로 같은 규칙을 쓴다: 2015년 봄이면 4Q14 는 최신
+        self.assertIsNone(screen.stale_quarters([{"p": "4Q14"}], "2015-04-01"))
+
 
 class Refined(unittest.TestCase):
     """2026-11-24 정밀화: 직전 분기·현금 질·신호 신선도·업종 등급이 예전 정의와 같은가"""

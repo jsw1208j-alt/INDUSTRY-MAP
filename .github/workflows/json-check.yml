@@ -1,0 +1,39 @@
+name: 데이터 파일 검사
+
+# main 에 사람(GitHub 웹 편집)이나 예약 작업 세션이 올린 커밋마다 돈다. 실패하면 그 커밋에 빨간 X 가 붙고
+# 저장소 주인에게 실패 알림 메일이 간다. 고치지는 않고 알리기만 한다.
+#   - 모든 JSON 이 읽히는가 (test_json_valid.py)
+#   - 관계선 검수 기록이 형식에 맞는가 (tools/edge_review.py --check)
+# 2026-11-26 config/edge_review.json 이 두 덩어리로 붙었는데 아무것도 알리지 않던 일(실사 보고서 F-01) 때문에 만들었다.
+# Actions 자신(GITHUB_TOKEN)이 올린 커밋에는 돌지 않는다(GitHub 규칙). 수집 워크플로가 저장 전에 검사하게 하는 일은 따로 남아 있다.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "**.json"
+      - "**.webmanifest"
+      - "tools/edge_review.py"
+      - "test_json_valid.py"
+      - "test_edge_review.py"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 모든 JSON 읽기
+        run: python -m unittest -v test_json_valid.py
+
+      - name: 관계선 검수 기록
+        run: python -m unittest -q test_edge_review.py && python tools/edge_review.py --check

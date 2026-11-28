@@ -65,6 +65,51 @@ class Problems(unittest.TestCase):
     def test_repo_file_is_valid(self):
         self.assertEqual(ER.problems(ER.load()), [])
 
+    def test_repo_file_has_approvals(self):
+        # 깨진 파일이 빈 기록으로 바뀌어 '오류 0' 으로 통과하던 일(실사 F-01)을 다시 못 하게
+        self.assertGreater(len(ER.load()["ok"]), 0)
+
+
+class Load(unittest.TestCase):
+    def setUp(self):
+        import tempfile
+        self.dir = tempfile.mkdtemp()
+
+    def tearDown(self):
+        shutil.rmtree(self.dir, ignore_errors=True)
+
+    def path(self, text):
+        p = os.path.join(self.dir, "edge_review.json")
+        with open(p, "w", encoding="utf-8") as f:
+            f.write(text)
+        return p
+
+    def test_missing_file_is_empty(self):
+        self.assertEqual(ER.load(os.path.join(self.dir, "none.json")), {"ok": [], "rej": []})
+
+    def test_two_objects_glued_stops(self):
+        one = json.dumps({"ok": [ok()], "rej": []}, ensure_ascii=False)
+        with self.assertRaises(ER.BrokenReview):
+            ER.load(self.path(one + "\n\n" + one))
+
+    def test_bad_shape_stops(self):
+        with self.assertRaises(ER.BrokenReview):
+            ER.load(self.path("[]"))
+        with self.assertRaises(ER.BrokenReview):
+            ER.load(self.path('{"ok": {}}'))
+
+    def test_good_file(self):
+        self.assertEqual(len(ER.load(self.path(json.dumps({"ok": [ok()], "rej": []})))["ok"]), 1)
+
+    def test_check_fails_on_broken_file(self):
+        p = self.path("{} {}")
+        old = ER.PATH
+        ER.PATH = p
+        try:
+            self.assertEqual(ER.main(["--check"]), 1)
+        finally:
+            ER.PATH = old
+
 
 class Evidence(unittest.TestCase):
     EDGES = [["hanmi", "skh", "TC 본더", ["hbm"], {}], ["kcarbon", "hanwhaocean", "보냉재", ["ship"], {}],

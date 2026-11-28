@@ -38,6 +38,7 @@ SIGNAL_DAYS = 30
 WEIGHTS = {"fin": 0.30, "val": 0.20, "ind": 0.15, "trend": 0.15, "sig": 0.20}
 UNIT = {"KRW": 1e8, "USD": 1e6}          # 기업 카드 분기 실적 단위: 원화 억원, 달러 백만달러
 FIN_CHAINS = {"finance", "reit"}          # 금융·리츠는 부채비율로 매기지 않는다
+STALE_Q_DAYS = 365                        # 최신 분기 끝이 이보다 오래되면 재무·가치 계산에서 뺀다 (아래 stale_quarters)
 
 
 def load(p, default=None):
@@ -77,6 +78,34 @@ def pyval(s):
 
 def pct(a, b):
     return None if a is None or b is None or b == 0 else (a - b) / abs(b) * 100
+
+
+def q_end(p):
+    """'3Q26' → 그 분기 마지막 날. 모르는 모양이면 None"""
+    m = re.match(r"^([1-4])Q(\d\d)$", str(p or ""))
+    if not m:
+        return None
+    qn, yy = int(m.group(1)), 2000 + int(m.group(2))
+    return dt.date(yy, qn * 3, 30 if qn in (2, 3) else 31)
+
+
+def stale_quarters(q, day):
+    """분기 목록 q 의 마지막 분기가 day 기준 STALE_Q_DAYS 보다 오래됐으면 그 분기 이름, 아니면 None.
+
+    SEC 숫자 수집이 어떤 회사에서 옛 분기에 멈추면(2026-11 JPM 4Q14, MS 1Q18 등) 옛 순이익과 오늘 주가로
+    PER 이 나와 조건 검색에 섞였다 (JPM PER 39.6). 그런 카드는 재무·가치 등급을 매기지 않는다.
+    분기 이름을 못 읽으면 예전처럼 계산한다."""
+    if not q:
+        return None
+    last = q[-1].get("p")
+    end = q_end(last)
+    if end is None:
+        return None
+    if isinstance(day, str):
+        day = dt.date.fromisoformat(day[:10])
+    elif isinstance(day, dt.datetime):
+        day = day.date()
+    return last if (day - end).days > STALE_Q_DAYS else None
 
 
 def finance(card, chains):
@@ -369,10 +398,15 @@ def build(now=None):
         chs = member.get(cid, [])
         p = pcos.get(cid)
         r = {"mk": card.get("market") or "", "ch": chs}
-        fg, fd = finance(card, chs)
-        r.update(fd)
-        r["g_fin"] = fg
-        r.update(valuation(card, p))
+        old = stale_quarters(((card.get("quarters") or {}).get("rows")) or [], now)
+        if old:
+            r["qold"] = old                                  # 재무 숫자가 옛 분기에 멈춤 → 재무·가치 등급 없음 (화면이 '자료 오래됨'으로 쓸 수 있게)
+            r["g_fin"] = 0
+        else:
+            fg, fd = finance(card, chs)
+            r.update(fd)
+            r["g_fin"] = fg
+            r.update(valuation(card, p))
         if p:
             r.update({"c": p.get("c"), "u": p.get("u"), "r5": p.get("r5"), "r20": p.get("r20"), "r60": p.get("r60")})
             hi, lo, c = p.get("hi"), p.get("lo"), p.get("c")

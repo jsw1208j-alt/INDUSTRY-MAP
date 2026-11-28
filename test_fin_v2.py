@@ -95,7 +95,9 @@ class Metrics(unittest.TestCase):
         c = card(rows, bs={"assets": 1000.0, "liab": 800.0, "equity": 200.0, "cash": 150.0},
                  bs_x={"debt": 100.0, "contract_liab": 300.0, "contract_asset": 50.0})
         it = F.metrics(c, ["ship"], None, NOW)
-        self.assertEqual(it["tpl"], "O")                                          # (300+50)/400 ≥ 0.15
+        self.assertEqual(it["tpl"], "O")                                          # 계약자산 50/400 ≥ 0.08
+        sw = card(rows, bs=BS, bs_x={"debt": 0.0, "contract_liab": 300.0})       # 선수 수익만 큰 구독 소프트웨어
+        self.assertEqual(F.metrics(sw, ["software"], None, NOW)["tpl"], "G")
         self.assertAlmostEqual(it["m"]["debt_xadv"], (800 - 300) / 200)          # 선수금 뺀 부채비율 2.5 (그냥은 4.0)
         self.assertAlmostEqual(it["m"]["ncash"], (150 - 100) / 1000)
         self.assertIn("opm_min", it["m"])

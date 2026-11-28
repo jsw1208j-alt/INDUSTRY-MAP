@@ -29,7 +29,8 @@ RULES = {
     "ts_window": 12,          # 시계열 비교에 쓰는 자기 TTM 값 수
     "ts_min": 8,              # 이보다 적으면 시계열 없음
     "w_level": 0.5,           # 재무 체력 = 수준(횡단면) 0.5 + 개선 0.5  (동일 가중에서 시작)
-    "order_ratio": 0.15,      # 수주형(O): (계약부채 + 계약자산) / TTM 매출 — 잠정. 분포(rules_dist)를 보고 정한다
+    "order_ratio": 0.08,      # 수주형(O): 계약자산(미청구공사) / TTM 매출. 2026-11-28 첫 수집 750곳 분포(로그 밀도)의 골짜기 0.07~0.10 에서.
+                              #   계약부채(선수금)까지 더해 보니 구독 소프트웨어·항공사(선수 수익)가 대거 들어와 계약자산만 쓴다
     "base_min": 0.02,         # 기저효과 표시: 1년 전 TTM 영업이익 절댓값 < 1년 전 TTM 매출 × 이 값
     "oneoff": 0.05,           # 영업외 손익 큼: |순이익 − 영업이익×(1−세율)| / 매출 > 이 값
     "sigma": 2.0,             # 변동 큼: 이번 분기 영업이익률이 자기 최근 12분기 평균 ± 이 배수 σ 밖
@@ -213,7 +214,7 @@ def metrics(card, chains, px, now=None, cid=None, cfg=None):
                 if g:
                     out["grp"] = g                      # 순위는 이 하위 묶음 안에서 먼저
                 break
-    if tpl == "G" and rev and rev > 0 and (cl + ca) / rev >= RULES["order_ratio"]:
+    if tpl == "G" and rev and rev > 0 and ca / rev >= RULES["order_ratio"]:
         tpl = "O"
     if tpl == "G":
         ops = [v for _, v in S["op"]][-4:]
@@ -221,7 +222,7 @@ def metrics(card, chains, px, now=None, cid=None, cfg=None):
             tpl = "L"
     out["tpl"] = tpl
     if rev and rev > 0:
-        m["ord"] = round((cl + ca) / rev, 4)            # 수주형 기준값을 정할 분포 재료
+        m["ord"] = round(ca / rev, 4)                   # 수주형 기준값을 정할 분포 재료
 
     # 세율
     t = None
@@ -252,8 +253,9 @@ def metrics(card, chains, px, now=None, cid=None, cfg=None):
             m["ndebitda"] = (debt + lease - cash) / ebitda
         else:
             out["flags"].append("ebitda_neg")
-    if op is not None and tt.get("int_exp") and tt["int_exp"] > 0:
-        m["icov"] = op / tt["int_exp"]
+    ie = tt.get("int_exp") if tt.get("int_exp") and tt["int_exp"] > 0 else tt.get("int_paid")
+    if op is not None and ie and ie > 0:
+        m["icov"] = op / ie                             # 이자비용 줄이 없으면(한국 다수) 이자 지급액으로
 
     # 현금
     fcf = None
@@ -261,7 +263,7 @@ def metrics(card, chains, px, now=None, cid=None, cfg=None):
         fcf = tt["cfo"] - tt["capex"] - (tt.get("capex_int") or 0) - (tt.get("lease_pay") or 0)
         if tt.get("int_cls") == "fin":
             fcf -= tt.get("int_paid") or 0              # 이자를 재무활동에 둔 회사는 빼서 영업 기준으로 맞춘다
-        if tt.get("lease_pay") is None and lease > 0:
+        if tt.get("lease_pay") is None and lease > 0 and fin.get("src") == "dart":   # 미국 운용리스는 원래 영업현금흐름 안
             out["flags"].append("lease_miss")
         if rev and rev > 0:
             m["fcfm"] = fcf / rev

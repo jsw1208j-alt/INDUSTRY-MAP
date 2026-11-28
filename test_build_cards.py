@@ -333,6 +333,13 @@ class TestFinV2(unittest.TestCase):
         self.assertEqual(out["qhist"][1]["rev"], 1.5)                             # 이번 값이 이긴다
         self.assertEqual(bc.merge_qhist({"src": "sec", "qhist": []}, old)["qhist"], [])   # 출처가 다르면 안 합침
 
+    def test_pick_hist_years_fills_least_covered_first(self):
+        fins = [{"src": "dart", "qhist": [{"p": "1Q22"}, {"p": "1Q21"}]}, {"src": "dart", "qhist": [{"p": "1Q22"}]},
+                {"src": "sec", "qhist": [{"p": "1Q20"}]}]
+        ys = bc.pick_hist_years(fins, TODAY, 3)
+        self.assertEqual(ys, [2020, 2019, 2018])                                  # 2022(2곳)·2021(1곳)은 뒤로, SEC 는 안 셈
+        self.assertEqual(bc.pick_hist_years([], TODAY, 2), [2022, 2021])
+
     def test_shares_struct(self):
         st = {"보통주": {"issued": 100, "treasury": 10, "float": 90}, "우선주": {"issued": 20, "treasury": None, "float": 20}, "_date": "20260930"}
         self.assertEqual(bc.shares_struct(st), {"date": "20260930", "common": 100, "common_treasury": 10, "common_float": 90,

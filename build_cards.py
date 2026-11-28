@@ -55,7 +55,8 @@ STALE_DAYS = 120
 QUARTERS_SHOWN = 5
 QHIST = 48          # 조건 검색 성적표(tools/screen_eval.py)용 분기 기록 (화면에는 안 보임, _fin.qhist). 2015년부터 약 12년
 HIST_FROM = 2015    # DART 주요계정(fnlttMultiAcnt)이 주는 가장 오래된 해
-HIST_SHARE = 0.25   # 오래된 분기 받기에 쓰는 시간: 전체 예산의 이 비율까지
+HIST_YEARS = 2      # 한 번 실행에 새로 받는 오래된 해 수 (가장 덜 쌓인 해부터). 환경변수 CARDS_HIST_YEARS 로 바꿀 수 있다
+HIST_MAX_SEC = 300  # 오래된 분기 받기에 쓰는 최대 시간(초). 회사별 상세를 받을 시간을 뺏지 않게
 
 
 # ───────────────────────── 공통
@@ -884,7 +885,24 @@ def run_parallel(ids, work, deadline, log, label, workers=4):
     return out
 
 
-def collect_dart(d, m, ids, today, log=print, deadline=None):
+def pick_hist_years(prev_fins, today, n=HIST_YEARS):
+    """지난번 카드들의 qhist 에 1분기가 가장 적게 들어 있는 오래된 해 n개 (같으면 최근 해 먼저).
+    2026-11-28 첫 실행에서 오래된 분기를 '전체 예산의 25%' 안에 받게 했더니 최근 분기만으로 예산이 다 차서 한 해도 못 받았다
+    → 해를 골라 조금씩 쌓는다. 끝난 해는 숫자가 안 바뀌어 merge_qhist 로 계속 남는다."""
+    y = today.year
+    years = list(range(y - 4, HIST_FROM - 1, -1))
+    have = {yy: 0 for yy in years}
+    for fin in prev_fins:
+        if not isinstance(fin, dict) or fin.get("src") != "dart":
+            continue
+        ps = {str(r.get("p")) for r in (fin.get("qhist") or []) if isinstance(r, dict)}
+        for yy in years:
+            if "1Q%02d" % (yy % 100) in ps:
+                have[yy] += 1
+    return sorted(years, key=lambda yy: (have[yy], -yy))[:max(0, n)]
+
+
+def collect_dart(d, m, ids, today, log=print, deadline=None, hist_years=None, have_shares=()):
     """DART 에서 ids 회사들의 자료를 모은다. 실패한 회사는 빠진다."""
     t0 = time.monotonic()
     codes = {cid: stock_code(m, cid) for cid in ids}
@@ -902,18 +920,22 @@ def collect_dart(d, m, ids, today, log=print, deadline=None):
     # 3년 전까지의 분기 보고서 (성적표용 분기 기록 qhist). 맨 뒤에 두어 시간 예산이 모자라면 이것부터 빠진다
     wanted += [(str(yy), r) for yy in (y - 2, y - 3) for r in ("11013", "11012", "11014")]
     # 그보다 오래된 분기 (DART 주요계정은 2015년부터). 끝난 해라 숫자가 안 바뀌므로 지난번 카드 기록과 합쳐 쓰고(merge_qhist),
-    # 회사별 상세를 받을 시간을 뺏지 않게 전체 예산의 HIST_SHARE 까지만 쓴다
-    old = [(str(yy), r) for yy in range(y - 4, HIST_FROM - 1, -1) for r in ("11013", "11012", "11014")]
-    hist_deadline = (t0 + (deadline - t0) * HIST_SHARE) if deadline else None
+    # 실행마다 덜 쌓인 해 몇 개(pick_hist_years)만, HIST_MAX_SEC 안에서 받는다
+    old = [(str(yy), r) for yy in (hist_years or []) for r in ("11013", "11012", "11014")]
+    if old:
+        log("  오래된 분기: %s년" % ", ".join(str(x) for x in hist_years))
+    old_t0 = None
     batches = [ids[i:i + 100] for i in range(0, len(ids), 100)]
     fails = 0
     for yy, r in wanted + old:
         if deadline and time.monotonic() > deadline:
             log("  주요계정: 시간 예산이 다 돼 멈춤")
             break
-        if (yy, r) in old and hist_deadline and time.monotonic() > hist_deadline:
-            log("  주요계정: 오래된 분기는 %s년 %s 에서 멈춤 (다음 실행에 이어 받음)" % (yy, REPRT_NAME[r]))
-            break
+        if (yy, r) in old:
+            old_t0 = old_t0 or time.monotonic()
+            if time.monotonic() - old_t0 > HIST_MAX_SEC:
+                log("  주요계정: 오래된 분기는 %s년 %s 에서 멈춤 (다음 실행에 이어 받음)" % (yy, REPRT_NAME[r]))
+                break
         if fails >= 5:
             raise FetchError("주요계정 요청이 연달아 실패함")
         for b in batches:
@@ -956,6 +978,16 @@ def collect_dart(d, m, ids, today, log=print, deadline=None):
                     log("  %s 작년 사업보고서 실패: %s" % (cid, e))
             st = d.get("stockTotqySttus.json", corp_code=corp[cid], bsns_year=latest[0], reprt_code=latest[1])
             rec["stock"] = stock_from(st.get("list", []))
+            # 2026-11-28 첫 수집: 최신 분기보고서로는 560곳 중 214곳만 주식 수가 나왔다 → 같은 해 반기, 작년 사업보고서 순으로 더 찾는다
+            #   (지난번 카드에 주식 수가 있으면 build() 가 그것을 이어 쓰므로 더 찾지 않는다)
+            for yy, rr in ((latest[0], "11012"), (str(int(latest[0]) - 1), "11011")):
+                if rec["stock"] or cid in have_shares or (yy, rr) == tuple(latest):
+                    continue
+                try:
+                    st = d.get("stockTotqySttus.json", corp_code=corp[cid], bsns_year=yy, reprt_code=rr)
+                    rec["stock"] = stock_from(st.get("list", []))
+                except FetchError:
+                    pass
             if annual:
                 ay = max(annual, key=int)
                 al = d.get("alotMatter.json", corp_code=corp[cid], bsns_year=ay, reprt_code="11011")
@@ -1002,7 +1034,7 @@ SEC_DUR = {
     "op": [("us-gaap", "OperatingIncomeLoss"), ("ifrs-full", "ProfitLossFromOperatingActivities")],
     "ni": [("us-gaap", "NetIncomeLoss"), ("us-gaap", "ProfitLoss"), ("ifrs-full", "ProfitLoss")],
     "cfo": [("us-gaap", "NetCashProvidedByUsedInOperatingActivities"), ("ifrs-full", "CashFlowsFromUsedInOperatingActivities")],
-    "capex": [("us-gaap", "PaymentsToAcquirePropertyPlantAndEquipment"),
+    "capex": [("us-gaap", "PaymentsToAcquirePropertyPlantAndEquipment"), ("us-gaap", "PaymentsToAcquireProductiveAssets"),
               ("ifrs-full", "PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities"),
               ("ifrs-full", "PurchaseOfPropertyPlantAndEquipment")],
     "dps": [("us-gaap", "CommonStockDividendsPerShareDeclared"), ("us-gaap", "CommonStockDividendsPerShareCashPaid")],
@@ -1685,7 +1717,11 @@ def build(only=None, dry_run=False, online=True, today=None, log=print, m=None, 
         kr = [t for t in targets if stock_code(m, t)]
         if kr and (key or dart_client):
             try:
-                fins.update(collect_dart(dart_client or Dart(key), m, kr, today, log, deadline=start + budget))
+                prev_fins = [(load_json(OUT_DIR / (t + ".json")) or {}).get("_fin") for t in kr]
+                hy = pick_hist_years(prev_fins, today, int(os.environ.get("CARDS_HIST_YEARS", HIST_YEARS)))
+                have_sh = {t for t, f in zip(kr, prev_fins) if isinstance(f, dict) and f.get("shares")}
+                fins.update(collect_dart(dart_client or Dart(key), m, kr, today, log, deadline=start + budget,
+                                         hist_years=hy, have_shares=have_sh))
             except FetchError as e:
                 log("DART 수집 중단: %s" % e)
         elif kr:
@@ -1699,6 +1735,9 @@ def build(only=None, dry_run=False, online=True, today=None, log=print, m=None, 
         fin = fins.get(cid)
         if fin is not None and prev:
             fin = merge_qhist(fin, prev.get("_fin"))
+            pf = prev.get("_fin") or {}
+            if not fin.get("shares") and pf.get("shares") and pf.get("src") == fin.get("src"):
+                fin["shares"] = pf["shares"]              # 이번에 주식 수를 못 받았으면 지난번 값 (기준일 date 가 같이 남는다)
         if fin is None and prev:
             fin = prev.get("_fin")          # 이번에 못 받았으면 지난번 숫자를 그대로 쓴다
             if not prev_fin_ok(m, cid, fin):  # 상장폐지됐거나 다른 미국 회사 숫자였으면 버린다

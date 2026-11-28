@@ -275,7 +275,7 @@ def build(conf, raw, readings, old=None, errs=None, used=None, now=None):
         elif src.get("type") == "derived" and iid == "crack":
             g, h, w = raw.get("gasoline_ny"), raw.get("heating_ny"), raw.get("wti")
             rows = derive_crack(g, h, w) if g and h and w else None
-        meta = {k: ind[k] for k in ("name", "unit", "freq", "chains", "why", "note", "hide", "diff") if k in ind}
+        meta = {k: ind[k] for k in ("name", "unit", "freq", "chains", "why", "note", "hide", "diff", "rights") if k in ind}
         u = used.get(iid) or src
         meta["src"] = u.get("type")
         if u is not src:                              # 대신 받은 출처: 단위·빈도·설명이 다를 수 있다

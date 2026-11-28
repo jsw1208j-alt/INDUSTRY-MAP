@@ -884,6 +884,10 @@ body.sheet-on { overflow: hidden; }
 .qtab td { vertical-align: middle; } .qtab td.qtop .qdots { outline: 2px solid var(--accent-line); outline-offset: 3px; border-radius: 6px; }
 .qline { gap: 6px; } .qline .chip { background: var(--surface); }
 .sx > summary b { flex: none; }
+.qmix { margin: 2px 0 4px; font-size: 12.5px; color: var(--muted); word-break: keep-all; }
+.qtier { display: inline-block; padding: 0 5px; border: 1px solid var(--line); border-radius: 4px; font-size: 11.5px; color: var(--ink); }
+.qprov { margin-left: 4px; font-size: 11.5px; color: var(--muted); }
+.qv-n { margin: 8px 0 0; font-size: 12.5px; color: var(--muted); word-break: keep-all; }
 </style>
 </head>
 <body>
@@ -1285,7 +1289,8 @@ body.sheet-on { overflow: hidden; }
     return '<div class="rw cy" id="cy-' + esc(x.id) + '"><div class="rt"><b>' + esc(x.name) + "</b>" + ph + (x.stale || x.err ? '<span class="due">' + (x.last != null ? "갱신 실패 · 마지막 값" : esc(x.err || "")) + "</span>" : "") + "</div>" +
       (x.last != null ? '<div class="cyv"><div><p class="kv">' + esc(cyNum(x.last, x.unit)) + ' <span class="due">' + when + '</span></p><p class="rs">3달 ' + esc(cyChg(x, "chg3m")) + " · 1년 " + esc(cyChg(x, "chg1y")) + "</p>" + cyPos(x) + "</div>" + cySpark(x.s) + "</div>" : "") +
       '<p class="rs">' + esc(x.why || "") + "</p>" + easyBox(x.name + " " + (x.phase || "") + " 국면", 2) + (x.note ? '<p class="rs"><span class="due">한계 · </span>' + esc(x.note) + "</p>" : "") +
-      (roles ? '<p class="rs"><span class="due">닿는 곳 · </span>' + roles + "</p>" : "") + (refs ? '<p class="rs"><span class="due">출처 · </span>' + refs + "</p>" : "") + "</div>";
+      (roles ? '<p class="rs"><span class="due">닿는 곳 · </span>' + roles + "</p>" : "") + (refs ? '<p class="rs"><span class="due">출처 · </span>' + refs + "</p>" : "") +
+      (x.rights && x.rights.owner ? '<p class="rs"><span class="due">원자료 · </span>' + esc(x.rights.owner) + " · 이용 " + esc(x.rights.use || "확인 전") + "</p>" : "") + "</div>";
   }
   function cyClock(l) {
     var W = 320, H = 260, P = 26, pts = l.filter(function (x) { return x.phase && x.pct != null && x.chg3m != null; });
@@ -5878,6 +5883,16 @@ body.sheet-on { overflow: hidden; }
     var h = QHOME[id]; if (h && h.length) return h;
     var cs = coChains(id); return cs.length <= 2 ? cs : [];
   }
+  function coHomeTrade(id) { coHome(id); return !!(QHOME[id] && QHOME[id].length); }   // 공급망 거래로 확인됐나 (아니면 산업 소속으로만 건 것)
+  // 근거 종류: 가중치가 아니라 켜진 근거가 공식 숫자인지 기사·전망인지 보여 주는 표시 (config/questions.json rules.tier)
+  var QTIER = ["공식", "공시", "시장", "조사", "보도", "전망", "연결"];
+  function qTierMix(s) {
+    var n = {}, lit = (s.conds || []).filter(function (c) { return c.s === "on" || c.s === "part"; });
+    if (!lit.length) return "";
+    lit.forEach(function (c) { var t = c.tier || "기타"; n[t] = (n[t] || 0) + 1; });
+    var weak = lit.every(function (c) { return ["보도", "전망", "연결"].indexOf(c.tier) >= 0; });
+    return "켜진 근거 · " + QTIER.concat(["기타"]).filter(function (t) { return n[t]; }).map(function (t) { return t + " " + n[t]; }).join(" · ") + (weak ? " · 기사·전망뿐이라 약함" : "");
+  }
   function qHits(scens) { var o = []; scens.forEach(function (s) { (s.hits || []).forEach(function (h) { if (CH[h.c] && !o.some(function (x) { return x.c === h.c; })) o.push(h); }); }); return o; }
   function qMine(q, scens) {
     var W = watch(), cs = qHits(scens || qTops(q)).map(function (h) { return h.c; });
@@ -5922,13 +5937,14 @@ body.sheet-on { overflow: hidden; }
       (!isPro() && c.why ? '<p class="qcw">왜 보나 · ' + esc(c.why) + "</p>" : "") +
       (c.note ? '<p class="qcn">' + esc(c.note) + "</p>" : "") +
       (w ? '<p class="qcn">' + esc(w) + "</p>" : "") +
-      (lq ? '<p class="qcs"><a href="#q=' + esc(lq.id) + '">' + qNo(lq) + ". " + esc(lq.name) + " 보기 →</a></p>" : src || c.d ? '<p class="qcs">' + [src, c.d ? ymd(c.d) : ""].filter(Boolean).join(" · ") + "</p>" : "") +
+      (lq ? '<p class="qcs"><span class="qtier">연결</span> · <a href="#q=' + esc(lq.id) + '">' + qNo(lq) + ". " + esc(lq.name) + " 보기 →</a></p>" : src || c.d || c.tier ? '<p class="qcs">' + [c.tier ? '<span class="qtier">' + esc(c.tier) + "</span>" : "", src, c.d ? ymd(c.d) : ""].filter(Boolean).join(" · ") + "</p>" : "") +
       "</div></div>";
   }
   function qScenBlock(q, s, open) {
     var top = (q.top || []).indexOf(s.k) >= 0;
     return '<div class="qs' + (top ? " top" : "") + '"><div class="qs-h"><span class="qk">' + qK(s.k) + "</span><b>" + esc(s.name) + "</b>" + (top ? '<span class="tn acc">가장 많이 켜짐</span>' : "") + "</div>" +
       '<div class="qs-n">' + qDots(s) + "<span>" + esc(qCnt(s)) + "</span></div>" +
+      (qTierMix(s) ? '<p class="qmix">' + esc(qTierMix(s)) + "</p>" : "") +
       '<p class="rs">' + esc(s.line) + "</p>" +
       '<details class="qcd"' + (open ? " open" : "") + "><summary>조건 " + (s.conds || []).length + "개 보기</summary>" +
       (s.conds || []).map(function (c) { return qCond(c, q, s); }).join("") + "</details></div>";
@@ -5938,7 +5954,7 @@ body.sheet-on { overflow: hidden; }
     return qHits(scens).map(function (h) {
       var c = CH[h.c], mine = W.filter(function (id) { return coHome(id).indexOf(h.c) >= 0; }), kr = mine.length ? [] : chainKR(h.c, 3);
       return '<div class="qh"><div class="qh-t"><a href="#' + esc(h.c) + '">' + esc(c.title) + '</a><span class="tn kind">' + esc(QROLE[h.r] || "") + '</span></div><p class="rs">' + esc(h.t) + "</p>" +
-        (mine.length ? '<p class="qh-m">내 종목 · ' + mine.map(function (id) { return '<a href="#co-' + encodeURIComponent(id) + '">' + esc(nameOf(id)) + "</a>"; }).join(", ") + "</p>" :
+        (mine.length ? '<p class="qh-m">내 종목 · ' + mine.map(function (id) { return '<a href="#co-' + encodeURIComponent(id) + '">' + esc(nameOf(id)) + "</a>" + '<span class="qprov">' + (coHomeTrade(id) ? "거래로 확인" : "산업 소속만") + "</span>"; }).join(", ") + "</p>" :
           kr.length ? '<p class="qh-k">대표 한국 회사 · ' + kr.map(function (id) { return '<a href="#co-' + encodeURIComponent(id) + '">' + esc(nameOf(id)) + "</a>"; }).join(", ") + "</p>" : "") + "</div>";
     }).join("");
   }
@@ -5977,11 +5993,12 @@ body.sheet-on { overflow: hidden; }
     var pv = q.pivot || {}, pc = null;
     (q.s || []).forEach(function (s) { (s.conds || []).forEach(function (c) { if (c.id === pv.c) pc = c; }); });
     h += '<section class="sec"><div class="qverdict"><p class="qv-l">지금 조건이 가장 많이 켜진 쪽 · ' + esc(ymd(QS.asof)) + " 아침 기준</p>" +
-      (tops.length === 1 ? '<p class="qv-t"><span class="qk">' + qK(tops[0].k) + "</span>" + esc(tops[0].name) + '</p><div class="qs-n">' + qDots(tops[0]) + "<span>" + esc(qCnt(tops[0])) + '</span></div><p class="qv-s">' + esc(tops[0].line) + "</p>"
+      (tops.length === 1 ? '<p class="qv-t"><span class="qk">' + qK(tops[0].k) + "</span>" + esc(tops[0].name) + '</p><div class="qs-n">' + qDots(tops[0]) + "<span>" + esc(qCnt(tops[0])) + "</span></div>" + (qTierMix(tops[0]) ? '<p class="qmix">' + esc(qTierMix(tops[0])) + "</p>" : "") + '<p class="qv-s">' + esc(tops[0].line) + "</p>"
         : tops.length ? '<p class="qv-t">' + tops.map(function (s) { return '<span class="qk">' + qK(s.k) + "</span>" + esc(s.name); }).join(' <span class="qv-and">와</span> ') + '</p><p class="qv-s">켜진 조건 수가 ' + tops[0].n.on + "개로 같습니다. 아래 '다음에 볼 것'이 갈림길입니다.</p>"
         : '<p class="qv-t">아직 켜진 조건이 없습니다</p>') +
       (pv.t ? '<p class="qv-p"><b>다음에 볼 것</b> ' + esc(pv.t) + (pv.when ? " · " + esc(pv.when) : "") + (pc ? ' <span class="qm ' + pc.s + '">' + QMARK[pc.s] + "</span>" : "") + "</p>" : "") +
       (nNew ? '<p class="qv-p"><span class="tn new">새로 바뀐 조건 ' + nNew + "개</span></p>" : "") +
+      '<p class="qv-n">켜진 개수는 근거의 세기가 아니라 개수입니다. 공식 숫자인지 기사·전망인지 함께 보세요. 한 질문 안에서 같은 근거를 두 시나리오에 넣지 않았습니다.</p>' +
       "</div></section>";
     if ((q.now || []).length) h += '<section class="sec"><div class="box qnow">' + q.now.map(function (n) { return '<p class="rw"><span class="tx">' + esc(n.t) + '</span><a class="rs" href="' + esc(n.url) + '" target="_blank" rel="noopener">' + esc(n.src) + " ↗</a></p>"; }).join("") + "</div></section>";
     // 칸: 유형마다 처음에 세 칸만 펼친다
@@ -5992,7 +6009,7 @@ body.sheet-on { overflow: hidden; }
     var hitBody = tops.length ? '<p class="h3">' + tops.map(function (s) { return qK(s.k) + ". " + esc(s.name); }).join(" · ") + "로 가면</p>" + qHitRows(q, tops) : "";
     var rest = (q.s || []).filter(function (s) { return tops.indexOf(s) < 0; });
     if (rest.length) hitBody += '<details class="qmore"><summary>다른 시나리오가 닿는 곳</summary>' + rest.map(function (s) { return '<p class="h3">' + qK(s.k) + ". " + esc(s.name) + "</p>" + qHitRows(q, [s]); }).join("") + "</details>";
-    hitBody += '<p class="rn">' + (W.length ? "공급망 지도에서 관심종목이 그 산업에 물건을 파는 회사이면 '내 종목'으로 보여 줍니다. 산업으로 걸린 것이라 거래 비중은 모릅니다." : "관심종목을 담으면 여기서 내 종목이 걸린 곳을 따로 보여 줍니다.") + " 매출 쪽·원가 쪽 같은 말은 닿는 길이지 좋다·나쁘다가 아닙니다.</p>";
+    hitBody += '<p class="rn">' + (W.length ? "'거래로 확인'은 공급망 지도에서 관심종목이 그 산업에 물건을 판다고 확인된 경우, '산업 소속만'은 그 산업에 속하기만 하고 거래는 확인 못 한 경우입니다. 둘 다 매출 비중은 모릅니다." : "관심종목을 담으면 여기서 내 종목이 걸린 곳을 따로 보여 줍니다.") + " 매출 쪽·원가 쪽 같은 말은 닿는 길이지 좋다·나쁘다가 아닙니다.</p>";
     h += sx(2, W.length ? "내 종목·산업에 닿는 곳" : "산업에 닿는 곳", hitBody, open.hit, W.length ? (topMine.length ? "내 종목 " + topMine.length + "개" : mine.length ? "다른 시나리오에 " + mine.length + "개" : "내 종목 없음") : "산업 " + qHits(tops.length ? tops : q.s).length + "곳");
     var ck = (tops.length ? tops : []).concat(rest).map(function (s) { return '<p class="h3">' + qK(s.k) + ". " + esc(s.name) + "로 가면</p>" + qChecks(s); }).join("");
     h += sx(3, "점검할 것", ck + '<p class="rn">사라·팔라는 뜻이 아니라, 내 종목이 어디에 걸렸는지와 다음에 무엇을 볼지를 적은 목록입니다.</p>', open.ck, "시나리오마다 " + ((q.s || [])[0] && (q.s[0].checks || []).length) + "개");

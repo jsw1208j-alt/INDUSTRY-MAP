@@ -136,6 +136,17 @@ class Log(unittest.TestCase):
         self.assertEqual(len(third["log"]), 1)
         self.assertEqual(third["q"][0]["s"][0]["conds"][0]["since"], TODAY)
 
+    def test_changed_condition_starts_fresh(self):
+        q = q_of("ai", [("a", [cond("a1", {"k": "read", "key": "x"}, on=[">=", 50])])])
+        rows = [{"key": "x", "d": "2026-11-01", "v": 40, "src": "a", "url": "https://a"},
+                {"key": "y", "d": "2026-11-01", "v": 60, "src": "a", "url": "https://a"}]
+        first = Q.build(spec_of(q), {"rows": rows}, {}, {}, today="2026-11-20")
+        q2 = q_of("ai", [("a", [dict(cond("a1", {"k": "read", "key": "y"}, on=[">=", 50]), t="새 조건")])])
+        second = Q.build(spec_of(q2), {"rows": rows}, {}, {}, old=first, today=TODAY)
+        self.assertEqual(second["log"], [])                       # 조건을 바꾼 건 세상이 바뀐 게 아니다
+        self.assertEqual(second["q"][0]["s"][0]["conds"][0]["s"], "on")
+        self.assertEqual(second["q"][0]["s"][0]["conds"][0]["since"], TODAY)
+
     def test_ties_and_empty_top(self):
         self.assertEqual(Q.tops({"a": [{"s": "on"}], "c": [{"s": "on"}], "b": [{"s": "off"}]}), ["a", "c"])
         self.assertEqual(Q.tops({"a": [{"s": "off"}], "b": [{"s": "unk"}]}), [])
@@ -159,6 +170,23 @@ class AddReading(unittest.TestCase):
         self.assertEqual(R["rows"], [{"key": "x", "d": TODAY, "src": "a", "url": "https://a", "v": 3.5}])
         Q.add_reading(R, self.SPEC, "x", "2026-11-28", "off", "한다리 확인", "", "보도 없음")
         self.assertEqual(len(R["rows"]), 2)
+
+
+class Problems(unittest.TestCase):
+    def test_tier_and_duplicate_evidence(self):
+        same = {"k": "read", "key": "foreign_net_4w"}
+        q = q_of("krw", [("a", [cond("a1", same, tier="시장")]), ("c", [cond("c1", same, tier="시장"), cond("c2", {"k": "read", "key": "z"})])])
+        p = Q.spec_problems(spec_of(q))
+        self.assertTrue(any("krw.c1" in x and "krw.a1" in x for x in p), p)
+        self.assertTrue(any("krw.c2" in x and "tier" in x for x in p), p)
+        ok = q_of("semi", [("a", [cond("a1", {"k": "read", "key": "n"}, on=["<=", 5], tier="시장")]),
+                           ("b", [cond("b1", {"k": "read", "key": "n"}, on=[">=", 15], tier="시장")])])
+        self.assertEqual(Q.spec_problems(spec_of(ok)), [])      # 같은 값이라도 기준이 갈리면 서로 다른 근거
+
+    def test_tier_is_passed_through(self):
+        q = q_of("ai", [("a", [cond("a1", {"k": "read", "key": "x"}, on=[">=", 1], tier="공시")])])
+        out = Q.build(spec_of(q), {"rows": []}, {}, {}, today=TODAY)
+        self.assertEqual(out["q"][0]["s"][0]["conds"][0]["tier"], "공시")
 
 
 class RealConfig(unittest.TestCase):
@@ -193,6 +221,9 @@ class RealConfig(unittest.TestCase):
                 self.assertIn(c, self.chains)
             for n in q.get("now") or []:
                 self.assertRegex(n["url"], r"^https://")
+
+    def test_no_spec_problems(self):
+        self.assertEqual(Q.spec_problems(self.spec), [])
 
     def test_links_point_to_real_scenarios(self):
         qs = {q["id"]: {s["k"] for s in q["s"]} for q in self.spec["q"]}

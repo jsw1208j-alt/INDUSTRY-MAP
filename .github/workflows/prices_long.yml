@@ -37,15 +37,16 @@ jobs:
       - name: 닮은 과거 장부 · 조건 검색 성적표 다시 계산
         continue-on-error: true
         run: |
-          python -m unittest -q test_cases.py test_ripple.py test_screen.py
+          python -m unittest -q test_cases.py test_ripple.py test_screen.py test_fin_v2.py
           python tools/cases.py
           python tools/screen_eval.py
+          python tools/screen_eval_v2.py
 
       - name: 결과 저장
         run: |
           git config user.name "price-bot"
           git config user.email "price-bot@users.noreply.github.com"
-          git add data/prices/long data/prices/symbols.json data/cases.json data/screen_eval.json
+          git add data/prices/long data/prices/symbols.json data/cases.json data/screen_eval.json data/screen_eval_v2.json
           if git diff --cached --quiet; then
             echo "바뀐 것 없음"
           else

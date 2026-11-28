@@ -220,3 +220,41 @@ class Build(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+import fin_snap  # noqa: E402
+import screen_eval_v2 as EV  # noqa: E402
+
+
+class Snap(unittest.TestCase):
+    def test_snapshot_added_once_per_quarter(self):
+        fin = {"src": "dart", "cur": "KRW", "filed": "2026-11-14", "ttm": {"end": "3Q26", "cfo": 10.0},
+               "bs_x": {"debt": 5.0}, "qhist": []}
+        book = {}
+        self.assertEqual(fin_snap.update(book, {"a": {"_fin": fin}, "b": {"_fin": {"src": "dart"}}}, "2026-11-28"), 1)
+        self.assertEqual(book["a"][0]["t"], "2026-11-14")
+        self.assertEqual(book["a"][0]["bx"], {"debt": 5.0})
+        self.assertEqual(fin_snap.update(book, {"a": {"_fin": fin}}, "2026-12-05"), 0)       # 같은 분기는 다시 안 씀
+        fin2 = dict(fin, filed=None, ttm={"end": "4Q26", "cfo": 12.0}, qhist=[{"p": "4Q26", "f": "2027-03-10"}])
+        fin_snap.update(book, {"a": {"_fin": fin2}}, "2027-03-20")
+        self.assertEqual([r["t"] for r in book["a"]], ["2026-11-14", "2027-03-10"])   # 접수일 없으면 그 분기 f
+
+
+class EvalV2(unittest.TestCase):
+    def test_pit_card_drops_future_and_snapshot_values(self):
+        c = card(flat(8), bs=BS, ttm={"end": "3Q26", "cfo": 1.0}, bs_x={"debt": 1.0})
+        c["_fin"]["qhist"][-1]["f"] = "2026-11-14"
+        p = EV.pit_card(c, "2026-11-14")
+        self.assertNotIn("3Q26", [r["p"] for r in p["_fin"]["qhist"]])                  # 접수일 당일은 아직 모름
+        self.assertIn("3Q26", [r["p"] for r in EV.pit_card(c, "2026-11-15")["_fin"]["qhist"]])
+        self.assertIsNone(p["_fin"]["ttm"])
+        self.assertIsNone(p["_fin"]["bs_x"])
+        old = [r["p"] for r in EV.pit_card(c, "2026-08-01")["_fin"]["qhist"]]
+        self.assertEqual(old[-1], "1Q26")                                                # 2Q26 은 8/14 뒤에야 (45일)
+
+    def test_neutral_and_boot(self):
+        n = EV.neutral({"a": 5.0, "b": 1.0, "c": 3.0, "d": 9.0}, {"a": ["x"], "b": ["x"], "c": ["x"], "d": ["y"]})
+        self.assertEqual(n, {"a": 2.0, "b": -2.0, "c": 0.0})                             # 산업 y 는 3곳 미만이라 빠짐
+        ci = EV.block_boot([1.0] * 10)
+        self.assertEqual(ci, [1.0, 1.0])
+        self.assertIsNone(EV.block_boot([1.0]))

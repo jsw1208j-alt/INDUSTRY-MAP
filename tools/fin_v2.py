@@ -17,6 +17,7 @@ v1(tools/screen.py finance·valuation)을 그대로 두고 옆에 같이 계산�
 규칙으로 계산한 상태 표시이고 앞으로의 주가를 말하지 않는다. 투자 추천이 아니다.
 """
 import ast
+import bisect
 import datetime as dt
 import math
 import re
@@ -370,9 +371,8 @@ def pct_map(pairs):
     n = len(vals)
     out = {}
     for cid, v in pairs:
-        lo = sum(1 for x in vals if x < v)
-        eq = sum(1 for x in vals if x == v)
-        out[cid] = (lo + 0.5 * eq) / n * 100
+        lo, hi = bisect.bisect_left(vals, v), bisect.bisect_right(vals, v)
+        out[cid] = (lo + 0.5 * (hi - lo)) / n * 100
     return out
 
 
@@ -425,8 +425,9 @@ def grade_of(scores):
     return {cid: 1 + min(4, int(v / 20)) for cid, v in p.items()}
 
 
-def score_all(items, member):
-    """items: {id: metrics()} → 각 항목에 fin(재무 체력 0~100)·val(가치 위치 0~100)·등급·축별 점수를 채운다"""
+def score_all(items, member, need_axes=None):
+    """items: {id: metrics()} → 각 항목에 fin(재무 체력 0~100)·val(가치 위치 0~100)·등급·축별 점수를 채운다.
+    need_axes: 수준 점수에 필요한 축 수 (기본: 템플릿 축 중 2개). 과거 재현(screen_eval_v2)은 손익만 있어 1"""
     pb_roe_residual(items)
     member = {cid: ([it["grp"]] if it.get("grp") else member.get(cid, [])) for cid, it in items.items()}
     cs = {}
@@ -454,7 +455,7 @@ def score_all(items, member):
         it["axes"] = {k: round(v) for k, v in axes.items()}
         it["cs"] = {k: round(v) for k, v in c.items()}
         lv = [axes[a] for a in LEVEL_AXES if a in axes]
-        need = min(2, sum(1 for a in LEVEL_AXES if a in AXES[tpl]))
+        need = need_axes or min(2, sum(1 for a in LEVEL_AXES if a in AXES[tpl]))
         level = statistics.fmean(lv) if len(lv) >= need and lv else None
         dparts = []
         if it["ts"]:
@@ -508,14 +509,14 @@ def dist(items):
     return {"ord": qs, "n": len(xs)}
 
 
-def build(cards, member, prices, now=None, cfg=None):
+def build(cards, member, prices, now=None, cfg=None, need_axes=None):
     """cards: {id: 카드}, member: {id: [산업]}, prices: {id: 가격 요약}, cfg: config/fin_v2.json → ({id: compact v2}, 요약)"""
     items = {}
     for cid, card in cards.items():
         it = metrics(card, member.get(cid, []), prices.get(cid), now, cid=cid, cfg=cfg)
         if it:
             items[cid] = it
-    score_all({k: v for k, v in items.items() if v.get("tpl")}, member)
+    score_all({k: v for k, v in items.items() if v.get("tpl")}, member, need_axes)
     tc = {}
     for it in items.values():
         if it.get("tpl"):

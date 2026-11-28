@@ -34,7 +34,7 @@ jobs:
           python-version: "3.12"
 
       - name: 테스트
-        run: python -m unittest -q test_build_cards.py test_changed_cards.py
+        run: python -m unittest -q test_build_cards.py test_changed_cards.py test_fin_v2.py
 
       - name: 카드 만들기
         env:
@@ -59,12 +59,16 @@ jobs:
             fi
           fi
 
+      - name: 재무 장부 (재무 v2 검증용, 그때 알던 현금흐름·재무상태)
+        if: always()
+        run: python tools/fin_snap.py || echo "재무 장부 실패 (카드는 그대로 저장)"
+
       - name: 결과 저장
         if: always()
         run: |
           git config user.name "cards-bot"
           git config user.email "cards-bot@users.noreply.github.com"
-          git add data/cards/
+          git add data/cards/ data/fin_snap.json
           if git diff --cached --quiet; then
             echo "바뀐 것 없음"
           else

@@ -179,11 +179,29 @@ class Weights(unittest.TestCase):
         self.assertNotIn("new", p)                                    # 새 계약 공시는 아니다
         self.assertEqual(w["how"]["superseded"], 1)
 
-    def test_cancel(self):
-        w = self.build([deal("1", "hj", "2026-08-01", "LS ELECTRIC", 100, 5.0),
-                        deal("2", "hj", "2026-10-01", "LS ELECTRIC", None, None, kind="수주 해지")])
-        p = w["pairs"]["hj>lselec"]
-        self.assertEqual((p["n"], p["cut"]), (1, 1))
+    def test_cancel_removes_only_matched_contract_on_effective_day(self):
+        original = deal("1", "hj", "2026-08-01", "LS ELECTRIC", 100, 5.0, what="변전소")
+        notice = deal("2", "hj", "2026-10-01", "LS ELECTRIC", None, None, kind="수주 해지")
+        notice["x"].update(original_date="2026-08-01", cut_on="2026-11-13")
+        other = deal("3", "hj", "2026-09-01", "LS ELECTRIC", 60, 3.0, what="시험 장비")
+        for today, expected in (("2026-09-30", (2, 160, 8.0)),
+                                ("2026-11-12", (2, 160, 8.0)),
+                                ("2026-11-13", (1, 60, 3.0))):
+            with self.subTest(today=today):
+                w = self.build([original, notice, other], today)
+                p = w["pairs"]["hj>lselec"]
+                self.assertEqual((p["n"], p["amt"], p["ratio"]), expected)
+                self.assertEqual(w["by_co"]["hj"]["amt"], expected[1])
+        self.assertEqual(self.build([original, notice])["pairs"], {})
+
+    def test_later_correction_does_not_revive_terminated_contract(self):
+        original = deal("1", "hj", "2026-08-01", "LS ELECTRIC", 100, 5.0, what="변전소")
+        notice = deal("2", "hj", "2026-10-01", "LS ELECTRIC", None, None, kind="수주 해지")
+        notice["x"].update(original_date="2026-08-01", cut_on="2026-09-15")
+        correction = deal("3", "hj", "2026-11-01", "LS ELECTRIC", 120, 6.0, what="변전소", fix=1)
+        self.assertIn("hj>lselec", self.build([original, notice, correction], "2026-09-30")["pairs"])
+        self.assertEqual(self.build([original, notice, correction], "2026-10-01")["pairs"], {})
+        self.assertEqual(self.build([original, notice, correction])["pairs"], {})
 
     def test_multi_year_contract_is_annualized(self):
         # 4년짜리 계약 134%는 1년치로 약 34%. 원래 값은 raw 에 남는다 (유비쿼스>LG유플러스 같은 경우)
@@ -244,21 +262,30 @@ class Status(unittest.TestCase):
         st = W.status({"9": {"co": "a", "date": "2026-03-02", "kind": "수주", "party": "X", "what": "장비", "fix": 1}})
         self.assertEqual(st["9"], {"st": "정정본"})                               # 장부에 원공시가 없으면 지어내지 않는다
 
-    def test_cancel_only_unique_candidate(self):
-        one = {"1": {"co": "a", "date": "2026-01-02", "kind": "수주", "party": "X", "what": "장비", "end": "2027-01-01"},
-               "c": {"co": "a", "date": "2026-06-01", "kind": "수주 해지"}}
-        st = W.status(one)
-        self.assertEqual(st["c"], {"st": "해지 공시", "orig": "1", "m": "유일 후보"})
-        self.assertEqual(st["1"]["st"], "해지됨")
-        two = dict(one, **{"2": {"co": "a", "date": "2026-02-02", "kind": "수주", "party": "Y", "what": "부품"}})
-        st = W.status(two)
-        self.assertEqual(st["c"], {"st": "해지 공시", "cand": 2})                 # 후보가 여럿이면 잇지 않는다
-        self.assertNotIn("1", st)
+    def test_cancel_requires_disclosed_original_date_and_counterparty(self):
+        # OCI DNT 해지 공시를 전날 낸 인도네시아 질산 계약에 붙이지 않는다.
+        rows = {
+            "20260928800375": {"co": "huchems", "date": "2026-09-28", "kind": "수주",
+                               "what": "질산 공급계약 체결", "start": "2029-03-31", "end": "2039-03-30"},
+            "20260929800628": {"co": "huchems", "date": "2026-09-29", "kind": "수주 해지"},
+        }
+        self.assertEqual(W.status(rows), {"20260929800628": {"st": "해지 공시", "cand": 0}})
+        rows["20260929800628"].update(party="OCI 주식회사", cut_on="2027-03-28")
+        self.assertEqual(W.status(rows)["20260929800628"]["cand"], 0)
 
-    def test_ended_contract_not_candidate(self):
-        st = W.status({"1": {"co": "a", "date": "2025-01-02", "kind": "수주", "party": "X", "end": "2025-12-31"},
-                       "c": {"co": "a", "date": "2026-06-01", "kind": "수주 해지"}})
-        self.assertEqual(st["c"]["cand"], 0)
+    def test_cancel_stays_unlinked_when_two_contracts_share_evidence(self):
+        original = {"co": "a", "date": "2026-01-02", "kind": "수주", "party": "OCI"}
+        rows = {
+            "1": dict(original, what="장비"),
+            "2": dict(original, what="부품"),
+            "c": {"co": "a", "date": "2026-06-01", "kind": "수주 해지", "party": "OCI 주식회사",
+                  "original_date": "2026-01-02", "cut_on": "2026-06-01"},
+        }
+        self.assertEqual(W.status(rows), {"c": {"st": "해지 공시", "cand": 2}})
+        del rows["2"]
+        self.assertEqual(W.status(rows, "2026-06-01")["1"]["st"], "해지됨")
+        del rows["c"]["cut_on"]
+        self.assertEqual(W.status(rows), {"c": {"st": "해지 공시", "orig": "1"}})
 
     def test_rev_unknown_on_new_rows(self):
         o = W.slim({"co": "a", "date": "2026-01-02", "kind": "수주", "x": {"amt": 1}})

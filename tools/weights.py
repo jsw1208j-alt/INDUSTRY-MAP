@@ -11,6 +11,7 @@ data/contracts_old.json 을 함께 읽는다.
 세는 계약 (2026-11 개정)
   - 오늘 아직 진행 중인 계약(공시에 기간이 있을 때), 또는 계약을 맺은 날이 최근 1년 안인 계약.
     정정 공시는 원래 계약 시작일로 본다. 그래서 끝난 옛 계약이 최근 정정 공시로 되살아나지 않는다.
+  - 원공시와 효력일이 확인된 해지 계약은 해지 공시일과 효력일 중 늦은 날부터 뺀다.
 연환산 비중(ratio)
   공시에 적힌 '매출액 대비 비율'은 계약 기간 전체 금액이다. 여러 해짜리 계약을 1년 매출과 그대로 견주면
   100%가 넘는 값이 나와 매출 비중처럼 읽힌다. 그래서 계약 기간이 1년보다 길면 1년치로 나눠(비율 × 365 ÷ 기간 일수) 더한다.
@@ -182,7 +183,7 @@ def slim(r):
         o["fix"] = 1  # [기재정정]: 앞서 낸 계약을 고친 공시 (금액·기간 확정, 상대방 공개 등)
     if "자회사" in (r.get("title") or ""):
         o["via"] = "자회사"  # 지주회사가 자회사 계약을 대신 공시: 비율은 자회사 매출 기준
-    for k in ("party", "amt", "ratio", "what", "start", "end"):
+    for k in ("party", "amt", "ratio", "what", "start", "end", "original_date", "cut_on"):
         if x.get(k) not in (None, ""):
             o[k] = x[k]
     if o["kind"] == "수주":
@@ -193,38 +194,67 @@ def slim(r):
 REV_UNKNOWN = "미확인"
 
 
-def status(rows):
-    """접수번호마다 정정·해지 칸: {"st": 유효|정정본|정정됨|해지 공시|해지됨, "orig": 원공시 접수번호, "by": 고친·해지한 공시, "m": 맞춘 방법}
-    정정: 같은 계약(contract_key)의 앞선 공시를 원공시로 본다. 장부(3년)에 원공시가 없으면 orig 는 비운다.
-    해지: 해지 공시에는 상대방·금액이 없어서, 같은 회사의 진행 중 계약이 딱 하나일 때만 이어 준다(m="유일 후보"). 여럿이면 이어 붙이지 않는다."""
+def status(rows, as_of=None):
+    """공시일 기준으로 정정 계보와 확인된 해지의 효력일을 연결한다."""
     info = {}
     groups = defaultdict(list)
-    order = sorted(rows.items(), key=lambda kv: (kv[1].get("date") or "", kv[0]))
+    ambiguous_corrections = set()
+    order = sorted(
+        ((i, r) for i, r in rows.items() if as_of is None or (r.get("date") or "") <= as_of),
+        key=lambda item: (item[1].get("date") or "", item[0]),
+    )
     for rcp, r in order:
         if r.get("kind") == "수주":
             groups[contract_key(r)].append((rcp, r))
-    for g in groups.values():
-        orig, cur = None, []
-        for rcp, r in g:
+    for group in groups.values():
+        original, current = None, []
+        for rcp, r in group:
             if not r.get("fix"):
-                orig = orig or rcp
-                cur.append(rcp)
+                original = original or rcp
+                current.append(rcp)
                 continue
-            info[rcp] = {"st": "정정본", "orig": orig}
-            for o in cur:
-                info[o] = dict(info.get(o) or {}, st="정정됨", by=rcp)
-            cur = [rcp]
+            info[rcp] = {"st": "정정본", "orig": original}
+            if len(current) > 1:
+                ambiguous_corrections.add(rcp)
+            for previous in current:
+                info[previous] = dict(info.get(previous) or {}, st="정정됨", by=rcp)
+            current = [rcp]
+
+    matches = defaultdict(list)
+    for rcp, r in order:
+        if r.get("kind") == "수주" and not r.get("fix") and r.get("date") and norm(r.get("party")):
+            key = (r.get("co"), r.get("via"), r["date"], norm(r["party"]))
+            matches[key].append(rcp)
+
+    linked = {}
     for rcp, r in order:
         if r.get("kind") != "수주 해지":
             continue
-        d = r.get("date") or ""
-        cand = [k for k, c in order if c.get("kind") == "수주" and c.get("co") == r.get("co") and (c.get("date") or "") <= d
-                and (info.get(k) or {}).get("st") != "정정됨" and (info.get(k) or {}).get("st") != "해지됨" and (c.get("end") or "9999") >= d]
-        if len(cand) == 1:
-            info[rcp] = {"st": "해지 공시", "orig": cand[0], "m": "유일 후보"}
-            info[cand[0]] = dict(info.get(cand[0]) or {}, st="해지됨", by=rcp, m="유일 후보")
-        else:
-            info[rcp] = {"st": "해지 공시", "orig": None, "cand": len(cand)}
+        original_date = r.get("original_date") or ""
+        party = norm(r.get("party"))
+        effective = r.get("cut_on") or ""
+        disclosed = r.get("date") or ""
+        key = (r.get("co"), r.get("via"), original_date, party)
+        candidates = [i for i in matches.get(key, []) if (original_date, i) < (disclosed, rcp)]
+        info[rcp] = {"st": "해지 공시", "cand": len(candidates)}
+        if len(candidates) != 1:
+            continue
+        original = candidates[0]
+        info[rcp] = {"st": "해지 공시", "orig": original}
+        if effective and effective >= original_date:
+            info[rcp]["effective_on"] = effective
+            linked[original] = (rcp, effective, max(effective, disclosed))
+
+    for original, (notice, effective, cutoff) in linked.items():
+        current = original
+        while info.get(current, {}).get("st") == "정정됨":
+            current = info[current]["by"]
+            if current in ambiguous_corrections:
+                break
+        info.setdefault(original, {})["excluded_on"] = cutoff
+        if current not in ambiguous_corrections:
+            info[current] = dict(info.get(current) or {}, by=notice, effective_on=effective,
+                                 excluded_on=cutoff, st="해지 예정" if as_of and cutoff > as_of else "해지됨")
     return {k: {a: b for a, b in v.items() if b is not None} for k, v in info.items()}
 
 
@@ -252,20 +282,6 @@ def merge_ledger(ledger, deals, today):
 def contract_key(r):
     w = norm(r.get("what"))[:24]
     return (r.get("co"), norm(r.get("party")), w or r.get("start") or "")
-
-
-def superseded(rows):
-    """정정 공시가 나오면 같은 계약(같은 회사·상대방·계약명)의 앞선 공시는 세지 않는다"""
-    latest = {}
-    for rcp, r in sorted(rows.items(), key=lambda kv: (kv[1].get("date") or "", kv[0])):
-        if r.get("kind") != "수주":
-            continue
-        k = contract_key(r)
-        if r.get("fix") and k in latest:
-            for old in latest[k]:
-                yield old
-            latest[k] = []
-        latest.setdefault(k, []).append(rcp)
 
 
 def signed(r):
@@ -303,7 +319,7 @@ def yearly(r):
     return min(1.0, 365.0 / days) if days else 1.0
 
 
-def build(rows, resolve, edges, today, window=WINDOW_DAYS, aff=None):
+def build(rows, resolve, edges, today, window=WINDOW_DAYS, aff=None, statuses=None):
     E = set()
     for e in edges:
         E.add((e[0], e[1]))
@@ -314,10 +330,14 @@ def build(rows, resolve, edges, today, window=WINDOW_DAYS, aff=None):
     how_n = Counter()
     # 자회사가 직접 낸 공시와 같은 계약(같은 날, 같은 금액)을 지주회사가 다시 낸 것은 한 번만 센다
     direct = {(r.get("date"), r.get("amt")) for r in rows.values() if not r.get("via") and r.get("amt")}
-    old = set(superseded(rows))
-    how_n["superseded"] = len(old)
+    if statuses is None:
+        statuses = status(rows, today)
+    how_n["superseded"] = sum(v["st"] == "정정됨" for v in statuses.values())
     for rcp, r in sorted(rows.items(), key=lambda kv: (kv[1].get("date") or "", kv[0])):
-        if rcp in old or not counts(r, since, today):
+        if r.get("kind") != "수주" or not r.get("date") or r["date"] > today:
+            continue
+        st = statuses.get(rcp, {}).get("st")
+        if st in ("정정됨", "해지됨") or not counts(r, since, today):
             continue
         recent = (r.get("date") or "") >= since          # 회사별 새 공시 통계(by_co)는 공시일 기준 그대로
         if r.get("via") and (r.get("date"), r.get("amt")) in direct:
@@ -353,9 +373,6 @@ def build(rows, resolve, edges, today, window=WINDOW_DAYS, aff=None):
             p = pairs[key] = {"sup": co, "cust": pid, "n": 0, "amt": 0, "ratio": 0.0, "raw": 0.0, "max": 0.0,
                               "first": d, "last": d, "ids": [], "what": [],
                               "how": how, "edge": 1 if (co, pid) in E else (-1 if (pid, co) in E else 0)}
-        if r.get("kind") == "수주 해지":
-            p["cut"] = p.get("cut", 0) + 1
-            continue
         p["n"] += 1
         p["amt"] += int(r.get("amt") or 0)
         if r.get("via"):
@@ -385,7 +402,6 @@ def build(rows, resolve, edges, today, window=WINDOW_DAYS, aff=None):
             p["what"].append(w[:60])
         if how == "exact":
             p["how"] = "exact"
-    pairs = {k: v for k, v in pairs.items() if v["n"] > 0 or v.get("cut")}
     for p in pairs.values():
         if aff and aff(p["sup"], p["cust"]):
             p["aff"] = 1
@@ -446,10 +462,11 @@ def main(argv):
     def aff(s, c):
         gs, gc = CU.group_of(nm(s)), CU.group_of(nm(c))
         return bool(gs) and gs == gc
-    w = build(dict(old, **rows), resolve, graph.get("edges") or [], today, aff=aff)
-    st = status(dict(old, **rows))
+    all_rows = dict(old, **rows)
+    st = status(all_rows, today)
+    w = build(all_rows, resolve, graph.get("edges") or [], today, aff=aff, statuses=st)
     for k, r in rows.items():                       # 장부 줄에도 칸을 붙인다 (원공시·정정·해지, 매출 인식)
-        for f in ("st", "orig", "by", "m"):
+        for f in ("st", "orig", "by", "m", "cand", "effective_on", "excluded_on"):
             r.pop(f, None)
         r.update(st.get(k) or {})
         if r.get("kind") == "수주":

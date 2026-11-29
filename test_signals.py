@@ -43,6 +43,26 @@ class Classify(unittest.TestCase):
         self.assertEqual(x["party"], "Acme Power Inc.")
         self.assertEqual((x["start"], x["end"]), ("2026-11-10", "2028-06-30"))
 
+    def test_cancel_reads_original_counterparty_and_effective_date(self):
+        notice = ("3. 계약상대 OCI 주식회사 - 회사와의 관계 없음 4. 계약기간 시작일 2014-08-18 "
+                  "종료일 2027-03-28 5. 해지일자 2026-09-29 6. 기타 최초 공시일자 2015.01.05 "
+                  "해지 발효일 2027.03.28")
+        self.assertEqual(F.parse_doc(notice, "수주 해지"),
+                         {"party": "OCI 주식회사", "original_date": "2015-01-05", "cut_on": "2027-03-28"})
+
+    def test_cancel_does_not_use_notice_date_when_termination_is_delayed(self):
+        text = "해지일자 2026-09-29 해지통보일로부터 6개월 후 해지 효력 발생"
+        self.assertNotIn("cut_on", F.parse_doc(text, "수주 해지"))
+        self.assertNotIn("cut_on", F.parse_doc("해지일자 2026-02-31", "수주 해지"))
+
+    def test_collect_fetches_legacy_termination_without_document(self):
+        rcp = "20261102000001"
+        raw = [(rcp, "a", "2026-11-02", "단일판매ㆍ공급계약해지", "u", "card")]
+        old = {"rows": [{"id": rcp, "date": "2026-11-02", "co": "a"}]}
+        deals, _, count, errors = F.build(old, {}, raw, "2026-11-11", key="K", sleep=0,
+                                         fetch=lambda key, receipt: "해지일자 2026-11-02")
+        self.assertEqual((deals[0]["x"], count, errors), ({"cut_on": "2026-11-02"}, 1, []))
+
     def test_clean(self):
         x = F.clean_x("수주", {"amt": 450077619000, "sales": 3363905605791, "ratio": 319336219003, "party": "가나 조합 1. 발행회사"})
         self.assertEqual(x["ratio"], 13.38)

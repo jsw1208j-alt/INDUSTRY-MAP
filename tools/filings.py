@@ -96,6 +96,19 @@ def num(s):
         return None
 
 
+DATE_VALUE = r"(\d{4}[-.]\d{2}[-.]\d{2})(?!\d)"
+
+
+def document_date(text, label):
+    found = set()
+    for value in re.findall(label + r"\s*[:：]?\s*" + DATE_VALUE, text):
+        try:
+            found.add(dt.date.fromisoformat(value.replace(".", "-")).isoformat())
+        except ValueError:
+            continue
+    return found.pop() if len(found) == 1 else None
+
+
 def parse_doc(text, kind):
     """공시 본문 글 → 읽은 값 dict (못 읽은 항목은 넣지 않는다)"""
     out = {}
@@ -117,6 +130,16 @@ def parse_doc(text, kind):
         end = grab(r"종료일\s*(\d{4}-\d{2}-\d{2})", str)
         out.update({k: v for k, v in (("amt", amt), ("sales", sales), ("ratio", ratio), ("party", party), ("what", what),
                                       ("start", start), ("end", end)) if v is not None})
+    elif kind == "수주 해지":
+        original = document_date(text, r"(?:최초\s*공시(?:일자|일)|원공시(?:일자|일))")
+        # 통보일과 계약 종료일은 해지 효력일과 다를 수 있다.
+        effective_label = r"(?:해지\s*발효(?:일자|일)|해지\s*효력\s*발생(?:일자|일))"
+        cut_on = document_date(text, effective_label)
+        if not cut_on and not re.search(r"해지\s*(?:발효|효력|통보)", text):
+            cut_on = document_date(text, r"해지\s*(?:일자|일)")
+        party = grab(r"계약상대(?:방)?\s*(?:명)?\s*[:：]?\s*([^\d\s-].{0,99}?)\s+(?:-\s*)?"
+                     r"(?:회사와의\s*관계|최근\s*매출액|\d+\.\s*계약기간)", lambda s: s.strip(" :-"))
+        out.update({k: v for k, v in (("original_date", original), ("cut_on", cut_on), ("party", party)) if v})
     elif kind == "시설투자":
         amt = grab(r"투자금액\s*\(원\)\s*([\d,]{5,})")
         eq = grab(r"자기자본\s*\(원\)\s*([\d,]{5,})")
@@ -232,8 +255,9 @@ def build(old_deals, old_hold, raw, today, key=None, max_docs=200, sleep=0.25, f
             r["fix"] = 1
         if re.search(r"자회사|종속회사", clean):
             r["sub"] = 1
-        need = kind in ("수주", "시설투자", "지분 투자", "자사주 매입", "자사주 신탁", "자사주 처분", "자사주 소각")
-        if need and key and "x" not in r and re.fullmatch(r"\d{14}", k) and fetched < max_docs:
+        need = kind in ("수주", "수주 해지", "시설투자", "지분 투자", "자사주 매입", "자사주 신탁", "자사주 처분", "자사주 소각")
+        missing = "x" not in r or (kind == "수주 해지" and r["x"] is None)
+        if need and missing and key and re.fullmatch(r"\d{14}", k) and fetched < max_docs:
             try:
                 txt = fetch(key, k)
                 r["x"] = parse_doc(txt, kind)

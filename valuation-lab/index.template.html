@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한다리 종목선택 실험실</title>
+<style>
+:root{color-scheme:dark;--bg:#102321;--panel:#16302d;--line:#33514b;--green:#9fe6c8;--muted:#bad0c9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f2f7ef;font:16px/1.6 "Noto Sans KR",system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:42px 20px 70px}header{border-bottom:1px solid var(--line);margin-bottom:25px}
+h1{font-size:clamp(1.9rem,5vw,3rem);line-height:1.2;margin:8px 0 12px}h2{font-size:1.2rem;margin:30px 0 10px}
+p{color:var(--muted)}.brand{color:var(--green);font-weight:700;letter-spacing:.1em}.controls,.stats{display:flex;gap:14px;flex-wrap:wrap;margin:18px 0}
+label{display:flex;gap:8px;align-items:center}select{font:inherit;padding:6px 10px;background:var(--panel);color:inherit;border:1px solid var(--line);border-radius:5px}
+.stats article{background:var(--panel);border-top:2px solid var(--green);padding:14px 16px;flex:1 1 160px}.stats strong{display:block;font-size:1.65rem}
+.scroller{overflow:auto}table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap}th,td{padding:9px 10px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}thead{color:var(--muted)}
+summary{cursor:pointer;color:var(--green)}small{color:var(--muted)}
+</style>
+<main>
+<header><div class="brand">한다리 HANDARI</div><h1>종목선택 실험실</h1>
+<p>대형주 후보 72개에서 월말 점수 상위 종목만 매수한 결과 · 2023년 1월–2024년 9월</p></header>
+<div class="controls">
+<label>매월 매수 종목 수 <select id="count"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></label>
+<label>편도 거래비용 <select id="fee"><option value="25">0.25%</option><option value="50">0.50%</option></select></label>
+</div>
+<div class="stats" id="stats" aria-live="polite"></div>
+<h2>월별 매매</h2>
+<label>보유 기간 <select id="month"></select></label>
+<div class="scroller"><table><thead><tr><th scope="col">종목</th><th scope="col">순위</th><th scope="col">예상 초과수익</th><th scope="col">매수 후 비중</th><th scope="col">실현 가격수익</th></tr></thead><tbody id="picks"></tbody></table></div>
+<p id="period"></p>
+<details><summary>계산 방법과 범위</summary><p>기존 연구 점수는 정상화 영업이익, 영업마진, 매출 변화, 가격 모멘텀을 사용한다. 제공된 월말 점수를 다시 정렬해 다음 거래일 종가에 동일 목표 비중으로 체결한다. 거래비용과 시장 충격, 초기 매수·최종 청산 비용을 차감한 배당 제외 가격수익이다. 최대낙폭은 월별 보유기간 종료 시점 기준이다. 원본 v0.2 적정가치·공급망 예측은 별도 구현 범위다.</p></details>
+</main>
+<script type="application/json" id="data">@@DATA@@</script>
+<script>@@ENGINE@@
+const data = JSON.parse(document.querySelector("#data").textContent);
+const select = id => document.getElementById(id);
+const pct = value => new Intl.NumberFormat("ko-KR", {style:"percent", minimumFractionDigits:2, maximumFractionDigits:2}).format(value);
+const points = value => (value >= 0 ? "+" : "") + (value * 100).toFixed(2) + "%p";
+function addText(parent, tag, message) {
+  const element = document.createElement(tag);
+  element.textContent = message;
+  parent.append(element);
+  return element;
+}
+data.months.forEach((month, i) => {
+  const option = addText(select("month"), "option", month.date + " ~ " + month.end);
+  option.value = i;
+});
+let current;
+function showMonth() {
+  const month = current.months[Number(select("month").value)];
+  const table = select("picks");
+  table.replaceChildren();
+  month.picks.forEach((row, i) => {
+    const tr = addText(table, "tr", "");
+    [row.name + " · " + row.code, i + 1, pct(row.score), pct(row.weight), pct(row.realized)]
+      .forEach(value => addText(tr, "td", value));
+  });
+  select("period").textContent = "이 기간 포트폴리오 수익률 " + pct(month.net) + " · 비용 " + pct(month.fee);
+}
+function update() {
+  const fee = Number(select("fee").value);
+  current = replay(data, Number(select("count").value), fee);
+  const base = replay(data, data.securities.length, fee);
+  const stats = select("stats");
+  stats.replaceChildren();
+  [["상위 종목 누적수익",pct(current.net)],["72개 동일비중",pct(base.net)],
+   ["누적수익률 차이",points(current.net - base.net)],["최대낙폭 · 월별",pct(current.drawdown)]]
+    .forEach(([label,value]) => addText(addText(stats,"article",label),"strong",value));
+  showMonth();
+}
+["count","fee"].forEach(id => select(id).addEventListener("change",update));
+select("month").addEventListener("change",showMonth);
+update();
+</script>
+</html>

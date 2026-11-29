@@ -1,0 +1,22 @@
+name: Valuation Lab
+on:
+  push:
+    branches: ['lab/valuation-v02']
+    paths: ['valuation-lab/**', '.github/workflows/valuation-lab.yml']
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check known scenarios and build HTML
+        run: node valuation-lab/build.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: valuation-lab-preview
+          path: valuation-lab/dist/index.html
+          if-no-files-found: error

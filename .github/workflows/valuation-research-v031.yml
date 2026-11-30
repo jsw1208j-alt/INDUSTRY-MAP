@@ -1,0 +1,21 @@
+name: Valuation research replay
+on:
+  push:
+    branches: [lab/valuation-v031]
+    paths: ['lab/valuation-v031/model.mjs', 'lab/valuation-v031/audit.mjs', 'lab/valuation-v031/tests.mjs', 'lab/valuation-v031/replay.mjs', 'lab/valuation-v031/demo.mjs', 'lab/valuation-v031/inputs.json']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run model, assertions and full snapshot scan
+        run: node lab/valuation-v031/replay.mjs . "$RUNNER_TEMP/handari-results"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: handari-valuation-v031-verification
+          path: ${{ runner.temp }}/handari-results/

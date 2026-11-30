@@ -1,0 +1,296 @@
+{
+  "dataCommit": "1fb9a92a873006b58ac1cb894226090232303cd1",
+  "scope": "research",
+  "cardIds": [
+    "googl",
+    "arm",
+    "skh",
+    "shinetsu",
+    "lite",
+    "ceg",
+    "ccj",
+    "openai",
+    "aramco",
+    "oci",
+    "posco",
+    "bhp",
+    "ge",
+    "mp",
+    "lotte",
+    "sscne",
+    "hdce",
+    "lgensol",
+    "hsteel",
+    "alb",
+    "hds",
+    "dsneo",
+    "tsmc",
+    "nvda",
+    "hybe",
+    "cosmax",
+    "hystnc",
+    "cpng",
+    "kal",
+    "ntr",
+    "samsungcnt",
+    "sk",
+    "alteogen",
+    "isrg",
+    "tes",
+    "kumhoenc",
+    "sec",
+    "lge",
+    "pltr",
+    "skon",
+    "shinsung",
+    "daewoong",
+    "hde"
+  ],
+  "industryRepresentatives": [
+    {
+      "chain": "money",
+      "title": "AI 돈의 순환",
+      "representative": "googl"
+    },
+    {
+      "chain": "ai-chip",
+      "title": "AI 가속기·서버",
+      "representative": "arm"
+    },
+    {
+      "chain": "hbm",
+      "title": "HBM·메모리",
+      "representative": "skh"
+    },
+    {
+      "chain": "semi",
+      "title": "반도체 장비·소재",
+      "representative": "shinetsu"
+    },
+    {
+      "chain": "network",
+      "title": "네트워크·통신",
+      "representative": "lite"
+    },
+    {
+      "chain": "power",
+      "title": "데이터센터 전력",
+      "representative": "ceg"
+    },
+    {
+      "chain": "nuclear",
+      "title": "원전·SMR",
+      "representative": "ccj"
+    },
+    {
+      "chain": "software",
+      "title": "소프트웨어·보안",
+      "representative": "openai"
+    },
+    {
+      "chain": "refining",
+      "title": "정유·화학·가스",
+      "representative": "aramco"
+    },
+    {
+      "chain": "renew",
+      "title": "신재생·수소",
+      "representative": "oci"
+    },
+    {
+      "chain": "ship",
+      "title": "조선·해운",
+      "representative": "posco"
+    },
+    {
+      "chain": "steel",
+      "title": "철강·비철·건설기계",
+      "representative": "bhp"
+    },
+    {
+      "chain": "defense",
+      "title": "방산",
+      "representative": "ge"
+    },
+    {
+      "chain": "aero",
+      "title": "항공·우주",
+      "representative": "ge"
+    },
+    {
+      "chain": "minerals",
+      "title": "핵심광물·희토류",
+      "representative": "mp"
+    },
+    {
+      "chain": "chem",
+      "title": "특수화학·소재",
+      "representative": "lotte"
+    },
+    {
+      "chain": "build",
+      "title": "건설·건자재",
+      "representative": "sscne"
+    },
+    {
+      "chain": "machine",
+      "title": "기계·철도·농기계",
+      "representative": "hdce"
+    },
+    {
+      "chain": "recycle",
+      "title": "환경·재활용",
+      "representative": "lgensol"
+    },
+    {
+      "chain": "auto",
+      "title": "자동차",
+      "representative": "hsteel"
+    },
+    {
+      "chain": "battery",
+      "title": "배터리·ESS",
+      "representative": "alb"
+    },
+    {
+      "chain": "robot",
+      "title": "로봇",
+      "representative": "hds"
+    },
+    {
+      "chain": "display",
+      "title": "디스플레이",
+      "representative": "dsneo"
+    },
+    {
+      "chain": "devices",
+      "title": "스마트폰·PC·가전",
+      "representative": "tsmc"
+    },
+    {
+      "chain": "internet",
+      "title": "인터넷·게임",
+      "representative": "nvda"
+    },
+    {
+      "chain": "content",
+      "title": "엔터·콘텐츠",
+      "representative": "hybe"
+    },
+    {
+      "chain": "consumer",
+      "title": "뷰티·식품·소비재",
+      "representative": "cosmax"
+    },
+    {
+      "chain": "fashion",
+      "title": "패션·의류 OEM",
+      "representative": "hystnc"
+    },
+    {
+      "chain": "retail",
+      "title": "유통·물류",
+      "representative": "cpng"
+    },
+    {
+      "chain": "travel",
+      "title": "여행·면세·카지노",
+      "representative": "kal"
+    },
+    {
+      "chain": "food",
+      "title": "식량·농업·식품",
+      "representative": "ntr"
+    },
+    {
+      "chain": "finance",
+      "title": "금융·지배구조",
+      "representative": "samsungcnt"
+    },
+    {
+      "chain": "reit",
+      "title": "리츠·부동산",
+      "representative": "sk"
+    },
+    {
+      "chain": "pharma",
+      "title": "제약·바이오",
+      "representative": "alteogen"
+    },
+    {
+      "chain": "medtech",
+      "title": "의료기기·의료AI",
+      "representative": "isrg"
+    }
+  ],
+  "priceIds": [
+    "tes",
+    "kumhoenc",
+    "sec",
+    "lge",
+    "samsungcnt",
+    "shinsung",
+    "hde",
+    "daewoong",
+    "_KOSDAQ",
+    "_KOSPI"
+  ],
+  "transcripts": [
+    {
+      "id": "20261116802208",
+      "issuer": "kumhoenc",
+      "party": "한국서부발전(주)",
+      "item": "공주 천연가스발전소 건설공사",
+      "root": "20240108800026",
+      "predecessor": "20261015800730",
+      "issuerShare": 0.7,
+      "url": "https://invest.kiwoom.com/inv/disclosure_detail?code=01&date=2026.11.16&seq=00114315&tp=1&type=02",
+      "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116802208",
+      "table": {
+        "unit": "KRW",
+        "field": "계약금액(원)",
+        "headers": [
+          "정정항목",
+          "정정전",
+          "정정후"
+        ],
+        "rows": [
+          [
+            "계약금액(원)",
+            "196,224,068,832",
+            "202,521,049,906"
+          ]
+        ],
+        "bodyAmount": "202,521,049,906"
+      }
+    },
+    {
+      "id": "20261127800653",
+      "issuer": "kumhoenc",
+      "party": "한국서부발전(주)",
+      "item": "공주 천연가스발전소 건설공사",
+      "root": "20240108800026",
+      "predecessor": "20261116802208",
+      "issuerShare": 0.7,
+      "url": "https://invest.kiwoom.com/inv/disclosure_detail?code=01&date=2026.11.27&seq=00118512&tp=1&type=02",
+      "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127800653",
+      "table": {
+        "unit": "KRW",
+        "field": "계약금액(원)",
+        "headers": [
+          "정정항목",
+          "정정전",
+          "정정후"
+        ],
+        "rows": [
+          [
+            "계약금액(원)",
+            "202,521,049,906",
+            "206,552,133,576"
+          ]
+        ],
+        "bodyAmount": "206,552,133,576"
+      }
+    }
+  ]
+}

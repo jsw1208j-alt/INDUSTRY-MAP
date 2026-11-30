@@ -1,0 +1,37 @@
+tes_filing HOLD None
+tes_simulation SIMULATION [-326.3357038817521, 331.1316389945714]
+test_bear_order (test_audit.AuditReproduction.test_bear_order) ... ok
+test_blank_claim (test_audit.AuditReproduction.test_blank_claim) ... ok
+test_discount_and_low_return_floor (test_audit.AuditReproduction.test_discount_and_low_return_floor) ... ok
+test_growth_vector_length (test_audit.AuditReproduction.test_growth_vector_length) ... ok
+test_invalid_brier (test_audit.AuditReproduction.test_invalid_brier) ... ok
+test_negative_budget (test_audit.AuditReproduction.test_negative_budget) ... ok
+test_nonfinite (test_audit.AuditReproduction.test_nonfinite) ... ok
+test_probability_above_one (test_audit.AuditReproduction.test_probability_above_one) ... ok
+test_zip_silently_truncates (test_audit.AuditReproduction.test_zip_silently_truncates) ... ok
+test_all_five_price_downsides (test_audit.EventEconomics.test_all_five_price_downsides) ... ok
+test_customer_spend_direction (test_audit.EventEconomics.test_customer_spend_direction) ... ok
+test_disallow_outdated_or_duplicate (test_audit.EventEconomics.test_disallow_outdated_or_duplicate) ... ok
+test_discount_reconciles_cash_bridge (test_audit.EventEconomics.test_discount_reconciles_cash_bridge) ... ok
+test_finite_contract_no_terminal_effect (test_audit.EventEconomics.test_finite_contract_no_terminal_effect) ... ok
+test_future_evidence_and_baseline (test_audit.EventEconomics.test_future_evidence_and_baseline) ... ok
+test_invalid_terminal (test_audit.EventEconomics.test_invalid_terminal) ... ok
+test_missing_exposure (test_audit.EventEconomics.test_missing_exposure) ... ok
+test_missing_increment (test_audit.EventEconomics.test_missing_increment) ... ok
+test_no_surprise (test_audit.EventEconomics.test_no_surprise) ... ok
+test_price_optional (test_audit.EventEconomics.test_price_optional) ... ok
+test_research_never_uses_synthetic_data (test_audit.EventEconomics.test_research_never_uses_synthetic_data) ... ok
+test_runoff (test_audit.EventEconomics.test_runoff) ... ok
+test_share_dilution_and_limited_liability (test_audit.EventEconomics.test_share_dilution_and_limited_liability) ... ok
+test_common_shock_cap_alone_can_exceed_equity (test_audit_helpers.OtherAuditFindings.test_common_shock_cap_alone_can_exceed_equity) ... ok
+test_empty_oneoff_and_invalid_trend (test_audit_helpers.OtherAuditFindings.test_empty_oneoff_and_invalid_trend) ... ok
+test_irr_is_a_convergence_assumption (test_audit_helpers.OtherAuditFindings.test_irr_is_a_convergence_assumption) ... ok
+test_reinvestment_warning_is_optional_in_legacy (test_audit_helpers.OtherAuditFindings.test_reinvestment_warning_is_optional_in_legacy) ... ok
+test_sensitivity_at_zero (test_audit_helpers.OtherAuditFindings.test_sensitivity_at_zero) ... ok
+test_stress_reprices_actual_discount_rates (test_audit_helpers.OtherAuditFindings.test_stress_reprices_actual_discount_rates) ... ok
+test_tree_missing_key (test_audit_helpers.OtherAuditFindings.test_tree_missing_key) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.093s
+
+OK

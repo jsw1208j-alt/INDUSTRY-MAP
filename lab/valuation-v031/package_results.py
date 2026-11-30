@@ -2,7 +2,6 @@
 import csv
 import hashlib
 import json
-import shutil
 import sys
 import tempfile
 from pathlib import Path
@@ -40,7 +39,7 @@ with tempfile.TemporaryDirectory() as tmp:
     write(tmp / 'migration.json', {'baseline':'HANDARI valuation v0.3 executable and saved 30-test log',
        'recovery':'https://chatgpt.com/library?file_id=libfile_dcf46a74beb4819180e4ae2d45f98763&account_id=personal',
        'scope':'Legacy archive kept separately. Original interrupted batch files unavailable.',
-       'new_version':'0.3.1', 'new_tests_executed':j('tests')['passed']})
+       'new_version':'0.3.1', 'new_tests_executed':j('tests')['passed'], 'legacy_checks':'30 tests passed during resumption. Both original TES outputs exactly matched the archived JSON.'})
     write(tmp / 'defects.json', [
        {'issue':'amendment table old value stored','treatment':'select named after column and match main body','testedRows':2,'rawRepositoryModified':False},
        {'issue':'duplicate effective contract balance','treatment':'ordered receipt and predecessor chain; duplicate/future/conflicting receipts tested'},
@@ -52,7 +51,7 @@ with tempfile.TemporaryDirectory() as tmp:
        {'issue':'general HTML normalization and identity review','status':'open: only normalized amendment tables validated, manual upstream identity and source review necessary'}
     ])
     stages=[
-      ('01-baseline',[('migration.json',tmp/'migration.json'),('legacy_verify.py',base/'legacy_verify.py')]),
+      ('01-baseline',[('migration.json',tmp/'migration.json'),('legacy_verify.py',base/'legacy_verify.py'),('legacy-results.txt',base/'legacy-results.txt')]),
       ('02-data',files(run,'inventory.json','structure.json')+files(tmp,'data-file-sha256.csv')+files(base,'inputs.json')),
       ('03-design',files(base,'model.mjs','demo.mjs','value.mjs','README.md','DESIGN_AUDIT.html')),
       ('04-math',files(run,'tests.json')+files(base,'tests.mjs','model.mjs','audit.mjs')),
@@ -65,7 +64,7 @@ with tempfile.TemporaryDirectory() as tmp:
         archive(z,entries)
         delivery.append(('stages/'+z.name,z))
     for name in ['model.mjs','demo.mjs','audit.mjs','tests.mjs','value.mjs','replay.mjs',
-                 'legacy_verify.py','inputs.json','README.md','DESIGN_AUDIT.html','package_results.py']:
+                 'legacy_verify.py','legacy-results.txt','inputs.json','README.md','DESIGN_AUDIT.html','package_results.py']:
         delivery.append(('lab/valuation-v031/'+name,base/name))
     for p in sorted(run.glob('*.json')):
         delivery.append(('results/'+p.name,p))
@@ -73,3 +72,4 @@ with tempfile.TemporaryDirectory() as tmp:
     checks=tmp/'SHA256SUMS.txt'
     checks.write_text(''.join(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+name+'\n' for name,p in delivery))
     archive(dest/'HANDARI_Valuation_v031.zip',delivery+[('SHA256SUMS.txt',checks)])
+

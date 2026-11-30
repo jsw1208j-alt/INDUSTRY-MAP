@@ -2,7 +2,7 @@ name: Valuation research replay
 on:
   push:
     branches: [lab/valuation-v031]
-    paths: ['lab/valuation-v031/model.mjs', 'lab/valuation-v031/audit.mjs', 'lab/valuation-v031/tests.mjs', 'lab/valuation-v031/replay.mjs', 'lab/valuation-v031/demo.mjs', 'lab/valuation-v031/inputs.json', 'lab/valuation-v031/DESIGN_AUDIT.html', 'lab/valuation-v031/package_results.py', 'lab/valuation-v031/value.mjs']
+    paths: ['lab/valuation-v031/model.mjs', 'lab/valuation-v031/audit.mjs', 'lab/valuation-v031/tests.mjs', 'lab/valuation-v031/replay.mjs', 'lab/valuation-v031/demo.mjs', 'lab/valuation-v031/inputs.json', 'lab/valuation-v031/DESIGN_AUDIT.html', 'lab/valuation-v031/package_results.py', 'lab/valuation-v031/value.mjs', '.github/workflows/valuation-research-v031.yml']
 permissions:
   contents: read
 jobs:
@@ -21,17 +21,24 @@ jobs:
           python -c 'import json,sys; a,b=(json.load(open(p)) for p in sys.argv[1:]); assert a==b' "$RUNNER_TEMP/single.json" "$RUNNER_TEMP/handari-results/simulation.json"
       - name: Render Korean design and technical audit
         run: |
-          if ! fc-list :lang=ko family | grep -qiE 'Noto|Nanum|UnDotum'; then
-            sudo apt-get update -qq
-            sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+          packages=()
+          if ! command -v pdftotext >/dev/null || ! command -v pdfinfo >/dev/null; then
+            packages+=(poppler-utils)
           fi
-          google-chrome --headless --no-sandbox --disable-gpu --no-pdf-header-footer --print-to-pdf="$RUNNER_TEMP/report.pdf" "file://$GITHUB_WORKSPACE/lab/valuation-v031/DESIGN_AUDIT.html"
-          pdftotext -layout "$RUNNER_TEMP/report.pdf" "$RUNNER_TEMP/report.txt"
+          if [[ -z "$(fc-list :lang=ko family)" ]]; then
+            packages+=(fonts-noto-cjk)
+          fi
+          if (( ${#packages[@]} )); then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends "${packages[@]}"
+          fi
+          google-chrome --headless --no-sandbox --disable-gpu --no-pdf-header-footer --print-to-pdf="$RUNNER_TEMP/HANDARI_Valuation_v031_KO.pdf" "file://$GITHUB_WORKSPACE/lab/valuation-v031/DESIGN_AUDIT.html"
+          pdftotext -layout "$RUNNER_TEMP/HANDARI_Valuation_v031_KO.pdf" "$RUNNER_TEMP/report.txt"
           grep -q '금호건설' "$RUNNER_TEMP/report.txt"
           grep -q '4,031,083,670' "$RUNNER_TEMP/report.txt"
-          pdfinfo "$RUNNER_TEMP/report.pdf" | grep Pages
+          pdfinfo "$RUNNER_TEMP/HANDARI_Valuation_v031_KO.pdf" | grep Pages
       - name: Build stage downloads
-        run: python lab/valuation-v031/package_results.py "$RUNNER_TEMP/handari-results" "$RUNNER_TEMP/handari-delivery" "$RUNNER_TEMP/report.pdf"
+        run: python lab/valuation-v031/package_results.py "$RUNNER_TEMP/handari-results" "$RUNNER_TEMP/handari-delivery" "$RUNNER_TEMP/HANDARI_Valuation_v031_KO.pdf"
       - uses: actions/upload-artifact@v4
         with:
           name: HANDARI-Valuation-v031
@@ -40,9 +47,10 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: HANDARI-Design-Audit-KO
-          path: ${{ runner.temp }}/report.pdf
+          path: ${{ runner.temp }}/HANDARI_Valuation_v031_KO.pdf
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
           name: handari-valuation-v031-verification
           path: ${{ runner.temp }}/handari-results/
+

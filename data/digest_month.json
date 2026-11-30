@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T05:10:44Z",
+ "updated": "2026-11-30T08:46:51Z",
  "keep_days": 120,
  "note": "섹터·기업별 주요 사실. 기사를 Claude 가 읽고 사실만 골라 다시 쓴 요약. 개인판 전용.",
  "chains": {
@@ -3765,6 +3765,48 @@
    }
   ],
   "network": [
+   {
+    "id": "1bc0bd1fcd47",
+    "text": "SK텔레콤은 12월 1일에 5G 단독모드 서비스를 개시하고, 이용 환경에 따라 통신 품질을 조정하는 서비스를 시범 운영할 예정이다.",
+    "companies": [
+     "sktel"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "SK텔레콤",
+      "url": "https://news.sktelecom.com/233390"
+     },
+     {
+      "name": "이데일리",
+      "url": "https://www3.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=01446486645650968"
+     }
+    ],
+    "date": "2026-11-30",
+    "kind": "product",
+    "tier": 3,
+    "state": "reported"
+   },
+   {
+    "id": "9123fe7dd8bb",
+    "text": "LG유플러스는 30일부터 전국망에서 5G 단독모드를 제공한다고 발표했다. 지원 단말과 가입자 식별정보 암호화를 지원하는 유심·이심 이용자부터 적용한다.",
+    "companies": [
+     "lguplus"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "연합뉴스",
+      "url": "https://www.yna.co.kr/view/AKR20261129016300017"
+     }
+    ],
+    "date": "2026-11-29",
+    "kind": "product",
+    "tier": 3,
+    "state": "single"
+   },
    {
     "id": "78037f4c8536",
     "text": "KT에 이어 LG유플러스가 30일, SK텔레콤이 다음 달 1일 5G 단독모드(SA)를 상용화해 통신 3사 전국망으로 넓어진다. 정부가 주파수 재할당 조건으로 올해 말까지 SA 상용화를 내건 데 따른 것이다.",
@@ -8070,6 +8112,25 @@
   ],
   "robot": [
    {
+    "id": "1f31abc49c34",
+    "text": "롯데물산과 롯데이노베이트는 롯데월드타워·몰 지하에서 휴머노이드가 차량에 주차 방향을 안내하는 기능을 시험하고 있다.",
+    "companies": [
+     "lotteinno"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "연합뉴스",
+      "url": "https://www.yna.co.kr/amp/view/AKR20261130018400030"
+     }
+    ],
+    "date": "2026-11-30",
+    "kind": "product",
+    "tier": 3,
+    "state": "single"
+   },
+   {
     "id": "fb033f53d213",
     "text": "샤오펑이 AI 데이 행사에서 휴머노이드 로봇 '아이언(IRON)'의 하드웨어 양산을 2027년 1월 시작한다고 밝혔다.",
     "companies": [
@@ -8327,6 +8388,26 @@
    }
   ],
   "devices": [
+   {
+    "id": "26b37fa9fa75",
+    "text": "LG전자가 멕시코 몬테레이 공대에 가전 체험 공간을 열었다. 국내 대학에서 운영하던 어나더 캠퍼스를 해외에 설치한 첫 사례다.",
+    "companies": [
+     "lge"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "LG전자",
+      "url": "https://lg.co.kr/media/release/30843"
+     }
+    ],
+    "date": "2026-11-29",
+    "kind": "product",
+    "event_date": "2026-11-26",
+    "tier": 3,
+    "state": "single"
+   },
    {
     "id": "6f0dfea21d7d",
     "text": "오픈AI가 미국 캘리포니아 북부 연방지법에 27일(현지시간) 애플 상대 반소를 내고, 애플의 영업비밀 침해와 불공정 경쟁 등에 손해배상을 요구했다. 애플이 먼저 낸 영업비밀 소송에 맞선 것으로, 애플은 '주의를 돌리려는 시도'라고 반박했다.",
@@ -8729,6 +8810,25 @@
    }
   ],
   "internet": [
+   {
+    "id": "2c773ed73a2d",
+    "text": "경기도는 12월부터 네이버부동산에서 전세사기 예방 서비스에 참여하는 공인중개사무소를 식별할 수 있게 할 예정이다.",
+    "companies": [
+     "naver"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "경기도",
+      "url": "https://bucheon.go.kr/site/program/board/basicboard/view?boardtypeid=27218&currentpage=1&encid=YqUqkx+Wsf5IzPp+7R6xUw%3D%3D&menuid=148002001002002&pagesize=10&searchcategory=%EB%B3%B4%EB%8F%84%EC%9E%90%EB%A3%8C"
+     }
+    ],
+    "date": "2026-11-30",
+    "kind": "product",
+    "tier": 1,
+    "state": "official"
+   },
    {
     "id": "cca70f9cab52",
     "text": "네이버클라우드가 24일 경주 한수원 본사에서 한수원·한전KDN과 원전 분야 AI 기술협력 업무협약(MOU)을 맺었다. 세 회사는 업무혁신 전략과 AI 에이전트 기반 AX 과제를 함께 찾고, AI 인프라·서비스 기술도 지원한다.",
@@ -9787,6 +9887,25 @@
   ],
   "finance": [
    {
+    "id": "714ed9a71844",
+    "text": "부산시는 BNK금융그룹과 해양수도 벤처펀드 조성 업무협약을 맺을 예정이라고 밝혔다. 모펀드에 시가 200억원을 내고 금융그룹이 300억원을 출자하는 계획이다.",
+    "companies": [
+     "bnk"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "뉴시스",
+      "url": "https://nwww.newsis.com/view/NISX20261130_0003887923"
+     }
+    ],
+    "date": "2026-11-30",
+    "kind": "fund",
+    "tier": 3,
+    "state": "single"
+   },
+   {
     "id": "4fba43c5cdd2",
     "text": "iM금융지주 회장후보추천위원회가 27일 차기 회장 최종 후보군을 황병우 현 회장과 은행장 출신 외부 후보 2명 등 3명으로 좁혔다. 다음 달 중 최종 후보 1명을 정한다.",
     "companies": [
@@ -10688,6 +10807,46 @@
    }
   ],
   "pharma": [
+   {
+    "id": "2c76415f1117",
+    "text": "셀트리온이 중국 쑤저우에 신약 발굴 거점을 마련했다. 현지 공업원구 관리위원회와 신약 개발 및 상업화에 협력하는 업무협약을 맺었다.",
+    "companies": [
+     "celltrion"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "조선비즈",
+      "url": "https://biz.chosun.com/science-chosun/bio/2026/11/30/WHGEJPX42ZCVFAZMFTQAZVWYXA/"
+     },
+     {
+      "name": "연합뉴스",
+      "url": "https://www.yna.co.kr/view/AKR20261130046100017"
+     }
+    ],
+    "date": "2026-11-30",
+    "kind": "partner",
+    "tier": 3,
+    "state": "reported"
+   },
+   {
+    "id": "3b5bba5a705c",
+    "text": "삼양바이오팜의 낭포성 섬유증 RNA 치료제 연구가 국가신약개발사업 지원 대상으로 뽑혔다. 회사는 치료제 후보물질을 찾는 연구를 진행할 계획이다.",
+    "companies": [],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "한국경제",
+      "url": "https://www.hankyung.com/article/202611307924i"
+     }
+    ],
+    "date": "2026-11-30",
+    "kind": "product",
+    "tier": 3,
+    "state": "single"
+   },
    {
     "id": "a51d80ba6ec1",
     "text": "셀트리온이 27일 일본염증성장질환학회(JSIBD 2026)에서 램시마SC 일본 임상 3상 44주 결과를 공개했다. 정맥주사로 관해에 이른 크론병 환자 60명을 SC로 바꿔 투여했고 중단·증량 환자는 없었다. 2027년 일본 출시를 앞두고 있다.",
@@ -11701,6 +11860,23 @@
   ],
   "renew": [
    {
+    "id": "40f18006b221",
+    "text": "인천시와 한국풍력산업협회는 내년 6월 송도컨벤시아에서 대한민국 해상풍력대전을 공동 개최할 예정이다.",
+    "companies": [],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "연합뉴스",
+      "url": "https://www.yna.co.kr/view/AKR20261130030100065"
+     }
+    ],
+    "date": "2026-11-30",
+    "kind": "market",
+    "tier": 3,
+    "state": "single"
+   },
+   {
     "id": "a66a9dc8c7d3",
     "text": "FETV에 따르면 현대차그룹의 새만금 투자 9조원 가운데 태양광 몫 1조3000억원의 1단계 사업을 현대엔지니어링이 혼자 수행한다. 현대엔지니어링은 3분기에 '알에이치1단계새만금태양광'을 세우고 45억원을 넣어 지분 100%를 가졌다.",
     "companies": [
@@ -12363,6 +12539,30 @@
   ],
   "build": [
    {
+    "id": "a9da8c119cb4",
+    "text": "신세계프라퍼티의 건설솔루션파트가 업무를 시작했다. 포스코와는 건물 기둥 간격을 넓히는 구조를, 삼성전자 등과는 사무실 공조 설비를 공동 개발하고 있다.",
+    "companies": [
+     "posco",
+     "sec"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "신세계그룹",
+      "url": "https://www.shinsegaegroupnewsroom.com/shinsegae-property-develops-next-generation-architectural-solutions/"
+     },
+     {
+      "name": "뉴스1",
+      "url": "https://www.news1.kr/industry/distribution/6369795"
+     }
+    ],
+    "date": "2026-11-30",
+    "kind": "partner",
+    "tier": 3,
+    "state": "reported"
+   },
+   {
     "id": "ae5cc541a204",
     "text": "천안시가 시의회 행정사무감사에 낸 자료에 따르면 9월 말 미분양 공동주택은 4544가구다. 유경상 공동주택과장은 미분양이 감당하기 어려워지면 신규 사업승인 제한도 고려할 수 있다고 했지만, 시점이나 방침은 정해지지 않았다.",
     "companies": [],
@@ -12866,6 +13066,25 @@
    }
   ],
   "display": [
+   {
+    "id": "50b0aab92605",
+    "text": "AP시스템이 베트남 박닌에서 OLED 후공정 장비를 설계·제작하고 설치할 공장을 가동한다고 밝혔다.",
+    "companies": [
+     "apsys"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "뉴스핌",
+      "url": "https://web3.newspim.com/news/view/20261129000152"
+     }
+    ],
+    "date": "2026-11-30",
+    "kind": "invest",
+    "tier": 3,
+    "state": "single"
+   },
    {
     "id": "d4c84e8d8e1a",
     "text": "삼성디스플레이가 2억1000만유로(약 3100억원)로 ams오스람 신주 998만4439주(지분 9.1%)를 받기로 계약했다. 내년 초 오스트리아 당국 등의 승인 뒤 취득을 마치면 최대주주가 되며, 두 회사는 마이크로 LED도 함께 개발한다.",
@@ -13490,6 +13709,27 @@
   ],
   "travel": [
    {
+    "id": "5413266b2d68",
+    "text": "신세계면세점이 외국인 관광객용 티머니 카드를 선보였다. 인천공항 공항철도역의 자판기에서 살 수 있다.",
+    "companies": [
+     "shinsegae"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "신세계면세점",
+      "url": "https://www.shinsegaedf.com/store/kr/mediaDetail?prBoardSeq=701"
+     }
+    ],
+    "date": "2026-11-29",
+    "kind": "product",
+    "event_date": "2026-11-23",
+    "late": true,
+    "tier": 3,
+    "state": "single"
+   },
+   {
     "id": "7d91e0a025e9",
     "text": "제주항공의 올해 1~10월 외국인 탑승객은 276만여명으로 1년 전(217만여명)보다 27.1% 늘었다. 국적별로는 일본인(약 104만명, 37.8%)이 1위였고, 지방발 국제선 외국인은 68만여명으로 34.6% 많아졌다.",
     "companies": [
@@ -13787,6 +14027,46 @@
    }
   ],
   "medtech": [
+   {
+    "id": "f97e9b1184ae",
+    "text": "에이피알은 12월 1일 초음파 리프팅 장비인 메디큐브 맥스트리를 출시할 예정이다. 회사의 첫 미용 의료기기다.",
+    "companies": [
+     "apr"
+    ],
+    "status": "confirmed",
+    "outlets": 2,
+    "sources": [
+     {
+      "name": "전자신문",
+      "url": "https://www.etnews.com/20261130000203"
+     },
+     {
+      "name": "연합인포맥스",
+      "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4447148"
+     }
+    ],
+    "date": "2026-11-30",
+    "kind": "product",
+    "tier": 3,
+    "state": "reported"
+   },
+   {
+    "id": "39171dfc5dac",
+    "text": "라메디텍은 레이저 피부미용 장비 레인젯의 국내 공급을 12월에 본격화할 계획이라고 밝혔다.",
+    "companies": [],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "뉴시스",
+      "url": "https://www.newsis.com/msi/view/?id=NISX20261130_0003888018"
+     }
+    ],
+    "date": "2026-11-30",
+    "kind": "product",
+    "tier": 3,
+    "state": "single"
+   },
    {
     "id": "92c39777d04b",
     "text": "인바디헬스케어의 미국 가정용 체성분분석기 매출이 올해 1~3분기에 1년 전보다 61% 늘었다고 회사가 26일 밝혔다. 10월까지 누적 매출은 103억4000만원이다.",
@@ -14671,6 +14951,25 @@
    }
   ],
   "food": [
+   {
+    "id": "13ad3bee679d",
+    "text": "오뚜기가 땅콩 스프레드 신제품을 내놨다. 초콜릿 맛과 녹차 맛 두 가지다.",
+    "companies": [
+     "ottogi"
+    ],
+    "status": "single",
+    "outlets": 1,
+    "sources": [
+     {
+      "name": "뉴시스",
+      "url": "https://www.newsis.com/view/NISX20261130_0003888200"
+     }
+    ],
+    "date": "2026-11-30",
+    "kind": "product",
+    "tier": 3,
+    "state": "single"
+   },
    {
     "id": "ef211e72d6ab",
     "text": "하이트진로가 4년 만에 희망퇴직을 받는다. 15년 이상 일한 임직원이 대상이다.",

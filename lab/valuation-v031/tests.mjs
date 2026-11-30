@@ -96,5 +96,18 @@ export function auditTests(sample, tables, rows) {
   test("version continuity",()=>catches(()=>ledgerAsOf([root,{...amend,before:99}],asof),"BEFORE_MISMATCH"));
   test("conflicting duplicate",()=>catches(()=>ledgerAsOf([root,{...root,after:110}],asof),"CONFLICTING_RECEIPT"));
   test("future termination cannot alter past",()=>{eq(ledgerAsOf([root,amend,term],"2026-02-28T22:00:00Z")[0].after,115);eq(ledgerAsOf([root,amend,term],asof)[0].after,null);});
+  test("reported delta FCFF and EV reconcile to equity",()=>{
+    for(const s of evaluate(sample).leaves){eq(s.deltaFcff.length,2);near(s.deltaEnterprise/2e7,s.delta);near(s.deltaFcff[0],s.after.annual[0].fcff-s.before.annual[0].fcff);}
+  });
+  test("source trail stays attached to simulation",()=>eq(evaluate(sample).auditTrail.baseline.kind,"simulation"));
+  test("no default public rating",()=>{eq(evaluate(sample).publicRating,null);eq(evaluate(sample).publicWeight,null);});
+  test("valid buyer-item share applied once",()=>{
+    const r=edited(x=>{x.module="buyer_procurement";x.amountBasis="customer_item_spend";x.amount=2*x.amount;x.allocation=.5;});
+    eq(r.status,"SIMULATION");near(r.leaves[2].delta,evaluate(sample).leaves[2].delta);
+  });
+  test("unknown weight is not silently zero",()=>{const r=edited(x=>delete x.allocation);eq(r.status,"HOLD");eq(r.deltaRange,null);});
+  test("price date after valuation rejected",()=>{
+    const r=edited(x=>{x.price=1;x.priceEvidence={...x.assumptions,knownAt:"2027-01-01T00:00:00Z"};});eq(r.reasons[0],"PRICE_EVIDENCE");
+  });
   return {passed:passed.length,failed:failed.length,passedNames:passed,failures:failed};
 }

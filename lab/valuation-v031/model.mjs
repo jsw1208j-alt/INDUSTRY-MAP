@@ -170,11 +170,12 @@ export function evaluate(input) {
         check(rev<=ceiling+0.01,"REVENUE_ABOVE_REMAINING_EXPOSURE");
       }
       const delta=after.value-before.value;
-      return {state,before,after,delta,eventDownside:before.value?Math.min(0,delta/before.value):null,
+      return {state,before,after,delta,deltaEnterprise:after.enterprise-before.enterprise,
+        deltaFcff:after.annual.map((y,i)=>y.fcff-before.annual[i].fcff),eventDownside:before.value?Math.min(0,delta/before.value):null,
         priceDownside:price===null?null:Math.min(0,after.value/price-1),stressAfter:sp.value,stressDelta:sp.value-sb.value,
         stressedPriceDownside:price===null?null:Math.min(0,sp.value/price-1)};
     });
     const d=leaves.map(x=>x.delta);
-    return {...out,status:sim?"SIMULATION":"CONDITIONAL_ESTIMATE",leaves,deltaRange:[Math.min(...d),Math.max(...d)],reasons:[]};
+    return {...out,status:sim?"SIMULATION":"CONDITIONAL_ESTIMATE",leaves,deltaRange:[Math.min(...d),Math.max(...d)],auditTrail:{issuer:e.issuer,asOf:e.asOf,eventAt:e.eventAt,filing:e.filing,baseline:e.baseline,exposure:e.exposureEvidence,assumptions:e.assumptions,price:e.priceEvidence??null},reasons:[]};
   } catch (err) {return {...out,reasons:[err instanceof TypeError?"MISSING_OR_INVALID_STRUCTURE":err.message]};}
 }

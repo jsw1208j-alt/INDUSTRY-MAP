@@ -2,7 +2,7 @@ name: Valuation research replay
 on:
   push:
     branches: [lab/valuation-v031]
-    paths: ['lab/valuation-v031/model.mjs', 'lab/valuation-v031/audit.mjs', 'lab/valuation-v031/tests.mjs', 'lab/valuation-v031/replay.mjs', 'lab/valuation-v031/demo.mjs', 'lab/valuation-v031/inputs.json']
+    paths: ['lab/valuation-v031/model.mjs', 'lab/valuation-v031/audit.mjs', 'lab/valuation-v031/tests.mjs', 'lab/valuation-v031/replay.mjs', 'lab/valuation-v031/demo.mjs', 'lab/valuation-v031/inputs.json', 'lab/valuation-v031/DESIGN_AUDIT.html', 'lab/valuation-v031/package_results.py', 'lab/valuation-v031/value.mjs']
 permissions:
   contents: read
 jobs:
@@ -15,6 +15,33 @@ jobs:
           persist-credentials: false
       - name: Run model, assertions and full snapshot scan
         run: node lab/valuation-v031/replay.mjs . "$RUNNER_TEMP/handari-results"
+      - name: Verify standalone CLI
+        run: |
+          node lab/valuation-v031/value.mjs "$RUNNER_TEMP/handari-results/inputs.json" > "$RUNNER_TEMP/single.json"
+          python -c 'import json,sys; a,b=(json.load(open(p)) for p in sys.argv[1:]); assert a==b' "$RUNNER_TEMP/single.json" "$RUNNER_TEMP/handari-results/simulation.json"
+      - name: Render Korean design and technical audit
+        run: |
+          if ! fc-list :lang=ko family | grep -qiE 'Noto|Nanum|UnDotum'; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+          fi
+          google-chrome --headless --no-sandbox --disable-gpu --no-pdf-header-footer --print-to-pdf="$RUNNER_TEMP/report.pdf" "file://$GITHUB_WORKSPACE/lab/valuation-v031/DESIGN_AUDIT.html"
+          pdftotext -layout "$RUNNER_TEMP/report.pdf" "$RUNNER_TEMP/report.txt"
+          grep -q '금호건설' "$RUNNER_TEMP/report.txt"
+          grep -q '4,031,083,670' "$RUNNER_TEMP/report.txt"
+          pdfinfo "$RUNNER_TEMP/report.pdf" | grep Pages
+      - name: Build stage downloads
+        run: python lab/valuation-v031/package_results.py "$RUNNER_TEMP/handari-results" "$RUNNER_TEMP/handari-delivery" "$RUNNER_TEMP/report.pdf"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HANDARI-Valuation-v031
+          path: ${{ runner.temp }}/handari-delivery/HANDARI_Valuation_v031.zip
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HANDARI-Design-Audit-KO
+          path: ${{ runner.temp }}/report.pdf
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
           name: handari-valuation-v031-verification

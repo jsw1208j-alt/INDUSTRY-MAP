@@ -104,3 +104,11 @@ export function priceDiagnostic(archive,latest,bars,issuers) {
   return {universe:issuers,candidateIssuerDates:groups.size,n,skipped,
     medianExcess:n?(sorted[(n-1)>>1]+sorted[n>>1])/2:null,positive:n?sorted.filter(x=>x>0).length/n:null,rows:results};
 }
+export function diagnosticSummary(rows) {
+ const n=rows.length;
+ const sorted=x=>rows.map(r=>r[x]).sort((a,b)=>a-b);
+ const median=a=>a.length?(a[(a.length-1)>>1]+a[a.length>>1])/2:null;
+ const average=k=>n?rows.reduce((s,x)=>s+x[k],0)/n:null;
+ return {issuers:new Set(rows.map(r=>r.issuer)).size,quarters:n,rollingMAE:average("absoluteErrorPP"),naiveMAE:average("naiveErrorPP"),
+   rollingMedianAbsoluteError:median(sorted("absoluteErrorPP")),naiveMedianAbsoluteError:median(sorted("naiveErrorPP"))};
+}

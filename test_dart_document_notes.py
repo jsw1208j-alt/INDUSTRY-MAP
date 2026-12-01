@@ -1,0 +1,75 @@
+import io
+import unittest
+import zipfile
+from tools.dart_document_notes import extract_document, recover_document, find_anchor
+
+R = "20261116001915"
+A = "20260310003071"
+# Transcribed disclosure values (thousand KRW), NOT a copy of the original XML.
+# https://samara.kr/disclosure/20261116001915
+# https://samara.kr/disclosure/20260310003071
+CUR = (716901987, 23581767, 30356085, 2488690782)
+PRE = (634868694, 20387337, 30984556, 1540000000)
+ANN = (862136548, 21413282, 41129585, 1539062433)
+
+
+def table(period, values, unit="천원"):
+    names = ("감가상각비", "사용권자산감가상각비", "무형자산상각비", "영업활동에서 창출된 현금")
+    rows = "".join(f"<TR><TD>{n}</TD><TD>{v:,}</TD></TR>" for n,v in zip(names,values))
+    return f"<P>{period} (단위 : {unit})</P><TABLE>{rows}</TABLE>"
+
+
+def doc(tables, title="25. 연결현금흐름표 (연결)"):
+    b = io.BytesIO()
+    with zipfile.ZipFile(b,"w") as z:
+        z.writestr("doc.xml", f"<DOCUMENT><BODY><P>{title}</P><P>영업활동현금흐름</P>{tables}</BODY></DOCUMENT>")
+    return b.getvalue()
+
+
+def anchor(c,p=None,receipt=R):
+    return [{"rcept_no":receipt,"sj_div":"CF","account_nm":"영업활동에서 창출된 현금 (주25)",
+             "thstrm_amount":str(c),"frmtrm_amount":str(p) if p is not None else None}]
+
+
+class DocumentNoteTest(unittest.TestCase):
+    def test_real_transcribed_values(self):
+        a = extract_document(doc(table("당분기",CUR)+table("전분기",PRE)), scope="CFS",
+            anchors={"current":CUR[3]*1000,"prior":PRE[3]*1000},receipt=R)
+        self.assertEqual(a["periods"]["current"]["value"],770839839000)
+        self.assertEqual(a["periods"]["prior"]["value"],686240587000)
+
+    def test_ttm_recovery(self):
+        class Dart:
+            def raw(self,endpoint,**kw):
+                self_endpoint=endpoint
+                return doc(table("당기",ANN)) if kw["rcept_no"]==A else doc(table("당분기",CUR)+table("전분기",PRE))
+        r=recover_document(Dart(), current_rows=anchor(CUR[3]*1000,PRE[3]*1000),
+            annual_rows=anchor(ANN[3]*1000-155,receipt=A),current={},annual={},year=2026,report="11014",scope="CFS")
+        self.assertEqual((r["status"],r["ttm"]),("OK",1009278667000))
+
+    def test_scope(self):
+        r=extract_document(doc(table("당분기",CUR),"25. 현금흐름표 (별도)"),scope="CFS",anchors={"current":CUR[3]*1000},receipt=R)
+        self.assertEqual(r["status"],"HOLD")
+
+    def test_wrong_unit(self):
+        r=extract_document(doc(table("당분기",CUR,"백만원")),scope="CFS",anchors={"current":CUR[3]*1000},receipt=R)
+        self.assertEqual(r["status"],"HOLD")
+
+    def test_conflicting_cash(self):
+        r=extract_document(doc(table("당분기",CUR)),scope="CFS",anchors={"current":100},receipt=R)
+        self.assertEqual(r["status"],"HOLD")
+
+    def test_duplicate_table(self):
+        r=extract_document(doc(table("당분기",CUR)*2),scope="CFS",anchors={"current":CUR[3]*1000},receipt=R)
+        self.assertEqual(r["status"],"HOLD")
+
+    def test_missing_rou(self):
+        x=table("당분기",CUR).replace("<TR><TD>사용권자산감가상각비</TD><TD>23,581,767</TD></TR>","")
+        self.assertEqual(extract_document(doc(x),scope="CFS",anchors={"current":CUR[3]*1000},receipt=R)["status"],"HOLD")
+
+    def test_anchor_not_net_cfo(self):
+        self.assertIsNone(find_anchor([{"sj_div":"CF","account_nm":"영업활동현금흐름","thstrm_amount":"1"}],"thstrm_amount"))
+
+    def test_other_note(self):
+        r=extract_document(doc(table("당분기",CUR),"10. 유형자산 (연결)"),scope="CFS",anchors={"current":CUR[3]*1000},receipt=R)
+        self.assertEqual(r["status"],"HOLD")

@@ -1,0 +1,244 @@
+"""DART document.xml cash reconciliation note fallback, deliberately narrow.
+Accept only explicitly scoped numbered cash-flow notes, labeled periods/units,
+complete D&A components and cash-generated-from-operations cross-check.
+"""
+import re
+import unicodedata
+from tools.dart_xbrl_notes import unpack, local, NoteError, receipt_from_rows
+
+NAMES = {
+    "감가상각비": "dep", "유형자산감가상각비": "dep", "유형자산의감가상각비": "dep",
+    "사용권자산감가상각비": "rou", "사용권자산상각비": "rou",
+    "무형자산상각비": "amort", "무형자산의상각비": "amort",
+    "투자부동산감가상각비": "ip",
+    "감가상각비및무형자산상각비": "total", "감가상각비와상각비": "total",
+}
+CASH = {"영업활동에서창출된현금", "영업에서창출된현금", "영업활동으로창출된현금"}
+CURRENT = {"당기", "당분기", "당반기", "당기누적", "당분기누적", "당반기누적"}
+PRIOR = {"전기", "전분기", "전반기", "전기누적", "전분기누적", "전반기누적"}
+UNIT = {"원": 1, "천원": 1000, "백만원": 1000000}
+HEAD = re.compile(r"^\d{1,3}[.．]\s*(?:(연결|별도)\s*)?현금흐름표\s*(?:\((연결|별도)\))?$")
+
+
+def compact(s):
+    return re.sub(r"\s+", "", unicodedata.normalize("NFKC", s or ""))
+
+
+def txt(node):
+    return " ".join("".join(node.itertext()).split())
+
+
+def money(s, scale):
+    s = compact(s)
+    negative = s.startswith("(") and s.endswith(")")
+    if negative:
+        s = s[1:-1]
+    if not re.fullmatch(r"-?(?:\d{1,20}|\d{1,3}(?:,\d{3})+)", s):
+        return None
+    n = int(s.replace(",", ""))
+    return (-n if negative else n) * scale
+
+
+def cells(table):
+    for tr in table.iter():
+        if local(tr.tag).upper() != "TR":
+            continue
+        yield [txt(c) for c in tr if local(c.tag).upper() in {"TD", "TH", "TE", "TU"}]
+
+
+def blocks(root):
+    """Yield text leaves and tables in document order, never double-read a table."""
+    tag = local(root.tag).upper()
+    if tag == "TABLE":
+        yield "table", root
+    elif tag in {"P", "TITLE", "SUBTITLE", "CAPTION", "SPAN"}:
+        yield "text", txt(root)
+    else:
+        if root.text and root.text.strip():
+            yield "text", root.text.strip()
+        for c in root:
+            yield from blocks(c)
+            if c.tail and c.tail.strip():
+                yield "text", c.tail.strip()
+
+
+def row_value(row, scale):
+    vals = [money(x, scale) for x in row if compact(x)]
+    return [v for v in vals if v is not None]
+
+
+def find_anchor(rows, field):
+    """Full-statement API cash generated figure, not net CFO after tax/interest."""
+    values = set()
+    for r in rows:
+        if r.get("sj_div") != "CF":
+            continue
+        name = re.sub(r"\((?:주석?\s*)?\d+(?:,\s*\d+)*\)$", "", compact(r.get("account_nm")))
+        if name not in CASH:
+            continue
+        v = money(r.get(field), 1)
+        if v is not None:
+            values.add(v)
+    return next(iter(values)) if len(values) == 1 else None
+
+
+def inspect_table(table, scale, period):
+    # The first pass supports period-separated two/three-column disclosure tables.
+    # An explicit period marker can be in a cell inside the table.
+    result = {"period": period, "scale": scale, "values": {}, "cash": None, "reason": None}
+    for row in cells(table):
+        for cell in row:
+            p = compact(cell)
+            if p in CURRENT | PRIOR:
+                new = "current" if p in CURRENT else "prior"
+                if result["period"] not in (None, new):
+                    result["reason"] = "MULTIPLE_PERIOD_COLUMNS"
+                    return result
+                result["period"] = new
+            u = re.fullmatch(r"\(?단위[:：](원|천원|백만원)\)?", p)
+            if u:
+                new = UNIT[u[1]]
+                if result["scale"] not in (None, new):
+                    result["reason"] = "UNIT_CONFLICT"
+                    return result
+                result["scale"] = new
+        if result["scale"] is None:
+            continue
+        labels = [(i, NAMES.get(compact(c))) for i, c in enumerate(row) if compact(c) in NAMES]
+        cash = [i for i, c in enumerate(row) if compact(c) in CASH]
+        if not labels and not cash:
+            continue
+        if len(labels) + len(cash) != 1:
+            result["reason"] = "AMBIGUOUS_ROW"
+            return result
+        i = labels[0][0] if labels else cash[0]
+        vals = row_value(row[i+1:], result["scale"])
+        if len(vals) != 1:
+            result["reason"] = "AMBIGUOUS_VALUE"
+            return result
+        if labels:
+            result["values"].setdefault(labels[0][1], []).append(vals[0])
+        else:
+            if result["cash"] is not None and result["cash"] != vals[0]:
+                result["reason"] = "CASH_CONFLICT"
+                return result
+            result["cash"] = vals[0]
+    return result
+
+
+def extract_document(blob, *, scope, anchors, receipt):
+    out = {"status": "HOLD", "receipt": receipt, "scope": scope, "periods": {}, "diagnostics": []}
+    try:
+        if scope not in ("CFS", "OFS") or not re.fullmatch(r"\d{14}", receipt or ""):
+            raise NoteError("BAD_SCOPE_OR_RECEIPT")
+        if not anchors or any(type(v) is not int for v in anchors.values()):
+            raise NoteError("MISSING_CASH_GENERATED_ANCHOR")
+        docs = unpack(blob)
+        expected = "연결" if scope == "CFS" else "별도"
+        found = {}
+        for fname, root, _ in docs:
+            active, period, scale, title = False, None, None, ""
+            for kind, data in blocks(root):
+                if kind == "text":
+                    t = data.strip()
+                    head = HEAD.fullmatch(t)
+                    if head:
+                        tags = {x for x in head.groups() if x}
+                        active = tags == {expected}
+                        title, period, scale = t, None, None
+                        continue
+                    if re.match(r"^\d{1,3}[.．]\s*\S", t):
+                        active, period, scale = False, None, None
+                    if not active:
+                        continue
+                    p = compact(t)
+                    # Separate period/unit on one line is common.
+                    u = re.search(r"\(?단위[:：](원|천원|백만원)\)?", p)
+                    if u:
+                        scale = UNIT[u[1]]
+                        p = p[:u.start()] + p[u.end():]
+                    if p in CURRENT | PRIOR:
+                        period = "current" if p in CURRENT else "prior"
+                    continue
+                if not active:
+                    continue
+                v = inspect_table(data, scale, period)
+                if not v["values"]:
+                    continue
+                key = v["period"]
+                diag = {"file": fname, "title": title, "period": key, "reason": v["reason"],
+                        "scale": v["scale"], "groups": sorted(v["values"]), "cash": v["cash"]}
+                out["diagnostics"].append(diag)
+                if v["reason"] or key not in anchors or v["scale"] is None or v["cash"] is None:
+                    continue
+                # Displayed units may round the exact API value by half a unit.
+                if abs(v["cash"] - anchors[key]) * 2 > v["scale"]:
+                    diag["reason"] = "CASH_GENERATED_ANCHOR_MISMATCH"
+                    continue
+                g = v["values"]
+                if any(len(a) != 1 or a[0] < 0 for a in g.values()):
+                    diag["reason"] = "DUPLICATE_OR_NEGATIVE_COMPONENT"
+                    continue
+                # For v1 require explicit PPE, ROU, intangible. Never infer a missing zero.
+                if set(g) not in ({"dep", "rou", "amort"}, {"dep", "rou", "amort", "ip"}):
+                    diag["reason"] = "INCOMPLETE_OR_OVERLAPPING_COMPONENTS"
+                    continue
+                values = {k: a[0] for k, a in g.items()}
+                found.setdefault(key, []).append({"value": sum(values.values()), "components": values,
+                    "file": fname, "title": title, "scale": v["scale"], "cash": v["cash"]})
+        for key in anchors:
+            choices = found.get(key, [])
+            if len(choices) == 1:
+                out["periods"][key] = choices[0]
+        if set(out["periods"]) == set(anchors):
+            out["status"], out["reason"] = "OK", "CASH_NOTE_VERIFIED"
+        else:
+            out["reason"] = "NOTE_PERIODS_UNVERIFIED"
+    except (NoteError, ValueError, TypeError, KeyError) as e:
+        out["reason"] = str(e) if isinstance(e, NoteError) else "INVALID_DOCUMENT"
+    return out
+
+
+def recover_document(dart, *, current_rows, annual_rows, current, annual, year, report, scope):
+    out = {"status": "HOLD", "reason": "UNVERIFIED", "current": None, "annual": None}
+    receipt = receipt_from_rows(current_rows)
+    ar = receipt_from_rows(annual_rows) if report != "11011" else None
+    if not receipt or (report != "11011" and not ar):
+        out["reason"] = "RECEIPT_UNVERIFIED"
+        return out
+    # Exact report dates and legal entity bound by same full-statement API receipt.
+    anchors = {"current": find_anchor(current_rows, "thstrm_amount")}
+    if report != "11011":
+        anchors["prior"] = find_anchor(current_rows, "frmtrm_amount")
+        aa = {"current": find_anchor(annual_rows, "thstrm_amount")}
+    else:
+        aa = {}
+    if any(v is None for v in list(anchors.values()) + list(aa.values())):
+        out["reason"] = "MISSING_CASH_GENERATED_ANCHOR"
+        return out
+    try:
+        a = extract_document(dart.raw("document.xml", rcept_no=receipt), scope=scope, anchors=anchors, receipt=receipt)
+        out["current"] = a
+        if a["status"] != "OK":
+            out["reason"] = "CURRENT_DOCUMENT_HOLD"
+            return out
+        b = extract_document(dart.raw("document.xml", rcept_no=ar), scope=scope, anchors=aa, receipt=ar) if aa else None
+        out["annual"] = b
+        if b is not None and b["status"] != "OK":
+            out["reason"] = "ANNUAL_DOCUMENT_HOLD"
+            return out
+        c = a["periods"]["current"]["value"]
+        p = a["periods"].get("prior", {}).get("value")
+        n = b["periods"]["current"]["value"] if b else None
+        for old, new in ((current.get("dna"), c), (current.get("_prev", {}).get("dna"), p), (annual.get("dna"), n)):
+            if old is not None and new is not None and old != new:
+                out["reason"] = "API_DOCUMENT_CONFLICT"
+                return out
+        ttm = c if b is None else c + n - p
+        if ttm < 0:
+            out["reason"] = "NEGATIVE_TTM"
+            return out
+        out.update(status="OK", reason="VERIFIED_DOCUMENT", dna=c, prior_ytd=p, prior_annual=n, ttm=ttm)
+    except Exception as e:
+        out["reason"], out["error_type"] = "DOCUMENT_FETCH_OR_PARSE_FAILED", type(e).__name__
+    return out

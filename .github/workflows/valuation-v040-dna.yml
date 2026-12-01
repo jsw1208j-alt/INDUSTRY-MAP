@@ -6,6 +6,8 @@ on:
       - 'build_cards.py'
       - 'tools/dart_xbrl_notes.py'
       - 'tools/xbrl_dna_probe.py'
+      - 'tools/dart_document_notes.py'
+      - 'test_dart_document_notes.py'
       - 'test_dart*.py'
       - '.github/workflows/valuation-v040-dna.yml'
   workflow_dispatch:
@@ -23,7 +25,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: XBRL, D&A and existing finance regression tests
-        run: python -m unittest -v test_dart_xbrl_notes.py test_dart_dna_v040.py test_build_cards.py test_fin_v2.py test_changed_cards.py
+        run: python -m unittest -v test_dart_document_notes.py test_dart_xbrl_notes.py test_dart_dna_v040.py test_build_cards.py test_fin_v2.py test_changed_cards.py
   xbrl-probe:
     needs: verify
     runs-on: ubuntu-latest

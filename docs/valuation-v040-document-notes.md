@@ -1,0 +1,3 @@
+ # Document note fallback v1
+
+Research only. Requires CARDS_XBRL_DNA=1 and CARDS_DOCUMENT_DNA=1. Exact report receipts, explicit scope, separately labeled periods, explicit units, three distinct depreciation components and matching cash generated from operations. No HTML guessing, no assumed zero. Real disclosure benchmark Samsung Electro-Mechanics 2026 Q3 current 770839839000 KRW, prior 686240587000 KRW, FY2025 924679415000 KRW; TTM 1009278667000 KRW. The fixtures are transcriptions, not actual archive XML; prior cash anchor in fixture is synthetic. Sources: https://samara.kr/disclosure/20261116001915 and https://samara.kr/disclosure/20260310003071 . Live document archive structure and coverage still require verification. No main/data modifications.

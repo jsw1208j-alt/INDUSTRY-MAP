@@ -1148,10 +1148,18 @@ def collect_dart(d, m, ids, today, log=print, deadline=None, hist_years=None, ha
                     recovery = recover_ttm(d, current_rows=fs.get("list", []), annual_rows=annual_rows,
                         current=rec["all"], annual=rec.get("all_annual") or {},
                         year=latest[0], report=latest[1], scope=fs_div)
+                    if recovery["status"] != "OK" and os.environ.get("CARDS_DOCUMENT_DNA") == "1":
+                        from tools.dart_document_notes import recover_document
+                        fallback = recover_document(d, current_rows=fs.get("list", []), annual_rows=annual_rows,
+                            current=rec["all"], annual=rec.get("all_annual") or {},
+                            year=latest[0], report=latest[1], scope=fs_div)
+                        rec["document_dna"] = fallback
+                        if fallback["status"] == "OK":
+                            recovery = fallback
                     rec["xbrl_dna"] = recovery
                     if recovery["status"] == "OK":
                         rec["all"]["dna"] = recovery["dna"]
-                        rec["all"].setdefault("_how", {})["dna"] = "xbrl"
+                        rec["all"].setdefault("_how", {})["dna"] = ("document" if recovery.get("reason") == "VERIFIED_DOCUMENT" else "xbrl")
                         if latest[1] != "11011":
                             rec["all"].setdefault("_prev", {})["dna"] = recovery["prior_ytd"]
                             rec.setdefault("all_annual", {})["dna"] = recovery["prior_annual"]

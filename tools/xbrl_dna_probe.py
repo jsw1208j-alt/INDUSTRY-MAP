@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 import build_cards as bc
 from tools.dart_xbrl_notes import recover_ttm
+from tools.dart_document_notes import recover_document
 
 IDS = ("semco", "glovis", "lxsemi", "himart", "kcc")
 
@@ -22,7 +23,7 @@ def load(path):
 def main():
     key = os.environ.get("DART_API_KEY", "").strip()
     if not key:
-        print("XBRL_PROBE_SUMMARY " + json.dumps({"status": "NO_DART_KEY"}))
+        print("DOCUMENT_PROBE_SUMMARY " + json.dumps({"status": "NO_DART_KEY"}))
         return
     d = bc.Dart(key, pause=0.3)
     try:
@@ -51,7 +52,11 @@ def main():
                         body_ttm_won=bc.ttm_from(cur, annual, False).get("dna"))
             item["recovery"] = recover_ttm(d, current_rows=cr, annual_rows=ar, current=cur,
                                            annual=annual, year="2026", report="11014", scope=scope)
-            item["status"] = item["recovery"]["status"]
+            item["document_recovery"] = recover_document(d, current_rows=cr, annual_rows=ar,
+                current=cur, annual=annual, year="2026", report="11014", scope=scope)
+            item["status"] = item["document_recovery"]["status"]
+            print("DOCUMENT_PROBE_ROW " + json.dumps({"id":cid, "document":item["document_recovery"]},
+                   ensure_ascii=False), flush=True)
             # Compact operational log; full non-secret evidence in artifact.
             diagnostic = item["recovery"]
             def summary(report):

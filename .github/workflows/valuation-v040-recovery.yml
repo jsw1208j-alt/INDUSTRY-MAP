@@ -1,0 +1,46 @@
+name: V040 DART recovery pilot
+on:
+  push:
+    branches: [lab/valuation-v040-data]
+    paths:
+      - 'tools/dna_recovery_ledger.py'
+      - 'tools/dna_recovery_batch.py'
+      - 'test_dna_recovery_ledger.py'
+      - '.github/workflows/valuation-v040-recovery.yml'
+  workflow_dispatch:
+    inputs:
+      shard:
+        description: 'Optional calendar-Q3 shard (0 to 21); empty = pilot'
+        required: false
+        default: ''
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify research recovery ledger and regressions
+        run: python -m unittest -q test_dna_recovery_ledger.py test_dart_document_notes.py test_dart_xbrl_notes.py test_dart_dna_v040.py test_build_cards.py test_fin_v2.py test_changed_cards.py
+      - name: Read-only DART recovery batch
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          SHARD: ${{ inputs.shard }}
+        run: |
+          if [ -z "$SHARD" ]; then
+            python -u tools/dna_recovery_batch.py
+          else
+            python -u tools/dna_recovery_batch.py --shard "$SHARD" --size 20
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dna-batch
+          path: dna-batch.json
+          if-no-files-found: warn

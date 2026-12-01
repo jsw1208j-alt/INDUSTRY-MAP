@@ -1,0 +1,111 @@
+"""Append-only research overlay for recovered DART D&A. Never edits fin_snap.json.
+
+A recovery is not known to the model before observed_at, even if the underlying
+filing was public earlier. Explicit approval is required for an as-of overlay.
+"""
+import copy
+import hashlib
+import json
+import re
+from datetime import datetime
+from decimal import Decimal, ROUND_HALF_EVEN
+
+
+def stamp(s):
+    d = datetime.fromisoformat(s.replace("Z", "+00:00"))
+    if d.tzinfo is None:
+        raise ValueError("timezone required")
+    return d
+
+
+def digest(x):
+    return hashlib.sha256(json.dumps(x, ensure_ascii=False, sort_keys=True,
+                                     separators=(",", ":")).encode()).hexdigest()
+
+
+def candidate(cid, snap, scope, result, observed_at, source, anchors):
+    if not isinstance(cid, str) or not re.fullmatch(r"[a-zA-Z0-9_-]+", cid):
+        raise ValueError("bad company")
+    if snap.get("src") != "dart" or snap.get("cur") != "KRW" or scope not in {"CFS", "OFS"}:
+        raise ValueError("unsupported source")
+    if snap.get("ttm", {}).get("dna") is not None:
+        raise ValueError("existing data must not be overwritten")
+    if snap.get("end") != "3Q26":
+        raise ValueError("only calendar 3Q26 in this batch")
+    if result.get("status") != "OK" or result.get("reason") != "VERIFIED_DOCUMENT":
+        raise ValueError("unverified recovery")
+    observed = stamp(observed_at)
+    groups = {}
+    for key, report, period in (("current", result["current"], "current"),
+                                ("prior_ytd", result["current"], "prior"),
+                                ("prior_annual", result["annual"], "current")):
+        receipt = report.get("receipt", "")
+        if report.get("status") != "OK" or report.get("scope") != scope or not re.fullmatch(r"\d{14}", receipt):
+            raise ValueError("receipt or scope")
+        date = f"{receipt[:4]}-{receipt[4:6]}-{receipt[6:8]}"
+        if observed.date().isoformat() < date:
+            raise ValueError("future filing")
+        if key != "prior_annual" and date != snap["t"]:
+            raise ValueError("different filing vintage")
+        if key == "prior_annual" and date[:4] != "2026":
+            raise ValueError("unexpected annual filing vintage")
+        p = report["periods"][period]
+        comp = p["components"]
+        if set(comp) not in ({"dep","rou","amort"},{"dep","rou","amort","ip"}):
+            raise ValueError("incomplete components")
+        if any(type(v) is not int or v < 0 for v in comp.values()):
+            raise ValueError("invalid amount")
+        scale, cash, anchor = p["scale"], p["cash"], anchors[key]
+        if type(scale) is not int or scale not in {1,1000,1000000} or type(cash) is not int or type(anchor) is not int:
+            raise ValueError("invalid unit or anchor")
+        if abs(cash-anchor)*2 > scale or sum(comp.values()) != p["value"]:
+            raise ValueError("crosscheck")
+        groups[key] = {"receipt":receipt, "filing_date":date, "value":p["value"],
+                       "components":comp, "scale":scale, "cash":cash, "anchor":anchor,
+                       "file":p["file"], "title":p["title"]}
+    ttm = groups["current"]["value"] + groups["prior_annual"]["value"] - groups["prior_ytd"]["value"]
+    if ttm < 0 or type(result.get("ttm")) is not int or ttm != result["ttm"]:
+        raise ValueError("TTM mismatch")
+    record = {"id":cid,"end":snap["end"],"snapshot_sha256":digest(snap),"scope":scope,
+              "observed_at":observed_at,"source":source,"ttm_won":ttm,"periods":groups}
+    return {"record_id":digest(record),**record}
+
+
+def approve(book, record, approved_at, evidence):
+    if digest({k:v for k,v in record.items() if k!="record_id"}) != record["record_id"]:
+        raise ValueError("record hash")
+    if stamp(approved_at) < stamp(record["observed_at"]) or not evidence:
+        raise ValueError("approval time or evidence")
+    entry = {"record":copy.deepcopy(record),"approved_at":approved_at,"evidence":evidence}
+    if any(x["record"]["record_id"]==record["record_id"] for x in book):
+        return False
+    book.append(entry)
+    return True
+
+
+def overlay(cid, snap, book, as_of):
+    """Research only; preserve original row and refuse conflicting versions."""
+    cutoff = stamp(as_of)
+    if snap.get("ttm", {}).get("dna") is not None:
+        return copy.deepcopy(snap)
+    matches = [x for x in book if x["record"]["id"]==cid
+               and x["record"]["snapshot_sha256"]==digest(snap)
+               and stamp(x["record"]["observed_at"])<=cutoff
+               and stamp(x["approved_at"])<=cutoff]
+    if not matches or len({x["record"]["ttm_won"] for x in matches})!=1:
+        return copy.deepcopy(snap)
+    rec = max(matches, key=lambda x:stamp(x["approved_at"]))["record"]
+    out = copy.deepcopy(snap)
+    out["ttm"]["dna"] = float((Decimal(rec["ttm_won"])/Decimal(100000000)).quantize(Decimal(".1"),rounding=ROUND_HALF_EVEN))
+    out["_dna_recovery"] = {"record_id":rec["record_id"],"observed_at":rec["observed_at"],
+                             "approved_at":max(matches,key=lambda x:stamp(x["approved_at"]))["approved_at"],
+                             "ttm_won":rec["ttm_won"]}
+    return out
+
+
+def coverage(book, ledger, as_of):
+    rows = [(cid, rr[-1]) for cid,rr in book.items() if rr and rr[-1].get("src")=="dart"]
+    before = sum(type(s.get("ttm",{}).get("dna")) in (int,float) for _,s in rows)
+    after = sum(type(overlay(cid,s,ledger,as_of).get("ttm",{}).get("dna")) in (int,float) for cid,s in rows)
+    return {"total":len(rows),"before":before,"after":after,"added":after-before,
+            "remaining":len(rows)-after}

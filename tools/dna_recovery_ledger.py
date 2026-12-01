@@ -55,13 +55,23 @@ def candidate(cid, snap, scope, result, observed_at, source, anchors):
             raise ValueError("incomplete components")
         if any(type(v) is not int or v < 0 for v in comp.values()):
             raise ValueError("invalid amount")
-        scale, cash, anchor = p["scale"], p["cash"], anchors[key]
+        kind = p.get("anchor_kind","cash")
+        if kind not in {"cash","adjustments"}:
+            raise ValueError("unsupported anchor kind")
+        scale = p["scale"]
+        cash = p.get("anchor_value",p.get("cash"))
+        anchor = anchors[key] if type(anchors[key]) is int and kind=="cash" else anchors[key][kind]
+        for k, pair in p.get("anchor_checks",{}).items():
+            expected = anchors[key] if type(anchors[key]) is int and k=="cash" else anchors[key][k]
+            if pair["api"] != expected or abs(pair["note"]-expected)*2>scale:
+                raise ValueError("additional anchor mismatch")
         if type(scale) is not int or scale not in {1,1000,1000000} or type(cash) is not int or type(anchor) is not int:
             raise ValueError("invalid unit or anchor")
         if abs(cash-anchor)*2 > scale or sum(comp.values()) != p["value"]:
             raise ValueError("crosscheck")
         groups[key] = {"receipt":receipt, "filing_date":date, "value":p["value"],
-                       "components":copy.deepcopy(comp), "scale":scale, "cash":cash, "anchor":anchor,
+                       "components":copy.deepcopy(comp), "scale":scale, "cash":p.get("cash"), "anchor":anchor,
+                       "anchor_kind":kind,"anchor_value":cash,"anchor_checks":copy.deepcopy(p.get("anchor_checks",{})),
                        "file":p["file"], "title":p["title"]}
     ttm = groups["current"]["value"] + groups["prior_annual"]["value"] - groups["prior_ytd"]["value"]
     if ttm < 0 or type(result.get("ttm")) is not int or ttm != result["ttm"]:

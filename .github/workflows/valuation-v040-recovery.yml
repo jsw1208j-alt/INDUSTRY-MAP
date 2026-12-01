@@ -4,6 +4,8 @@ on:
     branches: [lab/valuation-v040-data]
     paths:
       - 'tools/dna_recovery_ledger.py'
+      - 'tools/dart_document_notes.py'
+      - 'test_dart_document_notes.py'
       - 'tools/dna_recovery_batch.py'
       - 'test_dna_recovery_ledger.py'
       - '.github/workflows/valuation-v040-recovery.yml'

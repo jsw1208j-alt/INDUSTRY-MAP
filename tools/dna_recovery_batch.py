@@ -12,7 +12,7 @@ import sys
 ROOT=Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(ROOT))
 import build_cards as bc
-from tools.dart_document_notes import recover_document, find_anchor
+from tools.dart_document_notes import recover_document, all_anchors, anchor_details
 from tools.dna_recovery_ledger import candidate
 
 PILOT=("semco","abl","contec","dongbu","glovis","himart","interflex","kohyoung","lxsemi","pumtech","shinheung","taihan")
@@ -53,15 +53,18 @@ def run_one(cid, book, index, corp, dart, source):
             return rows
         cr,ar=full("2026","11014"),full("2025","11011")
         cur,annual=bc.extract_all(cr),bc.extract_all(ar)
-        a={"current":find_anchor(cr,"thstrm_amount"),"prior_ytd":find_anchor(cr,"frmtrm_amount"),
-           "prior_annual":find_anchor(ar,"thstrm_amount")}
+        a={"current":all_anchors(cr,"thstrm_amount"),"prior_ytd":all_anchors(cr,"frmtrm_amount"),
+           "prior_annual":all_anchors(ar,"thstrm_amount")}
+        item["anchor_sources"]={"current":anchor_details(cr,"thstrm_amount"),
+                                "prior_ytd":anchor_details(cr,"frmtrm_amount"),
+                                "prior_annual":anchor_details(ar,"thstrm_amount")}
         result=recover_document(dart,current_rows=cr,annual_rows=ar,current=cur,annual=annual,
                                 year=2026,report="11014",scope=scope)
         item.update(scope=scope,reason=result.get("reason"),recovery=result,anchors=a)
         if result["status"]=="OK":
             item["candidate"]=candidate(cid,snap,scope,result,datetime.now(timezone.utc).isoformat(),source,a)
             item["status"]="CANDIDATE"
-        if result.get("reason")=="MISSING_CASH_GENERATED_ANCHOR":
+        if result.get("reason") in {"MISSING_CASH_GENERATED_ANCHOR","MISSING_RECONCILIATION_ANCHOR"}:
             item["cf_names"]=[{"name":x.get("account_nm"),"account_id":x.get("account_id"),
                                "cur":x.get("thstrm_amount"),"prior":x.get("frmtrm_amount")}
                               for x in cr if x.get("sj_div")=="CF" and
@@ -71,7 +74,10 @@ def run_one(cid, book, index, corp, dart, source):
     print("DNA_BATCH_ROW "+json.dumps({"id":cid,"status":item["status"],"reason":item.get("reason"),
           "ttm_won":item.get("candidate",{}).get("ttm_won"),
           "cf_names":item.get("cf_names",[]),
-          "document_reason":(item.get("recovery",{}).get("current") or {}).get("reason")},ensure_ascii=False),flush=True)
+          "document_reason":(item.get("recovery",{}).get("current") or {}).get("reason"),
+          "diagnostics":(item.get("recovery",{}).get("current") or {}).get("diagnostics",[])[:12],
+          "annual_reason":(item.get("recovery",{}).get("annual") or {}).get("reason"),
+          "anchors":item.get("anchors")},ensure_ascii=False),flush=True)
     return item
 
 

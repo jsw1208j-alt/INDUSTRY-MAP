@@ -1,7 +1,7 @@
 import io
 import unittest
 import zipfile
-from tools.dart_document_notes import extract_document, recover_document, find_anchor
+from tools.dart_document_notes import extract_document, recover_document, find_anchor, all_anchors
 
 R = "20261116001915"
 A = "20260310003071"
@@ -140,3 +140,30 @@ class DocumentNoteTest(unittest.TestCase):
             z.writestr(R+".xml",xml)
         a=extract_document(b.getvalue(),scope="CFS",anchors={"current":CUR[3]*1000},receipt=R)
         self.assertEqual(a["status"],"HOLD")
+
+    def test_real_anchor_ids_and_label_variants(self):
+        rows=[{"sj_div":"CF","account_id":"ifrs-full_CashFlowsFromUsedInOperations","account_nm":"영업활동으로 인한 현금흐름","thstrm_amount":"-19554687798"}]
+        self.assertEqual(find_anchor(rows,"thstrm_amount"),-19554687798)
+        rows=[{"sj_div":"CF","account_id":"dart_NetCashflowsFromUsedInOperations","account_nm":"1. 영업활동에서 창출된 현금","thstrm_amount":"-23946895756"}]
+        self.assertEqual(find_anchor(rows,"thstrm_amount"),-23946895756)
+        rows=[{"sj_div":"CF","account_nm":"영업으로부터 창출된 현금흐름","thstrm_amount":"123"}]
+        self.assertEqual(find_anchor(rows,"thstrm_amount"),123)
+
+    def test_adjustment_anchor_not_cash(self):
+        rows=[{"sj_div":"CF","account_id":"ifrs-full_AdjustmentsForReconcileProfitLoss","account_nm":"비현금항목의 조정","thstrm_amount":"31008672226"}]
+        self.assertIsNone(find_anchor(rows,"thstrm_amount"))
+        self.assertEqual(all_anchors(rows,"thstrm_amount"),{"adjustments":31008672226})
+        x=table("당분기",CUR).replace("영업활동에서 창출된 현금","비현금항목의 조정 합계")
+        a=extract_document(doc(x),scope="CFS",anchors={"current":{"adjustments":CUR[3]*1000}},receipt=R)
+        self.assertEqual(a["status"],"OK")
+        self.assertEqual(a["periods"]["current"]["anchor_kind"],"adjustments")
+        self.assertEqual(extract_document(doc(x),scope="CFS",anchors={"current":{"cash":CUR[3]*1000}},receipt=R)["status"],"HOLD")
+
+    def test_conflicting_two_anchors_held(self):
+        x=table("당분기",CUR).replace("</TABLE>","<TR><TD>비현금항목의 조정</TD><TD>50</TD></TR></TABLE>")
+        a=extract_document(doc(x),scope="CFS",anchors={"current":{"cash":CUR[3]*1000,"adjustments":60000}},receipt=R)
+        self.assertEqual(a["status"],"HOLD")
+
+    def test_conflicting_api_cash_held(self):
+        rows=[{"sj_div":"CF","account_id":"ifrs-full_CashFlowsFromUsedInOperations","thstrm_amount":str(x)} for x in (1,2)]
+        self.assertIsNone(find_anchor(rows,"thstrm_amount"))

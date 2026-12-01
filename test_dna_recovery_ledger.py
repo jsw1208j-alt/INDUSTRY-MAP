@@ -59,3 +59,10 @@ class RecoveryLedgerTest(unittest.TestCase):
         self.assertEqual(targets(book),["semco"])
         self.assertEqual(targets(book,0,24),["semco"])
         with self.assertRaises(ValueError):targets(book,0,25)
+
+    def test_typed_adjustment_anchor(self):
+        for rep in (self.result["current"],self.result["annual"]):
+            for p in rep["periods"].values():
+                p.update(cash=None,anchor_kind="adjustments",anchor_value=1000)
+        self.anchors={k:{"adjustments":1000} for k in self.anchors}
+        self.assertEqual(self.record()["periods"]["current"]["anchor_kind"],"adjustments")

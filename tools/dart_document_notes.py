@@ -17,7 +17,27 @@ NAMES = {
     "투자부동산감가상각비": "ip",
     "감가상각비및무형자산상각비": "total", "감가상각비와상각비": "total",
 }
-CASH = {"영업활동에서창출된현금", "영업에서창출된현금", "영업활동으로창출된현금"}
+CASH = {"영업활동에서창출된현금", "영업에서창출된현금", "영업활동으로창출된현금",
+        "영업활동에서창출된현금흐름", "영업에서창출된현금흐름",
+        "영업으로부터창출된현금", "영업으로부터창출된현금흐름",
+        "영업활동으로인한현금흐름창출액"}
+CASH_IDS = {"ifrs-full_CashFlowsFromUsedInOperations", "dart_NetCashflowsFromUsedInOperations"}
+ADJ_IDS = {"ifrs-full_AdjustmentsForReconcileProfitLoss", "dart_AdjustmentsForReconcileProfitLoss"}
+ADJ = {"비현금항목의조정", "비현금항목의조정소계", "비현금항목의조정합계",
+       "손익조정사항", "손익조정사항합계", "조정사항", "조정사항합계",
+       "수익비용의조정", "수익비용의조정합계",
+       "당기순이익조정을위한가감", "당기순이익조정을위한가감합계",
+       "당기순손익조정을위한가감", "당기순손익조정을위한가감합계",
+       "분기순손익조정을위한가감", "분기순손익조정을위한가감합계",
+       "반기순손익조정을위한가감", "반기순손익조정을위한가감합계",
+       "당기순이익조정을위한가감", "당기순이익조정을위한가감합계"}
+for _name, _kind in tuple(NAMES.items()):
+    if _kind != "total":
+        NAMES[_name+"에대한조정"] = _kind
+        NAMES[_name+"조정"] = _kind
+NAMES["감가상각비및상각비"] = "total"
+NAMES["감가상각비와무형자산상각비"] = "total"
+NAMES["감가상각비및무형자산상각비에대한조정"] = "total"
 CURRENT = {"당기", "당분기", "당반기", "당기누적", "당분기누적", "당반기누적"}
 PRIOR = {"전기", "전분기", "전반기", "전기누적", "전분기누적", "전반기누적"}
 UNIT = {"원": 1, "천원": 1000, "백만원": 1000000}
@@ -225,25 +245,52 @@ def row_value(row, scale):
     return [v for v in vals if v is not None]
 
 
-def find_anchor(rows, field):
-    """Full-statement API cash generated figure, not net CFO after tax/interest."""
-    values = set()
+def normalized_label(name):
+    s = compact(name)
+    s = re.sub(r"^(?:[ⅠⅡⅢⅣⅤⅥIVX]+[.]|\d+[.]|\(\d+\))", "", s)
+    s = re.sub(r"\((?:주석?)?\d+(?:,\d+)*\)$", "", s)
+    return s.replace("ㆍ","").replace("·","")
+
+
+def anchor_details(rows, field):
+    """Typed source anchors; cash-generated is NOT net operating cash flow.
+    Noncash adjustments are a separate subtotal, never a cash substitute.
+    """
+    groups = {"cash":[], "adjustments":[]}
     for r in rows:
         if r.get("sj_div") != "CF":
             continue
-        name = re.sub(r"\((?:주석?\s*)?\d+(?:,\s*\d+)*\)$", "", compact(r.get("account_nm")))
-        if name not in CASH:
+        name, aid = normalized_label(r.get("account_nm")), r.get("account_id")
+        kind = ("cash" if aid in CASH_IDS or name in CASH else
+                "adjustments" if aid in ADJ_IDS else None)
+        if kind is None:
+            continue
+        # An explicit conflicting standard ID must not be overridden by a label.
+        if aid == "ifrs-full_CashFlowsFromUsedInOperatingActivities":
             continue
         v = money(r.get(field), 1)
         if v is not None:
-            values.add(v)
-    return next(iter(values)) if len(values) == 1 else None
+            groups[kind].append({"value":v,"account_id":aid,"name":r.get("account_nm")})
+    out = {}
+    for k, rs in groups.items():
+        vals = {r["value"] for r in rs}
+        if len(vals)==1:
+            out[k] = {"value":next(iter(vals)), "rows":rs}
+    return out
+
+
+def find_anchor(rows, field):
+    return anchor_details(rows,field).get("cash",{}).get("value")
+
+
+def all_anchors(rows, field):
+    return {k:v["value"] for k,v in anchor_details(rows,field).items()}
 
 
 def inspect_table(table, scale, period):
     # The first pass supports period-separated two/three-column disclosure tables.
     # An explicit period marker can be in a cell inside the table.
-    result = {"period": period, "scale": scale, "values": {}, "cash": None, "reason": None}
+    result = {"period": period, "scale": scale, "values": {}, "cash": None, "adjustments": None, "reason": None}
     explicit_period, explicit_scale = None, None
     seen_data = False
     for row in cells(table):
@@ -264,15 +311,21 @@ def inspect_table(table, scale, period):
                 explicit_scale = result["scale"] = new
         if result["scale"] is None:
             continue
-        labels = [(i, NAMES.get(compact(c))) for i, c in enumerate(row) if compact(c) in NAMES]
-        cash = [i for i, c in enumerate(row) if compact(c) in CASH]
-        if not labels and not cash:
+        labels = [(i, NAMES.get(normalized_label(c))) for i, c in enumerate(row) if normalized_label(c) in NAMES]
+        cash = [i for i, c in enumerate(row) if normalized_label(c) in CASH]
+        adj = [i for i, c in enumerate(row) if normalized_label(c) in ADJ]
+        # A row can repeat a parent subtotal label before its child item.
+        if labels or cash:
+            adj = []
+        if not labels and not cash and not adj:
             continue
         seen_data = True
-        if len(labels) + len(cash) != 1:
+        if len(labels) + len(cash) + len(adj) != 1:
             result["reason"] = "AMBIGUOUS_ROW"
             return result
-        i = labels[0][0] if labels else cash[0]
+        i = labels[0][0] if labels else (cash[0] if cash else adj[0])
+        if adj and any(compact(x) and money(x,result["scale"]) is None for x in row[i+1:]):
+            continue
         vals = row_value(row[i+1:], result["scale"])
         if len(vals) != 1:
             result["reason"] = "AMBIGUOUS_VALUE"
@@ -280,10 +333,11 @@ def inspect_table(table, scale, period):
         if labels:
             result["values"].setdefault(labels[0][1], []).append(vals[0])
         else:
-            if result["cash"] is not None and result["cash"] != vals[0]:
-                result["reason"] = "CASH_CONFLICT"
+            k = "cash" if cash else "adjustments"
+            if result[k] is not None and result[k] != vals[0]:
+                result["reason"] = "ANCHOR_CONFLICT"
                 return result
-            result["cash"] = vals[0]
+            result[k] = vals[0]
     return result
 
 
@@ -292,7 +346,8 @@ def extract_document(blob, *, scope, anchors, receipt):
     try:
         if scope not in ("CFS", "OFS") or not re.fullmatch(r"\d{14}", receipt or ""):
             raise NoteError("BAD_SCOPE_OR_RECEIPT")
-        if not anchors or any(type(v) is not int for v in anchors.values()):
+        if not anchors or any(not (type(v) is int or (isinstance(v,dict) and v and
+                set(v)<={"cash","adjustments"} and all(type(n) is int for n in v.values()))) for v in anchors.values()):
             raise NoteError("MISSING_CASH_GENERATED_ANCHOR")
         docs = unpack_document(blob, receipt, scope)
         expected = "연결" if scope == "CFS" else "별도"
@@ -333,12 +388,18 @@ def extract_document(blob, *, scope, anchors, receipt):
                 diag = {"file": fname, "title": title, "period": key, "reason": v["reason"],
                         "scale": v["scale"], "groups": sorted(v["values"]), "cash": v["cash"]}
                 out["diagnostics"].append(diag)
-                if v["reason"] or key not in anchors or v["scale"] is None or v["cash"] is None:
+                diag["adjustments"] = v["adjustments"]
+                if v["reason"] or key not in anchors or v["scale"] is None:
                     continue
-                # Displayed units may round the exact API value by half a unit.
-                if abs(v["cash"] - anchors[key]) * 2 > v["scale"]:
-                    diag["reason"] = "CASH_GENERATED_ANCHOR_MISMATCH"
+                available = {"cash":anchors[key]} if type(anchors[key]) is int else anchors[key]
+                comparable = [k for k in available if v[k] is not None]
+                if not comparable:
+                    diag["reason"]="NOTE_ANCHOR_ABSENT"
                     continue
+                if any(abs(v[k]-available[k])*2>v["scale"] for k in comparable):
+                    diag["reason"]="NOTE_ANCHOR_MISMATCH"
+                    continue
+                anchor_kind = "cash" if "cash" in comparable else "adjustments"
                 g = v["values"]
                 if any(len(a) != 1 or a[0] < 0 for a in g.values()):
                     diag["reason"] = "DUPLICATE_OR_NEGATIVE_COMPONENT"
@@ -349,7 +410,9 @@ def extract_document(blob, *, scope, anchors, receipt):
                     continue
                 values = {k: a[0] for k, a in g.items()}
                 found.setdefault(key, []).append({"value": sum(values.values()), "components": values,
-                    "file": fname, "title": title, "scale": v["scale"], "cash": v["cash"]})
+                    "file": fname, "title": title, "scale": v["scale"], "cash": v["cash"],
+                    "anchor_kind":anchor_kind, "anchor_value":v[anchor_kind],
+                    "anchor_checks":{k:{"note":v[k],"api":available[k]} for k in comparable}})
         for key in anchors:
             choices = found.get(key, [])
             if len(choices) == 1:
@@ -374,14 +437,14 @@ def recover_document(dart, *, current_rows, annual_rows, current, annual, year, 
         out["reason"] = "RECEIPT_UNVERIFIED"
         return out
     # Exact report dates and legal entity bound by same full-statement API receipt.
-    anchors = {"current": find_anchor(current_rows, "thstrm_amount")}
+    anchors = {"current": all_anchors(current_rows, "thstrm_amount")}
     if report != "11011":
-        anchors["prior"] = find_anchor(current_rows, "frmtrm_amount")
-        aa = {"current": find_anchor(annual_rows, "thstrm_amount")}
+        anchors["prior"] = all_anchors(current_rows, "frmtrm_amount")
+        aa = {"current": all_anchors(annual_rows, "thstrm_amount")}
     else:
         aa = {}
-    if any(v is None for v in list(anchors.values()) + list(aa.values())):
-        out["reason"] = "MISSING_CASH_GENERATED_ANCHOR"
+    if any(not v for v in list(anchors.values()) + list(aa.values())):
+        out["reason"] = "MISSING_RECONCILIATION_ANCHOR"
         return out
     try:
         a = extract_document(dart.raw("document.xml", rcept_no=receipt), scope=scope, anchors=anchors, receipt=receipt)

@@ -167,3 +167,31 @@ class DocumentNoteTest(unittest.TestCase):
     def test_conflicting_api_cash_held(self):
         rows=[{"sj_div":"CF","account_id":"ifrs-full_CashFlowsFromUsedInOperations","thstrm_amount":str(x)} for x in (1,2)]
         self.assertIsNone(find_anchor(rows,"thstrm_amount"))
+
+    def test_dongbu_explicit_non_cash_alias(self):
+        rows=[{"sj_div":"CF","account_nm":"기타 현금의 유출 없는 수익ㆍ비용등","thstrm_amount":"54244441700"}]
+        self.assertEqual(all_anchors(rows,"thstrm_amount"),{"adjustments":54244441700})
+
+    def test_two_periods_and_subsection_total(self):
+        names=["감가상각비","사용권자산감가상각비","무형자산상각비","합계"]
+        rows="".join(f"<TR><TD>{n}</TD><TD>{x:,}</TD><TD>{y:,}</TD></TR>" for n,x,y in zip(names,CUR,PRE))
+        x="<P>25.1 비현금항목의 조정</P><P>(단위 : 천원)</P><TABLE><TR><TD>구 분</TD><TD>당분기</TD><TD>전분기</TD></TR>"+rows+"</TABLE>"
+        a=extract_document(doc(x),scope="CFS",anchors={"current":{"adjustments":CUR[3]*1000},"prior":{"adjustments":PRE[3]*1000}},receipt=R)
+        self.assertEqual(a["status"],"OK")
+        self.assertEqual(a["periods"]["current"]["value"],770839839000)
+        self.assertEqual(a["periods"]["prior"]["value"],686240587000)
+
+    def test_generic_total_requires_adjustment_subsection(self):
+        x=table("당분기",CUR).replace("영업활동에서 창출된 현금","합계")
+        a=extract_document(doc(x),scope="CFS",anchors={"current":{"adjustments":CUR[3]*1000}},receipt=R)
+        self.assertEqual(a["status"],"HOLD")
+
+    def test_explicit_rou_included(self):
+        x=table("당분기",CUR).replace("<TR><TD>사용권자산감가상각비</TD><TD>23,581,767</TD></TR>","").replace("<TD>감가상각비</TD>","<TD>감가상각비(사용권자산 포함)</TD>")
+        a=extract_document(doc(x),scope="CFS",anchors={"current":CUR[3]*1000},receipt=R)
+        self.assertEqual(a["status"],"OK")
+        self.assertEqual(a["periods"]["current"]["value"],747258072000)
+
+    def test_explicit_rou_included_and_separate_rou_is_held(self):
+        x=table("당분기",CUR).replace("<TD>감가상각비</TD>","<TD>감가상각비(사용권자산 포함)</TD>")
+        self.assertEqual(extract_document(doc(x),scope="CFS",anchors={"current":CUR[3]*1000},receipt=R)["status"],"HOLD")

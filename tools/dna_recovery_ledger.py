@@ -51,7 +51,8 @@ def candidate(cid, snap, scope, result, observed_at, source, anchors):
             raise ValueError("unexpected annual filing vintage")
         p = report["periods"][period]
         comp = p["components"]
-        if set(comp) not in ({"dep","rou","amort"},{"dep","rou","amort","ip"}):
+        if set(comp) not in ({"dep","rou","amort"},{"dep","rou","amort","ip"},
+                             {"dep_incl_rou","amort"},{"dep_incl_rou","amort","ip"}):
             raise ValueError("incomplete components")
         if any(type(v) is not int or v < 0 for v in comp.values()):
             raise ValueError("invalid amount")

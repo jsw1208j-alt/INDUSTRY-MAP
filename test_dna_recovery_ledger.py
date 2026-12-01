@@ -66,3 +66,10 @@ class RecoveryLedgerTest(unittest.TestCase):
                 p.update(cash=None,anchor_kind="adjustments",anchor_value=1000)
         self.anchors={k:{"adjustments":1000} for k in self.anchors}
         self.assertEqual(self.record()["periods"]["current"]["anchor_kind"],"adjustments")
+
+    def test_explicit_rou_included_ledger(self):
+        for rep in (self.result["current"],self.result["annual"]):
+            for p in rep["periods"].values():
+                comp=p["components"]
+                comp["dep_incl_rou"]=comp.pop("dep")+comp.pop("rou")
+        self.assertIn("dep_incl_rou",self.record()["periods"]["current"]["components"])

@@ -68,7 +68,7 @@ def run_one(cid, book, index, corp, dart, source):
             item["cf_names"]=[{"name":x.get("account_nm"),"account_id":x.get("account_id"),
                                "cur":x.get("thstrm_amount"),"prior":x.get("frmtrm_amount")}
                               for x in cr if x.get("sj_div")=="CF" and
-                              any(k in str(x.get("account_nm","")) for k in ("영업","창출","조정"))]
+                              any(k in str(x.get("account_nm","")) for k in ("영업","창출","조정","현금의 유출 없는"))]
     except Exception as e:
         item.update(status="HOLD",reason="FETCH_OR_VALIDATION_"+type(e).__name__)
     print("DNA_BATCH_ROW "+json.dumps({"id":cid,"status":item["status"],"reason":item.get("reason"),

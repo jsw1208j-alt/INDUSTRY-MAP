@@ -14,7 +14,8 @@ NAMES = {
     "감가상각비": "dep", "유형자산감가상각비": "dep", "유형자산의감가상각비": "dep",
     "사용권자산감가상각비": "rou", "사용권자산상각비": "rou",
     "무형자산상각비": "amort", "무형자산의상각비": "amort",
-    "투자부동산감가상각비": "ip",
+    "투자부동산감가상각비": "ip", "투자부동산상각비": "ip",
+    "감가상각비(사용권자산포함)": "dep_incl_rou", "유형자산감가상각비(사용권자산포함)": "dep_incl_rou",
     "감가상각비및무형자산상각비": "total", "감가상각비와상각비": "total",
 }
 CASH = {"영업활동에서창출된현금", "영업에서창출된현금", "영업활동으로창출된현금",
@@ -23,6 +24,8 @@ CASH = {"영업활동에서창출된현금", "영업에서창출된현금", "영
         "영업활동으로인한현금흐름창출액"}
 CASH_IDS = {"ifrs-full_CashFlowsFromUsedInOperations", "dart_NetCashflowsFromUsedInOperations"}
 ADJ_IDS = {"ifrs-full_AdjustmentsForReconcileProfitLoss", "dart_AdjustmentsForReconcileProfitLoss"}
+ADJ_API_NAMES = {"기타현금의유출없는수익비용등", "기타현금의유출없는수익비용", "비현금항목의조정",
+                 "당기순이익조정을위한가감", "당기순손익조정을위한가감", "분기순손익조정을위한가감"}
 ADJ = {"비현금항목의조정", "비현금항목의조정소계", "비현금항목의조정합계",
        "손익조정사항", "손익조정사항합계", "조정사항", "조정사항합계",
        "수익비용의조정", "수익비용의조정합계",
@@ -38,6 +41,8 @@ for _name, _kind in tuple(NAMES.items()):
 NAMES["감가상각비및상각비"] = "total"
 NAMES["감가상각비와무형자산상각비"] = "total"
 NAMES["감가상각비및무형자산상각비에대한조정"] = "total"
+COMPONENT_SETS = ({"dep","rou","amort"},{"dep","rou","amort","ip"},
+                  {"dep_incl_rou","amort"},{"dep_incl_rou","amort","ip"})
 CURRENT = {"당기", "당분기", "당반기", "당기누적", "당분기누적", "당반기누적"}
 PRIOR = {"전기", "전분기", "전반기", "전기누적", "전분기누적", "전반기누적"}
 UNIT = {"원": 1, "천원": 1000, "백만원": 1000000}
@@ -116,6 +121,19 @@ class _NoteFragments(HTMLParser):
                 self.block = None
 
 
+def major_heading(text):
+    return bool(re.match(r"^\d{1,3}[.．](?!\d)\s*\S", text))
+
+
+def adjustment_subsection(text):
+    # Generic "합계" is meaningful only inside an explicitly named adjustment
+    # subsection of a scoped cash-flow note; another subsection resets it.
+    p = re.sub(r"^\d{1,3}[.．]\d{1,2}\s*", "", text.strip())
+    return any(compact(p).startswith(k) for k in (
+        "비현금항목의조정", "당기순이익조정을위한가감",
+        "당기순손익조정을위한가감", "분기순손익조정을위한가감"))
+
+
 def extract_note_fragments(raw, scope):
     """When unrelated document XML is malformed, isolate a scoped note.
     A tolerant locator provides boundaries only. All selected elements must
@@ -142,7 +160,7 @@ def extract_note_fragments(raw, scope):
                 active = {x for x in head.groups() if x} == {expected}
                 if active:
                     count += 1
-            elif re.match(r"^\d{1,3}[.．]\s*\S", text):
+            elif major_heading(text):
                 active = False
         if active:
             node, _ = parse_xml(fragment.encode("utf-8"))
@@ -261,8 +279,8 @@ def anchor_details(rows, field):
         if r.get("sj_div") != "CF":
             continue
         name, aid = normalized_label(r.get("account_nm")), r.get("account_id")
-        kind = ("cash" if aid in CASH_IDS or name in CASH else
-                "adjustments" if aid in ADJ_IDS else None)
+        kind = ("cash" if aid in CASH_IDS else "adjustments" if aid in ADJ_IDS else
+                "cash" if name in CASH else "adjustments" if name in ADJ_API_NAMES else None)
         if kind is None:
             continue
         # An explicit conflicting standard ID must not be overridden by a label.
@@ -287,7 +305,7 @@ def all_anchors(rows, field):
     return {k:v["value"] for k,v in anchor_details(rows,field).items()}
 
 
-def inspect_table(table, scale, period):
+def inspect_table(table, scale, period, adjustment_section=False):
     # The first pass supports period-separated two/three-column disclosure tables.
     # An explicit period marker can be in a cell inside the table.
     result = {"period": period, "scale": scale, "values": {}, "cash": None, "adjustments": None, "reason": None}
@@ -313,7 +331,8 @@ def inspect_table(table, scale, period):
             continue
         labels = [(i, NAMES.get(normalized_label(c))) for i, c in enumerate(row) if normalized_label(c) in NAMES]
         cash = [i for i, c in enumerate(row) if normalized_label(c) in CASH]
-        adj = [i for i, c in enumerate(row) if normalized_label(c) in ADJ]
+        adj = [i for i, c in enumerate(row) if normalized_label(c) in ADJ or
+               (adjustment_section and normalized_label(c) == "합계")]
         # A row can repeat a parent subtotal label before its child item.
         if labels or cash:
             adj = []
@@ -341,6 +360,41 @@ def inspect_table(table, scale, period):
     return result
 
 
+def inspect_period_tables(table, scale, period, adjustment_section=False):
+    """Support exactly labeled current/prior columns; no guessing with merged cells.
+    Other layouts retain the original single-period parser and HOLD rules.
+    """
+    rr = list(cells(table))
+    header = None
+    for i, row in enumerate(rr[:8]):
+        if len(row)==3 and compact(row[1]) in CURRENT and compact(row[2]) in PRIOR:
+            if compact(row[0]) not in {"구분","과목","항목","내역",""}:
+                continue
+            header = i
+            break
+    if header is None:
+        return [inspect_table(table,scale,period,adjustment_section)]
+    if scale is None or any(
+        c.get("ROWSPAN",c.get("rowspan","1"))!="1" or c.get("COLSPAN",c.get("colspan","1"))!="1"
+        for c in table.iter() if local(c.tag).upper() in {"TD","TH","TE","TU"}):
+        return [inspect_table(table,scale,period,adjustment_section)]
+    rest=rr[header+1:]
+    # Ignore only genuinely empty rows, not a missing amount in a target row.
+    if any(len(row)!=3 for row in rest if any(compact(x) for x in row)):
+        return [inspect_table(table,scale,period,adjustment_section)]
+    out=[]
+    for j,key in ((1,"current"),(2,"prior")):
+        single=ET.Element("TABLE")
+        for row in rest:
+            if not any(compact(x) for x in row):
+                continue
+            tr=ET.SubElement(single,"TR")
+            ET.SubElement(tr,"TD").text=row[0]
+            ET.SubElement(tr,"TD").text=row[j]
+        out.append(inspect_table(single,scale,key,adjustment_section))
+    return out
+
+
 def extract_document(blob, *, scope, anchors, receipt):
     out = {"status": "HOLD", "receipt": receipt, "scope": scope, "periods": {}, "diagnostics": []}
     try:
@@ -355,6 +409,7 @@ def extract_document(blob, *, scope, anchors, receipt):
         for fname, root, repairs, mode in docs:
             out.setdefault("xml_repairs", []).append({"file": fname, "literal_ampersands": repairs, "parse_mode": mode})
             active, period, scale, title = False, None, None, ""
+            adj_section = False
             for kind, data in blocks(root):
                 if kind == "text":
                     t = data.strip()
@@ -363,12 +418,18 @@ def extract_document(blob, *, scope, anchors, receipt):
                         tags = {x for x in head.groups() if x}
                         active = tags == {expected}
                         title, period, scale = t, None, None
+                        adj_section = False
                         continue
-                    if re.match(r"^\d{1,3}[.．]\s*\S", t):
+                    if major_heading(t):
                         active, period, scale = False, None, None
+                        adj_section = False
                     if not active:
                         continue
                     p = compact(t)
+                    if adjustment_subsection(t):
+                        adj_section = True
+                    elif re.match(r"^\d{1,3}[.．]\d{1,2}\s*", t) or p.startswith(("영업활동으로인한자산","운전자본","중요한비현금","재무활동에서")):
+                        adj_section = False
                     # Separate period/unit on one line is common.
                     u = re.search(r"\(?단위[:：](원|천원|백만원)\)?", p)
                     if u:
@@ -379,40 +440,41 @@ def extract_document(blob, *, scope, anchors, receipt):
                     continue
                 if not active:
                     continue
-                v = inspect_table(data, scale, period)
-                if not v["values"]:
-                    if not v["reason"]:
-                        period, scale = v["period"], v["scale"]
-                    continue
-                key = v["period"]
-                diag = {"file": fname, "title": title, "period": key, "reason": v["reason"],
-                        "scale": v["scale"], "groups": sorted(v["values"]), "cash": v["cash"]}
-                out["diagnostics"].append(diag)
-                diag["adjustments"] = v["adjustments"]
-                if v["reason"] or key not in anchors or v["scale"] is None:
-                    continue
-                available = {"cash":anchors[key]} if type(anchors[key]) is int else anchors[key]
-                comparable = [k for k in available if v[k] is not None]
-                if not comparable:
-                    diag["reason"]="NOTE_ANCHOR_ABSENT"
-                    continue
-                if any(abs(v[k]-available[k])*2>v["scale"] for k in comparable):
-                    diag["reason"]="NOTE_ANCHOR_MISMATCH"
-                    continue
-                anchor_kind = "cash" if "cash" in comparable else "adjustments"
-                g = v["values"]
-                if any(len(a) != 1 or a[0] < 0 for a in g.values()):
-                    diag["reason"] = "DUPLICATE_OR_NEGATIVE_COMPONENT"
-                    continue
-                # For v1 require explicit PPE, ROU, intangible. Never infer a missing zero.
-                if set(g) not in ({"dep", "rou", "amort"}, {"dep", "rou", "amort", "ip"}):
-                    diag["reason"] = "INCOMPLETE_OR_OVERLAPPING_COMPONENTS"
-                    continue
-                values = {k: a[0] for k, a in g.items()}
-                found.setdefault(key, []).append({"value": sum(values.values()), "components": values,
-                    "file": fname, "title": title, "scale": v["scale"], "cash": v["cash"],
-                    "anchor_kind":anchor_kind, "anchor_value":v[anchor_kind],
-                    "anchor_checks":{k:{"note":v[k],"api":available[k]} for k in comparable}})
+                for v in inspect_period_tables(data, scale, period, adj_section):
+                    if not v["values"]:
+                        if not v["reason"]:
+                            period, scale = v["period"], v["scale"]
+                        continue
+                    key = v["period"]
+                    diag = {"file": fname, "title": title, "period": key, "reason": v["reason"],
+                            "scale": v["scale"], "groups": sorted(v["values"]), "cash": v["cash"]}
+                    out["diagnostics"].append(diag)
+                    diag["adjustments"] = v["adjustments"]
+                    if v["reason"] or key not in anchors or v["scale"] is None:
+                        continue
+                    available = {"cash":anchors[key]} if type(anchors[key]) is int else anchors[key]
+                    comparable = [k for k in available if v[k] is not None]
+                    if not comparable:
+                        diag["reason"]="NOTE_ANCHOR_ABSENT"
+                        continue
+                    if any(abs(v[k]-available[k])*2>v["scale"] for k in comparable):
+                        diag["reason"]="NOTE_ANCHOR_MISMATCH"
+                        continue
+                    anchor_kind = "cash" if "cash" in comparable else "adjustments"
+                    g = v["values"]
+                    if any(len(a) != 1 or a[0] < 0 for a in g.values()):
+                        diag["reason"] = "DUPLICATE_OR_NEGATIVE_COMPONENT"
+                        continue
+                    # For v1 require explicit PPE, ROU, intangible. Never infer a missing zero.
+                    if set(g) not in COMPONENT_SETS:
+                        diag["reason"] = "INCOMPLETE_OR_OVERLAPPING_COMPONENTS"
+                        diag["reported_components"] = {k:a[0] for k,a in g.items()}
+                        continue
+                    values = {k: a[0] for k, a in g.items()}
+                    found.setdefault(key, []).append({"value": sum(values.values()), "components": values,
+                        "file": fname, "title": title, "scale": v["scale"], "cash": v["cash"],
+                        "anchor_kind":anchor_kind, "anchor_value":v[anchor_kind],
+                        "anchor_checks":{k:{"note":v[k],"api":available[k]} for k in comparable}})
         for key in anchors:
             choices = found.get(key, [])
             if len(choices) == 1:

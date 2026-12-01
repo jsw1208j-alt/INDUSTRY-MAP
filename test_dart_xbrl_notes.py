@@ -151,6 +151,24 @@ class XBRLTests(unittest.TestCase):
         args["current"]["dna"] = 41
         self.assertEqual(recover_ttm(Dart(), **args)["reason"], "API_XBRL_CONFLICT")
 
+    def test_negative_conflict_is_not_ignored(self):
+        r = run(fact(CFO, 1000) + fact(TOTAL, 40) + fact(TOTAL, -40))
+        self.assertEqual(r["periods"]["current"]["reason"], "NEGATIVE_DNA_FACT")
+
+    def test_different_annual_entity_is_held(self):
+        cs = ctx() + ctx("p", start="2025-01-01", end="2025-09-30")
+        cur = archive(instance(cs, fact(CFO, 1000) + fact(TOTAL, 40) + fact(CFO, 800, "p") + fact(TOTAL, 30, "p")))
+        ann = archive(instance(ctx(start="2025-01-01", end="2025-12-31", entity="OTHER"),
+                               fact(CFO, 1200) + fact(TOTAL, 50)))
+        class Dart:
+            def raw(self, endpoint, **kw):
+                return ann if kw["reprt_code"] == "11011" else cur
+        r = recover_ttm(Dart(), current_rows=[{"rcept_no": RECEIPT}],
+                        annual_rows=[{"rcept_no": "20260310000001"}],
+                        current={"cfo": 1000, "_prev": {"cfo": 800}}, annual={"cfo": 1200},
+                        year="2026", report="11014", scope="CFS")
+        self.assertEqual(r["reason"], "ENTITY_CHANGED_ACROSS_REPORTS")
+
     def test_annual_needs_only_one_report(self):
         ann = archive(instance(ctx(start="2025-01-01", end="2025-12-31"), fact(CFO, 1200) + fact(TOTAL, 50)))
         class Dart:

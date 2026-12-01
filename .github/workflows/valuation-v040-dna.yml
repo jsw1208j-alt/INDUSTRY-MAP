@@ -2,6 +2,12 @@ name: Valuation V040 D&A validation
 on:
   push:
     branches: [lab/valuation-v040-data]
+    paths:
+      - 'build_cards.py'
+      - 'tools/dart_xbrl_notes.py'
+      - 'tools/xbrl_dna_probe.py'
+      - 'test_dart*.py'
+      - '.github/workflows/valuation-v040-dna.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,33 +22,26 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: D&A and existing finance regression tests
-        run: python -m unittest -v test_dart_dna_v040.py test_build_cards.py test_fin_v2.py test_changed_cards.py
-  dart-probe:
+      - name: XBRL, D&A and existing finance regression tests
+        run: python -m unittest -v test_dart_xbrl_notes.py test_dart_dna_v040.py test_build_cards.py test_fin_v2.py test_changed_cards.py
+  xbrl-probe:
     needs: verify
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: actions/checkout@v4
-        with:
-          ref: 1756363ee1ca4b82f8042b9e0dedcaf8a8fb36be
-          path: baseline
-          sparse-checkout: build_cards.py
-          sparse-checkout-cone-mode: false
-          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Compare actual DART reports without modifying data
+      - name: Compare actual XBRL and full-statement reports without data writes
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
-        run: python -u tools/dart_dna_probe.py baseline/build_cards.py
+        run: python -u tools/xbrl_dna_probe.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dart-dna-probe
-          path: dart-dna-probe.json
+          name: xbrl-dna-probe
+          path: xbrl-dna-probe.json
           if-no-files-found: warn

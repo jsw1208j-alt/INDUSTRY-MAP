@@ -295,9 +295,12 @@ def extract_dna(blob, *, scope, periods, receipt):
                 continue
             entity = next(iter(entities))
             bound_entities.add(entity)
-            eligible = [f for f in matched if f["entity"] == entity and f["value"] >= 0
+            eligible = [f for f in matched if f["entity"] == entity
                         and (f["concept"] in ADJUSTMENTS or
                              f["concept"] in GENERIC and f["roles"])]
+            if any(f["value"] < 0 for f in eligible):
+                out["periods"][name] = {"status": "HOLD", "reason": "NEGATIVE_DNA_FACT"}
+                continue
             groups = {}
             for f in eligible:
                 kind = ADJUSTMENTS.get(f["concept"]) or GENERIC[f["concept"]]
@@ -388,6 +391,13 @@ def recover_ttm(dart, *, current_rows, annual_rows, current, annual, year, repor
         if b is not None and b["status"] != "OK":
             out["reason"] = "ANNUAL_XBRL_HOLD"
             return out
+        # Require the same economic entity across the two independently fetched archives.
+        if b is not None:
+            entities = {tuple(f["entity"]) for report_result in (a, b)
+                        for p in report_result["periods"].values() for f in p["evidence"]}
+            if len(entities) != 1:
+                out["reason"] = "ENTITY_CHANGED_ACROSS_REPORTS"
+                return out
         c = a["periods"]["current"]["value"]
         prev = a["periods"].get("prior_ytd", {}).get("value")
         ann = b["periods"]["annual"]["value"] if b else None

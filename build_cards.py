@@ -54,6 +54,7 @@ REPRT_NAME = {"11013": "1분기보고서", "11012": "반기보고서", "11014": 
 STALE_DAYS = 120
 QUARTERS_SHOWN = 5
 QHIST = 48          # 조건 검색 성적표(tools/screen_eval.py)용 분기 기록 (화면에는 안 보임, _fin.qhist). 2015년부터 약 12년
+BULK_SHARE = 0.4    # 주요계정(여러 회사 한꺼번에)이 쓸 수 있는 남은 시간 비율. 나머지는 회사별 상세
 HIST_FROM = 2015    # DART 주요계정(fnlttMultiAcnt)이 주는 가장 오래된 해
 HIST_YEARS = 2      # 한 번 실행에 새로 받는 오래된 해 수 (가장 덜 쌓인 해부터). 환경변수 CARDS_HIST_YEARS 로 바꿀 수 있다
 HIST_MAX_SEC = 300  # 오래된 분기 받기에 쓰는 최대 시간(초). 회사별 상세를 받을 시간을 뺏지 않게
@@ -939,7 +940,8 @@ def collect_dart(d, m, ids, today, log=print, deadline=None, hist_years=None, ha
 
     periods = {cid: {} for cid in ids}
     y = today.year
-    wanted = [(str(yy), r) for yy in (y - 1, y) for r in ("11013", "11012", "11014", "11011")]
+    # 올해 먼저: 주요계정을 중간에 멈춰도 최신 분기는 받아 둔다 (다 받으면 순서와 상관없이 결과는 같다)
+    wanted = [(str(yy), r) for yy in (y, y - 1) for r in ("11013", "11012", "11014", "11011")]
     wanted += [(str(yy), "11011") for yy in range(y - 11, y - 1)]
     # 3년 전까지의 분기 보고서 (성적표용 분기 기록 qhist). 맨 뒤에 두어 시간 예산이 모자라면 이것부터 빠진다
     wanted += [(str(yy), r) for yy in (y - 2, y - 3) for r in ("11013", "11012", "11014")]
@@ -951,9 +953,16 @@ def collect_dart(d, m, ids, today, log=print, deadline=None, hist_years=None, ha
     old_t0 = None
     batches = [ids[i:i + 100] for i in range(0, len(ids), 100)]
     fails = 0
+    # 2026-12-01: DART 응답이 느린 날(11-29 고유번호 11초 → 197초) 주요계정이 예산을 다 써서 회사별 상세(주식 수·현금흐름)를
+    #   한 곳도 못 받았다. 주요계정은 남은 시간의 BULK_SHARE 까지만 쓰고 나머지는 회사별 상세에 남긴다.
+    #   최근 두 해(wanted 앞쪽)만 있으면 상세를 받을 수 있고, 옛 분기는 지난번 카드 기록과 합쳐 쓴다(merge_qhist).
+    bulk_deadline = None
+    if deadline:
+        bulk_deadline = time.monotonic() + max(0.0, deadline - time.monotonic()) * BULK_SHARE
+    got = 0
     for yy, r in wanted + old:
-        if deadline and time.monotonic() > deadline:
-            log("  주요계정: 시간 예산이 다 돼 멈춤")
+        if bulk_deadline and time.monotonic() > bulk_deadline:
+            log("  주요계정: 상세에 쓸 시간을 남기려고 %s년 %s 에서 멈춤" % (yy, REPRT_NAME[r]))
             break
         if (yy, r) in old:
             old_t0 = old_t0 or time.monotonic()
@@ -974,7 +983,8 @@ def collect_dart(d, m, ids, today, log=print, deadline=None, hist_years=None, ha
                 ex = extract_main(rows)
                 if ex.get("rev") or ex.get("op") or ex.get("assets"):
                     periods[cid][(yy, r)] = ex
-    log("DART 주요계정 %d개 기간 받음 (%.0f초)" % (len(wanted) + len(old), time.monotonic() - t0))
+        got += 1
+    log("DART 주요계정 %d/%d개 기간 받음 (%.0f초)" % (got, len(wanted) + len(old), time.monotonic() - t0))
 
     since = (today - timedelta(days=90)).strftime("%Y%m%d")
 
@@ -1025,7 +1035,9 @@ def collect_dart(d, m, ids, today, log=print, deadline=None, hist_years=None, ha
             log("  %s 상세 실패: %s" % (cid, e))
         return normalize_dart(rec, today)
 
-    out = run_parallel(ids, detail, deadline, log, "DART")
+    # 주식 수가 아직 없는 회사부터 받는다 (시간이 모자라도 빈 곳이 먼저 채워지게). 나머지 순서는 그대로
+    order = sorted(ids, key=lambda c: c in have_shares)
+    out = run_parallel(order, detail, deadline, log, "DART")
     log("DART 호출 %d회, 숫자 채운 회사 %d곳 (%.0f초)" % (d.calls, len(out), time.monotonic() - t0))
     log_coverage(out, "DART", log)
     if STOCK_SEEN:

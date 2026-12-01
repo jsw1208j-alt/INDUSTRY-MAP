@@ -229,6 +229,25 @@ class TestBuild(unittest.TestCase):
         self.assertTrue(all(r.get("f") for r in fin["qhist"]))
         self.assertNotIn("f", fin["quarters"][-1])                              # 화면용 분기 표는 그대로
 
+    def test_slow_bulk_leaves_time_for_details(self):
+        """2026-12-01: DART 가 느린 날 주요계정이 예산을 다 써서 회사별 상세(주식 수)를 한 곳도 못 받던 문제"""
+        clock = [0.0]
+        def slow_open(url):
+            if "fnlttMultiAcnt" in url:
+                clock[0] += 100.0                       # 주요계정 한 번에 100초
+            return fake_open(url)
+        real = bc.time.monotonic
+        bc.time.monotonic = lambda: clock[0]
+        try:
+            logs = []
+            out = bc.collect_dart(bc.Dart("TEST", pause=0, opener=slow_open), self.m, ["sec"], TODAY,
+                                  log=logs.append, deadline=1000.0)
+        finally:
+            bc.time.monotonic = real
+        self.assertIn("sec", out, logs)                                       # 예전: 주요계정이 1000초를 다 써서 비었다
+        self.assertEqual(out["sec"]["shares"]["pref"], 802371203)
+        self.assertTrue(any("상세에 쓸 시간" in x for x in logs), logs)
+
 
 # ───────── 재무 v2: 한국 회사 자체 계정 ID·계정명으로 찾기
 def _r(sj, nm, cur, prev=None, add=None, padd=None, aid="-표준계정코드 미사용-"):

@@ -234,10 +234,29 @@ class Snap(unittest.TestCase):
         self.assertEqual(fin_snap.update(book, {"a": {"_fin": fin}, "b": {"_fin": {"src": "dart"}}}, "2026-11-28"), 1)
         self.assertEqual(book["a"][0]["t"], "2026-11-14")
         self.assertEqual(book["a"][0]["bx"], {"debt": 5.0})
-        self.assertEqual(fin_snap.update(book, {"a": {"_fin": fin}}, "2026-12-05"), 0)       # 같은 분기는 다시 안 씀
+        self.assertEqual(fin_snap.update(book, {"a": {"_fin": fin}}, "2026-12-05"), 0)       # 같은 분기·같은 값은 다시 안 씀
         fin2 = dict(fin, filed=None, ttm={"end": "4Q26", "cfo": 12.0}, qhist=[{"p": "4Q26", "f": "2027-03-10"}])
         fin_snap.update(book, {"a": {"_fin": fin2}}, "2027-03-20")
         self.assertEqual([r["t"] for r in book["a"]], ["2026-11-14", "2027-03-10"])   # 접수일 없으면 그 분기 f
+
+    def test_revision_appended_not_overwritten(self):
+        """2026-12-01: 같은 분기 값이 바뀌면 예전 줄은 두고 새 판을 덧붙인다 (정정 공시·수집기 개선)"""
+        fin = {"src": "dart", "cur": "KRW", "filed": "2026-11-14", "ttm": {"end": "3Q26", "cfo": 10.0}, "qhist": []}
+        book = {}
+        fin_snap.update(book, {"a": {"_fin": fin}}, "2026-11-28")
+        sh = dict(fin, shares={"common": 100})                                         # 같은 공시, 주식 수를 나중에 읽음
+        self.assertEqual(fin_snap.update(book, {"a": {"_fin": sh}}, "2026-12-06"), 1)
+        fix = dict(sh, filed="2026-12-10", ttm={"end": "3Q26", "cfo": 9.0})              # 정정 공시
+        fin_snap.update(book, {"a": {"_fin": fix}}, "2026-12-13")
+        a = book["a"]
+        self.assertEqual([(r["ttm"]["cfo"], r.get("v"), r.get("why")) for r in a],
+                         [(10.0, None, None), (10.0, 2, "collect"), (9.0, 3, "filing")])
+        self.assertEqual(a[1]["diff"], ["sh"])
+        self.assertEqual(fin_snap.as_of(a, "2026-12-01")[0]["ttm"]["cfo"], 10.0)
+        self.assertEqual(fin_snap.as_of(a, "2026-12-01")[0].get("sh"), {"common": 100})   # 공시상으로는 그날 있었다
+        self.assertIsNone(fin_snap.as_of(a, "2026-12-01", strict=True)[0].get("sh"))      # 우리가 본 건 12-06
+        self.assertEqual(fin_snap.as_of(a, "2026-12-11")[0]["ttm"]["cfo"], 9.0)
+        self.assertEqual(fin_snap.update(book, {"a": {"_fin": fix}}, "2026-12-20"), 0)
 
 
 class EvalV2(unittest.TestCase):

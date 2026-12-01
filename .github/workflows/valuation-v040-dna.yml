@@ -18,3 +18,31 @@ jobs:
           python-version: '3.12'
       - name: D&A and existing finance regression tests
         run: python -m unittest -v test_dart_dna_v040.py test_build_cards.py test_fin_v2.py test_changed_cards.py
+  dart-probe:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 1756363ee1ca4b82f8042b9e0dedcaf8a8fb36be
+          path: baseline
+          sparse-checkout: build_cards.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compare actual DART reports without modifying data
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+        run: python -u tools/dart_dna_probe.py baseline/build_cards.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dart-dna-probe
+          path: dart-dna-probe.json
+          if-no-files-found: warn

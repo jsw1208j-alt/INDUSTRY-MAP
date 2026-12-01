@@ -1,0 +1,71 @@
+{
+  "id": "semco",
+  "scope": "CFS",
+  "observed_at": "2026-12-01T01:34:45.2927488+00:00",
+  "source": {
+    "run_id": 46554379434,
+    "commit": "cf356e7f8bd0f0c3b8fe060ec59f3638927536ce",
+    "url": "https://github.com/jsw1208j-alt/INDUSTRY-MAP/actions/runs/46554379434"
+  },
+  "anchors": {
+    "current": 2488690782250,
+    "prior_ytd": 1234492254539,
+    "prior_annual": 1539062432845
+  },
+  "expected_ttm_won": 1009278667000,
+  "result": {
+    "status": "OK",
+    "reason": "VERIFIED_DOCUMENT",
+    "ttm": 1009278667000,
+    "current": {
+      "receipt": "20261116001915",
+      "status": "OK",
+      "scope": "CFS",
+      "periods": {
+        "current": {
+          "value": 770839839000,
+          "components": {
+            "dep": 716901987000,
+            "rou": 23581767000,
+            "amort": 30356085000
+          },
+          "file": "20261116001915.xml",
+          "title": "25. 연결현금흐름표 (연결)",
+          "scale": 1000,
+          "cash": 2488690782000
+        },
+        "prior": {
+          "value": 686240587000,
+          "components": {
+            "dep": 634868694000,
+            "rou": 20387337000,
+            "amort": 30984556000
+          },
+          "file": "20261116001915.xml",
+          "title": "25. 연결현금흐름표 (연결)",
+          "scale": 1000,
+          "cash": 1234492255000
+        }
+      }
+    },
+    "annual": {
+      "receipt": "20260310003071",
+      "status": "OK",
+      "scope": "CFS",
+      "periods": {
+        "current": {
+          "value": 924679415000,
+          "components": {
+            "dep": 862136548000,
+            "rou": 21413282000,
+            "amort": 41129585000
+          },
+          "file": "20260310003071.xml",
+          "title": "25. 연결현금흐름표 (연결)",
+          "scale": 1000,
+          "cash": 1539062433000
+        }
+      }
+    }
+  }
+}

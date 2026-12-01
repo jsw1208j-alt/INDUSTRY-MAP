@@ -28,6 +28,8 @@ jobs:
           python-version: '3.12'
       - name: Verify research recovery ledger and regressions
         run: python -m unittest -q test_dna_recovery_ledger.py test_dart_document_notes.py test_dart_xbrl_notes.py test_dart_dna_v040.py test_build_cards.py test_fin_v2.py test_changed_cards.py
+      - name: Build separately approved Samsung research ledger
+        run: python -u tools/dna_recovery_seed.py
       - name: Read-only DART recovery batch
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
@@ -42,5 +44,7 @@ jobs:
         if: always()
         with:
           name: dna-batch
-          path: dna-batch.json
+          path: |
+            dna-batch.json
+            dna-approved-ledger.json
           if-no-files-found: warn

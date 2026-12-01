@@ -61,13 +61,13 @@ def candidate(cid, snap, scope, result, observed_at, source, anchors):
         if abs(cash-anchor)*2 > scale or sum(comp.values()) != p["value"]:
             raise ValueError("crosscheck")
         groups[key] = {"receipt":receipt, "filing_date":date, "value":p["value"],
-                       "components":comp, "scale":scale, "cash":cash, "anchor":anchor,
+                       "components":copy.deepcopy(comp), "scale":scale, "cash":cash, "anchor":anchor,
                        "file":p["file"], "title":p["title"]}
     ttm = groups["current"]["value"] + groups["prior_annual"]["value"] - groups["prior_ytd"]["value"]
     if ttm < 0 or type(result.get("ttm")) is not int or ttm != result["ttm"]:
         raise ValueError("TTM mismatch")
     record = {"id":cid,"end":snap["end"],"snapshot_sha256":digest(snap),"scope":scope,
-              "observed_at":observed_at,"source":source,"ttm_won":ttm,"periods":groups}
+              "observed_at":observed_at,"source":copy.deepcopy(source),"ttm_won":ttm,"periods":groups}
     return {"record_id":digest(record),**record}
 
 

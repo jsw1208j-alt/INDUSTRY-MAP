@@ -28,7 +28,7 @@ ADJ_IDS = {"ifrs-full_AdjustmentsForReconcileProfitLoss", "dart_AdjustmentsForRe
 ADJ_API_NAMES = {"기타현금의유출없는수익비용등", "기타현금의유출없는수익비용", "비현금항목의조정",
                  "당기순이익조정을위한가감", "당기순손익조정을위한가감", "분기순손익조정을위한가감"}
 ADJ = {"비현금항목의조정", "비현금항목의조정소계", "비현금항목의조정합계",
-       "손익조정사항", "손익조정사항합계", "조정사항", "조정사항합계",
+       "손익조정사항", "손익조정사항합계", "조정사항", "조정사항합계", "조정",
        "수익비용의조정", "수익비용의조정합계",
        "당기순이익조정을위한가감", "당기순이익조정을위한가감합계",
        "당기순손익조정을위한가감", "당기순손익조정을위한가감합계",
@@ -47,7 +47,28 @@ COMPONENT_SETS = ({"dep","rou","amort"},{"dep","rou","amort","ip"},
 CURRENT = {"당기", "당분기", "당반기", "당기누적", "당분기누적", "당반기누적"}
 PRIOR = {"전기", "전분기", "전반기", "전기누적", "전분기누적", "전반기누적"}
 UNIT = {"원": 1, "천원": 1000, "백만원": 1000000}
-HEAD = re.compile(r"^\d{1,3}[.．]\s*(?:(연결|별도)\s*)?현금흐름표\s*(?:\((연결|별도)\))?$")
+HEAD = re.compile(r"^\d{1,3}[.．]\s*(?:(연결|별도)\s*)?현금흐름표\s*(?:[-–]\s*(연결|별도)\s*)?(?:\((연결|별도)\))?$")
+
+
+def section_scope(text):
+    """Only explicit note-section headings; never infer scope by note order."""
+    s = re.sub(r"^\d{1,2}[.．]\s*", "", text.strip())
+    s = re.sub(r"\s+", "", s)
+    if s in {"연결재무제표주석", "연결재무제표에대한주석", "연결재무제표의주석"}:
+        return "연결"
+    if s in {"재무제표주석", "재무제표에대한주석", "재무제표의주석",
+             "별도재무제표주석", "별도재무제표에대한주석"}:
+        return "별도"
+    return None
+
+
+def note_scope(head, inherited):
+    tags = {x for x in head.groups() if x}
+    if len(tags) > 1:
+        return None
+    if tags:
+        return next(iter(tags))
+    return inherited
 
 
 # Repair only a literal ampersand not already forming an entity reference.
@@ -130,9 +151,11 @@ def adjustment_subsection(text):
     # Generic "합계" is meaningful only inside an explicitly named adjustment
     # subsection of a scoped cash-flow note; another subsection resets it.
     p = re.sub(r"^\d{1,3}[.．]\d{1,2}\s*", "", text.strip())
-    return any(compact(p).startswith(k) for k in (
+    q = compact(p)
+    return any(q.startswith(k) for k in (
         "비현금항목의조정", "당기순이익조정을위한가감",
-        "당기순손익조정을위한가감", "분기순손익조정을위한가감"))
+        "당기순손익조정을위한가감", "분기순손익조정을위한가감")) or (
+        len(q)<240 and "영업활동으로인한현금흐름중손익조정내역" in q)
 
 
 def extract_note_fragments(raw, scope):
@@ -154,13 +177,21 @@ def extract_note_fragments(raw, scope):
     root = ET.Element("DOCUMENT")
     active = False
     count = 0
+    inherited, section_fragment = None, None
     for kind, text, fragment in scanner.events:
         if kind == "text":
+            section = section_scope(text)
+            if section:
+                inherited, section_fragment, active = section, fragment, False
+                continue
             head = HEAD.fullmatch(text)
             if head:
-                active = {x for x in head.groups() if x} == {expected}
+                active = note_scope(head, inherited) == expected
                 if active:
                     count += 1
+                    if not any(head.groups()) and section_fragment:
+                        node, _ = parse_xml(section_fragment.encode("utf-8"))
+                        root.append(node)
             elif major_heading(text):
                 active = False
         if active:
@@ -244,11 +275,14 @@ def cells(table):
 
 
 def blocks(root):
-    """Yield text leaves and tables in document order, never double-read a table."""
+    """Emit each leaf table once, preserving surrounding text and note order.
+    Layout-wrapper tables cannot be interpreted as financial data tables.
+    """
     tag = local(root.tag).upper()
-    if tag == "TABLE":
+    nested = any(c is not root and local(c.tag).upper() == "TABLE" for c in root.iter()) if tag in {"TABLE","P","TITLE","SUBTITLE","CAPTION","SPAN"} else False
+    if tag == "TABLE" and not nested:
         yield "table", root
-    elif tag in {"P", "TITLE", "SUBTITLE", "CAPTION", "SPAN"}:
+    elif tag in {"P", "TITLE", "SUBTITLE", "CAPTION", "SPAN"} and not nested:
         yield "text", txt(root)
     else:
         if root.text and root.text.strip():
@@ -267,7 +301,7 @@ def row_value(row, scale):
 def normalized_label(name):
     s = compact(name)
     s = re.sub(r"^(?:[ⅠⅡⅢⅣⅤⅥIVX]+[.]|\d+[.]|\(\d+\))", "", s)
-    s = re.sub(r"\((?:주석?)?\d+(?:,\d+)*\)$", "", s)
+    s = re.sub(r"\((?:주석?|\*)?\d+(?:,\d+)*\)$", "", s)
     return re.sub(r"[ㆍ·ᆞ･・]", "", s)
 
 
@@ -347,6 +381,8 @@ def inspect_table(table, scale, period, adjustment_section=False):
         if adj and any(compact(x) and money(x,result["scale"]) is None for x in row[i+1:]):
             continue
         vals = row_value(row[i+1:], result["scale"])
+        if adj and not vals and not any(compact(x) for x in row[i+1:]):
+            continue
         if len(vals) != 1:
             result["reason"] = "AMBIGUOUS_VALUE"
             return result
@@ -362,12 +398,13 @@ def inspect_table(table, scale, period, adjustment_section=False):
 
 
 def inspect_period_tables(table, scale, period, adjustment_section=False):
-    """Support exactly labeled current/prior columns; no guessing with merged cells.
-    Other layouts retain the original single-period parser and HOLD rules.
+    """Normalize two explicit period columns. Unit/header merges are not data merges.
+    Strictly reject merged or irregular data rows rather than shifting amounts.
     """
     rr = list(cells(table))
+    trs = [tr for tr in table.iter() if local(tr.tag).upper()=="TR"]
     header = None
-    for i, row in enumerate(rr[:8]):
+    for i, row in enumerate(rr[:12]):
         if len(row)==3 and compact(row[1]) in CURRENT and compact(row[2]) in PRIOR:
             if compact(row[0]) not in {"구분","과목","항목","내역",""}:
                 continue
@@ -375,14 +412,27 @@ def inspect_period_tables(table, scale, period, adjustment_section=False):
             break
     if header is None:
         return [inspect_table(table,scale,period,adjustment_section)]
-    if scale is None or any(
-        c.get("ROWSPAN",c.get("rowspan","1"))!="1" or c.get("COLSPAN",c.get("colspan","1"))!="1"
-        for c in table.iter() if local(c.tag).upper() in {"TD","TH","TE","TU"}):
+    units=set()
+    for row in rr[:header+1]:
+        for cell in row:
+            match=re.fullmatch(r"\(?단위[:：](원|천원|백만원)\)?",compact(cell))
+            if match:
+                units.add(UNIT[match[1]])
+    if len(units)>1:
+        return [dict(period=period,scale=None,values={},cash=None,adjustments=None,reason="UNIT_CONFLICT")]
+    if units:
+        scale=next(iter(units))
+    if scale is None:
         return [inspect_table(table,scale,period,adjustment_section)]
     rest=rr[header+1:]
-    # Ignore only genuinely empty rows, not a missing amount in a target row.
-    if any(len(row)!=3 for row in rest if any(compact(x) for x in row)):
-        return [inspect_table(table,scale,period,adjustment_section)]
+    # Header merges for a unit caption are harmless. Data-cell merges are not.
+    def merged(tr):
+        return any(c.get("ROWSPAN",c.get("rowspan","1"))!="1" or c.get("COLSPAN",c.get("colspan","1"))!="1"
+                   for c in tr if local(c.tag).upper() in {"TD","TH","TE","TU"})
+    if merged(trs[header]) or any(
+        (len(row)!=3 or merged(tr)) for row,tr in zip(rest,trs[header+1:]) if any(compact(x) for x in row)
+    ):
+        return [dict(period=period,scale=scale,values={},cash=None,adjustments=None,reason="AMBIGUOUS_DATA_COLUMNS")]
     out=[]
     for j,key in ((1,"current"),(2,"prior")):
         single=ET.Element("TABLE")
@@ -411,13 +461,18 @@ def extract_document(blob, *, scope, anchors, receipt):
             out.setdefault("xml_repairs", []).append({"file": fname, "literal_ampersands": repairs, "parse_mode": mode})
             active, period, scale, title = False, None, None, ""
             adj_section = False
+            inherited = None
             for kind, data in blocks(root):
                 if kind == "text":
                     t = data.strip()
+                    section = section_scope(t)
+                    if section:
+                        inherited = section
+                        active, period, scale, adj_section = False, None, None, False
+                        continue
                     head = HEAD.fullmatch(t)
                     if head:
-                        tags = {x for x in head.groups() if x}
-                        active = tags == {expected}
+                        active = note_scope(head, inherited) == expected
                         title, period, scale = t, None, None
                         adj_section = False
                         continue
@@ -445,6 +500,9 @@ def extract_document(blob, *, scope, anchors, receipt):
                     if not v["values"]:
                         if not v["reason"]:
                             period, scale = v["period"], v["scale"]
+                        elif len(out["diagnostics"]) < 100:
+                            out["diagnostics"].append({"file":fname,"title":title,"period":v["period"],
+                                "scale":v["scale"],"reason":v["reason"],"groups":[]})
                         continue
                     key = v["period"]
                     diag = {"file": fname, "title": title, "period": key, "reason": v["reason"],

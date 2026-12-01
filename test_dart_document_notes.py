@@ -222,3 +222,49 @@ class ReviewedROUTest(unittest.TestCase):
         self.assertEqual(p["rou_inclusion_evidence"]["dep_won"],655519467000)
         self.assertEqual(extract_document(z,scope="CFS",anchors={"current":1},receipt=r)["status"],"HOLD")
         self.assertEqual(extract_document(z,scope="CFS",anchors={"current":967214929000},receipt=R)["status"],"HOLD")
+
+
+class CommonLayoutTest(unittest.TestCase):
+    def pair(self, cash=True, merged_data=False, footnote=False):
+        names=["유형자산감가상각비(*1)" if footnote else "감가상각비","사용권자산상각비","무형자산상각비","(4) 영업에서 창출된 현금" if cash else "합계"]
+        span=' COLSPAN="2"' if merged_data else ""
+        rows="".join(f"<TR><TD{span if i==0 else ''}>{n}</TD><TD>{x:,}</TD><TD>{y:,}</TD></TR>" for i,(n,x,y) in enumerate(zip(names,CUR,PRE)))
+        return '<TABLE><TR><TD COLSPAN="3">(단위: 천원)</TD></TR><TR><TD>구 분</TD><TD>당분기</TD><TD>전분기</TD></TR>'+rows+"</TABLE>"
+
+    def anchors(self):
+        return {"current":CUR[3]*1000,"prior":PRE[3]*1000}
+
+    def test_nested_wrapper_internal_unit_and_footnote(self):
+        x="<TABLE><TR><TD><P>영업활동에서 창출된 현금</P>"+self.pair(footnote=True)+"</TD></TR></TABLE>"
+        a=extract_document(doc(x),scope="CFS",anchors=self.anchors(),receipt=R)
+        self.assertEqual(a["status"],"OK")
+        self.assertEqual(a["periods"]["current"]["value"],770839839000)
+        self.assertEqual(a["periods"]["prior"]["value"],686240587000)
+
+    def test_scope_inherited_from_explicit_section_only(self):
+        x="<P>3. 연결재무제표 주석</P><P>33. 현금흐름표</P>"+self.pair()+"<P>5. 재무제표 주석</P><P>34. 현금흐름표</P>"+self.pair()
+        a=extract_document(doc(x,"보고서"),scope="CFS",anchors=self.anchors(),receipt=R)
+        self.assertEqual(a["status"],"OK")
+        self.assertEqual(a["periods"]["current"]["title"],"33. 현금흐름표")
+        a=extract_document(doc(self.pair(),"33. 현금흐름표"),scope="CFS",anchors=self.anchors(),receipt=R)
+        self.assertEqual(a["status"],"HOLD")
+
+    def test_dash_scope_and_conflicting_scope(self):
+        a=extract_document(doc(self.pair(),"36. 현금흐름표 - 연결 (연결)"),scope="CFS",anchors=self.anchors(),receipt=R)
+        self.assertEqual(a["status"],"OK")
+        a=extract_document(doc(self.pair(),"36. 현금흐름표 - 별도 (연결)"),scope="CFS",anchors=self.anchors(),receipt=R)
+        self.assertEqual(a["status"],"HOLD")
+
+    def test_data_merge_does_not_shift_columns(self):
+        a=extract_document(doc(self.pair(merged_data=True)),scope="CFS",anchors=self.anchors(),receipt=R)
+        self.assertEqual(a["status"],"HOLD")
+
+    def test_internal_unit_conflict_held(self):
+        x=self.pair().replace("<TR><TD>구 분",'<TR><TD COLSPAN="3">(단위: 백만원)</TD></TR><TR><TD>구 분')
+        self.assertEqual(extract_document(doc(x),scope="CFS",anchors=self.anchors(),receipt=R)["status"],"HOLD")
+
+    def test_scope_fragment_recovery(self):
+        x="<P>broken 5 < 10</P><P>3. 연결재무제표 주석</P><P>33. 현금흐름표</P>"+self.pair()+"<P>5. 재무제표 주석</P><P>34. 현금흐름표</P>"+self.pair()
+        a=extract_document(doc(x,"보고서"),scope="CFS",anchors=self.anchors(),receipt=R)
+        self.assertEqual(a["status"],"OK")
+        self.assertEqual(a["xml_repairs"][0]["parse_mode"],"strict_note_fragments")

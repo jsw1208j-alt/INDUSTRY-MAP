@@ -18,6 +18,11 @@ on:
         description: 'Optional calendar-Q3 shard (0 to 21); empty = pilot'
         required: false
         default: ''
+      expand_all:
+        description: 'Explicitly start a new full scan after pilot benchmarks pass'
+        required: false
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -61,7 +66,7 @@ jobs:
           if-no-files-found: warn
   full:
     needs: pilot
-    if: needs.pilot.outputs.expand == 'true'
+    if: needs.pilot.outputs.expand == 'true' && inputs.expand_all == true
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:

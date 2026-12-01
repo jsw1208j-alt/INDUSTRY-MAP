@@ -8,6 +8,7 @@ import zipfile
 import unicodedata
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
+from tools.dna_rou_evidence import reviewed_proof
 from tools.dart_xbrl_notes import parse_xml, local, NoteError, receipt_from_rows, MAX_ZIP, MAX_XML, MAX_TOTAL, MAX_FILES
 
 NAMES = {
@@ -465,7 +466,15 @@ def extract_document(blob, *, scope, anchors, receipt):
                     if any(len(a) != 1 or a[0] < 0 for a in g.values()):
                         diag["reason"] = "DUPLICATE_OR_NEGATIVE_COMPONENT"
                         continue
-                    # For v1 require explicit PPE, ROU, intangible. Never infer a missing zero.
+                    # No missing-zero inference. Reclassify only independently reviewed,
+                    # receipt/period/scope/amount-matched depreciation already in the note.
+                    proof = None
+                    if set(g) in ({"dep","amort"},{"dep","amort","ip"}):
+                        proof = reviewed_proof(receipt, scope, key, g["dep"][0])
+                        if proof:
+                            g = dict(g)
+                            g["dep_incl_rou"] = g.pop("dep")
+                            diag["rou_inclusion_evidence"] = proof
                     if set(g) not in COMPONENT_SETS:
                         diag["reason"] = "INCOMPLETE_OR_OVERLAPPING_COMPONENTS"
                         diag["reported_components"] = {k:a[0] for k,a in g.items()}
@@ -474,6 +483,7 @@ def extract_document(blob, *, scope, anchors, receipt):
                     found.setdefault(key, []).append({"value": sum(values.values()), "components": values,
                         "file": fname, "title": title, "scale": v["scale"], "cash": v["cash"],
                         "anchor_kind":anchor_kind, "anchor_value":v[anchor_kind],
+                        "rou_inclusion_evidence":proof,
                         "anchor_checks":{k:{"note":v[k],"api":available[k]} for k in comparable}})
         for key in anchors:
             choices = found.get(key, [])

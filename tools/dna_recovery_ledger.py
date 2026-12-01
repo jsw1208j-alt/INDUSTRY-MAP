@@ -4,6 +4,7 @@ A recovery is not known to the model before observed_at, even if the underlying
 filing was public earlier. Explicit approval is required for an as-of overlay.
 """
 import copy
+from tools.dna_rou_evidence import reviewed_proof
 import hashlib
 import json
 import re
@@ -56,6 +57,10 @@ def candidate(cid, snap, scope, result, observed_at, source, anchors):
             raise ValueError("incomplete components")
         if any(type(v) is not int or v < 0 for v in comp.values()):
             raise ValueError("invalid amount")
+        proof = p.get("rou_inclusion_evidence")
+        if proof is not None and ("dep_incl_rou" not in comp or
+                reviewed_proof(receipt,scope,period,comp["dep_incl_rou"]) != proof):
+            raise ValueError("unverified ROU evidence")
         kind = p.get("anchor_kind","cash")
         if kind not in {"cash","adjustments"}:
             raise ValueError("unsupported anchor kind")
@@ -73,7 +78,7 @@ def candidate(cid, snap, scope, result, observed_at, source, anchors):
         groups[key] = {"receipt":receipt, "filing_date":date, "value":p["value"],
                        "components":copy.deepcopy(comp), "scale":scale, "cash":p.get("cash"), "anchor":anchor,
                        "anchor_kind":kind,"anchor_value":cash,"anchor_checks":copy.deepcopy(p.get("anchor_checks",{})),
-                       "file":p["file"], "title":p["title"]}
+                       "file":p["file"], "title":p["title"], "rou_inclusion_evidence":copy.deepcopy(proof)}
     ttm = groups["current"]["value"] + groups["prior_annual"]["value"] - groups["prior_ytd"]["value"]
     if ttm < 0 or type(result.get("ttm")) is not int or ttm != result["ttm"]:
         raise ValueError("TTM mismatch")

@@ -3,6 +3,9 @@ on:
   push:
     branches: [lab/valuation-v040-data]
     paths:
+      - 'tools/dna_rou_evidence.py'
+      - 'tools/dna_expansion_gate.py'
+      - 'tools/dna_full_audit.py'
       - 'tools/dna_recovery_ledger.py'
       - 'tools/dart_document_notes.py'
       - 'test_dart_document_notes.py'
@@ -19,6 +22,8 @@ permissions:
   contents: read
 jobs:
   pilot:
+    outputs:
+      expand: ${{ steps.gate.outputs.expand }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -42,6 +47,10 @@ jobs:
           else
             python -u tools/dna_recovery_batch.py --shard "$SHARD" --size 20
           fi
+      - name: Check independent expansion benchmarks
+        id: gate
+        if: ${{ !inputs.shard }}
+        run: python -m tools.dna_expansion_gate
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -50,3 +59,49 @@ jobs:
             dna-batch.json
             dna-approved-ledger.json
           if-no-files-found: warn
+  full:
+    needs: pilot
+    if: needs.pilot.outputs.expand == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Read-only calendar-Q3 cohort shard
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          SHARD: ${{ matrix.shard }}
+        run: python -u tools/dna_recovery_batch.py --shard "$SHARD" --size 20
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dna-full-shard-${{ matrix.shard }}
+          path: dna-batch.json
+          if-no-files-found: error
+  aggregate:
+    needs: full
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: dna-full-shard-*
+          path: dna-full
+      - run: python -m tools.dna_full_audit
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dna-full-report
+          path: dna-full-report.json

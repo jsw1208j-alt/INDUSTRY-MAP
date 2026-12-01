@@ -200,3 +200,25 @@ class DocumentNoteTest(unittest.TestCase):
         for dot in ("ㆍ","·","ᆞ","･","・"):
             rows=[{"sj_div":"CF","account_nm":"기타 현금의 유출 없는 수익"+dot+"비용등","thstrm_amount":"54244441700"}]
             self.assertEqual(all_anchors(rows,"thstrm_amount"),{"adjustments":54244441700})
+
+class ReviewedROUTest(unittest.TestCase):
+    def test_proof_is_exact_and_never_supplies_amount(self):
+        from tools.dna_rou_evidence import reviewed_proof
+        r="20261116000562"
+        self.assertIsNotNone(reviewed_proof(r,"CFS","current",655519467000))
+        for args in [(r,"OFS","current",655519467000),(r,"CFS","prior",655519467000),
+                     (r,"CFS","current",655519467001),("20261116000000","CFS","current",655519467000)]:
+            self.assertIsNone(reviewed_proof(*args))
+
+    def test_document_proof_requires_actual_note_and_anchor(self):
+        r="20261116000562"
+        x=table("당분기",(655519467,0,23271806,967214929)).replace(
+            "<TR><TD>사용권자산감가상각비</TD><TD>0</TD></TR>","")
+        z=doc(x)
+        result=extract_document(z,scope="CFS",anchors={"current":967214929000},receipt=r)
+        self.assertEqual(result["status"],"OK")
+        p=result["periods"]["current"]
+        self.assertEqual(p["value"],678791273000)
+        self.assertEqual(p["rou_inclusion_evidence"]["dep_won"],655519467000)
+        self.assertEqual(extract_document(z,scope="CFS",anchors={"current":1},receipt=r)["status"],"HOLD")
+        self.assertEqual(extract_document(z,scope="CFS",anchors={"current":967214929000},receipt=R)["status"],"HOLD")

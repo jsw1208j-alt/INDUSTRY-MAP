@@ -32,14 +32,28 @@ def normalize(spec,kind,period,scale,mode):
     grid=expand(spec)
     if grid is None:return None
     options=[]
+    # Permit a leading group-label column only when it is a known rollforward
+    # parent and its data cells contain no amounts. Keep original span evidence.
+    parents={"유형자산의변동에대한조정","사용권자산의변동에대한조정","투자부동산의변동에대한조정"}
     measure={"장부금액합계","순장부금액","순장부가액","순장부금액합계","순장부가액합계"}
     accum={"감가상각누계액","감가상각누계액합계"}
     for n in range(1,min(5,len(grid)-2)+1):
         header,data=grid[:n],grid[n:]
         if any(c[1]<n for row in data for c in row): continue
-        # No amount-cell merge, even when displayed value is zero.
-        if any(c[3]!=1 or c[4]!=1 for row in data for c in row[1:]): continue
-        if any(row[0][3]!=1 or row[0][4]!=1 for row in data):continue
+        # A parent heading row has no amount; do not remove any numeric row.
+        # A two-label-column layout can retain a repeated parent rowspan.
+        if len(grid[0])>=4 and all(not norm(row[0][0]) for row in header) and all(not norm(row[1][0]) for row in header):
+            if all(norm(row[0][0]) in parents|{""} for row in data):
+                start=2
+            else:
+                start=1
+        else:
+            start=1
+        if start==2:
+            data=[row for row in data if not (norm(row[0][0]) in parents and all(not norm(c[0]) for c in row[1:]))]
+        if not data:continue
+        if any(c[3]!=1 or c[4]!=1 for row in data for c in row[start:]): continue
+        if any(row[start-1][3]!=1 or row[start-1][4]!=1 for row in data):continue
         def path(j):
             out=[]
             for row in header:
@@ -52,7 +66,7 @@ def normalize(spec,kind,period,scale,mode):
         for target in ("net","accum"):
             if mode not in (None,target):continue
             sel=[]; classes=[]; bad=False
-            for j in range(1,len(grid[0])):
+            for j in range(start,len(grid[0])):
                 names=path(j)
                 cs=[x for x in names if asset_class(x,kind) is not None]
                 if not cs:continue
@@ -68,15 +82,15 @@ def normalize(spec,kind,period,scale,mode):
             if bad or not sel or asset_class(classes[-1],kind)!="total":continue
             # Every named class in a hierarchical header must have a selected
             # amount column; excluding one class by skipping a measure is unsafe.
-            observed={x for j in range(1,len(grid[0])) for x in path(j) if asset_class(x,kind) not in (None,"total")}
+            observed={x for j in range(start,len(grid[0])) for x in path(j) if asset_class(x,kind) not in (None,"total")}
             if observed!=set(classes[:-1]):continue
-            rows=[["구분",*classes]]+[[row[0][0],*[row[j][0] for j in sel]] for row in data]
+            rows=[["구분",*classes]]+[[row[start-1][0],*[row[j][0] for j in sel]] for row in data]
             parsed=parse_matrix(rows,kind,period,scale,target)
             if parsed:options.append((rows,target,parsed))
         # Row-oriented grouped header: all movement leaves must be explicit.
-        leaves=[path(j)[-1] if path(j) else "" for j in range(1,len(grid[0]))]
+        leaves=[path(j)[-1] if path(j) else "" for j in range(start,len(grid[0]))]
         if all(movement(x) is not None for x in leaves):
-            rows=[["구분",*leaves]]+[[c[0] for c in row] for row in data]
+            rows=[["구분",*leaves]]+[[c[0] for c in row[start-1:]] for row in data]
             parsed=parse_matrix(rows,kind,period,scale,mode)
             if parsed:options.append((rows,mode,parsed))
     # Ambiguous competing semantic readings are held, not picked by closeness.

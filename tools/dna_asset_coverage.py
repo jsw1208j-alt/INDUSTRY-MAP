@@ -15,6 +15,12 @@ OPEN={"기초","기초장부금액","기초순장부금액","기초장부가액"
 CLOSE={"기말","기말장부금액","기말순장부금액","기말장부가액","기말잔액","기말감가상각누계액"}
 DEP={"감가상각","감가상각비","상각비","유형자산감가상각비","사용권자산감가상각비","투자부동산감가상각비"}
 MOVE={"취득","증가","감소","처분","매각","대체","기타변동","기타","환율변동","환율변동효과","외화환산","외화환산차이","환산차이","사업결합","손상차손","손상차손환입","계약해지","감소(계약해지)","재분류","정부보조금","자본적지출","연결범위변동","연결범위의변동","계약변경","본계정대체","폐기","취득및자본적지출","처분및폐기","기타증감","기타증가","기타감소","환율변동에따른효과","감가상각누계액의처분","감가상각누계액의대체"}
+# Exact additional labels observed in the 46573411384 live logs.
+OPEN.update({"기초금액","기초유형자산","기초사용권자산","기초투자부동산"})
+CLOSE.update({"기말금액","기말유형자산","기말사용권자산","기말투자부동산"})
+DEP.update({"감가상각비,유형자산","감가상각비,사용권자산","감가상각비,투자부동산","감가상각비,유형자산(사용권자산포함)"})
+MOVE.update({"사업결합을통한취득이외의증가,유형자산","유형자산의처분및폐기","사업결합을통한취득이외의증가,사용권자산","사용권자산의처분및폐기","환율변동효과,유형자산","기타변동,유형자산","대체,유형자산"})
+PPE.update({"기타유형자산등"})
 UNIT={"원":1,"천원":1000,"백만원":1000000}
 
 def norm(s):
@@ -45,6 +51,8 @@ def asset_class(label,kind):
     return None
 
 def period_unit(s,period,scale,interim):
+    # Strip known enumeration prefixes before NFKC.
+    s=re.sub(r"^\s*(?:[①②③④⑤⑥⑦⑧⑨⑩]|\([1-9]\))\s*","",s or "")
     p=norm(s)
     u=re.search(r"\(?단위[:：](원|천원|백만원)\)?",p)
     if u:
@@ -57,6 +65,35 @@ def period_unit(s,period,scale,interim):
     elif p in prior: period="prior"
     elif p in {"당기","전기","당분기","전분기","당반기","전반기","당기말","전기말","당분기말","전분기말","당반기말","전반기말"}: period=None
     return period,scale
+
+PERIOD_LABELS={"당기","전기","당분기","전분기","당반기","전반기","당기말","전기말","당분기말","전분기말","당반기말","전반기말","당분기누적","전분기누적","당반기누적","전반기누적"}
+
+def metadata_row(row,period,scale,interim,mode):
+    """Consume only explicit metadata-only rows, never data columns."""
+    tokens=[x for x in row if norm(x)]
+    if not tokens:return None
+    periods=[];units=[];modes=[]
+    for s in tokens:
+        p=norm(re.sub(r"^\s*(?:[①②③④⑤⑥⑦⑧⑨⑩]|\([1-9]\))\s*","",s))
+        u=re.search(r"\(?단위[:：](원|천원|백만원)\)?",p)
+        if u:
+            units.append(UNIT[u[1]])
+            p=p[:u.start()]+p[u.end():]
+        if p in PERIOD_LABELS:
+            periods.append(p)
+        elif p:
+            bm=basis(p)
+            if not bm or len(p)>100:return None
+            modes.append(bm)
+    if not periods and not units and not modes:return None
+    if len(set(periods))>1 or len(set(units))>1 or len(set(modes))>1:
+        return None
+    if periods:
+        period,_=period_unit(periods[0],None,scale,interim)
+    if units:scale=units[0]
+    if modes:mode=modes[0]
+    return period,scale,mode
+
 
 def basis(text):
     p=norm(text)
@@ -170,18 +207,17 @@ def evidence(root,scope,fname,interim,diagnostics=None):
             continue
         if not active: continue
         raw=list(cells(v))
+        metadata_context=[]
         rows=[]; spec=[]; data_started=False; bad=False; local_mode=mode
         lp,ls=period,scale
         trs=[tr for tr in v.iter() if local(tr.tag).upper()=="TR"]
         for row,tr in zip(raw,trs):
             if not any(norm(c) for c in row): continue
-            caption=not data_started and len([c for c in row if norm(c)])==1
-            if caption:
-                c=next(c for c in row if norm(c))
-                np,ns=period_unit(c,lp,ls,interim)
-                bm=basis(c)
-                if np!=lp or ns!=ls or bm or re.search(r"단위[:：](원|천원|백만원)",norm(c)) or norm(c) in {"당기","전기","당분기","전분기","당반기","전반기"}:
-                    lp,ls=np,ns; local_mode=bm or local_mode; continue
+            caption=metadata_row(row,lp,ls,interim,local_mode) if not data_started else None
+            if caption is not None:
+                lp,ls,local_mode=caption
+                metadata_context.append(row)
+                continue
             data_started=True
             try:
                 spans=[[x,int(c.get("ROWSPAN",c.get("rowspan","1"))),int(c.get("COLSPAN",c.get("colspan","1")))]
@@ -211,7 +247,7 @@ def evidence(root,scope,fname,interim,diagnostics=None):
             out.append(rec)
         elif diagnostics is not None and len(diagnostics)<60 and any("감가상각" in norm(c) for row in rows for c in row):
             diagnostics.append({"kind":active,"title":title,"block":i,"period":lp,"scale":ls,
-                 "basis":local_mode,"reason":"INVALID_SPAN" if bad else "MISSING_PERIOD_OR_UNIT" if lp is None or ls is None else "UNSUPPORTED_OR_UNRECONCILED_MATRIX",
+                 "basis":local_mode,"metadata_rows":metadata_context,"reason":"INVALID_SPAN" if bad else "MISSING_PERIOD_OR_UNIT" if lp is None or ls is None else "UNSUPPORTED_OR_UNRECONCILED_MATRIX",
                  "header":[[c[:100] for c in row[:25]] for row in rows[:4]],"row_count":len(rows),
                  "span_count":sum(c[1:]!=[1,1] for row in spec for c in row),
                  "depreciation_rows":[[c[:100] for c in row[:25]] for row in rows if any("감가상각" in norm(c) for c in row)][:4]})

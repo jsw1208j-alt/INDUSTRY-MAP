@@ -122,3 +122,42 @@ class GridTest(unittest.TestCase):
         e=entry(matrix(["건물"],[100000000]),"ip",1)
         self.assertFalse(legacy_compatible({"method":"reviewed_ppe_rollforward_rou_included"},[e],"current",1000000000,None))
         self.assertTrue(legacy_compatible({"method":"reviewed_ppe_rollforward_rou_included"},[e],"current",1000000000,100000000))
+
+
+class LiveLayoutRegression(unittest.TestCase):
+    def test_separate_period_unit_cells(self):
+        from tools.dna_asset_coverage import metadata_row
+        self.assertEqual(metadata_row(["당기","(단위 : 원)"],None,None,False,None),("current",1,None))
+        self.assertEqual(metadata_row(["① 당분기","(단위 : 천원)"],None,None,True,None),("current",1000,None))
+        self.assertEqual(metadata_row(["전기","(단위 : 천원)"],"current",1,True,None),(None,1000,None))
+        self.assertIsNone(metadata_row(["당분기","전분기","(단위 : 천원)"],None,None,True,None))
+        self.assertIsNone(metadata_row(["감가상각비","123"],"current",1000,True,None))
+
+    def test_metadata_table_end_to_end(self):
+        def tbl(rows):
+            return "<TABLE>"+"".join("<TR>"+"".join("<TD>"+c+"</TD>" for c in row)+"</TR>" for row in rows)+"</TABLE>"
+        a=matrix(["건물","사용권자산"],[2817400,153000])
+        x="<P>10. 유형자산 (연결)</P>"+tbl([["당분기","(단위 : 천원)"]])+tbl(a)
+        x+=tbl([["전분기","(단위 : 천원)"]])+tbl(a)
+        x+="<P>19. 현금흐름표 (연결)</P><P>당분기 (단위 : 천원)</P>"+tbl([["감가상각비","2970400"],["무형자산상각비","88516"],["영업활동에서 창출된 현금","10000000"]])
+        x+="<P>전분기 (단위 : 천원)</P>"+tbl([["감가상각비","2970400"],["무형자산상각비","88516"],["영업활동에서 창출된 현금","10000000"]])
+        z=extract_document(doc(x,"보고서"),scope="CFS",anchors={"current":10000000000,"prior":10000000000},receipt=R)
+        self.assertEqual(z["status"],"OK")
+        self.assertEqual(z["periods"]["current"]["value"],3058916000)
+        self.assertEqual(z["periods"]["current"]["rou_inclusion_evidence"]["method"],"asset_class_coverage_v1")
+
+    def test_lxsemi_group_header_synthetic_amounts(self):
+        from tools.dna_asset_grid import normalize
+        # Observed two-label-column/grouped shape; arithmetic values synthetic.
+        def row(xs):return [[x,1,1] for x in xs]
+        s=[row(["","","건물","기계장치","유형자산 합계"]),
+           row(["유형자산의 변동에 대한 조정","","","",""]),
+           row(["유형자산의 변동에 대한 조정","기초 장부금액","100","200","300"]),
+           row(["","사업결합을 통한 취득 이외의 증가, 유형자산","20","30","50"]),
+           row(["","감가상각비, 유형자산","-10","-20","-30"]),
+           row(["","기말 장부금액","110","210","320"])]
+        a=normalize(s,"ppe","current",1000000,None)
+        self.assertIsNotNone(a)
+        self.assertEqual(a["by_class"],{"ppe":30000000})
+        s[1][2][0]="100"
+        self.assertIsNone(normalize(s,"ppe","current",1000000,None))

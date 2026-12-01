@@ -492,6 +492,18 @@
  "filings": {
   "items": [
    {
+    "date": "2026.11.30",
+    "title": "단일판매ㆍ공급계약체결",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130800764",
+    "key": true
+   },
+   {
+    "date": "2026.11.30",
+    "title": "대규모기업집단현황공시[분기별공시(개별회사용)]",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130001405",
+    "key": false
+   },
+   {
     "date": "2026.11.16",
     "title": "[기재정정]단일판매ㆍ공급계약체결",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116802608",
@@ -537,18 +549,6 @@
     "date": "2026.10.27",
     "title": "특수관계인과의수익증권거래",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261027000283",
-    "key": false
-   },
-   {
-    "date": "2026.10.26",
-    "title": "[기재정정]단일판매ㆍ공급계약체결",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261026800529",
-    "key": true
-   },
-   {
-    "date": "2026.10.22",
-    "title": "기업설명회(IR)개최(안내공시)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261022800622",
     "key": false
    }
   ],
@@ -971,7 +971,7 @@
   "manual": true,
   "reviewed": false,
   "ai_assisted": true,
-  "built_at": "2026-11-28T13:29:09+09:00"
+  "built_at": "2026-12-01T16:15:53+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -1017,6 +1017,70 @@
    }
   ],
   "qhist": [
+   {
+    "p": "1Q19",
+    "f": "2019-05-15",
+    "rev": 38287.3,
+    "op": 3223.3,
+    "ni": 528.3,
+    "margin": 8.4
+   },
+   {
+    "p": "2Q19",
+    "f": "2019-08-14",
+    "rev": 39776.4,
+    "op": 3853.6,
+    "ni": 1874.7,
+    "margin": 9.7
+   },
+   {
+    "p": "3Q19",
+    "f": "2019-11-14",
+    "rev": 35673.9,
+    "op": 1389.0,
+    "ni": -723.8,
+    "margin": 3.9
+   },
+   {
+    "p": "4Q19",
+    "f": "2024-03-27",
+    "rev": 41966.6,
+    "op": 717.5,
+    "ni": -3915.7,
+    "margin": 1.7
+   },
+   {
+    "p": "1Q20",
+    "f": "2020-05-15",
+    "rev": 38370.4,
+    "op": 564.9,
+    "ni": -3714.3,
+    "margin": 1.5
+   },
+   {
+    "p": "2Q20",
+    "f": "2020-08-14",
+    "rev": 36047.5,
+    "op": -503.1,
+    "ni": -2516.8,
+    "margin": -1.4
+   },
+   {
+    "p": "3Q20",
+    "f": "2020-11-13",
+    "rev": 36588.2,
+    "op": 1717.1,
+    "ni": -806.9,
+    "margin": 4.7
+   },
+   {
+    "p": "4Q20",
+    "f": "2024-05-16",
+    "rev": 41432.2,
+    "op": 2313.5,
+    "ni": 812.5,
+    "margin": 5.6
+   },
    {
     "p": "1Q21",
     "f": "2021-05-14",
@@ -1259,6 +1323,18 @@
   },
   "filings": [
    {
+    "date": "2026.11.30",
+    "title": "단일판매ㆍ공급계약체결",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130800764",
+    "key": true
+   },
+   {
+    "date": "2026.11.30",
+    "title": "대규모기업집단현황공시[분기별공시(개별회사용)]",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130001405",
+    "key": false
+   },
+   {
     "date": "2026.11.16",
     "title": "[기재정정]단일판매ㆍ공급계약체결",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116802608",
@@ -1316,18 +1392,6 @@
     "date": "2026.10.22",
     "title": "기업설명회(IR)개최(안내공시)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261022800622",
-    "key": false
-   },
-   {
-    "date": "2026.10.22",
-    "title": "결산실적공시예고(안내공시)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261022800612",
-    "key": true
-   },
-   {
-    "date": "2026.10.14",
-    "title": "기타경영사항(종속회사의주요경영사항)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261014800640",
     "key": false
    }
   ],

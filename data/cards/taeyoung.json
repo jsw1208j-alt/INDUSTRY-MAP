@@ -307,6 +307,30 @@
  "filings": {
   "items": [
    {
+    "date": "2026.12.01",
+    "title": "특수관계인으로부터채무인수",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261201000241",
+    "key": false
+   },
+   {
+    "date": "2026.11.30",
+    "title": "투자판단관련주요경영사항",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130800782",
+    "key": true
+   },
+   {
+    "date": "2026.11.30",
+    "title": "주요사항보고서(유상증자결정)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130001433",
+    "key": true
+   },
+   {
+    "date": "2026.11.30",
+    "title": "대규모기업집단현황공시[분기별공시(개별회사용)]",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130000237",
+    "key": false
+   },
+   {
     "date": "2026.11.17",
     "title": "기타안내사항(안내공시)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261117800515",
@@ -340,30 +364,6 @@
     "date": "2026.11.04",
     "title": "중대재해발생",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261104800644",
-    "key": false
-   },
-   {
-    "date": "2026.10.29",
-    "title": "단일판매ㆍ공급계약체결",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029800693",
-    "key": true
-   },
-   {
-    "date": "2026.10.29",
-    "title": "주요사항보고서(유상증자결정)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029000415",
-    "key": true
-   },
-   {
-    "date": "2026.10.27",
-    "title": "[기재정정]단일판매ㆍ공급계약체결",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261027800554",
-    "key": true
-   },
-   {
-    "date": "2026.10.23",
-    "title": "[기재정정]타인에대한채무보증결정",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261023800955",
     "key": false
    }
   ],
@@ -419,7 +419,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-12-01T15:25:01+09:00"
+  "built_at": "2026-12-01T16:15:56+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -465,6 +465,70 @@
    }
   ],
   "qhist": [
+   {
+    "p": "1Q19",
+    "f": "2019-05-15",
+    "rev": 8452.8,
+    "op": 1106.3,
+    "ni": 308.1,
+    "margin": 13.1
+   },
+   {
+    "p": "2Q19",
+    "f": "2019-08-14",
+    "rev": 11120.8,
+    "op": 1313.4,
+    "ni": 778.2,
+    "margin": 11.8
+   },
+   {
+    "p": "3Q19",
+    "f": "2019-11-14",
+    "rev": 8539.2,
+    "op": 510.5,
+    "ni": 215.6,
+    "margin": 6.0
+   },
+   {
+    "p": "4Q19",
+    "f": "2020-03-30",
+    "rev": 11130.9,
+    "op": 982.0,
+    "ni": -306.8,
+    "margin": 8.8
+   },
+   {
+    "p": "1Q20",
+    "f": "2020-05-15",
+    "rev": 7680.2,
+    "op": 1078.1,
+    "ni": 682.9,
+    "margin": 14.0
+   },
+   {
+    "p": "2Q20",
+    "f": "2020-08-14",
+    "rev": 8015.0,
+    "op": 777.9,
+    "ni": 475.6,
+    "margin": 9.7
+   },
+   {
+    "p": "3Q20",
+    "f": "2020-11-16",
+    "rev": 1620.0,
+    "op": 507.1,
+    "ni": 5188.0,
+    "margin": 31.3
+   },
+   {
+    "p": "4Q20",
+    "f": "2021-03-11",
+    "rev": 5499.9,
+    "op": 146.2,
+    "ni": -1021.3,
+    "margin": 2.7
+   },
    {
     "p": "1Q21",
     "f": "2021-05-17",
@@ -707,6 +771,30 @@
   },
   "filings": [
    {
+    "date": "2026.12.01",
+    "title": "특수관계인으로부터채무인수",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261201000241",
+    "key": false
+   },
+   {
+    "date": "2026.11.30",
+    "title": "투자판단관련주요경영사항",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130800782",
+    "key": true
+   },
+   {
+    "date": "2026.11.30",
+    "title": "주요사항보고서(유상증자결정)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130001433",
+    "key": true
+   },
+   {
+    "date": "2026.11.30",
+    "title": "대규모기업집단현황공시[분기별공시(개별회사용)]",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130000237",
+    "key": false
+   },
+   {
     "date": "2026.11.17",
     "title": "기타안내사항(안내공시)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261117800515",
@@ -752,30 +840,6 @@
     "date": "2026.10.29",
     "title": "주요사항보고서(유상증자결정)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029000415",
-    "key": true
-   },
-   {
-    "date": "2026.10.27",
-    "title": "[기재정정]단일판매ㆍ공급계약체결",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261027800554",
-    "key": true
-   },
-   {
-    "date": "2026.10.23",
-    "title": "[기재정정]타인에대한채무보증결정",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261023800955",
-    "key": false
-   },
-   {
-    "date": "2026.10.22",
-    "title": "[기재정정]타인에대한채무보증결정",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261022800517",
-    "key": false
-   },
-   {
-    "date": "2026.10.19",
-    "title": "투자판단관련주요경영사항",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261019800607",
     "key": true
    }
   ],

@@ -296,6 +296,36 @@
  "filings": {
   "items": [
    {
+    "date": "2026.12.01",
+    "title": "현금ㆍ현물배당결정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261201900304",
+    "key": true
+   },
+   {
+    "date": "2026.12.01",
+    "title": "현금ㆍ현물배당을위한주주명부폐쇄(기준일)결정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261201900300",
+    "key": true
+   },
+   {
+    "date": "2026.12.01",
+    "title": "주주명부폐쇄기간또는기준일설정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261201900299",
+    "key": false
+   },
+   {
+    "date": "2026.12.01",
+    "title": "주식소각결정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261201900295",
+    "key": false
+   },
+   {
+    "date": "2026.12.01",
+    "title": "주요사항보고서(자기주식취득신탁계약체결결정)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261201000094",
+    "key": true
+   },
+   {
     "date": "2026.11.27",
     "title": "영업정지(종속회사의주요경영사항)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127901106",
@@ -351,7 +381,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-12-01T15:25:00+09:00"
+  "built_at": "2026-12-01T16:15:55+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -397,6 +427,70 @@
    }
   ],
   "qhist": [
+   {
+    "p": "1Q19",
+    "f": "2019-05-15",
+    "rev": 718.6,
+    "op": 55.1,
+    "ni": 18.7,
+    "margin": 7.7
+   },
+   {
+    "p": "2Q19",
+    "f": "2019-08-14",
+    "rev": 824.0,
+    "op": 137.4,
+    "ni": 173.7,
+    "margin": 16.7
+   },
+   {
+    "p": "3Q19",
+    "f": "2019-11-14",
+    "rev": 638.3,
+    "op": 23.8,
+    "ni": -40.4,
+    "margin": 3.7
+   },
+   {
+    "p": "4Q19",
+    "f": "2020-04-13",
+    "rev": 1011.6,
+    "op": 115.8,
+    "ni": 69.2,
+    "margin": 11.4
+   },
+   {
+    "p": "1Q20",
+    "f": "2020-05-15",
+    "rev": 883.8,
+    "op": 144.1,
+    "ni": 90.3,
+    "margin": 16.3
+   },
+   {
+    "p": "2Q20",
+    "f": "2020-08-14",
+    "rev": 1106.1,
+    "op": 274.3,
+    "ni": 195.5,
+    "margin": 24.8
+   },
+   {
+    "p": "3Q20",
+    "f": "2020-11-12",
+    "rev": 1021.3,
+    "op": 134.4,
+    "ni": 88.6,
+    "margin": 13.2
+   },
+   {
+    "p": "4Q20",
+    "f": "2021-04-16",
+    "rev": 1002.5,
+    "op": 129.3,
+    "ni": 91.7,
+    "margin": 12.9
+   },
    {
     "p": "1Q21",
     "f": "2021-05-13",
@@ -638,6 +732,36 @@
    "label": "2026년 3분기보고서 (연초부터 누적)"
   },
   "filings": [
+   {
+    "date": "2026.12.01",
+    "title": "현금ㆍ현물배당결정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261201900304",
+    "key": true
+   },
+   {
+    "date": "2026.12.01",
+    "title": "현금ㆍ현물배당을위한주주명부폐쇄(기준일)결정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261201900300",
+    "key": true
+   },
+   {
+    "date": "2026.12.01",
+    "title": "주주명부폐쇄기간또는기준일설정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261201900299",
+    "key": false
+   },
+   {
+    "date": "2026.12.01",
+    "title": "주식소각결정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261201900295",
+    "key": false
+   },
+   {
+    "date": "2026.12.01",
+    "title": "주요사항보고서(자기주식취득신탁계약체결결정)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261201000094",
+    "key": true
+   },
    {
     "date": "2026.11.27",
     "title": "영업정지(종속회사의주요경영사항)",

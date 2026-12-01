@@ -748,7 +748,12 @@ def stock_from(rows):
             continue
         if kind in out:                                  # 같은 종류가 두 줄이면 처음 것
             continue
-        out[kind] = {"issued": amt(r.get("istc_totqy")), "treasury": amt(r.get("tesstk_co")),
+        issued = amt(r.get("istc_totqy"))
+        if not issued:
+            # 2026-12-01: 3분기 보고서는 주식 수 표를 '합계 -' 처럼 비워 내는 회사가 많다(361곳 중 다수).
+            #   빈 줄을 '찾음'으로 치면 반기·사업보고서로 더 찾지 않아서 주식 수가 영영 비었다
+            continue
+        out[kind] = {"issued": issued, "treasury": amt(r.get("tesstk_co")),
                      "float": amt(r.get("distb_stock_co"))}
     if "보통주" not in out and "우선주" not in out and "합계" in out:
         out["보통주"] = out["합계"]                       # 한 종류만 발행한 회사는 합계 = 보통주

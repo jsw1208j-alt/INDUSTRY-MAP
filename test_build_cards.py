@@ -229,6 +229,27 @@ class TestBuild(unittest.TestCase):
         self.assertTrue(all(r.get("f") for r in fin["qhist"]))
         self.assertNotIn("f", fin["quarters"][-1])                              # 화면용 분기 표는 그대로
 
+    def test_blank_q3_stock_table_falls_back(self):
+        """2026-12-01: 3분기 표가 '합계 -' 뿐이면 없는 것으로 보고 반기 보고서에서 찾는다 (에이비엘바이오 실제 응답 모양)"""
+        blank = [{"se": "합계", "istc_totqy": "-", "tesstk_co": "-", "distb_stock_co": "-", "stlm_dt": "2026-09-30"},
+                 {"se": "비고", "istc_totqy": "-", "tesstk_co": "-", "distb_stock_co": "-", "stlm_dt": "2026-09-30"}]
+        self.assertIsNone(bc.stock_from(blank))
+        half = [{"se": "보통주", "istc_totqy": "55,987,463", "tesstk_co": "-", "distb_stock_co": "55,987,463", "stlm_dt": "2026-06-30"},
+                {"se": "우선주", "istc_totqy": "-", "tesstk_co": "-", "distb_stock_co": "-", "stlm_dt": "2026-06-30"},
+                {"se": "합계", "istc_totqy": "55,987,463", "tesstk_co": "-", "distb_stock_co": "55,987,463", "stlm_dt": "2026-06-30"}]
+        sh = bc.shares_struct(bc.stock_from(half))
+        self.assertEqual((sh["common"], sh.get("pref"), sh["date"]), (55987463, None, "20260630"))
+
+    def test_collector_uses_half_year_when_q3_blank(self):
+        import json as _j
+        def opener(url):
+            if "stockTotqySttus" in url and "reprt_code=11014" in url:
+                return _j.dumps({"status": "000", "list": [
+                    {"se": "합계", "istc_totqy": "-", "tesstk_co": "-", "distb_stock_co": "-", "stlm_dt": "2026-09-30"}]}).encode()
+            return fake_open(url)
+        fin = bc.collect_dart(bc.Dart("TEST", pause=0, opener=opener), self.m, ["sec"], TODAY, log=lambda *_: None)["sec"]
+        self.assertEqual(fin["shares"]["common"], 5846278608)                  # 예전: 빈 3분기 표에서 멈춰 비었다
+
     def test_slow_bulk_leaves_time_for_details(self):
         """2026-12-01: DART 가 느린 날 주요계정이 예산을 다 써서 회사별 상세(주식 수)를 한 곳도 못 받던 문제"""
         clock = [0.0]

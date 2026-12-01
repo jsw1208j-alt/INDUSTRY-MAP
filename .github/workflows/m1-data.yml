@@ -1,0 +1,33 @@
+# M1 데이터 연구 (research/m1-data 브랜치 전용). research/m1/job.json 을 바꿔 push 하면 그 작업만 돈다.
+# 결과는 research/m1/out/ 에 저장해 이 브랜치로 다시 올린다. main·운영 수집과 무관.
+name: m1-data
+on:
+  push:
+    branches: [research/m1-data]
+    paths: ["research/m1/job.json"]
+permissions:
+  contents: write
+concurrency:
+  group: m1-data
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: 작업
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+        run: python -u tools/m1/run.py research/m1/job.json
+      - name: 결과 저장
+        if: always()
+        run: |
+          git config user.name "m1-bot"
+          git config user.email "m1-bot@users.noreply.github.com"
+          git add research/m1/out || true
+          if git diff --cached --quiet; then echo "결과 없음"; exit 0; fi
+          git commit -q -m "M1 데이터 결과 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')"
+          for i in 1 2 3; do git pull -q --rebase origin research/m1-data && git push -q origin HEAD:research/m1-data && break; sleep 5; done

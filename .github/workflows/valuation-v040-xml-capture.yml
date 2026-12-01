@@ -1,0 +1,35 @@
+name: V040 real XML capture and offline replay
+on:
+  push:
+    branches: [lab/valuation-v040-data]
+    paths:
+      - 'tools/dna_xml_capture.py'
+      - 'test_dna_xml_capture.py'
+      - '.github/workflows/valuation-v040-xml-capture.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test capture harness only
+        run: python -m unittest -q test_dna_xml_capture.py
+      - name: Capture 14 actual DART reports and replay same bytes
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+        run: python -u -m tools.dna_xml_capture
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dna-xml-regression-inputs
+          path: dna-xml-capture/
+          retention-days: 7
+          if-no-files-found: warn

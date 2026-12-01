@@ -7,6 +7,7 @@ on:
     paths: ["research/m1/job.json"]
 permissions:
   contents: write
+  actions: read
 concurrency:
   group: m1-data
   cancel-in-progress: false
@@ -18,6 +19,21 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
+      - name: 지난 원본 응답 내려받기 (가장 최근 누적본 하나 — 이번 실행 아티팩트에 다시 담아 보관 기간 갱신)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p research/m1/raw
+          for id in $(gh api "repos/${{ github.repository }}/actions/artifacts?per_page=100" --jq '[.artifacts[] | select(.name|startswith("m1-raw-")) | select(.expired|not)] | sort_by(.created_at) | last | .workflow_run.id // empty'); do
+            gh run download "$id" -R "${{ github.repository }}" -n "m1-raw-$id" -D research/m1/raw-prev/$id || true
+          done
+          if [ -d research/m1/raw-prev ]; then
+            mkdir -p research/m1/raw/fshist
+            for f in research/m1/raw-prev/*/fshist/*.jsonl.gz; do [ -e "$f" ] && cat "$f" >> "research/m1/raw/fshist/$(basename "$f")"; done
+            cp -n research/m1/raw-prev/*/*.zip research/m1/raw/ 2>/dev/null || true
+            rm -rf research/m1/raw-prev
+          fi
+          du -sh research/m1/raw || true
       - name: 작업
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}

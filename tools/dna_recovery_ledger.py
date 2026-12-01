@@ -7,6 +7,7 @@ import copy
 from tools.dna_rou_evidence import reviewed_proof
 from tools.dna_accounting_proofs import valid_asset_proof,valid_split_proof,valid_rounding_proof
 from tools.dna_materiality import POLICY, within, comparison
+from tools.dna_asset_coverage import valid_coverage
 import hashlib
 import json
 import re
@@ -55,15 +56,23 @@ def candidate(cid, snap, scope, result, observed_at, source, anchors):
         p = report["periods"][period]
         comp = p["components"]
         if set(comp) not in ({"dep","rou","amort"},{"dep","rou","amort","ip"},
-                             {"dep_incl_rou","amort"},{"dep_incl_rou","amort","ip"}):
+                             {"dep_incl_rou","amort"},{"dep_incl_rou","amort","ip"},{"dep_incl_rou_ip","amort"}):
             raise ValueError("incomplete components")
         if any(type(v) is not int or v < 0 for v in comp.values()):
             raise ValueError("invalid amount")
         proof = p.get("rou_inclusion_evidence")
-        if proof is not None and ("dep_incl_rou" not in comp or
+        if proof is not None and proof.get("method")=="asset_class_coverage_v1":
+            label="dep_incl_rou_ip" if "dep_incl_rou_ip" in comp else "dep_incl_rou"
+            if label not in comp or not valid_coverage(proof,receipt,scope,period,comp[label],comp.get("ip")):
+                raise ValueError("unverified asset class coverage")
+            if ("ip" in proof["includes"]) != (label=="dep_incl_rou_ip"):
+                raise ValueError("asset coverage label mismatch")
+        elif proof is not None and ("dep_incl_rou" not in comp or
                 (reviewed_proof(receipt,scope,period,comp["dep_incl_rou"]) != proof and
                  not valid_asset_proof(proof,receipt,scope,period,comp["dep_incl_rou"]))):
             raise ValueError("unverified ROU evidence")
+        elif "dep_incl_rou_ip" in comp:
+            raise ValueError("missing asset coverage proof")
         split=p.get("split_adjustment_evidence")
         if split is not None and (not valid_split_proof(split,receipt,scope,period,p["scale"]) or
             split["net"]!=p.get("anchor_checks",{}).get("adjustments",{}).get("note")):

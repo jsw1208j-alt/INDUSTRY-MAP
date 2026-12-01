@@ -1,0 +1,6 @@
+# P0 asset-class coverage engine — implementation plan
+1. P0-IP: explicitly scoped investment property notes; preserve separate IP cash-flow row or include in aggregate only with deterministic coverage proof.
+2. P0-orientation: row- and column-oriented explicitly labeled asset matrices; reconcile each class and reported total, enforce period and scope; reject merged data cells and unknown labels.
+3. P0-accum: explicit depreciation-accumulation basis; positive or negative consistent sign; no combined impairment/accumulation balance accepted. Reconcile opening, movements, closing.
+4. P0-coverage: deterministic class coverage graph, embedded ROU accepted only with explicit class evidence; corroborating duplicate class amounts must agree; no subset search; no missing zeros; keep source cells and replay proof in ledger. Preserve existing benchmark routes pending migration.
+Acceptance: synthetic fixture tests + existing 160 regressions; 12-company actual pilot; review any regression and compare benchmark amounts. Full 435 not automatically restarted. Next expand to multi-tier merged tables, scalar net rollforward + IP evidence, actual annual formats, explicit provenance period codes, and audit conflicting legacy routes. P1 display precision unchanged. No production write or auto approval.

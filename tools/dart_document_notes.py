@@ -11,6 +11,7 @@ from html.parser import HTMLParser
 from tools.dna_rou_evidence import reviewed_proof
 from tools.dna_accounting_proofs import valid_asset_proof, valid_split_proof, valid_rounding_proof
 from tools.dna_materiality import POLICY, within, comparison
+from tools.dna_asset_coverage import evidence as class_evidence, build_coverage
 from tools.dart_xbrl_notes import parse_xml, local, NoteError, receipt_from_rows, MAX_ZIP, MAX_XML, MAX_TOTAL, MAX_FILES
 
 NAMES = {
@@ -45,14 +46,14 @@ NAMES["감가상각비및상각비"] = "total"
 NAMES["감가상각비와무형자산상각비"] = "total"
 NAMES["감가상각비및무형자산상각비에대한조정"] = "total"
 COMPONENT_SETS = ({"dep","rou","amort"},{"dep","rou","amort","ip"},
-                  {"dep_incl_rou","amort"},{"dep_incl_rou","amort","ip"})
+                  {"dep_incl_rou","amort"},{"dep_incl_rou","amort","ip"}, {"dep_incl_rou_ip","amort"})
 CURRENT = {"당기", "당분기", "당반기", "당기누적", "당분기누적", "당반기누적"}
 PRIOR = {"전기", "전분기", "전반기", "전기누적", "전분기누적", "전반기누적"}
 UNIT = {"원": 1, "천원": 1000, "백만원": 1000000}
 HEAD = re.compile(r"^\d{1,3}[.．]\s*(?:(연결|별도)\s*)?현금흐름표\s*(?:[-–]\s*(연결|별도)\s*)?(?:\((연결|별도)\))?$")
 
 
-ASSET_HEAD = re.compile(r"^\d{1,3}[.．]\s*(?:(연결|별도)\s*)?(유형자산|리스|사용권자산)\s*(?:[-–]\s*(연결|별도)\s*)?(?:\((연결|별도)\))?$")
+ASSET_HEAD = re.compile(r"^\d{1,3}[.．]\s*(?:(연결|별도)\s*)?(유형자산|리스|사용권자산|투자부동산)\s*(?:[-–]\s*(연결|별도)\s*)?(?:\((연결|별도)\))?$")
 
 
 def asset_heading(text, inherited):
@@ -61,7 +62,7 @@ def asset_heading(text, inherited):
         return None
     tags={h.group(i) for i in (1,3,4) if h.group(i)}
     scope=next(iter(tags)) if len(tags)==1 else inherited if not tags else None
-    return scope, "ppe" if h.group(2)=="유형자산" else "rou"
+    return scope, {"유형자산":"ppe","투자부동산":"ip","리스":"rou","사용권자산":"rou"}[h.group(2)]
 
 
 def section_scope(text):
@@ -775,6 +776,8 @@ def extract_document(blob, *, scope, anchors, receipt):
         for fname, root, repairs, mode in docs:
             out.setdefault("xml_repairs", []).append({"file": fname, "literal_ampersands": repairs, "parse_mode": mode})
             assets=asset_evidence(root,scope,fname)
+            classified, seen_assets=class_evidence(root,scope,fname,"prior" in anchors)
+            out.setdefault("asset_class_summary",[]).extend({"kind":a["kind"],"period":a["period"],"basis":a["basis"],"orientation":a["orientation"],"by_class":a["by_class"],"title":a["title"],"block":a["block"]} for a in classified)
             splits=split_evidence(root,scope,receipt,fname)
             active, period, scale, title = False, None, None, ""
             adj_section = False
@@ -858,11 +861,16 @@ def extract_document(blob, *, scope, anchors, receipt):
                     # receipt/period/scope/amount-matched depreciation already in the note.
                     proof = None
                     if set(g) in ({"dep","amort"},{"dep","amort","ip"}):
-                        proof = (automatic_asset_proof(assets,receipt,scope,key,g["dep"][0]) or
-                                 reviewed_proof(receipt, scope, key, g["dep"][0]))
+                        proof = build_coverage(classified,receipt,scope,key,g["dep"][0],
+                                               g["ip"][0] if "ip" in g else None,seen_assets)
+                        if proof is None:
+                            # Keep the established evidence routes for existing benchmarks.
+                            proof = (automatic_asset_proof(assets,receipt,scope,key,g["dep"][0]) or
+                                     reviewed_proof(receipt, scope, key, g["dep"][0]))
                         if proof:
                             g = dict(g)
-                            g["dep_incl_rou"] = g.pop("dep")
+                            label="dep_incl_rou_ip" if proof.get("method")=="asset_class_coverage_v1" and "ip" in proof["includes"] else "dep_incl_rou"
+                            g[label] = g.pop("dep")
                             diag["rou_inclusion_evidence"] = proof
                             if proof.get("method")=="asset_rollforward_sum":
                                 diag["asset_sum_check"]=comparison(proof["ppe"]["value"]+proof["rou"]["value"],g["dep_incl_rou"][0])

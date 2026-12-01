@@ -626,6 +626,114 @@ def _vals(r, sj):
     return amt(r.get("thstrm_amount")), amt(r.get("frmtrm_amount"))
 
 
+
+# D&A is a cash-flow reconciliation item. Do not use accumulated depreciation,
+# impairments, acquisition amounts or income-statement expenses as substitutes.
+_DNA_IDS = {
+    "ifrs-full_AdjustmentsForDepreciationAndAmortisationExpense": "total",
+    "ifrs-full_AdjustmentsForDepreciationExpense": "dep",
+    "ifrs-full_AdjustmentsForAmortisationExpense": "amort",
+}
+_DNA_TOTAL_NAMES = {
+    "감가상각비및무형자산상각비", "감가상각비와무형자산상각비",
+    "감가상각비및상각비", "감가상각비와상각비", "감가상각및상각비",
+    "감가상각및무형자산상각비", "감가상각비무형자산상각비포함",
+    "감가상각비와무형자산의상각비", "감가상각비및무형자산의상각비",
+    "유형자산감가상각비및무형자산상각비", "유형및무형자산상각비",
+    "유무형자산상각비", "유무형자산감가상각비",
+}
+_DNA_COMPONENT_NAMES = {
+    "감가상각비": "dep", "감가상각비용": "dep",
+    "유형자산감가상각비": "ppe", "사용권자산감가상각비": "rou",
+    "투자부동산감가상각비": "ip", "무형자산상각비": "amort",
+    "무형자산상각비용": "amort", "상각비": "amort",
+}
+
+
+def _dna_kind(row):
+    name = unicodedata.normalize("NFKC", row.get("account_nm") or "")
+    name = re.sub(r"[\s·ㆍ,()\[\]]", "", name).replace("의", "")
+    # The standard aggregate which includes impairment is NOT a D&A total.
+    if any(word in name for word in ("손상", "누계", "처분", "취득", "상각후원가", "채권", "할인발행")):
+        return None
+    aid = row.get("account_id")
+    if aid and "Impairment" in aid:
+        return None
+    by_name = "total" if name in _DNA_TOTAL_NAMES else _DNA_COMPONENT_NAMES.get(name)
+    by_id = _DNA_IDS.get(aid)
+    if by_id == "total" and by_name not in (None, "total"):
+        return None
+    if by_id == "amort" and by_name not in (None, "amort"):
+        return None
+    if by_id == "dep" and by_name not in (None, "dep", "ppe", "rou", "ip"):
+        return None
+    # A generic depreciation adjustment ID is sometimes used for a named subcomponent.
+    return (by_name or by_id, "id" if by_id else "nm") if by_name or by_id else None
+
+
+def _dna_amount(value):
+    """Exact integer KRW; no float coercion, no sign flipping, no unknown-to-zero."""
+    if value is None:
+        return None
+    s = str(value).strip()
+    if not re.fullmatch(r"(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)", s):
+        return None
+    return int(s.replace(",", ""))
+
+
+def _dna_extract(rows, sections):
+    """Return current/prior YTD, extraction method and explicit audit reason.
+    A sole depreciation component is not treated as complete D&A.
+    """
+    groups = {}
+    for i, row in enumerate(rows):
+        if row.get("sj_div") != "CF" or sections[i] in ("inv", "fin"):
+            continue
+        hit = _dna_kind(row)
+        if hit:
+            kind, method = hit
+            groups.setdefault(kind, []).append((row, method))
+
+    def single(kind, field):
+        candidates = groups.get(kind, [])
+        values = {_dna_amount(r.get(field)) for r, _ in candidates}
+        # A missing or malformed duplicate is ambiguous rather than evidence of zero.
+        if len(values) != 1 or None in values:
+            return None
+        return next(iter(values))
+
+    def period(field):
+        if "total" in groups:
+            v = single("total", field)
+            if v is None:
+                return None, "TOTAL_MISSING_OR_CONFLICT"
+            # A disclosed subcomponent cannot exceed the complete aggregate.
+            if any((x := single(k, field)) is not None and x > v
+                   for k in groups if k != "total"):
+                return None, "TOTAL_COMPONENT_CONFLICT"
+            return v, "TOTAL"
+        if not groups:
+            return None, "NO_CF_ACCOUNT_OR_NOTE_REQUIRED"
+        if "amort" not in groups or not any(k in groups for k in ("dep", "ppe", "rou", "ip")):
+            return None, "PARTIAL_COMPONENTS"
+        vals = {k: single(k, field) for k in groups}
+        if any(v is None for v in vals.values()):
+            return None, "COMPONENT_MISSING_OR_CONFLICT"
+        parts = [vals[k] for k in ("ppe", "rou", "ip") if k in vals]
+        if "dep" in vals and parts and vals["dep"] != sum(parts):
+            # The generic row may already include the detailed rows; no reliable sum.
+            return None, "OVERLAPPING_DEPRECIATION"
+        dep = vals["dep"] if "dep" in vals else sum(parts)
+        return dep + vals["amort"], "COMPONENT_SUM"
+
+    cur, cur_reason = period("thstrm_amount")
+    prev, prev_reason = period("frmtrm_amount")
+    used = groups.get("total", []) if "total" in groups else [x for v in groups.values() for x in v]
+    method = "id" if used and all(m == "id" for _, m in used) else "nm"
+    audit = {"current": cur_reason, "prior_ytd": prev_reason, "groups": sorted(groups)}
+    return cur, prev, method, audit
+
+
 def extract_all(rows):
     """전체 재무제표 → {이름: 이번 값(원)} + _prev(작년 같은 시점 누적, 흐름 항목만) + _how(찾은 방법) + int_cls(이자 지급 분류).
     재무제표 종류는 연결(CFS)을 먼저 쓰고, 이 함수에는 한 종류의 행만 넘어온다고 본다."""
@@ -645,6 +753,14 @@ def extract_all(rows):
                 section = "op"
         sec_of.append(section)
     for name, (sjs, ids, pat, mode) in ALL_ACCOUNTS.items():
+        if name == "dna":
+            c, p, by, diagnostic = _dna_extract(rows, sec_of)
+            out["_dna_audit"] = diagnostic
+            if c is not None:
+                out[name], how[name] = c, by
+                if p is not None:
+                    prev[name] = p
+            continue
         rx = re.compile(pat)
         if mode == "sum":                           # 더하는 항목은 ID·이름 어느 쪽으로 잡혀도 모은다 (같은 이름은 한 번)
             hit = [i for i, r in enumerate(rows) if r.get("sj_div") in sjs and (r.get("account_id") in ids or rx.search(_nm(r)))]
@@ -677,10 +793,6 @@ def extract_all(rows):
                     ok_prev = False
                 else:
                     pv = (pv or 0) + (abs(p) if name == "capex" else p)
-            if name == "dna" and any(rows[i].get("account_id") == ids[0] for i in hit):
-                i = next(i for i in hit if rows[i].get("account_id") == ids[0])   # 감가상각+상각 합계 줄이 있으면 그것만
-                cur, pv = _vals(rows[i], "CF")
-                ok_prev = pv is not None
             if cur is None:
                 continue
             out[name], how[name] = cur, by
@@ -803,7 +915,9 @@ def ttm_from(cur, annual_prev, is_annual):
             continue
         a, p = (annual_prev or {}).get(f), prev.get(f)
         if a is not None and p is not None:
-            out[f] = c + a - p
+            value = c + a - p
+            if f != "dna" or value >= 0:
+                out[f] = value
     return out
 
 
@@ -857,6 +971,26 @@ def normalize_dart(rec, today):
             fin["ttm"]["int_cls"] = al["int_cls"]
     if al.get("_how"):
         fin["_cov"] = al["_how"]
+    annual_al = rec.get("all_annual") or {}
+    if lr == "11011":
+        dna_ttm_reason = "OK" if "dna" in tt else "CURRENT_MISSING"
+    elif "dna" not in al:
+        dna_ttm_reason = "CURRENT_MISSING"
+    elif "dna" not in (al.get("_prev") or {}):
+        dna_ttm_reason = "PRIOR_YTD_MISSING"
+    elif "dna" not in annual_al:
+        dna_ttm_reason = "PRIOR_ANNUAL_MISSING"
+    else:
+        dna_ttm_reason = "OK" if "dna" in tt else "NEGATIVE_TTM"
+    expected_scope = "CFS" if latest.get("_fs", "연결") == "연결" else "OFS"
+    if rec.get("all_fs") and rec["all_fs"] != expected_scope:
+        fin.get("ttm", {}).pop("dna", None)
+        dna_ttm_reason = "SCOPE_MISMATCH"
+    fin["_dna_audit"] = {
+        "current_report": al.get("_dna_audit", {"current": "NO_REPORT"}),
+        "prior_annual_report": annual_al.get("_dna_audit", {"current": "NO_REPORT"}),
+        "ttm": dna_ttm_reason,
+    }
     sh = shares_struct(rec.get("stock"))
     if sh:
         fin["shares"] = sh
@@ -992,6 +1126,7 @@ def collect_dart(d, m, ids, today, log=print, deadline=None, hist_years=None, ha
                 fs_div = "OFS"
                 fs = d.get("fnlttSinglAcntAll.json", corp_code=corp[cid], bsns_year=latest[0], reprt_code=latest[1], fs_div="OFS")
             rec["all"] = extract_all(fs.get("list", []))
+            rec["all_fs"] = fs_div
             if latest[1] != "11011" and rec["all"]:
                 # 최근 4분기 합(TTM)용 작년 사업보고서. 작년 같은 시점 누적은 이번 보고서의 전기 칸에 이미 있다
                 try:
@@ -1047,6 +1182,9 @@ def log_coverage(out, label, log):
             c["bs." + f] = c.get("bs." + f, 0) + 1
         for f, how in (fin.get("_cov") or {}).items():
             c["by_%s.%s" % (how, f)] = c.get("by_%s.%s" % (how, f), 0) + 1
+        if fin.get("_dna_audit"):
+            reason = fin["_dna_audit"]["ttm"]
+            c["dna_ttm." + reason] = c.get("dna_ttm." + reason, 0) + 1
         if fin.get("shares"):
             c["shares"] = c.get("shares", 0) + 1
         if len(fin.get("qhist") or []) >= 20:

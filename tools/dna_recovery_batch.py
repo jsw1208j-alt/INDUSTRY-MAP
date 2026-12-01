@@ -78,6 +78,10 @@ def run_one(cid, book, index, corp, dart, source):
           "diagnostics":(item.get("recovery",{}).get("current") or {}).get("diagnostics",[])[:12],
           "annual_reason":(item.get("recovery",{}).get("annual") or {}).get("reason"),
           "annual_diagnostics":(item.get("recovery",{}).get("annual") or {}).get("diagnostics",[])[:12],
+          "asset_class_summary":(item.get("recovery",{}).get("current") or {}).get("asset_class_summary",[])[:20],
+          "annual_asset_class_summary":(item.get("recovery",{}).get("annual") or {}).get("asset_class_summary",[])[:20],
+          "asset_layout_diagnostics":(item.get("recovery",{}).get("current") or {}).get("asset_layout_diagnostics",[])[:12],
+          "annual_asset_layout_diagnostics":(item.get("recovery",{}).get("annual") or {}).get("asset_layout_diagnostics",[])[:12],
           "anchors":item.get("anchors")},ensure_ascii=False),flush=True)
     return item
 

@@ -91,3 +91,34 @@ class CoverageTest(unittest.TestCase):
     def test_single_asset_column_total(self):
         a=entry(matrix(["건물"],[1000000000]),"rou",1)
         self.assertEqual(a["by_class"],{"rou":1000000000})
+
+
+class GridTest(unittest.TestCase):
+    def fixture(self):
+        # Synthetic layered asset/net amount layout, not actual DART XML.
+        return [[["구분",2,1],["건물",1,2],["사용권자산",1,2],["합계",2,1]],
+                [["취득원가",1,1],["장부금액 합계",1,1],["취득원가",1,1],["장부금액 합계",1,1]],
+                [[x,1,1] for x in ["기초 장부금액","300","200","60","40","240"]],
+                [[x,1,1] for x in ["감가상각비","0","-100","0","-20","-120"]],
+                [[x,1,1] for x in ["기말 장부금액","300","100","60","20","120"]]]
+    def test_layered_header_and_replay(self):
+        from tools.dna_asset_grid import normalize
+        from tools.dna_asset_coverage import valid_matrix
+        x=self.fixture()
+        p=normalize(x,"ppe","current",1000000,None)
+        self.assertEqual(p["by_class"],{"ppe":100000000,"rou":20000000})
+        e={"kind":"ppe","scope":"CFS","period":"current","scale":1000000,"title":"10. 유형자산 (연결)","file":"r.xml","block":1,"source_cells":x,"source_mode":None,**p}
+        self.assertTrue(valid_matrix(e))
+        e["source_cells"][2][2][0]="201"
+        self.assertFalse(valid_matrix(e))
+    def test_ambiguous_or_merged_amount_rejected(self):
+        from tools.dna_asset_grid import normalize
+        x=self.fixture();x[3][2][2]=2
+        self.assertIsNone(normalize(x,"ppe","current",1000000,None))
+        x=self.fixture();x[1][3][0]="감가상각누계액및손상차손누계액"
+        self.assertIsNone(normalize(x,"ppe","current",1000000,None))
+    def test_legacy_conflict_not_bypassed(self):
+        from tools.dna_asset_coverage import legacy_compatible
+        e=entry(matrix(["건물"],[100000000]),"ip",1)
+        self.assertFalse(legacy_compatible({"method":"reviewed_ppe_rollforward_rou_included"},[e],"current",1000000000,None))
+        self.assertTrue(legacy_compatible({"method":"reviewed_ppe_rollforward_rou_included"},[e],"current",1000000000,100000000))

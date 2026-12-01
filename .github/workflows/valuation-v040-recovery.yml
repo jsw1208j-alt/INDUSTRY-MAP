@@ -5,6 +5,7 @@ on:
     paths:
       - 'tools/dna_rou_evidence.py'
       - 'tools/dna_asset_coverage.py'
+      - 'tools/dna_asset_grid.py'
       - 'test_dna_asset_coverage.py'
       - 'tools/dna_expansion_gate.py'
       - 'tools/dna_full_audit.py'

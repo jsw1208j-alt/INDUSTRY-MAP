@@ -6,6 +6,7 @@ replayed by the ledger. Unsupported multi-tier or merged data cells HOLD.
 import re
 import unicodedata
 from tools.dna_materiality import within
+from tools.dna_asset_grid import normalize as normalize_grid
 
 KINDS={"ppe","rou","ip"}
 TOTAL={"합계","계","총계","자산합계","유형자산합계","사용권자산합계","투자부동산합계","자산의분류합계","유형자산의분류합계"}
@@ -147,7 +148,7 @@ def parse_matrix(rows,kind,period,scale,mode):
     if kind=="ppe" and "ppe" not in by: return None
     return {"orientation":orientation,"basis":mode,"by_class":by,"total":vals[-1]}
 
-def evidence(root,scope,fname,interim):
+def evidence(root,scope,fname,interim,diagnostics=None):
     from tools.dart_document_notes import blocks,cells,asset_heading,section_scope,major_heading,local
     expected="연결" if scope=="CFS" else "별도"
     active=None; inherited=None; period=None; scale=None; mode=None; title=""
@@ -169,7 +170,7 @@ def evidence(root,scope,fname,interim):
             continue
         if not active: continue
         raw=list(cells(v))
-        rows=[]; data_started=False; bad=False; local_mode=mode
+        rows=[]; spec=[]; data_started=False; bad=False; local_mode=mode
         lp,ls=period,scale
         trs=[tr for tr in v.iter() if local(tr.tag).upper()=="TR"]
         for row,tr in zip(raw,trs):
@@ -182,22 +183,45 @@ def evidence(root,scope,fname,interim):
                 if np!=lp or ns!=ls or bm or re.search(r"단위[:：](원|천원|백만원)",norm(c)) or norm(c) in {"당기","전기","당분기","전분기","당반기","전반기"}:
                     lp,ls=np,ns; local_mode=bm or local_mode; continue
             data_started=True
-            if any(c.get("ROWSPAN",c.get("rowspan","1"))!="1" or c.get("COLSPAN",c.get("colspan","1"))!="1" for c in tr if local(c.tag).upper() in {"TD","TH","TE","TU"}):
-                bad=True
+            try:
+                spans=[[x,int(c.get("ROWSPAN",c.get("rowspan","1"))),int(c.get("COLSPAN",c.get("colspan","1")))]
+                       for x,c in zip(row,[c for c in tr if local(c.tag).upper() in {"TD","TH","TE","TU"}])]
+            except ValueError:
+                spans=[]; bad=True
+            if len(spans)!=len(row):bad=True
+            spec.append(spans)
             rows.append(row)
         # Only a metadata-only table may update inherited labels.
         if not rows:
             period,scale,mode=lp,ls,local_mode
             continue
-        if bad: continue
-        parsed=parse_matrix(rows,active,lp,ls,local_mode)
+        has_spans=any(c[1:]!=[1,1] for row in spec for c in row)
+        parsed=None if bad or has_spans else parse_matrix(rows,active,lp,ls,local_mode)
+        normalized=None
+        if not parsed and not bad:
+            normalized=normalize_grid(spec,active,lp,ls,local_mode)
+            if normalized:
+                parsed={k:normalized[k] for k in ("orientation","basis","by_class","total")}
         if parsed:
-            out.append({"kind":active,"scope":scope,"period":lp,"scale":ls,"mode":local_mode,"title":title,
-                        "file":fname,"block":i,"rows":rows,**parsed})
+            rec={"kind":active,"scope":scope,"period":lp,"scale":ls,"mode":local_mode,"title":title,
+                 "file":fname,"block":i,"rows":rows,**parsed}
+            if normalized:
+                rec.update(rows=normalized["rows"],mode=normalized["mode"],
+                           source_mode=local_mode,source_cells=spec)
+            out.append(rec)
+        elif diagnostics is not None and len(diagnostics)<60 and any("감가상각" in norm(c) for row in rows for c in row):
+            diagnostics.append({"kind":active,"title":title,"block":i,"period":lp,"scale":ls,
+                 "basis":local_mode,"reason":"INVALID_SPAN" if bad else "MISSING_PERIOD_OR_UNIT" if lp is None or ls is None else "UNSUPPORTED_OR_UNRECONCILED_MATRIX",
+                 "header":[[c[:100] for c in row[:25]] for row in rows[:4]],"row_count":len(rows),
+                 "span_count":sum(c[1:]!=[1,1] for row in spec for c in row),
+                 "depreciation_rows":[[c[:100] for c in row[:25]] for row in rows if any("감가상각" in norm(c) for c in row)][:4]})
     return out,seen
 
 def valid_matrix(e):
     if not isinstance(e,dict) or e.get("scope") not in {"CFS","OFS"} or not e.get("title") or not e.get("file") or type(e.get("block")) is not int: return False
+    if "source_cells" in e:
+        n=normalize_grid(e["source_cells"],e.get("kind"),e.get("period"),e.get("scale"),e.get("source_mode"))
+        return n is not None and all(e.get(k)==v for k,v in n.items())
     p=parse_matrix(e.get("rows"),e.get("kind"),e.get("period"),e.get("scale"),e.get("mode"))
     return p is not None and all(e.get(k)==v for k,v in p.items())
 
@@ -235,3 +259,23 @@ def valid_coverage(proof,receipt,scope,period,dep,ip_cash):
     if not isinstance(entries,list) or not entries or len(entries)>20 or any(not isinstance(e,dict) for e in entries) or not isinstance(seen,list) or not set(seen)<=KINDS: return False
     if len({e.get("file") for e in entries})!=1 or any(e.get("period")!=period for e in entries): return False
     return build_coverage(entries,receipt,scope,period,dep,ip_cash,set(seen))==proof
+
+
+def legacy_compatible(proof,entries,period,dep,ip_cash):
+    """Existing exact receipt proofs can survive incomplete parsing, never
+    contradictory parsed class amounts. Legacy does not establish embedded IP."""
+    if proof is None:return False
+    vals={}
+    for e in entries:
+        if e.get("period")!=period:continue
+        for k,v in e["by_class"].items():
+            if k in vals and not (within(v,vals[k]) and within(vals[k],v)):return False
+            vals[k]=v
+    if "ip" in vals:
+        if ip_cash is None and vals["ip"]>0:return False
+        if ip_cash is not None and not within(vals["ip"],ip_cash):return False
+    if proof.get("method")=="asset_rollforward_sum":
+        for k in ("ppe","rou"):
+            if k in vals and not within(vals[k],proof[k]["value"]):return False
+    elif any(vals[k]>dep for k in ("ppe","rou") if k in vals):return False
+    return True

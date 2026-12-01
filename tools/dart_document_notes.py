@@ -11,7 +11,7 @@ from html.parser import HTMLParser
 from tools.dna_rou_evidence import reviewed_proof
 from tools.dna_accounting_proofs import valid_asset_proof, valid_split_proof, valid_rounding_proof
 from tools.dna_materiality import POLICY, within, comparison
-from tools.dna_asset_coverage import evidence as class_evidence, build_coverage
+from tools.dna_asset_coverage import evidence as class_evidence, build_coverage, legacy_compatible
 from tools.dart_xbrl_notes import parse_xml, local, NoteError, receipt_from_rows, MAX_ZIP, MAX_XML, MAX_TOTAL, MAX_FILES
 
 NAMES = {
@@ -776,7 +776,7 @@ def extract_document(blob, *, scope, anchors, receipt):
         for fname, root, repairs, mode in docs:
             out.setdefault("xml_repairs", []).append({"file": fname, "literal_ampersands": repairs, "parse_mode": mode})
             assets=asset_evidence(root,scope,fname)
-            classified, seen_assets=class_evidence(root,scope,fname,"prior" in anchors)
+            classified, seen_assets=class_evidence(root,scope,fname,"prior" in anchors,out.setdefault("asset_layout_diagnostics",[]))
             out.setdefault("asset_class_summary",[]).extend({"kind":a["kind"],"period":a["period"],"basis":a["basis"],"orientation":a["orientation"],"by_class":a["by_class"],"title":a["title"],"block":a["block"]} for a in classified)
             splits=split_evidence(root,scope,receipt,fname)
             active, period, scale, title = False, None, None, ""
@@ -872,6 +872,9 @@ def extract_document(blob, *, scope, anchors, receipt):
                                 proof = (automatic_asset_proof(assets,receipt,scope,key,g["dep"][0]) or
                                          reviewed_proof(receipt, scope, key, g["dep"][0]))
                             else:
+                                diag["asset_coverage_conflict"]=True
+                            if proof and not legacy_compatible(proof,classified,key,g["dep"][0],g["ip"][0] if "ip" in g else None):
+                                proof=None
                                 diag["asset_coverage_conflict"]=True
                         if proof:
                             g = dict(g)

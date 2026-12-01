@@ -285,7 +285,7 @@ class AutomaticAccountingProofTest(unittest.TestCase):
         self.assertEqual(a["status"],"OK")
         self.assertEqual(a["periods"]["current"]["value"],28624735343)
         self.assertEqual(a["periods"]["current"]["rou_inclusion_evidence"]["method"],"asset_rollforward_sum")
-        wrong=x.replace(str(rou*2-rou)+"</TD></TR></TABLE>",str(rou-1)+"</TD></TR></TABLE>",1)
+        wrong=x.replace(str(rou*2-rou)+"</TD></TR></TABLE>",str(rou-100001)+"</TD></TR></TABLE>",1)
         self.assertEqual(extract_document(doc(wrong,"보고서"),scope="CFS",anchors={"current":{"adjustments":44152735310}},receipt="20261116001373")["status"],"HOLD")
         wrong=x.replace("15. 리스 (연결)","15. 리스 (별도)")
         self.assertEqual(extract_document(doc(wrong,"보고서"),scope="CFS",anchors={"current":{"adjustments":44152735310}},receipt="20261116001373")["status"],"HOLD")
@@ -334,7 +334,43 @@ class AnnualAndRoundingTest(unittest.TestCase):
         a=extract_document(doc(x),scope="CFS",anchors=anchors,receipt=R)
         self.assertEqual(a["status"],"OK")
         self.assertEqual(a["periods"]["prior"]["value"],6174407000)
-        self.assertEqual(a["periods"]["prior"]["rounding_evidence"]["subtotal"],9467506000)
-        self.assertEqual(extract_document(doc(x),scope="CFS",anchors={"prior":{"adjustments":9467505414}},receipt=R)["status"],"HOLD")
-        self.assertEqual(extract_document(doc(x.replace("3293099","3293100")),scope="CFS",anchors=anchors,receipt=R)["status"],"HOLD")
-        self.assertEqual(extract_document(doc(x),scope="CFS",anchors={"prior":{"cash":-16672657300,"adjustments":9467504000}},receipt=R)["status"],"HOLD")
+        self.assertEqual(a["periods"]["prior"]["materiality_checks"]["adjustments"]["difference_won"],586)
+        self.assertEqual(extract_document(doc(x),scope="CFS",anchors={"prior":{"adjustments":9467505414}},receipt=R)["status"],"OK")
+        self.assertEqual(extract_document(doc(x.replace("3293099","3293100")),scope="CFS",anchors=anchors,receipt=R)["status"],"OK")
+        self.assertEqual(extract_document(doc(x),scope="CFS",anchors={"prior":{"cash":-16672657300,"adjustments":9467304000}},receipt=R)["status"],"HOLD")
+
+
+class MaterialityPolicyTest(unittest.TestCase):
+    def test_integer_krw_boundaries(self):
+        from tools.dna_materiality import limit,within
+        for v,expected in [(0,0),(1000000,100),(100000000,10000),(1000000000,100000),(-1000000000,100000)]:
+            self.assertEqual(limit(v),expected)
+            self.assertTrue(within(v+expected,v))
+            self.assertFalse(within(v+expected+1,v))
+        self.assertFalse(within(None,1000000000))
+        self.assertFalse(within(1.0,1))
+        self.assertFalse(within(True,1))
+
+    def test_direct_anchor_limit_and_scope(self):
+        x=table("당분기",CUR)
+        a=CUR[3]*1000
+        r=extract_document(doc(x),scope="CFS",anchors={"current":a+100000},receipt=R)
+        self.assertEqual(r["status"],"OK")
+        self.assertEqual(r["periods"]["current"]["materiality_checks"]["cash"]["difference_won"],-100000)
+        self.assertEqual(extract_document(doc(x),scope="CFS",anchors={"current":a+100001},receipt=R)["status"],"HOLD")
+        self.assertEqual(extract_document(doc(x,"25. 현금흐름표 (별도)"),scope="CFS",anchors={"current":a},receipt=R)["status"],"HOLD")
+
+    def test_small_anchor_is_not_flat_100k(self):
+        x=table("당분기",(100,20,30,1000),"원")
+        self.assertEqual(extract_document(doc(x),scope="CFS",anchors={"current":1001},receipt=R)["status"],"HOLD")
+
+    def test_material_asset_balance_and_sum(self):
+        from tools.dna_accounting_proofs import valid_asset_proof
+        def a(kind,n):
+            return {"kind":kind,"period":"current","title":kind,"file":"r.xml","value":n,
+                    "scale":1,"opening":2*n,"closing":n+50000,"movements":[-n],"dep_movement_index":0}
+        p={"method":"asset_rollforward_sum","receipt":R,"scope":"CFS","period":"current",
+           "dep_won":2000050000,"ppe":a("ppe",1000000000),"rou":a("rou",1000000000)}
+        self.assertTrue(valid_asset_proof(p,R,"CFS","current",2000050000))
+        p["rou"]["closing"]+=50001
+        self.assertFalse(valid_asset_proof(p,R,"CFS","current",2000050000))

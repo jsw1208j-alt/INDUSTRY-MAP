@@ -6,6 +6,7 @@ filing was public earlier. Explicit approval is required for an as-of overlay.
 import copy
 from tools.dna_rou_evidence import reviewed_proof
 from tools.dna_accounting_proofs import valid_asset_proof,valid_split_proof,valid_rounding_proof
+from tools.dna_materiality import POLICY, within, comparison
 import hashlib
 import json
 import re
@@ -79,13 +80,17 @@ def candidate(cid, snap, scope, result, observed_at, source, anchors):
             raise ValueError("unverified rounding evidence")
         for k, pair in checks.items():
             expected = anchors[key] if type(anchors[key]) is int and k=="cash" else anchors[key][k]
-            if pair["api"] != expected or (abs(pair["note"]-expected)*2>scale and not (k=="adjustments" and rounding is not None)):
+            if pair["api"] != expected or not within(pair["note"],expected):
                 raise ValueError("additional anchor mismatch")
         if type(scale) is not int or scale not in {1,1000,1000000} or type(cash) is not int or type(anchor) is not int:
             raise ValueError("invalid unit or anchor")
-        if abs(cash-anchor)*2 > scale or sum(comp.values()) != p["value"]:
+        if not within(cash,anchor) or sum(comp.values()) != p["value"]:
             raise ValueError("crosscheck")
-        groups[key] = {"receipt":receipt, "filing_date":date, "value":p["value"],
+        audit={k:comparison(pair["note"],pair["api"]) for k,pair in checks.items()}
+        audit.setdefault(kind,comparison(cash,anchor))
+        if p.get("materiality_checks") is not None and p["materiality_checks"]!=audit:
+            raise ValueError("materiality audit mismatch")
+        groups[key] = {"materiality_policy":POLICY,"materiality_checks":audit,"receipt":receipt, "filing_date":date, "value":p["value"],
                        "components":copy.deepcopy(comp), "scale":scale, "cash":p.get("cash"), "anchor":anchor,
                        "anchor_kind":kind,"anchor_value":cash,"anchor_checks":copy.deepcopy(p.get("anchor_checks",{})),
                        "file":p["file"], "title":p["title"], "rou_inclusion_evidence":copy.deepcopy(proof),"split_adjustment_evidence":copy.deepcopy(split),"rounding_evidence":copy.deepcopy(rounding)}

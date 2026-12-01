@@ -73,3 +73,11 @@ class RecoveryLedgerTest(unittest.TestCase):
                 comp=p["components"]
                 comp["dep_incl_rou"]=comp.pop("dep")+comp.pop("rou")
         self.assertIn("dep_incl_rou",self.record()["periods"]["current"]["components"])
+
+    def test_materiality_ledger_and_exact_ttm(self):
+        p=self.result["current"]["periods"]["current"]
+        p["cash"]=1000000000
+        self.anchors["current"]=1000100000
+        self.assertEqual(self.record()["periods"]["current"]["materiality_checks"]["cash"]["difference_won"],-100000)
+        self.anchors["current"]=1000100001
+        with self.assertRaises(ValueError): self.record()

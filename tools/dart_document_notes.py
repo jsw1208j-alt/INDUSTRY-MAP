@@ -10,6 +10,7 @@ import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from tools.dna_rou_evidence import reviewed_proof
 from tools.dna_accounting_proofs import valid_asset_proof, valid_split_proof, valid_rounding_proof
+from tools.dna_materiality import POLICY, within, comparison
 from tools.dart_xbrl_notes import parse_xml, local, NoteError, receipt_from_rows, MAX_ZIP, MAX_XML, MAX_TOTAL, MAX_FILES
 
 NAMES = {
@@ -591,7 +592,7 @@ def rollforward(table, period, scale, kind, title, fname):
         if not amounts or len(amounts)!=class_count or len(row)<=len(amounts):
             return None
         label=normalized_label(row[-len(amounts)-1])
-        if class_count>1 and sum(amounts[:-1])!=amounts[-1]:
+        if class_count>1 and not within(sum(amounts[:-1]),amounts[-1]):
             return None
         n=money(row[-1],scale)
         if n is None:
@@ -616,7 +617,7 @@ def rollforward(table, period, scale, kind, title, fname):
                     return None
                 dep_index=len(moves)
             moves.append(n)
-    if opening is None or closing is None or dep_index is None or opening+sum(moves)!=closing:
+    if opening is None or closing is None or dep_index is None or not within(opening+sum(moves),closing):
         return None
     return {"kind":kind,"period":period,"value":-moves[dep_index],"opening":opening,"closing":closing,
             "movements":moves,"dep_movement_index":dep_index,"scale":scale,"title":title,"file":fname}
@@ -709,7 +710,7 @@ def split_subtotals(table, scale, kind):
             if v is None and compact(row[j]) in {"-","–"}: v=0
             if v is None: break
             vals.append(v)
-        if len(vals)!=len(data) or sum(vals[:-1])!=vals[-1]:
+        if len(vals)!=len(data) or not within(sum(vals[:-1]),vals[-1]):
             continue
         sign=1 if kind=="expense" else -1
         if any(v*sign<0 for v in vals):
@@ -841,20 +842,13 @@ def extract_document(blob, *, scope, anchors, receipt):
                         diag["reason"]="NOTE_ANCHOR_ABSENT"
                         continue
                     checks={k:{"note":v[k],"api":available[k]} for k in comparable}
-                    mismatches=[k for k in comparable if abs(v[k]-available[k])*2>v["scale"]]
+                    audit={k:comparison(v[k],available[k]) for k in comparable}
+                    diag["materiality_checks"]=audit
+                    if not all(c["passed"] for c in audit.values()):
+                        diag["reason"]="NOTE_ANCHOR_MISMATCH"
+                        diag["anchor_differences_won"]={k:v[k]-available[k] for k in comparable}
+                        continue
                     rounding=None
-                    if mismatches:
-                        detail=v.get("rounding_detail")
-                        if mismatches==["adjustments"] and detail and split is None:
-                            candidate={"method":"rounded_adjustment_rows","receipt":receipt,"scope":scope,
-                                       "period":key,"scale":v["scale"],"file":fname,"title":title,**detail}
-                            if valid_rounding_proof(candidate,receipt,scope,key,v["scale"],checks):
-                                rounding=candidate
-                        if rounding is None:
-                            diag["reason"]="NOTE_ANCHOR_MISMATCH"
-                            diag["anchor_differences_won"]={k:v[k]-available[k] for k in comparable}
-                            continue
-                        diag["rounding_evidence"]=rounding
                     anchor_kind = "cash" if "cash" in comparable else "adjustments"
                     g = v["values"]
                     if any(len(a) != 1 or a[0] < 0 for a in g.values()):
@@ -870,6 +864,8 @@ def extract_document(blob, *, scope, anchors, receipt):
                             g = dict(g)
                             g["dep_incl_rou"] = g.pop("dep")
                             diag["rou_inclusion_evidence"] = proof
+                            if proof.get("method")=="asset_rollforward_sum":
+                                diag["asset_sum_check"]=comparison(proof["ppe"]["value"]+proof["rou"]["value"],g["dep_incl_rou"][0])
                     if set(g) not in COMPONENT_SETS:
                         diag["reason"] = "INCOMPLETE_OR_OVERLAPPING_COMPONENTS"
                         diag["reported_components"] = {k:a[0] for k,a in g.items()}
@@ -879,7 +875,8 @@ def extract_document(blob, *, scope, anchors, receipt):
                         "file": fname, "title": title, "scale": v["scale"], "cash": v["cash"],
                         "anchor_kind":anchor_kind, "anchor_value":v[anchor_kind],
                         "rou_inclusion_evidence":proof,"split_adjustment_evidence":split,
-                        "rounding_evidence":rounding,"anchor_checks":checks})
+                        "rounding_evidence":rounding,"anchor_checks":checks,
+                        "materiality_policy":POLICY,"materiality_checks":audit})
         for key in anchors:
             choices = found.get(key, [])
             if len(choices) == 1:
@@ -927,8 +924,11 @@ def recover_document(dart, *, current_rows, annual_rows, current, annual, year, 
         c = a["periods"]["current"]["value"]
         p = a["periods"].get("prior", {}).get("value")
         n = b["periods"]["current"]["value"] if b else None
-        for old, new in ((current.get("dna"), c), (current.get("_prev", {}).get("dna"), p), (annual.get("dna"), n)):
-            if old is not None and new is not None and old != new:
+        out["api_dna_checks"]={}
+        for key, old, new in (("current",current.get("dna"), c), ("prior_ytd",current.get("_prev", {}).get("dna"), p), ("prior_annual",annual.get("dna"), n)):
+            if old is not None and new is not None:
+                out["api_dna_checks"][key]=comparison(new,old)
+            if old is not None and new is not None and not within(new,old):
                 out["reason"] = "API_DOCUMENT_CONFLICT"
                 return out
         ttm = c if b is None else c + n - p

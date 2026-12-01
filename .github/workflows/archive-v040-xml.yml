@@ -1,0 +1,49 @@
+# V0.4.0-A 원본 공시 XML 아티팩트 보존 (원 아티팩트 2026-12-08 만료).
+# 원본을 git 에 올리지 않고, 같은 비공개 아티팩트로 다시 올려 보관 기간을 늘린다.
+# 이 브랜치(archive/v040-xml)에 push 할 때만 돈다. main 에는 넣지 않는다.
+name: archive-v040-xml
+on:
+  push:
+    branches: [archive/v040-xml]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  keep:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dna-xml-regression-inputs
+          run-id: 46576544831
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: inputs
+      - uses: actions/download-artifact@v4
+        with:
+          name: dna-source-replay-results
+          run-id: 46578339810
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: replay
+      - name: manifest 해시 검증 (불일치면 실패)
+        run: |
+          python3 - <<'PY'
+          import json, hashlib, zipfile, sys
+          m = json.load(open("inputs/manifest.json")); bad = 0
+          for r in m["rows"]:
+              a = hashlib.sha256(open("inputs/" + r["archive"], "rb").read()).hexdigest()
+              l = hashlib.sha256(open("inputs/" + r["layout"], "rb").read()).hexdigest()
+              p = hashlib.sha256(zipfile.ZipFile("inputs/" + r["archive"]).read(r["member"])).hexdigest()
+              ok = (a == r["archive_sha256"], p == r["primary_sha256"], l == r["layout_sha256"])
+              print(r["id"], r["report"], ok); bad += not all(ok)
+          print("mismatch", bad, "of", len(m["rows"])); sys.exit(1 if bad else 0)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: archive-dna-xml-regression-inputs
+          path: inputs
+          retention-days: 90
+      - uses: actions/upload-artifact@v4
+        with:
+          name: archive-dna-source-replay-results
+          path: replay
+          retention-days: 90

@@ -77,6 +77,7 @@ def run_one(cid, book, index, corp, dart, source):
           "document_reason":(item.get("recovery",{}).get("current") or {}).get("reason"),
           "diagnostics":(item.get("recovery",{}).get("current") or {}).get("diagnostics",[])[:12],
           "annual_reason":(item.get("recovery",{}).get("annual") or {}).get("reason"),
+          "annual_diagnostics":(item.get("recovery",{}).get("annual") or {}).get("diagnostics",[])[:12],
           "anchors":item.get("anchors")},ensure_ascii=False),flush=True)
     return item
 

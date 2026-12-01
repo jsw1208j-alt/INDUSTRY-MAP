@@ -5,7 +5,7 @@ filing was public earlier. Explicit approval is required for an as-of overlay.
 """
 import copy
 from tools.dna_rou_evidence import reviewed_proof
-from tools.dna_accounting_proofs import valid_asset_proof,valid_split_proof
+from tools.dna_accounting_proofs import valid_asset_proof,valid_split_proof,valid_rounding_proof
 import hashlib
 import json
 import re
@@ -73,9 +73,13 @@ def candidate(cid, snap, scope, result, observed_at, source, anchors):
         scale = p["scale"]
         cash = p.get("anchor_value",p.get("cash"))
         anchor = anchors[key] if type(anchors[key]) is int and kind=="cash" else anchors[key][kind]
-        for k, pair in p.get("anchor_checks",{}).items():
+        rounding=p.get("rounding_evidence")
+        checks=p.get("anchor_checks",{})
+        if rounding is not None and (kind!="cash" or not valid_rounding_proof(rounding,receipt,scope,period,scale,checks)):
+            raise ValueError("unverified rounding evidence")
+        for k, pair in checks.items():
             expected = anchors[key] if type(anchors[key]) is int and k=="cash" else anchors[key][k]
-            if pair["api"] != expected or abs(pair["note"]-expected)*2>scale:
+            if pair["api"] != expected or (abs(pair["note"]-expected)*2>scale and not (k=="adjustments" and rounding is not None)):
                 raise ValueError("additional anchor mismatch")
         if type(scale) is not int or scale not in {1,1000,1000000} or type(cash) is not int or type(anchor) is not int:
             raise ValueError("invalid unit or anchor")
@@ -84,7 +88,7 @@ def candidate(cid, snap, scope, result, observed_at, source, anchors):
         groups[key] = {"receipt":receipt, "filing_date":date, "value":p["value"],
                        "components":copy.deepcopy(comp), "scale":scale, "cash":p.get("cash"), "anchor":anchor,
                        "anchor_kind":kind,"anchor_value":cash,"anchor_checks":copy.deepcopy(p.get("anchor_checks",{})),
-                       "file":p["file"], "title":p["title"], "rou_inclusion_evidence":copy.deepcopy(proof),"split_adjustment_evidence":copy.deepcopy(split)}
+                       "file":p["file"], "title":p["title"], "rou_inclusion_evidence":copy.deepcopy(proof),"split_adjustment_evidence":copy.deepcopy(split),"rounding_evidence":copy.deepcopy(rounding)}
     ttm = groups["current"]["value"] + groups["prior_annual"]["value"] - groups["prior_ytd"]["value"]
     if ttm < 0 or type(result.get("ttm")) is not int or ttm != result["ttm"]:
         raise ValueError("TTM mismatch")

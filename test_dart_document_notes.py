@@ -302,3 +302,39 @@ class AutomaticAccountingProofTest(unittest.TestCase):
         self.assertEqual(a["periods"]["prior"]["value"],34)
         self.assertEqual(a["periods"]["current"]["split_adjustment_evidence"]["net"],70)
         self.assertEqual(extract_document(doc(x.replace("<TD>-30</TD>","<TD>-31</TD>")),scope="CFS",anchors={"current":{"adjustments":70},"prior":{"adjustments":65}},receipt=R)["status"],"HOLD")
+
+
+class AnnualAndRoundingTest(unittest.TestCase):
+    def test_annual_asset_totals_lx(self):
+        # FY2025 disclosed total amounts. Class split below is synthetic,
+        # used solely to exercise the multi-column header and sum checks.
+        def asset(title,header,opening,moves,dep_idx,closing):
+            labels=["기초 장부금액"]+["감가상각비, 유형자산" if i==dep_idx and "유형자산" in title else "감가상각" if i==dep_idx else "기타 변동 "+str(i) for i in range(len(moves))]+["기말 장부금액"]
+            nums=[opening]+moves+[closing]
+            rows="".join(f"<TR><TD>{name}</TD><TD>{v}</TD><TD>0</TD><TD>{v}</TD></TR>" for name,v in zip(labels,nums))
+            return f'<P>{title}</P><P>당기 (단위: 원)</P><TABLE><TR><TD></TD><TD>건물</TD><TD>기타</TD><TD>{header}</TD></TR>{rows}</TABLE>'
+        x=asset("15. 유형자산 (연결)","유형자산 합계",111129212477,[18301705638,-713671451,0,-15640641697,-460262630],3,112616342337)
+        x+=asset("17. 리스 (연결)","자산 합계",37621013253,[14790655088,-9527197551,-10839051102,25685459],2,32071105147)
+        x+='<P>32. 현금흐름표 (연결)</P><P>당기 (단위: 원)</P><TABLE><TR><TD>감가상각비</TD><TD>26479692799</TD></TR><TR><TD>무형자산상각비</TD><TD>10923893087</TD></TR><TR><TD>당기순이익조정을 위한 가감</TD><TD>70242277941</TD></TR></TABLE>'
+        a=extract_document(doc(x,"보고서"),scope="CFS",anchors={"current":{"adjustments":70242277941}},receipt="20260318008585")
+        self.assertEqual(a["status"],"OK")
+        self.assertEqual(a["periods"]["current"]["value"],37403585886)
+        self.assertEqual(a["periods"]["current"]["rou_inclusion_evidence"]["method"],"asset_rollforward_sum")
+        bad=x.replace("<TD>건물</TD><TD>기타</TD><TD>유형자산 합계","<TD>사용권자산</TD><TD>기타</TD><TD>유형자산 합계",1)
+        self.assertEqual(extract_document(doc(bad,"보고서"),scope="CFS",anchors={"current":{"adjustments":70242277941}},receipt="20260318008585")["status"],"HOLD")
+
+    def test_contec_rounding_only_with_independent_cash_and_exact_detail(self):
+        # Actual prior-YTD anchors; non-D&A detail condensed into a synthetic row.
+        rows=[("(1) 분기순이익(손실)",-15845310),("(2) 조정",9467506),
+              ("감가상각비",1931632),("무형자산상각비",3389776),("사용권자산상각비",852999),
+              ("기타 조정 항목",3293099),("(3) 운전자본 조정",-10294853),
+              ("(4) 영업에서 창출된 현금",-16672657)]
+        x='<P>전분기 (단위: 천원)</P><TABLE>'+''.join(f"<TR><TD>{n}</TD><TD>{v}</TD></TR>" for n,v in rows)+"</TABLE>"
+        anchors={"prior":{"cash":-16672657300,"adjustments":9467505414}}
+        a=extract_document(doc(x),scope="CFS",anchors=anchors,receipt=R)
+        self.assertEqual(a["status"],"OK")
+        self.assertEqual(a["periods"]["prior"]["value"],6174407000)
+        self.assertEqual(a["periods"]["prior"]["rounding_evidence"]["subtotal"],9467506000)
+        self.assertEqual(extract_document(doc(x),scope="CFS",anchors={"prior":{"adjustments":9467505414}},receipt=R)["status"],"HOLD")
+        self.assertEqual(extract_document(doc(x.replace("3293099","3293100")),scope="CFS",anchors=anchors,receipt=R)["status"],"HOLD")
+        self.assertEqual(extract_document(doc(x),scope="CFS",anchors={"prior":{"cash":-16672657300,"adjustments":9467504000}},receipt=R)["status"],"HOLD")

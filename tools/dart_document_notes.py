@@ -9,7 +9,7 @@ import unicodedata
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from tools.dna_rou_evidence import reviewed_proof
-from tools.dna_accounting_proofs import valid_asset_proof, valid_split_proof
+from tools.dna_accounting_proofs import valid_asset_proof, valid_split_proof, valid_rounding_proof
 from tools.dart_xbrl_notes import parse_xml, local, NoteError, receipt_from_rows, MAX_ZIP, MAX_XML, MAX_TOTAL, MAX_FILES
 
 NAMES = {
@@ -385,6 +385,45 @@ def all_anchors(rows, field):
     return {k:v["value"] for k,v in anchor_details(rows,field).items()}
 
 
+def detailed_adjustment_rows(table,scale):
+    """Recognize the explicit profit/adjustment/WC/cash bridge only.
+    A rounded subtotal is supported only if every displayed detail adds to it.
+    """
+    if scale not in (1000,1000000):
+        return None
+    rows=[]
+    for row in cells(table):
+        if len(row)!=2:
+            continue
+        label=normalized_label(row[0])
+        value=money(row[1],scale)
+        if value is None and compact(row[1]) in {"-","–"}:
+            value=0
+        rows.append((label,value))
+    names=(
+        {"분기순이익(손실)","분기순이익","당기순이익","당기순이익(손실)","당기순손익"},
+        {"조정","수익비용의조정","손익조정사항","조정사항"},
+        {"운전자본조정","운전자본의조정","영업활동으로인한자산부채의변동"},
+        CASH,
+    )
+    indices=[]
+    for choices in names:
+        found=[i for i,(name,val) in enumerate(rows) if name in choices and type(val) is int]
+        if len(found)!=1:
+            return None
+        indices.append(found[0])
+    i,j,k,q=indices
+    if not i<j<k<q or j!=i+1:
+        return None
+    details=[v for name,v in rows[j+1:k]]
+    profit,subtotal,wc,cash=[rows[n][1] for n in indices]
+    if not 2<=len(details)<=200 or any(type(v) is not int for v in details):
+        return None
+    if sum(details)!=subtotal or profit+subtotal+wc!=cash:
+        return None
+    return {"rows":details,"profit":profit,"subtotal":subtotal,"working_capital":wc,"cash":cash}
+
+
 def inspect_table(table, scale, period, adjustment_section=False):
     # The first pass supports period-separated two/three-column disclosure tables.
     # An explicit period marker can be in a cell inside the table.
@@ -439,6 +478,7 @@ def inspect_table(table, scale, period, adjustment_section=False):
                 result["reason"] = "ANCHOR_CONFLICT"
                 return result
             result[k] = vals[0]
+    result["rounding_detail"]=detailed_adjustment_rows(table,result["scale"])
     return result
 
 
@@ -514,13 +554,16 @@ def rollforward(table, period, scale, kind, title, fname):
         return None
     # Only one unambiguous total amount column. Complex dimensional tables HOLD.
     header=[(i,row) for i,row in enumerate(rows[:5]) if compact(row[-1] if row else "") in
-            {"공시금액","합계","자산의분류합계","장부금액합계"}]
+            {"공시금액","합계","자산의분류합계","장부금액합계","자산합계","유형자산합계","사용권자산합계"}]
     if len(header)!=1:
         return None
     ix,h=header[0]
     width=len(h)
     if width<2:
         return None
+    class_count=sum(bool(compact(c)) for c in h)
+    if class_count>1 and any("사용권자산" in compact(c) for c in h[:-1]) and kind=="ppe":
+        return None  # cannot sum a PPE total already containing ROU with a separate ROU total
     opening=closing=None
     dep_index=None
     moves=[]
@@ -530,9 +573,26 @@ def rollforward(table, period, scale, kind, title, fname):
         labels=[normalized_label(x) for x in row[:-1] if compact(x)]
         if not labels:
             continue
-        label=labels[-1]
-        if label in {"유형자산의변동에대한조정","사용권자산의변동에대한조정"} and not compact(row[-1]):
+        # First identify the row label immediately before all numeric class columns.
+        # This supports grouped labels/rowspans without inferring a missing number.
+        if closing is not None and normalized_label(row[0]) in {
+            "유형자산기타변동에대한기술","사용권자산기타변동에대한기술"}:
             continue
+        if normalized_label(row[0]) in {"유형자산의변동에대한조정","사용권자산의변동에대한조정"} and not compact(row[-1]):
+            continue
+        amounts=[]
+        for cell in reversed(row):
+            v=money(cell,scale)
+            if v is None and compact(cell) in {"-","–"}:
+                v=0
+            if v is None:
+                break
+            amounts.insert(0,v)
+        if not amounts or len(amounts)!=class_count or len(row)<=len(amounts):
+            return None
+        label=normalized_label(row[-len(amounts)-1])
+        if class_count>1 and sum(amounts[:-1])!=amounts[-1]:
+            return None
         n=money(row[-1],scale)
         if n is None:
             if compact(row[-1]) in {"-","–"}:
@@ -550,7 +610,8 @@ def rollforward(table, period, scale, kind, title, fname):
                 return None
             closing=n
         elif opening is not None:
-            if label in {"감가상각","감가상각비","사용권자산감가상각비","유형자산감가상각비"}:
+            if label in {"감가상각","감가상각비","사용권자산감가상각비","유형자산감가상각비",
+                         "감가상각비,유형자산","감가상각비,사용권자산"}:
                 if dep_index is not None or n>=0:
                     return None
                 dep_index=len(moves)
@@ -779,9 +840,21 @@ def extract_document(blob, *, scope, anchors, receipt):
                     if not comparable:
                         diag["reason"]="NOTE_ANCHOR_ABSENT"
                         continue
-                    if any(abs(v[k]-available[k])*2>v["scale"] for k in comparable):
-                        diag["reason"]="NOTE_ANCHOR_MISMATCH"
-                        continue
+                    checks={k:{"note":v[k],"api":available[k]} for k in comparable}
+                    mismatches=[k for k in comparable if abs(v[k]-available[k])*2>v["scale"]]
+                    rounding=None
+                    if mismatches:
+                        detail=v.get("rounding_detail")
+                        if mismatches==["adjustments"] and detail and split is None:
+                            candidate={"method":"rounded_adjustment_rows","receipt":receipt,"scope":scope,
+                                       "period":key,"scale":v["scale"],"file":fname,"title":title,**detail}
+                            if valid_rounding_proof(candidate,receipt,scope,key,v["scale"],checks):
+                                rounding=candidate
+                        if rounding is None:
+                            diag["reason"]="NOTE_ANCHOR_MISMATCH"
+                            diag["anchor_differences_won"]={k:v[k]-available[k] for k in comparable}
+                            continue
+                        diag["rounding_evidence"]=rounding
                     anchor_kind = "cash" if "cash" in comparable else "adjustments"
                     g = v["values"]
                     if any(len(a) != 1 or a[0] < 0 for a in g.values()):
@@ -806,7 +879,7 @@ def extract_document(blob, *, scope, anchors, receipt):
                         "file": fname, "title": title, "scale": v["scale"], "cash": v["cash"],
                         "anchor_kind":anchor_kind, "anchor_value":v[anchor_kind],
                         "rou_inclusion_evidence":proof,"split_adjustment_evidence":split,
-                        "anchor_checks":{k:{"note":v[k],"api":available[k]} for k in comparable}})
+                        "rounding_evidence":rounding,"anchor_checks":checks})
         for key in anchors:
             choices = found.get(key, [])
             if len(choices) == 1:

@@ -991,6 +991,8 @@ def normalize_dart(rec, today):
         "prior_annual_report": annual_al.get("_dna_audit", {"current": "NO_REPORT"}),
         "ttm": dna_ttm_reason,
     }
+    if "xbrl_dna" in rec:
+        fin["_dna_audit"]["xbrl"] = rec["xbrl_dna"]
     sh = shares_struct(rec.get("stock"))
     if sh:
         fin["shares"] = sh
@@ -1127,14 +1129,32 @@ def collect_dart(d, m, ids, today, log=print, deadline=None, hist_years=None, ha
                 fs = d.get("fnlttSinglAcntAll.json", corp_code=corp[cid], bsns_year=latest[0], reprt_code=latest[1], fs_div="OFS")
             rec["all"] = extract_all(fs.get("list", []))
             rec["all_fs"] = fs_div
+            annual_rows = []
             if latest[1] != "11011" and rec["all"]:
                 # 최근 4분기 합(TTM)용 작년 사업보고서. 작년 같은 시점 누적은 이번 보고서의 전기 칸에 이미 있다
                 try:
                     fa = d.get("fnlttSinglAcntAll.json", corp_code=corp[cid], bsns_year=str(int(latest[0]) - 1),
                                reprt_code="11011", fs_div=fs_div)
-                    rec["all_annual"] = extract_all(fa.get("list", []))
+                    annual_rows = fa.get("list", [])
+                    rec["all_annual"] = extract_all(annual_rows)
                 except FetchError as e:
                     log("  %s 작년 사업보고서 실패: %s" % (cid, e))
+            # Research-only opt-in; no network change to normal card collection.
+            if os.environ.get("CARDS_XBRL_DNA") == "1" and "dna" not in ttm_from(
+                    rec["all"], rec.get("all_annual"), latest[1] == "11011"):
+                from tools.dart_xbrl_notes import recover_ttm
+                expected = "CFS" if ps[latest].get("_fs", "연결") == "연결" else "OFS"
+                if fs_div == expected:
+                    recovery = recover_ttm(d, current_rows=fs.get("list", []), annual_rows=annual_rows,
+                        current=rec["all"], annual=rec.get("all_annual") or {},
+                        year=latest[0], report=latest[1], scope=fs_div)
+                    rec["xbrl_dna"] = recovery
+                    if recovery["status"] == "OK":
+                        rec["all"]["dna"] = recovery["dna"]
+                        rec["all"].setdefault("_how", {})["dna"] = "xbrl"
+                        if latest[1] != "11011":
+                            rec["all"].setdefault("_prev", {})["dna"] = recovery["prior_ytd"]
+                            rec.setdefault("all_annual", {})["dna"] = recovery["prior_annual"]
             st = d.get("stockTotqySttus.json", corp_code=corp[cid], bsns_year=latest[0], reprt_code=latest[1])
             rec["stock"] = stock_from(st.get("list", []))
             # 2026-11-28 첫 수집: 최신 분기보고서로는 560곳 중 214곳만 주식 수가 나왔다 → 같은 해 반기, 작년 사업보고서 순으로 더 찾는다

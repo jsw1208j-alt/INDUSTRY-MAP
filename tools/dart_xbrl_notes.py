@@ -262,6 +262,7 @@ def extract_dna(blob, *, scope, periods, receipt):
         # We only accept one economic entity per archive/period. Files that
         # contain different entities or conflicting facts stay HOLD.
         facts, candidates = [], set()
+        rejected = {}
         for fname, root, ns in docs:
             if root.tag != f"{{{X}}}xbrl":
                 continue
@@ -271,19 +272,35 @@ def extract_dna(blob, *, scope, periods, receipt):
                 if not ifrs(tax) and ("depreciat" in concept.lower() or "amortis" in concept.lower() or "amortiz" in concept.lower()):
                     if len(candidates) < 100:
                         candidates.add(concept)
+                relevant = concept in ADJUSTMENTS.keys() | GENERIC.keys() or any(
+                    word in concept.lower() for word in ("depreciat", "amortis", "amortiz"))
+                def reject(reason):
+                    if relevant:
+                        key = (concept, reason)
+                        if key in rejected or len(rejected) < 200:
+                            rejected[key] = rejected.get(key, 0) + 1
                 if not ifrs(tax) or concept not in ADJUSTMENTS.keys() | GENERIC.keys() | CFO:
+                    reject("UNMAPPED_CONCEPT")
                     continue
                 cid = fact.get("contextRef")
-                if cid not in cs or fact.get("unitRef") not in us or len(fact):
+                if cid not in cs:
+                    reject("CONTEXT_SCOPE_OR_DIMENSIONS")
+                    continue
+                if fact.get("unitRef") not in us or len(fact):
+                    reject("UNIT_OR_NONSCALAR")
                     continue
                 v = exact_integer(fact.text)
                 if v is None:
+                    reject("NONINTEGER_OR_MISSING")
                     continue
+                if concept in GENERIC and not roles.get(concept):
+                    reject("NO_RECONCILIATION_ROLE")
                 facts.append({"concept": concept, "value": v, "context": cid,
                               "entity": cs[cid][0], "start": cs[cid][1], "end": cs[cid][2],
                               "file": fname, "decimals": fact.get("decimals"),
                               "roles": sorted(roles.get(concept, ()))})
         out["candidate_extension_concepts"] = sorted(candidates)
+        out["rejected_concepts"] = [{"concept": k[0], "reason": k[1], "count": n} for k,n in sorted(rejected.items())]
         bound_entities = set()
         for name, p in periods.items():
             matched = [f for f in facts if f["start"] == p["start"] and f["end"] == p["end"]]

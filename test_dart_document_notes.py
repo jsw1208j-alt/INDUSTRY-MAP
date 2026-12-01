@@ -9,7 +9,7 @@ A = "20260310003071"
 # https://samara.kr/disclosure/20261116001915
 # https://samara.kr/disclosure/20260310003071
 CUR = (716901987, 23581767, 30356085, 2488690782)
-PRE = (634868694, 20387337, 30984556, 1540000000)
+PRE = (634868694, 20387337, 30984556, 1234492255)
 ANN = (862136548, 21413282, 41129585, 1539062433)
 
 
@@ -43,8 +43,8 @@ class DocumentNoteTest(unittest.TestCase):
             def raw(self,endpoint,**kw):
                 self_endpoint=endpoint
                 return doc(table("당기",ANN)) if kw["rcept_no"]==A else doc(table("당분기",CUR)+table("전분기",PRE))
-        r=recover_document(Dart(), current_rows=anchor(CUR[3]*1000,PRE[3]*1000),
-            annual_rows=anchor(ANN[3]*1000-155,receipt=A),current={},annual={},year=2026,report="11014",scope="CFS")
+        r=recover_document(Dart(), current_rows=anchor(2488690782250,1234492254539),
+            annual_rows=anchor(1539062432845,receipt=A),current={},annual={},year=2026,report="11014",scope="CFS")
         self.assertEqual((r["status"],r["ttm"]),("OK",1009278667000))
 
     def test_scope(self):
@@ -73,3 +73,15 @@ class DocumentNoteTest(unittest.TestCase):
     def test_other_note(self):
         r=extract_document(doc(table("당분기",CUR),"10. 유형자산 (연결)"),scope="CFS",anchors={"current":CUR[3]*1000},receipt=R)
         self.assertEqual(r["status"],"HOLD")
+
+    def test_external_dart_dtd_not_loaded(self):
+        b=io.BytesIO()
+        with zipfile.ZipFile(b,"w") as z:
+            z.writestr("doc.xml", '<!DOCTYPE DOCUMENT SYSTEM "dart3.dtd"><DOCUMENT><P>25. 연결현금흐름표 (연결)</P>'+table("당분기",CUR)+'</DOCUMENT>')
+        self.assertEqual(extract_document(b.getvalue(),scope="CFS",anchors={"current":CUR[3]*1000},receipt=R)["status"],"OK")
+
+    def test_internal_dtd_rejected(self):
+        b=io.BytesIO()
+        with zipfile.ZipFile(b,"w") as z:
+            z.writestr("doc.xml", '<!DOCTYPE DOCUMENT [<!ENTITY evil "abc">]><DOCUMENT>&evil;</DOCUMENT>')
+        self.assertEqual(extract_document(b.getvalue(),scope="CFS",anchors={"current":1},receipt=R)["status"],"HOLD")

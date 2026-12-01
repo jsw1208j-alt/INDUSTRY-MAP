@@ -3,8 +3,10 @@ Accept only explicitly scoped numbered cash-flow notes, labeled periods/units,
 complete D&A components and cash-generated-from-operations cross-check.
 """
 import re
+import io
+import zipfile
 import unicodedata
-from tools.dart_xbrl_notes import unpack, local, NoteError, receipt_from_rows
+from tools.dart_xbrl_notes import parse_xml, local, NoteError, receipt_from_rows, MAX_ZIP, MAX_XML, MAX_TOTAL, MAX_FILES
 
 NAMES = {
     "감가상각비": "dep", "유형자산감가상각비": "dep", "유형자산의감가상각비": "dep",
@@ -18,6 +20,38 @@ CURRENT = {"당기", "당분기", "당반기", "당기누적", "당분기누적"
 PRIOR = {"전기", "전분기", "전반기", "전기누적", "전분기누적", "전반기누적"}
 UNIT = {"원": 1, "천원": 1000, "백만원": 1000000}
 HEAD = re.compile(r"^\d{1,3}[.．]\s*(?:(연결|별도)\s*)?현금흐름표\s*(?:\((연결|별도)\))?$")
+
+
+def unpack_document(blob):
+    """DART XML may contain a bare external DTD declaration. Strip only that
+    exact declaration; never load it, and reject internal subsets/entities."""
+    if not isinstance(blob, bytes) or len(blob) > MAX_ZIP or not zipfile.is_zipfile(io.BytesIO(blob)):
+        raise NoteError("INVALID_DOCUMENT_ZIP")
+    docs = []
+    with zipfile.ZipFile(io.BytesIO(blob)) as z:
+        infos = z.infolist()
+        if len(infos) > MAX_FILES or sum(i.file_size for i in infos) > MAX_TOTAL:
+            raise NoteError("ZIP_EXPANSION_LIMIT")
+        names = set()
+        for info in infos:
+            if info.is_dir() or not info.filename.lower().endswith(".xml"):
+                continue
+            if info.filename in names or info.flag_bits & 1 or info.file_size > MAX_XML:
+                raise NoteError("DOCUMENT_MEMBER_INVALID")
+            names.add(info.filename)
+            with z.open(info) as f:
+                raw = f.read(MAX_XML + 1)
+            if len(raw) > MAX_XML:
+                raise NoteError("XML_SIZE_LIMIT")
+            # Permit only the standard DART document external DTD syntax.
+            # No general external DOCTYPE or internal entity declaration.
+            raw = re.sub(rb"""<!DOCTYPE\s+DOCUMENT\s+SYSTEM\s+(['"])dart[0-9]*\.dtd\1\s*>""",
+                         b"", raw, count=1, flags=re.I)
+            root, ns = parse_xml(raw)
+            docs.append((info.filename, root, ns))
+    if not docs:
+        raise NoteError("EMPTY_DOCUMENT")
+    return docs
 
 
 def compact(s):
@@ -133,7 +167,7 @@ def extract_document(blob, *, scope, anchors, receipt):
             raise NoteError("BAD_SCOPE_OR_RECEIPT")
         if not anchors or any(type(v) is not int for v in anchors.values()):
             raise NoteError("MISSING_CASH_GENERATED_ANCHOR")
-        docs = unpack(blob)
+        docs = unpack_document(blob)
         expected = "연결" if scope == "CFS" else "별도"
         found = {}
         for fname, root, _ in docs:
@@ -164,6 +198,8 @@ def extract_document(blob, *, scope, anchors, receipt):
                     continue
                 v = inspect_table(data, scale, period)
                 if not v["values"]:
+                    if not v["reason"]:
+                        period, scale = v["period"], v["scale"]
                     continue
                 key = v["period"]
                 diag = {"file": fname, "title": title, "period": key, "reason": v["reason"],
@@ -203,6 +239,9 @@ def recover_document(dart, *, current_rows, annual_rows, current, annual, year, 
     out = {"status": "HOLD", "reason": "UNVERIFIED", "current": None, "annual": None}
     receipt = receipt_from_rows(current_rows)
     ar = receipt_from_rows(annual_rows) if report != "11011" else None
+    if report not in {"11013", "11012", "11014", "11011"}:
+        out["reason"] = "UNSUPPORTED_REPORT"
+        return out
     if not receipt or (report != "11011" and not ar):
         out["reason"] = "RECEIPT_UNVERIFIED"
         return out

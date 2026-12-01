@@ -195,3 +195,8 @@ class DocumentNoteTest(unittest.TestCase):
     def test_explicit_rou_included_and_separate_rou_is_held(self):
         x=table("당분기",CUR).replace("<TD>감가상각비</TD>","<TD>감가상각비(사용권자산 포함)</TD>")
         self.assertEqual(extract_document(doc(x),scope="CFS",anchors={"current":CUR[3]*1000},receipt=R)["status"],"HOLD")
+
+    def test_middle_dot_normalization(self):
+        for dot in ("ㆍ","·","ᆞ","･","・"):
+            rows=[{"sj_div":"CF","account_nm":"기타 현금의 유출 없는 수익"+dot+"비용등","thstrm_amount":"54244441700"}]
+            self.assertEqual(all_anchors(rows,"thstrm_amount"),{"adjustments":54244441700})

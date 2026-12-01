@@ -267,7 +267,7 @@ def normalized_label(name):
     s = compact(name)
     s = re.sub(r"^(?:[ⅠⅡⅢⅣⅤⅥIVX]+[.]|\d+[.]|\(\d+\))", "", s)
     s = re.sub(r"\((?:주석?)?\d+(?:,\d+)*\)$", "", s)
-    return s.replace("ㆍ","").replace("·","")
+    return re.sub(r"[ㆍ·ᆞ･・]", "", s)
 
 
 def anchor_details(rows, field):

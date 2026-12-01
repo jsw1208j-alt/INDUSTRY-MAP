@@ -6,6 +6,8 @@ import re
 import io
 import zipfile
 import unicodedata
+import xml.etree.ElementTree as ET
+from html.parser import HTMLParser
 from tools.dart_xbrl_notes import parse_xml, local, NoteError, receipt_from_rows, MAX_ZIP, MAX_XML, MAX_TOTAL, MAX_FILES
 
 NAMES = {
@@ -38,7 +40,99 @@ def escape_literal_ampersands(raw):
     return _AMP.sub(sub, raw), n
 
 
-def unpack_document(blob, receipt):
+class _NoteFragments(HTMLParser):
+    """Locate exact source spans only; never accept numbers from HTML recovery.
+    Each selected span is subsequently parsed by the strict XML parser.
+    """
+    def __init__(self, source):
+        super().__init__(convert_charrefs=True)
+        self.source = source
+        self.offsets = [0]
+        for match in re.finditer("\n", source):
+            self.offsets.append(match.end())
+        self.events = []
+        self.table = None
+        self.depth = 0
+        self.block = None
+
+    def pos(self):
+        line, col = self.getpos()
+        return self.offsets[line-1] + col
+
+    def endpos(self):
+        end = self.source.find(">", self.pos())
+        if end < 0:
+            raise NoteError("UNCLOSED_FRAGMENT")
+        return end+1
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "table":
+            if self.table is None:
+                self.table, self.depth = self.pos(), 1
+            else:
+                self.depth += 1
+        elif self.table is None and tag in {"p", "title", "subtitle", "caption", "span"}:
+            if self.block is None:
+                self.block = [tag, self.pos(), [], 1]
+            elif self.block[0] == tag:
+                self.block[3] += 1
+
+    def handle_data(self, data):
+        if self.table is None and self.block is not None:
+            self.block[2].append(data)
+
+    def handle_endtag(self, tag):
+        if tag == "table" and self.table is not None:
+            self.depth -= 1
+            if self.depth == 0:
+                self.events.append(("table", "", self.source[self.table:self.endpos()]))
+                self.table = None
+        elif self.table is None and self.block is not None and tag == self.block[0]:
+            self.block[3] -= 1
+            if self.block[3] == 0:
+                _, start, text, _ = self.block
+                self.events.append(("text", " ".join("".join(text).split()),
+                                    self.source[start:self.endpos()]))
+                self.block = None
+
+
+def extract_note_fragments(raw, scope):
+    """When unrelated document XML is malformed, isolate a scoped note.
+    A tolerant locator provides boundaries only. All selected elements must
+    independently pass strict XML parsing; malformed target tables HOLD.
+    """
+    source = raw.decode("utf-8-sig")
+    if re.search(r"<!\s*(DOCTYPE|ENTITY)", source, re.I) or "\x00" in source:
+        raise NoteError("UNSAFE_XML")
+    if not re.search(r"<DOCUMENT(?:\s|>)", source) or not re.search(r"</DOCUMENT>\s*$", source):
+        raise NoteError("DOCUMENT_BOUNDARY_UNVERIFIED")
+    if set(re.findall(r"&([A-Za-z_:][A-Za-z0-9_.:-]*);", source)) - {"amp","lt","gt","quot","apos"}:
+        raise NoteError("UNKNOWN_NAMED_ENTITY")
+    scanner = _NoteFragments(source)
+    scanner.feed(source)
+    scanner.close()
+    expected = "연결" if scope == "CFS" else "별도"
+    root = ET.Element("DOCUMENT")
+    active = False
+    count = 0
+    for kind, text, fragment in scanner.events:
+        if kind == "text":
+            head = HEAD.fullmatch(text)
+            if head:
+                active = {x for x in head.groups() if x} == {expected}
+                if active:
+                    count += 1
+            elif re.match(r"^\d{1,3}[.．]\s*\S", text):
+                active = False
+        if active:
+            node, _ = parse_xml(fragment.encode("utf-8"))
+            root.append(node)
+    if count != 1:
+        raise NoteError("SCOPED_NOTE_COUNT_" + str(count))
+    return root
+
+
+def unpack_document(blob, receipt, scope):
     """DART XML may contain a bare external DTD declaration. Strip only that
     exact declaration; never load it, and reject internal subsets/entities."""
     if not isinstance(blob, bytes) or len(blob) > MAX_ZIP or not zipfile.is_zipfile(io.BytesIO(blob)):
@@ -68,10 +162,17 @@ def unpack_document(blob, receipt):
             raw = re.sub(rb"""<!DOCTYPE\s+DOCUMENT\s+SYSTEM\s+(['"])dart[0-9]*\.dtd\1\s*>""",
                          b"", raw, count=1, flags=re.I)
             raw, repairs = escape_literal_ampersands(raw)
-            root, ns = parse_xml(raw)
+            mode = "strict_document"
+            try:
+                root, ns = parse_xml(raw)
+            except NoteError as exc:
+                if str(exc) != "INVALID_XML":
+                    raise
+                root = extract_note_fragments(raw, scope)
+                mode = "strict_note_fragments"
             if local(root.tag).upper() != "DOCUMENT":
                 raise NoteError("UNEXPECTED_DOCUMENT_ROOT")
-            docs.append((info.filename, root, repairs))
+            docs.append((info.filename, root, repairs, mode))
     if not docs:
         raise NoteError("EMPTY_DOCUMENT")
     return docs
@@ -193,11 +294,11 @@ def extract_document(blob, *, scope, anchors, receipt):
             raise NoteError("BAD_SCOPE_OR_RECEIPT")
         if not anchors or any(type(v) is not int for v in anchors.values()):
             raise NoteError("MISSING_CASH_GENERATED_ANCHOR")
-        docs = unpack_document(blob, receipt)
+        docs = unpack_document(blob, receipt, scope)
         expected = "연결" if scope == "CFS" else "별도"
         found = {}
-        for fname, root, repairs in docs:
-            out.setdefault("xml_repairs", []).append({"file": fname, "literal_ampersands": repairs})
+        for fname, root, repairs, mode in docs:
+            out.setdefault("xml_repairs", []).append({"file": fname, "literal_ampersands": repairs, "parse_mode": mode})
             active, period, scale, title = False, None, None, ""
             for kind, data in blocks(root):
                 if kind == "text":

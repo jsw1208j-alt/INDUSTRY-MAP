@@ -119,3 +119,24 @@ class DocumentNoteTest(unittest.TestCase):
     def test_two_period_columns_still_held(self):
         x="<P>(단위 : 천원)</P><TABLE><TR><TD>과목</TD><TD>당분기</TD><TD>전분기</TD></TR><TR><TD>감가상각비</TD><TD>10</TD><TD>20</TD></TR></TABLE>"
         self.assertEqual(extract_document(doc(x),scope="CFS",anchors={"current":1},receipt=R)["status"],"HOLD")
+
+    def test_invalid_unrelated_markup_strict_note_fragments(self):
+        def header(p):
+            return f"<TABLE><TR><TD>{p}</TD><TD>(단위 : 천원)</TD></TR></TABLE>"
+        def data(v):
+            return table("당분기",v).split("</P>",1)[1]
+        xml = "<DOCUMENT><BODY><P>unrelated 5 < 10</P><P>25. 연결현금흐름표 (연결)</P>"+header("당분기")+data(CUR)+header("전분기")+data(PRE)+"<P>26. 기타</P></BODY></DOCUMENT>"
+        b=io.BytesIO()
+        with zipfile.ZipFile(b,"w") as z:
+            z.writestr(R+".xml",xml)
+        a=extract_document(b.getvalue(),scope="CFS",anchors={"current":CUR[3]*1000,"prior":PRE[3]*1000},receipt=R)
+        self.assertEqual(a["status"],"OK")
+        self.assertEqual(a["xml_repairs"][0]["parse_mode"],"strict_note_fragments")
+
+    def test_invalid_target_table_not_recovered(self):
+        xml = "<DOCUMENT><BODY><P>bad < 10</P><P>25. 연결현금흐름표 (연결)</P>"+table("당분기",CUR).replace("<TD>716,901,987</TD>","<TD>716,901,987 < 2</TD>")+"</BODY></DOCUMENT>"
+        b=io.BytesIO()
+        with zipfile.ZipFile(b,"w") as z:
+            z.writestr(R+".xml",xml)
+        a=extract_document(b.getvalue(),scope="CFS",anchors={"current":CUR[3]*1000},receipt=R)
+        self.assertEqual(a["status"],"HOLD")

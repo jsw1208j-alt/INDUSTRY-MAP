@@ -36,8 +36,10 @@ def main(job):
     cap = int(job.get("max_calls", 12000))
     d = bc.Dart(os.environ["DART_API_KEY"], pause=0.12)
     m = bc.read_map()
-    cc = d.corp_codes()
-    ids = sorted(c for c in bc.companies(m) if bc.stock_code(m, c) and bc.stock_code(m, c) in cc)
+    # 고유번호는 filing_history 가 받아 둔 기업개황에서 (corpCode.xml 은 크고 가끔 시간 초과)
+    info = json.loads(Path("research/m1/out/company_info.json").read_text(encoding="utf-8"))
+    corp = {cid: v["corp_code"] for cid, v in info.items() if v.get("corp_code")}
+    ids = sorted(c for c in bc.companies(m) if c in corp)
     OUT.mkdir(parents=True, exist_ok=True); RAW.mkdir(parents=True, exist_ok=True)
     years = range(int(job.get("from_year", 2015)), today.year + 1)
     want = [(str(y), r) for y in years for r in REPORTS if due_ok(y, r, today)]
@@ -57,7 +59,7 @@ def main(job):
             rec = None
             for fs in (first, "OFS" if first == "CFS" else "CFS"):
                 try:
-                    res = d.get("fnlttSinglAcntAll.json", corp_code=cc[bc.stock_code(m, cid)], bsns_year=y, reprt_code=r, fs_div=fs)
+                    res = d.get("fnlttSinglAcntAll.json", corp_code=corp[cid], bsns_year=y, reprt_code=r, fs_div=fs)
                 except bc.FetchError as e:
                     rec = {"err": str(e)[:120]}; stats["err"] += 1
                     break

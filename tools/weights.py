@@ -253,6 +253,17 @@ def status(rows, as_of=None):
             key = (r.get("co"), r.get("via"), r["date"], norm(r["party"]))
             matches[key].append(rcp)
 
+    # 2026-12-01: 같은 회사가 그날 낸 새 계약이 딱 하나면, 상대방이 서로 어긋나지만 않으면(한쪽이 비었거나 한쪽이 다른 쪽을 포함) 잇는다.
+    #   실제 90건 중 원계약 상대방을 못 읽었거나('Orsted…' ↔ 빈칸) 묶음으로 적은 경우('서울교통공사' ↔ '각 수요기관(서울교통공사,…)') 9건.
+    #   '(주)금양' ↔ '한국토지주택공사' 처럼 둘 다 있고 다르면 잇지 않는다.
+    by_day = defaultdict(list)
+    for rcp, r in order:
+        if r.get("kind") == "수주" and not r.get("fix") and r.get("date"):
+            by_day[(r.get("co"), r.get("via"), r["date"])].append(rcp)
+
+    def fits(a, b):
+        return not a or not b or a in b or b in a
+
     linked = {}
     for rcp, r in order:
         if r.get("kind") != "수주 해지":
@@ -263,11 +274,16 @@ def status(rows, as_of=None):
         disclosed = r.get("date") or ""
         key = (r.get("co"), r.get("via"), original_date, party)
         candidates = [i for i in matches.get(key, []) if (original_date, i) < (disclosed, rcp)]
+        how = None
+        if not candidates and original_date:
+            day = [i for i in by_day.get((r.get("co"), r.get("via"), original_date), []) if (original_date, i) < (disclosed, rcp)]
+            if len(day) == 1 and fits(party, norm(rows[day[0]].get("party"))):
+                candidates, how = day, "공시일 유일"
         info[rcp] = {"st": "해지 공시", "cand": len(candidates)}
         if len(candidates) != 1:
             continue
         original = candidates[0]
-        info[rcp] = {"st": "해지 공시", "orig": original}
+        info[rcp] = {"st": "해지 공시", "orig": original, "m": how}
         if effective and effective >= original_date:
             info[rcp]["effective_on"] = effective
             linked[original] = (rcp, effective, max(effective, disclosed))

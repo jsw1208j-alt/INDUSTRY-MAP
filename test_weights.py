@@ -247,6 +247,21 @@ class Weights(unittest.TestCase):
         self.assertEqual((m["c"]["party"], m["c"]["original_date"]), ("Y", "2026-02-02"))
         self.assertIn("d", m)
 
+    def test_cancel_same_day_unique_fallback(self):
+        """원계약 상대방을 못 읽었거나 묶음 표기면, 그날 그 회사의 새 계약이 하나일 때만 잇는다. 상대방이 서로 다르면 잇지 않는다"""
+        def rows_with(orig_party, notice_party, extra=False):
+            rows = {"1": {"co": "a", "date": "2025-07-08", "kind": "수주", "party": orig_party},
+                    "c": {"co": "a", "date": "2026-04-27", "kind": "수주 해지", "party": notice_party, "original_date": "2025-07-08"}}
+            if extra:
+                rows["2"] = {"co": "a", "date": "2025-07-08", "kind": "수주", "party": None}
+            return rows
+        st = W.status(rows_with(None, "Orsted Hornsea Project Four Limited"), "2026-12-01")
+        self.assertEqual((st["c"].get("orig"), st["c"].get("m"), st["1"]["st"]), ("1", "공시일 유일", "해지됨"))
+        st = W.status(rows_with("각 수요기관(서울교통공사,경기도부천시)", "서울교통공사"), "2026-12-01")
+        self.assertEqual(st["c"].get("orig"), "1")                                   # 묶음 표기 안에 들어 있음
+        self.assertNotIn("orig", W.status(rows_with("한국토지주택공사(LH)", "(주)금양"), "2026-12-01")["c"])   # 서로 다름
+        self.assertNotIn("orig", W.status(rows_with(None, "Orsted", extra=True), "2026-12-01")["c"])       # 그날 계약 둘
+
     def test_original_filing_date_real_wording(self):
         """2026-12-01: 실제 해지 공시 원문 표기 (main 의 '최초 공시일자' 라벨은 90건 중 0건에 있었다)"""
         import filings as F

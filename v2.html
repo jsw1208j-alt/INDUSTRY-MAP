@@ -3645,7 +3645,7 @@ body.sheet-on { overflow: hidden; }
     }
     if (s && s.st === "해지 공시") {
       t.push(s.orig && s.m !== "유일 후보"
-        ? '<a href="' + esc(dartUrl(s.orig)) + '" target="_blank" rel="noopener">원공시 ↗</a>' + (s.effective_on ? " · 효력일 " + esc(s.effective_on) : " · 효력일 미확인 (공시일부터 뺌)")
+        ? '<a href="' + esc(dartUrl(s.orig)) + '" target="_blank" rel="noopener">원공시 ↗</a>' + (s.m === "공시일 유일" ? " (그날 낸 계약이 하나뿐이라 이었음)" : "") + (s.effective_on ? " · 효력일 " + esc(s.effective_on) : " · 효력일 미확인 (공시일부터 뺌)")
         : "해지 대상 계약 미확인 · 공시 원문 참고");
     }
     if (r.kind === "수주") t.push("매출 반영 " + esc((WT && WT.rev) || "미확인"));

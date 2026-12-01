@@ -864,9 +864,15 @@ def extract_document(blob, *, scope, anchors, receipt):
                         proof = build_coverage(classified,receipt,scope,key,g["dep"][0],
                                                g["ip"][0] if "ip" in g else None,seen_assets)
                         if proof is None:
-                            # Keep the established evidence routes for existing benchmarks.
-                            proof = (automatic_asset_proof(assets,receipt,scope,key,g["dep"][0]) or
-                                     reviewed_proof(receipt, scope, key, g["dep"][0]))
+                            # Do not bypass contradictory classified evidence by falling back.
+                            # If the new engine cannot yet establish both classes, legacy
+                            # evidence remains eligible, subject to independent review.
+                            known={c for a in classified if a["period"]==key for c in a["by_class"]}
+                            if not {"ppe","rou"}<=known:
+                                proof = (automatic_asset_proof(assets,receipt,scope,key,g["dep"][0]) or
+                                         reviewed_proof(receipt, scope, key, g["dep"][0]))
+                            else:
+                                diag["asset_coverage_conflict"]=True
                         if proof:
                             g = dict(g)
                             label="dep_incl_rou_ip" if proof.get("method")=="asset_class_coverage_v1" and "ip" in proof["includes"] else "dep_incl_rou"

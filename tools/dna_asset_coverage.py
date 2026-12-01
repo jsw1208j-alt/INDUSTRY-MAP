@@ -96,12 +96,12 @@ def parse_matrix(rows,kind,period,scale,mode):
     """Raw rectangular leaf table; explicit class/amount header and total required."""
     if kind not in KINDS or period not in {"current","prior"} or scale not in UNIT.values():
         return None
-    if not isinstance(rows,list) or not 4<=len(rows)<=200: return None
+    if not isinstance(rows,list) or not 3<=len(rows)<=200: return None
     if any(not isinstance(row,list) or len(row)>80 or any(not isinstance(c,str) for c in row) for row in rows): return None
     rows=[row for row in rows if any(norm(c) for c in row)]
     if not rows: return None
     h=rows[0]
-    if len(h)<4 or any(len(row)!=len(h) for row in rows): return None
+    if len(h)<3 or any(len(row)!=len(h) for row in rows): return None
     head_classes=[asset_class(x,kind) for x in h[1:]]
     head_moves=[movement(x) for x in h[1:]]
     # Exact semantic labels, never infer orientation from numbers.
@@ -179,7 +179,7 @@ def evidence(root,scope,fname,interim):
                 c=next(c for c in row if norm(c))
                 np,ns=period_unit(c,lp,ls,interim)
                 bm=basis(c)
-                if np!=lp or ns!=ls or bm or norm(c) in {"당기","전기","당분기","전분기","당반기","전반기"}:
+                if np!=lp or ns!=ls or bm or re.search(r"단위[:：](원|천원|백만원)",norm(c)) or norm(c) in {"당기","전기","당분기","전분기","당반기","전반기"}:
                     lp,ls=np,ns; local_mode=bm or local_mode; continue
             data_started=True
             if any(c.get("ROWSPAN",c.get("rowspan","1"))!="1" or c.get("COLSPAN",c.get("colspan","1"))!="1" for c in tr if local(c.tag).upper() in {"TD","TH","TE","TU"}):
@@ -192,12 +192,12 @@ def evidence(root,scope,fname,interim):
         if bad: continue
         parsed=parse_matrix(rows,active,lp,ls,local_mode)
         if parsed:
-            out.append({"kind":active,"period":lp,"scale":ls,"mode":local_mode,"title":title,
+            out.append({"kind":active,"scope":scope,"period":lp,"scale":ls,"mode":local_mode,"title":title,
                         "file":fname,"block":i,"rows":rows,**parsed})
     return out,seen
 
 def valid_matrix(e):
-    if not isinstance(e,dict) or not e.get("title") or not e.get("file") or type(e.get("block")) is not int: return False
+    if not isinstance(e,dict) or e.get("scope") not in {"CFS","OFS"} or not e.get("title") or not e.get("file") or type(e.get("block")) is not int: return False
     p=parse_matrix(e.get("rows"),e.get("kind"),e.get("period"),e.get("scale"),e.get("mode"))
     return p is not None and all(e.get(k)==v for k,v in p.items())
 
@@ -208,7 +208,7 @@ def build_coverage(entries,receipt,scope,period,dep,ip_cash,seen):
     """
     es=[e for e in entries if e.get("period")==period]
     if not es: return None
-    if any(not valid_matrix(e) for e in es): return None
+    if any(not valid_matrix(e) or e.get("scope")!=scope for e in es): return None
     if len({(e["file"],e["block"]) for e in es})!=len(es): return None
     vals={}; providers={}
     # Every independent class amount must agree; reject contradictory proofs.
@@ -232,6 +232,6 @@ def valid_coverage(proof,receipt,scope,period,dep,ip_cash):
     if (proof.get("receipt"),proof.get("scope"),proof.get("period"),proof.get("dep_won"),proof.get("ip_cash_won"))!=(receipt,scope,period,dep,ip_cash): return False
     entries=proof.get("entries")
     seen=proof.get("seen")
-    if not isinstance(entries,list) or not entries or len(entries)>20 or not isinstance(seen,list) or not set(seen)<=KINDS: return False
+    if not isinstance(entries,list) or not entries or len(entries)>20 or any(not isinstance(e,dict) for e in entries) or not isinstance(seen,list) or not set(seen)<=KINDS: return False
     if len({e.get("file") for e in entries})!=1 or any(e.get("period")!=period for e in entries): return False
     return build_coverage(entries,receipt,scope,period,dep,ip_cash,set(seen))==proof

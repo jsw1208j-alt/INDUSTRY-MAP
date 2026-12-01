@@ -15,7 +15,7 @@ def matrix(classes,values,mode="net"):
 def entry(rows,kind,block,mode="net",period="current"):
     p=parse_matrix(rows,kind,period,1,mode)
     assert p is not None,(kind,rows)
-    return {"kind":kind,"period":period,"scale":1,"mode":mode,"title":kind,"file":"doc.xml","block":block,"rows":rows,**p}
+    return {"kind":kind,"scope":"CFS","period":period,"scale":1,"mode":mode,"title":kind,"file":"doc.xml","block":block,"rows":rows,**p}
 
 class CoverageTest(unittest.TestCase):
     def test_embedded_rou_columns(self):
@@ -82,3 +82,12 @@ class CoverageTest(unittest.TestCase):
         self.assertIsNone(parse_matrix(a,"ppe","current",1,"net"))
         a=matrix(["기타자산","사용권자산"],[1000000000,200000000])
         self.assertIsNone(parse_matrix(a,"ppe","current",1,"net"))
+
+    def test_scope_bound_per_entry(self):
+        a=entry(matrix(["건물","사용권자산"],[1000000000,200000000]),"ppe",1)
+        a["scope"]="OFS"
+        self.assertIsNone(build_coverage([a],R,"CFS","current",1200000000,None,{"ppe"}))
+
+    def test_single_asset_column_total(self):
+        a=entry(matrix(["건물"],[1000000000]),"rou",1)
+        self.assertEqual(a["by_class"],{"rou":1000000000})

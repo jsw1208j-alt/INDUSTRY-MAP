@@ -247,6 +247,26 @@ class Weights(unittest.TestCase):
         self.assertEqual((m["c"]["party"], m["c"]["original_date"]), ("Y", "2026-02-02"))
         self.assertIn("d", m)
 
+    def test_original_filing_date_real_wording(self):
+        """2026-12-01: 실제 해지 공시 원문 표기 (main 의 '최초 공시일자' 라벨은 90건 중 0건에 있었다)"""
+        import filings as F
+        # 효성 20250429800893 끝부분 관련공시 목록
+        self.assertEqual(F.original_filing_date("6. 해지일자는 당사와 신탁회사 간 정산 합의서 체결일임. 관련공시 2022-06-27 "
+                                                "단일판매ㆍ공급계약체결 2024-12-20 채무인수결정"), "2022-06-27")
+        # LS 20260427800995 본문
+        self.assertEqual(F.original_filing_date("상기 해지 건은 2025년 7월 8일에 최초 공시한 '단일판매 공급계약 체결'에 "
+                                                "대한 해지 공시입니다."), "2025-07-08")
+        # 계약 체결일은 공시일이 아니다
+        self.assertIsNone(F.original_filing_date("본 건은 2024년 6월 28일 최초 공사도급계약 체결하였고, 기 출자한 당사 지분"))
+        self.assertIsNone(F.original_filing_date("계약 체결일(2024년 10월 14일) 기준 배터리 판가"))
+        # 계약이 둘이면 못 정한다, 정정 공시는 원공시가 아니다
+        self.assertIsNone(F.original_filing_date("관련공시 2024-04-01 단일판매ㆍ공급계약체결 2024-05-01 단일판매ㆍ공급계약체결"))
+        self.assertEqual(F.original_filing_date("관련공시 2024-04-01 단일판매ㆍ공급계약체결 2024-06-03 [기재정정]단일판매ㆍ공급계약체결"),
+                         "2024-04-01")
+        x = F.parse_doc("계약상대 주식회사 온천동디에이 회사와의 관계 - 6. 해지일자 2025-04-28 관련공시 2022-06-27 "
+                        "단일판매ㆍ공급계약체결", "수주 해지")
+        self.assertEqual((x.get("original_date"), x.get("cut_on")), ("2022-06-27", "2025-04-28"))
+
     def test_multi_year_contract_is_annualized(self):
         # 4년짜리 계약 134%는 1년치로 약 34%. 원래 값은 raw 에 남는다 (유비쿼스>LG유플러스 같은 경우)
         w = self.build([deal("1", "tes", "2026-09-29", "SK하이닉스", 1794, 134.18, what="가입자망용 EPON/스위치 단가계약", fix=1,

@@ -109,6 +109,33 @@ def document_date(text, label):
     return found.pop() if len(found) == 1 else None
 
 
+def original_filing_date(text):
+    """해지 공시 원문 → 원래 계약 공시일. 실제 원문(2026-12-01, 해지 공시 12건 확인)은 두 가지로 적는다:
+      '관련공시 2022-06-27 단일판매ㆍ공급계약체결'  (본문 끝 관련공시 목록)
+      '2025년 7월 8일에 최초 공시한 '단일판매 공급계약 체결''
+    '2024년 6월 28일 최초 공사도급계약 체결' · '계약 체결일(2024년 10월 14일)' 은 계약일이지 공시일이 아니라 쓰지 않는다.
+    서로 다른 날짜가 둘 이상이면 못 정한다(None)."""
+    found = set()
+    labeled = document_date(text, r"(?:최초\s*공시(?:일자|일)|원공시(?:일자|일))")
+    if labeled:
+        found.add(labeled)
+    for m in re.finditer(r"관련\s*공시", text):
+        # 목록 전체: '2024-04-01 단일판매ㆍ공급계약체결 2024-12-20 채무인수결정 …'. 정정 공시([기재정정] …)는 원공시가 아니라 뺀다
+        for d, tag in re.findall(r"(\d{4}[-.]\d{2}[-.]\d{2})\s*(\[[^\]]{0,12}\])?\s*단일\s*판매\s*[ㆍ·.]?\s*공급\s*계약\s*체결",
+                                 text[m.end():m.end() + 600]):
+            if not tag:
+                found.add(d.replace(".", "-"))
+    for y, m, dd in re.findall(r"(\d{4})\s*년\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일\s*(?:에\s*)?최초\s*(?:로\s*)?공시", text):
+        found.add("%s-%02d-%02d" % (y, int(m), int(dd)))
+    ok = set()
+    for d in found:
+        try:
+            ok.add(dt.date.fromisoformat(d).isoformat())
+        except ValueError:
+            continue
+    return ok.pop() if len(ok) == 1 else None
+
+
 def parse_doc(text, kind):
     """공시 본문 글 → 읽은 값 dict (못 읽은 항목은 넣지 않는다)"""
     out = {}
@@ -131,7 +158,7 @@ def parse_doc(text, kind):
         out.update({k: v for k, v in (("amt", amt), ("sales", sales), ("ratio", ratio), ("party", party), ("what", what),
                                       ("start", start), ("end", end)) if v is not None})
     elif kind == "수주 해지":
-        original = document_date(text, r"(?:최초\s*공시(?:일자|일)|원공시(?:일자|일))")
+        original = original_filing_date(text)
         # 통보일과 계약 종료일은 해지 효력일과 다를 수 있다.
         effective_label = r"(?:해지\s*발효(?:일자|일)|해지\s*효력\s*발생(?:일자|일))"
         cut_on = document_date(text, effective_label)

@@ -1,0 +1,30 @@
+# 일회성 진단: 주식 수가 비는 회사의 stockTotqySttus 응답 줄을 그대로 본다 (공개 정기보고서 표)
+name: diag-cancel-text
+on:
+  push:
+    branches: [diag/cancel-text]
+permissions:
+  contents: read
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+        run: |
+          python - <<'PY'
+          import os, json
+          import build_cards as bc
+          d = bc.Dart(os.environ["DART_API_KEY"]); m = bc.read_map()
+          cc = d.corp_codes()
+          for cid in "abl,abnb,adtech,aekyungind,airbusan,angel".split(","):
+              code = cc.get(bc.stock_code(m, cid))
+              for yy, rr in (("2026", "11014"), ("2026", "11012"), ("2025", "11011")):
+                  st = d.get("stockTotqySttus.json", corp_code=code, bsns_year=yy, reprt_code=rr)
+                  print("=====", cid, yy, rr, st.get("status"), len(st.get("list") or []))
+                  for r in (st.get("list") or [])[:6]:
+                      print("   ", {k: r.get(k) for k in ("se", "isu_stock_totqy", "now_to_isu_stock_totqy", "istc_totqy", "tesstk_co", "distb_stock_co", "stlm_dt")})
+          PY

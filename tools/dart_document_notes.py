@@ -9,6 +9,7 @@ import unicodedata
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from tools.dna_rou_evidence import reviewed_proof
+from tools.dna_accounting_proofs import valid_asset_proof, valid_split_proof
 from tools.dart_xbrl_notes import parse_xml, local, NoteError, receipt_from_rows, MAX_ZIP, MAX_XML, MAX_TOTAL, MAX_FILES
 
 NAMES = {
@@ -48,6 +49,18 @@ CURRENT = {"당기", "당분기", "당반기", "당기누적", "당분기누적"
 PRIOR = {"전기", "전분기", "전반기", "전기누적", "전분기누적", "전반기누적"}
 UNIT = {"원": 1, "천원": 1000, "백만원": 1000000}
 HEAD = re.compile(r"^\d{1,3}[.．]\s*(?:(연결|별도)\s*)?현금흐름표\s*(?:[-–]\s*(연결|별도)\s*)?(?:\((연결|별도)\))?$")
+
+
+ASSET_HEAD = re.compile(r"^\d{1,3}[.．]\s*(?:(연결|별도)\s*)?(유형자산|리스|사용권자산)\s*(?:[-–]\s*(연결|별도)\s*)?(?:\((연결|별도)\))?$")
+
+
+def asset_heading(text, inherited):
+    h=ASSET_HEAD.fullmatch(text)
+    if not h:
+        return None
+    tags={h.group(i) for i in (1,3,4) if h.group(i)}
+    scope=next(iter(tags)) if len(tags)==1 else inherited if not tags else None
+    return scope, "ppe" if h.group(2)=="유형자산" else "rou"
 
 
 def section_scope(text):
@@ -199,6 +212,38 @@ def extract_note_fragments(raw, scope):
             root.append(node)
     if count != 1:
         raise NoteError("SCOPED_NOTE_COUNT_" + str(count))
+    # Reuse the same strict fragment boundaries for independent asset notes.
+    # A malformed asset fragment invalidates only its own evidence, not cash notes.
+    asset_nodes, active, inherited, section_fragment = [], False, None, None
+    bad = False
+    def flush():
+        if asset_nodes and not bad:
+            for n in asset_nodes:
+                root.append(n)
+    for kind,text,fragment in scanner.events:
+        if kind=="text":
+            section=section_scope(text)
+            ah=asset_heading(text,inherited)
+            if section or major_heading(text) or ah:
+                flush()
+                asset_nodes,active,bad=[],False,False
+                if section:
+                    inherited,section_fragment=section,fragment
+                elif ah and ah[0]==expected:
+                    active=True
+                    if section_fragment:
+                        try:
+                            n,_=parse_xml(section_fragment.encode("utf-8"))
+                            asset_nodes.append(n)
+                        except NoteError:
+                            bad=True
+        if active:
+            try:
+                n,_=parse_xml(fragment.encode("utf-8"))
+                asset_nodes.append(n)
+            except NoteError:
+                bad=True
+    flush()
     return root
 
 
@@ -446,6 +491,214 @@ def inspect_period_tables(table, scale, period, adjustment_section=False):
     return out
 
 
+
+def metadata(text, period, scale):
+    p=compact(text)
+    u=re.search(r"\(?단위[:：](원|천원|백만원)\)?",p)
+    if u:
+        scale=UNIT[u[1]]
+        p=p[:u.start()]+p[u.end():]
+    p=re.sub(r"^[①②③④⑤⑴⑵⑶⑷]|^\(\d+\)","",p)
+    if p in CURRENT|PRIOR:
+        period="current" if p in CURRENT else "prior"
+    return period,scale
+
+
+def rollforward(table, period, scale, kind, title, fname):
+    """Exact net-book-value rollforward only. Never use accumulated depreciation."""
+    rows=list(cells(table))
+    for row in rows[:4]:
+        for c in row:
+            period,scale=metadata(c,period,scale)
+    if period is None or scale is None:
+        return None
+    # Only one unambiguous total amount column. Complex dimensional tables HOLD.
+    header=[(i,row) for i,row in enumerate(rows[:5]) if compact(row[-1] if row else "") in
+            {"공시금액","합계","자산의분류합계","장부금액합계"}]
+    if len(header)!=1:
+        return None
+    ix,h=header[0]
+    width=len(h)
+    if width<2:
+        return None
+    opening=closing=None
+    dep_index=None
+    moves=[]
+    for row in rows[ix+1:]:
+        if not any(compact(c) for c in row):
+            continue
+        labels=[normalized_label(x) for x in row[:-1] if compact(x)]
+        if not labels:
+            continue
+        label=labels[-1]
+        if label in {"유형자산의변동에대한조정","사용권자산의변동에대한조정"} and not compact(row[-1]):
+            continue
+        n=money(row[-1],scale)
+        if n is None:
+            if compact(row[-1]) in {"-","–"}:
+                n=0 # a displayed nil movement, never a missing D&A value
+            else:
+                return None
+        if len(row)>width or closing is not None:
+            return None
+        if label in {"기초","기초장부금액","기초순장부금액","기초장부가액"}:
+            if opening is not None:
+                return None
+            opening=n
+        elif label in {"기말","기말장부금액","기말순장부금액","기말장부가액"}:
+            if opening is None:
+                return None
+            closing=n
+        elif opening is not None:
+            if label in {"감가상각","감가상각비","사용권자산감가상각비","유형자산감가상각비"}:
+                if dep_index is not None or n>=0:
+                    return None
+                dep_index=len(moves)
+            moves.append(n)
+    if opening is None or closing is None or dep_index is None or opening+sum(moves)!=closing:
+        return None
+    return {"kind":kind,"period":period,"value":-moves[dep_index],"opening":opening,"closing":closing,
+            "movements":moves,"dep_movement_index":dep_index,"scale":scale,"title":title,"file":fname}
+
+
+def asset_evidence(root, scope, fname):
+    expected="연결" if scope=="CFS" else "별도"
+    inherited,active,period,scale,title=None,None,None,None,""
+    found={}
+    for k,v in blocks(root):
+        if k=="text":
+            s=section_scope(v)
+            h=asset_heading(v,inherited)
+            if s:
+                inherited,active=s,None
+                continue
+            if h:
+                active=h[1] if h[0]==expected else None
+                title,period,scale=v,None,None
+                continue
+            if major_heading(v):
+                active=None
+            if active:
+                period,scale=metadata(v,period,scale)
+            continue
+        if not active:
+            continue
+        a=rollforward(v,period,scale,active,title,fname)
+        if a:
+            found.setdefault((a["period"],active),[]).append(a)
+        else:
+            for row in list(cells(v))[:3]:
+                for c in row:
+                    period,scale=metadata(c,period,scale)
+    return found
+
+
+def automatic_asset_proof(evidence,receipt,scope,period,dep):
+    a,b=evidence.get((period,"ppe"),[]),evidence.get((period,"rou"),[])
+    if len(a)!=1 or len(b)!=1:
+        return None
+    proof={"method":"asset_rollforward_sum","receipt":receipt,"scope":scope,"period":period,
+           "dep_won":dep,"ppe":a[0],"rou":b[0]}
+    return proof if valid_asset_proof(proof,receipt,scope,period,dep) else None
+
+
+def split_section(text):
+    q=compact(text)
+    if len(q)>240:
+        return None
+    if "현금의유출이없는비용" in q and "가산" in q:
+        return "expense"
+    if "현금의유입이없는수익" in q and "차감" in q:
+        return "income"
+    return None
+
+
+def split_subtotals(table, scale, kind):
+    rows=list(cells(table))
+    header=None
+    units=set()
+    for i,row in enumerate(rows[:8]):
+        for c in row:
+            u=re.fullmatch(r"\(?단위[:：](원|천원|백만원)\)?",compact(c))
+            if u: units.add(UNIT[u[1]])
+        if len(row)==3 and compact(row[1]) in CURRENT and compact(row[2]) in PRIOR:
+            header=i
+            break
+    if len(units)>1 or header is None:
+        return {}
+    if units: scale=next(iter(units))
+    if scale is None:
+        return {}
+    trs=[tr for tr in table.iter() if local(tr.tag).upper()=="TR"]
+    if any(c.get("ROWSPAN",c.get("rowspan","1"))!="1" or c.get("COLSPAN",c.get("colspan","1"))!="1"
+           for tr in trs[header:] for c in tr if local(c.tag).upper() in {"TD","TH","TE","TU"}):
+        return {}
+    data=[row for row in rows[header+1:] if any(compact(x) for x in row)]
+    if len(data)<2 or any(len(row)!=3 for row in data) or normalized_label(data[-1][0]) not in {"합계","소계"}:
+        return {}
+    if any(normalized_label(row[0]) in {"합계","소계"} for row in data[:-1]):
+        return {}
+    if kind=="income" and any(normalized_label(row[0]) in NAMES for row in data[:-1]):
+        return {}
+    out={}
+    for j,key in ((1,"current"),(2,"prior")):
+        vals=[]
+        for row in data:
+            v=money(row[j],scale)
+            if v is None and compact(row[j]) in {"-","–"}: v=0
+            if v is None: break
+            vals.append(v)
+        if len(vals)!=len(data) or sum(vals[:-1])!=vals[-1]:
+            continue
+        sign=1 if kind=="expense" else -1
+        if any(v*sign<0 for v in vals):
+            continue
+        out[key]={"scale":scale,"rows":vals[:-1],"subtotal":vals[-1]}
+    return out
+
+
+def split_evidence(root,scope,receipt,fname):
+    expected="연결" if scope=="CFS" else "별도"
+    inherited,active,kind,scale,title=None,False,None,None,""
+    found={}
+    for tag,v in blocks(root):
+        if tag=="text":
+            s=section_scope(v)
+            h=HEAD.fullmatch(v.strip())
+            if s:
+                inherited,active=s,False
+                continue
+            if h:
+                active=note_scope(h,inherited)==expected
+                title,kind,scale=v,None,None
+                continue
+            if major_heading(v):
+                active=False
+            if active:
+                k=split_section(v)
+                if k:
+                    kind=k
+                elif re.match(r"^\s*\(\d+\)",v) or adjustment_subsection(v):
+                    kind=None
+                _,scale=metadata(v,None,scale)
+            continue
+        if active and kind:
+            for p,x in split_subtotals(v,scale,kind).items():
+                found.setdefault((title,p,kind),[]).append(x)
+            kind=None # a subsection binds to exactly the next amount table
+    result={}
+    for title,p,k in found:
+        if k!="expense": continue
+        a,b=found[(title,p,k)],found.get((title,p,"income"),[])
+        if len(a)!=1 or len(b)!=1 or a[0]["scale"]!=b[0]["scale"]: continue
+        proof={"method":"signed_noncash_subtotals","receipt":receipt,"scope":scope,"period":p,
+               "file":fname,"title":title,"scale":a[0]["scale"],"expense":a[0],"income":b[0],
+               "net":a[0]["subtotal"]+b[0]["subtotal"]}
+        if valid_split_proof(proof,receipt,scope,p,proof["scale"]):
+            result[(title,p)]=proof
+    return result
+
+
 def extract_document(blob, *, scope, anchors, receipt):
     out = {"status": "HOLD", "receipt": receipt, "scope": scope, "periods": {}, "diagnostics": []}
     try:
@@ -459,6 +712,8 @@ def extract_document(blob, *, scope, anchors, receipt):
         found = {}
         for fname, root, repairs, mode in docs:
             out.setdefault("xml_repairs", []).append({"file": fname, "literal_ampersands": repairs, "parse_mode": mode})
+            assets=asset_evidence(root,scope,fname)
+            splits=split_evidence(root,scope,receipt,fname)
             active, period, scale, title = False, None, None, ""
             adj_section = False
             inherited = None
@@ -482,8 +737,10 @@ def extract_document(blob, *, scope, anchors, receipt):
                     if not active:
                         continue
                     p = compact(t)
-                    if adjustment_subsection(t):
+                    if adjustment_subsection(t) or split_section(t)=="expense":
                         adj_section = True
+                    elif split_section(t)=="income":
+                        adj_section = False
                     elif re.match(r"^\d{1,3}[.．]\d{1,2}\s*", t) or p.startswith(("영업활동으로인한자산","운전자본","중요한비현금","재무활동에서")):
                         adj_section = False
                     # Separate period/unit on one line is common.
@@ -512,6 +769,12 @@ def extract_document(blob, *, scope, anchors, receipt):
                     if v["reason"] or key not in anchors or v["scale"] is None:
                         continue
                     available = {"cash":anchors[key]} if type(anchors[key]) is int else anchors[key]
+                    split=splits.get((title,key))
+                    if split and "adjustments" in available and v["adjustments"]==split["expense"]["subtotal"] and v["scale"]==split["scale"]:
+                        v["adjustments"]=split["net"]
+                        diag["split_adjustment_evidence"]=split
+                    else:
+                        split=None
                     comparable = [k for k in available if v[k] is not None]
                     if not comparable:
                         diag["reason"]="NOTE_ANCHOR_ABSENT"
@@ -528,7 +791,8 @@ def extract_document(blob, *, scope, anchors, receipt):
                     # receipt/period/scope/amount-matched depreciation already in the note.
                     proof = None
                     if set(g) in ({"dep","amort"},{"dep","amort","ip"}):
-                        proof = reviewed_proof(receipt, scope, key, g["dep"][0])
+                        proof = (automatic_asset_proof(assets,receipt,scope,key,g["dep"][0]) or
+                                 reviewed_proof(receipt, scope, key, g["dep"][0]))
                         if proof:
                             g = dict(g)
                             g["dep_incl_rou"] = g.pop("dep")
@@ -541,7 +805,7 @@ def extract_document(blob, *, scope, anchors, receipt):
                     found.setdefault(key, []).append({"value": sum(values.values()), "components": values,
                         "file": fname, "title": title, "scale": v["scale"], "cash": v["cash"],
                         "anchor_kind":anchor_kind, "anchor_value":v[anchor_kind],
-                        "rou_inclusion_evidence":proof,
+                        "rou_inclusion_evidence":proof,"split_adjustment_evidence":split,
                         "anchor_checks":{k:{"note":v[k],"api":available[k]} for k in comparable}})
         for key in anchors:
             choices = found.get(key, [])

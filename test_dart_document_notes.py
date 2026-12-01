@@ -268,3 +268,37 @@ class CommonLayoutTest(unittest.TestCase):
         a=extract_document(doc(x,"보고서"),scope="CFS",anchors=self.anchors(),receipt=R)
         self.assertEqual(a["status"],"OK")
         self.assertEqual(a["xml_repairs"][0]["parse_mode"],"strict_note_fragments")
+
+
+class AutomaticAccountingProofTest(unittest.TestCase):
+    def asset(self,title,period,opening,dep,other=0):
+        return f'<P>{title}</P><P>{period} (단위: 원)</P><TABLE><TR><TD></TD><TD>공시금액</TD></TR><TR><TD>기초 순장부금액</TD><TD>{opening}</TD></TR><TR><TD>취득</TD><TD>{other}</TD></TR><TR><TD>감가상각</TD><TD>({dep})</TD></TR><TR><TD>기말 순장부금액</TD><TD>{opening+other-dep}</TD></TR></TABLE>'
+
+    def test_lxsemi_independent_exact_rollforward_sum(self):
+        # LX 3Q26 reported depreciation values; opening/closing are synthetic test data.
+        ppe=12256676867
+        rou=8058204780
+        dep=ppe+rou
+        x=self.asset("13. 유형자산 (연결)","당분기",ppe*2,ppe)+self.asset("15. 리스 (연결)","당분기",rou*2,rou)
+        x+='<P>27. 현금흐름표 (연결)</P><P>당분기 (단위: 원)</P><TABLE><TR><TD>감가상각비</TD><TD>'+str(dep)+'</TD></TR><TR><TD>무형자산상각비</TD><TD>8309853696</TD></TR><TR><TD>당기순이익조정을 위한 가감</TD><TD>44152735310</TD></TR></TABLE>'
+        a=extract_document(doc(x,"보고서"),scope="CFS",anchors={"current":{"adjustments":44152735310}},receipt="20261116001373")
+        self.assertEqual(a["status"],"OK")
+        self.assertEqual(a["periods"]["current"]["value"],28624735343)
+        self.assertEqual(a["periods"]["current"]["rou_inclusion_evidence"]["method"],"asset_rollforward_sum")
+        wrong=x.replace(str(rou*2-rou)+"</TD></TR></TABLE>",str(rou-1)+"</TD></TR></TABLE>",1)
+        self.assertEqual(extract_document(doc(wrong,"보고서"),scope="CFS",anchors={"current":{"adjustments":44152735310}},receipt="20261116001373")["status"],"HOLD")
+        wrong=x.replace("15. 리스 (연결)","15. 리스 (별도)")
+        self.assertEqual(extract_document(doc(wrong,"보고서"),scope="CFS",anchors={"current":{"adjustments":44152735310}},receipt="20261116001373")["status"],"HOLD")
+
+    def test_split_signed_adjustments(self):
+        def dual(rows):
+            return '<TABLE><TR><TD COLSPAN="3">(단위: 원)</TD></TR><TR><TD>구분</TD><TD>당분기</TD><TD>전분기</TD></TR>'+''.join(f'<TR><TD>{name}</TD><TD>{a}</TD><TD>{b}</TD></TR>' for name,a,b in rows)+'</TABLE>'
+        exp=dual([("감가상각비",30,20),("사용권자산감가상각비",10,10),("무형자산상각비",5,4),("기타",55,46),("합계",100,80)])
+        inc=dual([("이자수익",-20,-10),("기타",-10,-5),("합계",-30,-15)])
+        x="<P>(2) 현금의 유출이 없는 비용 등의 가산내역</P>"+exp+"<P>(3) 현금의 유입이 없는 수익 등의 차감내역</P>"+inc
+        a=extract_document(doc(x),scope="CFS",anchors={"current":{"adjustments":70},"prior":{"adjustments":65}},receipt=R)
+        self.assertEqual(a["status"],"OK")
+        self.assertEqual(a["periods"]["current"]["value"],45)
+        self.assertEqual(a["periods"]["prior"]["value"],34)
+        self.assertEqual(a["periods"]["current"]["split_adjustment_evidence"]["net"],70)
+        self.assertEqual(extract_document(doc(x.replace("<TD>-30</TD>","<TD>-31</TD>")),scope="CFS",anchors={"current":{"adjustments":70},"prior":{"adjustments":65}},receipt=R)["status"],"HOLD")

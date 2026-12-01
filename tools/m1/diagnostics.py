@@ -6,8 +6,17 @@
   · TTM = 연속 4개 독립 분기 합. 매출 > 0
   · 이력 = 같은 계절 TTM 로그 성장률 최소 3개 (q-4, q-8, q-12 TTM 존재)
   · 정답 = q+4h TTM, 마지막 분기 최초 공시일 ≤ 구간 정답 마감일
-  · 판(version) 등급: 입력 4분기·이력·정답 보고서 중 하나라도 [기재정정] 이 있으면 B, 없으면 A2 후보
-    (A1 = 원본 XBRL 직접 확인은 아직 0)
+  · 판(version) — 2026-12-01 연구소 P0 반영: 날짜만 원본 공시일로 바꾸지 않는다.
+      source_receipt_no      = 값이 실제로 온 보고서 접수번호 (fshist rcept_no)
+      source_published_at    = 그 접수번호의 공시일 (접수번호 앞 8자리)
+      original_published_at  = 같은 보고기간 원본 보고서 공시일
+      revision_published_at  = 같은 보고기간 [기재정정] 공시일들
+      available_at           = source_published_at (가진 값이 실제로 공개된 날). 시점 t 에는 available_at < t 인 값만 쓴다
+      vintage_status  A1 = 원본 XBRL 로 원본 값 직접 확인 (아직 0)
+                      A2 = 값의 출처가 원본 접수번호이고 그 보고기간 정정 없음 (원천·재작성 추가 검증 전 '후보')
+                      A2R = 값의 출처가 원본 접수번호이나 뒤에 [기재정정] 있음 (정정이 재무 수치를 바꾸지 않았는지 확인 필요)
+                      B  = 값의 출처가 정정 접수번호 → 원본 값 모름. available_at 은 정정 공시일 (원본 날짜 부여 금지)
+                      U  = 출처 접수번호가 공시 이력에 없음
   · 연결/별도: 기간 안에서 섞이면 SCOPE_MISMATCH
 """
 import csv, datetime as dt, gzip, json, re
@@ -81,12 +90,29 @@ def series(book, co, fp):
             c_o = pick(q3["std"], OP, 2) if q3 else None
             rv = fy_r - c_r if fy_r is not None and c_r is not None else None
             op = fy_o - c_o if fy_o is not None and c_o is not None else None
-            if q3:   # 4분기 독립값은 3분기 보고서에도 기댄다
+            if q3:   # 4분기 독립값은 3분기 보고서에도 기댄다 (판 등급은 둘 중 나쁜 쪽, 공개일은 늦은 쪽 — 아래에서)
                 pe3 = "%d09" % y
                 f3 = fp.get((co, pe3)) or {}
                 f = dict(f, fix=list(f.get("fix") or []) + list(f3.get("fix") or []))
-        out[qidx(y, q)] = {"rev": rv, "op": op, "pub": f.get("orig"), "fix": bool(f.get("fix")),
-                           "fs": r.get("fs"), "rcp_is_orig": r.get("rcept_no") == f.get("orig_rcp")}
+                q3_rcp = q3.get("rcept_no") or ""
+                q3_vs = "U" if not f3.get("orig_rcp") else ("B" if q3_rcp != f3["orig_rcp"] else ("A2R" if f3.get("fix") else "A2"))
+                q3_pub = "%s-%s-%s" % (q3_rcp[:4], q3_rcp[4:6], q3_rcp[6:8]) if len(q3_rcp) >= 8 else None
+            else:
+                q3_vs, q3_pub = None, None
+        rcp = r.get("rcept_no") or ""
+        src_pub = "%s-%s-%s" % (rcp[:4], rcp[4:6], rcp[6:8]) if len(rcp) >= 8 else None
+        if not f.get("orig_rcp"):
+            vs = "U"
+        elif rcp == f["orig_rcp"]:
+            vs = "A2R" if f.get("fix") else "A2"
+        else:
+            vs = "B"
+        if q == 4 and q3_vs:
+            order = ["A1", "A2", "A2R", "B", "U"]
+            vs = max(vs, q3_vs, key=order.index)
+            src_pub = max(x for x in (src_pub, q3_pub) if x) if (src_pub or q3_pub) else None
+        out[qidx(y, q)] = {"rev": rv, "op": op, "pub": src_pub, "orig_pub": f.get("orig"), "fix": bool(f.get("fix")),
+                           "fs": r.get("fs"), "vs": vs, "src": rcp}
     return out
 
 
@@ -101,7 +127,9 @@ def ttm_at(s, q, known=None):
     rev = sum(r["rev"] for r in rows)
     if rev <= 0:
         return None, "NONPOSITIVE_REVENUE"
+    order = ["A1", "A2", "A2R", "B", "U"]
     return {"rev": rev, "op": sum(r["op"] for r in rows), "fix": any(r["fix"] for r in rows),
+            "vs": max((r["vs"] for r in rows), key=order.index), "fs": rows[0]["fs"],
             "last_pub": max(r["pub"] for r in rows if r["pub"])}, None
 
 
@@ -115,6 +143,7 @@ def main(job=None):
     rows, drops, origins_used = [], defaultdict(Counter), defaultdict(set)
     agg = defaultdict(lambda: Counter())
     firms = defaultdict(set)
+    ready = defaultdict(set)          # (기점, h) → 그 시점 입력이 갖춰진 회사들 (동료 후보)
     for name, (y0, q0), (y1, q1), cutoff in WINDOWS:
         for oi in range(qidx(y0, q0), qidx(y1, q1) + 1):
             asof = qdate(oi)                       # 분기 말 23:59 — 그날 공시는 쓰지 않는다 (pub < asof 다음날 의미로 <=? 보수적으로 <)
@@ -142,13 +171,19 @@ def main(job=None):
                     if any(x is None for x in hist):
                         drops[key]["HISTORY_SHORT"] += 1; continue
                     agg[key]["input_ok"] += 1
+                    ready[(oi, h)].add(co)
                     t1, why = ttm_at(s, q + 4 * h)
                     if not t1 or t1["last_pub"] > cutoff:
                         drops[key]["RIGHT_CENSORED" if (not t1 and why == "MISSING_TTM") or (t1 and t1["last_pub"] > cutoff) else why] += 1
                         continue
+                    if len({t0["fs"], t1["fs"]} | {x["fs"] for x in hist}) > 1:
+                        drops[key]["SCOPE_SWITCH"] += 1; continue          # 연결↔별도 바뀐 구간은 성장률이 가짜 — 분리
                     agg[key]["answer_ok"] += 1
-                    level = "B" if (t0["fix"] or any(x["fix"] for x in hist) or t1["fix"]) else "A2"
-                    agg[key]["A2" if level == "A2" else "B"] += 1
+                    order = ["A1", "A2", "A2R", "B", "U"]
+                    level = max([t0["vs"]] + [x["vs"] for x in hist], key=order.index)   # 입력의 판 등급 (정답 판은 따로)
+                    agg[key]["in_" + level] += 1
+                    agg[key]["ans_" + t1["vs"]] += 1
+
                     rows.append((name, h, sec, co, oi, q, q + 4 * h, level))
                     firms[key].add(co); origins_used[key].add(oi)
     # 개발·보정 목표기간 중첩 제거: 같은 회사·같은 h 에서 보정 행의 목표 TTM 4분기가 개발 행 목표와 겹치면 보정 행 제거
@@ -164,6 +199,14 @@ def main(job=None):
         if name == "보정" and set(range(tq - 3, tq + 1)) & dev_targets[(co, h)]:
             drops[key]["PURGED_OVERLAP"] += 1; continue
         final[key] += 1; final_firms[key].add(co); scorable[key].add(oi)
+    # 시점별 동료 수 (본인 제외, 그 시점 입력이 갖춰진 회사만): ksic2 ≥10 → 아니면 대분류 ≥10 → 아니면 전체
+    peer_lv = defaultdict(Counter)
+    for name, h, sec, co, oi, q, tq, lv in rows:
+        k2 = (ks.get(co) or {}).get("ksic2")
+        pool = ready[(oi, h)] - {co}
+        n2 = sum(1 for c in pool if (ks.get(c) or {}).get("ksic2") == k2)
+        ns = sum(1 for c in pool if (ks.get(c) or {}).get("section") == sec)
+        peer_lv[(name, h, sec)]["ksic2" if n2 >= 10 else "section" if ns >= 10 else "all"] += 1
     out = []
     keys = sorted(set(agg) | set(drops), key=lambda k: (["개발", "보정", "시험"].index(k[0]), k[1], k[2]))
     for k in keys:
@@ -173,8 +216,11 @@ def main(job=None):
         out.append({"구간": k[0], "h": k[1], "업종(KSIC 대분류)": k[2], "기점 행(현존 기업)": a["origin_rows"],
                     "PIT 재현 가능": a["pit_ok"], "입력상 예측 가능": a["input_ok"], "정답 공개 완료": a["answer_ok"],
                     "중첩 제거 후 채점 가능": final[k], "채점 가능 기업 수": len(final_firms[k]),
-                    "A2 후보 행": a["A2"], "B 행": a["B"], "서로 다른 기점 분기": len(orig),
+                    "입력 판 A2": a["in_A2"], "입력 판 A2R": a["in_A2R"], "입력 판 B": a["in_B"], "입력 판 U": a["in_U"],
+                    "정답 판 A2/A2R/B/U": "%d/%d/%d/%d" % (a["ans_A2"], a["ans_A2R"], a["ans_B"], a["ans_U"]),
+                    "입력·정답 연결/별도 바뀜": a["scope_switch"], "서로 다른 기점 분기": len(orig),
                     "비중첩 시간 블록(진단)": blocks,
+                    "동료 수준 ksic2/대분류/전체": "%d/%d/%d" % (peer_lv[k]["ksic2"], peer_lv[k]["section"], peer_lv[k]["all"]),
                     "탈락 사유": "; ".join("%s %d" % kv for kv in drops[k].most_common())})
     with open(O / "M1_DATA_DIAGNOSTICS.csv", "w", newline="", encoding="utf-8-sig") as fh:
         w = csv.DictWriter(fh, fieldnames=list(out[0].keys())); w.writeheader(); w.writerows(out)

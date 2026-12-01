@@ -16,6 +16,8 @@
                       A2 = 값의 출처가 원본 접수번호이고 그 보고기간 정정 없음 (원천·재작성 추가 검증 전 '후보')
                       A2R = 값의 출처가 원본 접수번호이나 뒤에 [기재정정] 있음 (정정이 재무 수치를 바꾸지 않았는지 확인 필요)
                       B  = 값의 출처가 정정 접수번호 → 원본 값 모름. available_at 은 정정 공시일 (원본 날짜 부여 금지)
+      시점 t 에 쓰는 값은 모두 available_at < t. API 는 최신 판만 주므로 available_at < t 이면 t 이후 판이 없다
+      → 그 값이 곧 t 에 알려진 값 (B 라도 시점 정확). 정정이 t 이후면 t 의 원본 값을 몰라 RESTORE_NEEDED 로 뺀다
                       U  = 출처 접수번호가 공시 이력에 없음
   · 연결/별도: 기간 안에서 섞이면 SCOPE_MISMATCH
 """
@@ -42,11 +44,14 @@ def qdate(i):
     return dt.date(y, m, d).isoformat()
 
 
-def pick(std, keys, col):
+def pick(std, keys, col, named=None, field=None):
+    """표준 ID 우선, 없으면 계정명 추출값(cf_backfill.named_is: [당기, 당기 누적]). col 0=당기 1=전기 2=누적"""
     for k in keys:
         v = std.get(k)
         if v and v[col] is not None:
             return v[col]
+    if named and field in named and col in (0, 2):
+        return named[field][0 if col == 0 else 1]
     return None
 
 
@@ -82,12 +87,12 @@ def series(book, co, fp):
         pe = "%d%02d" % (y, QEND[q][0])
         f = fp.get((co, pe)) or {}
         if q < 4:
-            rv, op = pick(std, REV, 0), pick(std, OP, 0)
+            rv, op = pick(std, REV, 0, r.get("is"), "rev"), pick(std, OP, 0, r.get("is"), "op")
         else:
             q3 = rep.get((y, 3))
-            fy_r, fy_o = pick(std, REV, 0), pick(std, OP, 0)
-            c_r = pick(q3["std"], REV, 2) if q3 else None
-            c_o = pick(q3["std"], OP, 2) if q3 else None
+            fy_r, fy_o = pick(std, REV, 0, r.get("is"), "rev"), pick(std, OP, 0, r.get("is"), "op")
+            c_r = pick(q3["std"], REV, 2, q3.get("is"), "rev") if q3 else None
+            c_o = pick(q3["std"], OP, 2, q3.get("is"), "op") if q3 else None
             rv = fy_r - c_r if fy_r is not None and c_r is not None else None
             op = fy_o - c_o if fy_o is not None and c_o is not None else None
             if q3:   # 4분기 독립값은 3분기 보고서에도 기댄다 (판 등급은 둘 중 나쁜 쪽, 공개일은 늦은 쪽 — 아래에서)
@@ -121,7 +126,12 @@ def ttm_at(s, q, known=None):
     if any(r is None or r["rev"] is None or r["op"] is None for r in rows):
         return None, "MISSING_TTM"
     if known and any(r["pub"] is None or r["pub"] >= known for r in rows):
-        return None, "PIT_UNKNOWN" if any(r["pub"] is None for r in rows) else "NOT_YET_PUBLIC"
+        if any(r["pub"] is None for r in rows):
+            return None, "PIT_UNKNOWN"
+        # 원본은 t 전에 나왔지만 가진 값(정정본)은 t 이후 → 그때 알려진 원본 값이 없다. XBRL 원본 복원(A1) 대상
+        if all((r["orig_pub"] or "9") < known for r in rows):
+            return None, "RESTORE_NEEDED"
+        return None, "NOT_YET_PUBLIC"
     if len({r["fs"] for r in rows}) > 1:
         return None, "SCOPE_MISMATCH"
     rev = sum(r["rev"] for r in rows)
@@ -167,9 +177,11 @@ def main(job=None):
                     if not t0:
                         drops[key][why] += 1; continue
                     agg[key]["pit_ok"] += 1
-                    hist = [ttm_at(s, q - 4 * k, nxt)[0] for k in (1, 2, 3)]
+                    hr = [ttm_at(s, q - 4 * k, nxt) for k in (1, 2, 3)]
+                    hist = [x for x, _ in hr]
                     if any(x is None for x in hist):
-                        drops[key]["HISTORY_SHORT"] += 1; continue
+                        bad = [w for x, w in hr if x is None]
+                        drops[key]["HISTORY_" + ("RESTORE_NEEDED" if "RESTORE_NEEDED" in bad else "SHORT")] += 1; continue
                     agg[key]["input_ok"] += 1
                     ready[(oi, h)].add(co)
                     t1, why = ttm_at(s, q + 4 * h)

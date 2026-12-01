@@ -50,6 +50,12 @@ def named_is(rows):
     return out
 
 
+def cur_of(rows):
+    """보고 통화 (응답 currency 칸). 원화가 아니면 금액 비교·동료 비교 전에 따로 처리해야 한다 (FX_UNIT_ERROR 방지)"""
+    cs = {x.get("currency") for x in rows if x.get("currency")}
+    return sorted(cs)[0] if len(cs) == 1 else (sorted(cs) if cs else None)
+
+
 def reprocess(book_of):
     """지난 실행의 원본 응답(research/m1/raw/fshist/*.jsonl.gz)으로 named_is 를 다시 계산해 채운다 (DART 호출 없음)"""
     n = 0
@@ -65,8 +71,8 @@ def reprocess(book_of):
                 except ValueError:
                     continue
                 r = book.get(j["key"])
-                if r and "std" in r and "is" not in r and (j.get("rows") or [{}])[0].get("rcept_no") == r.get("rcept_no"):
-                    r["is"] = named_is(j["rows"]); n += 1
+                if r and "std" in r and ("is" not in r or "cur" not in r) and (j.get("rows") or [{}])[0].get("rcept_no") == r.get("rcept_no"):
+                    r["is"] = named_is(j["rows"]); r["cur"] = cur_of(j["rows"]); n += 1
     return n
 
 
@@ -144,7 +150,7 @@ def main(job):
                     body = json.dumps(rows, ensure_ascii=False, sort_keys=True)
                     raw.write(json.dumps({"key": y + "_" + r, "fs": fs, "rows": rows}, ensure_ascii=False) + "\n")
                     ex = bc.extract_all(rows)
-                    rec = {"rcept_no": rows[0].get("rcept_no"), "fs": fs, "is": named_is(rows), "sha256": hashlib.sha256(body.encode()).hexdigest(),
+                    rec = {"rcept_no": rows[0].get("rcept_no"), "fs": fs, "is": named_is(rows), "cur": cur_of(rows), "sha256": hashlib.sha256(body.encode()).hexdigest(),
                            "fetched": today.isoformat(), "std": std_rows(rows),
                            "ex": {k: v for k, v in ex.items() if not k.startswith("_")},
                            "ex_prev": ex.get("_prev") or {}}

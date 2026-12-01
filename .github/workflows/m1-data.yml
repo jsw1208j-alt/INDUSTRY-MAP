@@ -22,6 +22,15 @@ jobs:
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
         run: python -u tools/m1/run.py research/m1/job.json
+      - name: 원본 보관 (git 밖, 90일 아티팩트)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: m1-raw-${{ github.run_id }}
+          path: research/m1/raw
+          retention-days: 90
+          if-no-files-found: ignore
+          compression-level: 0
       - name: 결과 저장
         if: always()
         run: |

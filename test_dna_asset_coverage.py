@@ -161,3 +161,24 @@ class LiveLayoutRegression(unittest.TestCase):
         self.assertEqual(a["by_class"],{"ppe":30000000})
         s[1][2][0]="100"
         self.assertIsNone(normalize(s,"ppe","current",1000000,None))
+
+
+class ArchivedCaptionRegression(unittest.TestCase):
+    def test_exact_lxsemi_rou_heading(self):
+        from tools.dart_document_notes import asset_heading,major_heading
+        title="17-1. 리스 - 사용권자산 및 관련 손익 (연결)"
+        self.assertEqual(asset_heading(title,"연결"),("연결","rou"))
+        self.assertEqual(asset_heading(title,"별도"),(None,"rou"))
+        other="17-2. 리스 - 리스부채 (연결)"
+        self.assertIsNone(asset_heading(other,"연결"))
+        self.assertTrue(major_heading(other))
+    def test_archived_two_row_caption(self):
+        from tools.dna_asset_coverage import metadata_row
+        self.assertEqual(metadata_row(["유형자산에 대한 세부 정보 공시"],"prior",1,False,None),(None,1,None))
+        self.assertEqual(metadata_row(["당기","(단위 : 원)"],None,1,False,None),("current",1,None))
+        self.assertEqual(metadata_row(["사용권자산에 대한 양적 정보 공시"],"prior",1000,True,None),(None,1000,None))
+        self.assertIsNone(metadata_row(["당기","전기","(단위 : 원)"],None,None,False,None))
+        self.assertIsNone(metadata_row(["유형자산에 대한 세부 정보 공시","123"],None,None,False,None))
+    def test_source_labeled_balance_period_not_guessed(self):
+        from tools.dna_asset_coverage import metadata_row
+        self.assertEqual(metadata_row(["당분기말","(단위 : 천원)"],"prior",1,True,None),(None,1000,None))

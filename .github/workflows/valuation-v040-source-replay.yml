@@ -1,0 +1,39 @@
+name: V040 frozen source regression
+on:
+  push:
+    branches: [lab/valuation-v040-data]
+    paths:
+      - 'tools/dna_source_replay.py'
+      - '.github/workflows/valuation-v040-source-replay.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Existing and archived caption regression tests
+        run: python -m unittest -q test_dna_asset_coverage.py test_dna_xml_capture.py test_dna_recovery_ledger.py test_dart_document_notes.py test_dart_xbrl_notes.py test_dart_dna_v040.py test_build_cards.py test_fin_v2.py test_changed_cards.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: dna-xml-regression-inputs
+          run-id: 46576544831
+          github-token: ${{ github.token }}
+          path: dna-xml-capture
+      - name: Replay immutable DART corpus (no API key)
+        run: python -u -m tools.dna_source_replay
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dna-source-replay-results
+          path: dna-source-replay-results.json
+          retention-days: 7
+          if-no-files-found: warn

@@ -20,7 +20,7 @@ OPEN.update({"기초금액","기초유형자산","기초사용권자산","기초
 CLOSE.update({"기말금액","기말유형자산","기말사용권자산","기말투자부동산"})
 DEP.update({"감가상각비,유형자산","감가상각비,사용권자산","감가상각비,투자부동산","감가상각비,유형자산(사용권자산포함)"})
 MOVE.update({"사업결합을통한취득이외의증가,유형자산","유형자산의처분및폐기","사업결합을통한취득이외의증가,사용권자산","사용권자산의처분및폐기","환율변동효과,유형자산","기타변동,유형자산","대체,유형자산"})
-PPE.update({"기타유형자산등"})
+PPE.update({"기타유형자산등","사무용비품","집기"})
 UNIT={"원":1,"천원":1000,"백만원":1000000}
 
 def norm(s):
@@ -66,13 +66,26 @@ def period_unit(s,period,scale,interim):
     elif p in {"당기","전기","당분기","전분기","당반기","전반기","당기말","전기말","당분기말","전분기말","당반기말","전반기말"}: period=None
     return period,scale
 
+# Verbatim metadata-only titles observed in the archived filings.
+# Do not accept general prose or classify any caption as a financial movement.
+CAPTION_MODES={
+    "유형자산에대한세부정보공시":None,
+    "사용권자산에대한양적정보공시":None,
+    "투자부동산에대한세부정보공시":None,
+    "투자부동산의변동내역에대한공시":"net",
+    "유형자산의변동내용에대한공시":"net",
+    "유형자산(사용권자산포함)의변동내용에대한공시":"net",
+    "리스계약관련인식된손익에대한공시":None,
+    "사용권자산관련손익으로인식된금액의공시":None,
+    "감가상각비의기능별배분":None,
+}
 PERIOD_LABELS={"당기","전기","당분기","전분기","당반기","전반기","당기말","전기말","당분기말","전분기말","당반기말","전반기말","당분기누적","전분기누적","당반기누적","전반기누적"}
 
 def metadata_row(row,period,scale,interim,mode):
     """Consume only explicit metadata-only rows, never data columns."""
     tokens=[x for x in row if norm(x)]
     if not tokens:return None
-    periods=[];units=[];modes=[]
+    periods=[];units=[];modes=[];captions=[]
     for s in tokens:
         p=norm(re.sub(r"^\s*(?:[①②③④⑤⑥⑦⑧⑨⑩]|\([1-9]\))\s*","",s))
         u=re.search(r"\(?단위[:：](원|천원|백만원)\)?",p)
@@ -81,13 +94,21 @@ def metadata_row(row,period,scale,interim,mode):
             p=p[:u.start()]+p[u.end():]
         if p in PERIOD_LABELS:
             periods.append(p)
+        elif p in CAPTION_MODES:
+            captions.append(p)
+            if CAPTION_MODES[p]:modes.append(CAPTION_MODES[p])
         elif p:
             bm=basis(p)
             if not bm or len(p)>100:return None
             modes.append(bm)
-    if not periods and not units and not modes:return None
+    if not periods and not units and not modes and not captions:return None
     if len(set(periods))>1 or len(set(units))>1 or len(set(modes))>1:
         return None
+    # A new caption without a period must not inherit a different table's
+    # previous period. Unit may be inherited only within the same note.
+    if captions and not periods:
+        period=None
+        mode=None
     if periods:
         period,_=period_unit(periods[0],None,scale,interim)
     if units:scale=units[0]

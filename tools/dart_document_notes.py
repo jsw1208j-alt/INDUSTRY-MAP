@@ -54,14 +54,24 @@ HEAD = re.compile(r"^\d{1,3}[.．]\s*(?:(연결|별도)\s*)?현금흐름표\s*(?
 
 
 ASSET_HEAD = re.compile(r"^\d{1,3}[.．]\s*(?:(연결|별도)\s*)?(유형자산|리스|사용권자산|투자부동산)\s*(?:[-–]\s*(연결|별도)\s*)?(?:\((연결|별도)\))?$")
+# Source: archived LX Semicon FY2025 filing 20260318001308.
+# Only the ROU subsection is accepted; the lease liability subsection is a boundary.
+ROU_SUBHEAD = re.compile(r"^\d{1,3}[-–]\d{1,2}[.．]\s*리스\s*[-–]\s*사용권자산\s*및\s*관련\s*손익\s*(?:\((연결|별도)\))?$")
+NUMBERED_SUBHEAD = re.compile(r"^\d{1,3}[-–]\d{1,2}[.．]\s*\S")
 
 
 def asset_heading(text, inherited):
+    sub=ROU_SUBHEAD.fullmatch(text)
+    if sub:
+        scope=sub.group(1) or inherited
+        return (scope if not inherited or not sub.group(1) or scope==inherited else None), "rou"
     h=ASSET_HEAD.fullmatch(text)
     if not h:
         return None
     tags={h.group(i) for i in (1,3,4) if h.group(i)}
     scope=next(iter(tags)) if len(tags)==1 else inherited if not tags else None
+    if inherited and tags and scope!=inherited:
+        scope=None
     return scope, {"유형자산":"ppe","투자부동산":"ip","리스":"rou","사용권자산":"rou"}[h.group(2)]
 
 
@@ -159,7 +169,7 @@ class _NoteFragments(HTMLParser):
 
 
 def major_heading(text):
-    return bool(re.match(r"^\d{1,3}[.．](?!\d)\s*\S", text))
+    return bool(re.match(r"^\d{1,3}[.．](?!\d)\s*\S", text) or NUMBERED_SUBHEAD.match(text))
 
 
 def adjustment_subsection(text):
@@ -563,7 +573,10 @@ def rollforward(table, period, scale, kind, title, fname):
     width=len(h)
     if width<2:
         return None
+    # Header label cells are not numeric classes. Exact known label prefix.
     class_count=sum(bool(compact(c)) for c in h)
+    if compact(h[0]) in {"구분","과목","항목"}:
+        class_count-=1
     if class_count>1 and any("사용권자산" in compact(c) for c in h[:-1]) and kind=="ppe":
         return None  # cannot sum a PPE total already containing ROU with a separate ROU total
     opening=closing=None

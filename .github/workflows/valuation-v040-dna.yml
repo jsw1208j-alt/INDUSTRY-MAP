@@ -1,0 +1,20 @@
+name: Valuation V040 D&A validation
+on:
+  push:
+    branches: [lab/valuation-v040-data]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: D&A and existing finance regression tests
+        run: python -m unittest -v test_dart_dna_v040.py test_build_cards.py test_fin_v2.py test_changed_cards.py

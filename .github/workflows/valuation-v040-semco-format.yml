@@ -4,6 +4,8 @@ on:
     branches: [lab/valuation-v040-data]
     paths:
       - 'tools/semco_document_format_probe.py'
+      - 'tools/dart_document_notes.py'
+      - 'test_dart_document_notes.py'
       - '.github/workflows/valuation-v040-semco-format.yml'
   workflow_dispatch:
 permissions:
@@ -19,7 +21,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Inspect original Samsung Electro-Mechanics filing structure
+      - name: Regression tests
+        run: python -m unittest -q test_dart_document_notes.py test_dart_xbrl_notes.py test_dart_dna_v040.py test_build_cards.py test_fin_v2.py test_changed_cards.py
+      - name: Verify Samsung Electro-Mechanics actual filing TTM
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
         run: python -u tools/semco_document_format_probe.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: semco-document-live-result
+          path: semco-document-live-result.json
+          if-no-files-found: warn

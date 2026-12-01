@@ -22,7 +22,23 @@ UNIT = {"원": 1, "천원": 1000, "백만원": 1000000}
 HEAD = re.compile(r"^\d{1,3}[.．]\s*(?:(연결|별도)\s*)?현금흐름표\s*(?:\((연결|별도)\))?$")
 
 
-def unpack_document(blob):
+# Repair only a literal ampersand not already forming an entity reference.
+# Unknown named entities and malformed numeric references remain parse errors.
+# Comments and CDATA are left unchanged; no DTD or external entity processing.
+_AMP = re.compile(rb"<!--[\s\S]*?-->|<!\[CDATA\[[\s\S]*?\]\]>|&(?![A-Za-z_:][A-Za-z0-9_.:-]*;|#)")
+
+def escape_literal_ampersands(raw):
+    n = 0
+    def sub(match):
+        nonlocal n
+        if match.group() == b"&":
+            n += 1
+            return b"&amp;"
+        return match.group()
+    return _AMP.sub(sub, raw), n
+
+
+def unpack_document(blob, receipt):
     """DART XML may contain a bare external DTD declaration. Strip only that
     exact declaration; never load it, and reject internal subsets/entities."""
     if not isinstance(blob, bytes) or len(blob) > MAX_ZIP or not zipfile.is_zipfile(io.BytesIO(blob)):
@@ -32,10 +48,14 @@ def unpack_document(blob):
         infos = z.infolist()
         if len(infos) > MAX_FILES or sum(i.file_size for i in infos) > MAX_TOTAL:
             raise NoteError("ZIP_EXPANSION_LIMIT")
+        members = [i for i in infos if not i.is_dir() and i.filename.lower().endswith(".xml")]
+        primary = [i for i in members if i.filename == receipt + ".xml"]
+        if len(primary) == 1:
+            members = primary
+        elif len(members) != 1:
+            raise NoteError("PRIMARY_DOCUMENT_UNVERIFIED")
         names = set()
-        for info in infos:
-            if info.is_dir() or not info.filename.lower().endswith(".xml"):
-                continue
+        for info in members:
             if info.filename in names or info.flag_bits & 1 or info.file_size > MAX_XML:
                 raise NoteError("DOCUMENT_MEMBER_INVALID")
             names.add(info.filename)
@@ -47,8 +67,11 @@ def unpack_document(blob):
             # No general external DOCTYPE or internal entity declaration.
             raw = re.sub(rb"""<!DOCTYPE\s+DOCUMENT\s+SYSTEM\s+(['"])dart[0-9]*\.dtd\1\s*>""",
                          b"", raw, count=1, flags=re.I)
+            raw, repairs = escape_literal_ampersands(raw)
             root, ns = parse_xml(raw)
-            docs.append((info.filename, root, ns))
+            if local(root.tag).upper() != "DOCUMENT":
+                raise NoteError("UNEXPECTED_DOCUMENT_ROOT")
+            docs.append((info.filename, root, repairs))
     if not docs:
         raise NoteError("EMPTY_DOCUMENT")
     return docs
@@ -120,28 +143,31 @@ def inspect_table(table, scale, period):
     # The first pass supports period-separated two/three-column disclosure tables.
     # An explicit period marker can be in a cell inside the table.
     result = {"period": period, "scale": scale, "values": {}, "cash": None, "reason": None}
+    explicit_period, explicit_scale = None, None
+    seen_data = False
     for row in cells(table):
         for cell in row:
             p = compact(cell)
             if p in CURRENT | PRIOR:
                 new = "current" if p in CURRENT else "prior"
-                if result["period"] not in (None, new):
+                if seen_data or explicit_period not in (None, new):
                     result["reason"] = "MULTIPLE_PERIOD_COLUMNS"
                     return result
-                result["period"] = new
+                explicit_period = result["period"] = new
             u = re.fullmatch(r"\(?단위[:：](원|천원|백만원)\)?", p)
             if u:
                 new = UNIT[u[1]]
-                if result["scale"] not in (None, new):
+                if seen_data or explicit_scale not in (None, new):
                     result["reason"] = "UNIT_CONFLICT"
                     return result
-                result["scale"] = new
+                explicit_scale = result["scale"] = new
         if result["scale"] is None:
             continue
         labels = [(i, NAMES.get(compact(c))) for i, c in enumerate(row) if compact(c) in NAMES]
         cash = [i for i, c in enumerate(row) if compact(c) in CASH]
         if not labels and not cash:
             continue
+        seen_data = True
         if len(labels) + len(cash) != 1:
             result["reason"] = "AMBIGUOUS_ROW"
             return result
@@ -167,10 +193,11 @@ def extract_document(blob, *, scope, anchors, receipt):
             raise NoteError("BAD_SCOPE_OR_RECEIPT")
         if not anchors or any(type(v) is not int for v in anchors.values()):
             raise NoteError("MISSING_CASH_GENERATED_ANCHOR")
-        docs = unpack_document(blob)
+        docs = unpack_document(blob, receipt)
         expected = "연결" if scope == "CFS" else "별도"
         found = {}
-        for fname, root, _ in docs:
+        for fname, root, repairs in docs:
+            out.setdefault("xml_repairs", []).append({"file": fname, "literal_ampersands": repairs})
             active, period, scale, title = False, None, None, ""
             for kind, data in blocks(root):
                 if kind == "text":

@@ -27,6 +27,7 @@ jobs:
       - name: XBRL, D&A and existing finance regression tests
         run: python -m unittest -v test_dart_document_notes.py test_dart_xbrl_notes.py test_dart_dna_v040.py test_build_cards.py test_fin_v2.py test_changed_cards.py
   xbrl-probe:
+    if: github.event_name == 'workflow_dispatch'
     needs: verify
     runs-on: ubuntu-latest
     timeout-minutes: 12

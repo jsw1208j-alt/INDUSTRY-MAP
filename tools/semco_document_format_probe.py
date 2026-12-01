@@ -11,7 +11,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import build_cards as bc
-from tools.dart_document_notes import extract_document, find_anchor
+from tools.dart_document_notes import extract_document, find_anchor, recover_document
 from tools.dart_xbrl_notes import receipt_from_rows
 
 class Scan(HTMLParser):
@@ -91,22 +91,42 @@ def main():
     key=os.environ.get("DART_API_KEY","").strip()
     if not key:
         log("PROBE_STATUS",{"status":"NO_DART_KEY"})
-        return
+        sys.exit(1)
     d=bc.Dart(key,pause=.3)
     try:
         corp=d.corp_codes()["009150"]
+        archive_cache, all_rows = {}, {}
         for y,report in (("2026","11014"),("2025","11011")):
             rows=d.get("fnlttSinglAcntAll.json",corp_code=corp,bsns_year=y,reprt_code=report,fs_div="CFS").get("list",[])
             receipt=receipt_from_rows(rows)
+            if not receipt:
+                raise ValueError("receipt missing")
+            all_rows[report]=rows
+            archive_cache[receipt]=d.raw("document.xml",rcept_no=receipt)
             anchors={"current":find_anchor(rows,"thstrm_amount")}
             if report!="11011":
                 anchors["prior"]=find_anchor(rows,"frmtrm_amount")
             log("ANCHORS",{"receipt":receipt,"anchors":anchors})
-            if receipt:
-                blob=d.raw("document.xml",rcept_no=receipt)
-                diagnose(blob,receipt)
-                log("STRICT_RESULT",extract_document(blob,scope="CFS",anchors=anchors,receipt=receipt))
+            log("STRICT_RESULT",extract_document(archive_cache[receipt],scope="CFS",anchors=anchors,receipt=receipt))
+        class CachedDart:
+            def raw(self,endpoint,**kw):
+                if endpoint!="document.xml":
+                    raise ValueError("unsupported endpoint")
+                return archive_cache[kw["rcept_no"]]
+        cr,ar=all_rows["11014"],all_rows["11011"]
+        result=recover_document(CachedDart(),current_rows=cr,annual_rows=ar,current=bc.extract_all(cr),
+                                annual=bc.extract_all(ar),year=2026,report="11014",scope="CFS")
+        expected=1009278667000
+        # Disclosed benchmark is a test, never a value used by the collector.
+        match=result["status"]=="OK" and result.get("ttm")==expected
+        log("SEMCO_LIVE_TTM",{"status":result["status"],"ttm":result.get("ttm"),"expected":expected,
+                             "match":match,"reason":result.get("reason"),"current":result.get("current"),
+                             "annual":result.get("annual")})
+        Path("semco-document-live-result.json").write_text(json.dumps({"result":result,"expected":expected,"match":match},ensure_ascii=False,indent=2),encoding="utf-8")
+        if not match:
+            sys.exit(1)
     except Exception as e:
         log("PROBE_STATUS",{"status":"FAILED","type":type(e).__name__})
+        sys.exit(1)
 if __name__=="__main__":
     main()

@@ -85,3 +85,37 @@ class DocumentNoteTest(unittest.TestCase):
         with zipfile.ZipFile(b,"w") as z:
             z.writestr("doc.xml", '<!DOCTYPE DOCUMENT [<!ENTITY evil "abc">]><DOCUMENT>&evil;</DOCUMENT>')
         self.assertEqual(extract_document(b.getvalue(),scope="CFS",anchors={"current":1},receipt=R)["status"],"HOLD")
+
+    def test_actual_header_layout_and_literal_ampersand(self):
+        def header(p):
+            return f"<TABLE><TR><TD>{p}</TD><TD>(단위 : 천원)</TD></TR></TABLE>"
+        def data(v):
+            return table("당분기",v).split("</P>",1)[1]
+        xml = "<DOCUMENT><BODY><P>R&D Center; No.80&96</P><P>25. 연결현금흐름표 (연결)</P>"+header("당분기")+data(CUR)+header("전분기")+data(PRE)+"</BODY></DOCUMENT>"
+        b=io.BytesIO()
+        with zipfile.ZipFile(b,"w") as z:
+            z.writestr(R+".xml",xml)
+            z.writestr(R+"_00761.xml","<INVALID>")
+        a=extract_document(b.getvalue(),scope="CFS",anchors={"current":CUR[3]*1000,"prior":PRE[3]*1000},receipt=R)
+        self.assertEqual(a["status"],"OK")
+        self.assertEqual(a["periods"]["current"]["value"],770839839000)
+        self.assertEqual(a["periods"]["prior"]["value"],686240587000)
+        self.assertEqual(a["xml_repairs"][0]["literal_ampersands"],2)
+
+    def test_unknown_named_entity_remains_invalid(self):
+        x=doc(table("당분기",CUR))
+        b=io.BytesIO()
+        with zipfile.ZipFile(io.BytesIO(x)) as z, zipfile.ZipFile(b,"w") as w:
+            w.writestr(R+".xml",z.read("doc.xml").replace(b"<BODY>",b"<BODY><P>&unknown;</P>"))
+        self.assertEqual(extract_document(b.getvalue(),scope="CFS",anchors={"current":CUR[3]*1000},receipt=R)["status"],"HOLD")
+
+    def test_ambiguous_archive_rejected(self):
+        b=io.BytesIO()
+        with zipfile.ZipFile(b,"w") as z:
+            z.writestr("a.xml","<DOCUMENT/>")
+            z.writestr("b.xml","<DOCUMENT/>")
+        self.assertEqual(extract_document(b.getvalue(),scope="CFS",anchors={"current":1},receipt=R)["reason"],"PRIMARY_DOCUMENT_UNVERIFIED")
+
+    def test_two_period_columns_still_held(self):
+        x="<P>(단위 : 천원)</P><TABLE><TR><TD>과목</TD><TD>당분기</TD><TD>전분기</TD></TR><TR><TD>감가상각비</TD><TD>10</TD><TD>20</TD></TR></TABLE>"
+        self.assertEqual(extract_document(doc(x),scope="CFS",anchors={"current":1},receipt=R)["status"],"HOLD")

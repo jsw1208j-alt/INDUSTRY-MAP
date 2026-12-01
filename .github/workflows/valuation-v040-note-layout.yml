@@ -1,0 +1,33 @@
+name: V040 held note layout diagnostic
+on:
+  push:
+    branches: [lab/valuation-v040-data]
+    paths:
+      - 'tools/dna_note_layout_probe.py'
+      - 'test_dna_note_layout_probe.py'
+      - '.github/workflows/valuation-v040-note-layout.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest -q test_dna_note_layout_probe.py
+      - name: Inspect nine held report layouts without data writes
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+        run: python -u -m tools.dna_note_layout_probe
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dna-note-layout
+          path: dna-note-layout.json
+          if-no-files-found: warn

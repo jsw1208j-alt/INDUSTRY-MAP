@@ -82,5 +82,12 @@ jobs:
               echo "다른 실행과 겹쳐 이번 저장은 건너뜀"
               exit 0
             fi
+            # HEF-T01 F-006: 합친 뒤 contracts·weights·edge_evidence 가 같은 입력 판인지 확인, 아니면 다시 계산
+            if ! python tools/revcheck.py --fix; then
+              echo "입력 판을 맞추지 못해 이번 저장은 건너뜀 (섞인 판을 올리지 않음)"
+              exit 0
+            fi
+            git add data/weights.json data/edge_evidence.json data/contracts.json data/graph.json
+            git diff --cached --quiet || git commit -q -m "입력 판 맞춤 (weights·edge_evidence 다시 계산)"
             git push origin HEAD:main
           fi

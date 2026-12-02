@@ -6450,14 +6450,19 @@ body.sheet-on { overflow: hidden; }
   function getJSON(p) { return fetch(p + "?t=" + Date.now(), { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(p); return r.json(); }); }
   function opt(p) { return getJSON(p).catch(function () { return null; }); }
   var SIG = null;
+  function fnv1a(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36) + ":" + s.length; }
+  function contentSig(d) { if (!d) return "0"; try { return "h" + fnv1a(JSON.stringify(d)); } catch (e) { return "1"; } }
+  function dataSig(d) { return d && d.updated ? "u" + d.updated : contentSig(d); }
   function typing() { var a = document.activeElement; return !!a && (a.tagName === "INPUT" || a.tagName === "TEXTAREA"); }
   function load(first) {
     return Promise.all([getJSON("config/chains.json"), getJSON("config/companies.json"),
       opt("data/digest.json"), opt("data/public_news.json"), opt("data/digest_month.json"), opt("data/brief.json"), opt("data/graph.json"), opt("data/earnings.json"), opt("data/metrics.json"), opt("data/reported.json"), opt("data/issues.json"), opt("data/catalysts.json"),
       opt("data/prices/index.json"), opt("data/prices/reactions.json"), opt("data/deals.json"), opt("data/holdings.json"), opt("data/buzz.json"), opt("data/trends.json"), opt("data/themes.json"), opt("data/outlook_track.json"), opt("data/outlook.json"), opt("data/weights.json"), opt("data/lead.json"), opt("data/corrections.json"), opt("data/customers.json"), opt("config/spread_rules.json"), opt("data/customers_sec.json"), opt("data/confirm.json"), opt("config/score_rules.json"), opt("data/signal_score.json"), opt("config/glossary.json"), opt("data/questions.json")])
       .then(function (r) {
-        // 10분마다 다시 받되, 바뀐 것이 없거나 입력 중이면 화면을 건드리지 않는다
-        var sig = r.slice(2).map(function (d) { return d && d.updated ? d.updated : (d ? "1" : "0"); }).join("|") + "|" + r[0].chains.length + "|" + Object.keys(r[1]).length;
+        // 10분마다 다시 받되, 바뀐 것이 없거나 입력 중이면 화면을 건드리지 않는다.
+        // 바뀜 판정: updated 가 있는 파일은 updated, 없는 파일(산업·기업 설정, graph.json, 규칙 파일 등)은 내용 해시.
+        // 예전에는 설정을 개수만 봐서 산업 이름만 바꾸는 갱신이 새로고침 전까지 안 보였다 (HEF-T01 F-004).
+        var sig = r.map(function (d, i) { return i < 2 ? contentSig(d) : dataSig(d); }).join("|");
         if (!first && (sig === SIG || typing())) return;
         SIG = sig;
         CHAINS = r[0].chains; CH = {}; ORDER = []; CHAINS.forEach(function (c) { CH[c.id] = c; ORDER.push(c.id); });

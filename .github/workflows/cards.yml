@@ -25,7 +25,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
 
@@ -63,12 +63,17 @@ jobs:
         if: always()
         run: python tools/fin_snap.py || echo "재무 장부 실패 (카드는 그대로 저장)"
 
+      - name: 시점별 주식 수 이력 (HEF-T01 F-003 — 새 정기보고서만, 받은 보고서는 다시 안 받음)
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+        run: python -u tools/shares_hist.py --max-calls 1500 || echo "주식 수 이력 실패 (카드는 그대로 저장)"
+
       - name: 결과 저장
         if: always()
         run: |
           git config user.name "cards-bot"
           git config user.email "cards-bot@users.noreply.github.com"
-          git add data/cards/ data/fin_snap.json
+          git add data/cards/ data/fin_snap.json data/pit/
           if git diff --cached --quiet; then
             echo "바뀐 것 없음"
           else

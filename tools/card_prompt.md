@@ -39,7 +39,7 @@
 - 이미 `whatif` 가 3~5개 있고 `python tools/card_check.py --whatif <id>` 를 통과하면 새로 쓰지 않고 그대로 둔다 (2026-11-19 에 줄 앞쪽 100곳의 만약에를 먼저 채웠다). 그 출처(`sources`)도 지우지 않고, 새 출처 id 가 겹치지 않게 더한다.
 
 ## 5. 쓰기와 검사
-1. `config/cards/<id>.json` 에 쓴다. 파일이 있으면 다른 칸은 그대로 두고 `dict`·`futures`·`whatif`·`sources` 만 더하거나 바꾼다. 없으면 새로 만들고 `_설명`, `as_of`(오늘), `ai_assisted: true`, `reviewed: false` 를 넣는다. 출처는 `sources` 에 `{id, title, publisher, url}` 로 넣고, 모든 `src` 가 여기 있어야 한다.
+1. `config/cards/<id>.json` 에 쓴다. 파일이 있으면 다른 칸은 그대로 두고 `dict`·`futures`·`whatif`·`sources` 만 더하거나 바꾼다. 없으면 새로 만들고 `_설명`, `as_of`(오늘), `ai_assisted: true`, `reviewed: false` 를 넣는다. 출처는 `sources` 에 `{id, title, publisher, url}` 로 넣고, 모든 `src` 가 여기 있어야 한다. `url` 에는 언론사·기관의 원문 주소를 쓴다. 구글 뉴스 주소(news.google.com/rss/articles/…)는 쓰지 않는다 — 출시판에서는 그 출처가 빠지고 근거가 비게 된다 (HEF-T01 F-001).
 2. `python tools/card_check.py <id1> <id2>` 가 둘 다 ✓ 여야 한다.
 3. `python build_cards.py --offline --only <id1>,<id2>` 가 둘 다 통과해야 한다. ✗(투자 권유·가치 판단 낱말, 없는 출처)가 나오면 문장을 고친다. 금지어는 `config/banned_terms.json` (매수·매도·목표주가·저평가·수혜주 등).
 4. `python tools/kb.py`

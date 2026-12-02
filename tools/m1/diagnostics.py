@@ -176,7 +176,7 @@ def ttm_at(s, q, known=None):
             "last_pub": max(r["pub"] for r in rows if r["pub"])}, None
 
 
-POLICY = {"same_day": False, "target": "data", "purge": "calendar"}
+POLICY = {"same_day": False, "target": "origin", "purge": "calendar"}   # RD-003 §2: 기본 = 예측 기준일 기준 h년
 
 
 def evaluate(S, ks, K=3, policy=None):
@@ -225,6 +225,8 @@ def evaluate(S, ks, K=3, policy=None):
                                                   "Q4_SCOPE_OR_CUR_MISMATCH", "SCOPE_MISMATCH", "CUR_SWITCH", "CUR_NOT_KRW",
                                                   "NONPOSITIVE_REVENUE") if w in bad), "SHORT")
                         drops[key]["HISTORY_" + why_h] += 1; continue
+                    if len({t0["fs"]} | {x["fs"] for x in hist}) > 1:
+                        drops[key]["HISTORY_SCOPE_SWITCH"] += 1; continue   # R18: 입력 TTM 들 사이 연결↔별도 전환 → 성장률이 가짜
                     agg[key]["input_ok"] += 1
                     order = ["A1", "A2", "A2R", "B", "R", "C", "U"]
                     level = max([t0["vs"]] + [x["vs"] for x in hist], key=order.index)   # 입력의 판 등급
@@ -245,6 +247,9 @@ def evaluate(S, ks, K=3, policy=None):
     # 개발·보정 목표기간 중첩 제거: 같은 회사·같은 h 에서 보정 행의 목표 TTM 4분기가 개발 행 목표와 겹치면 보정 행 제거
     dev_targets = defaultdict(set)
     dev_last = {h: max(qidx(*w[2]) for w in WINDOWS if w[0] == "개발") + 4 * h for h in (1, 2)}   # 달력 엠바고 경계
+    if pol["purge"] == "calendar_cross_h":
+        # R17: 1년·2년이 계수를 공유하면 개발의 2년 목표도 보정 1년 행에 새어 들 수 있다 → 두 h 중 늦은 경계로
+        dev_last = {h: max(dev_last.values()) for h in dev_last}
     for name, h, sec, co, oi, q, tq, lv, alv in rows:
         if name == "개발":
             dev_targets[(co, h)].update(range(tq - 3, tq + 1))
@@ -255,7 +260,7 @@ def evaluate(S, ks, K=3, policy=None):
         name, h, sec, co, oi, q, tq, lv, alv = r
         key = (name, h, sec)
         if name == "보정":
-            hit = (tq - 3 <= dev_last[h]) if pol["purge"] == "calendar" else bool(set(range(tq - 3, tq + 1)) & dev_targets[(co, h)])
+            hit = (tq - 3 <= dev_last[h]) if pol["purge"] in ("calendar", "calendar_cross_h") else bool(set(range(tq - 3, tq + 1)) & dev_targets[(co, h)])
             if hit:
                 drops[key]["PURGED_OVERLAP"] += 1; continue
         kept.append(r)
@@ -264,7 +269,10 @@ def evaluate(S, ks, K=3, policy=None):
     peer_lv = defaultdict(Counter)
     for name, h, sec, co, oi, q, tq, lv, alv in kept:
         k2 = (ks.get(co) or {}).get("ksic2")
-        pool = {c for c, g in ready[(oi, h)].items() if c != co and g not in ("U", "C", "R")}   # 자기 제외 + 엄격 판 (R14)
+        # 동료 적격 (R14·R18): 자기 제외 · 그 기점에 K개 성장률 입력이 시점·범위·통화 정합하게 갖춰짐(ready) ·
+        # 엄격 판 · 금융업(KSIC K) 제외 · 비12월 결산은 ready 에 들어오지 않음. 정답 확보 여부는 쓰지 않는다
+        pool = {c for c, g in ready[(oi, h)].items() if c != co and g not in ("U", "C", "R")
+                and (ks.get(c) or {}).get("section") != "K"}
         n2 = sum(1 for c in pool if (ks.get(c) or {}).get("ksic2") == k2)
         ns = sum(1 for c in pool if (ks.get(c) or {}).get("section") == sec)
         peer_lv[(name, h, sec)]["ksic2" if n2 >= 10 else "section" if ns >= 10 else "all"] += 1
@@ -302,14 +310,14 @@ def main(job=None):
     import history_study
     base = history_study.run(books, fp, ks, evaluate, series)
     # 정책 민감도 (R10 목표 정의 · R12 기점 당일 · C1 중첩 제거 방식): 표 수만 비교, 기본 산출물은 위 하나
-    sens = {"기본(data·당일제외·달력)": base}
-    for tag, pol in (("_target_origin", {"target": "origin"}), ("_same_day", {"same_day": True}), ("_purge_firm", {"purge": "firm"})):
+    sens = {"기본(origin·당일제외·달력)": base}
+    for tag, pol in (("_target_data", {"target": "data"}), ("_same_day", {"same_day": True}), ("_purge_firm", {"purge": "firm"}), ("_purge_cross_h", {"purge": "calendar_cross_h"})):
         sens[tag] = history_study.run(books, fp, ks, evaluate, series, pol, tag)
     pick = lambda sm: {"%s|%s|%s|h%d" % (r["변형"], r["모형"], r["구간"], r["h"]): [r["채점 가능 행"], r["Dataset S(입력·정답 모두 U·C·R 제외) 행"]]
                        for r in sm["coverage"]}
     (O / "history_policy_sensitivity.json").write_text(json.dumps({k: {"policy": v["policy"], "rows_[all,S]": pick(v)} for k, v in sens.items()},
                                                                  ensure_ascii=False, indent=1), encoding="utf-8")
-    for tag in ("_target_origin", "_same_day", "_purge_firm"):
+    for tag in ("_target_data", "_same_day", "_purge_firm", "_purge_cross_h"):
         for f in ("M1_HISTORY_COVERAGE%s.csv", "M1_HISTORY_OVERLAP%s.csv", "history_study%s.json"):
             (O / (f % tag)).unlink(missing_ok=True)     # 민감도는 위 요약 하나로만 남긴다
 

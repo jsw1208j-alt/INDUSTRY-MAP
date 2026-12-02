@@ -143,3 +143,19 @@ def test_xbrl_label_based_revenue_and_standard_priority():
     z.writestr("e_2014-09-30.xbrl", inst); z.writestr("labels\\\\lab_e-ko_2014.xml", lab); z.close()
     p = P.parse_xbrl(b.getvalue(), 2014, "09")
     assert p["facts"]["OFS"] == {"rev_q": 409, "op_q": 20} and p["label_based"] == ["OFS:rev_q"]
+
+
+def test_xbrl_flags_unit_conflict_and_precision():
+    import io, zipfile
+    import xbrl_probe as P
+    inst = '''<xbrli:xbrl xmlns:xbrli="http://www.xbrl.org/2003/instance" xmlns:ifrs-full="i" xmlns:dart="d" xmlns:iso4217="http://www.xbrl.org/2003/iso4217">
+<xbrli:unit id="USD"><xbrli:measure>iso4217:USD</xbrli:measure></xbrli:unit>
+<xbrli:context id="q"><xbrli:entity><xbrli:identifier>1</xbrli:identifier></xbrli:entity><xbrli:period><xbrli:startDate>2024-01-01</xbrli:startDate><xbrli:endDate>2024-03-31</xbrli:endDate></xbrli:period></xbrli:context>
+<ifrs-full:Revenue contextRef="q" unitRef="USD" decimals="0">12345678901234567890</ifrs-full:Revenue>
+<ifrs-full:Revenue contextRef="q" unitRef="USD" decimals="0">5</ifrs-full:Revenue>
+</xbrli:xbrl>'''
+    b = io.BytesIO(); z = zipfile.ZipFile(b, "w"); z.writestr("a.xbrl", inst); z.close()
+    p = P.parse_xbrl(b.getvalue(), 2024, "03")
+    v = next(iter(p["facts"].values()))["rev_q"]
+    assert v == 12345678901234567890                     # float 반올림 손실 없음
+    assert "UNIT_USD" in p["flags"] and any(f.startswith("CONFLICT") for f in p["flags"])

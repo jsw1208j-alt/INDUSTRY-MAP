@@ -31,10 +31,19 @@ def parse_xbrl(blob, y, mm):
     z = zipfile.ZipFile(io.BytesIO(blob))
     names = z.namelist()
     inst = [n for n in names if n.lower().endswith(".xbrl")]
-    out = {"files": names[:12], "facts": {}, "note": None}
+    out = {"files": names[:12], "facts": {}, "note": None, "flags": []}
     if not inst:
         out["note"] = "NO_INSTANCE"; return out
+    if len(inst) > 1:                                    # R16 인스턴스 선택: 여러 개면 가장 큰 것, 경보
+        out["flags"].append("MULTI_INSTANCE")
+        inst.sort(key=lambda n: -z.getinfo(n).file_size)
+    out["instance"] = inst[0]
     root = ET.fromstring(z.read(inst[0]))
+    units = {}                                           # R16 unitRef → 통화 (iso4217:KRW 등)
+    for u in root.iter():
+        if u.tag.endswith("}unit"):
+            ms = [(m.text or "").strip().split(":")[-1] for m in u.iter() if m.tag.endswith("}measure")]
+            units[u.get("id")] = "/".join(ms)
     ctx = {}
     for c in root.iter():
         if not c.tag.endswith("}context"):
@@ -86,30 +95,43 @@ def parse_xbrl(blob, y, mm):
             return "op", 2
         return None, None
     best = {}
+    from decimal import Decimal, InvalidOperation
     for e in root:
         f, rank = field_of(e.tag)
         if f is None or e.get("contextRef") not in ctx:
+            continue
+        if e.get("{http://www.w3.org/2001/XMLSchema-instance}nil") == "true":
             continue
         s_, e_, _, dims = ctx[e.get("contextRef")]
         sc = scope(dims)
         if sc is None or e_ != end:
             continue
         try:
-            v = int(round(float((e.text or "").strip())))
-        except ValueError:
-            continue
+            dv = Decimal((e.text or "").strip())     # R16 정밀도: float 를 거치지 않는다
+        except InvalidOperation:
+            out["flags"].append("BAD_NUMBER"); continue
+        if dv != dv.to_integral_value():
+            out["flags"].append("NON_INTEGER")
+        v = int(dv)
+        cur = units.get(e.get("unitRef"))
+        if cur != "KRW":
+            out["flags"].append("UNIT_%s" % cur)
         slot = "q" if s_ == qs else "cum" if s_ == cs else None
         if mm == "12" and s_ == cs:
             slot = "q"                                   # 연간
         if slot:
             k = (sc, f + "_" + slot)
+            if k in best and best[k][0] == rank and best[k][1] != v:
+                out["flags"].append("CONFLICT:%s:%s" % k)     # R16 같은 우선순위·같은 문맥 칸에 서로 다른 값
             if k not in best or rank < best[k][0]:
                 best[k] = (rank, v)
+            out.setdefault("units", {})[sc] = cur
     for (sc, fk), (rank, v) in best.items():
         out["facts"].setdefault(sc, {})[fk] = v
         if rank == 2:
             out.setdefault("label_based", []).append(sc + ":" + fk)
     out["scopes_seen"] = sorted(out["facts"])
+    out["flags"] = sorted(set(out["flags"]))
     return out
 
 

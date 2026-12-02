@@ -78,6 +78,12 @@
     }
    },
    "label_based": null,
+   "flags": [],
+   "units": {
+    "OFS": "KRW",
+    "CFS": "KRW"
+   },
+   "instance": "01032486_2016-12-31.xbrl",
    "compare": {
     "book_fs": "CFS",
     "xbrl_scope": "CFS",
@@ -113,7 +119,13 @@
      "op_cum": 110018655334
     }
    },
-   "label_based": null
+   "label_based": null,
+   "flags": [],
+   "units": {
+    "CFS": "KRW",
+    "OFS": "KRW"
+   },
+   "instance": "00140177_2012-03-14.xbrl"
   },
   {
    "co": "gsr",
@@ -135,7 +147,13 @@
      "op_q": 12695731320
     }
    },
-   "label_based": null
+   "label_based": null,
+   "flags": [],
+   "units": {
+    "OFS": "KRW",
+    "CFS": "KRW"
+   },
+   "instance": "00140177_2012-03-14.xbrl"
   },
   {
    "co": "gsr",
@@ -161,7 +179,13 @@
      "rev_q": 1269625128641
     }
    },
-   "label_based": null
+   "label_based": null,
+   "flags": [],
+   "units": {
+    "OFS": "KRW",
+    "CFS": "KRW"
+   },
+   "instance": "00140177_2012-03-14.xbrl"
   },
   {
    "co": "gsr",
@@ -188,6 +212,12 @@
     }
    },
    "label_based": null,
+   "flags": [],
+   "units": {
+    "CFS": "KRW",
+    "OFS": "KRW"
+   },
+   "instance": "00140177_2012-03-14.xbrl",
    "compare": {
     "book_fs": "CFS",
     "xbrl_scope": "CFS",
@@ -220,6 +250,12 @@
     }
    },
    "label_based": null,
+   "flags": [],
+   "units": {
+    "OFS": "KRW",
+    "CFS": "KRW"
+   },
+   "instance": "00140177_2012-03-14.xbrl",
    "compare": {
     "book_fs": "CFS",
     "xbrl_scope": "CFS",
@@ -252,6 +288,12 @@
     }
    },
    "label_based": null,
+   "flags": [],
+   "units": {
+    "OFS": "KRW",
+    "CFS": "KRW"
+   },
+   "instance": "00888347_2016-03-24.xbrl",
    "compare": {
     "book_fs": "CFS",
     "xbrl_scope": "CFS",
@@ -281,6 +323,11 @@
    "label_based": [
     "OFS:rev_q"
    ],
+   "flags": [],
+   "units": {
+    "OFS": "KRW"
+   },
+   "instance": "01061327_2015-03-24.xbrl",
    "compare": {
     "book_fs": null,
     "xbrl_scope": "OFS",
@@ -313,6 +360,12 @@
     }
    },
    "label_based": null,
+   "flags": [],
+   "units": {
+    "CFS": "KRW",
+    "OFS": "KRW"
+   },
+   "instance": "01061327_2018-03-26.xbrl",
    "compare": {
     "book_fs": "CFS",
     "xbrl_scope": "CFS",
@@ -348,7 +401,13 @@
      "op_cum": 2063083414
     }
    },
-   "label_based": null
+   "label_based": null,
+   "flags": [],
+   "units": {
+    "OFS": "KRW",
+    "CFS": "KRW"
+   },
+   "instance": "00216027_2014-05-30.xbrl"
   },
   {
    "co": "binex",
@@ -370,7 +429,13 @@
      "rev_q": 14352709620
     }
    },
-   "label_based": null
+   "label_based": null,
+   "flags": [],
+   "units": {
+    "OFS": "KRW",
+    "CFS": "KRW"
+   },
+   "instance": "00216027_2014-05-30.xbrl"
   },
   {
    "co": "binex",
@@ -396,7 +461,13 @@
      "rev_cum": 40497914607
     }
    },
-   "label_based": null
+   "label_based": null,
+   "flags": [],
+   "units": {
+    "CFS": "KRW",
+    "OFS": "KRW"
+   },
+   "instance": "00216027_2011-05-12.xbrl"
   },
   {
    "co": "binex",
@@ -416,6 +487,11 @@
     }
    },
    "label_based": null,
+   "flags": [],
+   "units": {
+    "OFS": "KRW"
+   },
+   "instance": "00216027_2014-05-30.xbrl",
    "compare": {
     "book_fs": "CFS",
     "xbrl_scope": null,
@@ -449,6 +525,12 @@
     }
    },
    "label_based": null,
+   "flags": [],
+   "units": {
+    "OFS": "KRW",
+    "CFS": "KRW"
+   },
+   "instance": "00216027_2014-05-30.xbrl",
    "compare": {
     "book_fs": "CFS",
     "xbrl_scope": "CFS",
@@ -480,7 +562,12 @@
    "label_based": [
     "OFS:rev_q",
     "OFS:rev_cum"
-   ]
+   ],
+   "flags": [],
+   "units": {
+    "OFS": "KRW"
+   },
+   "instance": "00231105_2011-05-16.xbrl"
   },
   {
    "co": "dongsung",
@@ -499,7 +586,12 @@
    },
    "label_based": [
     "OFS:rev_q"
-   ]
+   ],
+   "flags": [],
+   "units": {
+    "OFS": "KRW"
+   },
+   "instance": "00231105_2011-05-16.xbrl"
   },
   {
    "co": "dongsung",
@@ -521,7 +613,12 @@
    "label_based": [
     "OFS:rev_q",
     "OFS:rev_cum"
-   ]
+   ],
+   "flags": [],
+   "units": {
+    "OFS": "KRW"
+   },
+   "instance": "00231105_2011-05-16.xbrl"
   },
   {
    "co": "dongsung",
@@ -541,6 +638,11 @@
     }
    },
    "label_based": null,
+   "flags": [],
+   "units": {
+    "OFS": "KRW"
+   },
+   "instance": "00231105_2011-05-16.xbrl",
    "compare": {
     "book_fs": "CFS",
     "xbrl_scope": null,
@@ -574,6 +676,12 @@
     }
    },
    "label_based": null,
+   "flags": [],
+   "units": {
+    "CFS": "KRW",
+    "OFS": "KRW"
+   },
+   "instance": "00231105_2011-05-16.xbrl",
    "compare": {
     "book_fs": "CFS",
     "xbrl_scope": "CFS",
@@ -614,7 +722,13 @@
     "CFS:rev_cum",
     "OFS:rev_q",
     "OFS:rev_cum"
-   ]
+   ],
+   "flags": [],
+   "units": {
+    "CFS": "KRW",
+    "OFS": "KRW"
+   },
+   "instance": "00111704_2011-04-28.xbrl"
   },
   {
    "co": "hanwhaocean",
@@ -639,7 +753,13 @@
    "label_based": [
     "CFS:rev_q",
     "OFS:rev_q"
-   ]
+   ],
+   "flags": [],
+   "units": {
+    "CFS": "KRW",
+    "OFS": "KRW"
+   },
+   "instance": "00111704_2011-04-28.xbrl"
   },
   {
    "co": "hanwhaocean",
@@ -670,7 +790,13 @@
     "CFS:rev_q",
     "OFS:rev_cum",
     "OFS:rev_q"
-   ]
+   ],
+   "flags": [],
+   "units": {
+    "CFS": "KRW",
+    "OFS": "KRW"
+   },
+   "instance": "00111704_2011-04-28.xbrl"
   },
   {
    "co": "hanwhaocean",
@@ -697,6 +823,12 @@
     }
    },
    "label_based": null,
+   "flags": [],
+   "units": {
+    "OFS": "KRW",
+    "CFS": "KRW"
+   },
+   "instance": "00111704_2011-04-28.xbrl",
    "compare": {
     "book_fs": "CFS",
     "xbrl_scope": "CFS",
@@ -729,6 +861,12 @@
     }
    },
    "label_based": null,
+   "flags": [],
+   "units": {
+    "CFS": "KRW",
+    "OFS": "KRW"
+   },
+   "instance": "00111704_2011-04-28.xbrl",
    "compare": {
     "book_fs": "CFS",
     "xbrl_scope": "CFS",
@@ -765,6 +903,12 @@
     }
    },
    "label_based": null,
+   "flags": [],
+   "units": {
+    "OFS": "KRW",
+    "CFS": "KRW"
+   },
+   "instance": "00670340_2015-03-31.xbrl",
    "compare": {
     "book_fs": "CFS",
     "xbrl_scope": "CFS",
@@ -801,6 +945,12 @@
     }
    },
    "label_based": null,
+   "flags": [],
+   "units": {
+    "CFS": "KRW",
+    "OFS": "KRW"
+   },
+   "instance": "00670340_2015-03-31.xbrl",
    "compare": {
     "book_fs": "CFS",
     "xbrl_scope": "CFS",
@@ -836,6 +986,12 @@
     "CFS:rev_q",
     "OFS:rev_q"
    ],
+   "flags": [],
+   "units": {
+    "CFS": "KRW",
+    "OFS": "KRW"
+   },
+   "instance": "01010110_2016-03-22.xbrl",
    "compare": {
     "book_fs": "CFS",
     "xbrl_scope": "CFS",
@@ -871,7 +1027,13 @@
      "op_cum": 507913023012
     }
    },
-   "label_based": null
+   "label_based": null,
+   "flags": [],
+   "units": {
+    "CFS": "KRW",
+    "OFS": "KRW"
+   },
+   "instance": "00872984_2011-08-29.xbrl"
   },
   {
    "co": "emart",
@@ -893,7 +1055,13 @@
      "op_q": 173893016772
     }
    },
-   "label_based": null
+   "label_based": null,
+   "flags": [],
+   "units": {
+    "CFS": "KRW",
+    "OFS": "KRW"
+   },
+   "instance": "00872984_2011-08-29.xbrl"
   },
   {
    "co": "emart",
@@ -919,7 +1087,13 @@
      "op_cum": 575991975090
     }
    },
-   "label_based": null
+   "label_based": null,
+   "flags": [],
+   "units": {
+    "OFS": "KRW",
+    "CFS": "KRW"
+   },
+   "instance": "00872984_2011-08-29.xbrl"
   },
   {
    "co": "emart",
@@ -946,6 +1120,12 @@
     }
    },
    "label_based": null,
+   "flags": [],
+   "units": {
+    "OFS": "KRW",
+    "CFS": "KRW"
+   },
+   "instance": "00872984_2015-03-16.xbrl",
    "compare": {
     "book_fs": "CFS",
     "xbrl_scope": "CFS",
@@ -978,6 +1158,12 @@
     }
    },
    "label_based": null,
+   "flags": [],
+   "units": {
+    "CFS": "KRW",
+    "OFS": "KRW"
+   },
+   "instance": "00872984_2015-03-16.xbrl",
    "compare": {
     "book_fs": "CFS",
     "xbrl_scope": "CFS",
@@ -1013,7 +1199,13 @@
      "rev_q": 563289000000
     }
    },
-   "label_based": null
+   "label_based": null,
+   "flags": [],
+   "units": {
+    "OFS": "KRW",
+    "CFS": "KRW"
+   },
+   "instance": "00633835_2011-05-24.xbrl"
   },
   {
    "co": "hj",
@@ -1035,7 +1227,13 @@
      "rev_q": 604374000000
     }
    },
-   "label_based": null
+   "label_based": null,
+   "flags": [],
+   "units": {
+    "OFS": "KRW",
+    "CFS": "KRW"
+   },
+   "instance": "00633835_2011-05-24.xbrl"
   },
   {
    "co": "hj",
@@ -1061,7 +1259,13 @@
      "op_cum": 33054000000
     }
    },
-   "label_based": null
+   "label_based": null,
+   "flags": [],
+   "units": {
+    "CFS": "KRW",
+    "OFS": "KRW"
+   },
+   "instance": "00633835_2011-05-24.xbrl"
   },
   {
    "co": "hj",
@@ -1088,6 +1292,12 @@
     }
    },
    "label_based": null,
+   "flags": [],
+   "units": {
+    "CFS": "KRW",
+    "OFS": "KRW"
+   },
+   "instance": "00633835_2011-05-24.xbrl",
    "compare": {
     "book_fs": "CFS",
     "xbrl_scope": "CFS",
@@ -1124,6 +1334,12 @@
     }
    },
    "label_based": null,
+   "flags": [],
+   "units": {
+    "OFS": "KRW",
+    "CFS": "KRW"
+   },
+   "instance": "00633835_2011-05-24.xbrl",
    "compare": {
     "book_fs": "CFS",
     "xbrl_scope": "CFS",
@@ -1159,7 +1375,13 @@
      "rev_q": 1013588394915
     }
    },
-   "label_based": null
+   "label_based": null,
+   "flags": [],
+   "units": {
+    "CFS": "KRW",
+    "OFS": "KRW"
+   },
+   "instance": "00113410_2011-05-24.xbrl"
   },
   {
    "co": "cjlog",
@@ -1181,7 +1403,13 @@
      "op_q": 17188714938
     }
    },
-   "label_based": null
+   "label_based": null,
+   "flags": [],
+   "units": {
+    "CFS": "KRW",
+    "OFS": "KRW"
+   },
+   "instance": "00113410_2011-05-24.xbrl"
   },
   {
    "co": "cjlog",
@@ -1207,7 +1435,13 @@
      "rev_q": 1059293439963
     }
    },
-   "label_based": null
+   "label_based": null,
+   "flags": [],
+   "units": {
+    "OFS": "KRW",
+    "CFS": "KRW"
+   },
+   "instance": "00113410_2011-05-24.xbrl"
   },
   {
    "co": "cjlog",
@@ -1234,6 +1468,12 @@
     }
    },
    "label_based": null,
+   "flags": [],
+   "units": {
+    "CFS": "KRW",
+    "OFS": "KRW"
+   },
+   "instance": "00113410_2011-05-24.xbrl",
    "compare": {
     "book_fs": "CFS",
     "xbrl_scope": "CFS",
@@ -1266,6 +1506,12 @@
     }
    },
    "label_based": null,
+   "flags": [],
+   "units": {
+    "CFS": "KRW",
+    "OFS": "KRW"
+   },
+   "instance": "00113410_2017-11-02.xbrl",
    "compare": {
     "book_fs": "CFS",
     "xbrl_scope": "CFS",
@@ -1302,6 +1548,12 @@
     }
    },
    "label_based": null,
+   "flags": [],
+   "units": {
+    "OFS": "KRW",
+    "CFS": "KRW"
+   },
+   "instance": "00989619_2015-03-26.xbrl",
    "compare": {
     "book_fs": "CFS",
     "xbrl_scope": "CFS",
@@ -1337,7 +1589,13 @@
      "op_cum": 284319046409
     }
    },
-   "label_based": null
+   "label_based": null,
+   "flags": [],
+   "units": {
+    "CFS": "KRW",
+    "OFS": "KRW"
+   },
+   "instance": "00170558_2011-08-10.xbrl"
   },
   {
    "co": "coway",
@@ -1359,7 +1617,13 @@
      "op_q": 89773622156
     }
    },
-   "label_based": null
+   "label_based": null,
+   "flags": [],
+   "units": {
+    "CFS": "KRW",
+    "OFS": "KRW"
+   },
+   "instance": "00170558_2011-08-10.xbrl"
   },
   {
    "co": "coway",
@@ -1385,7 +1649,13 @@
      "rev_q": 530531750444
     }
    },
-   "label_based": null
+   "label_based": null,
+   "flags": [],
+   "units": {
+    "OFS": "KRW",
+    "CFS": "KRW"
+   },
+   "instance": "00170558_2011-08-10.xbrl"
   },
   {
    "co": "coway",
@@ -1412,6 +1682,12 @@
     }
    },
    "label_based": null,
+   "flags": [],
+   "units": {
+    "OFS": "KRW",
+    "CFS": "KRW"
+   },
+   "instance": "00170558_2011-08-10.xbrl",
    "compare": {
     "book_fs": "CFS",
     "xbrl_scope": "CFS",
@@ -1444,6 +1720,12 @@
     }
    },
    "label_based": null,
+   "flags": [],
+   "units": {
+    "CFS": "KRW",
+    "OFS": "KRW"
+   },
+   "instance": "00170558_2011-08-10.xbrl",
    "compare": {
     "book_fs": "CFS",
     "xbrl_scope": "CFS",
@@ -1475,7 +1757,12 @@
    "label_based": [
     "OFS:op_q",
     "OFS:op_cum"
-   ]
+   ],
+   "flags": [],
+   "units": {
+    "OFS": "KRW"
+   },
+   "instance": "00557508_2014-04-23.xbrl"
   },
   {
    "co": "gkl",
@@ -1494,7 +1781,12 @@
      "rev_q": 154644065226
     }
    },
-   "label_based": null
+   "label_based": null,
+   "flags": [],
+   "units": {
+    "OFS": "KRW"
+   },
+   "instance": "00557508_2011-05-09.xbrl"
   },
   {
    "co": "gkl",
@@ -1517,6 +1809,11 @@
     "OFS:op_q",
     "OFS:op_cum"
    ],
+   "flags": [],
+   "units": {
+    "OFS": "KRW"
+   },
+   "instance": "00557508_2014-04-23.xbrl",
    "compare": {
     "book_fs": "OFS",
     "xbrl_scope": "OFS",
@@ -1544,6 +1841,11 @@
     }
    },
    "label_based": null,
+   "flags": [],
+   "units": {
+    "OFS": "KRW"
+   },
+   "instance": "00557508_2014-04-23.xbrl",
    "compare": {
     "book_fs": "OFS",
     "xbrl_scope": "OFS",
@@ -1579,7 +1881,13 @@
      "op_cum": 29214736264
     }
    },
-   "label_based": null
+   "label_based": null,
+   "flags": [],
+   "units": {
+    "OFS": "KRW",
+    "CFS": "KRW"
+   },
+   "instance": "00269940_2011-05-12.xbrl"
   },
   {
    "co": "hanatour",
@@ -1601,7 +1909,13 @@
      "op_q": 9316364626
     }
    },
-   "label_based": null
+   "label_based": null,
+   "flags": [],
+   "units": {
+    "CFS": "KRW",
+    "OFS": "KRW"
+   },
+   "instance": "00269940_2011-05-12.xbrl"
   },
   {
    "co": "hanatour",
@@ -1627,7 +1941,13 @@
      "rev_q": 103627602365
     }
    },
-   "label_based": null
+   "label_based": null,
+   "flags": [],
+   "units": {
+    "OFS": "KRW",
+    "CFS": "KRW"
+   },
+   "instance": "00269940_2011-05-12.xbrl"
   },
   {
    "co": "hanatour",
@@ -1654,6 +1974,12 @@
     }
    },
    "label_based": null,
+   "flags": [],
+   "units": {
+    "OFS": "KRW",
+    "CFS": "KRW"
+   },
+   "instance": "00269940_2011-05-12.xbrl",
    "compare": {
     "book_fs": "CFS",
     "xbrl_scope": "CFS",
@@ -1686,6 +2012,12 @@
     }
    },
    "label_based": null,
+   "flags": [],
+   "units": {
+    "OFS": "KRW",
+    "CFS": "KRW"
+   },
+   "instance": "00269940_2011-05-12.xbrl",
    "compare": {
     "book_fs": "CFS",
     "xbrl_scope": "CFS",

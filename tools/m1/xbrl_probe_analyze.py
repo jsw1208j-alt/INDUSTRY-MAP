@@ -38,8 +38,11 @@ def main(job=None):
             has_rev, has_op = "rev_q" in f, "op_q" in f
             st[pur + ":rev_found"] += has_rev; st[pur + ":op_found"] += has_op
             st[pur + ":label_based"] += bool(p.get("label_based"))
+            for fl in p.get("flags", []):
+                st["flag:" + fl.split(":")[0]] += 1
             row = {"co": co, "purpose": pur, "period": s["period"], "rcept_no": s["rcept_no"], "sha256": s.get("sha256"),
-                   "scopes": sorted(facts), "facts": facts, "label_based": p.get("label_based")}
+                   "scopes": sorted(facts), "facts": facts, "label_based": p.get("label_based"),
+                   "flags": p.get("flags"), "units": p.get("units"), "instance": p.get("instance")}
             c = s.get("compare")
             if c:
                 bfs = c.get("book_fs")

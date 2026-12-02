@@ -32,7 +32,29 @@ def _val(r, field, col):
     return v, None if v is not None else "NO_" + field.upper()
 
 
-def with_comparatives(book, s, mark_jumps):
+def c_verdict(book, y, fs, cur, orig_rcp=None):
+    """전기 비교값(y년) 정합성 판정 — 호출 없음.
+    C_OK_ANNUAL   : y년 원래 사업보고서 연간 매출·영업이익 == (y+1)년 사업보고서 전기 값, 회계범위·통화도 같음
+    C_RESTATED    : 둘이 다름 (재작성) → 격리
+    C_SCOPE_MISMATCH: 원래 연간 보고의 범위·통화가 비교값을 실은 보고서와 다름 → 격리
+    C_UNVERIFIED  : 원래 연간 또는 다음 해 사업보고서가 없음 (상장 전 기간 등) → 격리
+    C_UNVERIFIED_ANNUAL_CORRECTED: y년 연간이 정정본에서 온 값 → 원래 값과 대조 불가 → 격리
+    한계: 연간이 같아도 분기 간 재분류는 못 잡는다 (XBRL 원본 대조로만 확인 가능)"""
+    own, nxt = book.get("%d_11011" % y), book.get("%d_11011" % (y + 1))
+    if not own or own.get("none") or not nxt or nxt.get("none"):
+        return "C_UNVERIFIED"
+    if orig_rcp is not None and own.get("rcept_no") != orig_rcp:
+        return "C_UNVERIFIED_ANNUAL_CORRECTED"   # 장부의 y년 연간이 정정본이라 '원래 공시값'과 대조가 안 됨 (예: 한화오션 2015)
+    if own.get("fs") != fs or own.get("cur") != cur or nxt.get("fs") != fs:
+        return "C_SCOPE_MISMATCH"
+    (r0, _), (o0, _) = _val(own, "rev", "q"), _val(own, "op", "q")
+    (r1, _), (o1, _) = _val(nxt, "rev", "prev"), _val(nxt, "op", "prev")
+    if None in (r0, o0, r1, o1):
+        return "C_UNVERIFIED"
+    return "C_OK_ANNUAL" if (r0, o0) == (r1, o1) else "C_RESTATED"
+
+
+def with_comparatives(book, s, mark_jumps, orig_annual=None):
     """s(공시본 시계열)의 빈 분기를 다음 해 보고서의 전기 비교값으로 채운 새 시계열. 이미 있는 분기는 건드리지 않는다"""
     s = {k: dict(v) for k, v in s.items()}
     years = sorted({int(k[:4]) for k in book})
@@ -70,10 +92,15 @@ def with_comparatives(book, s, mark_jumps):
                 pub = max(x for x in (_pub(nxt.get("rcept_no")), _pub(q3n.get("rcept_no"))) if x)
                 fs, cur = nxt.get("fs"), nxt.get("cur")
                 srcs = [[nxt.get("rcept_no"), _pub(nxt.get("rcept_no")), "prev(FY)"], [q3n.get("rcept_no"), _pub(q3n.get("rcept_no")), "prev_cum(9M)"]]
+            # RD-003 §3: 원래 공시기간·범위가 맞지 않거나 재작성 정합성을 확인 못 하면 격리. 호출 없는 확인 —
+            # 그 해 사업보고서(원래 공시 연간, fs·통화 포함)와 다음 해 사업보고서의 전기(재작성 가능한 연간)를 맞대 본다
+            cv = c_verdict(book, y, fs, cur, (orig_annual or {}).get(y, "") if orig_annual is not None else None)
+            if not bad and cv != "C_OK_ANNUAL":
+                bad = cv
             if bad:
                 rv = op = None
             s[i] = {"rev": rv, "op": op, "pub": pub, "orig_pub": pub, "fix": False, "fs": fs, "cur": cur,
-                    "vs": "C", "src": nxt.get("rcept_no"), "srcs": srcs, "bad": bad, "cmp": True}
+                    "vs": "C", "src": nxt.get("rcept_no"), "srcs": srcs, "bad": bad, "cmp": True, "c_verdict": cv}
     return mark_jumps(s)
 
 
@@ -81,7 +108,8 @@ def run(books, fp, ks, evaluate, series, policy=None, tag=""):
     policy = dict(__import__("diagnostics").POLICY, **(policy or {}))
     import diagnostics as D
     base = {co: series(b, co, fp) for co, b in books.items()}
-    cmpv = {co: with_comparatives(books[co], s, D.mark_jumps) for co, s in base.items()}
+    oa = lambda co: {int(pe[:4]): f.get("orig_rcp") or "" for (c, pe), f in fp.items() if c == co and pe.endswith("12")}
+    cmpv = {co: with_comparatives(books[co], s, D.mark_jumps, oa(co)) for co, s in base.items()}
     variants = {"공시본": base, "공시본+비교값": cmpv,
                 # 크기 가늠용 가정 (실제 표본 아님): 정정본 값(B)의 원본이 XBRL 로 복원돼 원본 공시일에 쓸 수 있었다면.
                 # 원본 값이 정정본과 같다고 가정하는 것이 아니라 '그 시점에 값이 있었다'만 가정 → 행 수 상한
@@ -106,6 +134,7 @@ def run(books, fp, ks, evaluate, series, policy=None, tag=""):
                 ok = r["rev"] is not None and r["op"] is not None
                 filled["usable" if ok else (r["bad"] or "incomplete")] += 1
                 by_year[str(i // 4)]["attempt"] += 1
+                by_year[str(i // 4)]["verdict:" + str(r.get("c_verdict"))] += 1
                 by_year[str(i // 4)]["success" if ok else "fail:" + (r["bad"] or "incomplete")] += 1
     cov, ovl, sets, detail = [], [], {}, {}
     for vn, S in variants.items():
@@ -118,6 +147,7 @@ def run(books, fp, ks, evaluate, series, policy=None, tag=""):
                 lv = Counter(r[7] for r in rs); alv = Counter(r[8] for r in rs)
                 strict = [r for r in rs if r[7] not in ("U", "C", "R") and r[8] not in ("U", "C", "R")]   # R08: 입력·정답 모두
                 origins = sorted({r[4] for r in rs})
+                heff = Counter(r[6] - r[5] for r in rs)          # 재무 기준 분기 → 목표 분기 (분기 수). 4h 면 재무기간 기준과 같음
                 dr = Counter()
                 for k, c in drops.items():
                     if k[0] == name and k[1] == h:
@@ -130,6 +160,7 @@ def run(books, fp, ks, evaluate, series, policy=None, tag=""):
                             "입력 판 A2/A2R/B/C/R/U": "/".join(str(lv[g]) for g in ("A2", "A2R", "B", "C", "R", "U")),
                             "기업 수": len({r[3] for r in rs}), "서로 다른 기점 분기": len(origins),
                             "비중첩 시간 블록": len({o // (4 * h) for o in origins}),
+                            "실질 예측기간 H_eff(분기):행": " ".join("%d:%d" % kv for kv in sorted(heff.items())),
                             "업종(KSIC 대분류) 수": len({r[2] for r in rs}),
                             "탈락 사유 상위": "; ".join("%s %d" % kv for kv in dr.most_common(6))})
     # 모형 간 포함 관계 (같은 변형 안)
@@ -169,6 +200,14 @@ def run(books, fp, ks, evaluate, series, policy=None, tag=""):
                 pit["missing_value"] += 1
             if tq <= q:
                 pit["target_not_future"] += 1
+    # R17: h 를 가리지 않는 목표기간 중첩 (계수 공유 시 학습·시험 사이 누수 검사) — 같은 회사, 서로 다른 구간
+    cross = Counter()
+    for (vn, mn), keep in sets.items():
+        by = defaultdict(lambda: defaultdict(set))
+        for k, r in keep.items():
+            by[k[0]][k[2]].update(range(r[6] - 3, r[6] + 1))
+        for a_, b_ in (("개발", "보정"), ("보정", "시험"), ("개발", "시험")):
+            cross["%s|%s|%s-%s" % (vn, mn, a_, b_)] = sum(1 for co in by[a_] if by[a_][co] & by[b_].get(co, set()))
     # 보정↔시험 목표기간 중첩 검사 (같은 회사·같은 h). 기존 진단의 정답 마감일이 막고 있는지 확인
     leak = Counter()
     for (vn, mn), keep in sets.items():
@@ -184,7 +223,7 @@ def run(books, fp, ks, evaluate, series, policy=None, tag=""):
     with open(O / ("M1_HISTORY_OVERLAP%s.csv" % tag), "w", newline="", encoding="utf-8-sig") as fh:
         w = csv.DictWriter(fh, fieldnames=list(ovl[0])); w.writeheader(); w.writerows(ovl)
     summ = {"policy": policy, "firms": len(books), "comparative_fill": dict(filled),
-            "comparative_fill_by_year": {y: dict(c) for y, c in sorted(by_year.items())}, "restore_xbrl_requests_by_year": dict(sorted(need.items())), "pit_invariants": dict(pit),
+            "comparative_fill_by_year": {y: dict(c) for y, c in sorted(by_year.items())}, "restore_xbrl_requests_by_year": dict(sorted(need.items())), "pit_invariants": dict(pit), "cross_h_target_overlap_firms": {k: v for k, v in cross.items() if not k.startswith("가정")},
             "calib_test_target_overlap_rows": {"%s|%s" % k: v for k, v in leak.items()} or "0 (모든 변형·모형)",
             "coverage": cov, "overlap": ovl}
     (O / ("history_study%s.json" % tag)).write_text(json.dumps(summ, ensure_ascii=False, indent=1), encoding="utf-8")

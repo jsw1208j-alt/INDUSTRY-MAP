@@ -44,6 +44,45 @@ const FORBIDDEN_DIRS = ["data/train/", "work/"];                    // 학습 �
 const FORBIDDEN_EXT = [".py", ".yml", ".yaml", ".md", ".txt"];   // robots.txt 는 아래에서 따로 만든다
 const FORBIDDEN_TEXT = ["news.google.com"];                       // 구글 뉴스 링크가 섞여 들어오면 멈춘다
 
+// ── 기업 카드의 개인판 전용 출처 (HEF-T01 F-001)
+// 카드 sources[] 에 구글 뉴스 링크가 섞이면 예전에는 출시판 빌드 전체가 멈췄다 (2026-12 기준 amzn·nvda·tsla).
+// 개인판 카드는 그대로 두고, 출시판에 복사할 때만 그 출처 항목과 그 출처를 가리키는 src 참조를 뺀다.
+// 출처 목록(sources) 밖 — 본문·만약에 문장 등 — 에 링크가 있으면 여기서 빼지 않고 아래 2차 검사에서 멈춘다.
+const PERSONAL_ONLY_HOSTS = ["news.google.com"];
+
+function personalOnlyUrl(u) {
+  try {
+    const h = new URL(String(u)).hostname.toLowerCase();
+    return PERSONAL_ONLY_HOSTS.some((x) => h === x || h.endsWith("." + x));
+  } catch (e) {
+    return false;
+  }
+}
+
+// 카드 JSON 에서 개인판 전용 출처를 빼고 { card, removed: [id…] } 를 돌려준다. 원본 객체는 바꾸지 않는다.
+export function publicCard(card) {
+  const sources = Array.isArray(card && card.sources) ? card.sources : [];
+  const removed = sources.filter((s) => s && personalOnlyUrl(s.url)).map((s) => s.id);
+  if (!removed.length) return { card, removed };
+  const drop = new Set(removed);
+  const clean = (o, key) => {
+    if (Array.isArray(o)) {
+      const arr = o.map((v) => clean(v, null));
+      return key === "src" ? arr.filter((v) => !(typeof v === "string" && drop.has(v))) : arr;
+    }
+    if (o && typeof o === "object") {
+      const out = {};
+      for (const [k, v] of Object.entries(o)) out[k] = clean(v, k);
+      return out;
+    }
+    if (key === "src" && typeof o === "string" && drop.has(o)) return undefined;   // src 가 문자열 하나인 칸
+    return o;
+  };
+  const out = clean(card, null);
+  out.sources = sources.filter((s) => !(s && personalOnlyUrl(s.url))).map((s) => clean(s, null));
+  return { card: out, removed };
+}
+
 // ── 출시판 설정 (public/edition.js 로 쓴다)
 const EDITION = {
   id: "public",
@@ -96,11 +135,31 @@ export function build() {
   fs.mkdirSync(OUT, { recursive: true });
 
   for (const rel of FILES) copy(rel);
+  const stripped = [];
   for (const [dir, re] of DIRS) {
     const abs = path.join(ROOT, dir);
     if (!fs.existsSync(abs)) fail(dir + " 폴더가 없습니다.");
-    for (const name of fs.readdirSync(abs)) if (re.test(name)) copy(path.join(dir, name));
+    for (const name of fs.readdirSync(abs)) {
+      if (!re.test(name)) continue;
+      const rel = path.join(dir, name);
+      if (dir !== "data/cards") { copy(rel); continue; }
+      let card;
+      try {
+        card = JSON.parse(fs.readFileSync(path.join(ROOT, rel), "utf8"));
+      } catch (e) {
+        fail(rel + " 가 JSON 형식이 아닙니다 (" + e.message + ").");
+      }
+      const r = publicCard(card);
+      const dst = path.join(OUT, rel);
+      fs.mkdirSync(path.dirname(dst), { recursive: true });
+      if (!r.removed.length) fs.copyFileSync(path.join(ROOT, rel), dst);   // 바꿀 것이 없으면 원본 바이트 그대로
+      else {
+        fs.writeFileSync(dst, JSON.stringify(r.card));
+        stripped.push(rel.split(path.sep).join("/") + " (" + r.removed.join(", ") + ")");
+      }
+    }
   }
+  build.stripped = stripped;
   for (const rel of OPTIONAL) if (fs.existsSync(path.join(ROOT, rel))) copy(rel);
 
   const edition = { ...EDITION, credits: creditsFromData() || EDITION.credits };
@@ -130,6 +189,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const files = build();
   const cards = files.filter((f) => f.startsWith("data/cards/")).length;
   console.log("출시판 완료: 파일 " + files.length + "개 (기업 카드 " + cards + "개) → public/");
+  const st = build.stripped || [];
+  console.log("개인판 전용 출처를 뺀 카드: " + st.length + "개" + (st.length ? " — " + st.join(" · ") : ""));
   console.log("공개 뉴스 파일: " + (files.includes("data/public_news.json") ? "있음" : "아직 없음 (뉴스 화면에 '준비 중' 표시)"));
   console.log("검색 수집: " + (LAUNCHED ? "허용" : "막음 (정식 공개 전)"));
 }

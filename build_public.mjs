@@ -20,18 +20,41 @@ const OUT = path.join(ROOT, "public");
 const LAUNCHED = false;
 
 // ── 넣는 목록
-const FILES = [
-  "index.html",          // 뉴스 화면
-  "map.html",            // 공급망 지도
+// 2026-12-02 CEO 결정(HEF-T01 F-002): 개인판 2(v2.html·map2.html)와 그 화면이 불러오는 자료를 출시판에 넣는다.
+// 구글 뉴스 링크(출처)는 출시판 사본에서 모두 뺀다 (아래 stripGoogle). 사실 요약 문장 자체는 그대로 들어간다.
+export const FILES = [
+  "index.html",          // 뉴스 화면 (예전 출시판)
+  "map.html",            // 공급망 지도 (예전 출시판)
   "company.html",        // 기업 카드 화면
   "newsfilter.js",       // 언론 필터 (화면 공용)
-  "config/chains.json",  // 산업·검색어·종목 (뉴스 화면이 산업 이름을 읽음)
+  "v2.html",             // 개인판 2 = 한다리 본체 (오늘·사건·지도·내 종목·찾기)
+  "map2.html",           // 개인판 2 공급망 지도 (v2 지도 탭 iframe)
+  "spread.js",           // 사건 번짐 계산 (v2·map2 공용)
+  "ripple.js",
+  "manifest.webmanifest",
+  "config/chains.json",  // 산업·검색어·종목
   "config/companies.json",
   "config/sources.json", // 언론 등급
+  "config/glossary.json",
+  "config/score_rules.json",
+  "config/spread_rules.json",
   "data/outlook.json",   // 2027 전망
+  // v2·map2 가 불러오는 자료 (v2.html load() 와 지연 로딩)
+  "data/brief.json", "data/buzz.json", "data/calendar.json", "data/cases.json", "data/catalysts.json",
+  "data/confirm.json", "data/corrections.json", "data/customers.json", "data/customers_sec.json",
+  "data/cycle.json", "data/deals.json", "data/digest.json", "data/digest_month.json", "data/earnings.json",
+  "data/edge_evidence.json", "data/events/index.json", "data/graph.json", "data/holdings.json",
+  "data/issues.json", "data/kb/index.json", "data/lead.json", "data/metrics.json", "data/outlook_track.json",
+  "data/prices/index.json", "data/prices/reactions.json", "data/questions.json", "data/reported.json",
+  "data/screen.json", "data/screen_eval.json", "data/signal_score.json", "data/themes.json",
+  "data/track.json", "data/trends.json", "data/weights.json",
 ];
-const DIRS = [
-  ["data/cards", /\.json$/],   // 기업 카드 (DART·SEC 공시 + 지도 내용)
+export const DIRS = [
+  ["data/cards", /\.json$/],        // 기업 카드 (DART·SEC 공시 + 지도 내용)
+  ["data/events/lib", /\.json$/],   // 사건 도서관 월별 묶음
+  ["data/kb/co", /\.json$/],        // 묻기용 회사별 자료
+  ["data/prices/c", /\.json$/],     // 종목별 주가
+  ["icons", /\.(png|svg)$/],
 ];
 // 출시판 뉴스: 이용이 허락된 자료만 모으는 수집기가 만드는 파일. 아직 없으면 건너뛴다.
 const OPTIONAL = [
@@ -39,8 +62,9 @@ const OPTIONAL = [
 ];
 
 // ── 출시판에 있으면 안 되는 것 (넣는 목록을 잘못 고쳤을 때를 대비한 2차 검사)
-const FORBIDDEN_FILES = ["data/news.json", "data/status.json", "data/digest.json", "data/digest_month.json", "data/brief.json", "data/earnings.json", "data/metrics.json", "data/issues.json", "data/catalysts.json", "data/outlook_track.json", "data/themes.json", "data/buzz.json", "data/buzz_hist.json", "data/trends.json", "data/corrections.json", "data/lead.json", "v2.html", "map2.html"];   // corrections·lead: 구글 뉴스 요약의 사실을 담는다
-const FORBIDDEN_DIRS = ["data/train/", "work/"];                    // 학습 기록(요약 재료 제목)·작업 파일   // digest.json·v2.html: 구글 뉴스 기사로 만든 요약 (개인판 2)
+// news.json: 구글 뉴스 원 기사 목록 · buzz_hist: 기사 제목 기록 · status: 수집 상태 (v2·map2 가 안 씀)
+const FORBIDDEN_FILES = ["data/news.json", "data/status.json", "data/buzz_hist.json"];
+const FORBIDDEN_DIRS = ["data/train/", "work/"];                    // 학습 기록(요약 재료 제목)·작업 파일
 const FORBIDDEN_EXT = [".py", ".yml", ".yaml", ".md", ".txt"];   // robots.txt 는 아래에서 따로 만든다
 const FORBIDDEN_TEXT = ["news.google.com"];                       // 구글 뉴스 링크가 섞여 들어오면 멈춘다
 
@@ -83,6 +107,54 @@ export function publicCard(card) {
   return { card: out, removed };
 }
 
+// ── 모든 JSON 의 구글 뉴스 출처 빼기 (HEF-T01 F-002, 2026-12-02 CEO 결정)
+// 값이 통째로 구글 뉴스 주소인 칸만 다룬다:
+//   배열 안의 출처 객체(예: {name, url} · {n, u} · {t, s, u, p})에 그런 칸이 있으면 그 객체를 통째로 뺀다
+//   (출처 이름·기사 제목도 함께 빠진다). 객체 칸 값이 그런 주소면 그 칸을 뺀다. 배열 안 문자열이면 그 문자열을 뺀다.
+// 문장 안에 주소가 섞인 경우는 건드리지 않고 2차 검사에서 멈춘다 (예상 못한 모양을 조용히 지우지 않기 위해).
+function isPersonalOnlyValue(v) {
+  return typeof v === "string" && /^https?:\/\//i.test(v.trim()) && personalOnlyUrl(v.trim());
+}
+
+export function stripGoogle(data) {
+  let n = 0;
+  const clean = (o) => {
+    if (Array.isArray(o)) {
+      const out = [];
+      for (const v of o) {
+        if (isPersonalOnlyValue(v)) { n++; continue; }
+        if (v && typeof v === "object" && !Array.isArray(v) && Object.values(v).some(isPersonalOnlyValue)) { n++; continue; }
+        out.push(clean(v));
+      }
+      return out;
+    }
+    if (o && typeof o === "object") {
+      const out = {};
+      for (const [k, v] of Object.entries(o)) {
+        if (isPersonalOnlyValue(v)) { n++; continue; }
+        out[k] = clean(v);
+      }
+      return out;
+    }
+    return o;
+  };
+  const out = clean(data);
+  return { data: out, removed: n };
+}
+
+// 출시판용 JSON 한 개: 카드는 출처 id 참조까지 정리, 그 다음 모든 파일 공통으로 구글 뉴스 출처 빼기
+export function publicJson(rel, data) {
+  let removed = 0;
+  let out = data;
+  if (rel.startsWith("data/cards/")) {
+    const r = publicCard(out);
+    out = r.card;
+    removed += r.removed.length;
+  }
+  const g = stripGoogle(out);
+  return { data: g.data, removed: removed + g.removed };
+}
+
 // ── 출시판 설정 (public/edition.js 로 쓴다)
 const EDITION = {
   id: "public",
@@ -112,12 +184,26 @@ function fail(msg) {
   process.exit(1);
 }
 
+const stripped = [];
+
+// JSON 은 구글 뉴스 출처를 뺀 사본, 바꿀 것이 없거나 JSON 이 아니면 원본 바이트 그대로
 function copy(rel) {
   const src = path.join(ROOT, rel);
   if (!fs.existsSync(src)) fail(rel + " 이 저장소에 없습니다.");
   const dst = path.join(OUT, rel);
   fs.mkdirSync(path.dirname(dst), { recursive: true });
-  fs.copyFileSync(src, dst);
+  const key = rel.split(path.sep).join("/");
+  if (!key.endsWith(".json")) { fs.copyFileSync(src, dst); return; }
+  let data;
+  try {
+    data = JSON.parse(fs.readFileSync(src, "utf8"));
+  } catch (e) {
+    fail(key + " 가 JSON 형식이 아닙니다 (" + e.message + ").");
+  }
+  const r = publicJson(key, data);
+  if (!r.removed) { fs.copyFileSync(src, dst); return; }
+  fs.writeFileSync(dst, JSON.stringify(r.data));
+  stripped.push(key + " " + r.removed + "건");
 }
 
 function walk(dir) {
@@ -134,32 +220,14 @@ export function build() {
   fs.rmSync(OUT, { recursive: true, force: true });
   fs.mkdirSync(OUT, { recursive: true });
 
+  stripped.length = 0;
   for (const rel of FILES) copy(rel);
-  const stripped = [];
   for (const [dir, re] of DIRS) {
     const abs = path.join(ROOT, dir);
     if (!fs.existsSync(abs)) fail(dir + " 폴더가 없습니다.");
-    for (const name of fs.readdirSync(abs)) {
-      if (!re.test(name)) continue;
-      const rel = path.join(dir, name);
-      if (dir !== "data/cards") { copy(rel); continue; }
-      let card;
-      try {
-        card = JSON.parse(fs.readFileSync(path.join(ROOT, rel), "utf8"));
-      } catch (e) {
-        fail(rel + " 가 JSON 형식이 아닙니다 (" + e.message + ").");
-      }
-      const r = publicCard(card);
-      const dst = path.join(OUT, rel);
-      fs.mkdirSync(path.dirname(dst), { recursive: true });
-      if (!r.removed.length) fs.copyFileSync(path.join(ROOT, rel), dst);   // 바꿀 것이 없으면 원본 바이트 그대로
-      else {
-        fs.writeFileSync(dst, JSON.stringify(r.card));
-        stripped.push(rel.split(path.sep).join("/") + " (" + r.removed.join(", ") + ")");
-      }
-    }
+    for (const name of fs.readdirSync(abs)) if (re.test(name)) copy(path.join(dir, name));
   }
-  build.stripped = stripped;
+  build.stripped = stripped.slice();
   for (const rel of OPTIONAL) if (fs.existsSync(path.join(ROOT, rel))) copy(rel);
 
   const edition = { ...EDITION, credits: creditsFromData() || EDITION.credits };
@@ -190,7 +258,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const cards = files.filter((f) => f.startsWith("data/cards/")).length;
   console.log("출시판 완료: 파일 " + files.length + "개 (기업 카드 " + cards + "개) → public/");
   const st = build.stripped || [];
-  console.log("개인판 전용 출처를 뺀 카드: " + st.length + "개" + (st.length ? " — " + st.join(" · ") : ""));
+  console.log("구글 뉴스 출처를 뺀 파일: " + st.length + "개" + (st.length ? " — " + st.join(" · ") : ""));
   console.log("공개 뉴스 파일: " + (files.includes("data/public_news.json") ? "있음" : "아직 없음 (뉴스 화면에 '준비 중' 표시)"));
   console.log("검색 수집: " + (LAUNCHED ? "허용" : "막음 (정식 공개 전)"));
 }

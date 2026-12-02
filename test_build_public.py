@@ -1,7 +1,8 @@
 """출시판 빌드(build_public.mjs) 시험 — 인터넷 없이 돈다 (HEF-T01 F-001)
 
   카드 sources[] 의 구글 뉴스 출처 → 출시판 복사본에서만 빠지고 src 참조도 빠진다, 빌드 성공
-  카드 본문·다른 파일에 구글 뉴스 링크 → 2차 검사에서 빌드 실패 (exit 1)
+  모든 공개 JSON 의 구글 뉴스 출처(값 전체가 주소인 칸) → 빠짐 (F-002, 개인판 2 포함)
+  문장 안에 섞인 구글 뉴스 주소 → 2차 검사에서 빌드 실패 (exit 1)
   출처를 뺄 게 없는 카드 → 원본 바이트 그대로
 
   python -m unittest test_build_public.py
@@ -39,11 +40,13 @@ class BuildPublicTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.mkdtemp(prefix="pub_")
         shutil.copy(os.path.join(ROOT, "build_public.mjs"), self.tmp)
-        for rel in ["index.html", "map.html", "company.html", "newsfilter.js"]:
-            self.write(rel, "<!-- stub -->")
-        for rel in ["config/chains.json", "config/companies.json", "config/sources.json", "data/outlook.json"]:
-            self.write(rel, "{}")
-        os.makedirs(os.path.join(self.tmp, "data/cards"), exist_ok=True)
+        lists = subprocess.run([NODE, "-e", "import('./build_public.mjs').then(m => console.log(JSON.stringify({f: m.FILES, d: m.DIRS.map(x => x[0])})))"],
+                               cwd=self.tmp, capture_output=True, text=True, timeout=60)
+        L = json.loads(lists.stdout)
+        for rel in L["f"]:
+            self.write(rel, "{}" if rel.endswith(".json") else "<!-- stub -->")
+        for d in L["d"]:
+            os.makedirs(os.path.join(self.tmp, d), exist_ok=True)
 
     def tearDown(self):
         shutil.rmtree(self.tmp, ignore_errors=True)
@@ -70,7 +73,7 @@ class BuildPublicTest(unittest.TestCase):
         self.assertEqual([s["id"] for s in c["sources"]], ["dart-1"])
         self.assertEqual(c["whatif"][0]["src"], ["dart-1"])      # 빠진 출처를 가리키던 참조도 빠짐
         self.assertNotIn("src", c["callout"])                      # 문자열 하나짜리 src 도
-        self.assertIn("gn.json (news-1)", r.stdout)
+        self.assertIn("data/cards/gn.json 1건", r.stdout)
         # 개인판 원본 카드는 그대로
         with open(os.path.join(self.tmp, "data/cards/gn.json"), encoding="utf-8") as f:
             self.assertIn("news.google.com", f.read())
@@ -88,17 +91,46 @@ class BuildPublicTest(unittest.TestCase):
         self.assertEqual(r.returncode, 1)
         self.assertIn("news.google.com", r.stderr)
 
-    def test_google_link_in_other_public_file_still_fails(self):
-        self.write("data/outlook.json", json.dumps({"u": GN}))
+    def test_google_link_inside_sentence_still_fails(self):
+        # 값 전체가 주소가 아니라 문장 안에 섞인 주소는 지우지 않고 멈춘다
+        self.write("data/outlook.json", json.dumps({"t": "자세히는 " + GN + " 참고"}, ensure_ascii=False))
         r = self.build()
         self.assertEqual(r.returncode, 1)
         self.assertIn("data/outlook.json", r.stderr)
 
-    def test_personal_files_still_forbidden(self):
-        # v2.html·map2.html 은 구글 뉴스 요약을 담아 출시판 금지 목록에 있다 (F-002 는 별도 결정 사항)
-        with open(os.path.join(self.tmp, "build_public.mjs"), encoding="utf-8") as f:
-            src = f.read()
-        self.assertIn('"v2.html", "map2.html"]', src)
+    def test_digest_sources_stripped_facts_kept(self):
+        """F-002: 사실 요약의 구글 뉴스 출처는 빠지고 사실 문장·다른 출처는 남는다"""
+        dm = {"updated": "x", "chains": {"hbm": [
+            {"id": "f1", "fact": "사실 A", "sources": [{"name": "디일렉", "url": GN}, {"name": "DART", "url": OK_URL}]},
+            {"id": "f2", "fact": "사실 B", "sources": [{"name": "뉴스1", "url": GN}]}]}}
+        self.write("data/digest_month.json", json.dumps(dm, ensure_ascii=False))
+        self.write("data/buzz.json", json.dumps({"hot": [{"top": [{"t": "제목", "s": "언론", "u": GN}], "w": "HBM"}]}, ensure_ascii=False))
+        self.write("data/events/lib/2026-11.json", json.dumps({"recs": {"f:1": {"t": "사건", "links": [{"n": "연합", "u": GN}], "d": "2026-11-01"}}}, ensure_ascii=False))
+        self.write("data/outlook.json", json.dumps({"u": GN, "keep": 1}))
+        r = self.build()
+        self.assertEqual(r.returncode, 0, r.stderr)
+        out = json.loads(self.out("data/digest_month.json"))["chains"]["hbm"]
+        self.assertEqual([f["fact"] for f in out], ["사실 A", "사실 B"])
+        self.assertEqual(out[0]["sources"], [{"name": "DART", "url": OK_URL}])
+        self.assertEqual(out[1]["sources"], [])
+        self.assertEqual(json.loads(self.out("data/buzz.json"))["hot"], [{"top": [], "w": "HBM"}])
+        self.assertEqual(json.loads(self.out("data/events/lib/2026-11.json"))["recs"]["f:1"]["links"], [])
+        self.assertEqual(json.loads(self.out("data/outlook.json")), {"keep": 1})
+        for rel in ["data/digest_month.json", "data/buzz.json", "data/events/lib/2026-11.json"]:
+            self.assertNotIn("news.google.com", self.out(rel))
+
+    def test_personal_edition_2_included(self):
+        r = self.build()
+        self.assertEqual(r.returncode, 0, r.stderr)
+        for rel in ["v2.html", "map2.html", "spread.js", "ripple.js", "data/digest.json", "data/digest_month.json"]:
+            self.assertTrue(os.path.exists(os.path.join(self.tmp, "public", rel)), rel)
+
+    def test_raw_google_news_list_never_copied(self):
+        # 구글 뉴스 원 기사 목록(data/news.json)은 저장소에 있어도 출시판에 안 들어간다
+        self.write("data/news.json", json.dumps({"items": [{"u": GN}]}))
+        r = self.build()
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertFalse(os.path.exists(os.path.join(self.tmp, "public", "data/news.json")))
 
     def test_broken_card_json_fails(self):
         self.write("data/cards/broken.json", "{not json")

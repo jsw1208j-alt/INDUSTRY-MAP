@@ -132,6 +132,16 @@ class BuildPublicTest(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertFalse(os.path.exists(os.path.join(self.tmp, "public", "data/news.json")))
 
+    def test_rights_unverified_warns_only(self):
+        """INT-010 (CEO 결정 2026-12-02): 권리 미확인 파일은 경고만, 빌드는 계속. RIGHTS_STRICT=1 이면 멈춤"""
+        r = self.build()
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("공개 이용 권리 미확인", r.stderr)
+        self.assertIn("구글 뉴스 기사로 만든 사실 요약", r.stderr)
+        env = dict(os.environ, RIGHTS_STRICT="1")
+        s = subprocess.run([NODE, "build_public.mjs"], cwd=self.tmp, capture_output=True, text=True, timeout=120, env=env)
+        self.assertEqual(s.returncode, 1)
+
     def test_broken_card_json_fails(self):
         self.write("data/cards/broken.json", "{not json")
         r = self.build()

@@ -155,6 +155,29 @@ export function publicJson(rel, data) {
   return { data: g.data, removed: removed + g.removed };
 }
 
+// ── 공개 이용 권리 상태 (HEF-T02 INT-010 · CEO 결정 2026-12-02: 권리 미확인은 '경고만', 빌드는 막지 않음)
+// verified: 이용 조건이 확인된 원천만 담은 파일. 나머지는 미확인으로 경고를 낸다.
+// RIGHTS_STRICT=1 로 돌리면 미확인 파일이 있을 때 빌드를 멈춘다 (기본은 경고만).
+const RIGHTS_VERIFIED = new Set([
+  "data/public_news.json",   // DART·SEC·공공누리 제1유형만 모으는 수집기 (credits 로 출처 표시)
+  "edition.js", "robots.txt",
+]);
+const RIGHTS_RULES = [         // [정규식, 상태, 사유] — 위에서부터 첫 일치. own = 우리가 만든 것 (경고 안 함)
+  [/^(v2|map2|map|index|company)\.html$|\.js$|^manifest\.webmanifest$|^icons\//, "own", "자체 제작 화면·코드"],
+  [/^config\//, "own", "자체 작성 설정·지도 내용"],
+  [/^data\/(digest|digest_month|brief|lead|corrections|issues|catalysts|themes|outlook_track|questions)\.json$|^data\/events\/|^data\/kb\//, "unverified", "구글 뉴스 기사로 만든 사실 요약·파생 (출처 링크는 뺐음, 문장 권리 미확인)"],
+  [/^data\/(buzz|trends)\.json$/, "unverified", "구글 뉴스 기사 제목 집계 (링크 뺐음, 제목 권리 미확인)"],
+  [/^data\/prices\//, "unverified", "네이버·야후 주가 (재배포 권리 미확인)"],
+  [/^data\/cards\//, "unverified", "DART·SEC 공시 수치 + AI 작성 문장 + 일부 언론 출처"],
+  [/./, "unverified", "원천 권리 미확인"],
+];
+
+export function rightsOf(rel) {
+  if (RIGHTS_VERIFIED.has(rel)) return { status: "verified" };
+  for (const [re, status, why] of RIGHTS_RULES) if (re.test(rel)) return { status, why };
+  return { status: "unverified", why: "원천 권리 미확인" };
+}
+
 // ── 출시판 설정 (public/edition.js 로 쓴다)
 const EDITION = {
   id: "public",
@@ -261,4 +284,18 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   console.log("구글 뉴스 출처를 뺀 파일: " + st.length + "개" + (st.length ? " — " + st.join(" · ") : ""));
   console.log("공개 뉴스 파일: " + (files.includes("data/public_news.json") ? "있음" : "아직 없음 (뉴스 화면에 '준비 중' 표시)"));
   console.log("검색 수집: " + (LAUNCHED ? "허용" : "막음 (정식 공개 전)"));
+  // 권리 경고 (INT-010: 경고만)
+  const by = {};
+  let un = 0;
+  for (const f of files) {
+    const r = rightsOf(f);
+    if (r.status !== "unverified") continue;
+    un++;
+    by[r.why] = (by[r.why] || 0) + 1;
+  }
+  if (un) {
+    console.warn("⚠ 공개 이용 권리 미확인 파일 " + un + "/" + files.length + "개 (CEO 결정: 경고만, 빌드 계속)");
+    for (const [why, n] of Object.entries(by).sort((a, b) => b[1] - a[1])) console.warn("   · " + why + ": " + n + "개");
+    if (process.env.RIGHTS_STRICT === "1") fail("RIGHTS_STRICT=1 — 권리 미확인 파일이 있어 멈춥니다.");
+  }
 }

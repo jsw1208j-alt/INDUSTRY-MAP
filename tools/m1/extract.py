@@ -15,7 +15,7 @@
 """
 import re
 
-VERSION = "m1x-2026.12.02b"
+VERSION = "m1x-2026.12.02c"   # c: 전기 3개월(frmtrm_q)·전전기(bfefrmtrm) 비교값 추가
 
 REV_IDS = ("ifrs-full_Revenue", "ifrs_Revenue")
 OP_IDS = ("dart_OperatingIncomeLoss", "ifrs-full_ProfitLossFromOperatingActivities", "ifrs_ProfitLossFromOperatingActivities")
@@ -88,7 +88,8 @@ def _pick(rows, ids, names, field, flags, pattern=None):
         if aid.startswith(("ifrs", "dart")) and aid not in ids:
             flags.add("ID_NAME_CONFLICT")
     return {"q": amt(x.get("thstrm_amount")), "cum": amt(x.get("thstrm_add_amount")),
-            "prev": amt(x.get("frmtrm_amount")), "prev_cum": amt(x.get("frmtrm_add_amount")),
+            "prev": amt(x.get("frmtrm_amount")), "prev_q": amt(x.get("frmtrm_q_amount")),
+            "prev_cum": amt(x.get("frmtrm_add_amount")), "prev2": amt(x.get("bfefrmtrm_amount")),
             "id": x.get("account_id"), "nm": x.get("account_nm"), "sj": x.get("sj_div"), "rank": best}
 
 

@@ -121,12 +121,16 @@ def series(book, co, fp):
         else:
             vs = "B"
         if q == 4 and q3_vs:
-            order = ["A1", "A2", "A2R", "B", "U"]
+            order = ["A1", "A2", "A2R", "B", "R", "C", "U"]
             vs = max(vs, q3_vs, key=order.index)
             src_pub = max(x for x in (src_pub, q3_pub) if x) if (src_pub or q3_pub) else None
         out[qidx(y, q)] = {"rev": rv, "op": op, "pub": src_pub, "orig_pub": f.get("orig"), "fix": bool(f.get("fix")),
                            "fs": r.get("fs"), "cur": cur, "vs": vs, "src": rcp, "bad": bad}
-    # 단위·통화 급변: 같은 회계범위·같은 표시 통화인 이웃 분기 매출이 100배 이상 차이 → 둘 다 원본 대조 대상
+    return mark_jumps(out)
+
+
+def mark_jumps(out):
+    """단위·통화 급변: 같은 회계범위·같은 표시 통화인 이웃 분기 매출이 100배 이상 차이 → 둘 다 원본 대조 대상"""
     ks = sorted(out)
     for a, b in zip(ks, ks[1:]):
         x, y_ = out[a], out[b]
@@ -163,19 +167,14 @@ def ttm_at(s, q, known=None):
     rev = sum(r["rev"] for r in rows)
     if rev <= 0:
         return None, "NONPOSITIVE_REVENUE"
-    order = ["A1", "A2", "A2R", "B", "U"]
+    order = ["A1", "A2", "A2R", "B", "R", "C", "U"]
     return {"rev": rev, "op": sum(r["op"] for r in rows), "fix": any(r["fix"] for r in rows),
             "vs": max((r["vs"] for r in rows), key=order.index), "fs": rows[0]["fs"],
             "last_pub": max(r["pub"] for r in rows if r["pub"])}, None
 
 
-def main(job=None):
-    fp = filings()
-    ks = json.loads((O / "ksic_ledger.json").read_text(encoding="utf-8"))["rows"]
-    books = {}
-    for p in sorted((O / "fshist").glob("*.json.gz")):
-        books[p.name[:-8]] = json.loads(gzip.decompress(p.read_bytes()))
-    S = {co: series(b, co, fp) for co, b in books.items()}
+def evaluate(S, ks, K=3):
+    """K = 입력 조건의 같은 계절 TTM 성장률 개수 (Lite 1 · Standard 2 · Full 3). 예측·오차는 계산하지 않는다"""
     rows, drops, origins_used = [], defaultdict(Counter), defaultdict(set)
     agg = defaultdict(lambda: Counter())
     firms = defaultdict(set)
@@ -203,11 +202,15 @@ def main(job=None):
                     if not t0:
                         drops[key][why] += 1; continue
                     agg[key]["pit_ok"] += 1
-                    hr = [ttm_at(s, q - 4 * k, nxt) for k in (1, 2, 3)]
+                    hr = [ttm_at(s, q - 4 * k, nxt) for k in range(1, K + 1)]
                     hist = [x for x, _ in hr]
                     if any(x is None for x in hist):
                         bad = [w for x, w in hr if x is None]
-                        drops[key]["HISTORY_" + ("RESTORE_NEEDED" if "RESTORE_NEEDED" in bad else "SHORT")] += 1; continue
+                        # 이력 탈락 사유를 나눠 센다: 정정본이라 그때 값 모름(RESTORE_NEEDED) / 아직 공개 전 / 결측 등
+                        why_h = next((w for w in ("RESTORE_NEEDED", "NOT_YET_PUBLIC", "PIT_UNKNOWN", "QUARANTINE", "UNIT_JUMP",
+                                                  "Q4_SCOPE_OR_CUR_MISMATCH", "SCOPE_MISMATCH", "CUR_SWITCH", "CUR_NOT_KRW",
+                                                  "NONPOSITIVE_REVENUE") if w in bad), "SHORT")
+                        drops[key]["HISTORY_" + why_h] += 1; continue
                     agg[key]["input_ok"] += 1
                     ready[(oi, h)].add(co)
                     t1, why = ttm_at(s, q + 4 * h)
@@ -217,7 +220,7 @@ def main(job=None):
                     if len({t0["fs"], t1["fs"]} | {x["fs"] for x in hist}) > 1:
                         drops[key]["SCOPE_SWITCH"] += 1; continue          # 연결↔별도 바뀐 구간은 성장률이 가짜 — 분리
                     agg[key]["answer_ok"] += 1
-                    order = ["A1", "A2", "A2R", "B", "U"]
+                    order = ["A1", "A2", "A2R", "B", "R", "C", "U"]
                     level = max([t0["vs"]] + [x["vs"] for x in hist], key=order.index)   # 입력의 판 등급 (정답 판은 따로)
                     agg[key]["in_" + level] += 1
                     agg[key]["ans_" + t1["vs"]] += 1
@@ -260,10 +263,24 @@ def main(job=None):
                     "비중첩 시간 블록(진단)": blocks,
                     "동료 수준 ksic2/대분류/전체": "%d/%d/%d" % (peer_lv[k]["ksic2"], peer_lv[k]["section"], peer_lv[k]["all"]),
                     "탈락 사유": "; ".join("%s %d" % kv for kv in drops[k].most_common())})
+    return out, rows, drops
+
+
+def main(job=None):
+    job = job or {}
+    fp = filings()
+    ks = json.loads((O / "ksic_ledger.json").read_text(encoding="utf-8"))["rows"]
+    books = {}
+    for p in sorted((O / "fshist").glob("*.json.gz")):
+        books[p.name[:-8]] = json.loads(gzip.decompress(p.read_bytes()))
+    S = {co: series(b, co, fp) for co, b in books.items()}
+    out, rows, _ = evaluate(S, ks, 3)
     with open(O / "M1_DATA_DIAGNOSTICS.csv", "w", newline="", encoding="utf-8-sig") as fh:
         w = csv.DictWriter(fh, fieldnames=list(out[0].keys())); w.writeheader(); w.writerows(out)
     (O / "diagnostics_summary.json").write_text(json.dumps({"firms_with_data": len(S), "rows": out}, ensure_ascii=False, indent=1), encoding="utf-8")
     print("진단 행", len(out), "회사", len(S))
+    import history_study
+    history_study.run(books, fp, ks, evaluate, series)
 
 
 if __name__ == "__main__":

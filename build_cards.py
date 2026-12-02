@@ -1199,7 +1199,20 @@ def extract_sec(facts_json):
                 af = ann[end][3]
                 if af and (end not in first or af < first[end]):
                     first[end] = af
-    return {"cur": cur, "q": q, "a": a, "i": inst, "shares": shares, "ytd": ytd, "first": first}
+    # HEF-T01 F-007: 그 분기에 실제로 쓴 값이 공시된 날 (put 은 같은 우선순위면 나중 공시 값을 고른다 —
+    # 다음 해 10-Q 의 비교 열처럼 다시 적힌 값일 수 있다). 성적표는 이 날짜부터 그 값을 쓴다.
+    # first(그 분기가 처음 공시된 날)를 쓰면 나중 값이 처음 날짜로 과거에 들어간다.
+    used = {}
+    for field in IS_FIELDS:
+        for end, v in (q.get(field) or {}).items():
+            fd = v[3] if len(v) > 3 else ""
+            if not fd and end in (a.get(field) or {}):
+                fd = a[field][end][3]                       # 4분기 = 연간 − 1~3분기: 연간 값의 공시일
+                inside = [w[3] for k, w in q[field].items() if k != end and w[3] and _d(end) - timedelta(days=330) < _d(k) < _d(end)]
+                fd = max([fd] + inside) if fd else ""
+            if fd and (end not in used or fd > used[end]):
+                used[end] = fd
+    return {"cur": cur, "q": q, "a": a, "i": inst, "shares": shares, "ytd": ytd, "first": first, "used": used}
 
 
 def sec_ttm(entries):
@@ -1293,11 +1306,16 @@ def normalize_sec(ex, subs, cik, today):
             uniq.append(r)
     allq = sorted(uniq, key=lambda r: r["_end"])
     first = ex.get("first") or {}
+    used = ex.get("used") or {}
     qhist = []
-    for r in allq[-QHIST:]:             # 성적표용 긴 기록 + 처음 공시된 날(f)
+    for r in allq[-QHIST:]:             # 성적표용 긴 기록 + 그 값이 공시된 날(f). f0 = 그 분기가 처음 공시된 날 (다르면)
         h = {k: v for k, v in r.items() if k != "_end"}
-        if first.get(r["_end"]):
-            h["f"] = first[r["_end"]][:10]
+        fd = used.get(r["_end"]) or ""
+        if fd:
+            h["f"] = fd[:10]
+            if first.get(r["_end"]) and first[r["_end"]][:10] != h["f"]:
+                h["f0"] = first[r["_end"]][:10]
+        # 값의 공시일을 모르면 f 를 붙이지 않는다 → 성적표가 그 분기를 쓰지 않는다 (예전엔 처음 공시일을 붙였다)
         qhist.append(h)
     rows = [dict(r) for r in allq[-QUARTERS_SHOWN:]]
     for r in rows:

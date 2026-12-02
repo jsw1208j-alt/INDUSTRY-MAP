@@ -3,7 +3,8 @@
 screen_eval.py 와 같은 날짜·같은 수익률(다음 거래일 종가에 사서 20거래일 뒤, 지수 대비)로 v1·v2 등급을 나란히 잰다.
 
 과거로 돌아가 다시 만들 수 있는 것만 잰다 (그날 알 수 있었던 자료만)
-  · 분기 손익(_fin.qhist): 공시 접수일(f)이 그날보다 앞선 분기만. 접수일이 없는 옛 기록은 분기 끝 + 45일(4분기 90일)
+  · 분기 손익(_fin.qhist): 그 값의 공시 접수일(f)이 그날보다 앞선 분기만. f 가 없으면 쓰지 않는다
+    (HEF-T01 F-007: 예전엔 분기 끝 + 45일로 짐작했는데, 늦게 낸 공시·정정 값이 과거로 들어갈 수 있었다)
   · 지금 시점 값 하나뿐인 것은 지운다: 현금흐름 TTM(FCF·발생액), 차입금·선수금(bs_x), 재무상태(bs)
     → v2 재무 체력은 '수익성 + 개선(자기 과거 대비·성장)' 부분, 수주형 판별은 못 함(일반으로)
     → v2 가치 위치는 E/P·경기조정 E/P. 주식 수는 지금 값이라 그 사이 자사주 소각·증자만큼 오차가 있다
@@ -54,11 +55,7 @@ def pit_card(card, day):
     for r in E.qrows(card):
         if not isinstance(r, dict):
             continue
-        f = r.get("f")
-        if f:
-            if f < day:                                 # 접수일 다음 날부터 (그날 장 끝난 뒤 공시일 수 있어서)
-                q.append(r)
-        elif (E.q_available(r.get("p")) or "9999") <= day:
+        if E.known_by(r, day):
             q.append(r)
     fin = dict(screen.pyval(card.get("_fin")) or {}, qhist=q, ttm=None, bs_x=None, bs=None)
     return dict(card, quarters=dict(card.get("quarters") or {}, rows=q[-5:]), _fin=fin)

@@ -603,5 +603,22 @@ class TestParallel(unittest.TestCase):
         self.assertEqual(out, {"ok": "ok"})
 
 
+class SecValueFiledDate(unittest.TestCase):
+    """HEF-T01 F-007: SEC 분기 값의 f 는 '그 값이 실린 공시일'. 다음 해 10-Q 비교 열이 다시 적은 값이면 그 날짜"""
+
+    def test_restated_comparative_uses_later_filed_date(self):
+        def e(val, start, end, filed, form="10-Q"):
+            return {"val": val, "start": start, "end": end, "filed": filed, "form": form, "accn": filed}
+        facts = {"facts": {"us-gaap": {"Revenues": {"units": {"USD": [
+            e(100, "2025-01-01", "2025-03-31", "2025-05-01"),
+            e(90, "2025-01-01", "2025-03-31", "2026-05-01")]}}}}}      # 1년 뒤 비교 열이 90 으로 다시 적음
+        ex = bc.extract_sec(facts)
+        if ex is None:
+            self.skipTest("이 태그 구성에서는 SEC 통화를 못 정함")
+        self.assertEqual(ex["q"]["rev"]["2025-03-31"][0], 90)               # 값은 나중 것을 쓰고
+        self.assertEqual(ex["used"]["2025-03-31"], "2026-05-01")             # 날짜도 그 값이 실린 날
+        self.assertEqual(ex["first"]["2025-03-31"], "2025-05-01")            # 처음 공시일은 따로 남김
+
+
 if __name__ == "__main__":
     unittest.main()

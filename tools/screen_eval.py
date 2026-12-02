@@ -46,6 +46,16 @@ def q_available(p):
     return (end + dt.timedelta(days=90 if qn == 4 else 45)).isoformat()
 
 
+def known_by(r, day):
+    """그날(day) 종가 때 이 분기 값을 알 수 있었나 (HEF-T01 F-007).
+    f(그 값이 실린 공시의 접수일)가 있으면 f 다음 날부터. 없으면 모른다 — 쓰지 않는다.
+    예전 v1 은 f 가 있어도 분기 끝 + 45일(4분기 90일)을 써서, 정정·늦은 공시 값이 접수일보다 먼저 들어갈 수 있었다."""
+    if not isinstance(r, dict):
+        return False
+    f = r.get("f")
+    return bool(f) and f < day
+
+
 def qrows(card):
     """분기 실적: 긴 기록(_fin.qhist, build_cards.py QHIST)이 있으면 그것, 없으면 화면용 5분기"""
     h = screen.pyval((card.get("_fin") or {}).get("qhist"))
@@ -141,7 +151,7 @@ def grades_at(day, P, cos, chains, cards):
             r60[cid] = P.ret(cid, i - 60, i)
         card = cards.get(cid)
         if card:
-            q = [r for r in qrows(card) if (q_available(r.get("p")) or "9999") <= day]
+            q = [r for r in qrows(card) if known_by(r, day)]
             if screen.stale_quarters(q, day):                 # 그날 기준으로도 옛 분기뿐이면 화면처럼 재무·가치를 매기지 않는다
                 q = []
             if len(q) >= 5:                                   # 재무: 그날까지 나온 분기로 (현금 질은 그날 값을 몰라 뺀다)

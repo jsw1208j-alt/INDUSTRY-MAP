@@ -236,6 +236,32 @@ class Weights(unittest.TestCase):
         self.assertEqual(R()("SK하이닉스 및 대한항공 주식회사")[0], "skh")
         self.assertEqual([x[0] for x in R().all("LG유플러스 및 계약상대방의 자회사")], ["lguplus", None])
 
+    def test_missing_ratio_is_not_zero(self):
+        """HEF-T01 F-012: 비율 칸이 없는 계약은 0% 로 세지 않고 미상(rs/rn)으로 남긴다"""
+        miss = self.build([deal("1", "tes", "2026-10-01", "SK하이닉스", 100, None)])["pairs"]["tes>skh"]
+        zero = self.build([deal("1", "tes", "2026-10-01", "SK하이닉스", 100, 0)])["pairs"]["tes>skh"]
+        self.assertEqual((miss["rs"], miss["rn"], miss["ratio"]), ("missing", 1, 0.0))
+        self.assertEqual((zero["rs"], zero.get("rn")), ("known", None))          # 공시에 0 이라고 적힌 것과 구별
+        part = self.build([deal("1", "tes", "2026-10-01", "SK하이닉스", 100, 3.0),
+                           deal("2", "tes", "2026-11-01", "SK하이닉스", 50, None)])["pairs"]["tes>skh"]
+        self.assertEqual((part["rs"], part["rn"], part["ratio"], part["n"]), ("partial", 1, 3.0, 2))
+        bad = self.build([deal("1", "tes", "2026-10-01", "SK하이닉스", 100, "-")])["pairs"]["tes>skh"]
+        self.assertEqual(bad["rs"], "missing")
+        w = self.build([deal("1", "tes", "2026-10-01", "SK하이닉스", 100, None)])
+        self.assertEqual(w["by_co"]["tes"].get("rn"), 1)
+
+    def test_ratio_state_via_and_joint(self):
+        via = self.build([deal("1", "tes", "2026-10-01", "SK하이닉스", 100, 7.0, title="단일판매ㆍ공급계약체결(자회사의 주요경영사항)")])["pairs"]["tes>skh"]
+        self.assertEqual((via["rs"], via["ratio"]), ("via", 0.0))
+        joint = self.build([deal("1", "tes", "2026-10-01", "SK하이닉스 및 대한항공 주식회사", 100, 10.0)])["pairs"]["tes>skh"]
+        self.assertEqual((joint["rs"], joint["joint"], joint["ratio"]), ("known", 1, 5.0))
+
+    def test_two_percent_boundary_unchanged(self):
+        """2% 경계(앱 표시 기준)는 F-012 뒤에도 같은 값으로 계산된다"""
+        for r in (1.99, 2.0, 2.01):
+            p = self.build([deal("1", "tes", "2026-10-01", "SK하이닉스", 100, r)])["pairs"]["tes>skh"]
+            self.assertEqual((p["ratio"], p["rs"]), (r, "known"))
+
     def test_future_rows_ignored(self):
         w = self.build([deal("1", "tes", "2026-12-01", "SK하이닉스", 100, 10.0)], today="2026-11-13")
         self.assertNotIn("tes>skh", w["pairs"])

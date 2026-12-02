@@ -120,7 +120,7 @@ def rebuild(book_of, cids):
 
 def save_atomic(path, obj):
     tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_bytes(gzip.compress(json.dumps(obj, ensure_ascii=False, separators=(",", ":")).encode()))
+    tmp.write_bytes(gzip.compress(json.dumps(obj, ensure_ascii=False, separators=(",", ":")).encode(), mtime=0))   # 내용이 같으면 바이트도 같게
     os.replace(tmp, path)
 
 

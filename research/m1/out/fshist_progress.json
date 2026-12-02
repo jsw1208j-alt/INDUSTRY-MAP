@@ -1,13 +1,25 @@
 {
- "run_at": "2026-12-01T21:26:18+09:00",
- "calls": 8000,
- "seconds": 11443,
- "stats": {
-  "ok": 5036,
-  "none": 1387,
-  "err": 0
+ "run_at": "2026-12-03T05:41:29+09:00",
+ "extractor": "m1x-2026.12.02c",
+ "rebuild": {
+  "rebuilt": 11733,
+  "recovered": 0,
+  "no_raw": 0,
+  "truncated_files": []
  },
+ "calls": 5500,
+ "cap": 5500,
+ "workers": 4,
+ "seconds": 1323,
+ "stats": {
+  "ok": 3993,
+  "none": 701,
+  "err": 0,
+  "skip_prelist": 544,
+  "retry_empty": 205,
+  "recovered_on_retry": 0
+ },
+ "errors": {},
  "companies": 561,
- "reports_wanted": 47,
- "left": 19944
+ "left": 6383
 }

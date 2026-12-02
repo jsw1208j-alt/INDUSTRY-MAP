@@ -1,0 +1,2498 @@
+{
+ "at": "2026-12-02T20:00:16+09:00",
+ "seed": 20261202,
+ "risk": [
+  "krafton",
+  "dongsung",
+  "hanwha",
+  "apr",
+  "taekwangind",
+  "ls",
+  "kcc",
+  "cosmoam",
+  "hanwhaocean",
+  "coway"
+ ],
+ "random": [
+  "hdcd",
+  "lotte",
+  "apsat",
+  "genians",
+  "wonik",
+  "jeju",
+  "jb",
+  "amore",
+  "lgcns",
+  "taekwang"
+ ],
+ "summary": {
+  "calls": 115,
+  "companies": 20,
+  "list_ok": 20,
+  "list_2014_quarter_found": 14,
+  "xbrl_requested": 95,
+  "xbrl_zip": 80,
+  "xbrl_instance": 80,
+  "rev_found": 69,
+  "op_found": 71,
+  "by_kind": {
+   "pre_correction": {
+    "n": 39,
+    "zip": 36,
+    "instance": 36,
+    "rev": 34,
+    "op": 34,
+    "status": {
+     "014": 3
+    }
+   },
+   "2014_quarter": {
+    "n": 42,
+    "zip": 33,
+    "instance": 33,
+    "rev": 24,
+    "op": 27,
+    "status": {
+     "014": 9
+    }
+   },
+   "2015_quarter": {
+    "n": 14,
+    "zip": 11,
+    "instance": 11,
+    "rev": 11,
+    "op": 10,
+    "status": {
+     "014": 3
+    }
+   }
+  }
+ },
+ "rows": [
+  {
+   "id": "krafton",
+   "group": "risk",
+   "corrections": 39,
+   "est_dt": "20070326",
+   "items": [
+    {
+     "kind": "pre_correction",
+     "rcept_no": "20260316001313",
+     "report": "사업보고서 (2025.12)",
+     "year": "2025",
+     "reprt_code": "11011",
+     "bytes": 1217954,
+     "sha256": "b90db62427cd71b85a59402dd8d87c3b14f76a4393ae3bd964d0facfb00c946e",
+     "files": 7,
+     "instance": true,
+     "rev": {
+      "v": 3322533418000.0,
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "days": 364,
+      "scope": "CFS"
+     },
+     "op": {
+      "v": 1054380980188.0,
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "days": 364,
+      "scope": "CFS"
+     },
+     "contexts": 2885
+    },
+    {
+     "kind": "pre_correction",
+     "rcept_no": "20201116002029",
+     "report": "분기보고서 (2020.09)",
+     "year": "2020",
+     "reprt_code": "11014",
+     "bytes": 147,
+     "sha256": "03f4385d883fd756de28e791dde6f153baad5771898af36fcd2f07b479a84a8f",
+     "files": 0,
+     "instance": false,
+     "rev": null,
+     "op": null,
+     "contexts": 0,
+     "status": "014"
+    }
+   ],
+   "list_status": "013",
+   "list_2012_2014": 0,
+   "fshist": false
+  },
+  {
+   "id": "dongsung",
+   "group": "risk",
+   "corrections": 30,
+   "est_dt": "19850731",
+   "items": [
+    {
+     "kind": "2014_quarter",
+     "rcept_no": "20141114000487",
+     "report": "분기보고서 (2014.09)",
+     "year": "2014",
+     "reprt_code": "11014",
+     "bytes": 92366,
+     "sha256": "96999447bdc6438a47059de2c1da609f0385d581f292d2a70efc556841bb3996",
+     "files": 8,
+     "instance": true,
+     "rev": null,
+     "op": {
+      "v": 7019937868.0,
+      "start": "2014-07-01",
+      "end": "2014-09-30",
+      "days": 91,
+      "scope": "CFS"
+     },
+     "contexts": 42
+    },
+    {
+     "kind": "2014_quarter",
+     "rcept_no": "20140814000446",
+     "report": "반기보고서 (2014.06)",
+     "year": "2014",
+     "reprt_code": "11012",
+     "bytes": 78258,
+     "sha256": "57d56662e736e0d4e083aa61d2f7201d8d7ef387b6e79395590014ab1aa4f4d8",
+     "files": 8,
+     "instance": true,
+     "rev": null,
+     "op": {
+      "v": 6457725597.0,
+      "start": "2014-04-01",
+      "end": "2014-06-30",
+      "days": 90,
+      "scope": "CFS"
+     },
+     "contexts": 40
+    },
+    {
+     "kind": "2014_quarter",
+     "rcept_no": "20140515000805",
+     "report": "분기보고서 (2014.03)",
+     "year": "2014",
+     "reprt_code": "11013",
+     "bytes": 84973,
+     "sha256": "d4f1c96858429927e90e1e322574bbc2ec31620a68f33ddd47d9ac8539ac4a64",
+     "files": 8,
+     "instance": true,
+     "rev": null,
+     "op": {
+      "v": 7377111021.0,
+      "start": "2014-01-01",
+      "end": "2014-03-31",
+      "days": 89,
+      "scope": "CFS"
+     },
+     "contexts": 43
+    },
+    {
+     "kind": "pre_correction",
+     "rcept_no": "20260318001705",
+     "report": "사업보고서 (2025.12)",
+     "year": "2025",
+     "reprt_code": "11011",
+     "bytes": 778086,
+     "sha256": "c675482ce1bcbe7e31921fd3e8102937e1a86607f68c968807fef97c2494574a",
+     "files": 7,
+     "instance": true,
+     "rev": {
+      "v": 742186008411.0,
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "days": 364,
+      "scope": "CFS"
+     },
+     "op": {
+      "v": 72558706089.0,
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "days": 364,
+      "scope": "CFS"
+     },
+     "contexts": 1548,
+     "fshist_hint": "비교는 로컬 분석 단계에서 (fshist 구조별 키 매핑 필요)"
+    },
+    {
+     "kind": "pre_correction",
+     "rcept_no": "20201116000212",
+     "report": "분기보고서 (2020.09)",
+     "year": "2020",
+     "reprt_code": "11014",
+     "bytes": 198389,
+     "sha256": "06aca88c8c0ea6752cba31bf382397308156fc295e06cccf326b6d3a258af4e8",
+     "files": 8,
+     "instance": true,
+     "rev": {
+      "v": 95654731012.0,
+      "start": "2020-07-01",
+      "end": "2020-09-30",
+      "days": 91,
+      "scope": "CFS"
+     },
+     "op": {
+      "v": 14073941055.0,
+      "start": "2020-07-01",
+      "end": "2020-09-30",
+      "days": 91,
+      "scope": "CFS"
+     },
+     "contexts": 71,
+     "fshist_hint": "비교는 로컬 분석 단계에서 (fshist 구조별 키 매핑 필요)"
+    },
+    {
+     "kind": "2015_quarter",
+     "rcept_no": "20150430001930",
+     "report": "분기보고서 (2015.03)",
+     "year": "2015",
+     "reprt_code": "11013",
+     "bytes": 89470,
+     "sha256": "8d84ac794a72521059b254c9d8325489dbde19fe644c2e8560a22b73b53ceafd",
+     "files": 8,
+     "instance": true,
+     "rev": {
+      "v": 71010961896.0,
+      "start": "2015-01-01",
+      "end": "2015-03-31",
+      "days": 89,
+      "scope": "CFS"
+     },
+     "op": {
+      "v": 4978603683.0,
+      "start": "2015-01-01",
+      "end": "2015-03-31",
+      "days": 89,
+      "scope": "CFS"
+     },
+     "contexts": 50
+    }
+   ],
+   "list_status": "000",
+   "list_2012_2014": 15,
+   "fshist": true
+  },
+  {
+   "id": "hanwha",
+   "group": "risk",
+   "corrections": 30,
+   "est_dt": "19521028",
+   "items": [
+    {
+     "kind": "2014_quarter",
+     "rcept_no": "20141114001542",
+     "report": "분기보고서 (2014.09)",
+     "year": "2014",
+     "reprt_code": "11014",
+     "bytes": 147130,
+     "sha256": "3cd6c4e2ea9e4906ad1e73ecffd9d38c91ea1881c0fce50e6d5484e86755aeb1",
+     "files": 8,
+     "instance": true,
+     "rev": {
+      "v": 1099192000000.0,
+      "start": "2014-07-01",
+      "end": "2014-09-30",
+      "days": 91,
+      "scope": "CFS"
+     },
+     "op": {
+      "v": 32231000000.0,
+      "start": "2014-07-01",
+      "end": "2014-09-30",
+      "days": 91,
+      "scope": "CFS"
+     },
+     "contexts": 116
+    },
+    {
+     "kind": "2014_quarter",
+     "rcept_no": "20140814001551",
+     "report": "반기보고서 (2014.06)",
+     "year": "2014",
+     "reprt_code": "11012",
+     "bytes": 148013,
+     "sha256": "4812671b305605b7442036bd0c4f269ef4af6c7661ffc89927a8f0334f55186a",
+     "files": 8,
+     "instance": true,
+     "rev": {
+      "v": 9199249000000.0,
+      "start": "2014-04-01",
+      "end": "2014-06-30",
+      "days": 90,
+      "scope": "CFS"
+     },
+     "op": {
+      "v": -165393000000.0,
+      "start": "2014-04-01",
+      "end": "2014-06-30",
+      "days": 90,
+      "scope": "CFS"
+     },
+     "contexts": 113
+    },
+    {
+     "kind": "2014_quarter",
+     "rcept_no": "20140515001722",
+     "report": "분기보고서 (2014.03)",
+     "year": "2014",
+     "reprt_code": "11013",
+     "bytes": 143502,
+     "sha256": "65e80a92467957735701d54c18fb69cd78420de3775af80fb894586df453fb6c",
+     "files": 8,
+     "instance": true,
+     "rev": {
+      "v": 9178675000000.0,
+      "start": "2014-01-01",
+      "end": "2014-03-31",
+      "days": 89,
+      "scope": "CFS"
+     },
+     "op": {
+      "v": 211474000000.0,
+      "start": "2014-01-01",
+      "end": "2014-03-31",
+      "days": 89,
+      "scope": "CFS"
+     },
+     "contexts": 113
+    },
+    {
+     "kind": "pre_correction",
+     "rcept_no": "20261112000446",
+     "report": "분기보고서 (2026.09)",
+     "year": "2026",
+     "reprt_code": "11014",
+     "bytes": 1553493,
+     "sha256": "c40d061f1aea3c6cc570a77bfc7f317b5b9e2f190430e86d6aa2cdd935d0e676",
+     "files": 7,
+     "instance": true,
+     "rev": {
+      "v": 16768593000000.0,
+      "start": "2026-07-01",
+      "end": "2026-09-30",
+      "days": 91,
+      "scope": "CFS"
+     },
+     "op": {
+      "v": 368234000000.0,
+      "start": "2026-07-01",
+      "end": "2026-09-30",
+      "days": 91,
+      "scope": "CFS"
+     },
+     "contexts": 5003,
+     "fshist_hint": "비교는 로컬 분석 단계에서 (fshist 구조별 키 매핑 필요)"
+    },
+    {
+     "kind": "pre_correction",
+     "rcept_no": "20260514000765",
+     "report": "분기보고서 (2026.03)",
+     "year": "2026",
+     "reprt_code": "11013",
+     "bytes": 1677424,
+     "sha256": "8eacd5fa95086341727487cb560e2133cff4e69d4f0cc9f305cd7cbac28026cb",
+     "files": 7,
+     "instance": true,
+     "rev": {
+      "v": 21451410000000.0,
+      "start": "2026-01-01",
+      "end": "2026-03-31",
+      "days": 89,
+      "scope": "CFS"
+     },
+     "op": {
+      "v": 1266711000000.0,
+      "start": "2026-01-01",
+      "end": "2026-03-31",
+      "days": 89,
+      "scope": "CFS"
+     },
+     "contexts": 4814,
+     "fshist_hint": "비교는 로컬 분석 단계에서 (fshist 구조별 키 매핑 필요)"
+    },
+    {
+     "kind": "2015_quarter",
+     "rcept_no": "20150515002565",
+     "report": "분기보고서 (2015.03)",
+     "year": "2015",
+     "reprt_code": "11013",
+     "bytes": 145864,
+     "sha256": "934d0457f7e0e4725f1c8d6c35a606b2eb493f314379a95a2a840c3e7be192c2",
+     "files": 8,
+     "instance": true,
+     "rev": {
+      "v": 9203311000000.0,
+      "start": "2015-01-01",
+      "end": "2015-03-31",
+      "days": 89,
+      "scope": "CFS"
+     },
+     "op": {
+      "v": 265378000000.0,
+      "start": "2015-01-01",
+      "end": "2015-03-31",
+      "days": 89,
+      "scope": "CFS"
+     },
+     "contexts": 114
+    }
+   ],
+   "list_status": "000",
+   "list_2012_2014": 17,
+   "fshist": true
+  },
+  {
+   "id": "apr",
+   "group": "risk",
+   "corrections": 28,
+   "est_dt": "20141010",
+   "items": [
+    {
+     "kind": "pre_correction",
+     "rcept_no": "20220816001642",
+     "report": "반기보고서 (2022.06)",
+     "year": "2022",
+     "reprt_code": "11012",
+     "bytes": 208020,
+     "sha256": "5ba5c5da2e107ccf15b685101086999286fc90f2d6ae6cfdfa1bf2cc350d2db8",
+     "files": 8,
+     "instance": true,
+     "rev": {
+      "v": 97942515714.0,
+      "start": "2022-04-01",
+      "end": "2022-06-30",
+      "days": 90,
+      "scope": "CFS"
+     },
+     "op": {
+      "v": 6934229851.0,
+      "start": "2022-04-01",
+      "end": "2022-06-30",
+      "days": 90,
+      "scope": "CFS"
+     },
+     "contexts": 67,
+     "fshist_hint": "비교는 로컬 분석 단계에서 (fshist 구조별 키 매핑 필요)"
+    },
+    {
+     "kind": "pre_correction",
+     "rcept_no": "20211112000347",
+     "report": "분기보고서 (2021.09)",
+     "year": "2021",
+     "reprt_code": "11014",
+     "bytes": 208415,
+     "sha256": "acedb9b56cfd0e1f2e282866d4042ade34a728bc2f105917ec5f63365c6652fb",
+     "files": 8,
+     "instance": true,
+     "rev": {
+      "v": 60557916261.0,
+      "start": "2021-07-01",
+      "end": "2021-09-30",
+      "days": 91,
+      "scope": "CFS"
+     },
+     "op": {
+      "v": 3099115330.0,
+      "start": "2021-07-01",
+      "end": "2021-09-30",
+      "days": 91,
+      "scope": "CFS"
+     },
+     "contexts": 71,
+     "fshist_hint": "비교는 로컬 분석 단계에서 (fshist 구조별 키 매핑 필요)"
+    }
+   ],
+   "list_status": "013",
+   "list_2012_2014": 0,
+   "fshist": true
+  },
+  {
+   "id": "taekwangind",
+   "group": "risk",
+   "corrections": 27,
+   "est_dt": "19610915",
+   "items": [
+    {
+     "kind": "2014_quarter",
+     "rcept_no": "20141128001708",
+     "report": "분기보고서 (2014.09)",
+     "year": "2014",
+     "reprt_code": "11014",
+     "bytes": 148357,
+     "sha256": "f4e7a9a35af3f21261c16f6770300a771a5aa3579e7cf9d76919d84bae6788ec",
+     "files": 8,
+     "instance": true,
+     "rev": {
+      "v": 825091447266.0,
+      "start": "2014-07-01",
+      "end": "2014-09-30",
+      "days": 91,
+      "scope": "CFS"
+     },
+     "op": {
+      "v": 47312011450.0,
+      "start": "2014-07-01",
+      "end": "2014-09-30",
+      "days": 91,
+      "scope": "CFS"
+     },
+     "contexts": 111
+    },
+    {
+     "kind": "2014_quarter",
+     "rcept_no": "20140829001842",
+     "report": "반기보고서 (2014.06)",
+     "year": "2014",
+     "reprt_code": "11012",
+     "bytes": 161036,
+     "sha256": "98bef6ca055365d5a11e756e3d882c5d555c1db90c3257cd257365f99724a60c",
+     "files": 8,
+     "instance": true,
+     "rev": {
+      "v": 815456909109.0,
+      "start": "2014-04-01",
+      "end": "2014-06-30",
+      "days": 90,
+      "scope": "CFS"
+     },
+     "op": {
+      "v": -10572773175.0,
+      "start": "2014-04-01",
+      "end": "2014-06-30",
+      "days": 90,
+      "scope": "CFS"
+     },
+     "contexts": 117
+    },
+    {
+     "kind": "2014_quarter",
+     "rcept_no": "20140530001738",
+     "report": "분기보고서 (2014.03)",
+     "year": "2014",
+     "reprt_code": "11013",
+     "bytes": 157478,
+     "sha256": "15a8f30a8a8a6b99c83d900bf06431d42fe045067d7970ffac954df4236e3bab",
+     "files": 8,
+     "instance": true,
+     "rev": {
+      "v": 763205451897.0,
+      "start": "2014-01-01",
+      "end": "2014-03-31",
+      "days": 89,
+      "scope": "CFS"
+     },
+     "op": {
+      "v": -28436854219.0,
+      "start": "2014-01-01",
+      "end": "2014-03-31",
+      "days": 89,
+      "scope": "CFS"
+     },
+     "contexts": 117
+    },
+    {
+     "kind": "pre_correction",
+     "rcept_no": "20250515002474",
+     "report": "분기보고서 (2025.03)",
+     "year": "2025",
+     "reprt_code": "11013",
+     "bytes": 626063,
+     "sha256": "d4e4a287759629b187b6678b445fbd42fa96ccf4ba59a3129bbe987dd776e6b7",
+     "files": 7,
+     "instance": true,
+     "rev": {
+      "v": 507500780502.0,
+      "start": "2025-01-01",
+      "end": "2025-03-31",
+      "days": 89,
+      "scope": "CFS"
+     },
+     "op": {
+      "v": 2707633201.0,
+      "start": "2025-01-01",
+      "end": "2025-03-31",
+      "days": 89,
+      "scope": "CFS"
+     },
+     "contexts": 1842
+    },
+    {
+     "kind": "pre_correction",
+     "rcept_no": "20250320001386",
+     "report": "사업보고서 (2024.12)",
+     "year": "2024",
+     "reprt_code": "11011",
+     "bytes": 1105454,
+     "sha256": "da0a709e729836cadfe5ec9da27014c79e724a3ad96990699b9ce34a848a869a",
+     "files": 7,
+     "instance": true,
+     "rev": {
+      "v": 2121863335311.0,
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "days": 365,
+      "scope": "CFS"
+     },
+     "op": {
+      "v": -27164631033.0,
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "days": 365,
+      "scope": "CFS"
+     },
+     "contexts": 2583
+    },
+    {
+     "kind": "2015_quarter",
+     "rcept_no": "20150515002318",
+     "report": "분기보고서 (2015.03)",
+     "year": "2015",
+     "reprt_code": "11013",
+     "bytes": 151111,
+     "sha256": "775ccca1991709e1bf50c0344ede8687e171fd72cf966a880ecdc93e12717b25",
+     "files": 8,
+     "instance": true,
+     "rev": {
+      "v": 465735906459.0,
+      "start": "2015-01-01",
+      "end": "2015-03-31",
+      "days": 89,
+      "scope": "CFS"
+     },
+     "op": {
+      "v": -1190272354.0,
+      "start": "2015-01-01",
+      "end": "2015-03-31",
+      "days": 89,
+      "scope": "CFS"
+     },
+     "contexts": 117
+    }
+   ],
+   "list_status": "000",
+   "list_2012_2014": 14,
+   "fshist": false
+  },
+  {
+   "id": "ls",
+   "group": "risk",
+   "corrections": 24,
+   "est_dt": "19620515",
+   "items": [
+    {
+     "kind": "2014_quarter",
+     "rcept_no": "20141114001214",
+     "report": "분기보고서 (2014.09)",
+     "year": "2014",
+     "reprt_code": "11014",
+     "bytes": 161389,
+     "sha256": "e8a359edcff6c26a08a1d31f2b1b138598a1fc30b62fcde8272bc01668cf5df3",
+     "files": 8,
+     "instance": true,
+     "rev": {
+      "v": 2697587000000.0,
+      "start": "2014-07-01",
+      "end": "2014-09-30",
+      "days": 91,
+      "scope": "CFS"
+     },
+     "op": null,
+     "contexts": 105
+    },
+    {
+     "kind": "2014_quarter",
+     "rcept_no": "20140814000682",
+     "report": "반기보고서 (2014.06)",
+     "year": "2014",
+     "reprt_code": "11012",
+     "bytes": 161156,
+     "sha256": "c3beee4e1c3add635afd3c059be251690853cc18c3f14edf5be5e9415a54352d",
+     "files": 8,
+     "instance": true,
+     "rev": {
+      "v": 2761373000000.0,
+      "start": "2014-04-01",
+      "end": "2014-06-30",
+      "days": 90,
+      "scope": "CFS"
+     },
+     "op": null,
+     "contexts": 105
+    },
+    {
+     "kind": "2014_quarter",
+     "rcept_no": "20140515001467",
+     "report": "분기보고서 (2014.03)",
+     "year": "2014",
+     "reprt_code": "11013",
+     "bytes": 159447,
+     "sha256": "92f7d9e4874f002b294b995c1dc8d8f5e8ec9e6e541885135f3af4e7048ff8b2",
+     "files": 8,
+     "instance": true,
+     "rev": {
+      "v": 2775810000000.0,
+      "start": "2014-01-01",
+      "end": "2014-03-31",
+      "days": 89,
+      "scope": "CFS"
+     },
+     "op": null,
+     "contexts": 103
+    },
+    {
+     "kind": "pre_correction",
+     "rcept_no": "20260515001117",
+     "report": "분기보고서 (2026.03)",
+     "year": "2026",
+     "reprt_code": "11013",
+     "bytes": 664606,
+     "sha256": "8396bfdd34cdd0c31dc7b9450cfc3ea2325af88a1cb65e057176562a991e776a",
+     "files": 7,
+     "instance": true,
+     "rev": {
+      "v": 10283827000000.0,
+      "start": "2026-01-01",
+      "end": "2026-03-31",
+      "days": 89,
+      "scope": "CFS"
+     },
+     "op": {
+      "v": 476090000000.0,
+      "start": "2026-01-01",
+      "end": "2026-03-31",
+      "days": 89,
+      "scope": "CFS"
+     },
+     "contexts": 1174
+    },
+    {
+     "kind": "pre_correction",
+     "rcept_no": "20241114001702",
+     "report": "분기보고서 (2024.09)",
+     "year": "2024",
+     "reprt_code": "11014",
+     "bytes": 739231,
+     "sha256": "53ed8bc9c3964333911c90057f724d3ffef207254afa7d26fd36205c5549c60d",
+     "files": 7,
+     "instance": true,
+     "rev": {
+      "v": 7085497000000.0,
+      "start": "2024-07-01",
+      "end": "2024-09-30",
+      "days": 91,
+      "scope": "CFS"
+     },
+     "op": {
+      "v": 157098000000.0,
+      "start": "2024-07-01",
+      "end": "2024-09-30",
+      "days": 91,
+      "scope": "CFS"
+     },
+     "contexts": 1398
+    },
+    {
+     "kind": "2015_quarter",
+     "rcept_no": "20150515001989",
+     "report": "분기보고서 (2015.03)",
+     "year": "2015",
+     "reprt_code": "11013",
+     "bytes": 156927,
+     "sha256": "f6b5d4cda9bde39bbc3eb0302c702a66893b3b15adccccce36b25b1e9677b7ea",
+     "files": 8,
+     "instance": true,
+     "rev": {
+      "v": 2524852000000.0,
+      "start": "2015-01-01",
+      "end": "2015-03-31",
+      "days": 89,
+      "scope": "CFS"
+     },
+     "op": null,
+     "contexts": 79
+    }
+   ],
+   "list_status": "000",
+   "list_2012_2014": 13,
+   "fshist": false
+  },
+  {
+   "id": "kcc",
+   "group": "risk",
+   "corrections": 23,
+   "est_dt": "19580812",
+   "items": [
+    {
+     "kind": "2014_quarter",
+     "rcept_no": "20141114001399",
+     "report": "분기보고서 (2014.09)",
+     "year": "2014",
+     "reprt_code": "11014",
+     "bytes": 187040,
+     "sha256": "baa5c45064aed8d07992117e57c630de3aa214c0833a7e6549ac1db58fec32e5",
+     "files": 8,
+     "instance": true,
+     "rev": null,
+     "op": null,
+     "contexts": 95
+    },
+    {
+     "kind": "2014_quarter",
+     "rcept_no": "20140814001022",
+     "report": "반기보고서 (2014.06)",
+     "year": "2014",
+     "reprt_code": "11012",
+     "bytes": 186413,
+     "sha256": "dc080e8886aa8054939e8b48b50ac5789e04de28e3b85965c6b086a2f679e523",
+     "files": 8,
+     "instance": true,
+     "rev": null,
+     "op": null,
+     "contexts": 94
+    },
+    {
+     "kind": "2014_quarter",
+     "rcept_no": "20140515001244",
+     "report": "분기보고서 (2014.03)",
+     "year": "2014",
+     "reprt_code": "11013",
+     "bytes": 182898,
+     "sha256": "a6ff8e8e557bea800da87ef1b0f70f78f86c2af255c4fd1e634c522e533f91cb",
+     "files": 8,
+     "instance": true,
+     "rev": null,
+     "op": null,
+     "contexts": 94
+    },
+    {
+     "kind": "pre_correction",
+     "rcept_no": "20240516001383",
+     "report": "분기보고서 (2024.03)",
+     "year": "2024",
+     "reprt_code": "11013",
+     "bytes": 978593,
+     "sha256": "c5b7cd4a943bb18540c9897f7f23a0af144ce22bb8d4ac1b37b8074094ddec0b",
+     "files": 7,
+     "instance": true,
+     "rev": {
+      "v": 1588371739025.0,
+      "start": "2024-01-01",
+      "end": "2024-03-31",
+      "days": 90,
+      "scope": "CFS"
+     },
+     "op": {
+      "v": 106907039534.0,
+      "start": "2024-01-01",
+      "end": "2024-03-31",
+      "days": 90,
+      "scope": "CFS"
+     },
+     "contexts": 1983
+    },
+    {
+     "kind": "pre_correction",
+     "rcept_no": "20240314001700",
+     "report": "사업보고서 (2023.12)",
+     "year": "2023",
+     "reprt_code": "11011",
+     "bytes": 1365350,
+     "sha256": "629ec17f508d0294dff607aa8f1bf0605e2e1dab147f8199ea983a06bf4346d7",
+     "files": 7,
+     "instance": true,
+     "rev": {
+      "v": 6288442614000.0,
+      "start": "2023-01-01",
+      "end": "2023-12-31",
+      "days": 364,
+      "scope": "CFS"
+     },
+     "op": {
+      "v": 312530203929.0,
+      "start": "2023-01-01",
+      "end": "2023-12-31",
+      "days": 364,
+      "scope": "CFS"
+     },
+     "contexts": 3041
+    },
+    {
+     "kind": "2015_quarter",
+     "rcept_no": "20150515002851",
+     "report": "분기보고서 (2015.03)",
+     "year": "2015",
+     "reprt_code": "11013",
+     "bytes": 182278,
+     "sha256": "96d06ae7edca3412c7819940ca320185994796ea611bde701accc056563b8ff0",
+     "files": 8,
+     "instance": true,
+     "rev": {
+      "v": 770147305559.0,
+      "start": "2015-01-01",
+      "end": "2015-03-31",
+      "days": 89,
+      "scope": "CFS"
+     },
+     "op": {
+      "v": 67688548657.0,
+      "start": "2015-01-01",
+      "end": "2015-03-31",
+      "days": 89,
+      "scope": "CFS"
+     },
+     "contexts": 94
+    }
+   ],
+   "list_status": "000",
+   "list_2012_2014": 13,
+   "fshist": false
+  },
+  {
+   "id": "cosmoam",
+   "group": "risk",
+   "corrections": 23,
+   "est_dt": "19730628",
+   "items": [
+    {
+     "kind": "2014_quarter",
+     "rcept_no": "20141114000631",
+     "report": "분기보고서 (2014.09)",
+     "year": "2014",
+     "reprt_code": "11014",
+     "bytes": 77501,
+     "sha256": "d2afaf0449dfd534dbe2a4d1f468dbb081e831fd2c376ade4e42e2f05ef23a43",
+     "files": 8,
+     "instance": true,
+     "rev": {
+      "v": 35348007186.0,
+      "start": "2014-07-01",
+      "end": "2014-09-30",
+      "days": 91,
+      "scope": "CFS"
+     },
+     "op": {
+      "v": -2960077246.0,
+      "start": "2014-07-01",
+      "end": "2014-09-30",
+      "days": 91,
+      "scope": "CFS"
+     },
+     "contexts": 42
+    },
+    {
+     "kind": "2014_quarter",
+     "rcept_no": "20140814000628",
+     "report": "반기보고서 (2014.06)",
+     "year": "2014",
+     "reprt_code": "11012",
+     "bytes": 75895,
+     "sha256": "c17f37fe57705a3524497ac1c1471fd64ca48e6aa4fcbf4042fa59e37e4086a4",
+     "files": 8,
+     "instance": true,
+     "rev": {
+      "v": 39146520366.0,
+      "start": "2014-04-01",
+      "end": "2014-06-30",
+      "days": 90,
+      "scope": "CFS"
+     },
+     "op": {
+      "v": -2383436695.0,
+      "start": "2014-04-01",
+      "end": "2014-06-30",
+      "days": 90,
+      "scope": "CFS"
+     },
+     "contexts": 41
+    },
+    {
+     "kind": "2014_quarter",
+     "rcept_no": "20140514003430",
+     "report": "분기보고서 (2014.03)",
+     "year": "2014",
+     "reprt_code": "11013",
+     "bytes": 74581,
+     "sha256": "9e3e49cef5129339d04d80e66088311d3b8cccdfd4a9b84f79d76211c9730dde",
+     "files": 8,
+     "instance": true,
+     "rev": {
+      "v": 38948379740.0,
+      "start": "2014-01-01",
+      "end": "2014-03-31",
+      "days": 89,
+      "scope": "CFS"
+     },
+     "op": {
+      "v": -2920531095.0,
+      "start": "2014-01-01",
+      "end": "2014-03-31",
+      "days": 89,
+      "scope": "CFS"
+     },
+     "contexts": 40
+    },
+    {
+     "kind": "pre_correction",
+     "rcept_no": "20260515000517",
+     "report": "분기보고서 (2026.03)",
+     "year": "2026",
+     "reprt_code": "11013",
+     "bytes": 340912,
+     "sha256": "d17821239bba1a36c9bea096c5559eb1887fed413f19cc303b0635d8e98e8426",
+     "files": 7,
+     "instance": true,
+     "rev": {
+      "v": 122720187114.0,
+      "start": "2026-01-01",
+      "end": "2026-03-31",
+      "days": 89,
+      "scope": "OFS"
+     },
+     "op": {
+      "v": 873971885.0,
+      "start": "2026-01-01",
+      "end": "2026-03-31",
+      "days": 89,
+      "scope": "OFS"
+     },
+     "contexts": 521,
+     "fshist_hint": "비교는 로컬 분석 단계에서 (fshist 구조별 키 매핑 필요)"
+    },
+    {
+     "kind": "pre_correction",
+     "rcept_no": "20260814000713",
+     "report": "[첨부추가]반기보고서 (2026.06)",
+     "year": "2026",
+     "reprt_code": "11012",
+     "bytes": 353503,
+     "sha256": "6d82fd5e6edef7fae5acafab59f45a02be9cec5463c19e705377ad8266417a79",
+     "files": 7,
+     "instance": true,
+     "rev": {
+      "v": 137684386642.0,
+      "start": "2026-04-01",
+      "end": "2026-06-30",
+      "days": 90,
+      "scope": "OFS"
+     },
+     "op": {
+      "v": 4653102069.0,
+      "start": "2026-04-01",
+      "end": "2026-06-30",
+      "days": 90,
+      "scope": "OFS"
+     },
+     "contexts": 547,
+     "fshist_hint": "비교는 로컬 분석 단계에서 (fshist 구조별 키 매핑 필요)"
+    },
+    {
+     "kind": "2015_quarter",
+     "rcept_no": "20150515001135",
+     "report": "분기보고서 (2015.03)",
+     "year": "2015",
+     "reprt_code": "11013",
+     "bytes": 74660,
+     "sha256": "5690e75c449f25b7e49b0558d62d6af2e1c8a3d9a85192b4944004659d1e4736",
+     "files": 8,
+     "instance": true,
+     "rev": {
+      "v": 36950419983.0,
+      "start": "2015-01-01",
+      "end": "2015-03-31",
+      "days": 89,
+      "scope": "CFS"
+     },
+     "op": {
+      "v": -111173169.0,
+      "start": "2015-01-01",
+      "end": "2015-03-31",
+      "days": 89,
+      "scope": "CFS"
+     },
+     "contexts": 44
+    }
+   ],
+   "list_status": "000",
+   "list_2012_2014": 13,
+   "fshist": true
+  },
+  {
+   "id": "hanwhaocean",
+   "group": "risk",
+   "corrections": 21,
+   "est_dt": "20001023",
+   "items": [
+    {
+     "kind": "2014_quarter",
+     "rcept_no": "20141114000083",
+     "report": "분기보고서 (2014.09)",
+     "year": "2014",
+     "reprt_code": "11014",
+     "bytes": 171531,
+     "sha256": "dfc0bf304fb41a7ae80619db29098f774fc3eb0543489445acbfbc5b982589a9",
+     "files": 8,
+     "instance": true,
+     "rev": null,
+     "op": {
+      "v": 134963343840.0,
+      "start": "2014-07-01",
+      "end": "2014-09-30",
+      "days": 91,
+      "scope": "CFS"
+     },
+     "contexts": 139
+    },
+    {
+     "kind": "2014_quarter",
+     "rcept_no": "20140814000367",
+     "report": "반기보고서 (2014.06)",
+     "year": "2014",
+     "reprt_code": "11012",
+     "bytes": 171180,
+     "sha256": "51ca899978b3e6091af5b667a24d23df93386d601613f9e77338259660b93177",
+     "files": 8,
+     "instance": true,
+     "rev": null,
+     "op": {
+      "v": 102678638793.0,
+      "start": "2014-04-01",
+      "end": "2014-06-30",
+      "days": 90,
+      "scope": "CFS"
+     },
+     "contexts": 139
+    },
+    {
+     "kind": "2014_quarter",
+     "rcept_no": "20140515001220",
+     "report": "분기보고서 (2014.03)",
+     "year": "2014",
+     "reprt_code": "11013",
+     "bytes": 169631,
+     "sha256": "87334d066ec800cd5743f9c640fe70d2751e83ecd10eb1be9196105a29dd536f",
+     "files": 8,
+     "instance": true,
+     "rev": null,
+     "op": {
+      "v": 80608769348.0,
+      "start": "2014-01-01",
+      "end": "2014-03-31",
+      "days": 89,
+      "scope": "CFS"
+     },
+     "contexts": 138
+    },
+    {
+     "kind": "pre_correction",
+     "rcept_no": "20260311004557",
+     "report": "사업보고서 (2025.12)",
+     "year": "2025",
+     "reprt_code": "11011",
+     "bytes": 1197298,
+     "sha256": "cfdad7ffd574a40ddb0b18f577c6e213dd903662610ee80fcf8421c471503c90",
+     "files": 7,
+     "instance": true,
+     "rev": {
+      "v": 12783512278323.0,
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "days": 364,
+      "scope": "CFS"
+     },
+     "op": {
+      "v": 1167590137928.0,
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "days": 364,
+      "scope": "CFS"
+     },
+     "contexts": 2260,
+     "fshist_hint": "비교는 로컬 분석 단계에서 (fshist 구조별 키 매핑 필요)"
+    },
+    {
+     "kind": "pre_correction",
+     "rcept_no": "20241113000191",
+     "report": "분기보고서 (2024.09)",
+     "year": "2024",
+     "reprt_code": "11014",
+     "bytes": 841997,
+     "sha256": "cf50df01bd7fdaabe758a1b494cea4dec662446a42344894e856ed4643048424",
+     "files": 7,
+     "instance": true,
+     "rev": {
+      "v": 2703108868124.0,
+      "start": "2024-07-01",
+      "end": "2024-09-30",
+      "days": 91,
+      "scope": "CFS"
+     },
+     "op": {
+      "v": 25581526981.0,
+      "start": "2024-07-01",
+      "end": "2024-09-30",
+      "days": 91,
+      "scope": "CFS"
+     },
+     "contexts": 1826,
+     "fshist_hint": "비교는 로컬 분석 단계에서 (fshist 구조별 키 매핑 필요)"
+    },
+    {
+     "kind": "2015_quarter",
+     "rcept_no": "20150515001596",
+     "report": "분기보고서 (2015.03)",
+     "year": "2015",
+     "reprt_code": "11013",
+     "bytes": 163473,
+     "sha256": "c40ee95c6be11e8fcc6cde6f7cfb3b06437b3b2c6cf5e778c71d5aebe9934e92",
+     "files": 8,
+     "instance": true,
+     "rev": {
+      "v": 4486086368443.0,
+      "start": "2015-01-01",
+      "end": "2015-03-31",
+      "days": 89,
+      "scope": "CFS"
+     },
+     "op": {
+      "v": -43297514483.0,
+      "start": "2015-01-01",
+      "end": "2015-03-31",
+      "days": 89,
+      "scope": "CFS"
+     },
+     "contexts": 137
+    }
+   ],
+   "list_status": "000",
+   "list_2012_2014": 13,
+   "fshist": true
+  },
+  {
+   "id": "coway",
+   "group": "risk",
+   "corrections": 21,
+   "est_dt": "19890502",
+   "items": [
+    {
+     "kind": "2014_quarter",
+     "rcept_no": "20141201000917",
+     "report": "분기보고서 (2014.09)",
+     "year": "2014",
+     "reprt_code": "11014",
+     "bytes": 142766,
+     "sha256": "6d3a55933ed9a24add22f61b387f108e6e18b47ec4ac50cc9dbaa77120749080",
+     "files": 8,
+     "instance": true,
+     "rev": {
+      "v": 525521972936.0,
+      "start": "2014-07-01",
+      "end": "2014-09-30",
+      "days": 91,
+      "scope": "CFS"
+     },
+     "op": {
+      "v": 95289973711.0,
+      "start": "2014-07-01",
+      "end": "2014-09-30",
+      "days": 91,
+      "scope": "CFS"
+     },
+     "contexts": 89
+    },
+    {
+     "kind": "2014_quarter",
+     "rcept_no": "20140829001706",
+     "report": "반기보고서 (2014.06)",
+     "year": "2014",
+     "reprt_code": "11012",
+     "bytes": 142775,
+     "sha256": "6507ea0f299bdb7eaf14b804334133a228e24e06f3a0aa1785e4500436c96e7c",
+     "files": 8,
+     "instance": true,
+     "rev": {
+      "v": 556894910609.0,
+      "start": "2014-04-01",
+      "end": "2014-06-30",
+      "days": 90,
+      "scope": "CFS"
+     },
+     "op": {
+      "v": 97150358514.0,
+      "start": "2014-04-01",
+      "end": "2014-06-30",
+      "days": 90,
+      "scope": "CFS"
+     },
+     "contexts": 89
+    },
+    {
+     "kind": "2014_quarter",
+     "rcept_no": "20140530000314",
+     "report": "분기보고서 (2014.03)",
+     "year": "2014",
+     "reprt_code": "11013",
+     "bytes": 140890,
+     "sha256": "bce68009a08185ce2c79b11bb93beef5c1ec82c8cd576202b5e4a9864e90d7a3",
+     "files": 8,
+     "instance": true,
+     "rev": {
+      "v": 535005665649.0,
+      "start": "2014-01-01",
+      "end": "2014-03-31",
+      "days": 89,
+      "scope": "CFS"
+     },
+     "op": {
+      "v": 90277989329.0,
+      "start": "2014-01-01",
+      "end": "2014-03-31",
+      "days": 89,
+      "scope": "CFS"
+     },
+     "contexts": 86
+    },
+    {
+     "kind": "pre_correction",
+     "rcept_no": "20240514001085",
+     "report": "분기보고서 (2024.03)",
+     "year": "2024",
+     "reprt_code": "11013",
+     "bytes": 540412,
+     "sha256": "0142d33811de2a6f2e98ea0e16a55c970c52f78b42c6f912246b618f51a3327a",
+     "files": 7,
+     "instance": true,
+     "rev": {
+      "v": 1001835311067.0,
+      "start": "2024-01-01",
+      "end": "2024-03-31",
+      "days": 90,
+      "scope": "CFS"
+     },
+     "op": {
+      "v": 193744575800.0,
+      "start": "2024-01-01",
+      "end": "2024-03-31",
+      "days": 90,
+      "scope": "CFS"
+     },
+     "contexts": 1014,
+     "fshist_hint": "비교는 로컬 분석 단계에서 (fshist 구조별 키 매핑 필요)"
+    },
+    {
+     "kind": "pre_correction",
+     "rcept_no": "20240314001473",
+     "report": "사업보고서 (2023.12)",
+     "year": "2023",
+     "reprt_code": "11011",
+     "bytes": 987901,
+     "sha256": "0d810526f7478a8a5e9c18cd8cd8b547ab434b9b573f020ebb3d00e49b887aee",
+     "files": 7,
+     "instance": true,
+     "rev": {
+      "v": 3966519721923.0,
+      "start": "2023-01-01",
+      "end": "2023-12-31",
+      "days": 364,
+      "scope": "CFS"
+     },
+     "op": {
+      "v": 731255078054.0,
+      "start": "2023-01-01",
+      "end": "2023-12-31",
+      "days": 364,
+      "scope": "CFS"
+     },
+     "contexts": 2153,
+     "fshist_hint": "비교는 로컬 분석 단계에서 (fshist 구조별 키 매핑 필요)"
+    },
+    {
+     "kind": "2015_quarter",
+     "rcept_no": "20150515002148",
+     "report": "분기보고서 (2015.03)",
+     "year": "2015",
+     "reprt_code": "11013",
+     "bytes": 138846,
+     "sha256": "05f440a1de46d46eb8794c1cf9d199804c1fa4815f17db408a73909114fd9d45",
+     "files": 8,
+     "instance": true,
+     "rev": {
+      "v": 506088758072.0,
+      "start": "2015-01-01",
+      "end": "2015-03-31",
+      "days": 89,
+      "scope": "CFS"
+     },
+     "op": {
+      "v": 98918882191.0,
+      "start": "2015-01-01",
+      "end": "2015-03-31",
+      "days": 89,
+      "scope": "CFS"
+     },
+     "contexts": 90
+    }
+   ],
+   "list_status": "000",
+   "list_2012_2014": 14,
+   "fshist": true
+  },
+  {
+   "id": "hdcd",
+   "group": "random",
+   "corrections": 10,
+   "est_dt": "20180502",
+   "items": [
+    {
+     "kind": "pre_correction",
+     "rcept_no": "20260814003567",
+     "report": "반기보고서 (2026.06)",
+     "year": "2026",
+     "reprt_code": "11012",
+     "bytes": 724828,
+     "sha256": "6fd2c9814c609e54ccf970f1402277aa15171a5d887c018e4923d4f08bebdcec",
+     "files": 7,
+     "instance": true,
+     "rev": {
+      "v": 914639719527.0,
+      "start": "2026-04-01",
+      "end": "2026-06-30",
+      "days": 90,
+      "scope": "CFS"
+     },
+     "op": {
+      "v": 122718509654.0,
+      "start": "2026-04-01",
+      "end": "2026-06-30",
+      "days": 90,
+      "scope": "CFS"
+     },
+     "contexts": 2241,
+     "fshist_hint": "비교는 로컬 분석 단계에서 (fshist 구조별 키 매핑 필요)"
+    },
+    {
+     "kind": "pre_correction",
+     "rcept_no": "20250318000895",
+     "report": "사업보고서 (2024.12)",
+     "year": "2024",
+     "reprt_code": "11011",
+     "bytes": 1106959,
+     "sha256": "cbde793dae46aa88dc37d3638c5266430cbe992728005e1212183127e143c092",
+     "files": 7,
+     "instance": true,
+     "rev": {
+      "v": 4240543000000.0,
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "days": 365,
+      "scope": "CFS"
+     },
+     "op": {
+      "v": 184636983859.0,
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "days": 365,
+      "scope": "CFS"
+     },
+     "contexts": 3435,
+     "fshist_hint": "비교는 로컬 분석 단계에서 (fshist 구조별 키 매핑 필요)"
+    }
+   ],
+   "list_status": "013",
+   "list_2012_2014": 0,
+   "fshist": true
+  },
+  {
+   "id": "lotte",
+   "group": "random",
+   "corrections": 16,
+   "est_dt": "19760316",
+   "items": [
+    {
+     "kind": "2014_quarter",
+     "rcept_no": "20141114000524",
+     "report": "분기보고서 (2014.09)",
+     "year": "2014",
+     "reprt_code": "11014",
+     "bytes": 155709,
+     "sha256": "4b7e7936ed8aa5bf155cdd2f997ea41bae68e63088d5d3fc2f990daf1c949f61",
+     "files": 8,
+     "instance": true,
+     "rev": {
+      "v": 2777937363477.0,
+      "start": "2014-07-01",
+      "end": "2014-09-30",
+      "days": 91,
+      "scope": "CFS"
+     },
+     "op": {
+      "v": 131402096064.0,
+      "start": "2014-07-01",
+      "end": "2014-09-30",
+      "days": 91,
+      "scope": "CFS"
+     },
+     "contexts": 122
+    },
+    {
+     "kind": "2014_quarter",
+     "rcept_no": "20140813000445",
+     "report": "반기보고서 (2014.06)",
+     "year": "2014",
+     "reprt_code": "11012",
+     "bytes": 155586,
+     "sha256": "f0988b82a01c568fa8a90f8a2f3d1cdfaa142a0fddf8cd906ad6189a216a0280",
+     "files": 8,
+     "instance": true,
+     "rev": {
+      "v": 3781950466845.0,
+      "start": "2014-04-01",
+      "end": "2014-06-30",
+      "days": 90,
+      "scope": "CFS"
+     },
+     "op": {
+      "v": 84349155002.0,
+      "start": "2014-04-01",
+      "end": "2014-06-30",
+      "days": 90,
+      "scope": "CFS"
+     },
+     "contexts": 122
+    },
+    {
+     "kind": "2014_quarter",
+     "rcept_no": "20140515000713",
+     "report": "분기보고서 (2014.03)",
+     "year": "2014",
+     "reprt_code": "11013",
+     "bytes": 152501,
+     "sha256": "4bd923a4d4ead2696d54be0415ca4d5645a8ee5bb658dd88782061d723f54f63",
+     "files": 8,
+     "instance": true,
+     "rev": {
+      "v": 2948073530286.0,
+      "start": "2014-01-01",
+      "end": "2014-03-31",
+      "days": 89,
+      "scope": "CFS"
+     },
+     "op": {
+      "v": 72898716634.0,
+      "start": "2014-01-01",
+      "end": "2014-03-31",
+      "days": 89,
+      "scope": "CFS"
+     },
+     "contexts": 122
+    },
+    {
+     "kind": "pre_correction",
+     "rcept_no": "20250317000991",
+     "report": "사업보고서 (2024.12)",
+     "year": "2024",
+     "reprt_code": "11011",
+     "bytes": 1341116,
+     "sha256": "86a40aaba4b0206dfe34329e5121384efd7d62b42c5da099f7dca504450b7138",
+     "files": 7,
+     "instance": true,
+     "rev": {
+      "v": 20430375565357.0,
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "days": 365,
+      "scope": "CFS"
+     },
+     "op": {
+      "v": -894081004428.0,
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "days": 365,
+      "scope": "CFS"
+     },
+     "contexts": 3004
+    },
+    {
+     "kind": "pre_correction",
+     "rcept_no": "20231114001760",
+     "report": "분기보고서 (2023.09)",
+     "year": "2023",
+     "reprt_code": "11014",
+     "bytes": 121167,
+     "sha256": "5ad04eb5e4ee3cdcee564913ee2033a025ff8204bc1bf53c3019fae43fa5540e",
+     "files": 7,
+     "instance": true,
+     "rev": {
+      "v": 4815652870911.0,
+      "start": "2023-07-01",
+      "end": "2023-09-30",
+      "days": 91,
+      "scope": "CFS"
+     },
+     "op": {
+      "v": 28082997465.0,
+      "start": "2023-07-01",
+      "end": "2023-09-30",
+      "days": 91,
+      "scope": "CFS"
+     },
+     "contexts": 79
+    },
+    {
+     "kind": "2015_quarter",
+     "rcept_no": "20150515001006",
+     "report": "분기보고서 (2015.03)",
+     "year": "2015",
+     "reprt_code": "11013",
+     "bytes": 154602,
+     "sha256": "b5ea2a2e442bf4428d42afa1508d1d5eda29371597b30a3607e1725db55abe15",
+     "files": 8,
+     "instance": true,
+     "rev": {
+      "v": 2799561709454.0,
+      "start": "2015-01-01",
+      "end": "2015-03-31",
+      "days": 89,
+      "scope": "CFS"
+     },
+     "op": {
+      "v": 177996059942.0,
+      "start": "2015-01-01",
+      "end": "2015-03-31",
+      "days": 89,
+      "scope": "CFS"
+     },
+     "contexts": 118
+    }
+   ],
+   "list_status": "000",
+   "list_2012_2014": 13,
+   "fshist": false
+  },
+  {
+   "id": "apsat",
+   "group": "random",
+   "corrections": 5,
+   "est_dt": "20110210",
+   "items": [
+    {
+     "kind": "pre_correction",
+     "rcept_no": "20211112000892",
+     "report": "분기보고서 (2021.09)",
+     "year": "2021",
+     "reprt_code": "11014",
+     "bytes": 104828,
+     "sha256": "f1c8879105aadef7e61b5c93811df0b1eaae2798b8a0ad92101574dc6deed3ca",
+     "files": 8,
+     "instance": true,
+     "rev": {
+      "v": 4674243838.0,
+      "start": "2021-07-01",
+      "end": "2021-09-30",
+      "days": 91,
+      "scope": "CFS"
+     },
+     "op": {
+      "v": -763745105.0,
+      "start": "2021-07-01",
+      "end": "2021-09-30",
+      "days": 91,
+      "scope": "CFS"
+     },
+     "contexts": 30,
+     "fshist_hint": "비교는 로컬 분석 단계에서 (fshist 구조별 키 매핑 필요)"
+    },
+    {
+     "kind": "pre_correction",
+     "rcept_no": "20210514001545",
+     "report": "분기보고서 (2021.03)",
+     "year": "2021",
+     "reprt_code": "11013",
+     "bytes": 104505,
+     "sha256": "276780f3831f4677f1e5630fdc3d82f59bbde40752e3fa61e5ae33a37628fd67",
+     "files": 8,
+     "instance": true,
+     "rev": {
+      "v": 5896003439.0,
+      "start": "2021-01-01",
+      "end": "2021-03-31",
+      "days": 89,
+      "scope": "CFS"
+     },
+     "op": {
+      "v": -981792965.0,
+      "start": "2021-01-01",
+      "end": "2021-03-31",
+      "days": 89,
+      "scope": "CFS"
+     },
+     "contexts": 29,
+     "fshist_hint": "비교는 로컬 분석 단계에서 (fshist 구조별 키 매핑 필요)"
+    }
+   ],
+   "list_status": "013",
+   "list_2012_2014": 0,
+   "fshist": true
+  },
+  {
+   "id": "genians",
+   "group": "random",
+   "corrections": 3,
+   "est_dt": "20050106",
+   "items": [
+    {
+     "kind": "pre_correction",
+     "rcept_no": "20260316000916",
+     "report": "사업보고서 (2025.12)",
+     "year": "2025",
+     "reprt_code": "11011",
+     "bytes": 94190,
+     "sha256": "73bb19e2a16aadab3643a6b03a0815ba6a43079ebd99001dde2cb40d3032e632",
+     "files": 7,
+     "instance": true,
+     "rev": {
+      "v": 48381253076.0,
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "days": 364,
+      "scope": "CFS"
+     },
+     "op": {
+      "v": 7007064713.0,
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "days": 364,
+      "scope": "CFS"
+     },
+     "contexts": 93,
+     "fshist_hint": "비교는 로컬 분석 단계에서 (fshist 구조별 키 매핑 필요)"
+    },
+    {
+     "kind": "pre_correction",
+     "rcept_no": "20220315000824",
+     "report": "사업보고서 (2021.12)",
+     "year": "2021",
+     "reprt_code": "11011",
+     "bytes": 210125,
+     "sha256": "41159494460391d14abc481103669b61964dfe5d28ffa76b81df2443efc4b747",
+     "files": 8,
+     "instance": true,
+     "rev": {
+      "v": 31917740934.0,
+      "start": "2021-01-01",
+      "end": "2021-12-31",
+      "days": 364,
+      "scope": "CFS"
+     },
+     "op": {
+      "v": 5906832874.0,
+      "start": "2021-01-01",
+      "end": "2021-12-31",
+      "days": 364,
+      "scope": "CFS"
+     },
+     "contexts": 91,
+     "fshist_hint": "비교는 로컬 분석 단계에서 (fshist 구조별 키 매핑 필요)"
+    }
+   ],
+   "list_status": "013",
+   "list_2012_2014": 0,
+   "fshist": true
+  },
+  {
+   "id": "wonik",
+   "group": "random",
+   "corrections": 1,
+   "est_dt": "20160404",
+   "items": [
+    {
+     "kind": "pre_correction",
+     "rcept_no": "20250318001440",
+     "report": "사업보고서 (2024.12)",
+     "year": "2024",
+     "reprt_code": "11011",
+     "bytes": 633823,
+     "sha256": "dd06c7bf54204fc2849ac7865bd8ec05c226cce5859d908a08d25aeefc1bc395",
+     "files": 7,
+     "instance": true,
+     "rev": {
+      "v": 748176487524.0,
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "days": 365,
+      "scope": "CFS"
+     },
+     "op": {
+      "v": 10641636214.0,
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "days": 365,
+      "scope": "CFS"
+     },
+     "contexts": 1721
+    }
+   ],
+   "list_status": "013",
+   "list_2012_2014": 0,
+   "fshist": false
+  },
+  {
+   "id": "jeju",
+   "group": "random",
+   "corrections": 13,
+   "est_dt": "20050125",
+   "items": [
+    {
+     "kind": "2014_quarter",
+     "rcept_no": "20141114000458",
+     "report": "분기보고서 (2014.09)",
+     "year": "2014",
+     "reprt_code": "11014",
+     "bytes": 147,
+     "sha256": "03f4385d883fd756de28e791dde6f153baad5771898af36fcd2f07b479a84a8f",
+     "files": 0,
+     "instance": false,
+     "rev": null,
+     "op": null,
+     "contexts": 0,
+     "status": "014"
+    },
+    {
+     "kind": "2014_quarter",
+     "rcept_no": "20140814001033",
+     "report": "반기보고서 (2014.06)",
+     "year": "2014",
+     "reprt_code": "11012",
+     "bytes": 147,
+     "sha256": "03f4385d883fd756de28e791dde6f153baad5771898af36fcd2f07b479a84a8f",
+     "files": 0,
+     "instance": false,
+     "rev": null,
+     "op": null,
+     "contexts": 0,
+     "status": "014"
+    },
+    {
+     "kind": "2014_quarter",
+     "rcept_no": "20140514004874",
+     "report": "분기보고서 (2014.03)",
+     "year": "2014",
+     "reprt_code": "11013",
+     "bytes": 147,
+     "sha256": "03f4385d883fd756de28e791dde6f153baad5771898af36fcd2f07b479a84a8f",
+     "files": 0,
+     "instance": false,
+     "rev": null,
+     "op": null,
+     "contexts": 0,
+     "status": "014"
+    },
+    {
+     "kind": "pre_correction",
+     "rcept_no": "20260318001439",
+     "report": "사업보고서 (2025.12)",
+     "year": "2025",
+     "reprt_code": "11011",
+     "bytes": 751885,
+     "sha256": "712dd85e18590c045f2f2eb1253c8caff697edf47f9567ffeb63a9ea35633df4",
+     "files": 7,
+     "instance": true,
+     "rev": {
+      "v": 1579940872000.0,
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "days": 364,
+      "scope": "CFS"
+     },
+     "op": {
+      "v": -111660044639.0,
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "days": 364,
+      "scope": "CFS"
+     },
+     "contexts": 1699
+    },
+    {
+     "kind": "pre_correction",
+     "rcept_no": "20220316000003",
+     "report": "사업보고서 (2021.12)",
+     "year": "2021",
+     "reprt_code": "11011",
+     "bytes": 212994,
+     "sha256": "c6e053e57aae2ea54283e863fb7b6aae332411f2586d17ee453d52ce2510b5b7",
+     "files": 8,
+     "instance": true,
+     "rev": {
+      "v": 273079199084.0,
+      "start": "2021-01-01",
+      "end": "2021-12-31",
+      "days": 364,
+      "scope": "CFS"
+     },
+     "op": {
+      "v": -317159495233.0,
+      "start": "2021-01-01",
+      "end": "2021-12-31",
+      "days": 364,
+      "scope": "CFS"
+     },
+     "contexts": 82
+    },
+    {
+     "kind": "2015_quarter",
+     "rcept_no": "20150515001953",
+     "report": "분기보고서 (2015.03)",
+     "year": "2015",
+     "reprt_code": "11013",
+     "bytes": 147,
+     "sha256": "03f4385d883fd756de28e791dde6f153baad5771898af36fcd2f07b479a84a8f",
+     "files": 0,
+     "instance": false,
+     "rev": null,
+     "op": null,
+     "contexts": 0,
+     "status": "014"
+    }
+   ],
+   "list_status": "000",
+   "list_2012_2014": 13,
+   "fshist": false
+  },
+  {
+   "id": "jb",
+   "group": "random",
+   "corrections": 11,
+   "est_dt": "20130701",
+   "items": [
+    {
+     "kind": "2014_quarter",
+     "rcept_no": "20141114000698",
+     "report": "분기보고서 (2014.09)",
+     "year": "2014",
+     "reprt_code": "11014",
+     "bytes": 147,
+     "sha256": "03f4385d883fd756de28e791dde6f153baad5771898af36fcd2f07b479a84a8f",
+     "files": 0,
+     "instance": false,
+     "rev": null,
+     "op": null,
+     "contexts": 0,
+     "status": "014"
+    },
+    {
+     "kind": "2014_quarter",
+     "rcept_no": "20140808000324",
+     "report": "반기보고서 (2014.06)",
+     "year": "2014",
+     "reprt_code": "11012",
+     "bytes": 147,
+     "sha256": "03f4385d883fd756de28e791dde6f153baad5771898af36fcd2f07b479a84a8f",
+     "files": 0,
+     "instance": false,
+     "rev": null,
+     "op": null,
+     "contexts": 0,
+     "status": "014"
+    },
+    {
+     "kind": "2014_quarter",
+     "rcept_no": "20140514001252",
+     "report": "분기보고서 (2014.03)",
+     "year": "2014",
+     "reprt_code": "11013",
+     "bytes": 147,
+     "sha256": "03f4385d883fd756de28e791dde6f153baad5771898af36fcd2f07b479a84a8f",
+     "files": 0,
+     "instance": false,
+     "rev": null,
+     "op": null,
+     "contexts": 0,
+     "status": "014"
+    },
+    {
+     "kind": "pre_correction",
+     "rcept_no": "20260814002218",
+     "report": "반기보고서 (2026.06)",
+     "year": "2026",
+     "reprt_code": "11012",
+     "bytes": 610248,
+     "sha256": "c23d895d0b45edd631e23dbe881e76da01dc6c2688f6ecf7085e7672a73aaa99",
+     "files": 7,
+     "instance": true,
+     "rev": null,
+     "op": null,
+     "contexts": 1733
+    },
+    {
+     "kind": "pre_correction",
+     "rcept_no": "20240320001709",
+     "report": "사업보고서 (2023.12)",
+     "year": "2023",
+     "reprt_code": "11011",
+     "bytes": 83401,
+     "sha256": "a69bcdec49582ff594aeb257d8069f972a73973b7ae9c07329c3c229c7e73811",
+     "files": 7,
+     "instance": true,
+     "rev": null,
+     "op": null,
+     "contexts": 104
+    },
+    {
+     "kind": "2015_quarter",
+     "rcept_no": "20150515001026",
+     "report": "분기보고서 (2015.03)",
+     "year": "2015",
+     "reprt_code": "11013",
+     "bytes": 147,
+     "sha256": "03f4385d883fd756de28e791dde6f153baad5771898af36fcd2f07b479a84a8f",
+     "files": 0,
+     "instance": false,
+     "rev": null,
+     "op": null,
+     "contexts": 0,
+     "status": "014"
+    }
+   ],
+   "list_status": "000",
+   "list_2012_2014": 5,
+   "fshist": false
+  },
+  {
+   "id": "amore",
+   "group": "random",
+   "corrections": 6,
+   "est_dt": "20060601",
+   "items": [
+    {
+     "kind": "2014_quarter",
+     "rcept_no": "20141114000745",
+     "report": "분기보고서 (2014.09)",
+     "year": "2014",
+     "reprt_code": "11014",
+     "bytes": 143214,
+     "sha256": "276718b064b2fcef24ae82072fc2132ed565531af45f140ae1fc4c0e5f5b3ac3",
+     "files": 8,
+     "instance": true,
+     "rev": {
+      "v": 996722920641.0,
+      "start": "2014-07-01",
+      "end": "2014-09-30",
+      "days": 91,
+      "scope": "CFS"
+     },
+     "op": {
+      "v": 147696034818.0,
+      "start": "2014-07-01",
+      "end": "2014-09-30",
+      "days": 91,
+      "scope": "CFS"
+     },
+     "contexts": 141
+    },
+    {
+     "kind": "2014_quarter",
+     "rcept_no": "20140814000932",
+     "report": "반기보고서 (2014.06)",
+     "year": "2014",
+     "reprt_code": "11012",
+     "bytes": 142972,
+     "sha256": "749230ff4a06399218827fe4d20cf9d83c0a1b5cb5c30603d2969272a25b2683",
+     "files": 8,
+     "instance": true,
+     "rev": {
+      "v": 966705997666.0,
+      "start": "2014-04-01",
+      "end": "2014-06-30",
+      "days": 90,
+      "scope": "CFS"
+     },
+     "op": {
+      "v": 151088620020.0,
+      "start": "2014-04-01",
+      "end": "2014-06-30",
+      "days": 90,
+      "scope": "CFS"
+     },
+     "contexts": 141
+    },
+    {
+     "kind": "2014_quarter",
+     "rcept_no": "20140515001032",
+     "report": "분기보고서 (2014.03)",
+     "year": "2014",
+     "reprt_code": "11013",
+     "bytes": 141001,
+     "sha256": "8b29187b88f9d965dd253bbe77e69004a6138e9b82de30d9cd1f4fc5159f70fc",
+     "files": 8,
+     "instance": true,
+     "rev": {
+      "v": 931822581373.0,
+      "start": "2014-01-01",
+      "end": "2014-03-31",
+      "days": 89,
+      "scope": "CFS"
+     },
+     "op": {
+      "v": 175698917924.0,
+      "start": "2014-01-01",
+      "end": "2014-03-31",
+      "days": 89,
+      "scope": "CFS"
+     },
+     "contexts": 141
+    },
+    {
+     "kind": "pre_correction",
+     "rcept_no": "20210817000690",
+     "report": "반기보고서 (2021.06)",
+     "year": "2021",
+     "reprt_code": "11012",
+     "bytes": 210380,
+     "sha256": "fdc5a7d86fd89fd63da11b0a431addbb65a201468ce7e789a9b205064119aaac",
+     "files": 8,
+     "instance": true,
+     "rev": {
+      "v": 1176655740224.0,
+      "start": "2021-04-01",
+      "end": "2021-06-30",
+      "days": 90,
+      "scope": "CFS"
+     },
+     "op": {
+      "v": 91219161378.0,
+      "start": "2021-04-01",
+      "end": "2021-06-30",
+      "days": 90,
+      "scope": "CFS"
+     },
+     "contexts": 79,
+     "fshist_hint": "비교는 로컬 분석 단계에서 (fshist 구조별 키 매핑 필요)"
+    },
+    {
+     "kind": "pre_correction",
+     "rcept_no": "20200330003631",
+     "report": "사업보고서 (2019.12)",
+     "year": "2019",
+     "reprt_code": "11011",
+     "bytes": 217671,
+     "sha256": "fb21013afa131810c4f0fb2c400c3884e0731b44e200b13d161a21c6f69fe467",
+     "files": 8,
+     "instance": true,
+     "rev": {
+      "v": 5580142192519.0,
+      "start": "2019-01-01",
+      "end": "2019-12-31",
+      "days": 364,
+      "scope": "CFS"
+     },
+     "op": {
+      "v": 427834596504.0,
+      "start": "2019-01-01",
+      "end": "2019-12-31",
+      "days": 364,
+      "scope": "CFS"
+     },
+     "contexts": 104,
+     "fshist_hint": "비교는 로컬 분석 단계에서 (fshist 구조별 키 매핑 필요)"
+    },
+    {
+     "kind": "2015_quarter",
+     "rcept_no": "20150515002590",
+     "report": "분기보고서 (2015.03)",
+     "year": "2015",
+     "reprt_code": "11013",
+     "bytes": 142006,
+     "sha256": "8471258de5ae8cf6ea15b70bff7835eff819ca116f328c90995b54243496f65d",
+     "files": 8,
+     "instance": true,
+     "rev": {
+      "v": 983279686179.0,
+      "start": "2015-01-01",
+      "end": "2015-03-31",
+      "days": 89,
+      "scope": "CFS"
+     },
+     "op": {
+      "v": 237923052126.0,
+      "start": "2015-01-01",
+      "end": "2015-03-31",
+      "days": 89,
+      "scope": "CFS"
+     },
+     "contexts": 137
+    }
+   ],
+   "list_status": "000",
+   "list_2012_2014": 14,
+   "fshist": true
+  },
+  {
+   "id": "lgcns",
+   "group": "random",
+   "corrections": 2,
+   "est_dt": "19870114",
+   "items": [
+    {
+     "kind": "2014_quarter",
+     "rcept_no": "20141114001049",
+     "report": "분기보고서 (2014.09)",
+     "year": "2014",
+     "reprt_code": "11014",
+     "bytes": 147,
+     "sha256": "03f4385d883fd756de28e791dde6f153baad5771898af36fcd2f07b479a84a8f",
+     "files": 0,
+     "instance": false,
+     "rev": null,
+     "op": null,
+     "contexts": 0,
+     "status": "014"
+    },
+    {
+     "kind": "2014_quarter",
+     "rcept_no": "20140814000471",
+     "report": "반기보고서 (2014.06)",
+     "year": "2014",
+     "reprt_code": "11012",
+     "bytes": 147,
+     "sha256": "03f4385d883fd756de28e791dde6f153baad5771898af36fcd2f07b479a84a8f",
+     "files": 0,
+     "instance": false,
+     "rev": null,
+     "op": null,
+     "contexts": 0,
+     "status": "014"
+    },
+    {
+     "kind": "2014_quarter",
+     "rcept_no": "20140515001179",
+     "report": "분기보고서 (2014.03)",
+     "year": "2014",
+     "reprt_code": "11013",
+     "bytes": 147,
+     "sha256": "03f4385d883fd756de28e791dde6f153baad5771898af36fcd2f07b479a84a8f",
+     "files": 0,
+     "instance": false,
+     "rev": null,
+     "op": null,
+     "contexts": 0,
+     "status": "014"
+    },
+    {
+     "kind": "pre_correction",
+     "rcept_no": "20220331002884",
+     "report": "사업보고서 (2021.12)",
+     "year": "2021",
+     "reprt_code": "11011",
+     "bytes": 147,
+     "sha256": "03f4385d883fd756de28e791dde6f153baad5771898af36fcd2f07b479a84a8f",
+     "files": 0,
+     "instance": false,
+     "rev": null,
+     "op": null,
+     "contexts": 0,
+     "status": "014"
+    },
+    {
+     "kind": "pre_correction",
+     "rcept_no": "20150331004174",
+     "report": "사업보고서 (2014.12)",
+     "year": "2014",
+     "reprt_code": "11011",
+     "bytes": 147,
+     "sha256": "03f4385d883fd756de28e791dde6f153baad5771898af36fcd2f07b479a84a8f",
+     "files": 0,
+     "instance": false,
+     "rev": null,
+     "op": null,
+     "contexts": 0,
+     "status": "014"
+    },
+    {
+     "kind": "2015_quarter",
+     "rcept_no": "20150515002748",
+     "report": "분기보고서 (2015.03)",
+     "year": "2015",
+     "reprt_code": "11013",
+     "bytes": 147,
+     "sha256": "03f4385d883fd756de28e791dde6f153baad5771898af36fcd2f07b479a84a8f",
+     "files": 0,
+     "instance": false,
+     "rev": null,
+     "op": null,
+     "contexts": 0,
+     "status": "014"
+    }
+   ],
+   "list_status": "000",
+   "list_2012_2014": 13,
+   "fshist": false
+  },
+  {
+   "id": "taekwang",
+   "group": "random",
+   "corrections": 6,
+   "est_dt": "19820901",
+   "items": [
+    {
+     "kind": "2014_quarter",
+     "rcept_no": "20141114000143",
+     "report": "분기보고서 (2014.09)",
+     "year": "2014",
+     "reprt_code": "11014",
+     "bytes": 68048,
+     "sha256": "51412b8458d889ab0590f88826507ad430a2464cf2138328b726916aafbcf6ee",
+     "files": 8,
+     "instance": true,
+     "rev": {
+      "v": 61841555325.0,
+      "start": "2014-07-01",
+      "end": "2014-09-30",
+      "days": 91,
+      "scope": "CFS"
+     },
+     "op": {
+      "v": 3315250096.0,
+      "start": "2014-07-01",
+      "end": "2014-09-30",
+      "days": 91,
+      "scope": "CFS"
+     },
+     "contexts": 18
+    },
+    {
+     "kind": "2014_quarter",
+     "rcept_no": "20140814000067",
+     "report": "반기보고서 (2014.06)",
+     "year": "2014",
+     "reprt_code": "11012",
+     "bytes": 67539,
+     "sha256": "96bb0e2cbd505367d038f0a19b7e6f70a1768f31be4cec3e5f49d10c8fb40f6e",
+     "files": 8,
+     "instance": true,
+     "rev": {
+      "v": 62612036859.0,
+      "start": "2014-04-01",
+      "end": "2014-06-30",
+      "days": 90,
+      "scope": "CFS"
+     },
+     "op": {
+      "v": 6300235193.0,
+      "start": "2014-04-01",
+      "end": "2014-06-30",
+      "days": 90,
+      "scope": "CFS"
+     },
+     "contexts": 18
+    },
+    {
+     "kind": "2014_quarter",
+     "rcept_no": "20140515000691",
+     "report": "분기보고서 (2014.03)",
+     "year": "2014",
+     "reprt_code": "11013",
+     "bytes": 67519,
+     "sha256": "c2ac5c5fb5f57a06dd0ebb63b83eb708422141f92f5a7e75e98a6725b735452f",
+     "files": 8,
+     "instance": true,
+     "rev": {
+      "v": 66965109395.0,
+      "start": "2014-01-01",
+      "end": "2014-03-31",
+      "days": 89,
+      "scope": "CFS"
+     },
+     "op": {
+      "v": 3748380000.0,
+      "start": "2014-01-01",
+      "end": "2014-03-31",
+      "days": 89,
+      "scope": "CFS"
+     },
+     "contexts": 18
+    },
+    {
+     "kind": "pre_correction",
+     "rcept_no": "20260814001257",
+     "report": "[첨부추가]반기보고서 (2026.06)",
+     "year": "2026",
+     "reprt_code": "11012",
+     "bytes": 502174,
+     "sha256": "446350431405adeeba4781dd8b499c935086c5098f323bc24a9a18eb589e9201",
+     "files": 7,
+     "instance": true,
+     "rev": {
+      "v": 83745574424.0,
+      "start": "2026-04-01",
+      "end": "2026-06-30",
+      "days": 90,
+      "scope": "CFS"
+     },
+     "op": {
+      "v": 7211824467.0,
+      "start": "2026-04-01",
+      "end": "2026-06-30",
+      "days": 90,
+      "scope": "CFS"
+     },
+     "contexts": 933
+    },
+    {
+     "kind": "pre_correction",
+     "rcept_no": "20250814000870",
+     "report": "반기보고서 (2025.06)",
+     "year": "2025",
+     "reprt_code": "11012",
+     "bytes": 583474,
+     "sha256": "6acfe853de6de9abef46af78dd8d8975880063700d2e98cb41c5cdb8269cd1bf",
+     "files": 7,
+     "instance": true,
+     "rev": {
+      "v": 72315648639.0,
+      "start": "2025-04-01",
+      "end": "2025-06-30",
+      "days": 90,
+      "scope": "CFS"
+     },
+     "op": {
+      "v": 7656783941.0,
+      "start": "2025-04-01",
+      "end": "2025-06-30",
+      "days": 90,
+      "scope": "CFS"
+     },
+     "contexts": 1095
+    },
+    {
+     "kind": "2015_quarter",
+     "rcept_no": "20150515000552",
+     "report": "분기보고서 (2015.03)",
+     "year": "2015",
+     "reprt_code": "11013",
+     "bytes": 66444,
+     "sha256": "a6d229770550e60fcedd8c3b9790260d8f1e3225b7474a9635a425ce14352a60",
+     "files": 8,
+     "instance": true,
+     "rev": {
+      "v": 61668541842.0,
+      "start": "2015-01-01",
+      "end": "2015-03-31",
+      "days": 89,
+      "scope": "CFS"
+     },
+     "op": {
+      "v": 469613595.0,
+      "start": "2015-01-01",
+      "end": "2015-03-31",
+      "days": 89,
+      "scope": "CFS"
+     },
+     "contexts": 18
+    }
+   ],
+   "list_status": "000",
+   "list_2012_2014": 13,
+   "fshist": false
+  }
+ ]
+}

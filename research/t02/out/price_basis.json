@@ -1,0 +1,116 @@
+{
+ "at": "2026-12-02T19:56:23+09:00",
+ "calls": 5,
+ "rows": [
+  {
+   "id": "sec",
+   "src": "kr",
+   "code": "005930",
+   "date": "2018-05-04",
+   "ratio": 50,
+   "n_points": 3000,
+   "sha256": "0df4e9588285456f8f56360988faaa58478a153d92f03dd6a71ccafb8f3b81cc",
+   "bytes": 197091,
+   "before": [
+    53000.0,
+    53000.0,
+    53000.0
+   ],
+   "after": [
+    51900.0,
+    52600.0,
+    50900.0
+   ],
+   "jump": 0.9792,
+   "basis": "adjusted(수정)"
+  },
+  {
+   "id": "kakao",
+   "src": "kr",
+   "code": "035720",
+   "date": "2021-04-15",
+   "ratio": 5,
+   "n_points": 2117,
+   "sha256": "1cf660af8b580cf398e3e8992537a9d9d29beb0ac574d788c7b7b64cc4984c50",
+   "bytes": 137889,
+   "before": [
+    112000.0,
+    112000.0,
+    112000.0
+   ],
+   "after": [
+    120500.0,
+    119000.0,
+    119000.0
+   ],
+   "jump": 1.0759,
+   "basis": "adjusted(수정)"
+  },
+  {
+   "id": "nvda",
+   "src": "us",
+   "code": "NVDA.O",
+   "date": "2024-06-10",
+   "ratio": 10,
+   "n_points": 27,
+   "sha256": "f2f68dc0844b85eb790e54b62fdfc6f1a9f902cc8082ea0f8d9225b7ca8b4328",
+   "bytes": 3740,
+   "before": [
+    122.44,
+    120.998,
+    120.888
+   ],
+   "after": [
+    121.79,
+    120.91,
+    125.2
+   ],
+   "jump": 1.0075,
+   "basis": "adjusted(수정)"
+  },
+  {
+   "id": "aapl",
+   "src": "us",
+   "code": "AAPL.O",
+   "date": "2020-08-31",
+   "ratio": 4,
+   "n_points": 28,
+   "sha256": "5cac1dd2a8f1a0c4b4bc25884ebcf58421cf94b7ca9f2adb55c21c1e32219423",
+   "bytes": 3919,
+   "before": [
+    126.5225,
+    125.01,
+    124.8075
+   ],
+   "after": [
+    129.04,
+    134.18,
+    131.4
+   ],
+   "jump": 1.0339,
+   "basis": "adjusted(수정)"
+  },
+  {
+   "id": "tsla",
+   "src": "us",
+   "code": "TSLA.O",
+   "date": "2022-08-25",
+   "ratio": 3,
+   "n_points": 28,
+   "sha256": "29ee09221f74e9323547a92ccc7ab202c158c26f050eee93447e47557c5fd72f",
+   "bytes": 3929,
+   "before": [
+    289.913,
+    296.453,
+    297.0964
+   ],
+   "after": [
+    296.07,
+    288.09,
+    284.82
+   ],
+   "jump": 0.9965,
+   "basis": "adjusted(수정)"
+  }
+ ]
+}

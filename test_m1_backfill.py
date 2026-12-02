@@ -159,3 +159,19 @@ def test_xbrl_flags_unit_conflict_and_precision():
     v = next(iter(p["facts"].values()))["rev_q"]
     assert v == 12345678901234567890                     # float 반올림 손실 없음
     assert "UNIT_USD" in p["flags"] and any(f.startswith("CONFLICT") for f in p["flags"])
+
+
+def test_truncated_json_response_is_an_error_not_a_crash(tmp_path, monkeypatch):
+    import datetime as dt, os
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "research/m1/out").mkdir(parents=True)
+    (tmp_path / "research/m1/out/company_info.json").write_text(json.dumps({"co": {"corp_code": "1", "acc_mt": "12"}}))
+    monkeypatch.setattr(cb, "OUT", tmp_path / "research/m1/out/fshist"); monkeypatch.setattr(cb, "RAW", tmp_path / "raw")
+    monkeypatch.setattr(bc, "read_map", lambda: {}); monkeypatch.setattr(bc, "companies", lambda m: ["co"])
+    monkeypatch.setattr(bc, "load_json", lambda p: {})
+    monkeypatch.setattr(cb, "first_years", lambda: {})
+    monkeypatch.setenv("DART_API_KEY", "k")
+    monkeypatch.setattr(bc.Dart, "raw", lambda self, ep, **kw: (self.pace.wait(), b'{"status":"000","list":[{"rcept')[1])
+    cb.main({"today": "2016-06-01", "from_year": 2016, "max_calls": 5, "workers": 2, "per_min": 10 ** 6, "minutes": 1})
+    prog = json.loads((tmp_path / "research/m1/out/fshist_progress.json").read_text())
+    assert prog["stats"]["err"] >= 1 and any(k.startswith("bad_json") for k in prog["errors"])

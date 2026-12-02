@@ -274,9 +274,11 @@ def main(job):
                         res = dart().get("fnlttSinglAcntAll.json", **params)
                     except Budget.Exceeded:
                         halted.set(); rec = {"err": "budget"}; break
-                    except bc.FetchError as e:
-                        rec = {"err": str(e)[:160]}; local["err"] += 1
-                        errs[str(e)[:40]] = errs.get(str(e)[:40], 0) + 1
+                    except (bc.FetchError, ValueError) as e:
+                        # ValueError: 응답 본문이 중간에 잘린 JSON (4회차에서 발생 — 전체 실행이 죽었음) → 이 보고서만 오류, 다음 실행에서 다시
+                        tag = ("bad_json: " if isinstance(e, ValueError) else "") + str(e)[:150]
+                        rec = {"err": tag}; local["err"] += 1
+                        errs[tag[:40]] = errs.get(tag[:40], 0) + 1
                         break
                     at = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
                     body_ = json.dumps(res, ensure_ascii=False, sort_keys=True)
@@ -319,8 +321,19 @@ def main(job):
 
     done = [0]
     workers = int(job.get("workers", 4))
+    def safe(cid):
+        # 한 회사의 예상 못 한 오류가 전체 수집을 멈추지 않게 (회사 단위 저장은 one 의 finally 에서 이미 끝남)
+        try:
+            one(cid)
+        except Budget.Exceeded:
+            halted.set()
+        except Exception as e:  # noqa
+            with lock:
+                errs["company:" + type(e).__name__] = errs.get("company:" + type(e).__name__, 0) + 1
+            print("회사 오류 %s: %r" % (cid, e), flush=True)
+
     with ThreadPoolExecutor(workers) as ex_:
-        list(ex_.map(one, ids))
+        list(ex_.map(safe, ids))
     if over():
         print("호출 상한 또는 시간 예산 도달 — 저장하고 멈춤 (다음 실행에서 이어 받음)")
     left = 0

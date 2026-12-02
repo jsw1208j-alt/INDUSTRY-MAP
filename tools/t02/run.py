@@ -321,6 +321,22 @@ def job_xbrl_sample(job):
     print(json.dumps(summ, ensure_ascii=False))
 
 
+# ───────────────────────── shares_hist (HEF-T01 F-003 첫 수집)
+def job_shares_hist(job):
+    """hef-t01/f003-shares 브랜치의 tools/shares_hist.py 로 첫 이력을 받아 research/t02/out/shares_hist.json 에 둔다"""
+    br = job.get("shares_branch", "hef-t01/f003-shares")
+    subprocess.run(["git", "fetch", "--depth=1", "origin", br], check=True)
+    subprocess.run(["git", "checkout", "FETCH_HEAD", "--", "tools/shares_hist.py", "build_cards.py"], check=True)
+    args = [sys.executable, "-u", "tools/shares_hist.py", "--years", job.get("years", "2023-2026"),
+            "--max-calls", str(job.get("max_share_calls", 8500))]
+    subprocess.run(args, check=True)
+    src = Path("data/pit/shares_hist.json")
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "shares_hist.json").write_bytes(src.read_bytes())
+    d = json.loads(src.read_text(encoding="utf-8"))
+    print("회사", len(d.get("cos") or {}), "줄", sum(len(v) for v in (d.get("cos") or {}).values()))
+
+
 if __name__ == "__main__":
     job = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
     OUT.mkdir(parents=True, exist_ok=True)

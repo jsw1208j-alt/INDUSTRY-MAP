@@ -54,6 +54,7 @@ def with_comparatives(book, s, mark_jumps):
                     op, b2 = _val(nxt, "op", "prev_cum")
                 bad = b1 or b2
                 pub, fs, cur = _pub(nxt.get("rcept_no")), nxt.get("fs"), nxt.get("cur")
+                srcs = [[nxt.get("rcept_no"), pub, "prev_q"]]
             else:
                 # 연간(y) − 3분기 누적(y). 누적은 (y+1) 3분기 보고서의 전기 누적, 연간은 (y+1) 사업보고서의 전기
                 q3n = book.get("%d_11014" % (y + 1))
@@ -68,29 +69,16 @@ def with_comparatives(book, s, mark_jumps):
                 op = ao - co_ if not bad else None
                 pub = max(x for x in (_pub(nxt.get("rcept_no")), _pub(q3n.get("rcept_no"))) if x)
                 fs, cur = nxt.get("fs"), nxt.get("cur")
+                srcs = [[nxt.get("rcept_no"), _pub(nxt.get("rcept_no")), "prev(FY)"], [q3n.get("rcept_no"), _pub(q3n.get("rcept_no")), "prev_cum(9M)"]]
             if bad:
                 rv = op = None
             s[i] = {"rev": rv, "op": op, "pub": pub, "orig_pub": pub, "fix": False, "fs": fs, "cur": cur,
-                    "vs": "C", "src": nxt.get("rcept_no"), "bad": bad, "cmp": True}
+                    "vs": "C", "src": nxt.get("rcept_no"), "srcs": srcs, "bad": bad, "cmp": True}
     return mark_jumps(s)
 
 
-def _purged(rows):
-    """기존 진단과 같은 개발↔보정 목표기간 중첩 제거 후 행 집합 {(구간, h, 회사, 기점)} → (구간,h,업종,회사,기점,q,목표q,판)"""
-    dev = defaultdict(set)
-    for name, h, sec, co, oi, q, tq, lv in rows:
-        if name == "개발":
-            dev[(co, h)].update(range(tq - 3, tq + 1))
-    keep = {}
-    for r in rows:
-        name, h, sec, co, oi, q, tq, lv = r
-        if name == "보정" and set(range(tq - 3, tq + 1)) & dev[(co, h)]:
-            continue
-        keep[(name, h, co, oi)] = r
-    return keep
-
-
-def run(books, fp, ks, evaluate, series):
+def run(books, fp, ks, evaluate, series, policy=None, tag=""):
+    policy = dict(__import__("diagnostics").POLICY, **(policy or {}))
     import diagnostics as D
     base = {co: series(b, co, fp) for co, b in books.items()}
     cmpv = {co: with_comparatives(books[co], s, D.mark_jumps) for co, s in base.items()}
@@ -111,21 +99,24 @@ def run(books, fp, ks, evaluate, series):
             f = fp.get((co, pe)) or {}
             if f.get("orig_rcp") and r.get("rcept_no") != f["orig_rcp"]:
                 need[y] += 1
-    filled = Counter()
+    filled = Counter(); by_year = defaultdict(Counter)       # R11: 연도별 시도·성공·실패 사유
     for co, s in variants["공시본+비교값"].items():
         for i, r in s.items():
             if r.get("cmp"):
-                filled["usable" if r["rev"] is not None and r["op"] is not None else (r["bad"] or "incomplete")] += 1
-                filled["y%d" % (i // 4)] += 1
+                ok = r["rev"] is not None and r["op"] is not None
+                filled["usable" if ok else (r["bad"] or "incomplete")] += 1
+                by_year[str(i // 4)]["attempt"] += 1
+                by_year[str(i // 4)]["success" if ok else "fail:" + (r["bad"] or "incomplete")] += 1
     cov, ovl, sets, detail = [], [], {}, {}
     for vn, S in variants.items():
         for mn, K in MODELS:
-            out, rows, drops = evaluate(S, ks, K)
-            keep = _purged(rows)
+            out, kept, drops = evaluate(S, ks, K, policy)
+            keep = {(r[0], r[1], r[3], r[4]): r for r in kept}
             sets[(vn, mn)] = keep
             for (name, h) in [(w, h) for w in ("개발", "보정", "시험") for h in (1, 2)]:
                 rs = [r for k, r in keep.items() if k[0] == name and k[1] == h]
-                lv = Counter(r[7] for r in rs)
+                lv = Counter(r[7] for r in rs); alv = Counter(r[8] for r in rs)
+                strict = [r for r in rs if r[7] not in ("U", "C", "R") and r[8] not in ("U", "C", "R")]   # R08: 입력·정답 모두
                 origins = sorted({r[4] for r in rs})
                 dr = Counter()
                 for k, c in drops.items():
@@ -134,6 +125,8 @@ def run(books, fp, ks, evaluate, series):
                 cov.append({"변형": vn, "모형": mn, "성장률 개수 K": K, "구간": name, "h": h,
                             "채점 가능 행": len(rs), "엄격(U 제외) 행": len(rs) - lv["U"],
                             "엄격(U·C 제외) 행": len(rs) - lv["U"] - lv["C"] - lv["R"],
+                            "Dataset S(입력·정답 모두 U·C·R 제외) 행": len(strict), "Dataset S 기업 수": len({r[3] for r in strict}),
+                            "정답 판 A2/A2R/B/C/R/U": "/".join(str(alv[g]) for g in ("A2", "A2R", "B", "C", "R", "U")),
                             "입력 판 A2/A2R/B/C/R/U": "/".join(str(lv[g]) for g in ("A2", "A2R", "B", "C", "R", "U")),
                             "기업 수": len({r[3] for r in rs}), "서로 다른 기점 분기": len(origins),
                             "비중첩 시간 블록": len({o // (4 * h) for o in origins}),
@@ -158,8 +151,8 @@ def run(books, fp, ks, evaluate, series):
     for (vn, mn), keep in sets.items():
         K = dict(MODELS)[mn]; S = variants[vn]
         for k, r in keep.items():
-            name, h, sec, co, oi, q, tq, lv = r
-            nxt = (dt.date.fromisoformat(D.qdate(oi)) + dt.timedelta(days=1)).isoformat()
+            name, h, sec, co, oi, q, tq, lv, alv = r
+            nxt = D.qdate(oi) if not policy.get("same_day") else (dt.date.fromisoformat(D.qdate(oi)) + dt.timedelta(days=1)).isoformat()
             inq = [q - j for j in range(4 * (K + 1))]
             ans = [tq - j for j in range(4)]
             s_ = S[co]
@@ -186,12 +179,14 @@ def run(books, fp, ks, evaluate, series):
         for k, r in keep.items():
             if k[0] == "보정" and set(range(r[6] - 3, r[6] + 1)) & tgt[(k[2], k[1])]:
                 leak[(vn, mn)] += 1
-    with open(O / "M1_HISTORY_COVERAGE.csv", "w", newline="", encoding="utf-8-sig") as fh:
+    with open(O / ("M1_HISTORY_COVERAGE%s.csv" % tag), "w", newline="", encoding="utf-8-sig") as fh:
         w = csv.DictWriter(fh, fieldnames=list(cov[0])); w.writeheader(); w.writerows(cov)
-    with open(O / "M1_HISTORY_OVERLAP.csv", "w", newline="", encoding="utf-8-sig") as fh:
+    with open(O / ("M1_HISTORY_OVERLAP%s.csv" % tag), "w", newline="", encoding="utf-8-sig") as fh:
         w = csv.DictWriter(fh, fieldnames=list(ovl[0])); w.writeheader(); w.writerows(ovl)
-    summ = {"firms": len(books), "comparative_fill": dict(filled), "restore_xbrl_requests_by_year": dict(sorted(need.items())), "pit_invariants": dict(pit),
+    summ = {"policy": policy, "firms": len(books), "comparative_fill": dict(filled),
+            "comparative_fill_by_year": {y: dict(c) for y, c in sorted(by_year.items())}, "restore_xbrl_requests_by_year": dict(sorted(need.items())), "pit_invariants": dict(pit),
             "calib_test_target_overlap_rows": {"%s|%s" % k: v for k, v in leak.items()} or "0 (모든 변형·모형)",
             "coverage": cov, "overlap": ovl}
-    (O / "history_study.json").write_text(json.dumps(summ, ensure_ascii=False, indent=1), encoding="utf-8")
-    print("이력 연구: 비교값 채움", dict(filled), "보정↔시험 목표 중첩", dict(leak) or 0, "PIT 재검사", dict(pit))
+    (O / ("history_study%s.json" % tag)).write_text(json.dumps(summ, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(tag or "기본", "이력 연구: 비교값 채움", dict(filled), "보정↔시험 목표 중첩", dict(leak) or 0, "PIT 재검사", dict(pit))
+    return summ

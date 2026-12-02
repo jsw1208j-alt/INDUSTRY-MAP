@@ -126,3 +126,20 @@ def test_truncated_raw_is_repaired_so_later_appends_stay_readable(tmp_path, monk
         fh.write(gzip.compress(b'{"key":"2021_11011","rows":[]}\n'))
     lines, trunc = cb.read_raw(tmp_path / "co.jsonl.gz")
     assert not trunc and [j["key"] for j in lines] == ["2020_11011", "2021_11011"]
+
+
+def test_xbrl_label_based_revenue_and_standard_priority():
+    import io, zipfile
+    import xbrl_probe as P
+    inst = '''<xbrli:xbrl xmlns:xbrli="http://www.xbrl.org/2003/instance" xmlns:ifrs="i" xmlns:dart="d" xmlns:entity001="e" xmlns:xbrldi="z">
+<xbrli:context id="q"><xbrli:entity><xbrli:identifier>1</xbrli:identifier><xbrli:segment><xbrldi:explicitMember dimension="ifrs:ConsolidatedAndSeparateFinancialStatementsAxis">ifrs:SeparateMember</xbrldi:explicitMember></xbrli:segment></xbrli:entity><xbrli:period><xbrli:startDate>2014-07-01</xbrli:startDate><xbrli:endDate>2014-09-30</xbrli:endDate></xbrli:period></xbrli:context>
+<entity001:udf_IS_1_Abstract contextRef="q" unitRef="KRW" decimals="0">409</entity001:udf_IS_1_Abstract>
+<entity001:udf_IS_2_Abstract contextRef="q" unitRef="KRW" decimals="0">300</entity001:udf_IS_2_Abstract>
+<dart:OperatingIncomeLoss contextRef="q" unitRef="KRW" decimals="0">20</dart:OperatingIncomeLoss>
+</xbrli:xbrl>'''
+    lab = '''<x><link:label xlink:label="Label_label_entity001_udf_IS_1_Abstract_ko" xml:lang="ko">매출액</link:label>
+<link:label xlink:label="Label_label_entity001_udf_IS_2_Abstract_ko" xml:lang="ko">매출원가</link:label></x>'''
+    b = io.BytesIO(); z = zipfile.ZipFile(b, "w")
+    z.writestr("e_2014-09-30.xbrl", inst); z.writestr("labels\\\\lab_e-ko_2014.xml", lab); z.close()
+    p = P.parse_xbrl(b.getvalue(), 2014, "09")
+    assert p["facts"]["OFS"] == {"rev_q": 409, "op_q": 20} and p["label_based"] == ["OFS:rev_q"]

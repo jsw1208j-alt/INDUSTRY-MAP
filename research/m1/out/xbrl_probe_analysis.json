@@ -1,0 +1,1701 @@
+{
+ "calls": 81,
+ "cap": 150,
+ "seed": 20261202,
+ "risk": [
+  "bobcat",
+  "gsr",
+  "chipsmedia",
+  "hugel",
+  "classys",
+  "hpsp",
+  "binex",
+  "esrks",
+  "dongsung",
+  "hanwhaocean"
+ ],
+ "random": [
+  "cswind",
+  "dowgames",
+  "bnk",
+  "emart",
+  "hj",
+  "cjlog",
+  "alteogen",
+  "coway",
+  "gkl",
+  "hanatour"
+ ],
+ "stats": {
+  "c_vs_original:attempt_planned": 14,
+  "c_vs_original:called": 14,
+  "c_vs_original:fail:status 014 파일이 존재하지 않습니다.": 1,
+  "c_vs_original:label_based": 2,
+  "c_vs_original:op_compared": 10,
+  "c_vs_original:op_equal": 9,
+  "c_vs_original:op_found": 13,
+  "c_vs_original:rev_compared": 10,
+  "c_vs_original:rev_equal": 9,
+  "c_vs_original:rev_found": 13,
+  "c_vs_original:scope_not_in_original": 2,
+  "pre2015:attempt_planned": 60,
+  "pre2015:called": 32,
+  "pre2015:fail:status 014 파일이 존재하지 않습니다.": 3,
+  "pre2015:label_based": 7,
+  "pre2015:op_found": 29,
+  "pre2015:rev_found": 29,
+  "pre2015:skip:no_filing_in_list": 28,
+  "restore_original:attempt_planned": 20,
+  "restore_original:called": 15,
+  "restore_original:label_based": 1,
+  "restore_original:op_compared": 15,
+  "restore_original:op_equal": 14,
+  "restore_original:op_found": 15,
+  "restore_original:rev_compared": 15,
+  "restore_original:rev_equal": 14,
+  "restore_original:rev_found": 15,
+  "restore_original:skip:no_B_report_2016_2019": 5
+ },
+ "rows": [
+  {
+   "co": "bobcat",
+   "purpose": "restore_original",
+   "period": "2016.12",
+   "rcept_no": "20170331005642",
+   "sha256": "af2ac9a88cc11ef661624fafd66928bf7e2f235eac137d607f1f996087554555",
+   "scopes": [
+    "CFS",
+    "OFS"
+   ],
+   "facts": {
+    "OFS": {
+     "rev_q": 12692933000,
+     "op_q": -4962263000
+    },
+    "CFS": {
+     "rev_q": 3949929034000,
+     "op_q": 414006056000
+    }
+   },
+   "label_based": null,
+   "compare": {
+    "book_fs": "CFS",
+    "xbrl_scope": "CFS",
+    "book_rev": 3949929034000,
+    "xbrl_rev": 3949929034000,
+    "book_op": 414006056000,
+    "xbrl_op": 414006056000,
+    "rev_rel_diff": 0.0,
+    "op_rel_diff": 0.0
+   }
+  },
+  {
+   "co": "gsr",
+   "purpose": "pre2015",
+   "period": "2014.09",
+   "rcept_no": "20141113000371",
+   "sha256": "770773c019c218e4790ec2ea16bf570042e153694ab92cba1542d2245b56f457",
+   "scopes": [
+    "CFS",
+    "OFS"
+   ],
+   "facts": {
+    "CFS": {
+     "op_cum": 109831894444,
+     "op_q": 54948335429,
+     "rev_cum": 3711464350345,
+     "rev_q": 1330182449211
+    },
+    "OFS": {
+     "rev_q": 1329457870948,
+     "rev_cum": 3709177293146,
+     "op_q": 55679075083,
+     "op_cum": 110018655334
+    }
+   },
+   "label_based": null
+  },
+  {
+   "co": "gsr",
+   "purpose": "pre2015",
+   "period": "2014.03",
+   "rcept_no": "20140515000292",
+   "sha256": "2e13c38cf6368339c82e037c6c4ca77398cb28a140c0b981f072c924d8797687",
+   "scopes": [
+    "CFS",
+    "OFS"
+   ],
+   "facts": {
+    "OFS": {
+     "op_q": 12973883194,
+     "rev_q": 1130503154005
+    },
+    "CFS": {
+     "rev_q": 1131333102386,
+     "op_q": 12695731320
+    }
+   },
+   "label_based": null
+  },
+  {
+   "co": "gsr",
+   "purpose": "pre2015",
+   "period": "2013.09",
+   "rcept_no": "20131113000215",
+   "sha256": "b5a4397b72b72de914f9a5cb5a354f151884f0807263ee99698e45bc762b46b3",
+   "scopes": [
+    "CFS",
+    "OFS"
+   ],
+   "facts": {
+    "OFS": {
+     "op_cum": 121373992221,
+     "op_q": 60433852691,
+     "rev_cum": 3531520505545,
+     "rev_q": 1268603502176
+    },
+    "CFS": {
+     "op_cum": 120925056355,
+     "op_q": 59719440704,
+     "rev_cum": 3533885906427,
+     "rev_q": 1269625128641
+    }
+   },
+   "label_based": null
+  },
+  {
+   "co": "gsr",
+   "purpose": "c_vs_original",
+   "period": "2015.06",
+   "rcept_no": "20150813000428",
+   "sha256": "d1ba20125f291f0a440b80739d78609842c23012be138402cc783c81b6083fa7",
+   "scopes": [
+    "CFS",
+    "OFS"
+   ],
+   "facts": {
+    "CFS": {
+     "op_cum": 109341870909,
+     "op_q": 69606603065,
+     "rev_cum": 2892743153313,
+     "rev_q": 1567918821214
+    },
+    "OFS": {
+     "rev_cum": 2889806020048,
+     "op_cum": 108313355780,
+     "rev_q": 1566436176962,
+     "op_q": 68874406339
+    }
+   },
+   "label_based": null,
+   "compare": {
+    "book_fs": "CFS",
+    "xbrl_scope": "CFS",
+    "book_rev": 1567918821214,
+    "xbrl_rev": 1567918821214,
+    "book_op": 69606603065,
+    "xbrl_op": 69606603065,
+    "rev_rel_diff": 0.0,
+    "op_rel_diff": 0.0
+   }
+  },
+  {
+   "co": "gsr",
+   "purpose": "restore_original",
+   "period": "2016.03",
+   "rcept_no": "20160516001492",
+   "sha256": "9eb46c9f0c947a7445d0d9e4d11901ef94ff5192839525fed76d35b39e4737fa",
+   "scopes": [
+    "CFS",
+    "OFS"
+   ],
+   "facts": {
+    "OFS": {
+     "op_q": 26743281079,
+     "rev_q": 1597603817700
+    },
+    "CFS": {
+     "op_q": 26471009482,
+     "rev_q": 1640297197487
+    }
+   },
+   "label_based": null,
+   "compare": {
+    "book_fs": "CFS",
+    "xbrl_scope": "CFS",
+    "book_rev": 1640297197487,
+    "xbrl_rev": 1640297197487,
+    "book_op": 26471009482,
+    "xbrl_op": 26471009482,
+    "rev_rel_diff": 0.0,
+    "op_rel_diff": 0.0
+   }
+  },
+  {
+   "co": "hugel",
+   "purpose": "restore_original",
+   "period": "2017.12",
+   "rcept_no": "20180402003686",
+   "sha256": "cabb8b834bff730d5b71cf8a7b4215204db5b44ed18eebefde7ef36c85e19a0e",
+   "scopes": [
+    "CFS",
+    "OFS"
+   ],
+   "facts": {
+    "OFS": {
+     "op_q": 61743505804,
+     "rev_q": 94364853910
+    },
+    "CFS": {
+     "rev_q": 182085496975,
+     "op_q": 101924345474
+    }
+   },
+   "label_based": null,
+   "compare": {
+    "book_fs": "CFS",
+    "xbrl_scope": "CFS",
+    "book_rev": 182085496975,
+    "xbrl_rev": 182085496975,
+    "book_op": 101924345474,
+    "xbrl_op": 101924345474,
+    "rev_rel_diff": 0.0,
+    "op_rel_diff": 0.0
+   }
+  },
+  {
+   "co": "classys",
+   "purpose": "c_vs_original",
+   "period": "2015.06",
+   "rcept_no": "20150812000132",
+   "sha256": "6a2e3480bee6a58a06ff008c9f70eb8973764e00c0f502adc66df3e87660d663",
+   "scopes": [
+    "OFS"
+   ],
+   "facts": {
+    "OFS": {
+     "op_q": -8244400,
+     "rev_q": 0
+    }
+   },
+   "label_based": [
+    "OFS:rev_q"
+   ],
+   "compare": {
+    "book_fs": null,
+    "xbrl_scope": "OFS",
+    "book_rev": null,
+    "xbrl_rev": 0,
+    "book_op": null,
+    "xbrl_op": -8244400,
+    "rev_rel_diff": null,
+    "op_rel_diff": null
+   }
+  },
+  {
+   "co": "classys",
+   "purpose": "restore_original",
+   "period": "2017.12",
+   "rcept_no": "20180330003602",
+   "sha256": "f37770a9aba46a1dc7a166b6e485dce9c9d1e404e1e7f0f7cb045037747c295e",
+   "scopes": [
+    "CFS",
+    "OFS"
+   ],
+   "facts": {
+    "CFS": {
+     "rev_q": 34868166107,
+     "op_q": 10802377807
+    },
+    "OFS": {
+     "rev_q": 34629232695,
+     "op_q": 10786229047
+    }
+   },
+   "label_based": null,
+   "compare": {
+    "book_fs": "CFS",
+    "xbrl_scope": "CFS",
+    "book_rev": 34868166107,
+    "xbrl_rev": 34868166107,
+    "book_op": 10802377807,
+    "xbrl_op": 10802377807,
+    "rev_rel_diff": 0.0,
+    "op_rel_diff": 0.0
+   }
+  },
+  {
+   "co": "binex",
+   "purpose": "pre2015",
+   "period": "2014.09",
+   "rcept_no": "20141128000597",
+   "sha256": "f9e93798b1a1fb9aa99610887a475312a08f0f1c0d1dac5db31567326ec514f0",
+   "scopes": [
+    "CFS",
+    "OFS"
+   ],
+   "facts": {
+    "OFS": {
+     "rev_q": 14968700477,
+     "rev_cum": 43367837033,
+     "op_q": 347125416,
+     "op_cum": 897451316
+    },
+    "CFS": {
+     "rev_q": 14968700477,
+     "rev_cum": 45244157634,
+     "op_q": 322822803,
+     "op_cum": 2063083414
+    }
+   },
+   "label_based": null
+  },
+  {
+   "co": "binex",
+   "purpose": "pre2015",
+   "period": "2014.03",
+   "rcept_no": "20140530000480",
+   "sha256": "93243e6403d8165326c2624c801c8c134ee8ff086283920f5e22209e00e11cc4",
+   "scopes": [
+    "CFS",
+    "OFS"
+   ],
+   "facts": {
+    "OFS": {
+     "op_q": 163525881,
+     "rev_q": 13928865001
+    },
+    "CFS": {
+     "op_q": 330928082,
+     "rev_q": 14352709620
+    }
+   },
+   "label_based": null
+  },
+  {
+   "co": "binex",
+   "purpose": "pre2015",
+   "period": "2013.09",
+   "rcept_no": "20131128000425",
+   "sha256": "017b376733855aad692a34bca9c62079d8ab77e64608978f684b16e99d97a309",
+   "scopes": [
+    "CFS",
+    "OFS"
+   ],
+   "facts": {
+    "CFS": {
+     "op_q": 36188514,
+     "rev_q": 16990804569,
+     "op_cum": -1747913695,
+     "rev_cum": 45816780490
+    },
+    "OFS": {
+     "op_q": -78457944,
+     "rev_q": 13480290606,
+     "op_cum": -1614956297,
+     "rev_cum": 40497914607
+    }
+   },
+   "label_based": null
+  },
+  {
+   "co": "binex",
+   "purpose": "c_vs_original",
+   "period": "2015.06",
+   "rcept_no": "20150817000358",
+   "sha256": "2b229d5402328dd2a48be58f2cbb1fdb4d5e7644eb26f6d6e7268418f4b554ac",
+   "scopes": [
+    "OFS"
+   ],
+   "facts": {
+    "OFS": {
+     "op_cum": 1394133455,
+     "rev_cum": 31952693694,
+     "op_q": 851279388,
+     "rev_q": 16580929312
+    }
+   },
+   "label_based": null,
+   "compare": {
+    "book_fs": "CFS",
+    "xbrl_scope": null,
+    "book_rev": 16580929312,
+    "xbrl_rev": null,
+    "book_op": 851279388,
+    "xbrl_op": null,
+    "rev_rel_diff": null,
+    "op_rel_diff": null,
+    "other_scope_equal_rev": true
+   }
+  },
+  {
+   "co": "binex",
+   "purpose": "restore_original",
+   "period": "2016.12",
+   "rcept_no": "20170331003941",
+   "sha256": "4941aa9a587a842174dbbbbce37164aeffb8a41ca1a8465f77e492311d6f5208",
+   "scopes": [
+    "CFS",
+    "OFS"
+   ],
+   "facts": {
+    "OFS": {
+     "op_q": -4270319550,
+     "rev_q": 80177554381
+    },
+    "CFS": {
+     "rev_q": 81361604346,
+     "op_q": -4119321026
+    }
+   },
+   "label_based": null,
+   "compare": {
+    "book_fs": "CFS",
+    "xbrl_scope": "CFS",
+    "book_rev": 82108423062,
+    "xbrl_rev": 81361604346,
+    "book_op": -1835926450,
+    "xbrl_op": -4119321026,
+    "rev_rel_diff": 0.009095518926676717,
+    "op_rel_diff": 0.5543133350345489
+   }
+  },
+  {
+   "co": "dongsung",
+   "purpose": "pre2015",
+   "period": "2014.09",
+   "rcept_no": "20141114000487",
+   "sha256": "96999447bdc6438a47059de2c1da609f0385d581f292d2a70efc556841bb3996",
+   "scopes": [
+    "OFS"
+   ],
+   "facts": {
+    "OFS": {
+     "rev_q": 85735063546,
+     "rev_cum": 304125118060,
+     "op_q": 7019937868,
+     "op_cum": 20854774486
+    }
+   },
+   "label_based": [
+    "OFS:rev_q",
+    "OFS:rev_cum"
+   ]
+  },
+  {
+   "co": "dongsung",
+   "purpose": "pre2015",
+   "period": "2014.03",
+   "rcept_no": "20140515000805",
+   "sha256": "d4f1c96858429927e90e1e322574bbc2ec31620a68f33ddd47d9ac8539ac4a64",
+   "scopes": [
+    "OFS"
+   ],
+   "facts": {
+    "OFS": {
+     "op_q": 7377111021,
+     "rev_q": 116601211272
+    }
+   },
+   "label_based": [
+    "OFS:rev_q"
+   ]
+  },
+  {
+   "co": "dongsung",
+   "purpose": "pre2015",
+   "period": "2013.09",
+   "rcept_no": "20131114000196",
+   "sha256": "9b8712ad0ae889f4f2874c7e8ac8752145d0ada8a6e9fb45fa2c42aba20c49f8",
+   "scopes": [
+    "OFS"
+   ],
+   "facts": {
+    "OFS": {
+     "op_q": 8668123012,
+     "rev_q": 112419925251,
+     "op_cum": 15413253376,
+     "rev_cum": 297873187556
+    }
+   },
+   "label_based": [
+    "OFS:rev_q",
+    "OFS:rev_cum"
+   ]
+  },
+  {
+   "co": "dongsung",
+   "purpose": "c_vs_original",
+   "period": "2015.06",
+   "rcept_no": "20150813001441",
+   "sha256": "4c74d48efc9ee97139d2a0d0d7b3aa1e5934d540108a731b0b8eb5f791b74a10",
+   "scopes": [
+    "OFS"
+   ],
+   "facts": {
+    "OFS": {
+     "op_cum": 10213546596,
+     "op_q": 5234942913,
+     "rev_cum": 162788780649,
+     "rev_q": 91777818753
+    }
+   },
+   "label_based": null,
+   "compare": {
+    "book_fs": "CFS",
+    "xbrl_scope": null,
+    "book_rev": 91777818753,
+    "xbrl_rev": null,
+    "book_op": 5234942913,
+    "xbrl_op": null,
+    "rev_rel_diff": null,
+    "op_rel_diff": null,
+    "other_scope_equal_rev": true
+   }
+  },
+  {
+   "co": "dongsung",
+   "purpose": "restore_original",
+   "period": "2016.12",
+   "rcept_no": "20170331004029",
+   "sha256": "734f4509aa41d61969ddda36975b0d5dd600ac60667d538137dd27539832c990",
+   "scopes": [
+    "CFS",
+    "OFS"
+   ],
+   "facts": {
+    "CFS": {
+     "op_q": 13342349369,
+     "rev_q": 335005288907
+    },
+    "OFS": {
+     "rev_q": 332654028171,
+     "op_q": 16690261283
+    }
+   },
+   "label_based": null,
+   "compare": {
+    "book_fs": "CFS",
+    "xbrl_scope": "CFS",
+    "book_rev": 335005288907,
+    "xbrl_rev": 335005288907,
+    "book_op": 13342349369,
+    "xbrl_op": 13342349369,
+    "rev_rel_diff": 0.0,
+    "op_rel_diff": 0.0
+   }
+  },
+  {
+   "co": "hanwhaocean",
+   "purpose": "pre2015",
+   "period": "2014.09",
+   "rcept_no": "20141114000083",
+   "sha256": "dfc0bf304fb41a7ae80619db29098f774fc3eb0543489445acbfbc5b982589a9",
+   "scopes": [
+    "CFS",
+    "OFS"
+   ],
+   "facts": {
+    "CFS": {
+     "rev_q": 4222795252192,
+     "rev_cum": 12246479683778,
+     "op_q": 134963343840,
+     "op_cum": 318250751981
+    },
+    "OFS": {
+     "rev_q": 3792156656994,
+     "rev_cum": 11014269549557,
+     "op_q": 103836735788,
+     "op_cum": 300245332593
+    }
+   },
+   "label_based": [
+    "CFS:rev_q",
+    "CFS:rev_cum",
+    "OFS:rev_q",
+    "OFS:rev_cum"
+   ]
+  },
+  {
+   "co": "hanwhaocean",
+   "purpose": "pre2015",
+   "period": "2014.03",
+   "rcept_no": "20140515001220",
+   "sha256": "87334d066ec800cd5743f9c640fe70d2751e83ecd10eb1be9196105a29dd536f",
+   "scopes": [
+    "CFS",
+    "OFS"
+   ],
+   "facts": {
+    "CFS": {
+     "op_q": 80608769348,
+     "rev_q": 4065117845946
+    },
+    "OFS": {
+     "op_q": 95284026111,
+     "rev_q": 3650732616857
+    }
+   },
+   "label_based": [
+    "CFS:rev_q",
+    "OFS:rev_q"
+   ]
+  },
+  {
+   "co": "hanwhaocean",
+   "purpose": "pre2015",
+   "period": "2013.09",
+   "rcept_no": "20131114000957",
+   "sha256": "016363bf5ad6d42db255f15b65084ce3162ee2843a26c6f2357433abba2007f9",
+   "scopes": [
+    "CFS",
+    "OFS"
+   ],
+   "facts": {
+    "CFS": {
+     "op_cum": 309875332072,
+     "rev_cum": 11005503608334,
+     "op_q": 115833196054,
+     "rev_q": 3658708838492
+    },
+    "OFS": {
+     "op_cum": 315050574942,
+     "rev_cum": 10089515695671,
+     "op_q": 122519075163,
+     "rev_q": 3396628446087
+    }
+   },
+   "label_based": [
+    "CFS:rev_cum",
+    "CFS:rev_q",
+    "OFS:rev_cum",
+    "OFS:rev_q"
+   ]
+  },
+  {
+   "co": "hanwhaocean",
+   "purpose": "c_vs_original",
+   "period": "2015.06",
+   "rcept_no": "20150817001684",
+   "sha256": "3b47d0fd7d5affa9826fdd5d73bc0ca6f3718cda8fd38315fd21683cd184358b",
+   "scopes": [
+    "CFS",
+    "OFS"
+   ],
+   "facts": {
+    "OFS": {
+     "op_cum": -3199871263907,
+     "op_q": -3119459902686,
+     "rev_cum": 5252715856453,
+     "rev_q": 1210360949672
+    },
+    "CFS": {
+     "op_cum": -3083207903164,
+     "op_q": -3039910388681,
+     "rev_cum": 6136240181345,
+     "rev_q": 1650153812902
+    }
+   },
+   "label_based": null,
+   "compare": {
+    "book_fs": "CFS",
+    "xbrl_scope": "CFS",
+    "book_rev": 3960522190143,
+    "xbrl_rev": 1650153812902,
+    "book_op": -582083869911,
+    "xbrl_op": -3039910388681,
+    "rev_rel_diff": 0.5833494338173576,
+    "op_rel_diff": 0.8085193984407011
+   }
+  },
+  {
+   "co": "hanwhaocean",
+   "purpose": "restore_original",
+   "period": "2016.12",
+   "rcept_no": "20170331005227",
+   "sha256": "c022d6c50c364962e8f4b167d428170c0ca205c7f4a4a83f47ee1bf657c5d906",
+   "scopes": [
+    "CFS",
+    "OFS"
+   ],
+   "facts": {
+    "CFS": {
+     "op_q": -1530841427434,
+     "rev_q": 12819220833774
+    },
+    "OFS": {
+     "op_q": -1413547727826,
+     "rev_q": 11385449714442
+    }
+   },
+   "label_based": null,
+   "compare": {
+    "book_fs": "CFS",
+    "xbrl_scope": "CFS",
+    "book_rev": 12819220833774,
+    "xbrl_rev": 12819220833774,
+    "book_op": -1530841427434,
+    "xbrl_op": -1530841427434,
+    "rev_rel_diff": 0.0,
+    "op_rel_diff": 0.0
+   }
+  },
+  {
+   "co": "cswind",
+   "purpose": "c_vs_original",
+   "period": "2015.06",
+   "rcept_no": "20150831001557",
+   "sha256": "3ecba78d0ed750e19c32dd2d9c7ebed0a5dbaad17bd318c37571cdf1fbdfc59a",
+   "scopes": [
+    "CFS",
+    "OFS"
+   ],
+   "facts": {
+    "OFS": {
+     "op_cum": 26920325325,
+     "op_q": 11031121399,
+     "rev_cum": 83427130742,
+     "rev_q": 38538579693
+    },
+    "CFS": {
+     "op_cum": 31695311736,
+     "op_q": 10117052984,
+     "rev_cum": 168373916054,
+     "rev_q": 73202941416
+    }
+   },
+   "label_based": null,
+   "compare": {
+    "book_fs": "CFS",
+    "xbrl_scope": "CFS",
+    "book_rev": 73202941416,
+    "xbrl_rev": 73202941416,
+    "book_op": 10117052984,
+    "xbrl_op": 10117052984,
+    "rev_rel_diff": 0.0,
+    "op_rel_diff": 0.0
+   }
+  },
+  {
+   "co": "cswind",
+   "purpose": "restore_original",
+   "period": "2016.09",
+   "rcept_no": "20161129000433",
+   "sha256": "0210a4217ba780549b042fc93e4934114d921fe33d512b0b46f2eb5a8379aa0e",
+   "scopes": [
+    "CFS",
+    "OFS"
+   ],
+   "facts": {
+    "CFS": {
+     "op_cum": 3302711527,
+     "op_q": -4395397399,
+     "rev_cum": 236007407298,
+     "rev_q": 51781279612
+    },
+    "OFS": {
+     "rev_q": 36058329396,
+     "rev_cum": 148520791136,
+     "op_q": -4770025474,
+     "op_cum": -5095390850
+    }
+   },
+   "label_based": null,
+   "compare": {
+    "book_fs": "CFS",
+    "xbrl_scope": "CFS",
+    "book_rev": 51781279612,
+    "xbrl_rev": 51781279612,
+    "book_op": -4395397399,
+    "xbrl_op": -4395397399,
+    "rev_rel_diff": 0.0,
+    "op_rel_diff": 0.0
+   }
+  },
+  {
+   "co": "dowgames",
+   "purpose": "restore_original",
+   "period": "2017.12",
+   "rcept_no": "20180330000907",
+   "sha256": "02e41f0ab432e9e4c5a8d1aed0174d12b303debef8c24f1601629533915589f3",
+   "scopes": [
+    "CFS",
+    "OFS"
+   ],
+   "facts": {
+    "CFS": {
+     "op_q": 81019757742,
+     "rev_q": 319345253471
+    },
+    "OFS": {
+     "op_q": 59485915227,
+     "rev_q": 161222278596
+    }
+   },
+   "label_based": [
+    "CFS:rev_q",
+    "OFS:rev_q"
+   ],
+   "compare": {
+    "book_fs": "CFS",
+    "xbrl_scope": "CFS",
+    "book_rev": 319345253471,
+    "xbrl_rev": 319345253471,
+    "book_op": 81019757742,
+    "xbrl_op": 81019757742,
+    "rev_rel_diff": 0.0,
+    "op_rel_diff": 0.0
+   }
+  },
+  {
+   "co": "emart",
+   "purpose": "pre2015",
+   "period": "2014.09",
+   "rcept_no": "20141114001313",
+   "sha256": "8e14d04d21822c29d58fc3a4aa2f4ebd357e9e2115340f1a902d800db3217334",
+   "scopes": [
+    "CFS",
+    "OFS"
+   ],
+   "facts": {
+    "CFS": {
+     "rev_q": 3541926595454,
+     "rev_cum": 9914887145115,
+     "op_q": 189066153203,
+     "op_cum": 464668071248
+    },
+    "OFS": {
+     "rev_q": 2945854052505,
+     "rev_cum": 8188871780988,
+     "op_q": 205106868618,
+     "op_cum": 507913023012
+    }
+   },
+   "label_based": null
+  },
+  {
+   "co": "emart",
+   "purpose": "pre2015",
+   "period": "2014.03",
+   "rcept_no": "20140515001447",
+   "sha256": "782d4f96cb3c596ebdccdc9e034707d5202338a09cddc0eb702316593c72b2b3",
+   "scopes": [
+    "CFS",
+    "OFS"
+   ],
+   "facts": {
+    "CFS": {
+     "rev_q": 3263763883470,
+     "op_q": 163516749504
+    },
+    "OFS": {
+     "rev_q": 2701004550121,
+     "op_q": 173893016772
+    }
+   },
+   "label_based": null
+  },
+  {
+   "co": "emart",
+   "purpose": "pre2015",
+   "period": "2013.09",
+   "rcept_no": "20131114001212",
+   "sha256": "dec1091ad6df32c47e3ec2bba25372728db5cb03a29ad0cf192c4409f218e584",
+   "scopes": [
+    "CFS",
+    "OFS"
+   ],
+   "facts": {
+    "OFS": {
+     "op_cum": 597191123044,
+     "rev_cum": 8183361547282,
+     "op_q": 223462400206,
+     "rev_q": 2939679603132
+    },
+    "CFS": {
+     "rev_q": 3532421882664,
+     "op_q": 215834804567,
+     "rev_cum": 9888782591455,
+     "op_cum": 575991975090
+    }
+   },
+   "label_based": null
+  },
+  {
+   "co": "emart",
+   "purpose": "c_vs_original",
+   "period": "2015.06",
+   "rcept_no": "20150817001666",
+   "sha256": "d67b348ded0058a1dcfaef02ef2d1470192d169525117472cc8d45f1b5981bc6",
+   "scopes": [
+    "CFS",
+    "OFS"
+   ],
+   "facts": {
+    "OFS": {
+     "op_cum": 289712032000,
+     "op_q": 95634540525,
+     "rev_cum": 5451201538372,
+     "rev_q": 2625466499714
+    },
+    "CFS": {
+     "op_cum": 226585761053,
+     "op_q": 65728502492,
+     "rev_cum": 6631068338824,
+     "rev_q": 3232104683966
+    }
+   },
+   "label_based": null,
+   "compare": {
+    "book_fs": "CFS",
+    "xbrl_scope": "CFS",
+    "book_rev": 3232104683966,
+    "xbrl_rev": 3232104683966,
+    "book_op": 65728502492,
+    "xbrl_op": 65728502492,
+    "rev_rel_diff": 0.0,
+    "op_rel_diff": 0.0
+   }
+  },
+  {
+   "co": "emart",
+   "purpose": "restore_original",
+   "period": "2019.03",
+   "rcept_no": "20190515000734",
+   "sha256": "d5800ab228e78cc58c73a1c4a7336944ac0541fad6e86b4b022571bffa56fa52",
+   "scopes": [
+    "CFS",
+    "OFS"
+   ],
+   "facts": {
+    "CFS": {
+     "op_q": 74292336146,
+     "rev_q": 4585350624571
+    },
+    "OFS": {
+     "op_q": 106817657651,
+     "rev_q": 3323289970431
+    }
+   },
+   "label_based": null,
+   "compare": {
+    "book_fs": "CFS",
+    "xbrl_scope": "CFS",
+    "book_rev": 4585350624571,
+    "xbrl_rev": 4585350624571,
+    "book_op": 74292336146,
+    "xbrl_op": 74292336146,
+    "rev_rel_diff": 0.0,
+    "op_rel_diff": 0.0
+   }
+  },
+  {
+   "co": "hj",
+   "purpose": "pre2015",
+   "period": "2014.09",
+   "rcept_no": "20141114001384",
+   "sha256": "728d0aac408ed58d6985ed7e7ec3324ae689fa2b4d7a3cd75e77bc107b76302b",
+   "scopes": [
+    "CFS",
+    "OFS"
+   ],
+   "facts": {
+    "OFS": {
+     "op_cum": -78525000000,
+     "op_q": -56389000000,
+     "rev_cum": 1299459000000,
+     "rev_q": 369505000000
+    },
+    "CFS": {
+     "op_cum": -96544000000,
+     "op_q": -61349000000,
+     "rev_cum": 1808063000000,
+     "rev_q": 563289000000
+    }
+   },
+   "label_based": null
+  },
+  {
+   "co": "hj",
+   "purpose": "pre2015",
+   "period": "2014.03",
+   "rcept_no": "20140515001110",
+   "sha256": "7e4f2c696bbaae376f10a4fb6bd0b1d93b349a896bb4735c408baa74ebe2ff74",
+   "scopes": [
+    "CFS",
+    "OFS"
+   ],
+   "facts": {
+    "OFS": {
+     "op_q": 22067000000,
+     "rev_q": 480092000000
+    },
+    "CFS": {
+     "op_q": 19880000000,
+     "rev_q": 604374000000
+    }
+   },
+   "label_based": null
+  },
+  {
+   "co": "hj",
+   "purpose": "pre2015",
+   "period": "2013.09",
+   "rcept_no": "20131114001194",
+   "sha256": "f7bf3ea47bd0da203edbd962d2ef8e8d43634e9341abff5bdf22ae07af6c4f34",
+   "scopes": [
+    "CFS",
+    "OFS"
+   ],
+   "facts": {
+    "CFS": {
+     "rev_q": 592954000000,
+     "op_q": -28899000000,
+     "rev_cum": 1867166000000,
+     "op_cum": 35921000000
+    },
+    "OFS": {
+     "rev_q": 437437000000,
+     "op_q": -14679000000,
+     "rev_cum": 1413656000000,
+     "op_cum": 33054000000
+    }
+   },
+   "label_based": null
+  },
+  {
+   "co": "hj",
+   "purpose": "c_vs_original",
+   "period": "2015.06",
+   "rcept_no": "20150813001464",
+   "sha256": "481e641a04f74fadcde77cedc834ab0ca0e81022baa9e0e37a4eecc0876d0874",
+   "scopes": [
+    "CFS",
+    "OFS"
+   ],
+   "facts": {
+    "CFS": {
+     "op_cum": -62694000000,
+     "op_q": -62187000000,
+     "rev_cum": 1490108000000,
+     "rev_q": 781034000000
+    },
+    "OFS": {
+     "rev_q": 527701000000,
+     "rev_cum": 987028000000,
+     "op_q": -58843000000,
+     "op_cum": -53557000000
+    }
+   },
+   "label_based": null,
+   "compare": {
+    "book_fs": "CFS",
+    "xbrl_scope": "CFS",
+    "book_rev": 781034000000,
+    "xbrl_rev": 781034000000,
+    "book_op": -62187000000,
+    "xbrl_op": -62187000000,
+    "rev_rel_diff": 0.0,
+    "op_rel_diff": 0.0
+   }
+  },
+  {
+   "co": "hj",
+   "purpose": "restore_original",
+   "period": "2016.09",
+   "rcept_no": "20161114002602",
+   "sha256": "24212ce5cfaffb7ec1436d5c8439966f81ea2c47d74facbd5cfb7a98b17afc5e",
+   "scopes": [
+    "CFS",
+    "OFS"
+   ],
+   "facts": {
+    "OFS": {
+     "rev_q": 375043000000,
+     "rev_cum": 1387894000000,
+     "op_q": -5243000000,
+     "op_cum": 67985000000
+    },
+    "CFS": {
+     "rev_q": 616611000000,
+     "rev_cum": 2133546000000,
+     "op_q": -2777000000,
+     "op_cum": 86995000000
+    }
+   },
+   "label_based": null,
+   "compare": {
+    "book_fs": "CFS",
+    "xbrl_scope": "CFS",
+    "book_rev": 616611000000,
+    "xbrl_rev": 616611000000,
+    "book_op": -2777000000,
+    "xbrl_op": -2777000000,
+    "rev_rel_diff": 0.0,
+    "op_rel_diff": 0.0
+   }
+  },
+  {
+   "co": "cjlog",
+   "purpose": "pre2015",
+   "period": "2014.09",
+   "rcept_no": "20141114000292",
+   "sha256": "b8ac7e91feb88997b48c63258c000dccaf957325d74bbd83291526c60107400e",
+   "scopes": [
+    "CFS",
+    "OFS"
+   ],
+   "facts": {
+    "CFS": {
+     "op_cum": 107857129667,
+     "op_q": 41166014717,
+     "rev_cum": 3329198521182,
+     "rev_q": 1134257579908
+    },
+    "OFS": {
+     "op_cum": 69691086643,
+     "op_q": 26011919963,
+     "rev_cum": 2975533550958,
+     "rev_q": 1013588394915
+    }
+   },
+   "label_based": null
+  },
+  {
+   "co": "cjlog",
+   "purpose": "pre2015",
+   "period": "2014.03",
+   "rcept_no": "20140515001426",
+   "sha256": "b6e8ab996bd14a49ec9275e1ccf266cf0b4b92d71b06eadc8d2a3c1d75dd6a7a",
+   "scopes": [
+    "CFS",
+    "OFS"
+   ],
+   "facts": {
+    "CFS": {
+     "op_q": 27654695073,
+     "rev_q": 1076462092212
+    },
+    "OFS": {
+     "rev_q": 962815223853,
+     "op_q": 17188714938
+    }
+   },
+   "label_based": null
+  },
+  {
+   "co": "cjlog",
+   "purpose": "pre2015",
+   "period": "2013.09",
+   "rcept_no": "20131114000618",
+   "sha256": "78f79484855a560be2eb62909b2c6066c5e189e7e3a7a296c321cbe35162835c",
+   "scopes": [
+    "CFS",
+    "OFS"
+   ],
+   "facts": {
+    "OFS": {
+     "op_cum": 20900146132,
+     "op_q": -3101735350,
+     "rev_cum": 2416914507153,
+     "rev_q": 914791943346
+    },
+    "CFS": {
+     "op_cum": 25698307865,
+     "op_q": -2788411830,
+     "rev_cum": 2766386349535,
+     "rev_q": 1059293439963
+    }
+   },
+   "label_based": null
+  },
+  {
+   "co": "cjlog",
+   "purpose": "c_vs_original",
+   "period": "2015.06",
+   "rcept_no": "20150817000987",
+   "sha256": "497824adc48668d8850b1539661285208c09b493c54a557ce93dd46726fbc1c5",
+   "scopes": [
+    "CFS",
+    "OFS"
+   ],
+   "facts": {
+    "CFS": {
+     "op_cum": 92348285125,
+     "op_q": 44721720554,
+     "rev_cum": 2447820163878,
+     "rev_q": 1266525847982
+    },
+    "OFS": {
+     "rev_q": 1082439488957,
+     "rev_cum": 2116094404028,
+     "op_q": 28245909492,
+     "op_cum": 59272093281
+    }
+   },
+   "label_based": null,
+   "compare": {
+    "book_fs": "CFS",
+    "xbrl_scope": "CFS",
+    "book_rev": 1266525847982,
+    "xbrl_rev": 1266525847982,
+    "book_op": 44721720554,
+    "xbrl_op": 44721720554,
+    "rev_rel_diff": 0.0,
+    "op_rel_diff": 0.0
+   }
+  },
+  {
+   "co": "cjlog",
+   "purpose": "restore_original",
+   "period": "2018.12",
+   "rcept_no": "20190401004105",
+   "sha256": "51eb9b5466834008bb49d3dc844bb385308a7d008481f62710a145f44966e8fa",
+   "scopes": [
+    "CFS",
+    "OFS"
+   ],
+   "facts": {
+    "CFS": {
+     "op_q": 242686925620,
+     "rev_q": 9219680477069
+    },
+    "OFS": {
+     "op_q": 111335541515,
+     "rev_q": 6228285653420
+    }
+   },
+   "label_based": null,
+   "compare": {
+    "book_fs": "CFS",
+    "xbrl_scope": "CFS",
+    "book_rev": 9219680477069,
+    "xbrl_rev": 9219680477069,
+    "book_op": 242686925620,
+    "xbrl_op": 242686925620,
+    "rev_rel_diff": 0.0,
+    "op_rel_diff": 0.0
+   }
+  },
+  {
+   "co": "alteogen",
+   "purpose": "c_vs_original",
+   "period": "2015.06",
+   "rcept_no": "20150817001378",
+   "sha256": "fd9505cc2019aea6977018d006123e976456015fa6002211163490be1f34af2e",
+   "scopes": [
+    "CFS",
+    "OFS"
+   ],
+   "facts": {
+    "OFS": {
+     "op_cum": -208358841,
+     "rev_cum": 2217220748,
+     "rev_q": 537123805,
+     "op_q": -617838927
+    },
+    "CFS": {
+     "rev_cum": 2314952240,
+     "op_cum": -146773992,
+     "rev_q": 537116957,
+     "op_q": -650022728
+    }
+   },
+   "label_based": null,
+   "compare": {
+    "book_fs": "CFS",
+    "xbrl_scope": "CFS",
+    "book_rev": 537116957,
+    "xbrl_rev": 537116957,
+    "book_op": -650022728,
+    "xbrl_op": -650022728,
+    "rev_rel_diff": 0.0,
+    "op_rel_diff": 0.0
+   }
+  },
+  {
+   "co": "coway",
+   "purpose": "pre2015",
+   "period": "2014.09",
+   "rcept_no": "20141201000917",
+   "sha256": "6d3a55933ed9a24add22f61b387f108e6e18b47ec4ac50cc9dbaa77120749080",
+   "scopes": [
+    "CFS",
+    "OFS"
+   ],
+   "facts": {
+    "CFS": {
+     "rev_q": 525521972936,
+     "rev_cum": 1617422549194,
+     "op_q": 95289973711,
+     "op_cum": 282718321554
+    },
+    "OFS": {
+     "rev_q": 496071581238,
+     "rev_cum": 1514125676455,
+     "op_q": 96953511281,
+     "op_cum": 284319046409
+    }
+   },
+   "label_based": null
+  },
+  {
+   "co": "coway",
+   "purpose": "pre2015",
+   "period": "2014.03",
+   "rcept_no": "20140530000314",
+   "sha256": "bce68009a08185ce2c79b11bb93beef5c1ec82c8cd576202b5e4a9864e90d7a3",
+   "scopes": [
+    "CFS",
+    "OFS"
+   ],
+   "facts": {
+    "CFS": {
+     "op_q": 90277989329,
+     "rev_q": 535005665649
+    },
+    "OFS": {
+     "rev_q": 494799771847,
+     "op_q": 89773622156
+    }
+   },
+   "label_based": null
+  },
+  {
+   "co": "coway",
+   "purpose": "pre2015",
+   "period": "2013.09",
+   "rcept_no": "20131128000440",
+   "sha256": "ab7112613355aafd7b8e7e86641cd924e634910128d1c309c7d16612dd55ba48",
+   "scopes": [
+    "CFS",
+    "OFS"
+   ],
+   "facts": {
+    "OFS": {
+     "op_cum": 245614300508,
+     "op_q": 97027169780,
+     "rev_cum": 1451365201951,
+     "rev_q": 489218979994
+    },
+    "CFS": {
+     "op_cum": 247926688372,
+     "rev_cum": 1594369710272,
+     "op_q": 96279070812,
+     "rev_q": 530531750444
+    }
+   },
+   "label_based": null
+  },
+  {
+   "co": "coway",
+   "purpose": "c_vs_original",
+   "period": "2015.06",
+   "rcept_no": "20150813001297",
+   "sha256": "bf7e0a3d1e725ed79ec5c18ac221ed275d51ce05fd5e4ef0cf7730aeafb020f0",
+   "scopes": [
+    "CFS",
+    "OFS"
+   ],
+   "facts": {
+    "OFS": {
+     "op_cum": 210608439484,
+     "op_q": 111689557293,
+     "rev_cum": 1033558907276,
+     "rev_q": 527470149204
+    },
+    "CFS": {
+     "op_cum": 210796141095,
+     "op_q": 110483628229,
+     "rev_cum": 1103540478179,
+     "rev_q": 555344489443
+    }
+   },
+   "label_based": null,
+   "compare": {
+    "book_fs": "CFS",
+    "xbrl_scope": "CFS",
+    "book_rev": 555344489443,
+    "xbrl_rev": 555344489443,
+    "book_op": 110483628229,
+    "xbrl_op": 110483628229,
+    "rev_rel_diff": 0.0,
+    "op_rel_diff": 0.0
+   }
+  },
+  {
+   "co": "coway",
+   "purpose": "restore_original",
+   "period": "2018.12",
+   "rcept_no": "20190401005004",
+   "sha256": "cf331d9a6c185d40c9d27e81ee742eb3e3ec0219762ab58c30d5f0644d99741d",
+   "scopes": [
+    "CFS",
+    "OFS"
+   ],
+   "facts": {
+    "CFS": {
+     "op_q": 519827214801,
+     "rev_q": 2707315204077
+    },
+    "OFS": {
+     "op_q": 477215964201,
+     "rev_q": 2395498525541
+    }
+   },
+   "label_based": null,
+   "compare": {
+    "book_fs": "CFS",
+    "xbrl_scope": "CFS",
+    "book_rev": 2707315204077,
+    "xbrl_rev": 2707315204077,
+    "book_op": 519827214801,
+    "xbrl_op": 519827214801,
+    "rev_rel_diff": 0.0,
+    "op_rel_diff": 0.0
+   }
+  },
+  {
+   "co": "gkl",
+   "purpose": "pre2015",
+   "period": "2014.09",
+   "rcept_no": "20141113000186",
+   "sha256": "dbf508e2c24f5244502ddaa367f55371d66de23d5148fedeec0b4fb457ffd5b5",
+   "scopes": [
+    "OFS"
+   ],
+   "facts": {
+    "OFS": {
+     "rev_q": 135637724189,
+     "op_q": 39204811684,
+     "rev_cum": 391450535309,
+     "op_cum": 106971423284
+    }
+   },
+   "label_based": [
+    "OFS:op_q",
+    "OFS:op_cum"
+   ]
+  },
+  {
+   "co": "gkl",
+   "purpose": "pre2015",
+   "period": "2013.09",
+   "rcept_no": "20131113000016",
+   "sha256": "4806b849cb93a03feaa1fb21177d497f57f75ea83029748e29300fa3c53bb5e3",
+   "scopes": [
+    "OFS"
+   ],
+   "facts": {
+    "OFS": {
+     "op_cum": 151971238386,
+     "op_q": 67240763749,
+     "rev_cum": 419497415652,
+     "rev_q": 154644065226
+    }
+   },
+   "label_based": null
+  },
+  {
+   "co": "gkl",
+   "purpose": "c_vs_original",
+   "period": "2015.06",
+   "rcept_no": "20150813000698",
+   "sha256": "ec831ac313c790c73094e51d0654114b81f5bdb5a445c732ef1b9543bdd8a010",
+   "scopes": [
+    "OFS"
+   ],
+   "facts": {
+    "OFS": {
+     "rev_q": 122375974488,
+     "op_q": 21675312788,
+     "rev_cum": 271096533581,
+     "op_cum": 70231583261
+    }
+   },
+   "label_based": [
+    "OFS:op_q",
+    "OFS:op_cum"
+   ],
+   "compare": {
+    "book_fs": "OFS",
+    "xbrl_scope": "OFS",
+    "book_rev": 122375974488,
+    "xbrl_rev": 122375974488,
+    "book_op": 21675312788,
+    "xbrl_op": 21675312788,
+    "rev_rel_diff": 0.0,
+    "op_rel_diff": 0.0
+   }
+  },
+  {
+   "co": "gkl",
+   "purpose": "restore_original",
+   "period": "2016.12",
+   "rcept_no": "20170329001094",
+   "sha256": "e3101d632c7b8cc958bbbfbe6d7a4210cfdb36eb48f25365f800618903e7cef4",
+   "scopes": [
+    "OFS"
+   ],
+   "facts": {
+    "OFS": {
+     "rev_q": 548230023132,
+     "op_q": 151182942675
+    }
+   },
+   "label_based": null,
+   "compare": {
+    "book_fs": "OFS",
+    "xbrl_scope": "OFS",
+    "book_rev": 548230023132,
+    "xbrl_rev": 548230023132,
+    "book_op": 151182942675,
+    "xbrl_op": 151182942675,
+    "rev_rel_diff": 0.0,
+    "op_rel_diff": 0.0
+   }
+  },
+  {
+   "co": "hanatour",
+   "purpose": "pre2015",
+   "period": "2014.09",
+   "rcept_no": "20141128001228",
+   "sha256": "315d3700d109422e5957456f9daaf3559adc01a86fd2b7338bd36821f2197601",
+   "scopes": [
+    "CFS",
+    "OFS"
+   ],
+   "facts": {
+    "OFS": {
+     "op_cum": 24459959621,
+     "op_q": 9785536885,
+     "rev_cum": 238662809745,
+     "rev_q": 85292725560
+    },
+    "CFS": {
+     "rev_q": 104726002866,
+     "rev_cum": 288725135131,
+     "op_q": 13557742092,
+     "op_cum": 29214736264
+    }
+   },
+   "label_based": null
+  },
+  {
+   "co": "hanatour",
+   "purpose": "pre2015",
+   "period": "2014.03",
+   "rcept_no": "20140530001394",
+   "sha256": "3289d2bedd4bf6d516730e6d9b77a7807ddc32e4276997ae950223862c76d76e",
+   "scopes": [
+    "CFS",
+    "OFS"
+   ],
+   "facts": {
+    "CFS": {
+     "op_q": 9109103501,
+     "rev_q": 93686202547
+    },
+    "OFS": {
+     "rev_q": 79912559740,
+     "op_q": 9316364626
+    }
+   },
+   "label_based": null
+  },
+  {
+   "co": "hanatour",
+   "purpose": "pre2015",
+   "period": "2013.09",
+   "rcept_no": "20131129000516",
+   "sha256": "b109c80da06e5c7f2584c0e857715fa342a42c30229096f9c766de138e792d5f",
+   "scopes": [
+    "CFS",
+    "OFS"
+   ],
+   "facts": {
+    "OFS": {
+     "op_cum": 31346046819,
+     "op_q": 14225013354,
+     "rev_cum": 228475895970,
+     "rev_q": 87303319692
+    },
+    "CFS": {
+     "op_cum": 34300803742,
+     "op_q": 14442704038,
+     "rev_cum": 269482245149,
+     "rev_q": 103627602365
+    }
+   },
+   "label_based": null
+  },
+  {
+   "co": "hanatour",
+   "purpose": "c_vs_original",
+   "period": "2015.06",
+   "rcept_no": "20150813001533",
+   "sha256": "f94d58b409d4a6f2932d15eb44ee91bdbfaf667810940503c2d6bfda0ece1973",
+   "scopes": [
+    "CFS",
+    "OFS"
+   ],
+   "facts": {
+    "OFS": {
+     "rev_q": 86438472043,
+     "rev_cum": 183365758428,
+     "op_q": 8133056159,
+     "op_cum": 21589171914
+    },
+    "CFS": {
+     "rev_q": 109179941178,
+     "rev_cum": 227361282188,
+     "op_q": 11718924419,
+     "op_cum": 28564107240
+    }
+   },
+   "label_based": null,
+   "compare": {
+    "book_fs": "CFS",
+    "xbrl_scope": "CFS",
+    "book_rev": 109179941178,
+    "xbrl_rev": 109179941178,
+    "book_op": 11718924419,
+    "xbrl_op": 11718924419,
+    "rev_rel_diff": 0.0,
+    "op_rel_diff": 0.0
+   }
+  },
+  {
+   "co": "hanatour",
+   "purpose": "restore_original",
+   "period": "2017.12",
+   "rcept_no": "20180402004236",
+   "sha256": "f9566e36604ec17c597f320925101bd61142a3ba26967962dbfde51218ce0e5b",
+   "scopes": [
+    "CFS",
+    "OFS"
+   ],
+   "facts": {
+    "OFS": {
+     "op_q": 46795675453,
+     "rev_q": 444648863357
+    },
+    "CFS": {
+     "op_q": 40830361150,
+     "rev_q": 682307266473
+    }
+   },
+   "label_based": null,
+   "compare": {
+    "book_fs": "CFS",
+    "xbrl_scope": "CFS",
+    "book_rev": 682307266473,
+    "xbrl_rev": 682307266473,
+    "book_op": 40830361150,
+    "xbrl_op": 40830361150,
+    "rev_rel_diff": 0.0,
+    "op_rel_diff": 0.0
+   }
+  }
+ ]
+}

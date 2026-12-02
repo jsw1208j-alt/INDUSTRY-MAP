@@ -59,9 +59,36 @@ def parse_xbrl(blob, y, mm):
         if mem == ["ConsolidatedMember"]: return "CFS"
         return "DEFAULT_CFS" if has_sep else "DEFAULT_UNKNOWN"     # 차원 없는 기본 문맥: 별도 문맥이 따로 있으면 연결로 본다
     want = {"Revenue": "rev", "OperatingIncomeLoss": "op", "ProfitLossFromOperatingActivities": "op"}
+    # 회사 자체 확장 요소(udf_IS_…)는 한국어 표준 라벨로 판정 (extract.py 와 같은 '정확 일치' 규칙). 표준 요소가 우선
+    labels = {}
+    for n in names:
+        if re.search(r"lab[^/\\]*-ko", n, re.I):
+            lx = z.read(n).decode("utf-8", "replace")
+            for m in re.finditer(r'xlink:label="Label_label_([^"]+?)_ko"[^>]*>([^<]+)</', lx):
+                labels.setdefault(m.group(1), m.group(2).strip())
+    import extract as X
+    def field_of(tag):
+        local = tag.split("}")[-1]
+        if local in want:
+            return want[local], 1
+        ns = tag.split("}")[0].lstrip("{")
+        pref = [k for k, v in root.attrib.items() if v == ns]
+        lab = None
+        for key in labels:
+            if key.endswith("_" + local):
+                lab = labels[key]; break
+        if lab is None:
+            return None, None
+        nm = X.norm(lab)
+        if (nm in X.REV_NAMES or X.REV_PATTERN.match(nm)) and not any(w in nm for w in X.BAD_WORDS):
+            return "rev", 2
+        if nm in X.OP_NAMES:
+            return "op", 2
+        return None, None
+    best = {}
     for e in root:
-        local = e.tag.split("}")[-1]
-        if local not in want or e.get("contextRef") not in ctx:
+        f, rank = field_of(e.tag)
+        if f is None or e.get("contextRef") not in ctx:
             continue
         s_, e_, _, dims = ctx[e.get("contextRef")]
         sc = scope(dims)
@@ -71,12 +98,17 @@ def parse_xbrl(blob, y, mm):
             v = int(round(float((e.text or "").strip())))
         except ValueError:
             continue
-        f = want[local]
         slot = "q" if s_ == qs else "cum" if s_ == cs else None
         if mm == "12" and s_ == cs:
             slot = "q"                                   # 연간
         if slot:
-            out["facts"].setdefault(sc, {}).setdefault(f + "_" + slot, v)
+            k = (sc, f + "_" + slot)
+            if k not in best or rank < best[k][0]:
+                best[k] = (rank, v)
+    for (sc, fk), (rank, v) in best.items():
+        out["facts"].setdefault(sc, {})[fk] = v
+        if rank == 2:
+            out.setdefault("label_based", []).append(sc + ":" + fk)
     out["scopes_seen"] = sorted(out["facts"])
     return out
 

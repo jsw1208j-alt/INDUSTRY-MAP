@@ -125,7 +125,10 @@ def series(book, co, fp):
             vs = max(vs, q3_vs, key=order.index)
             src_pub = max(x for x in (src_pub, q3_pub) if x) if (src_pub or q3_pub) else None
         out[qidx(y, q)] = {"rev": rv, "op": op, "pub": src_pub, "orig_pub": f.get("orig"), "fix": bool(f.get("fix")),
-                           "fs": r.get("fs"), "cur": cur, "vs": vs, "src": rcp, "bad": bad}
+                           "fs": r.get("fs"), "cur": cur, "vs": vs, "src": rcp, "bad": bad,
+                           # 구성 원천 전부 (R09): 4분기는 사업보고서 + 3분기 보고서
+                           "srcs": [[rcp, "%s-%s-%s" % (rcp[:4], rcp[4:6], rcp[6:8]) if len(rcp) >= 8 else None]]
+                                   + ([[q3_rcp, q3_pub]] if q == 4 and q3_vs else [])}
     return mark_jumps(out)
 
 
@@ -173,16 +176,27 @@ def ttm_at(s, q, known=None):
             "last_pub": max(r["pub"] for r in rows if r["pub"])}, None
 
 
-def evaluate(S, ks, K=3):
-    """K = 입력 조건의 같은 계절 TTM 성장률 개수 (Lite 1 · Standard 2 · Full 3). 예측·오차는 계산하지 않는다"""
+POLICY = {"same_day": False, "target": "data", "purge": "calendar"}
+
+
+def evaluate(S, ks, K=3, policy=None):
+    """K = 입력 조건의 같은 계절 TTM 성장률 개수 (Lite 1 · Standard 2 · Full 3). 예측·오차는 계산하지 않는다
+    policy (HND-EFR-M1-RD-002 반영)
+      same_day False : 기점 당일 공시는 쓰지 않는다 (공시일 < 기점일). True 면 당일 포함 (R12 민감도)
+      target  "data"   : 목표 = 기점에 가진 최신 재무분기 q + 4h  (최근 재무보고기간 기준 h년)
+              "origin" : 목표 = 기점 분기 oi + 4h                  (실제 예측 시점 기준 h년, R10)
+      purge   "calendar": 모형·회사와 무관한 달력 엠바고 — 보정 행의 목표 TTM 이 개발 구간에서 나올 수 있는
+                          가장 늦은 목표(개발 마지막 기점 + 4h)와 겹치면 제거 (C1·RD-002 공통 중첩 제거)
+              "firm"    : 예전 방식(그 모형의 개발 행 기준, 회사별) — 비교용"""
+    pol = dict(POLICY, **(policy or {}))
     rows, drops, origins_used = [], defaultdict(Counter), defaultdict(set)
     agg = defaultdict(lambda: Counter())
     firms = defaultdict(set)
-    ready = defaultdict(set)          # (기점, h) → 그 시점 입력이 갖춰진 회사들 (동료 후보)
+    ready = defaultdict(dict)         # (기점, h) → {회사: 입력 판 등급} 그 시점 입력이 갖춰진 회사들 (동료 후보)
     for name, (y0, q0), (y1, q1), cutoff in WINDOWS:
         for oi in range(qidx(y0, q0), qidx(y1, q1) + 1):
-            asof = qdate(oi)                       # 분기 말 23:59 — 그날 공시는 쓰지 않는다 (pub < asof 다음날 의미로 <=? 보수적으로 <)
-            nxt = (dt.date.fromisoformat(asof) + dt.timedelta(days=1)).isoformat()
+            asof = qdate(oi)                       # 기점 = 분기 말일. 기본 정책: 그날 공시는 쓰지 않는다 (pub < asof)
+            nxt = (dt.date.fromisoformat(asof) + dt.timedelta(days=1)).isoformat() if pol["same_day"] else asof   # 공시일 < nxt
             for co, s in S.items():
                 sec = (ks.get(co) or {}).get("section") or "?"
                 if not (ks.get(co) or {}).get("dec_fy", True):
@@ -212,39 +226,45 @@ def evaluate(S, ks, K=3):
                                                   "NONPOSITIVE_REVENUE") if w in bad), "SHORT")
                         drops[key]["HISTORY_" + why_h] += 1; continue
                     agg[key]["input_ok"] += 1
-                    ready[(oi, h)].add(co)
-                    t1, why = ttm_at(s, q + 4 * h)
+                    order = ["A1", "A2", "A2R", "B", "R", "C", "U"]
+                    level = max([t0["vs"]] + [x["vs"] for x in hist], key=order.index)   # 입력의 판 등급
+                    ready[(oi, h)][co] = level          # 동료 후보: 그 시점 입력이 갖춰진 회사 (정답 여부는 쓰지 않음, R14)
+                    tq = q + 4 * h if pol["target"] == "data" else oi + 4 * h
+                    t1, why = ttm_at(s, tq)
                     if not t1 or t1["last_pub"] > cutoff:
                         drops[key]["RIGHT_CENSORED" if (not t1 and why == "MISSING_TTM") or (t1 and t1["last_pub"] > cutoff) else why] += 1
                         continue
                     if len({t0["fs"], t1["fs"]} | {x["fs"] for x in hist}) > 1:
                         drops[key]["SCOPE_SWITCH"] += 1; continue          # 연결↔별도 바뀐 구간은 성장률이 가짜 — 분리
                     agg[key]["answer_ok"] += 1
-                    order = ["A1", "A2", "A2R", "B", "R", "C", "U"]
-                    level = max([t0["vs"]] + [x["vs"] for x in hist], key=order.index)   # 입력의 판 등급 (정답 판은 따로)
                     agg[key]["in_" + level] += 1
-                    agg[key]["ans_" + t1["vs"]] += 1
+                    agg[key]["ans_" + t1["vs"]] += 1          # 정답 판 등급은 따로 (R08)
 
-                    rows.append((name, h, sec, co, oi, q, q + 4 * h, level))
+                    rows.append((name, h, sec, co, oi, q, tq, level, t1["vs"]))
                     firms[key].add(co); origins_used[key].add(oi)
     # 개발·보정 목표기간 중첩 제거: 같은 회사·같은 h 에서 보정 행의 목표 TTM 4분기가 개발 행 목표와 겹치면 보정 행 제거
     dev_targets = defaultdict(set)
-    for name, h, sec, co, oi, q, tq, lv in rows:
+    dev_last = {h: max(qidx(*w[2]) for w in WINDOWS if w[0] == "개발") + 4 * h for h in (1, 2)}   # 달력 엠바고 경계
+    for name, h, sec, co, oi, q, tq, lv, alv in rows:
         if name == "개발":
             dev_targets[(co, h)].update(range(tq - 3, tq + 1))
     scorable = defaultdict(set)
     final = Counter(); final_firms = defaultdict(set)
+    kept = []
     for r in rows:
-        name, h, sec, co, oi, q, tq, lv = r
+        name, h, sec, co, oi, q, tq, lv, alv = r
         key = (name, h, sec)
-        if name == "보정" and set(range(tq - 3, tq + 1)) & dev_targets[(co, h)]:
-            drops[key]["PURGED_OVERLAP"] += 1; continue
+        if name == "보정":
+            hit = (tq - 3 <= dev_last[h]) if pol["purge"] == "calendar" else bool(set(range(tq - 3, tq + 1)) & dev_targets[(co, h)])
+            if hit:
+                drops[key]["PURGED_OVERLAP"] += 1; continue
+        kept.append(r)
         final[key] += 1; final_firms[key].add(co); scorable[key].add(oi)
     # 시점별 동료 수 (본인 제외, 그 시점 입력이 갖춰진 회사만): ksic2 ≥10 → 아니면 대분류 ≥10 → 아니면 전체
     peer_lv = defaultdict(Counter)
-    for name, h, sec, co, oi, q, tq, lv in rows:
+    for name, h, sec, co, oi, q, tq, lv, alv in kept:
         k2 = (ks.get(co) or {}).get("ksic2")
-        pool = ready[(oi, h)] - {co}
+        pool = {c for c, g in ready[(oi, h)].items() if c != co and g not in ("U", "C", "R")}   # 자기 제외 + 엄격 판 (R14)
         n2 = sum(1 for c in pool if (ks.get(c) or {}).get("ksic2") == k2)
         ns = sum(1 for c in pool if (ks.get(c) or {}).get("section") == sec)
         peer_lv[(name, h, sec)]["ksic2" if n2 >= 10 else "section" if ns >= 10 else "all"] += 1
@@ -263,7 +283,7 @@ def evaluate(S, ks, K=3):
                     "비중첩 시간 블록(진단)": blocks,
                     "동료 수준 ksic2/대분류/전체": "%d/%d/%d" % (peer_lv[k]["ksic2"], peer_lv[k]["section"], peer_lv[k]["all"]),
                     "탈락 사유": "; ".join("%s %d" % kv for kv in drops[k].most_common())})
-    return out, rows, drops
+    return out, kept, drops
 
 
 def main(job=None):
@@ -280,7 +300,18 @@ def main(job=None):
     (O / "diagnostics_summary.json").write_text(json.dumps({"firms_with_data": len(S), "rows": out}, ensure_ascii=False, indent=1), encoding="utf-8")
     print("진단 행", len(out), "회사", len(S))
     import history_study
-    history_study.run(books, fp, ks, evaluate, series)
+    base = history_study.run(books, fp, ks, evaluate, series)
+    # 정책 민감도 (R10 목표 정의 · R12 기점 당일 · C1 중첩 제거 방식): 표 수만 비교, 기본 산출물은 위 하나
+    sens = {"기본(data·당일제외·달력)": base}
+    for tag, pol in (("_target_origin", {"target": "origin"}), ("_same_day", {"same_day": True}), ("_purge_firm", {"purge": "firm"})):
+        sens[tag] = history_study.run(books, fp, ks, evaluate, series, pol, tag)
+    pick = lambda sm: {"%s|%s|%s|h%d" % (r["변형"], r["모형"], r["구간"], r["h"]): [r["채점 가능 행"], r["Dataset S(입력·정답 모두 U·C·R 제외) 행"]]
+                       for r in sm["coverage"]}
+    (O / "history_policy_sensitivity.json").write_text(json.dumps({k: {"policy": v["policy"], "rows_[all,S]": pick(v)} for k, v in sens.items()},
+                                                                 ensure_ascii=False, indent=1), encoding="utf-8")
+    for tag in ("_target_origin", "_same_day", "_purge_firm"):
+        for f in ("M1_HISTORY_COVERAGE%s.csv", "M1_HISTORY_OVERLAP%s.csv", "history_study%s.json"):
+            (O / (f % tag)).unlink(missing_ok=True)     # 민감도는 위 요약 하나로만 남긴다
 
 
 if __name__ == "__main__":

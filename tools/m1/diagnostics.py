@@ -19,7 +19,11 @@
       시점 t 에 쓰는 값은 모두 available_at < t. API 는 최신 판만 주므로 available_at < t 이면 t 이후 판이 없다
       → 그 값이 곧 t 에 알려진 값 (B 라도 시점 정확). 정정이 t 이후면 t 의 원본 값을 몰라 RESTORE_NEEDED 로 뺀다
                       U  = 출처 접수번호가 공시 이력에 없음
-  · 연결/별도: 기간 안에서 섞이면 SCOPE_MISMATCH
+  · 연결/별도: 기간 안에서 섞이면 SCOPE_MISMATCH, 입력·정답 사이에 바뀌면 SCOPE_SWITCH (대체·혼합 금지)
+  · 손익 값은 tools/m1/extract.py (추출기 버전 xv) 결과만 쓴다. 격리(quarantine) 보고서는 QUARANTINE 으로 빼고 값은 그대로 둔다
+  · 통화: 같은 TTM 안에서 바뀌면 CUR_SWITCH, 원화 아니면 CUR_NOT_KRW (현재 환율 환산 금지 — 기간 환율 체계 전까지 보류)
+  · 단위 급변: 이웃 분기(같은 범위·통화) 매출 100배 이상 차이 → UNIT_JUMP 로 둘 다 빼고 원본 대조
+  · 4분기 = 연간 − 3분기 누적은 같은 범위·같은 통화일 때만 (아니면 Q4_SCOPE_OR_CUR_MISMATCH)
 """
 import csv, datetime as dt, gzip, json, re
 from collections import Counter, defaultdict
@@ -30,8 +34,6 @@ QEND = {1: (3, 31), 2: (6, 30), 3: (9, 30), 4: (12, 31)}
 RX = re.compile(r"(사업보고서|반기보고서|분기보고서)\s*\((\d{4})\.(\d{2})\)")
 WINDOWS = [("개발", (2018, 1), (2019, 4), "2022-03-31"), ("보정", (2020, 1), (2022, 4), "2023-03-31"),
            ("시험", (2023, 2), (2024, 4), "2026-12-01")]
-REV = ("IS|ifrs-full_Revenue", "CIS|ifrs-full_Revenue")
-OP = ("IS|dart_OperatingIncomeLoss", "CIS|dart_OperatingIncomeLoss")
 
 
 def qidx(y, q):
@@ -44,15 +46,15 @@ def qdate(i):
     return dt.date(y, m, d).isoformat()
 
 
-def pick(std, keys, col, named=None, field=None):
-    """표준 ID 우선, 없으면 계정명 추출값(cf_backfill.named_is: [당기, 당기 누적]). col 0=당기 1=전기 2=누적"""
-    for k in keys:
-        v = std.get(k)
-        if v and v[col] is not None:
-            return v[col]
-    if named and field in named and col in (0, 2):
-        return named[field][0 if col == 0 else 1]
-    return None
+def pick(r, field, col):
+    """추출기(extract.income) 결과에서. col "q"=당기(3개월 또는 연간), "cum"=당기 누적. 격리된 보고서는 (None, 사유)"""
+    inc = r.get("inc")
+    if not inc:
+        return None, "NO_EXTRACT"
+    if inc["status"] == "quarantine":
+        return None, "QUARANTINE"
+    v = (inc.get(field) or {}).get(col)
+    return v, (None if v is not None else "NO_" + field.upper())
 
 
 def filings():
@@ -83,18 +85,22 @@ def series(book, co, fp):
         rep[(int(y), REP_Q[code])] = r
     out = {}
     for (y, q), r in rep.items():
-        std = r["std"]
         pe = "%d%02d" % (y, QEND[q][0])
         f = fp.get((co, pe)) or {}
+        bad = None
+        cur = r.get("cur")
         if q < 4:
-            rv, op = pick(std, REV, 0, r.get("is"), "rev"), pick(std, OP, 0, r.get("is"), "op")
+            (rv, b1), (op, b2) = pick(r, "rev", "q"), pick(r, "op", "q")
+            bad = b1 or b2
         else:
             q3 = rep.get((y, 3))
-            fy_r, fy_o = pick(std, REV, 0, r.get("is"), "rev"), pick(std, OP, 0, r.get("is"), "op")
-            c_r = pick(q3["std"], REV, 2, q3.get("is"), "rev") if q3 else None
-            c_o = pick(q3["std"], OP, 2, q3.get("is"), "op") if q3 else None
-            rv = fy_r - c_r if fy_r is not None and c_r is not None else None
-            op = fy_o - c_o if fy_o is not None and c_o is not None else None
+            (fy_r, b1), (fy_o, b2) = pick(r, "rev", "q"), pick(r, "op", "q")
+            (c_r, b3), (c_o, b4) = (pick(q3, "rev", "cum"), pick(q3, "op", "cum")) if q3 else ((None, "NO_Q3"), (None, "NO_Q3"))
+            bad = b1 or b2 or b3 or b4
+            if q3 and (q3.get("fs") != r.get("fs") or q3.get("cur") != cur):
+                bad = "Q4_SCOPE_OR_CUR_MISMATCH"      # 연간 − 3분기 누적은 같은 회계범위·같은 통화일 때만
+            rv = fy_r - c_r if not bad else None
+            op = fy_o - c_o if not bad else None
             if q3:   # 4분기 독립값은 3분기 보고서에도 기댄다 (판 등급은 둘 중 나쁜 쪽, 공개일은 늦은 쪽 — 아래에서)
                 pe3 = "%d09" % y
                 f3 = fp.get((co, pe3)) or {}
@@ -104,6 +110,8 @@ def series(book, co, fp):
                 q3_pub = "%s-%s-%s" % (q3_rcp[:4], q3_rcp[4:6], q3_rcp[6:8]) if len(q3_rcp) >= 8 else None
             else:
                 q3_vs, q3_pub = None, None
+        if bad:
+            rv = op = None
         rcp = r.get("rcept_no") or ""
         src_pub = "%s-%s-%s" % (rcp[:4], rcp[4:6], rcp[6:8]) if len(rcp) >= 8 else None
         if not f.get("orig_rcp"):
@@ -117,13 +125,26 @@ def series(book, co, fp):
             vs = max(vs, q3_vs, key=order.index)
             src_pub = max(x for x in (src_pub, q3_pub) if x) if (src_pub or q3_pub) else None
         out[qidx(y, q)] = {"rev": rv, "op": op, "pub": src_pub, "orig_pub": f.get("orig"), "fix": bool(f.get("fix")),
-                           "fs": r.get("fs"), "vs": vs, "src": rcp}
+                           "fs": r.get("fs"), "cur": cur, "vs": vs, "src": rcp, "bad": bad}
+    # 단위·통화 급변: 같은 회계범위·같은 표시 통화인 이웃 분기 매출이 100배 이상 차이 → 둘 다 원본 대조 대상
+    ks = sorted(out)
+    for a, b in zip(ks, ks[1:]):
+        x, y_ = out[a], out[b]
+        if b == a + 1 and x["rev"] and y_["rev"] and x["rev"] > 0 and y_["rev"] > 0 and x["fs"] == y_["fs"] and x["cur"] == y_["cur"]:
+            if max(x["rev"], y_["rev"]) / min(x["rev"], y_["rev"]) >= 100:
+                for z in (x, y_):
+                    z["bad"], z["rev"], z["op"] = "UNIT_JUMP", None, None
     return out
 
 
 def ttm_at(s, q, known=None):
     rows = [s.get(q - k) for k in range(4)]
-    if any(r is None or r["rev"] is None or r["op"] is None for r in rows):
+    if any(r is None for r in rows):
+        return None, "MISSING_TTM"
+    for r in rows:      # 격리·단위 급변·4분기 계산 불가는 사유를 그대로 (결측과 구분)
+        if r["bad"] in ("QUARANTINE", "UNIT_JUMP", "Q4_SCOPE_OR_CUR_MISMATCH"):
+            return None, r["bad"]
+    if any(r["rev"] is None or r["op"] is None for r in rows):
         return None, "MISSING_TTM"
     if known and any(r["pub"] is None or r["pub"] >= known for r in rows):
         if any(r["pub"] is None for r in rows):
@@ -134,6 +155,11 @@ def ttm_at(s, q, known=None):
         return None, "NOT_YET_PUBLIC"
     if len({r["fs"] for r in rows}) > 1:
         return None, "SCOPE_MISMATCH"
+    curs = {r["cur"] for r in rows}
+    if len(curs) > 1:
+        return None, "CUR_SWITCH"                 # 표시 통화가 바뀐 구간: 현재 환율 환산 금지 → 보류
+    if curs != {"KRW"}:
+        return None, "CUR_NOT_KRW"                # 원화 아닌 표시 통화: 기간 환율 체계 전까지 보류
     rev = sum(r["rev"] for r in rows)
     if rev <= 0:
         return None, "NONPOSITIVE_REVENUE"

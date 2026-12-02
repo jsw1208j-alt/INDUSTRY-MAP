@@ -1,0 +1,115 @@
+"""M1 과거 재무 수집: 호출 제한기·손익 추출기·원본 재처리 (연구소 2026-12-02 검토 P0)"""
+import gzip, json, sys, threading, time
+from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "tools" / "m1"))
+import build_cards as bc
+import cf_backfill as cb
+import extract as X
+
+
+def row(aid, nm, q, cum=None, sj="IS", cur="KRW", rc="20240514000001"):
+    return {"sj_div": sj, "account_id": aid, "account_nm": nm, "thstrm_amount": str(q),
+            "thstrm_add_amount": "" if cum is None else str(cum), "currency": cur, "rcept_no": rc}
+
+
+def test_cost_of_sales_listed_first_is_not_revenue():
+    # v1 결함: '매출'로 시작하는 '매출원가'를 매출로 집었다
+    rows = [row("ifrs-full_CostOfSales", "매출원가", 70), row("ifrs-full_Revenue", "매출액", 100),
+            row("dart_OperatingIncomeLoss", "영업이익", 10)]
+    o = X.income(rows, "11011")
+    assert o["rev"]["q"] == 100 and o["op"]["q"] == 10 and o["status"] == "ok"
+
+
+def test_old_taxonomy_and_numbered_names():
+    rows = [row("ifrs_Revenue", "수익", 500), row("-표준계정코드 미사용-", "Ⅱ.매출원가", 300),
+            row("dart_OperatingIncomeLoss", "영업이익(손실)", -5)]
+    assert X.income(rows)["rev"]["q"] == 500
+    rows = [row("-표준계정코드 미사용-", "Ⅰ.매출", 900), row("-표준계정코드 미사용-", "영업이익", 30)]
+    o = X.income(rows)
+    assert o["rev"]["q"] == 900 and "NAME_ONLY" in o["flags"]
+    rows = [row("-표준계정코드 미사용-", "영업수익(매출과지분법손익)", 700), row("ifrs_CostOfSales", "매출원가", 300),
+            row("dart_OperatingIncomeLoss", "영업이익", 80)]
+    o = X.income(rows)
+    assert o["rev"]["q"] == 700 and "NAME_PATTERN" in o["flags"]
+
+
+def test_no_prefix_guessing():
+    rows = [row("-표준계정코드 미사용-", "매출원가", 70), row("-표준계정코드 미사용-", "매출총이익", 30),
+            row("dart_OperatingIncomeLoss", "영업이익", 10)]
+    o = X.income(rows)
+    assert o["rev"] is None and "NO_REV" in o["flags"]
+
+
+def test_anomalies_are_quarantined_not_changed():
+    o = X.income([row("ifrs-full_Revenue", "매출액", 0), row("dart_OperatingIncomeLoss", "영업이익", -9)])
+    assert o["status"] == "quarantine" and "REV_NONPOS" in o["flags"] and o["rev"]["q"] == 0
+    o = X.income([row("ifrs-full_Revenue", "매출액", 100), row("dart_OperatingIncomeLoss", "영업이익", 150)])
+    assert o["status"] == "quarantine" and "OP_GT_REV" in o["flags"] and o["op"]["q"] == 150
+    o = X.income([row("ifrs-full_Revenue", "매출액", 100, cum=60), row("dart_OperatingIncomeLoss", "영업이익", 5, 9)], "11014")
+    assert "CUM_LT_Q" in o["flags"]
+    o = X.income([row("ifrs-full_Revenue", "매출액", 100, cur="USD"), row("dart_OperatingIncomeLoss", "영업이익", 5, cur="USD")])
+    assert o["cur"] == "USD" and "CUR_NOT_KRW" in o["flags"] and o["status"] == "ok"
+
+
+def test_budget_is_atomic_across_threads():
+    b = cb.Budget(cap=50, per_min=10 ** 9)
+    hits = []
+    def go(_):
+        n = 0
+        while True:
+            try:
+                b.wait(); n += 1
+            except cb.Budget.Exceeded:
+                return n
+    with ThreadPoolExecutor(8) as ex:
+        tot = sum(ex.map(go, range(8)))
+    assert tot == 50 and b.calls == 50
+
+
+def test_budget_exceeded_escapes_dart_retry_loop():
+    # Dart.raw 는 Exception 을 잡아 재시도한다 — 상한 초과는 거기에 먹히면 안 된다
+    calls = []
+    d = bc.Dart("k", opener=lambda url: calls.append(url) or b'{"status":"000","list":[]}')
+    d.pace = cb.Budget(cap=1, per_min=10 ** 9)
+    d.get("x.json")
+    try:
+        d.get("x.json")
+        assert False, "상한 초과가 올라와야 한다"
+    except cb.Budget.Exceeded:
+        pass
+    assert len(calls) == 1
+
+
+def test_read_raw_tolerates_truncated_tail(tmp_path):
+    p = tmp_path / "a.jsonl.gz"
+    good = gzip.compress(b'{"key":"2020_11011","rows":[]}\n')
+    whole = gzip.compress(b'{"key":"2020_11012","rows":[]}\n' * 40)
+    bad = whole[:len(whole) // 2]                     # 실행 취소로 중간에서 끊긴 조각
+    p.write_bytes(good + bad)
+    lines, trunc = cb.read_raw(p)
+    assert trunc and [j["key"] for j in lines] == ["2020_11011"]
+
+
+def test_rebuild_reprocesses_existing_and_recovers_missing(tmp_path, monkeypatch):
+    monkeypatch.setattr(cb, "RAW", tmp_path)
+    rows = [row("ifrs-full_CostOfSales", "매출원가", 70, rc="R1"), row("ifrs-full_Revenue", "매출액", 100, rc="R1"),
+            row("dart_OperatingIncomeLoss", "영업이익", 10, rc="R1")]
+    rows2 = [dict(x, rcept_no="R2") for x in rows]
+    raw = [{"key": "2020_11011", "fs": "CFS", "rows": rows},
+           {"key": "2021_11011", "fs": "CFS", "resp": {"status": "000", "list": rows2}}]
+    (tmp_path / "co.jsonl.gz").write_bytes(gzip.compress("".join(json.dumps(j, ensure_ascii=False) + "\n" for j in raw).encode()))
+    book = {"2020_11011": {"rcept_no": "R1", "fs": "CFS", "is": {"rev": [70, None]}, "sha256": "h", "fetched": "2026-12-01"}}
+    st = cb.rebuild(lambda c, create=False: book, ["co"])
+    assert st["rebuilt"] == 1 and st["recovered"] == 1
+    assert book["2020_11011"]["inc"]["rev"]["q"] == 100 and book["2020_11011"]["xv"] == X.VERSION
+    assert book["2020_11011"]["sha256"] == "h" and "is" not in book["2020_11011"]
+    assert book["2021_11011"]["inc"]["rev"]["q"] == 100 and book["2021_11011"]["recovered"]
+
+
+def test_non_december_fiscal_year_not_filtered_by_fixed_due_dates():
+    import datetime as dt
+    today = dt.date(2026, 5, 1)
+    assert not cb.due_ok_co(2026, "11013", today, True)       # 12월 결산: 5/31 전 1분기는 아직
+    assert cb.due_ok_co(2026, "11013", today, False)          # 비12월: 부르고 빈 응답이면 그대로 기록

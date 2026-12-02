@@ -372,6 +372,17 @@ def counts(r, since, today):
     return signed(r) >= since
 
 
+def ratio_of(r):
+    """공시 계약의 매출 대비 비율(%). 칸이 없거나 비었거나 숫자가 아니면 None (0 으로 바꾸지 않는다, HEF-T01 F-012)."""
+    v = r.get("ratio")
+    if v is None or v == "":
+        return None
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return None
+
+
 def yearly(r):
     """연환산 계수: 계약 기간이 1년보다 길면 365 ÷ 기간"""
     _, _, days = term(r)
@@ -428,7 +439,10 @@ def build(rows, resolve, edges, today, window=WINDOW_DAYS, aff=None, statuses=No
             b = by_co[co]
             b["n"] += 1
             b["amt"] += int(r.get("amt") or 0)
-            b["ratio"] += 0 if r.get("via") else float(r.get("ratio") or 0)
+            rv = None if r.get("via") else ratio_of(r)
+            b["ratio"] += rv or 0.0
+            if not r.get("via") and rv is None:
+                b["rn"] = b.get("rn", 0) + 1                      # 비율 미상 계약 수 (F-012)
             if pid and how != "group":
                 b["named"] += 1
             elif how == "public":
@@ -457,7 +471,13 @@ def build(rows, resolve, edges, today, window=WINDOW_DAYS, aff=None, statuses=No
                 p["via"] = r["via"]  # 비율은 자회사 매출 기준이라 이 회사 비율 합계에 넣지 않는다
                 raw = 0.0
             else:
-                raw = float(r.get("ratio") or 0) * share
+                rv = ratio_of(r)
+                if rv is None:                                    # HEF-T01 F-012: 비율 칸이 없거나 숫자가 아님 → 0% 로 세지 않고 '미상' 으로 센다
+                    p["_rn"] = p.get("_rn", 0) + 1
+                    raw = 0.0
+                else:
+                    p["_rk"] = p.get("_rk", 0) + 1                # 공시에 적힌 비율 (0 도 '적힌 값')
+                    raw = rv * share
             rt = round(raw * yearly(r), 2)                       # 여러 해짜리 계약은 1년치로
             p["ratio"] = round(p["ratio"] + rt, 2)
             p["raw"] = round(p["raw"] + raw, 2)
@@ -481,6 +501,13 @@ def build(rows, resolve, edges, today, window=WINDOW_DAYS, aff=None, statuses=No
             if how == "exact":
                 p["how"] = "exact"
     for p in pairs.values():
+        rk, rn = p.pop("_rk", 0), p.pop("_rn", 0)
+        # rs: 비율 상태 (HEF-T01 F-012). ratio 는 '공시에 비율이 적힌 계약' 만 더한 값이라
+        #   missing(모두 미상)·partial(일부 미상) 이면 ratio 를 실제 매출 의존도·현금흐름 계산에 쓰면 안 된다 (보류).
+        #   via: 자회사 공시뿐이라 이 회사 비율이 없음. joint 가 있으면 공동 상대방 몫을 똑같이 나눈 추정.
+        p["rs"] = "known" if rk and not rn else "partial" if rk and rn else "missing" if rn else "via"
+        if rn:
+            p["rn"] = rn
         if aff and aff(p["sup"], p["cust"]):
             p["aff"] = 1
         if p["raw"] == p["ratio"]:

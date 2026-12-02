@@ -1024,7 +1024,8 @@ body.sheet-on { overflow: hidden; }
   }
   function wTitle(p) {
     return "진행 중이거나 최근 1년 안에 맺은 DART 공급계약 " + p.n + "건" + (p.amt ? " · " + money(p.amt) : "") +
-      (p.yr ? " · 여러 해짜리 계약은 1년치로 나눔(공시 원래 비율 합 " + wPct(p.raw || p.ratio) + ")" : "") + (p.ratio >= 100 ? " · 연환산 " + Math.round(p.ratio) + "%" : "");
+      (p.yr ? " · 여러 해짜리 계약은 1년치로 나눔(공시 원래 비율 합 " + wPct(p.raw || p.ratio) + ")" : "") + (p.ratio >= 100 ? " · 연환산 " + Math.round(p.ratio) + "%" : "") +
+      (p.rs === "missing" ? " · 공시에 매출 대비 비율이 없음(비중 미상)" : p.rs === "partial" ? " · 비율이 없는 계약 " + p.rn + "건은 합계에서 빠짐(실제 비중은 더 클 수 있음)" : p.rs === "via" ? " · 자회사 공시라 이 회사 매출 대비 비율 없음" : "");
   }
   function wMark(p) {
     if (!p) return "";
@@ -2082,7 +2083,7 @@ body.sheet-on { overflow: hidden; }
     return '<span class="due">' + esc(t) + "</span>";
   }
   function quietRow(a, i, nItems) {
-    var w = a.w ? ' <span class="tn acc">공시 연매출의 ' + wPct(a.w.ratio) + "</span>" + wTags(a.w) : a.cu ? ' <span class="tn acc">보고서 ' + (a.cu.of === "sup_rev" ? "매출" : "매입") + "의 " + wPct(a.cu.ratio) + "</span>" : "";
+    var w = a.w ? ' <span class="tn acc">' + (a.w.ratio > 0 ? "공시 연매출의 " + wPct(a.w.ratio) : "공시 " + a.w.n + "건" + (a.w.rs === "missing" ? " · 비중 미상" : "")) + "</span>" + wTags(a.w) : a.cu ? ' <span class="tn acc">보고서 ' + (a.cu.of === "sup_rev" ? "매출" : "매입") + "의 " + wPct(a.cu.ratio) + "</span>" : "";
     return '<div class="rw"><div class="rt">' + (i != null ? '<span class="evd">' + (i + 1) + "</span>" : "") + chip(a.id, a.dir) + tone(a.dir, true) + w + quietPx(a) + "</div>" +
       a.items.slice(0, nItems).map(function (x) {
         return '<a class="rs" href="#f-' + esc(x.f.id) + '"><b>' + esc(relPhrase(x.r.why[0])) + "</b>" + (x.p ? wMark(x.p) : "") + " · " + esc(x.f.why || short(x.f.text, 70)) + "</a>";

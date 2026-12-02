@@ -1,0 +1,43 @@
+# HEF-T02 연구 (research/t02-pit 브랜치 전용). research/t02/job.json 을 바꿔 push 하면 그 작업만 돈다.
+# 결과 JSON 은 research/t02/out/ 로 이 브랜치에 다시 올린다. 원본 응답은 아티팩트(git 밖). main·운영 수집과 무관.
+name: t02-pit
+on:
+  push:
+    branches: [research/t02-pit]
+    paths: ["research/t02/job.json"]
+permissions:
+  contents: write
+concurrency:
+  group: t02-pit
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: M1 연구 자료 (읽기 전용)
+        run: git fetch --depth=1 origin research/m1-data:refs/remotes/origin/research/m1-data
+      - name: 작업
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+        run: python -u tools/t02/run.py research/t02/job.json
+      - name: 원본 보관 (git 밖, 30일)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: t02-raw-${{ github.run_id }}
+          path: research/t02/raw
+          retention-days: 30
+          if-no-files-found: ignore
+      - name: 결과 올리기
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/t02/out
+          git diff --cached --quiet && { echo "결과 변화 없음"; exit 0; }
+          git commit -q -m "T02 연구 결과 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')"
+          git push -q origin HEAD:research/t02-pit

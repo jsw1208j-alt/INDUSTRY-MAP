@@ -281,19 +281,14 @@
    ]
   }
  },
- "stock": {
-  "rows": [
-   [
-    "발행주식 수 (2026.06.30)",
-    "보통 41,259,790"
-   ]
-  ],
-  "src": [
-   "dart"
-  ]
- },
  "filings": {
   "items": [
+   {
+    "date": "2026.12.02",
+    "title": "기업설명회(IR)개최",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261202900065",
+    "key": false
+   },
    {
     "date": "2026.11.13",
     "title": "기업설명회(IR)개최",
@@ -356,13 +351,13 @@
  "calendar_src": [
   "dart"
  ],
- "as_of": "2026-12-01",
+ "as_of": "2026-12-03",
  "generated": {
   "auto": true,
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-12-01T16:42:38+09:00"
+  "built_at": "2026-12-03T02:21:31+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -778,6 +773,12 @@
   },
   "filings": [
    {
+    "date": "2026.12.02",
+    "title": "기업설명회(IR)개최",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261202900065",
+    "key": false
+   },
+   {
     "date": "2026.11.13",
     "title": "기업설명회(IR)개최",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113901559",
@@ -845,11 +846,6 @@
    "tax": "id",
    "pretax": "id"
   },
-  "shares": {
-   "date": "20260630",
-   "common": 41259790,
-   "common_float": 41259790
-  },
   "div": {
    "years": [
     2025,
@@ -859,11 +855,10 @@
    "unit": "원",
    "rows": {}
   },
-  "stock_rows": [
-   [
-    "발행주식 수 (2026.06.30)",
-    "보통 41,259,790"
-   ]
-  ]
+  "shares": {
+   "date": "20260630",
+   "common": 41259790,
+   "common_float": 41259790
+  }
  }
 }

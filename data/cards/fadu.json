@@ -227,23 +227,20 @@
    ]
   }
  },
- "stock": {
-  "rows": [
-   [
-    "발행주식 수 (2026.06.30)",
-    "보통 50,101,427"
-   ],
-   [
-    "자기주식 (2026.06.30)",
-    "보통 80,000주"
-   ]
-  ],
-  "src": [
-   "dart"
-  ]
- },
  "filings": {
   "items": [
+   {
+    "date": "2026.12.01",
+    "title": "[기재정정]단일판매ㆍ공급계약체결",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261201900692",
+    "key": true
+   },
+   {
+    "date": "2026.12.01",
+    "title": "[기재정정]단일판매ㆍ공급계약체결",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261201900680",
+    "key": true
+   },
    {
     "date": "2026.11.26",
     "title": "단일판매ㆍ공급계약체결",
@@ -291,18 +288,6 @@
     "title": "주식소각결정",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261109900367",
     "key": false
-   },
-   {
-    "date": "2026.11.06",
-    "title": "단일판매ㆍ공급계약체결",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261106900228",
-    "key": true
-   },
-   {
-    "date": "2026.11.03",
-    "title": "[기재정정]단일판매ㆍ공급계약체결",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261103900506",
-    "key": true
    }
   ],
   "note": "최근 90일 공시(임원 지분 신고처럼 매일 반복되는 공시는 뺌). '주요'는 실적·계약·배당·자사주·증자 같은 공시. 눌러서 원문을 본다."
@@ -336,13 +321,13 @@
  "calendar_src": [
   "dart"
  ],
- "as_of": "2026-12-01",
+ "as_of": "2026-12-03",
  "generated": {
   "auto": true,
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-12-01T16:42:35+09:00"
+  "built_at": "2026-12-03T02:21:31+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -514,6 +499,18 @@
   },
   "filings": [
    {
+    "date": "2026.12.01",
+    "title": "[기재정정]단일판매ㆍ공급계약체결",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261201900692",
+    "key": true
+   },
+   {
+    "date": "2026.12.01",
+    "title": "[기재정정]단일판매ㆍ공급계약체결",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261201900680",
+    "key": true
+   },
+   {
     "date": "2026.11.26",
     "title": "단일판매ㆍ공급계약체결",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261126900276",
@@ -572,18 +569,6 @@
     "title": "[기재정정]단일판매ㆍ공급계약체결",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261103900506",
     "key": true
-   },
-   {
-    "date": "2026.10.19",
-    "title": "연결재무제표기준영업(잠정)실적(공정공시)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261019900192",
-    "key": true
-   },
-   {
-    "date": "2026.10.15",
-    "title": "단일판매ㆍ공급계약체결",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261015900127",
-    "key": true
    }
   ],
   "calendar": [
@@ -625,12 +610,6 @@
    "tax": "id",
    "pretax": "id"
   },
-  "shares": {
-   "date": "20260630",
-   "common": 50101427,
-   "common_treasury": 80000,
-   "common_float": 50021427
-  },
   "div": {
    "years": [
     2025,
@@ -640,15 +619,11 @@
    "unit": "원",
    "rows": {}
   },
-  "stock_rows": [
-   [
-    "발행주식 수 (2026.06.30)",
-    "보통 50,101,427"
-   ],
-   [
-    "자기주식 (2026.06.30)",
-    "보통 80,000주"
-   ]
-  ]
+  "shares": {
+   "date": "20260630",
+   "common": 50101427,
+   "common_treasury": 80000,
+   "common_float": 50021427
+  }
  }
 }

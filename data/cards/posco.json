@@ -576,23 +576,20 @@
    "dart"
   ]
  },
- "stock": {
-  "rows": [
-   [
-    "발행주식 수 (2026.06.30)",
-    "보통 79,241,527"
-   ],
-   [
-    "자기주식 (2026.06.30)",
-    "보통 3,620,748주"
-   ]
-  ],
-  "src": [
-   "dart"
-  ]
- },
  "filings": {
   "items": [
+   {
+    "date": "2026.12.02",
+    "title": "특수관계인에대한부동산임대",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261202000319",
+    "key": false
+   },
+   {
+    "date": "2026.12.02",
+    "title": "특수관계인과의내부거래",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261202000309",
+    "key": false
+   },
    {
     "date": "2026.12.01",
     "title": "주요사항보고서(자기주식취득결정)",
@@ -639,18 +636,6 @@
     "date": "2026.11.13",
     "title": "현금ㆍ현물배당을위한주주명부폐쇄(기준일)결정",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113801052",
-    "key": true
-   },
-   {
-    "date": "2026.11.02",
-    "title": "영업(잠정)실적(공정공시)(자회사의 주요경영사항)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261102800419",
-    "key": true
-   },
-   {
-    "date": "2026.11.02",
-    "title": "연결재무제표기준영업(잠정)실적(공정공시)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261102800417",
     "key": true
    }
   ],
@@ -1054,7 +1039,7 @@
   "manual": true,
   "reviewed": false,
   "ai_assisted": true,
-  "built_at": "2026-12-01T16:42:33+09:00"
+  "built_at": "2026-12-03T02:21:31+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -1454,6 +1439,18 @@
   },
   "filings": [
    {
+    "date": "2026.12.02",
+    "title": "특수관계인에대한부동산임대",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261202000319",
+    "key": false
+   },
+   {
+    "date": "2026.12.02",
+    "title": "특수관계인과의내부거래",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261202000309",
+    "key": false
+   },
+   {
     "date": "2026.12.01",
     "title": "주요사항보고서(자기주식취득결정)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261201000223",
@@ -1512,18 +1509,6 @@
     "title": "연결재무제표기준영업(잠정)실적(공정공시)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261102800417",
     "key": true
-   },
-   {
-    "date": "2026.10.21",
-    "title": "풍문또는보도에대한해명(미확정)(자회사의 주요경영사항)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261021800102",
-    "key": false
-   },
-   {
-    "date": "2026.10.19",
-    "title": "기업설명회(IR)개최(안내공시)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261019800203",
-    "key": false
    }
   ],
   "calendar": [
@@ -1565,12 +1550,6 @@
    "tax": "id",
    "pretax": "id"
   },
-  "shares": {
-   "date": "20260630",
-   "common": 79241527,
-   "common_treasury": 3620748,
-   "common_float": 75620779
-  },
   "div": {
    "years": [
     2025,
@@ -1591,15 +1570,11 @@
     ]
    }
   },
-  "stock_rows": [
-   [
-    "발행주식 수 (2026.06.30)",
-    "보통 79,241,527"
-   ],
-   [
-    "자기주식 (2026.06.30)",
-    "보통 3,620,748주"
-   ]
-  ]
+  "shares": {
+   "date": "20260630",
+   "common": 79241527,
+   "common_treasury": 3620748,
+   "common_float": 75620779
+  }
  }
 }

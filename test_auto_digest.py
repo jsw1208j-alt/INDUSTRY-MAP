@@ -85,13 +85,59 @@ class Health(unittest.TestCase):
         h = ad.record_run(h, 20, 1, at=t)
         self.assertEqual(len(h["runs"]), 3)            # 30일 넘은 기록은 버린다
         self.assertEqual(ad.last24(h, at=t), 32)
-        self.assertEqual(h["daily_min"], ad.DAILY_MIN)
+        self.assertNotIn("daily_min", h)                # 하루 최소 건수 기준은 없앴다 (2026-11-25)
 
-    def test_covers_day(self):
-        t = dt.datetime(2026, 11, 24, 12, tzinfo=dt.timezone.utc)
-        self.assertFalse(ad.covers_day({"runs": []}, at=t))
-        self.assertFalse(ad.covers_day({"runs": [{"at": (t - dt.timedelta(hours=3)).isoformat()}]}, at=t))
-        self.assertTrue(ad.covers_day({"runs": [{"at": (t - dt.timedelta(hours=25)).isoformat()}]}, at=t))
+    def test_broken_only_on_failures(self):
+        quiet = {"runs": [{"published": 0, "failed": 0}] * 5}          # 소식이 없어 0건 — 고장 아님
+        self.assertFalse(ad.broken(quiet))
+        bad = {"runs": [{"published": 3, "failed": 0}] + [{"published": 0, "failed": 2}] * 3}
+        self.assertTrue(ad.broken(bad))
+        mixed = {"runs": [{"published": 0, "failed": 2}, {"published": 1, "failed": 1}, {"published": 0, "failed": 2}]}
+        self.assertFalse(ad.broken(mixed))
+        self.assertFalse(ad.broken({"runs": [{"published": 0, "failed": 1}] * 2}))   # 3회차가 안 됨
+
+
+class HealthAcceptance(unittest.TestCase):
+    """HEF-T01 F-005 수용 시험: 웜업(3회차 이상) 뒤 하루 0·29·30·31건 어느 경우도 건수만으로는 실패하지 않는다.
+    --health 의 종료 코드를 실제 main() 경로로 확인한다 (digest_health.json 위치만 임시 파일로 바꿈)."""
+
+    def run_health(self, runs):
+        import json
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "digest_health.json")
+            with open(p, "w", encoding="utf-8") as f:
+                json.dump({"runs": runs}, f)
+            old = ad.HEALTH
+            ad.HEALTH = p
+            try:
+                return ad.main(["--health"])
+            finally:
+                ad.HEALTH = old
+
+    def day(self, total, failed=0):
+        """24시간에 12회차(2시간마다) — 실린 수 합이 total 이 되게 나눈다"""
+        at = ad.now_utc()
+        per = [total // 12 + (1 if i < total % 12 else 0) for i in range(12)]
+        warm = [{"at": (at - dt.timedelta(hours=26 + 2 * k)).isoformat(timespec="seconds"),
+                 "published": 0, "dropped": 0, "failed": 0} for k in (2, 1, 0)]   # 웜업: 24시간 넘은 기록
+        return warm + [{"at": (at - dt.timedelta(hours=2 * (11 - i))).isoformat(timespec="seconds"),
+                        "published": n, "dropped": 0, "failed": failed} for i, n in enumerate(per)]
+
+    def test_counts_alone_never_fail(self):
+        for total in (0, 29, 30, 31):
+            with self.subTest(total=total):
+                self.assertEqual(self.run_health(self.day(total)), 0)
+
+    def test_old_records_without_failed_field(self):
+        runs = [{"at": r["at"], "published": 0, "dropped": 0} for r in self.day(0)]   # 바뀌기 전 기록 모양
+        self.assertEqual(self.run_health(runs), 0)
+
+    def test_real_breakage_still_alerts(self):
+        self.assertEqual(self.run_health(self.day(0, failed=2)), 1)
+        runs = self.day(0, failed=2)
+        runs[-1]["published"] = 1                     # 마지막 회차에 하나라도 실리면 고장 아님
+        self.assertEqual(self.run_health(runs), 0)
 
 
 if __name__ == "__main__":

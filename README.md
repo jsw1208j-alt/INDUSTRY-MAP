@@ -295,7 +295,7 @@ python -m unittest test_edge_types.py test_spread.py
   - 앱 소개 문구에서 '아직 조용한 종목을 먼저 찾아 줍니다'를 뺀다 (성적표가 기준선을 이기기 전까지).
 - **사실 요약 자동 실행 (`tools/auto_digest.py`, `.github/workflows/digest.yml`)**
   - 2시간마다(수집 30분 뒤) `digest.py prep` → Anthropic API(웹 검색으로 원문 읽기, 지시문은 `tools/digest_prompt.md` 3~6번) → 기존 검사기 `digest.py check --publish` 순서로 사람 손 없이 돈다. 검사에서 떨어진 사실은 실리지 않는다.
-  - 회차마다 실린 수를 `data/digest_health.json` 에 남기고, 최근 24시간이 30건 미만이면 워크플로가 실패로 끝나 메일이 온다.
+  - 회차마다 실린 수·버린 수·실패한 묶음 수를 `data/digest_health.json` 에 남긴다. 하루 몇 건을 채워야 한다는 기준은 없다(건수를 채우려 덜 중요한 사실을 올리게 만드는 지표라 2026-11-25 제거). 3회차 연속으로 묶음이 실패하고 하나도 못 실으면 워크플로가 실패로 끝나 메일이 온다.
   - 켜는 법: GitHub 저장소 Settings → Secrets and variables → Actions → `ANTHROPIC_API_KEY`. 모델을 바꾸려면 Variables 에 `ANTHROPIC_MODEL`.
   - 시험: `python -m unittest test_auto_digest.py`, API 없이 나눌 묶음만 보기: `python tools/auto_digest.py --dry-run`.
 

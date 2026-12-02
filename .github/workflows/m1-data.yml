@@ -47,6 +47,21 @@ jobs:
           retention-days: 90
           if-no-files-found: ignore
           compression-level: 0
+      - name: 원본 장기 보관 (이 비공개 저장소의 Release 'm1-raw' — 만료 없음, 회차별 누적본 + sha256)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -d research/m1/raw ] || { echo "원본 없음"; exit 0; }
+          f="m1-raw-${{ github.run_id }}.tar"
+          tar -cf "/tmp/$f" -C research/m1 raw
+          (cd /tmp && sha256sum "$f" > "$f.sha256")
+          gh release view m1-raw -R "${{ github.repository }}" >/dev/null 2>&1 || \
+            gh release create m1-raw -R "${{ github.repository }}" --target research/m1-data --prerelease \
+              --title "M1 연구 원본 (DART 응답 누적본)" \
+              --notes "research/m1-data 수집 워크플로가 회차마다 누적 원본 응답을 올린다. 파일명의 숫자는 Actions 실행 번호. 제품 배포물 아님."
+          gh release upload m1-raw "/tmp/$f" "/tmp/$f.sha256" -R "${{ github.repository }}" --clobber
+          ls -l "/tmp/$f"
       - name: 결과 저장
         if: always()
         run: |

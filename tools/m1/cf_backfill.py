@@ -85,7 +85,11 @@ def rebuild(book_of, cids):
             continue
         lines, trunc = read_raw(rp) if rp.exists() else ([], False)
         if trunc:
+            # 끝이 잘린 조각 뒤에 새 조각을 덧붙이면 그 뒤를 못 읽는다 → 읽힌 줄로 완결된 파일을 다시 쓴다 (잘린 원본은 Release 이전 판에 남음)
             st["truncated_files"].append(cid)
+            tmp = rp.with_suffix(".tmp")
+            tmp.write_bytes(gzip.compress("".join(json.dumps(j, ensure_ascii=False) + "\n" for j in lines).encode()))
+            os.replace(tmp, rp)
         last = {}
         for j in lines:
             rows = raw_rows(j)

@@ -113,3 +113,16 @@ def test_non_december_fiscal_year_not_filtered_by_fixed_due_dates():
     today = dt.date(2026, 5, 1)
     assert not cb.due_ok_co(2026, "11013", today, True)       # 12월 결산: 5/31 전 1분기는 아직
     assert cb.due_ok_co(2026, "11013", today, False)          # 비12월: 부르고 빈 응답이면 그대로 기록
+
+
+def test_truncated_raw_is_repaired_so_later_appends_stay_readable(tmp_path, monkeypatch):
+    monkeypatch.setattr(cb, "RAW", tmp_path)
+    rows = [row("ifrs-full_Revenue", "매출액", 100, rc="R1"), row("dart_OperatingIncomeLoss", "영업이익", 10, rc="R1")]
+    good = gzip.compress((json.dumps({"key": "2020_11011", "fs": "CFS", "rows": rows}, ensure_ascii=False) + "\n").encode())
+    cut = gzip.compress(b'{"key":"2020_11012"' * 50)
+    (tmp_path / "co.jsonl.gz").write_bytes(good + cut[:len(cut) // 2])
+    cb.rebuild(lambda c, create=False: {}, ["co"])
+    with open(tmp_path / "co.jsonl.gz", "ab") as fh:            # 다음 실행이 덧붙이는 조각
+        fh.write(gzip.compress(b'{"key":"2021_11011","rows":[]}\n'))
+    lines, trunc = cb.read_raw(tmp_path / "co.jsonl.gz")
+    assert not trunc and [j["key"] for j in lines] == ["2020_11011", "2021_11011"]

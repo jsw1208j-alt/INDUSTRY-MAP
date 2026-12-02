@@ -1,0 +1,3314 @@
+{
+ "run_at": "2026-12-02T19:47:52+09:00",
+ "seed": 20261202,
+ "cap": 150,
+ "calls": 81,
+ "risk": [
+  "bobcat",
+  "gsr",
+  "chipsmedia",
+  "hugel",
+  "classys",
+  "hpsp",
+  "binex",
+  "esrks",
+  "dongsung",
+  "hanwhaocean"
+ ],
+ "random": [
+  "cswind",
+  "dowgames",
+  "bnk",
+  "emart",
+  "hj",
+  "cjlog",
+  "alteogen",
+  "coway",
+  "gkl",
+  "hanatour"
+ ],
+ "summary": {
+  "restore_original:ok": 15,
+  "restore_original:parsed": 15,
+  "pre2015:ok": 29,
+  "pre2015:parsed": 29,
+  "c_vs_original:ok": 13,
+  "c_vs_original:parsed": 13,
+  "pre2015:fail": 3,
+  "c_vs_original:fail": 1
+ },
+ "companies": {
+  "bobcat": {
+   "why": "위험: 연구소 지정",
+   "steps": [
+    {
+     "purpose": "pre2015",
+     "period": "2014.09",
+     "ok": false,
+     "why": "no_filing_in_list"
+    },
+    {
+     "purpose": "pre2015",
+     "period": "2014.03",
+     "ok": false,
+     "why": "no_filing_in_list"
+    },
+    {
+     "purpose": "pre2015",
+     "period": "2013.09",
+     "ok": false,
+     "why": "no_filing_in_list"
+    },
+    {
+     "co": "bobcat",
+     "purpose": "restore_original",
+     "rcept_no": "20170331005642",
+     "reprt_code": "11011",
+     "period": "2016.12",
+     "bytes": 135433,
+     "sha256": "af2ac9a88cc11ef661624fafd66928bf7e2f235eac137d607f1f996087554555",
+     "ok": true,
+     "parsed": true,
+     "facts": {
+      "OFS": {
+       "rev_q": 12692933000,
+       "op_q": -4962263000
+      },
+      "CFS": {
+       "rev_q": 3949929034000,
+       "op_q": 414006056000
+      }
+     },
+     "files": [
+      "01032486_2016-12-31.xbrl",
+      "01032486_entry_point_2016-12-31.xsd",
+      "ifrs_for_01032486\\dimensions_ifrs_for_01032486\\dim_ifrs_for_01032486_2016-12-31.xml",
+      "ifrs_for_01032486\\dimensions_ifrs_for_01032486\\cal_ifrs_for_01032486_2016-12-31.xml",
+      "ifrs_for_01032486\\dimensions_ifrs_for_01032486\\pre_ifrs_for_01032486_2016-12-31.xml",
+      "ifrs_for_01032486\\dimensions_ifrs_for_01032486\\role_ifrs_for_01032486-dim_2016-12-31.xsd",
+      "labels\\lab_01032486-ko_2016-12-31.xml",
+      "labels\\lab_01032486-en_2016-12-31.xml"
+     ],
+     "note": null,
+     "compare": {
+      "book_key": "2016_11011",
+      "book_rcept": "20170403000017",
+      "book_fs": "CFS",
+      "b_rev_q": 3949929034000,
+      "b_op_q": 414006056000
+     }
+    }
+   ],
+   "list_2012_2014": {
+    "status": "013",
+    "n": 0,
+    "total_page": null,
+    "rows": []
+   }
+  },
+  "gsr": {
+   "why": "위험: 연구소 지정",
+   "steps": [
+    {
+     "co": "gsr",
+     "purpose": "pre2015",
+     "rcept_no": "20141113000371",
+     "reprt_code": "11014",
+     "period": "2014.09",
+     "bytes": 138422,
+     "sha256": "770773c019c218e4790ec2ea16bf570042e153694ab92cba1542d2245b56f457",
+     "ok": true,
+     "parsed": true,
+     "facts": {
+      "CFS": {
+       "op_cum": 109831894444,
+       "op_q": 54948335429,
+       "rev_cum": 3711464350345,
+       "rev_q": 1330182449211
+      },
+      "OFS": {
+       "rev_q": 1329457870948,
+       "rev_cum": 3709177293146,
+       "op_q": 55679075083,
+       "op_cum": 110018655334
+      }
+     },
+     "files": [
+      "00140177_2012-03-14.xbrl",
+      "00140177_entry_point_2012-03-14.xsd",
+      "ifrs_for_00140177\\dimensions_ifrs_for_00140177\\dim_ifrs_for_00140177_2012-03-14.xml",
+      "ifrs_for_00140177\\dimensions_ifrs_for_00140177\\cal_ifrs_for_00140177_2012-03-14.xml",
+      "ifrs_for_00140177\\dimensions_ifrs_for_00140177\\pre_ifrs_for_00140177_2012-03-14.xml",
+      "ifrs_for_00140177\\dimensions_ifrs_for_00140177\\role_ifrs_for_00140177-dim_2012-03-14.xsd",
+      "labels\\lab_00140177-ko_2012-03-14.xml",
+      "labels\\lab_00140177-en_2012-03-14.xml"
+     ],
+     "note": null
+    },
+    {
+     "co": "gsr",
+     "purpose": "pre2015",
+     "rcept_no": "20140515000292",
+     "reprt_code": "11013",
+     "period": "2014.03",
+     "bytes": 135630,
+     "sha256": "2e13c38cf6368339c82e037c6c4ca77398cb28a140c0b981f072c924d8797687",
+     "ok": true,
+     "parsed": true,
+     "facts": {
+      "OFS": {
+       "op_q": 12973883194,
+       "rev_q": 1130503154005
+      },
+      "CFS": {
+       "rev_q": 1131333102386,
+       "op_q": 12695731320
+      }
+     },
+     "files": [
+      "00140177_2012-03-14.xbrl",
+      "00140177_entry_point_2012-03-14.xsd",
+      "ifrs_for_00140177\\dimensions_ifrs_for_00140177\\dim_ifrs_for_00140177_2012-03-14.xml",
+      "ifrs_for_00140177\\dimensions_ifrs_for_00140177\\cal_ifrs_for_00140177_2012-03-14.xml",
+      "ifrs_for_00140177\\dimensions_ifrs_for_00140177\\pre_ifrs_for_00140177_2012-03-14.xml",
+      "ifrs_for_00140177\\dimensions_ifrs_for_00140177\\role_ifrs_for_00140177-dim_2012-03-14.xsd",
+      "labels\\lab_00140177-ko_2012-03-14.xml",
+      "labels\\lab_00140177-en_2012-03-14.xml"
+     ],
+     "note": null
+    },
+    {
+     "co": "gsr",
+     "purpose": "pre2015",
+     "rcept_no": "20131113000215",
+     "reprt_code": "11014",
+     "period": "2013.09",
+     "bytes": 138504,
+     "sha256": "b5a4397b72b72de914f9a5cb5a354f151884f0807263ee99698e45bc762b46b3",
+     "ok": true,
+     "parsed": true,
+     "facts": {
+      "OFS": {
+       "op_cum": 121373992221,
+       "op_q": 60433852691,
+       "rev_cum": 3531520505545,
+       "rev_q": 1268603502176
+      },
+      "CFS": {
+       "op_cum": 120925056355,
+       "op_q": 59719440704,
+       "rev_cum": 3533885906427,
+       "rev_q": 1269625128641
+      }
+     },
+     "files": [
+      "00140177_2012-03-14.xbrl",
+      "00140177_entry_point_2012-03-14.xsd",
+      "ifrs_for_00140177\\dimensions_ifrs_for_00140177\\dim_ifrs_for_00140177_2012-03-14.xml",
+      "ifrs_for_00140177\\dimensions_ifrs_for_00140177\\cal_ifrs_for_00140177_2012-03-14.xml",
+      "ifrs_for_00140177\\dimensions_ifrs_for_00140177\\pre_ifrs_for_00140177_2012-03-14.xml",
+      "ifrs_for_00140177\\dimensions_ifrs_for_00140177\\role_ifrs_for_00140177-dim_2012-03-14.xsd",
+      "labels\\lab_00140177-ko_2012-03-14.xml",
+      "labels\\lab_00140177-en_2012-03-14.xml"
+     ],
+     "note": null
+    },
+    {
+     "co": "gsr",
+     "purpose": "c_vs_original",
+     "rcept_no": "20150813000428",
+     "reprt_code": "11012",
+     "period": "2015.06",
+     "bytes": 137476,
+     "sha256": "d1ba20125f291f0a440b80739d78609842c23012be138402cc783c81b6083fa7",
+     "ok": true,
+     "parsed": true,
+     "facts": {
+      "CFS": {
+       "op_cum": 109341870909,
+       "op_q": 69606603065,
+       "rev_cum": 2892743153313,
+       "rev_q": 1567918821214
+      },
+      "OFS": {
+       "rev_cum": 2889806020048,
+       "op_cum": 108313355780,
+       "rev_q": 1566436176962,
+       "op_q": 68874406339
+      }
+     },
+     "files": [
+      "00140177_2012-03-14.xbrl",
+      "00140177_entry_point_2012-03-14.xsd",
+      "ifrs_for_00140177\\dimensions_ifrs_for_00140177\\dim_ifrs_for_00140177_2012-03-14.xml",
+      "ifrs_for_00140177\\dimensions_ifrs_for_00140177\\cal_ifrs_for_00140177_2012-03-14.xml",
+      "ifrs_for_00140177\\dimensions_ifrs_for_00140177\\pre_ifrs_for_00140177_2012-03-14.xml",
+      "ifrs_for_00140177\\dimensions_ifrs_for_00140177\\role_ifrs_for_00140177-dim_2012-03-14.xsd",
+      "labels\\lab_00140177-ko_2012-03-14.xml",
+      "labels\\lab_00140177-en_2012-03-14.xml"
+     ],
+     "note": null,
+     "compare": {
+      "book_fs": "CFS",
+      "c_rev_prev_q": 1567918821214,
+      "c_op_prev_q": 69606603065,
+      "c_from": "20160816000280"
+     }
+    },
+    {
+     "co": "gsr",
+     "purpose": "restore_original",
+     "rcept_no": "20160516001492",
+     "reprt_code": "11013",
+     "period": "2016.03",
+     "bytes": 136441,
+     "sha256": "9eb46c9f0c947a7445d0d9e4d11901ef94ff5192839525fed76d35b39e4737fa",
+     "ok": true,
+     "parsed": true,
+     "facts": {
+      "OFS": {
+       "op_q": 26743281079,
+       "rev_q": 1597603817700
+      },
+      "CFS": {
+       "op_q": 26471009482,
+       "rev_q": 1640297197487
+      }
+     },
+     "files": [
+      "00140177_2012-03-14.xbrl",
+      "00140177_entry_point_2012-03-14.xsd",
+      "ifrs_for_00140177\\dimensions_ifrs_for_00140177\\dim_ifrs_for_00140177_2012-03-14.xml",
+      "ifrs_for_00140177\\dimensions_ifrs_for_00140177\\cal_ifrs_for_00140177_2012-03-14.xml",
+      "ifrs_for_00140177\\dimensions_ifrs_for_00140177\\pre_ifrs_for_00140177_2012-03-14.xml",
+      "ifrs_for_00140177\\dimensions_ifrs_for_00140177\\role_ifrs_for_00140177-dim_2012-03-14.xsd",
+      "labels\\lab_00140177-ko_2012-03-14.xml",
+      "labels\\lab_00140177-en_2012-03-14.xml"
+     ],
+     "note": null,
+     "compare": {
+      "book_key": "2016_11013",
+      "book_rcept": "20160614000046",
+      "book_fs": "CFS",
+      "b_rev_q": 1640297197487,
+      "b_op_q": 26471009482
+     }
+    }
+   ],
+   "list_2012_2014": {
+    "status": "000",
+    "n": 12,
+    "total_page": 1,
+    "rows": [
+     [
+      "20141113000371",
+      "20141113",
+      "분기보고서 (2014.09)"
+     ],
+     [
+      "20140814000316",
+      "20140814",
+      "반기보고서 (2014.06)"
+     ],
+     [
+      "20140515000292",
+      "20140515",
+      "분기보고서 (2014.03)"
+     ],
+     [
+      "20140331002932",
+      "20140331",
+      "사업보고서 (2013.12)"
+     ],
+     [
+      "20131113000215",
+      "20131113",
+      "분기보고서 (2013.09)"
+     ],
+     [
+      "20130814000744",
+      "20130814",
+      "반기보고서 (2013.06)"
+     ],
+     [
+      "20130514002188",
+      "20130514",
+      "분기보고서 (2013.03)"
+     ],
+     [
+      "20130401002528",
+      "20130401",
+      "사업보고서 (2012.12)"
+     ],
+     [
+      "20121128000196",
+      "20121128",
+      "분기보고서 (2012.09)"
+     ],
+     [
+      "20120828000099",
+      "20120828",
+      "반기보고서 (2012.06)"
+     ],
+     [
+      "20120329000874",
+      "20120329",
+      "[첨부추가]사업보고서 (2011.12)"
+     ],
+     [
+      "20120529000239",
+      "20120529",
+      "분기보고서 (2012.03)"
+     ]
+    ]
+   }
+  },
+  "chipsmedia": {
+   "why": "위험: 연구소 지정",
+   "steps": [
+    {
+     "purpose": "pre2015",
+     "period": "2014.09",
+     "ok": false,
+     "why": "no_filing_in_list"
+    },
+    {
+     "purpose": "pre2015",
+     "period": "2014.03",
+     "ok": false,
+     "why": "no_filing_in_list"
+    },
+    {
+     "purpose": "pre2015",
+     "period": "2013.09",
+     "ok": false,
+     "why": "no_filing_in_list"
+    },
+    {
+     "purpose": "restore_original",
+     "ok": false,
+     "why": "no_B_report_2016_2019"
+    }
+   ],
+   "list_2012_2014": {
+    "status": "000",
+    "n": 2,
+    "total_page": 1,
+    "rows": [
+     [
+      "20140331002588",
+      "20140331",
+      "사업보고서 (2013.12)"
+     ],
+     [
+      "20131104000064",
+      "20131104",
+      "사업보고서 (2012.12)"
+     ]
+    ]
+   }
+  },
+  "hugel": {
+   "why": "위험: 연구소 지정",
+   "steps": [
+    {
+     "purpose": "pre2015",
+     "period": "2014.09",
+     "ok": false,
+     "why": "no_filing_in_list"
+    },
+    {
+     "purpose": "pre2015",
+     "period": "2014.03",
+     "ok": false,
+     "why": "no_filing_in_list"
+    },
+    {
+     "purpose": "pre2015",
+     "period": "2013.09",
+     "ok": false,
+     "why": "no_filing_in_list"
+    },
+    {
+     "co": "hugel",
+     "purpose": "restore_original",
+     "rcept_no": "20180402003686",
+     "reprt_code": "11011",
+     "period": "2017.12",
+     "bytes": 192501,
+     "sha256": "cabb8b834bff730d5b71cf8a7b4215204db5b44ed18eebefde7ef36c85e19a0e",
+     "ok": true,
+     "parsed": true,
+     "facts": {
+      "OFS": {
+       "op_q": 61743505804,
+       "rev_q": 94364853910
+      },
+      "CFS": {
+       "rev_q": 182085496975,
+       "op_q": 101924345474
+      }
+     },
+     "files": [
+      "00888347_2016-03-24.xbrl",
+      "00888347_entry_point_2016-03-24.xsd",
+      "ifrs_for_00888347\\dimensions_ifrs_for_00888347\\dim_ifrs_for_00888347_2016-03-24.xml",
+      "ifrs_for_00888347\\dimensions_ifrs_for_00888347\\cal_ifrs_for_00888347_2016-03-24.xml",
+      "ifrs_for_00888347\\dimensions_ifrs_for_00888347\\pre_ifrs_for_00888347_2016-03-24.xml",
+      "ifrs_for_00888347\\dimensions_ifrs_for_00888347\\role_ifrs_for_00888347-dim_2016-03-24.xsd",
+      "labels\\lab_00888347-ko_2016-03-24.xml",
+      "labels\\lab_00888347-en_2016-03-24.xml"
+     ],
+     "note": null,
+     "compare": {
+      "book_key": "2017_11011",
+      "book_rcept": "20180702000315",
+      "book_fs": "CFS",
+      "b_rev_q": 182085496975,
+      "b_op_q": 101924345474
+     }
+    }
+   ],
+   "list_2012_2014": {
+    "status": "013",
+    "n": 0,
+    "total_page": null,
+    "rows": []
+   }
+  },
+  "classys": {
+   "why": "위험: 연구소 지정",
+   "steps": [
+    {
+     "purpose": "pre2015",
+     "period": "2014.09",
+     "ok": false,
+     "why": "no_filing_in_list"
+    },
+    {
+     "purpose": "pre2015",
+     "period": "2014.03",
+     "ok": false,
+     "why": "no_filing_in_list"
+    },
+    {
+     "purpose": "pre2015",
+     "period": "2013.09",
+     "ok": false,
+     "why": "no_filing_in_list"
+    },
+    {
+     "co": "classys",
+     "purpose": "c_vs_original",
+     "rcept_no": "20150812000132",
+     "reprt_code": "11012",
+     "period": "2015.06",
+     "bytes": 58025,
+     "sha256": "6a2e3480bee6a58a06ff008c9f70eb8973764e00c0f502adc66df3e87660d663",
+     "ok": true,
+     "parsed": true,
+     "facts": {
+      "OFS": {
+       "op_q": -8244400
+      }
+     },
+     "files": [
+      "01061327_2015-03-24.xbrl",
+      "01061327_entry_point_2015-03-24.xsd",
+      "ifrs_for_01061327\\dimensions_ifrs_for_01061327\\dim_ifrs_for_01061327_2015-03-24.xml",
+      "ifrs_for_01061327\\dimensions_ifrs_for_01061327\\cal_ifrs_for_01061327_2015-03-24.xml",
+      "ifrs_for_01061327\\dimensions_ifrs_for_01061327\\pre_ifrs_for_01061327_2015-03-24.xml",
+      "ifrs_for_01061327\\dimensions_ifrs_for_01061327\\role_ifrs_for_01061327-dim_2015-03-24.xsd",
+      "labels\\lab_01061327-ko_2015-03-24.xml",
+      "labels\\lab_01061327-en_2015-03-24.xml"
+     ],
+     "note": null,
+     "compare": {
+      "book_fs": null,
+      "c_rev_prev_q": null,
+      "c_op_prev_q": null,
+      "c_from": null
+     }
+    },
+    {
+     "co": "classys",
+     "purpose": "restore_original",
+     "rcept_no": "20180330003602",
+     "reprt_code": "11011",
+     "period": "2017.12",
+     "bytes": 192441,
+     "sha256": "f37770a9aba46a1dc7a166b6e485dce9c9d1e404e1e7f0f7cb045037747c295e",
+     "ok": true,
+     "parsed": true,
+     "facts": {
+      "CFS": {
+       "rev_q": 34868166107,
+       "op_q": 10802377807
+      },
+      "OFS": {
+       "rev_q": 34629232695,
+       "op_q": 10786229047
+      }
+     },
+     "files": [
+      "01061327_2018-03-26.xbrl",
+      "01061327_entry_point_2018-03-26.xsd",
+      "ifrs_for_01061327\\dimensions_ifrs_for_01061327\\dim_ifrs_for_01061327_2018-03-26.xml",
+      "ifrs_for_01061327\\dimensions_ifrs_for_01061327\\cal_ifrs_for_01061327_2018-03-26.xml",
+      "ifrs_for_01061327\\dimensions_ifrs_for_01061327\\pre_ifrs_for_01061327_2018-03-26.xml",
+      "ifrs_for_01061327\\dimensions_ifrs_for_01061327\\role_ifrs_for_01061327-dim_2018-03-26.xsd",
+      "labels\\lab_01061327-ko_2018-03-26.xml",
+      "labels\\lab_01061327-en_2018-03-26.xml"
+     ],
+     "note": null,
+     "compare": {
+      "book_key": "2017_11011",
+      "book_rcept": "20180604000359",
+      "book_fs": "CFS",
+      "b_rev_q": 34868166107,
+      "b_op_q": 10802377807
+     }
+    }
+   ],
+   "list_2012_2014": {
+    "status": "013",
+    "n": 0,
+    "total_page": null,
+    "rows": []
+   }
+  },
+  "hpsp": {
+   "why": "위험: 연구소 지정",
+   "steps": [
+    {
+     "purpose": "pre2015",
+     "period": "2014.09",
+     "ok": false,
+     "why": "no_filing_in_list"
+    },
+    {
+     "purpose": "pre2015",
+     "period": "2014.03",
+     "ok": false,
+     "why": "no_filing_in_list"
+    },
+    {
+     "purpose": "pre2015",
+     "period": "2013.09",
+     "ok": false,
+     "why": "no_filing_in_list"
+    },
+    {
+     "purpose": "restore_original",
+     "ok": false,
+     "why": "no_B_report_2016_2019"
+    }
+   ],
+   "list_2012_2014": {
+    "status": "013",
+    "n": 0,
+    "total_page": null,
+    "rows": []
+   }
+  },
+  "binex": {
+   "why": "위험: 연결/별도 혼합",
+   "steps": [
+    {
+     "co": "binex",
+     "purpose": "pre2015",
+     "rcept_no": "20141128000597",
+     "reprt_code": "11014",
+     "period": "2014.09",
+     "bytes": 143682,
+     "sha256": "f9e93798b1a1fb9aa99610887a475312a08f0f1c0d1dac5db31567326ec514f0",
+     "ok": true,
+     "parsed": true,
+     "facts": {
+      "OFS": {
+       "rev_q": 14968700477,
+       "rev_cum": 43367837033,
+       "op_q": 347125416,
+       "op_cum": 897451316
+      },
+      "CFS": {
+       "rev_q": 14968700477,
+       "rev_cum": 45244157634,
+       "op_q": 322822803,
+       "op_cum": 2063083414
+      }
+     },
+     "files": [
+      "00216027_2014-05-30.xbrl",
+      "00216027_entry_point_2014-05-30.xsd",
+      "ifrs_for_00216027\\dimensions_ifrs_for_00216027\\dim_ifrs_for_00216027_2014-05-30.xml",
+      "ifrs_for_00216027\\dimensions_ifrs_for_00216027\\cal_ifrs_for_00216027_2014-05-30.xml",
+      "ifrs_for_00216027\\dimensions_ifrs_for_00216027\\pre_ifrs_for_00216027_2014-05-30.xml",
+      "ifrs_for_00216027\\dimensions_ifrs_for_00216027\\role_ifrs_for_00216027-dim_2014-05-30.xsd",
+      "labels\\lab_00216027-ko_2014-05-30.xml",
+      "labels\\lab_00216027-en_2014-05-30.xml"
+     ],
+     "note": null
+    },
+    {
+     "co": "binex",
+     "purpose": "pre2015",
+     "rcept_no": "20140530000480",
+     "reprt_code": "11013",
+     "period": "2014.03",
+     "bytes": 138714,
+     "sha256": "93243e6403d8165326c2624c801c8c134ee8ff086283920f5e22209e00e11cc4",
+     "ok": true,
+     "parsed": true,
+     "facts": {
+      "OFS": {
+       "op_q": 163525881,
+       "rev_q": 13928865001
+      },
+      "CFS": {
+       "op_q": 330928082,
+       "rev_q": 14352709620
+      }
+     },
+     "files": [
+      "00216027_2014-05-30.xbrl",
+      "00216027_entry_point_2014-05-30.xsd",
+      "ifrs_for_00216027\\dimensions_ifrs_for_00216027\\dim_ifrs_for_00216027_2014-05-30.xml",
+      "ifrs_for_00216027\\dimensions_ifrs_for_00216027\\cal_ifrs_for_00216027_2014-05-30.xml",
+      "ifrs_for_00216027\\dimensions_ifrs_for_00216027\\pre_ifrs_for_00216027_2014-05-30.xml",
+      "ifrs_for_00216027\\dimensions_ifrs_for_00216027\\role_ifrs_for_00216027-dim_2014-05-30.xsd",
+      "labels\\lab_00216027-ko_2014-05-30.xml",
+      "labels\\lab_00216027-en_2014-05-30.xml"
+     ],
+     "note": null
+    },
+    {
+     "co": "binex",
+     "purpose": "pre2015",
+     "rcept_no": "20131128000425",
+     "reprt_code": "11014",
+     "period": "2013.09",
+     "bytes": 154114,
+     "sha256": "017b376733855aad692a34bca9c62079d8ab77e64608978f684b16e99d97a309",
+     "ok": true,
+     "parsed": true,
+     "facts": {
+      "CFS": {
+       "op_q": 36188514,
+       "rev_q": 16990804569,
+       "op_cum": -1747913695,
+       "rev_cum": 45816780490
+      },
+      "OFS": {
+       "op_q": -78457944,
+       "rev_q": 13480290606,
+       "op_cum": -1614956297,
+       "rev_cum": 40497914607
+      }
+     },
+     "files": [
+      "00216027_2011-05-12.xbrl",
+      "00216027_entry_point_2011-05-12.xsd",
+      "ifrs_for_00216027\\dimensions_ifrs_for_00216027\\dim_ifrs_for_00216027_2011-05-12.xml",
+      "ifrs_for_00216027\\dimensions_ifrs_for_00216027\\cal_ifrs_for_00216027_2011-05-12.xml",
+      "ifrs_for_00216027\\dimensions_ifrs_for_00216027\\pre_ifrs_for_00216027_2011-05-12.xml",
+      "ifrs_for_00216027\\dimensions_ifrs_for_00216027\\role_ifrs_for_00216027-dim_2011-05-12.xsd",
+      "labels\\lab_00216027-ko_2011-05-12.xml",
+      "labels\\lab_00216027-en_2011-05-12.xml"
+     ],
+     "note": null
+    },
+    {
+     "co": "binex",
+     "purpose": "c_vs_original",
+     "rcept_no": "20150817000358",
+     "reprt_code": "11012",
+     "period": "2015.06",
+     "bytes": 83596,
+     "sha256": "2b229d5402328dd2a48be58f2cbb1fdb4d5e7644eb26f6d6e7268418f4b554ac",
+     "ok": true,
+     "parsed": true,
+     "facts": {
+      "OFS": {
+       "op_cum": 1394133455,
+       "rev_cum": 31952693694,
+       "op_q": 851279388,
+       "rev_q": 16580929312
+      }
+     },
+     "files": [
+      "00216027_2014-05-30.xbrl",
+      "00216027_entry_point_2014-05-30.xsd",
+      "ifrs_for_00216027\\dimensions_ifrs_for_00216027\\dim_ifrs_for_00216027_2014-05-30.xml",
+      "ifrs_for_00216027\\dimensions_ifrs_for_00216027\\cal_ifrs_for_00216027_2014-05-30.xml",
+      "ifrs_for_00216027\\dimensions_ifrs_for_00216027\\pre_ifrs_for_00216027_2014-05-30.xml",
+      "ifrs_for_00216027\\dimensions_ifrs_for_00216027\\role_ifrs_for_00216027-dim_2014-05-30.xsd",
+      "labels\\lab_00216027-ko_2014-05-30.xml",
+      "labels\\lab_00216027-en_2014-05-30.xml"
+     ],
+     "note": null,
+     "compare": {
+      "book_fs": "CFS",
+      "c_rev_prev_q": 16580929312,
+      "c_op_prev_q": 851279388,
+      "c_from": "20160812001413"
+     }
+    },
+    {
+     "co": "binex",
+     "purpose": "restore_original",
+     "rcept_no": "20170331003941",
+     "reprt_code": "11011",
+     "period": "2016.12",
+     "bytes": 131089,
+     "sha256": "4941aa9a587a842174dbbbbce37164aeffb8a41ca1a8465f77e492311d6f5208",
+     "ok": true,
+     "parsed": true,
+     "facts": {
+      "OFS": {
+       "op_q": -4270319550,
+       "rev_q": 80177554381
+      },
+      "CFS": {
+       "rev_q": 81361604346,
+       "op_q": -4119321026
+      }
+     },
+     "files": [
+      "00216027_2014-05-30.xbrl",
+      "00216027_entry_point_2014-05-30.xsd",
+      "ifrs_for_00216027\\dimensions_ifrs_for_00216027\\dim_ifrs_for_00216027_2014-05-30.xml",
+      "ifrs_for_00216027\\dimensions_ifrs_for_00216027\\cal_ifrs_for_00216027_2014-05-30.xml",
+      "ifrs_for_00216027\\dimensions_ifrs_for_00216027\\pre_ifrs_for_00216027_2014-05-30.xml",
+      "ifrs_for_00216027\\dimensions_ifrs_for_00216027\\role_ifrs_for_00216027-dim_2014-05-30.xsd",
+      "labels\\lab_00216027-ko_2014-05-30.xml",
+      "labels\\lab_00216027-en_2014-05-30.xml"
+     ],
+     "note": null,
+     "compare": {
+      "book_key": "2016_11011",
+      "book_rcept": "20170630000543",
+      "book_fs": "CFS",
+      "b_rev_q": 82108423062,
+      "b_op_q": -1835926450
+     }
+    }
+   ],
+   "list_2012_2014": {
+    "status": "000",
+    "n": 14,
+    "total_page": 1,
+    "rows": [
+     [
+      "20141128000597",
+      "20141128",
+      "분기보고서 (2014.09)"
+     ],
+     [
+      "20140829001287",
+      "20140829",
+      "반기보고서 (2014.06)"
+     ],
+     [
+      "20140530000480",
+      "20140530",
+      "분기보고서 (2014.03)"
+     ],
+     [
+      "20140331002110",
+      "20140331",
+      "사업보고서 (2013.12)"
+     ],
+     [
+      "20131128000425",
+      "20131128",
+      "분기보고서 (2013.09)"
+     ],
+     [
+      "20130828000148",
+      "20130828",
+      "반기보고서 (2013.06)"
+     ],
+     [
+      "20130530000927",
+      "20130530",
+      "분기보고서 (2013.03)"
+     ],
+     [
+      "20130521000141",
+      "20130521",
+      "[기재정정]사업보고서 (2012.12)"
+     ],
+     [
+      "20130401000941",
+      "20130401",
+      "사업보고서 (2012.12)"
+     ],
+     [
+      "20121114001180",
+      "20121114",
+      "분기보고서 (2012.09)"
+     ],
+     [
+      "20121005000285",
+      "20121005",
+      "[기재정정]반기보고서 (2012.06)"
+     ],
+     [
+      "20120814001079",
+      "20120814",
+      "반기보고서 (2012.06)"
+     ],
+     [
+      "20120511001343",
+      "20120511",
+      "분기보고서 (2012.03)"
+     ],
+     [
+      "20120330000214",
+      "20120330",
+      "사업보고서 (2011.12)"
+     ]
+    ]
+   }
+  },
+  "esrks": {
+   "why": "위험: 비12월 결산",
+   "steps": [
+    {
+     "purpose": "pre2015",
+     "period": "2014.09",
+     "ok": false,
+     "why": "no_filing_in_list"
+    },
+    {
+     "purpose": "pre2015",
+     "period": "2014.03",
+     "ok": false,
+     "why": "no_filing_in_list"
+    },
+    {
+     "purpose": "pre2015",
+     "period": "2013.09",
+     "ok": false,
+     "why": "no_filing_in_list"
+    },
+    {
+     "purpose": "restore_original",
+     "ok": false,
+     "why": "no_B_report_2016_2019"
+    }
+   ],
+   "list_2012_2014": {
+    "status": "013",
+    "n": 0,
+    "total_page": null,
+    "rows": []
+   }
+  },
+  "dongsung": {
+   "why": "위험: 정정 공시 최다",
+   "steps": [
+    {
+     "co": "dongsung",
+     "purpose": "pre2015",
+     "rcept_no": "20141114000487",
+     "reprt_code": "11014",
+     "period": "2014.09",
+     "bytes": 92366,
+     "sha256": "96999447bdc6438a47059de2c1da609f0385d581f292d2a70efc556841bb3996",
+     "ok": true,
+     "parsed": true,
+     "facts": {
+      "OFS": {
+       "op_q": 7019937868,
+       "op_cum": 20854774486
+      }
+     },
+     "files": [
+      "00231105_2011-05-16.xbrl",
+      "00231105_entry_point_2011-05-16.xsd",
+      "ifrs_for_00231105\\dimensions_ifrs_for_00231105\\dim_ifrs_for_00231105_2011-05-16.xml",
+      "ifrs_for_00231105\\dimensions_ifrs_for_00231105\\cal_ifrs_for_00231105_2011-05-16.xml",
+      "ifrs_for_00231105\\dimensions_ifrs_for_00231105\\pre_ifrs_for_00231105_2011-05-16.xml",
+      "ifrs_for_00231105\\dimensions_ifrs_for_00231105\\role_ifrs_for_00231105-dim_2011-05-16.xsd",
+      "labels\\lab_00231105-ko_2011-05-16.xml",
+      "labels\\lab_00231105-en_2011-05-16.xml"
+     ],
+     "note": null
+    },
+    {
+     "co": "dongsung",
+     "purpose": "pre2015",
+     "rcept_no": "20140515000805",
+     "reprt_code": "11013",
+     "period": "2014.03",
+     "bytes": 84973,
+     "sha256": "d4f1c96858429927e90e1e322574bbc2ec31620a68f33ddd47d9ac8539ac4a64",
+     "ok": true,
+     "parsed": true,
+     "facts": {
+      "OFS": {
+       "op_q": 7377111021
+      }
+     },
+     "files": [
+      "00231105_2011-05-16.xbrl",
+      "00231105_entry_point_2011-05-16.xsd",
+      "ifrs_for_00231105\\dimensions_ifrs_for_00231105\\dim_ifrs_for_00231105_2011-05-16.xml",
+      "ifrs_for_00231105\\dimensions_ifrs_for_00231105\\cal_ifrs_for_00231105_2011-05-16.xml",
+      "ifrs_for_00231105\\dimensions_ifrs_for_00231105\\pre_ifrs_for_00231105_2011-05-16.xml",
+      "ifrs_for_00231105\\dimensions_ifrs_for_00231105\\role_ifrs_for_00231105-dim_2011-05-16.xsd",
+      "labels\\lab_00231105-ko_2011-05-16.xml",
+      "labels\\lab_00231105-en_2011-05-16.xml"
+     ],
+     "note": null
+    },
+    {
+     "co": "dongsung",
+     "purpose": "pre2015",
+     "rcept_no": "20131114000196",
+     "reprt_code": "11014",
+     "period": "2013.09",
+     "bytes": 88991,
+     "sha256": "9b8712ad0ae889f4f2874c7e8ac8752145d0ada8a6e9fb45fa2c42aba20c49f8",
+     "ok": true,
+     "parsed": true,
+     "facts": {
+      "OFS": {
+       "op_q": 8668123012,
+       "op_cum": 15413253376
+      }
+     },
+     "files": [
+      "00231105_2011-05-16.xbrl",
+      "00231105_entry_point_2011-05-16.xsd",
+      "ifrs_for_00231105\\dimensions_ifrs_for_00231105\\dim_ifrs_for_00231105_2011-05-16.xml",
+      "ifrs_for_00231105\\dimensions_ifrs_for_00231105\\cal_ifrs_for_00231105_2011-05-16.xml",
+      "ifrs_for_00231105\\dimensions_ifrs_for_00231105\\pre_ifrs_for_00231105_2011-05-16.xml",
+      "ifrs_for_00231105\\dimensions_ifrs_for_00231105\\role_ifrs_for_00231105-dim_2011-05-16.xsd",
+      "labels\\lab_00231105-ko_2011-05-16.xml",
+      "labels\\lab_00231105-en_2011-05-16.xml"
+     ],
+     "note": null
+    },
+    {
+     "co": "dongsung",
+     "purpose": "c_vs_original",
+     "rcept_no": "20150813001441",
+     "reprt_code": "11012",
+     "period": "2015.06",
+     "bytes": 75343,
+     "sha256": "4c74d48efc9ee97139d2a0d0d7b3aa1e5934d540108a731b0b8eb5f791b74a10",
+     "ok": true,
+     "parsed": true,
+     "facts": {
+      "OFS": {
+       "op_cum": 10213546596,
+       "op_q": 5234942913,
+       "rev_cum": 162788780649,
+       "rev_q": 91777818753
+      }
+     },
+     "files": [
+      "00231105_2011-05-16.xbrl",
+      "00231105_entry_point_2011-05-16.xsd",
+      "ifrs_for_00231105\\dimensions_ifrs_for_00231105\\dim_ifrs_for_00231105_2011-05-16.xml",
+      "ifrs_for_00231105\\dimensions_ifrs_for_00231105\\cal_ifrs_for_00231105_2011-05-16.xml",
+      "ifrs_for_00231105\\dimensions_ifrs_for_00231105\\pre_ifrs_for_00231105_2011-05-16.xml",
+      "ifrs_for_00231105\\dimensions_ifrs_for_00231105\\role_ifrs_for_00231105-dim_2011-05-16.xsd",
+      "labels\\lab_00231105-ko_2011-05-16.xml",
+      "labels\\lab_00231105-en_2011-05-16.xml"
+     ],
+     "note": null,
+     "compare": {
+      "book_fs": "CFS",
+      "c_rev_prev_q": 91777818753,
+      "c_op_prev_q": 5234942913,
+      "c_from": "20220211000446"
+     }
+    },
+    {
+     "co": "dongsung",
+     "purpose": "restore_original",
+     "rcept_no": "20170331004029",
+     "reprt_code": "11011",
+     "period": "2016.12",
+     "bytes": 132258,
+     "sha256": "734f4509aa41d61969ddda36975b0d5dd600ac60667d538137dd27539832c990",
+     "ok": true,
+     "parsed": true,
+     "facts": {
+      "CFS": {
+       "op_q": 13342349369,
+       "rev_q": 335005288907
+      },
+      "OFS": {
+       "rev_q": 332654028171,
+       "op_q": 16690261283
+      }
+     },
+     "files": [
+      "00231105_2011-05-16.xbrl",
+      "00231105_entry_point_2011-05-16.xsd",
+      "ifrs_for_00231105\\dimensions_ifrs_for_00231105\\dim_ifrs_for_00231105_2011-05-16.xml",
+      "ifrs_for_00231105\\dimensions_ifrs_for_00231105\\cal_ifrs_for_00231105_2011-05-16.xml",
+      "ifrs_for_00231105\\dimensions_ifrs_for_00231105\\pre_ifrs_for_00231105_2011-05-16.xml",
+      "ifrs_for_00231105\\dimensions_ifrs_for_00231105\\role_ifrs_for_00231105-dim_2011-05-16.xsd",
+      "labels\\lab_00231105-ko_2011-05-16.xml",
+      "labels\\lab_00231105-en_2011-05-16.xml"
+     ],
+     "note": null,
+     "compare": {
+      "book_key": "2016_11011",
+      "book_rcept": "20220211000449",
+      "book_fs": "CFS",
+      "b_rev_q": 335005288907,
+      "b_op_q": 13342349369
+     }
+    }
+   ],
+   "list_2012_2014": {
+    "status": "000",
+    "n": 15,
+    "total_page": 1,
+    "rows": [
+     [
+      "20141114000487",
+      "20141114",
+      "분기보고서 (2014.09)"
+     ],
+     [
+      "20140814000446",
+      "20140814",
+      "반기보고서 (2014.06)"
+     ],
+     [
+      "20140515000805",
+      "20140515",
+      "분기보고서 (2014.03)"
+     ],
+     [
+      "20140331002999",
+      "20140331",
+      "사업보고서 (2013.12)"
+     ],
+     [
+      "20131114000196",
+      "20131114",
+      "분기보고서 (2013.09)"
+     ],
+     [
+      "20130814001562",
+      "20130814",
+      "[기재정정]반기보고서 (2013.06)"
+     ],
+     [
+      "20130814001205",
+      "20130814",
+      "반기보고서 (2013.06)"
+     ],
+     [
+      "20130531000528",
+      "20130531",
+      "[기재정정]분기보고서 (2013.03)"
+     ],
+     [
+      "20130531000514",
+      "20130531",
+      "[기재정정]사업보고서 (2012.12)"
+     ],
+     [
+      "20130515000614",
+      "20130515",
+      "분기보고서 (2013.03)"
+     ],
+     [
+      "20130329002341",
+      "20130329",
+      "사업보고서 (2012.12)"
+     ],
+     [
+      "20121113000117",
+      "20121113",
+      "분기보고서 (2012.09)"
+     ],
+     [
+      "20120814001223",
+      "20120814",
+      "반기보고서 (2012.06)"
+     ],
+     [
+      "20120515001282",
+      "20120515",
+      "분기보고서 (2012.03)"
+     ],
+     [
+      "20120330002555",
+      "20120330",
+      "사업보고서 (2011.12)"
+     ]
+    ]
+   }
+  },
+  "hanwhaocean": {
+   "why": "위험: 감가상각비 전 기간 결측",
+   "steps": [
+    {
+     "co": "hanwhaocean",
+     "purpose": "pre2015",
+     "rcept_no": "20141114000083",
+     "reprt_code": "11014",
+     "period": "2014.09",
+     "bytes": 171531,
+     "sha256": "dfc0bf304fb41a7ae80619db29098f774fc3eb0543489445acbfbc5b982589a9",
+     "ok": true,
+     "parsed": true,
+     "facts": {
+      "CFS": {
+       "op_q": 134963343840,
+       "op_cum": 318250751981
+      },
+      "OFS": {
+       "op_q": 103836735788,
+       "op_cum": 300245332593
+      }
+     },
+     "files": [
+      "00111704_2011-04-28.xbrl",
+      "00111704_entry_point_2011-04-28.xsd",
+      "ifrs_for_00111704\\dimensions_ifrs_for_00111704\\dim_ifrs_for_00111704_2011-04-28.xml",
+      "ifrs_for_00111704\\dimensions_ifrs_for_00111704\\cal_ifrs_for_00111704_2011-04-28.xml",
+      "ifrs_for_00111704\\dimensions_ifrs_for_00111704\\pre_ifrs_for_00111704_2011-04-28.xml",
+      "ifrs_for_00111704\\dimensions_ifrs_for_00111704\\role_ifrs_for_00111704-dim_2011-04-28.xsd",
+      "labels\\lab_00111704-ko_2011-04-28.xml",
+      "labels\\lab_00111704-en_2011-04-28.xml"
+     ],
+     "note": null
+    },
+    {
+     "co": "hanwhaocean",
+     "purpose": "pre2015",
+     "rcept_no": "20140515001220",
+     "reprt_code": "11013",
+     "period": "2014.03",
+     "bytes": 169631,
+     "sha256": "87334d066ec800cd5743f9c640fe70d2751e83ecd10eb1be9196105a29dd536f",
+     "ok": true,
+     "parsed": true,
+     "facts": {
+      "CFS": {
+       "op_q": 80608769348
+      },
+      "OFS": {
+       "op_q": 95284026111
+      }
+     },
+     "files": [
+      "00111704_2011-04-28.xbrl",
+      "00111704_entry_point_2011-04-28.xsd",
+      "ifrs_for_00111704\\dimensions_ifrs_for_00111704\\dim_ifrs_for_00111704_2011-04-28.xml",
+      "ifrs_for_00111704\\dimensions_ifrs_for_00111704\\cal_ifrs_for_00111704_2011-04-28.xml",
+      "ifrs_for_00111704\\dimensions_ifrs_for_00111704\\pre_ifrs_for_00111704_2011-04-28.xml",
+      "ifrs_for_00111704\\dimensions_ifrs_for_00111704\\role_ifrs_for_00111704-dim_2011-04-28.xsd",
+      "labels\\lab_00111704-ko_2011-04-28.xml",
+      "labels\\lab_00111704-en_2011-04-28.xml"
+     ],
+     "note": null
+    },
+    {
+     "co": "hanwhaocean",
+     "purpose": "pre2015",
+     "rcept_no": "20131114000957",
+     "reprt_code": "11014",
+     "period": "2013.09",
+     "bytes": 172203,
+     "sha256": "016363bf5ad6d42db255f15b65084ce3162ee2843a26c6f2357433abba2007f9",
+     "ok": true,
+     "parsed": true,
+     "facts": {
+      "CFS": {
+       "op_cum": 309875332072,
+       "op_q": 115833196054
+      },
+      "OFS": {
+       "op_cum": 315050574942,
+       "op_q": 122519075163
+      }
+     },
+     "files": [
+      "00111704_2011-04-28.xbrl",
+      "00111704_entry_point_2011-04-28.xsd",
+      "ifrs_for_00111704\\dimensions_ifrs_for_00111704\\dim_ifrs_for_00111704_2011-04-28.xml",
+      "ifrs_for_00111704\\dimensions_ifrs_for_00111704\\cal_ifrs_for_00111704_2011-04-28.xml",
+      "ifrs_for_00111704\\dimensions_ifrs_for_00111704\\pre_ifrs_for_00111704_2011-04-28.xml",
+      "ifrs_for_00111704\\dimensions_ifrs_for_00111704\\role_ifrs_for_00111704-dim_2011-04-28.xsd",
+      "labels\\lab_00111704-ko_2011-04-28.xml",
+      "labels\\lab_00111704-en_2011-04-28.xml"
+     ],
+     "note": null
+    },
+    {
+     "co": "hanwhaocean",
+     "purpose": "c_vs_original",
+     "rcept_no": "20150817001684",
+     "reprt_code": "11012",
+     "period": "2015.06",
+     "bytes": 166166,
+     "sha256": "3b47d0fd7d5affa9826fdd5d73bc0ca6f3718cda8fd38315fd21683cd184358b",
+     "ok": true,
+     "parsed": true,
+     "facts": {
+      "OFS": {
+       "op_cum": -3199871263907,
+       "op_q": -3119459902686,
+       "rev_cum": 5252715856453,
+       "rev_q": 1210360949672
+      },
+      "CFS": {
+       "op_cum": -3083207903164,
+       "op_q": -3039910388681,
+       "rev_cum": 6136240181345,
+       "rev_q": 1650153812902
+      }
+     },
+     "files": [
+      "00111704_2011-04-28.xbrl",
+      "00111704_entry_point_2011-04-28.xsd",
+      "ifrs_for_00111704\\dimensions_ifrs_for_00111704\\dim_ifrs_for_00111704_2011-04-28.xml",
+      "ifrs_for_00111704\\dimensions_ifrs_for_00111704\\cal_ifrs_for_00111704_2011-04-28.xml",
+      "ifrs_for_00111704\\dimensions_ifrs_for_00111704\\pre_ifrs_for_00111704_2011-04-28.xml",
+      "ifrs_for_00111704\\dimensions_ifrs_for_00111704\\role_ifrs_for_00111704-dim_2011-04-28.xsd",
+      "labels\\lab_00111704-ko_2011-04-28.xml",
+      "labels\\lab_00111704-en_2011-04-28.xml"
+     ],
+     "note": null,
+     "compare": {
+      "book_fs": "CFS",
+      "c_rev_prev_q": 3960522190143,
+      "c_op_prev_q": -582083869911,
+      "c_from": "20160816001183"
+     }
+    },
+    {
+     "co": "hanwhaocean",
+     "purpose": "restore_original",
+     "rcept_no": "20170331005227",
+     "reprt_code": "11011",
+     "period": "2016.12",
+     "bytes": 167642,
+     "sha256": "c022d6c50c364962e8f4b167d428170c0ca205c7f4a4a83f47ee1bf657c5d906",
+     "ok": true,
+     "parsed": true,
+     "facts": {
+      "CFS": {
+       "op_q": -1530841427434,
+       "rev_q": 12819220833774
+      },
+      "OFS": {
+       "op_q": -1413547727826,
+       "rev_q": 11385449714442
+      }
+     },
+     "files": [
+      "00111704_2011-04-28.xbrl",
+      "00111704_entry_point_2011-04-28.xsd",
+      "ifrs_for_00111704\\dimensions_ifrs_for_00111704\\dim_ifrs_for_00111704_2011-04-28.xml",
+      "ifrs_for_00111704\\dimensions_ifrs_for_00111704\\cal_ifrs_for_00111704_2011-04-28.xml",
+      "ifrs_for_00111704\\dimensions_ifrs_for_00111704\\pre_ifrs_for_00111704_2011-04-28.xml",
+      "ifrs_for_00111704\\dimensions_ifrs_for_00111704\\role_ifrs_for_00111704-dim_2011-04-28.xsd",
+      "labels\\lab_00111704-ko_2011-04-28.xml",
+      "labels\\lab_00111704-en_2011-04-28.xml"
+     ],
+     "note": null,
+     "compare": {
+      "book_key": "2016_11011",
+      "book_rcept": "20171019000329",
+      "book_fs": "CFS",
+      "b_rev_q": 12819220833774,
+      "b_op_q": -1530841427434
+     }
+    }
+   ],
+   "list_2012_2014": {
+    "status": "000",
+    "n": 13,
+    "total_page": 1,
+    "rows": [
+     [
+      "20141114000083",
+      "20141114",
+      "분기보고서 (2014.09)"
+     ],
+     [
+      "20140814000367",
+      "20140814",
+      "반기보고서 (2014.06)"
+     ],
+     [
+      "20140515001220",
+      "20140515",
+      "분기보고서 (2014.03)"
+     ],
+     [
+      "20140515001208",
+      "20140515",
+      "[기재정정]사업보고서 (2013.12)"
+     ],
+     [
+      "20140331002974",
+      "20140331",
+      "사업보고서 (2013.12)"
+     ],
+     [
+      "20131114000957",
+      "20131114",
+      "분기보고서 (2013.09)"
+     ],
+     [
+      "20130814000887",
+      "20130814",
+      "반기보고서 (2013.06)"
+     ],
+     [
+      "20130515000858",
+      "20130515",
+      "분기보고서 (2013.03)"
+     ],
+     [
+      "20130329001625",
+      "20130329",
+      "사업보고서 (2012.12)"
+     ],
+     [
+      "20121129000891",
+      "20121129",
+      "분기보고서 (2012.09)"
+     ],
+     [
+      "20120829000362",
+      "20120829",
+      "반기보고서 (2012.06)"
+     ],
+     [
+      "20120530000615",
+      "20120530",
+      "분기보고서 (2012.03)"
+     ],
+     [
+      "20120330001827",
+      "20120330",
+      "사업보고서 (2011.12)"
+     ]
+    ]
+   }
+  },
+  "cswind": {
+   "why": "층화 무작위 (C, seed 20261202)",
+   "steps": [
+    {
+     "purpose": "pre2015",
+     "period": "2014.09",
+     "ok": false,
+     "why": "no_filing_in_list"
+    },
+    {
+     "purpose": "pre2015",
+     "period": "2014.03",
+     "ok": false,
+     "why": "no_filing_in_list"
+    },
+    {
+     "purpose": "pre2015",
+     "period": "2013.09",
+     "ok": false,
+     "why": "no_filing_in_list"
+    },
+    {
+     "co": "cswind",
+     "purpose": "c_vs_original",
+     "rcept_no": "20150831001557",
+     "reprt_code": "11012",
+     "period": "2015.06",
+     "bytes": 125500,
+     "sha256": "3ecba78d0ed750e19c32dd2d9c7ebed0a5dbaad17bd318c37571cdf1fbdfc59a",
+     "ok": true,
+     "parsed": true,
+     "facts": {
+      "OFS": {
+       "op_cum": 26920325325,
+       "op_q": 11031121399,
+       "rev_cum": 83427130742,
+       "rev_q": 38538579693
+      },
+      "CFS": {
+       "op_cum": 31695311736,
+       "op_q": 10117052984,
+       "rev_cum": 168373916054,
+       "rev_q": 73202941416
+      }
+     },
+     "files": [
+      "00670340_2015-03-31.xbrl",
+      "00670340_entry_point_2015-03-31.xsd",
+      "ifrs_for_00670340\\dimensions_ifrs_for_00670340\\dim_ifrs_for_00670340_2015-03-31.xml",
+      "ifrs_for_00670340\\dimensions_ifrs_for_00670340\\cal_ifrs_for_00670340_2015-03-31.xml",
+      "ifrs_for_00670340\\dimensions_ifrs_for_00670340\\pre_ifrs_for_00670340_2015-03-31.xml",
+      "ifrs_for_00670340\\dimensions_ifrs_for_00670340\\role_ifrs_for_00670340-dim_2015-03-31.xsd",
+      "labels\\lab_00670340-ko_2015-03-31.xml",
+      "labels\\lab_00670340-en_2015-03-31.xml"
+     ],
+     "note": null,
+     "compare": {
+      "book_fs": "CFS",
+      "c_rev_prev_q": 73202941416,
+      "c_op_prev_q": 10117052984,
+      "c_from": "20160829000419"
+     }
+    },
+    {
+     "co": "cswind",
+     "purpose": "restore_original",
+     "rcept_no": "20161129000433",
+     "reprt_code": "11014",
+     "period": "2016.09",
+     "bytes": 125990,
+     "sha256": "0210a4217ba780549b042fc93e4934114d921fe33d512b0b46f2eb5a8379aa0e",
+     "ok": true,
+     "parsed": true,
+     "facts": {
+      "CFS": {
+       "op_cum": 3302711527,
+       "op_q": -4395397399,
+       "rev_cum": 236007407298,
+       "rev_q": 51781279612
+      },
+      "OFS": {
+       "rev_q": 36058329396,
+       "rev_cum": 148520791136,
+       "op_q": -4770025474,
+       "op_cum": -5095390850
+      }
+     },
+     "files": [
+      "00670340_2015-03-31.xbrl",
+      "00670340_entry_point_2015-03-31.xsd",
+      "ifrs_for_00670340\\dimensions_ifrs_for_00670340\\dim_ifrs_for_00670340_2015-03-31.xml",
+      "ifrs_for_00670340\\dimensions_ifrs_for_00670340\\cal_ifrs_for_00670340_2015-03-31.xml",
+      "ifrs_for_00670340\\dimensions_ifrs_for_00670340\\pre_ifrs_for_00670340_2015-03-31.xml",
+      "ifrs_for_00670340\\dimensions_ifrs_for_00670340\\role_ifrs_for_00670340-dim_2015-03-31.xsd",
+      "labels\\lab_00670340-ko_2015-03-31.xml",
+      "labels\\lab_00670340-en_2015-03-31.xml"
+     ],
+     "note": null,
+     "compare": {
+      "book_key": "2016_11014",
+      "book_rcept": "20161129000611",
+      "book_fs": "CFS",
+      "b_rev_q": 51781279612,
+      "b_op_q": -4395397399
+     }
+    }
+   ],
+   "list_2012_2014": {
+    "status": "013",
+    "n": 0,
+    "total_page": null,
+    "rows": []
+   }
+  },
+  "dowgames": {
+   "why": "층화 무작위 (J, seed 20261202)",
+   "steps": [
+    {
+     "purpose": "pre2015",
+     "period": "2014.09",
+     "ok": false,
+     "why": "no_filing_in_list"
+    },
+    {
+     "purpose": "pre2015",
+     "period": "2014.03",
+     "ok": false,
+     "why": "no_filing_in_list"
+    },
+    {
+     "purpose": "pre2015",
+     "period": "2013.09",
+     "ok": false,
+     "why": "no_filing_in_list"
+    },
+    {
+     "co": "dowgames",
+     "purpose": "restore_original",
+     "rcept_no": "20180330000907",
+     "reprt_code": "11011",
+     "period": "2017.12",
+     "bytes": 192766,
+     "sha256": "02e41f0ab432e9e4c5a8d1aed0174d12b303debef8c24f1601629533915589f3",
+     "ok": true,
+     "parsed": true,
+     "facts": {
+      "CFS": {
+       "op_q": 81019757742
+      },
+      "OFS": {
+       "op_q": 59485915227
+      }
+     },
+     "files": [
+      "01010110_2016-03-22.xbrl",
+      "01010110_entry_point_2016-03-22.xsd",
+      "ifrs_for_01010110\\dimensions_ifrs_for_01010110\\dim_ifrs_for_01010110_2016-03-22.xml",
+      "ifrs_for_01010110\\dimensions_ifrs_for_01010110\\cal_ifrs_for_01010110_2016-03-22.xml",
+      "ifrs_for_01010110\\dimensions_ifrs_for_01010110\\pre_ifrs_for_01010110_2016-03-22.xml",
+      "ifrs_for_01010110\\dimensions_ifrs_for_01010110\\role_ifrs_for_01010110-dim_2016-03-22.xsd",
+      "labels\\lab_01010110-ko_2016-03-22.xml",
+      "labels\\lab_01010110-en_2016-03-22.xml"
+     ],
+     "note": null,
+     "compare": {
+      "book_key": "2017_11011",
+      "book_rcept": "20180605000381",
+      "book_fs": "CFS",
+      "b_rev_q": 319345253471,
+      "b_op_q": 81019757742
+     }
+    }
+   ],
+   "list_2012_2014": {
+    "status": "013",
+    "n": 0,
+    "total_page": null,
+    "rows": []
+   }
+  },
+  "bnk": {
+   "why": "층화 무작위 (K, seed 20261202)",
+   "steps": [
+    {
+     "co": "bnk",
+     "purpose": "pre2015",
+     "rcept_no": "20141114000956",
+     "reprt_code": "11014",
+     "period": "2014.09",
+     "bytes": 147,
+     "sha256": "03f4385d883fd756de28e791dde6f153baad5771898af36fcd2f07b479a84a8f",
+     "ok": false,
+     "why": "status 014 파일이 존재하지 않습니다."
+    },
+    {
+     "co": "bnk",
+     "purpose": "pre2015",
+     "rcept_no": "20140509001615",
+     "reprt_code": "11013",
+     "period": "2014.03",
+     "bytes": 147,
+     "sha256": "03f4385d883fd756de28e791dde6f153baad5771898af36fcd2f07b479a84a8f",
+     "ok": false,
+     "why": "status 014 파일이 존재하지 않습니다."
+    },
+    {
+     "co": "bnk",
+     "purpose": "pre2015",
+     "rcept_no": "20131113000325",
+     "reprt_code": "11014",
+     "period": "2013.09",
+     "bytes": 147,
+     "sha256": "03f4385d883fd756de28e791dde6f153baad5771898af36fcd2f07b479a84a8f",
+     "ok": false,
+     "why": "status 014 파일이 존재하지 않습니다."
+    },
+    {
+     "co": "bnk",
+     "purpose": "c_vs_original",
+     "rcept_no": "20150817001246",
+     "reprt_code": "11012",
+     "period": "2015.06",
+     "bytes": 147,
+     "sha256": "03f4385d883fd756de28e791dde6f153baad5771898af36fcd2f07b479a84a8f",
+     "ok": false,
+     "why": "status 014 파일이 존재하지 않습니다.",
+     "compare": {
+      "book_fs": null,
+      "c_rev_prev_q": null,
+      "c_op_prev_q": null,
+      "c_from": null
+     }
+    },
+    {
+     "purpose": "restore_original",
+     "ok": false,
+     "why": "no_B_report_2016_2019"
+    }
+   ],
+   "list_2012_2014": {
+    "status": "000",
+    "n": 12,
+    "total_page": 1,
+    "rows": [
+     [
+      "20141114000956",
+      "20141114",
+      "분기보고서 (2014.09)"
+     ],
+     [
+      "20140814000554",
+      "20140814",
+      "반기보고서 (2014.06)"
+     ],
+     [
+      "20140509001615",
+      "20140509",
+      "분기보고서 (2014.03)"
+     ],
+     [
+      "20140331001863",
+      "20140331",
+      "사업보고서 (2013.12)"
+     ],
+     [
+      "20131113000325",
+      "20131113",
+      "분기보고서 (2013.09)"
+     ],
+     [
+      "20130814000588",
+      "20130814",
+      "반기보고서 (2013.06)"
+     ],
+     [
+      "20130515001009",
+      "20130515",
+      "분기보고서 (2013.03)"
+     ],
+     [
+      "20130401001428",
+      "20130401",
+      "사업보고서 (2012.12)"
+     ],
+     [
+      "20121129000668",
+      "20121129",
+      "분기보고서 (2012.09)"
+     ],
+     [
+      "20120829000305",
+      "20120829",
+      "반기보고서 (2012.06)"
+     ],
+     [
+      "20120530000400",
+      "20120530",
+      "분기보고서 (2012.03)"
+     ],
+     [
+      "20120330002741",
+      "20120330",
+      "사업보고서 (2011.12)"
+     ]
+    ]
+   }
+  },
+  "emart": {
+   "why": "층화 무작위 (G, seed 20261202)",
+   "steps": [
+    {
+     "co": "emart",
+     "purpose": "pre2015",
+     "rcept_no": "20141114001313",
+     "reprt_code": "11014",
+     "period": "2014.09",
+     "bytes": 123205,
+     "sha256": "8e14d04d21822c29d58fc3a4aa2f4ebd357e9e2115340f1a902d800db3217334",
+     "ok": true,
+     "parsed": true,
+     "facts": {
+      "CFS": {
+       "rev_q": 3541926595454,
+       "rev_cum": 9914887145115,
+       "op_q": 189066153203,
+       "op_cum": 464668071248
+      },
+      "OFS": {
+       "rev_q": 2945854052505,
+       "rev_cum": 8188871780988,
+       "op_q": 205106868618,
+       "op_cum": 507913023012
+      }
+     },
+     "files": [
+      "00872984_2011-08-29.xbrl",
+      "00872984_entry_point_2011-08-29.xsd",
+      "ifrs_for_00872984\\dimensions_ifrs_for_00872984\\dim_ifrs_for_00872984_2011-08-29.xml",
+      "ifrs_for_00872984\\dimensions_ifrs_for_00872984\\cal_ifrs_for_00872984_2011-08-29.xml",
+      "ifrs_for_00872984\\dimensions_ifrs_for_00872984\\pre_ifrs_for_00872984_2011-08-29.xml",
+      "ifrs_for_00872984\\dimensions_ifrs_for_00872984\\role_ifrs_for_00872984-dim_2011-08-29.xsd",
+      "labels\\lab_00872984-ko_2011-08-29.xml",
+      "labels\\lab_00872984-en_2011-08-29.xml"
+     ],
+     "note": null
+    },
+    {
+     "co": "emart",
+     "purpose": "pre2015",
+     "rcept_no": "20140515001447",
+     "reprt_code": "11013",
+     "period": "2014.03",
+     "bytes": 121262,
+     "sha256": "782d4f96cb3c596ebdccdc9e034707d5202338a09cddc0eb702316593c72b2b3",
+     "ok": true,
+     "parsed": true,
+     "facts": {
+      "CFS": {
+       "rev_q": 3263763883470,
+       "op_q": 163516749504
+      },
+      "OFS": {
+       "rev_q": 2701004550121,
+       "op_q": 173893016772
+      }
+     },
+     "files": [
+      "00872984_2011-08-29.xbrl",
+      "00872984_entry_point_2011-08-29.xsd",
+      "ifrs_for_00872984\\dimensions_ifrs_for_00872984\\dim_ifrs_for_00872984_2011-08-29.xml",
+      "ifrs_for_00872984\\dimensions_ifrs_for_00872984\\cal_ifrs_for_00872984_2011-08-29.xml",
+      "ifrs_for_00872984\\dimensions_ifrs_for_00872984\\pre_ifrs_for_00872984_2011-08-29.xml",
+      "ifrs_for_00872984\\dimensions_ifrs_for_00872984\\role_ifrs_for_00872984-dim_2011-08-29.xsd",
+      "labels\\lab_00872984-ko_2011-08-29.xml",
+      "labels\\lab_00872984-en_2011-08-29.xml"
+     ],
+     "note": null
+    },
+    {
+     "co": "emart",
+     "purpose": "pre2015",
+     "rcept_no": "20131114001212",
+     "reprt_code": "11014",
+     "period": "2013.09",
+     "bytes": 121333,
+     "sha256": "dec1091ad6df32c47e3ec2bba25372728db5cb03a29ad0cf192c4409f218e584",
+     "ok": true,
+     "parsed": true,
+     "facts": {
+      "OFS": {
+       "op_cum": 597191123044,
+       "rev_cum": 8183361547282,
+       "op_q": 223462400206,
+       "rev_q": 2939679603132
+      },
+      "CFS": {
+       "rev_q": 3532421882664,
+       "op_q": 215834804567,
+       "rev_cum": 9888782591455,
+       "op_cum": 575991975090
+      }
+     },
+     "files": [
+      "00872984_2011-08-29.xbrl",
+      "00872984_entry_point_2011-08-29.xsd",
+      "ifrs_for_00872984\\dimensions_ifrs_for_00872984\\dim_ifrs_for_00872984_2011-08-29.xml",
+      "ifrs_for_00872984\\dimensions_ifrs_for_00872984\\cal_ifrs_for_00872984_2011-08-29.xml",
+      "ifrs_for_00872984\\dimensions_ifrs_for_00872984\\pre_ifrs_for_00872984_2011-08-29.xml",
+      "ifrs_for_00872984\\dimensions_ifrs_for_00872984\\role_ifrs_for_00872984-dim_2011-08-29.xsd",
+      "labels\\lab_00872984-ko_2011-08-29.xml",
+      "labels\\lab_00872984-en_2011-08-29.xml"
+     ],
+     "note": null
+    },
+    {
+     "co": "emart",
+     "purpose": "c_vs_original",
+     "rcept_no": "20150817001666",
+     "reprt_code": "11012",
+     "period": "2015.06",
+     "bytes": 114167,
+     "sha256": "d67b348ded0058a1dcfaef02ef2d1470192d169525117472cc8d45f1b5981bc6",
+     "ok": true,
+     "parsed": true,
+     "facts": {
+      "OFS": {
+       "op_cum": 289712032000,
+       "op_q": 95634540525,
+       "rev_cum": 5451201538372,
+       "rev_q": 2625466499714
+      },
+      "CFS": {
+       "op_cum": 226585761053,
+       "op_q": 65728502492,
+       "rev_cum": 6631068338824,
+       "rev_q": 3232104683966
+      }
+     },
+     "files": [
+      "00872984_2015-03-16.xbrl",
+      "00872984_entry_point_2015-03-16.xsd",
+      "ifrs_for_00872984\\dimensions_ifrs_for_00872984\\dim_ifrs_for_00872984_2015-03-16.xml",
+      "ifrs_for_00872984\\dimensions_ifrs_for_00872984\\cal_ifrs_for_00872984_2015-03-16.xml",
+      "ifrs_for_00872984\\dimensions_ifrs_for_00872984\\pre_ifrs_for_00872984_2015-03-16.xml",
+      "ifrs_for_00872984\\dimensions_ifrs_for_00872984\\role_ifrs_for_00872984-dim_2015-03-16.xsd",
+      "labels\\lab_00872984-ko_2015-03-16.xml",
+      "labels\\lab_00872984-en_2015-03-16.xml"
+     ],
+     "note": null,
+     "compare": {
+      "book_fs": "CFS",
+      "c_rev_prev_q": 3232104683966,
+      "c_op_prev_q": 65728502492,
+      "c_from": "20160816002091"
+     }
+    },
+    {
+     "co": "emart",
+     "purpose": "restore_original",
+     "rcept_no": "20190515000734",
+     "reprt_code": "11013",
+     "period": "2019.03",
+     "bytes": 188983,
+     "sha256": "d5800ab228e78cc58c73a1c4a7336944ac0541fad6e86b4b022571bffa56fa52",
+     "ok": true,
+     "parsed": true,
+     "facts": {
+      "CFS": {
+       "op_q": 74292336146,
+       "rev_q": 4585350624571
+      },
+      "OFS": {
+       "op_q": 106817657651,
+       "rev_q": 3323289970431
+      }
+     },
+     "files": [
+      "00872984_2015-03-16.xbrl",
+      "00872984_entry_point_2015-03-16.xsd",
+      "ifrs_for_00872984\\dimensions_ifrs_for_00872984\\dim_ifrs_for_00872984_2015-03-16.xml",
+      "ifrs_for_00872984\\dimensions_ifrs_for_00872984\\cal_ifrs_for_00872984_2015-03-16.xml",
+      "ifrs_for_00872984\\dimensions_ifrs_for_00872984\\pre_ifrs_for_00872984_2015-03-16.xml",
+      "ifrs_for_00872984\\dimensions_ifrs_for_00872984\\role_ifrs_for_00872984-dim_2015-03-16.xsd",
+      "labels\\lab_00872984-ko_2015-03-16.xml",
+      "labels\\lab_00872984-en_2015-03-16.xml"
+     ],
+     "note": null,
+     "compare": {
+      "book_key": "2019_11013",
+      "book_rcept": "20190614000350",
+      "book_fs": "CFS",
+      "b_rev_q": 4585350624571,
+      "b_op_q": 74292336146
+     }
+    }
+   ],
+   "list_2012_2014": {
+    "status": "000",
+    "n": 14,
+    "total_page": 1,
+    "rows": [
+     [
+      "20141114001313",
+      "20141114",
+      "분기보고서 (2014.09)"
+     ],
+     [
+      "20140814001369",
+      "20140814",
+      "반기보고서 (2014.06)"
+     ],
+     [
+      "20140521000363",
+      "20140521",
+      "[기재정정]사업보고서 (2013.12)"
+     ],
+     [
+      "20140521000292",
+      "20140521",
+      "[기재정정]사업보고서 (2013.12)"
+     ],
+     [
+      "20140515001447",
+      "20140515",
+      "분기보고서 (2014.03)"
+     ],
+     [
+      "20140331003389",
+      "20140331",
+      "사업보고서 (2013.12)"
+     ],
+     [
+      "20131114001212",
+      "20131114",
+      "분기보고서 (2013.09)"
+     ],
+     [
+      "20130814001225",
+      "20130814",
+      "반기보고서 (2013.06)"
+     ],
+     [
+      "20130515001205",
+      "20130515",
+      "분기보고서 (2013.03)"
+     ],
+     [
+      "20130401002408",
+      "20130401",
+      "사업보고서 (2012.12)"
+     ],
+     [
+      "20121129000588",
+      "20121129",
+      "분기보고서 (2012.09)"
+     ],
+     [
+      "20120829000383",
+      "20120829",
+      "반기보고서 (2012.06)"
+     ],
+     [
+      "20120530000560",
+      "20120530",
+      "분기보고서 (2012.03)"
+     ],
+     [
+      "20120330002117",
+      "20120330",
+      "사업보고서 (2011.12)"
+     ]
+    ]
+   }
+  },
+  "hj": {
+   "why": "층화 무작위 (F, seed 20261202)",
+   "steps": [
+    {
+     "co": "hj",
+     "purpose": "pre2015",
+     "rcept_no": "20141114001384",
+     "reprt_code": "11014",
+     "period": "2014.09",
+     "bytes": 146382,
+     "sha256": "728d0aac408ed58d6985ed7e7ec3324ae689fa2b4d7a3cd75e77bc107b76302b",
+     "ok": true,
+     "parsed": true,
+     "facts": {
+      "OFS": {
+       "op_cum": -78525000000,
+       "op_q": -56389000000,
+       "rev_cum": 1299459000000,
+       "rev_q": 369505000000
+      },
+      "CFS": {
+       "op_cum": -96544000000,
+       "op_q": -61349000000,
+       "rev_cum": 1808063000000,
+       "rev_q": 563289000000
+      }
+     },
+     "files": [
+      "00633835_2011-05-24.xbrl",
+      "00633835_entry_point_2011-05-24.xsd",
+      "ifrs_for_00633835\\dimensions_ifrs_for_00633835\\dim_ifrs_for_00633835_2011-05-24.xml",
+      "ifrs_for_00633835\\dimensions_ifrs_for_00633835\\cal_ifrs_for_00633835_2011-05-24.xml",
+      "ifrs_for_00633835\\dimensions_ifrs_for_00633835\\pre_ifrs_for_00633835_2011-05-24.xml",
+      "ifrs_for_00633835\\dimensions_ifrs_for_00633835\\role_ifrs_for_00633835-dim_2011-05-24.xsd",
+      "labels\\lab_00633835-ko_2011-05-24.xml",
+      "labels\\lab_00633835-en_2011-05-24.xml"
+     ],
+     "note": null
+    },
+    {
+     "co": "hj",
+     "purpose": "pre2015",
+     "rcept_no": "20140515001110",
+     "reprt_code": "11013",
+     "period": "2014.03",
+     "bytes": 141659,
+     "sha256": "7e4f2c696bbaae376f10a4fb6bd0b1d93b349a896bb4735c408baa74ebe2ff74",
+     "ok": true,
+     "parsed": true,
+     "facts": {
+      "OFS": {
+       "op_q": 22067000000,
+       "rev_q": 480092000000
+      },
+      "CFS": {
+       "op_q": 19880000000,
+       "rev_q": 604374000000
+      }
+     },
+     "files": [
+      "00633835_2011-05-24.xbrl",
+      "00633835_entry_point_2011-05-24.xsd",
+      "ifrs_for_00633835\\dimensions_ifrs_for_00633835\\dim_ifrs_for_00633835_2011-05-24.xml",
+      "ifrs_for_00633835\\dimensions_ifrs_for_00633835\\cal_ifrs_for_00633835_2011-05-24.xml",
+      "ifrs_for_00633835\\dimensions_ifrs_for_00633835\\pre_ifrs_for_00633835_2011-05-24.xml",
+      "ifrs_for_00633835\\dimensions_ifrs_for_00633835\\role_ifrs_for_00633835-dim_2011-05-24.xsd",
+      "labels\\lab_00633835-ko_2011-05-24.xml",
+      "labels\\lab_00633835-en_2011-05-24.xml"
+     ],
+     "note": null
+    },
+    {
+     "co": "hj",
+     "purpose": "pre2015",
+     "rcept_no": "20131114001194",
+     "reprt_code": "11014",
+     "period": "2013.09",
+     "bytes": 143605,
+     "sha256": "f7bf3ea47bd0da203edbd962d2ef8e8d43634e9341abff5bdf22ae07af6c4f34",
+     "ok": true,
+     "parsed": true,
+     "facts": {
+      "CFS": {
+       "rev_q": 592954000000,
+       "op_q": -28899000000,
+       "rev_cum": 1867166000000,
+       "op_cum": 35921000000
+      },
+      "OFS": {
+       "rev_q": 437437000000,
+       "op_q": -14679000000,
+       "rev_cum": 1413656000000,
+       "op_cum": 33054000000
+      }
+     },
+     "files": [
+      "00633835_2011-05-24.xbrl",
+      "00633835_entry_point_2011-05-24.xsd",
+      "ifrs_for_00633835\\dimensions_ifrs_for_00633835\\dim_ifrs_for_00633835_2011-05-24.xml",
+      "ifrs_for_00633835\\dimensions_ifrs_for_00633835\\cal_ifrs_for_00633835_2011-05-24.xml",
+      "ifrs_for_00633835\\dimensions_ifrs_for_00633835\\pre_ifrs_for_00633835_2011-05-24.xml",
+      "ifrs_for_00633835\\dimensions_ifrs_for_00633835\\role_ifrs_for_00633835-dim_2011-05-24.xsd",
+      "labels\\lab_00633835-ko_2011-05-24.xml",
+      "labels\\lab_00633835-en_2011-05-24.xml"
+     ],
+     "note": null
+    },
+    {
+     "co": "hj",
+     "purpose": "c_vs_original",
+     "rcept_no": "20150813001464",
+     "reprt_code": "11012",
+     "period": "2015.06",
+     "bytes": 145303,
+     "sha256": "481e641a04f74fadcde77cedc834ab0ca0e81022baa9e0e37a4eecc0876d0874",
+     "ok": true,
+     "parsed": true,
+     "facts": {
+      "CFS": {
+       "op_cum": -62694000000,
+       "op_q": -62187000000,
+       "rev_cum": 1490108000000,
+       "rev_q": 781034000000
+      },
+      "OFS": {
+       "rev_q": 527701000000,
+       "rev_cum": 987028000000,
+       "op_q": -58843000000,
+       "op_cum": -53557000000
+      }
+     },
+     "files": [
+      "00633835_2011-05-24.xbrl",
+      "00633835_entry_point_2011-05-24.xsd",
+      "ifrs_for_00633835\\dimensions_ifrs_for_00633835\\dim_ifrs_for_00633835_2011-05-24.xml",
+      "ifrs_for_00633835\\dimensions_ifrs_for_00633835\\cal_ifrs_for_00633835_2011-05-24.xml",
+      "ifrs_for_00633835\\dimensions_ifrs_for_00633835\\pre_ifrs_for_00633835_2011-05-24.xml",
+      "ifrs_for_00633835\\dimensions_ifrs_for_00633835\\role_ifrs_for_00633835-dim_2011-05-24.xsd",
+      "labels\\lab_00633835-ko_2011-05-24.xml",
+      "labels\\lab_00633835-en_2011-05-24.xml"
+     ],
+     "note": null,
+     "compare": {
+      "book_fs": "CFS",
+      "c_rev_prev_q": 781034000000,
+      "c_op_prev_q": -62187000000,
+      "c_from": "20160816002011"
+     }
+    },
+    {
+     "co": "hj",
+     "purpose": "restore_original",
+     "rcept_no": "20161114002602",
+     "reprt_code": "11014",
+     "period": "2016.09",
+     "bytes": 150239,
+     "sha256": "24212ce5cfaffb7ec1436d5c8439966f81ea2c47d74facbd5cfb7a98b17afc5e",
+     "ok": true,
+     "parsed": true,
+     "facts": {
+      "OFS": {
+       "rev_q": 375043000000,
+       "rev_cum": 1387894000000,
+       "op_q": -5243000000,
+       "op_cum": 67985000000
+      },
+      "CFS": {
+       "rev_q": 616611000000,
+       "rev_cum": 2133546000000,
+       "op_q": -2777000000,
+       "op_cum": 86995000000
+      }
+     },
+     "files": [
+      "00633835_2011-05-24.xbrl",
+      "00633835_entry_point_2011-05-24.xsd",
+      "ifrs_for_00633835\\dimensions_ifrs_for_00633835\\dim_ifrs_for_00633835_2011-05-24.xml",
+      "ifrs_for_00633835\\dimensions_ifrs_for_00633835\\cal_ifrs_for_00633835_2011-05-24.xml",
+      "ifrs_for_00633835\\dimensions_ifrs_for_00633835\\pre_ifrs_for_00633835_2011-05-24.xml",
+      "ifrs_for_00633835\\dimensions_ifrs_for_00633835\\role_ifrs_for_00633835-dim_2011-05-24.xsd",
+      "labels\\lab_00633835-ko_2011-05-24.xml",
+      "labels\\lab_00633835-en_2011-05-24.xml"
+     ],
+     "note": null,
+     "compare": {
+      "book_key": "2016_11014",
+      "book_rcept": "20161114002629",
+      "book_fs": "CFS",
+      "b_rev_q": 616611000000,
+      "b_op_q": -2777000000
+     }
+    }
+   ],
+   "list_2012_2014": {
+    "status": "000",
+    "n": 12,
+    "total_page": 1,
+    "rows": [
+     [
+      "20141114001384",
+      "20141114",
+      "분기보고서 (2014.09)"
+     ],
+     [
+      "20140814000863",
+      "20140814",
+      "반기보고서 (2014.06)"
+     ],
+     [
+      "20140515001110",
+      "20140515",
+      "분기보고서 (2014.03)"
+     ],
+     [
+      "20140331001735",
+      "20140331",
+      "사업보고서 (2013.12)"
+     ],
+     [
+      "20131114001194",
+      "20131114",
+      "분기보고서 (2013.09)"
+     ],
+     [
+      "20130814001000",
+      "20130814",
+      "반기보고서 (2013.06)"
+     ],
+     [
+      "20130515000938",
+      "20130515",
+      "분기보고서 (2013.03)"
+     ],
+     [
+      "20130401001512",
+      "20130401",
+      "사업보고서 (2012.12)"
+     ],
+     [
+      "20121129000528",
+      "20121129",
+      "분기보고서 (2012.09)"
+     ],
+     [
+      "20120829000279",
+      "20120829",
+      "반기보고서 (2012.06)"
+     ],
+     [
+      "20120521000243",
+      "20120521",
+      "분기보고서 (2012.03)"
+     ],
+     [
+      "20120330000947",
+      "20120330",
+      "사업보고서 (2011.12)"
+     ]
+    ]
+   }
+  },
+  "cjlog": {
+   "why": "층화 무작위 (H, seed 20261202)",
+   "steps": [
+    {
+     "co": "cjlog",
+     "purpose": "pre2015",
+     "rcept_no": "20141114000292",
+     "reprt_code": "11014",
+     "period": "2014.09",
+     "bytes": 175951,
+     "sha256": "b8ac7e91feb88997b48c63258c000dccaf957325d74bbd83291526c60107400e",
+     "ok": true,
+     "parsed": true,
+     "facts": {
+      "CFS": {
+       "op_cum": 107857129667,
+       "op_q": 41166014717,
+       "rev_cum": 3329198521182,
+       "rev_q": 1134257579908
+      },
+      "OFS": {
+       "op_cum": 69691086643,
+       "op_q": 26011919963,
+       "rev_cum": 2975533550958,
+       "rev_q": 1013588394915
+      }
+     },
+     "files": [
+      "00113410_2011-05-24.xbrl",
+      "00113410_entry_point_2011-05-24.xsd",
+      "ifrs_for_00113410\\dimensions_ifrs_for_00113410\\dim_ifrs_for_00113410_2011-05-24.xml",
+      "ifrs_for_00113410\\dimensions_ifrs_for_00113410\\cal_ifrs_for_00113410_2011-05-24.xml",
+      "ifrs_for_00113410\\dimensions_ifrs_for_00113410\\pre_ifrs_for_00113410_2011-05-24.xml",
+      "ifrs_for_00113410\\dimensions_ifrs_for_00113410\\role_ifrs_for_00113410-dim_2011-05-24.xsd",
+      "labels\\lab_00113410-ko_2011-05-24.xml",
+      "labels\\lab_00113410-en_2011-05-24.xml"
+     ],
+     "note": null
+    },
+    {
+     "co": "cjlog",
+     "purpose": "pre2015",
+     "rcept_no": "20140515001426",
+     "reprt_code": "11013",
+     "period": "2014.03",
+     "bytes": 169499,
+     "sha256": "b6e8ab996bd14a49ec9275e1ccf266cf0b4b92d71b06eadc8d2a3c1d75dd6a7a",
+     "ok": true,
+     "parsed": true,
+     "facts": {
+      "CFS": {
+       "op_q": 27654695073,
+       "rev_q": 1076462092212
+      },
+      "OFS": {
+       "rev_q": 962815223853,
+       "op_q": 17188714938
+      }
+     },
+     "files": [
+      "00113410_2011-05-24.xbrl",
+      "00113410_entry_point_2011-05-24.xsd",
+      "ifrs_for_00113410\\dimensions_ifrs_for_00113410\\dim_ifrs_for_00113410_2011-05-24.xml",
+      "ifrs_for_00113410\\dimensions_ifrs_for_00113410\\cal_ifrs_for_00113410_2011-05-24.xml",
+      "ifrs_for_00113410\\dimensions_ifrs_for_00113410\\pre_ifrs_for_00113410_2011-05-24.xml",
+      "ifrs_for_00113410\\dimensions_ifrs_for_00113410\\role_ifrs_for_00113410-dim_2011-05-24.xsd",
+      "labels\\lab_00113410-ko_2011-05-24.xml",
+      "labels\\lab_00113410-en_2011-05-24.xml"
+     ],
+     "note": null
+    },
+    {
+     "co": "cjlog",
+     "purpose": "pre2015",
+     "rcept_no": "20131114000618",
+     "reprt_code": "11014",
+     "period": "2013.09",
+     "bytes": 176130,
+     "sha256": "78f79484855a560be2eb62909b2c6066c5e189e7e3a7a296c321cbe35162835c",
+     "ok": true,
+     "parsed": true,
+     "facts": {
+      "OFS": {
+       "op_cum": 20900146132,
+       "op_q": -3101735350,
+       "rev_cum": 2416914507153,
+       "rev_q": 914791943346
+      },
+      "CFS": {
+       "op_cum": 25698307865,
+       "op_q": -2788411830,
+       "rev_cum": 2766386349535,
+       "rev_q": 1059293439963
+      }
+     },
+     "files": [
+      "00113410_2011-05-24.xbrl",
+      "00113410_entry_point_2011-05-24.xsd",
+      "ifrs_for_00113410\\dimensions_ifrs_for_00113410\\dim_ifrs_for_00113410_2011-05-24.xml",
+      "ifrs_for_00113410\\dimensions_ifrs_for_00113410\\cal_ifrs_for_00113410_2011-05-24.xml",
+      "ifrs_for_00113410\\dimensions_ifrs_for_00113410\\pre_ifrs_for_00113410_2011-05-24.xml",
+      "ifrs_for_00113410\\dimensions_ifrs_for_00113410\\role_ifrs_for_00113410-dim_2011-05-24.xsd",
+      "labels\\lab_00113410-ko_2011-05-24.xml",
+      "labels\\lab_00113410-en_2011-05-24.xml"
+     ],
+     "note": null
+    },
+    {
+     "co": "cjlog",
+     "purpose": "c_vs_original",
+     "rcept_no": "20150817000987",
+     "reprt_code": "11012",
+     "period": "2015.06",
+     "bytes": 166272,
+     "sha256": "497824adc48668d8850b1539661285208c09b493c54a557ce93dd46726fbc1c5",
+     "ok": true,
+     "parsed": true,
+     "facts": {
+      "CFS": {
+       "op_cum": 92348285125,
+       "op_q": 44721720554,
+       "rev_cum": 2447820163878,
+       "rev_q": 1266525847982
+      },
+      "OFS": {
+       "rev_q": 1082439488957,
+       "rev_cum": 2116094404028,
+       "op_q": 28245909492,
+       "op_cum": 59272093281
+      }
+     },
+     "files": [
+      "00113410_2011-05-24.xbrl",
+      "00113410_entry_point_2011-05-24.xsd",
+      "ifrs_for_00113410\\dimensions_ifrs_for_00113410\\dim_ifrs_for_00113410_2011-05-24.xml",
+      "ifrs_for_00113410\\dimensions_ifrs_for_00113410\\cal_ifrs_for_00113410_2011-05-24.xml",
+      "ifrs_for_00113410\\dimensions_ifrs_for_00113410\\pre_ifrs_for_00113410_2011-05-24.xml",
+      "ifrs_for_00113410\\dimensions_ifrs_for_00113410\\role_ifrs_for_00113410-dim_2011-05-24.xsd",
+      "labels\\lab_00113410-ko_2011-05-24.xml",
+      "labels\\lab_00113410-en_2011-05-24.xml"
+     ],
+     "note": null,
+     "compare": {
+      "book_fs": "CFS",
+      "c_rev_prev_q": 1266525847982,
+      "c_op_prev_q": 44721720554,
+      "c_from": "20160816001889"
+     }
+    },
+    {
+     "co": "cjlog",
+     "purpose": "restore_original",
+     "rcept_no": "20190401004105",
+     "reprt_code": "11011",
+     "period": "2018.12",
+     "bytes": 240598,
+     "sha256": "51eb9b5466834008bb49d3dc844bb385308a7d008481f62710a145f44966e8fa",
+     "ok": true,
+     "parsed": true,
+     "facts": {
+      "CFS": {
+       "op_q": 242686925620,
+       "rev_q": 9219680477069
+      },
+      "OFS": {
+       "op_q": 111335541515,
+       "rev_q": 6228285653420
+      }
+     },
+     "files": [
+      "00113410_2017-11-02.xbrl",
+      "00113410_entry_point_2017-11-02.xsd",
+      "ifrs_for_00113410\\dimensions_ifrs_for_00113410\\dim_ifrs_for_00113410_2017-11-02.xml",
+      "ifrs_for_00113410\\dimensions_ifrs_for_00113410\\cal_ifrs_for_00113410_2017-11-02.xml",
+      "ifrs_for_00113410\\dimensions_ifrs_for_00113410\\pre_ifrs_for_00113410_2017-11-02.xml",
+      "ifrs_for_00113410\\dimensions_ifrs_for_00113410\\role_ifrs_for_00113410-dim_2017-11-02.xsd",
+      "labels\\lab_00113410-ko_2017-11-02.xml",
+      "labels\\lab_00113410-en_2017-11-02.xml"
+     ],
+     "note": null,
+     "compare": {
+      "book_key": "2018_11011",
+      "book_rcept": "20191002000600",
+      "book_fs": "CFS",
+      "b_rev_q": 9219680477069,
+      "b_op_q": 242686925620
+     }
+    }
+   ],
+   "list_2012_2014": {
+    "status": "000",
+    "n": 14,
+    "total_page": 1,
+    "rows": [
+     [
+      "20141114000292",
+      "20141114",
+      "분기보고서 (2014.09)"
+     ],
+     [
+      "20140814001167",
+      "20140814",
+      "반기보고서 (2014.06)"
+     ],
+     [
+      "20140515001426",
+      "20140515",
+      "분기보고서 (2014.03)"
+     ],
+     [
+      "20140515001391",
+      "20140515",
+      "[기재정정]사업보고서 (2013.12)"
+     ],
+     [
+      "20140331003080",
+      "20140331",
+      "사업보고서 (2013.12)"
+     ],
+     [
+      "20131114000618",
+      "20131114",
+      "분기보고서 (2013.09)"
+     ],
+     [
+      "20130814000712",
+      "20130814",
+      "반기보고서 (2013.06)"
+     ],
+     [
+      "20130515001086",
+      "20130515",
+      "분기보고서 (2013.03)"
+     ],
+     [
+      "20130329001765",
+      "20130329",
+      "사업보고서 (2012.12)"
+     ],
+     [
+      "20121129000572",
+      "20121129",
+      "분기보고서 (2012.09)"
+     ],
+     [
+      "20120829000574",
+      "20120829",
+      "반기보고서 (2012.06)"
+     ],
+     [
+      "20120705000236",
+      "20120705",
+      "[기재정정]분기보고서 (2012.03)"
+     ],
+     [
+      "20120530000505",
+      "20120530",
+      "분기보고서 (2012.03)"
+     ],
+     [
+      "20120330002484",
+      "20120330",
+      "사업보고서 (2011.12)"
+     ]
+    ]
+   }
+  },
+  "alteogen": {
+   "why": "층화 무작위 (M, seed 20261202)",
+   "steps": [
+    {
+     "purpose": "pre2015",
+     "period": "2014.09",
+     "ok": false,
+     "why": "no_filing_in_list"
+    },
+    {
+     "purpose": "pre2015",
+     "period": "2014.03",
+     "ok": false,
+     "why": "no_filing_in_list"
+    },
+    {
+     "purpose": "pre2015",
+     "period": "2013.09",
+     "ok": false,
+     "why": "no_filing_in_list"
+    },
+    {
+     "co": "alteogen",
+     "purpose": "c_vs_original",
+     "rcept_no": "20150817001378",
+     "reprt_code": "11012",
+     "period": "2015.06",
+     "bytes": 120051,
+     "sha256": "fd9505cc2019aea6977018d006123e976456015fa6002211163490be1f34af2e",
+     "ok": true,
+     "parsed": true,
+     "facts": {
+      "OFS": {
+       "op_cum": -208358841,
+       "rev_cum": 2217220748,
+       "rev_q": 537123805,
+       "op_q": -617838927
+      },
+      "CFS": {
+       "rev_cum": 2314952240,
+       "op_cum": -146773992,
+       "rev_q": 537116957,
+       "op_q": -650022728
+      }
+     },
+     "files": [
+      "00989619_2015-03-26.xbrl",
+      "00989619_entry_point_2015-03-26.xsd",
+      "ifrs_for_00989619\\dimensions_ifrs_for_00989619\\dim_ifrs_for_00989619_2015-03-26.xml",
+      "ifrs_for_00989619\\dimensions_ifrs_for_00989619\\cal_ifrs_for_00989619_2015-03-26.xml",
+      "ifrs_for_00989619\\dimensions_ifrs_for_00989619\\pre_ifrs_for_00989619_2015-03-26.xml",
+      "ifrs_for_00989619\\dimensions_ifrs_for_00989619\\role_ifrs_for_00989619-dim_2015-03-26.xsd",
+      "labels\\lab_00989619-ko_2015-03-26.xml",
+      "labels\\lab_00989619-en_2015-03-26.xml"
+     ],
+     "note": null,
+     "compare": {
+      "book_fs": "CFS",
+      "c_rev_prev_q": 537116957,
+      "c_op_prev_q": -650022728,
+      "c_from": "20160812001324"
+     }
+    },
+    {
+     "purpose": "restore_original",
+     "ok": false,
+     "why": "no_B_report_2016_2019"
+    }
+   ],
+   "list_2012_2014": {
+    "status": "013",
+    "n": 0,
+    "total_page": null,
+    "rows": []
+   }
+  },
+  "coway": {
+   "why": "층화 무작위 (S, seed 20261202)",
+   "steps": [
+    {
+     "co": "coway",
+     "purpose": "pre2015",
+     "rcept_no": "20141201000917",
+     "reprt_code": "11014",
+     "period": "2014.09",
+     "bytes": 142766,
+     "sha256": "6d3a55933ed9a24add22f61b387f108e6e18b47ec4ac50cc9dbaa77120749080",
+     "ok": true,
+     "parsed": true,
+     "facts": {
+      "CFS": {
+       "rev_q": 525521972936,
+       "rev_cum": 1617422549194,
+       "op_q": 95289973711,
+       "op_cum": 282718321554
+      },
+      "OFS": {
+       "rev_q": 496071581238,
+       "rev_cum": 1514125676455,
+       "op_q": 96953511281,
+       "op_cum": 284319046409
+      }
+     },
+     "files": [
+      "00170558_2011-08-10.xbrl",
+      "00170558_entry_point_2011-08-10.xsd",
+      "ifrs_for_00170558\\dimensions_ifrs_for_00170558\\dim_ifrs_for_00170558_2011-08-10.xml",
+      "ifrs_for_00170558\\dimensions_ifrs_for_00170558\\cal_ifrs_for_00170558_2011-08-10.xml",
+      "ifrs_for_00170558\\dimensions_ifrs_for_00170558\\pre_ifrs_for_00170558_2011-08-10.xml",
+      "ifrs_for_00170558\\dimensions_ifrs_for_00170558\\role_ifrs_for_00170558-dim_2011-08-10.xsd",
+      "labels\\lab_00170558-ko_2011-08-10.xml",
+      "labels\\lab_00170558-en_2011-08-10.xml"
+     ],
+     "note": null
+    },
+    {
+     "co": "coway",
+     "purpose": "pre2015",
+     "rcept_no": "20140530000314",
+     "reprt_code": "11013",
+     "period": "2014.03",
+     "bytes": 140890,
+     "sha256": "bce68009a08185ce2c79b11bb93beef5c1ec82c8cd576202b5e4a9864e90d7a3",
+     "ok": true,
+     "parsed": true,
+     "facts": {
+      "CFS": {
+       "op_q": 90277989329,
+       "rev_q": 535005665649
+      },
+      "OFS": {
+       "rev_q": 494799771847,
+       "op_q": 89773622156
+      }
+     },
+     "files": [
+      "00170558_2011-08-10.xbrl",
+      "00170558_entry_point_2011-08-10.xsd",
+      "ifrs_for_00170558\\dimensions_ifrs_for_00170558\\dim_ifrs_for_00170558_2011-08-10.xml",
+      "ifrs_for_00170558\\dimensions_ifrs_for_00170558\\cal_ifrs_for_00170558_2011-08-10.xml",
+      "ifrs_for_00170558\\dimensions_ifrs_for_00170558\\pre_ifrs_for_00170558_2011-08-10.xml",
+      "ifrs_for_00170558\\dimensions_ifrs_for_00170558\\role_ifrs_for_00170558-dim_2011-08-10.xsd",
+      "labels\\lab_00170558-ko_2011-08-10.xml",
+      "labels\\lab_00170558-en_2011-08-10.xml"
+     ],
+     "note": null
+    },
+    {
+     "co": "coway",
+     "purpose": "pre2015",
+     "rcept_no": "20131128000440",
+     "reprt_code": "11014",
+     "period": "2013.09",
+     "bytes": 144051,
+     "sha256": "ab7112613355aafd7b8e7e86641cd924e634910128d1c309c7d16612dd55ba48",
+     "ok": true,
+     "parsed": true,
+     "facts": {
+      "OFS": {
+       "op_cum": 245614300508,
+       "op_q": 97027169780,
+       "rev_cum": 1451365201951,
+       "rev_q": 489218979994
+      },
+      "CFS": {
+       "op_cum": 247926688372,
+       "rev_cum": 1594369710272,
+       "op_q": 96279070812,
+       "rev_q": 530531750444
+      }
+     },
+     "files": [
+      "00170558_2011-08-10.xbrl",
+      "00170558_entry_point_2011-08-10.xsd",
+      "ifrs_for_00170558\\dimensions_ifrs_for_00170558\\dim_ifrs_for_00170558_2011-08-10.xml",
+      "ifrs_for_00170558\\dimensions_ifrs_for_00170558\\cal_ifrs_for_00170558_2011-08-10.xml",
+      "ifrs_for_00170558\\dimensions_ifrs_for_00170558\\pre_ifrs_for_00170558_2011-08-10.xml",
+      "ifrs_for_00170558\\dimensions_ifrs_for_00170558\\role_ifrs_for_00170558-dim_2011-08-10.xsd",
+      "labels\\lab_00170558-ko_2011-08-10.xml",
+      "labels\\lab_00170558-en_2011-08-10.xml"
+     ],
+     "note": null
+    },
+    {
+     "co": "coway",
+     "purpose": "c_vs_original",
+     "rcept_no": "20150813001297",
+     "reprt_code": "11012",
+     "period": "2015.06",
+     "bytes": 140729,
+     "sha256": "bf7e0a3d1e725ed79ec5c18ac221ed275d51ce05fd5e4ef0cf7730aeafb020f0",
+     "ok": true,
+     "parsed": true,
+     "facts": {
+      "OFS": {
+       "op_cum": 210608439484,
+       "op_q": 111689557293,
+       "rev_cum": 1033558907276,
+       "rev_q": 527470149204
+      },
+      "CFS": {
+       "op_cum": 210796141095,
+       "op_q": 110483628229,
+       "rev_cum": 1103540478179,
+       "rev_q": 555344489443
+      }
+     },
+     "files": [
+      "00170558_2011-08-10.xbrl",
+      "00170558_entry_point_2011-08-10.xsd",
+      "ifrs_for_00170558\\dimensions_ifrs_for_00170558\\dim_ifrs_for_00170558_2011-08-10.xml",
+      "ifrs_for_00170558\\dimensions_ifrs_for_00170558\\cal_ifrs_for_00170558_2011-08-10.xml",
+      "ifrs_for_00170558\\dimensions_ifrs_for_00170558\\pre_ifrs_for_00170558_2011-08-10.xml",
+      "ifrs_for_00170558\\dimensions_ifrs_for_00170558\\role_ifrs_for_00170558-dim_2011-08-10.xsd",
+      "labels\\lab_00170558-ko_2011-08-10.xml",
+      "labels\\lab_00170558-en_2011-08-10.xml"
+     ],
+     "note": null,
+     "compare": {
+      "book_fs": "CFS",
+      "c_rev_prev_q": 555344489443,
+      "c_op_prev_q": 110483628229,
+      "c_from": "20160816002114"
+     }
+    },
+    {
+     "co": "coway",
+     "purpose": "restore_original",
+     "rcept_no": "20190401005004",
+     "reprt_code": "11011",
+     "period": "2018.12",
+     "bytes": 211397,
+     "sha256": "cf331d9a6c185d40c9d27e81ee742eb3e3ec0219762ab58c30d5f0644d99741d",
+     "ok": true,
+     "parsed": true,
+     "facts": {
+      "CFS": {
+       "op_q": 519827214801,
+       "rev_q": 2707315204077
+      },
+      "OFS": {
+       "op_q": 477215964201,
+       "rev_q": 2395498525541
+      }
+     },
+     "files": [
+      "00170558_2011-08-10.xbrl",
+      "00170558_entry_point_2011-08-10.xsd",
+      "ifrs_for_00170558\\dimensions_ifrs_for_00170558\\dim_ifrs_for_00170558_2011-08-10.xml",
+      "ifrs_for_00170558\\dimensions_ifrs_for_00170558\\cal_ifrs_for_00170558_2011-08-10.xml",
+      "ifrs_for_00170558\\dimensions_ifrs_for_00170558\\pre_ifrs_for_00170558_2011-08-10.xml",
+      "ifrs_for_00170558\\dimensions_ifrs_for_00170558\\role_ifrs_for_00170558-dim_2011-08-10.xsd",
+      "labels\\lab_00170558-ko_2011-08-10.xml",
+      "labels\\lab_00170558-en_2011-08-10.xml"
+     ],
+     "note": null,
+     "compare": {
+      "book_key": "2018_11011",
+      "book_rcept": "20190814001347",
+      "book_fs": "CFS",
+      "b_rev_q": 2707315204077,
+      "b_op_q": 519827214801
+     }
+    }
+   ],
+   "list_2012_2014": {
+    "status": "000",
+    "n": 14,
+    "total_page": 1,
+    "rows": [
+     [
+      "20141201000917",
+      "20141201",
+      "분기보고서 (2014.09)"
+     ],
+     [
+      "20140829001706",
+      "20140829",
+      "반기보고서 (2014.06)"
+     ],
+     [
+      "20140530000314",
+      "20140530",
+      "분기보고서 (2014.03)"
+     ],
+     [
+      "20140530000296",
+      "20140530",
+      "[기재정정]사업보고서 (2013.12)"
+     ],
+     [
+      "20140331001816",
+      "20140331",
+      "사업보고서 (2013.12)"
+     ],
+     [
+      "20131128000440",
+      "20131128",
+      "분기보고서 (2013.09)"
+     ],
+     [
+      "20130829000994",
+      "20130829",
+      "반기보고서 (2013.06)"
+     ],
+     [
+      "20130530000698",
+      "20130530",
+      "분기보고서 (2013.03)"
+     ],
+     [
+      "20130510001964",
+      "20130510",
+      "[기재정정]사업보고서 (2012.12)"
+     ],
+     [
+      "20130401001497",
+      "20130401",
+      "사업보고서 (2012.12)"
+     ],
+     [
+      "20121114001498",
+      "20121114",
+      "분기보고서 (2012.09)"
+     ],
+     [
+      "20120814001859",
+      "20120814",
+      "반기보고서 (2012.06)"
+     ],
+     [
+      "20120330001180",
+      "20120330",
+      "[첨부추가]사업보고서 (2011.12)"
+     ],
+     [
+      "20120515001606",
+      "20120515",
+      "분기보고서 (2012.03)"
+     ]
+    ]
+   }
+  },
+  "gkl": {
+   "why": "층화 무작위 (R, seed 20261202)",
+   "steps": [
+    {
+     "co": "gkl",
+     "purpose": "pre2015",
+     "rcept_no": "20141113000186",
+     "reprt_code": "11014",
+     "period": "2014.09",
+     "bytes": 81728,
+     "sha256": "dbf508e2c24f5244502ddaa367f55371d66de23d5148fedeec0b4fb457ffd5b5",
+     "ok": true,
+     "parsed": true,
+     "facts": {
+      "OFS": {
+       "rev_q": 135637724189,
+       "rev_cum": 391450535309
+      }
+     },
+     "files": [
+      "00557508_2014-04-23.xbrl",
+      "00557508_entry_point_2014-04-23.xsd",
+      "ifrs_for_00557508\\dimensions_ifrs_for_00557508\\dim_ifrs_for_00557508_2014-04-23.xml",
+      "ifrs_for_00557508\\dimensions_ifrs_for_00557508\\cal_ifrs_for_00557508_2014-04-23.xml",
+      "ifrs_for_00557508\\dimensions_ifrs_for_00557508\\pre_ifrs_for_00557508_2014-04-23.xml",
+      "ifrs_for_00557508\\dimensions_ifrs_for_00557508\\role_ifrs_for_00557508-dim_2014-04-23.xsd",
+      "labels\\lab_00557508-ko_2014-04-23.xml",
+      "labels\\lab_00557508-en_2014-04-23.xml"
+     ],
+     "note": null
+    },
+    {
+     "purpose": "pre2015",
+     "period": "2014.03",
+     "ok": false,
+     "why": "no_filing_in_list"
+    },
+    {
+     "co": "gkl",
+     "purpose": "pre2015",
+     "rcept_no": "20131113000016",
+     "reprt_code": "11014",
+     "period": "2013.09",
+     "bytes": 74206,
+     "sha256": "4806b849cb93a03feaa1fb21177d497f57f75ea83029748e29300fa3c53bb5e3",
+     "ok": true,
+     "parsed": true,
+     "facts": {
+      "OFS": {
+       "op_cum": 151971238386,
+       "op_q": 67240763749,
+       "rev_cum": 419497415652,
+       "rev_q": 154644065226
+      }
+     },
+     "files": [
+      "00557508_2011-05-09.xbrl",
+      "00557508_entry_point_2011-05-09.xsd",
+      "ifrs_for_00557508\\dimensions_ifrs_for_00557508\\dim_ifrs_for_00557508_2011-05-09.xml",
+      "ifrs_for_00557508\\dimensions_ifrs_for_00557508\\cal_ifrs_for_00557508_2011-05-09.xml",
+      "ifrs_for_00557508\\dimensions_ifrs_for_00557508\\pre_ifrs_for_00557508_2011-05-09.xml",
+      "ifrs_for_00557508\\dimensions_ifrs_for_00557508\\role_ifrs_for_00557508-dim_2011-05-09.xsd",
+      "labels\\lab_00557508-ko_2011-05-09.xml",
+      "labels\\lab_00557508-en_2011-05-09.xml"
+     ],
+     "note": null
+    },
+    {
+     "co": "gkl",
+     "purpose": "c_vs_original",
+     "rcept_no": "20150813000698",
+     "reprt_code": "11012",
+     "period": "2015.06",
+     "bytes": 80650,
+     "sha256": "ec831ac313c790c73094e51d0654114b81f5bdb5a445c732ef1b9543bdd8a010",
+     "ok": true,
+     "parsed": true,
+     "facts": {
+      "OFS": {
+       "rev_q": 122375974488,
+       "rev_cum": 271096533581
+      }
+     },
+     "files": [
+      "00557508_2014-04-23.xbrl",
+      "00557508_entry_point_2014-04-23.xsd",
+      "ifrs_for_00557508\\dimensions_ifrs_for_00557508\\dim_ifrs_for_00557508_2014-04-23.xml",
+      "ifrs_for_00557508\\dimensions_ifrs_for_00557508\\cal_ifrs_for_00557508_2014-04-23.xml",
+      "ifrs_for_00557508\\dimensions_ifrs_for_00557508\\pre_ifrs_for_00557508_2014-04-23.xml",
+      "ifrs_for_00557508\\dimensions_ifrs_for_00557508\\role_ifrs_for_00557508-dim_2014-04-23.xsd",
+      "labels\\lab_00557508-ko_2014-04-23.xml",
+      "labels\\lab_00557508-en_2014-04-23.xml"
+     ],
+     "note": null,
+     "compare": {
+      "book_fs": "OFS",
+      "c_rev_prev_q": 122375974488,
+      "c_op_prev_q": 21675312788,
+      "c_from": "20160812001040"
+     }
+    },
+    {
+     "co": "gkl",
+     "purpose": "restore_original",
+     "rcept_no": "20170329001094",
+     "reprt_code": "11011",
+     "period": "2016.12",
+     "bytes": 77076,
+     "sha256": "e3101d632c7b8cc958bbbfbe6d7a4210cfdb36eb48f25365f800618903e7cef4",
+     "ok": true,
+     "parsed": true,
+     "facts": {
+      "OFS": {
+       "rev_q": 548230023132,
+       "op_q": 151182942675
+      }
+     },
+     "files": [
+      "00557508_2014-04-23.xbrl",
+      "00557508_entry_point_2014-04-23.xsd",
+      "ifrs_for_00557508\\dimensions_ifrs_for_00557508\\dim_ifrs_for_00557508_2014-04-23.xml",
+      "ifrs_for_00557508\\dimensions_ifrs_for_00557508\\cal_ifrs_for_00557508_2014-04-23.xml",
+      "ifrs_for_00557508\\dimensions_ifrs_for_00557508\\pre_ifrs_for_00557508_2014-04-23.xml",
+      "ifrs_for_00557508\\dimensions_ifrs_for_00557508\\role_ifrs_for_00557508-dim_2014-04-23.xsd",
+      "labels\\lab_00557508-ko_2014-04-23.xml",
+      "labels\\lab_00557508-en_2014-04-23.xml"
+     ],
+     "note": null,
+     "compare": {
+      "book_key": "2016_11011",
+      "book_rcept": "20170330000237",
+      "book_fs": "OFS",
+      "b_rev_q": 548230023132,
+      "b_op_q": 151182942675
+     }
+    }
+   ],
+   "list_2012_2014": {
+    "status": "000",
+    "n": 12,
+    "total_page": 1,
+    "rows": [
+     [
+      "20141113000186",
+      "20141113",
+      "분기보고서 (2014.09)"
+     ],
+     [
+      "20140813000436",
+      "20140813",
+      "반기보고서 (2014.06)"
+     ],
+     [
+      "20140513000743",
+      "20140513",
+      "[첨부추가]분기보고서 (2014.03)"
+     ],
+     [
+      "20140331003382",
+      "20140331",
+      "사업보고서 (2013.12)"
+     ],
+     [
+      "20131113000016",
+      "20131113",
+      "분기보고서 (2013.09)"
+     ],
+     [
+      "20130814000788",
+      "20130814",
+      "반기보고서 (2013.06)"
+     ],
+     [
+      "20130510001966",
+      "20130510",
+      "분기보고서 (2013.03)"
+     ],
+     [
+      "20130329001597",
+      "20130329",
+      "사업보고서 (2012.12)"
+     ],
+     [
+      "20121113000196",
+      "20121113",
+      "분기보고서 (2012.09)"
+     ],
+     [
+      "20120813000275",
+      "20120813",
+      "반기보고서 (2012.06)"
+     ],
+     [
+      "20120515001202",
+      "20120515",
+      "분기보고서 (2012.03)"
+     ],
+     [
+      "20120330001116",
+      "20120330",
+      "사업보고서 (2011.12)"
+     ]
+    ]
+   }
+  },
+  "hanatour": {
+   "why": "층화 무작위 (N, seed 20261202)",
+   "steps": [
+    {
+     "co": "hanatour",
+     "purpose": "pre2015",
+     "rcept_no": "20141128001228",
+     "reprt_code": "11014",
+     "period": "2014.09",
+     "bytes": 162132,
+     "sha256": "315d3700d109422e5957456f9daaf3559adc01a86fd2b7338bd36821f2197601",
+     "ok": true,
+     "parsed": true,
+     "facts": {
+      "OFS": {
+       "op_cum": 24459959621,
+       "op_q": 9785536885,
+       "rev_cum": 238662809745,
+       "rev_q": 85292725560
+      },
+      "CFS": {
+       "rev_q": 104726002866,
+       "rev_cum": 288725135131,
+       "op_q": 13557742092,
+       "op_cum": 29214736264
+      }
+     },
+     "files": [
+      "00269940_2011-05-12.xbrl",
+      "00269940_entry_point_2011-05-12.xsd",
+      "ifrs_for_00269940\\dimensions_ifrs_for_00269940\\dim_ifrs_for_00269940_2011-05-12.xml",
+      "ifrs_for_00269940\\dimensions_ifrs_for_00269940\\cal_ifrs_for_00269940_2011-05-12.xml",
+      "ifrs_for_00269940\\dimensions_ifrs_for_00269940\\pre_ifrs_for_00269940_2011-05-12.xml",
+      "ifrs_for_00269940\\dimensions_ifrs_for_00269940\\role_ifrs_for_00269940-dim_2011-05-12.xsd",
+      "labels\\lab_00269940-ko_2011-05-12.xml",
+      "labels\\lab_00269940-en_2011-05-12.xml"
+     ],
+     "note": null
+    },
+    {
+     "co": "hanatour",
+     "purpose": "pre2015",
+     "rcept_no": "20140530001394",
+     "reprt_code": "11013",
+     "period": "2014.03",
+     "bytes": 160837,
+     "sha256": "3289d2bedd4bf6d516730e6d9b77a7807ddc32e4276997ae950223862c76d76e",
+     "ok": true,
+     "parsed": true,
+     "facts": {
+      "CFS": {
+       "op_q": 9109103501,
+       "rev_q": 93686202547
+      },
+      "OFS": {
+       "rev_q": 79912559740,
+       "op_q": 9316364626
+      }
+     },
+     "files": [
+      "00269940_2011-05-12.xbrl",
+      "00269940_entry_point_2011-05-12.xsd",
+      "ifrs_for_00269940\\dimensions_ifrs_for_00269940\\dim_ifrs_for_00269940_2011-05-12.xml",
+      "ifrs_for_00269940\\dimensions_ifrs_for_00269940\\cal_ifrs_for_00269940_2011-05-12.xml",
+      "ifrs_for_00269940\\dimensions_ifrs_for_00269940\\pre_ifrs_for_00269940_2011-05-12.xml",
+      "ifrs_for_00269940\\dimensions_ifrs_for_00269940\\role_ifrs_for_00269940-dim_2011-05-12.xsd",
+      "labels\\lab_00269940-ko_2011-05-12.xml",
+      "labels\\lab_00269940-en_2011-05-12.xml"
+     ],
+     "note": null
+    },
+    {
+     "co": "hanatour",
+     "purpose": "pre2015",
+     "rcept_no": "20131129000516",
+     "reprt_code": "11014",
+     "period": "2013.09",
+     "bytes": 155225,
+     "sha256": "b109c80da06e5c7f2584c0e857715fa342a42c30229096f9c766de138e792d5f",
+     "ok": true,
+     "parsed": true,
+     "facts": {
+      "OFS": {
+       "op_cum": 31346046819,
+       "op_q": 14225013354,
+       "rev_cum": 228475895970,
+       "rev_q": 87303319692
+      },
+      "CFS": {
+       "op_cum": 34300803742,
+       "op_q": 14442704038,
+       "rev_cum": 269482245149,
+       "rev_q": 103627602365
+      }
+     },
+     "files": [
+      "00269940_2011-05-12.xbrl",
+      "00269940_entry_point_2011-05-12.xsd",
+      "ifrs_for_00269940\\dimensions_ifrs_for_00269940\\dim_ifrs_for_00269940_2011-05-12.xml",
+      "ifrs_for_00269940\\dimensions_ifrs_for_00269940\\cal_ifrs_for_00269940_2011-05-12.xml",
+      "ifrs_for_00269940\\dimensions_ifrs_for_00269940\\pre_ifrs_for_00269940_2011-05-12.xml",
+      "ifrs_for_00269940\\dimensions_ifrs_for_00269940\\role_ifrs_for_00269940-dim_2011-05-12.xsd",
+      "labels\\lab_00269940-ko_2011-05-12.xml",
+      "labels\\lab_00269940-en_2011-05-12.xml"
+     ],
+     "note": null
+    },
+    {
+     "co": "hanatour",
+     "purpose": "c_vs_original",
+     "rcept_no": "20150813001533",
+     "reprt_code": "11012",
+     "period": "2015.06",
+     "bytes": 155844,
+     "sha256": "f94d58b409d4a6f2932d15eb44ee91bdbfaf667810940503c2d6bfda0ece1973",
+     "ok": true,
+     "parsed": true,
+     "facts": {
+      "OFS": {
+       "rev_q": 86438472043,
+       "rev_cum": 183365758428,
+       "op_q": 8133056159,
+       "op_cum": 21589171914
+      },
+      "CFS": {
+       "rev_q": 109179941178,
+       "rev_cum": 227361282188,
+       "op_q": 11718924419,
+       "op_cum": 28564107240
+      }
+     },
+     "files": [
+      "00269940_2011-05-12.xbrl",
+      "00269940_entry_point_2011-05-12.xsd",
+      "ifrs_for_00269940\\dimensions_ifrs_for_00269940\\dim_ifrs_for_00269940_2011-05-12.xml",
+      "ifrs_for_00269940\\dimensions_ifrs_for_00269940\\cal_ifrs_for_00269940_2011-05-12.xml",
+      "ifrs_for_00269940\\dimensions_ifrs_for_00269940\\pre_ifrs_for_00269940_2011-05-12.xml",
+      "ifrs_for_00269940\\dimensions_ifrs_for_00269940\\role_ifrs_for_00269940-dim_2011-05-12.xsd",
+      "labels\\lab_00269940-ko_2011-05-12.xml",
+      "labels\\lab_00269940-en_2011-05-12.xml"
+     ],
+     "note": null,
+     "compare": {
+      "book_fs": "CFS",
+      "c_rev_prev_q": 109179941178,
+      "c_op_prev_q": 11718924419,
+      "c_from": "20160816001765"
+     }
+    },
+    {
+     "co": "hanatour",
+     "purpose": "restore_original",
+     "rcept_no": "20180402004236",
+     "reprt_code": "11011",
+     "period": "2017.12",
+     "bytes": 228503,
+     "sha256": "f9566e36604ec17c597f320925101bd61142a3ba26967962dbfde51218ce0e5b",
+     "ok": true,
+     "parsed": true,
+     "facts": {
+      "OFS": {
+       "op_q": 46795675453,
+       "rev_q": 444648863357
+      },
+      "CFS": {
+       "op_q": 40830361150,
+       "rev_q": 682307266473
+      }
+     },
+     "files": [
+      "00269940_2011-05-12.xbrl",
+      "00269940_entry_point_2011-05-12.xsd",
+      "ifrs_for_00269940\\dimensions_ifrs_for_00269940\\dim_ifrs_for_00269940_2011-05-12.xml",
+      "ifrs_for_00269940\\dimensions_ifrs_for_00269940\\cal_ifrs_for_00269940_2011-05-12.xml",
+      "ifrs_for_00269940\\dimensions_ifrs_for_00269940\\pre_ifrs_for_00269940_2011-05-12.xml",
+      "ifrs_for_00269940\\dimensions_ifrs_for_00269940\\role_ifrs_for_00269940-dim_2011-05-12.xsd",
+      "labels\\lab_00269940-ko_2011-05-12.xml",
+      "labels\\lab_00269940-en_2011-05-12.xml"
+     ],
+     "note": null,
+     "compare": {
+      "book_key": "2017_11011",
+      "book_rcept": "20180418000365",
+      "book_fs": "CFS",
+      "b_rev_q": 682307266473,
+      "b_op_q": 40830361150
+     }
+    }
+   ],
+   "list_2012_2014": {
+    "status": "000",
+    "n": 12,
+    "total_page": 1,
+    "rows": [
+     [
+      "20141128001228",
+      "20141128",
+      "분기보고서 (2014.09)"
+     ],
+     [
+      "20140829001629",
+      "20140829",
+      "반기보고서 (2014.06)"
+     ],
+     [
+      "20140530001394",
+      "20140530",
+      "분기보고서 (2014.03)"
+     ],
+     [
+      "20140331002360",
+      "20140331",
+      "[첨부추가]사업보고서 (2013.12)"
+     ],
+     [
+      "20131129000516",
+      "20131129",
+      "분기보고서 (2013.09)"
+     ],
+     [
+      "20130829001427",
+      "20130829",
+      "반기보고서 (2013.06)"
+     ],
+     [
+      "20130530000962",
+      "20130530",
+      "분기보고서 (2013.03)"
+     ],
+     [
+      "20130329002563",
+      "20130329",
+      "사업보고서 (2012.12)"
+     ],
+     [
+      "20121114000743",
+      "20121114",
+      "분기보고서 (2012.09)"
+     ],
+     [
+      "20120814001785",
+      "20120814",
+      "반기보고서 (2012.06)"
+     ],
+     [
+      "20120515001564",
+      "20120515",
+      "분기보고서 (2012.03)"
+     ],
+     [
+      "20120330002663",
+      "20120330",
+      "사업보고서 (2011.12)"
+     ]
+    ]
+   }
+  }
+ }
+}

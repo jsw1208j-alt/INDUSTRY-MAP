@@ -232,7 +232,7 @@ Git 연동 빌드는 무료 월 500회인데 이 저장소는 하루 수십 번 
 - 데이터 칸 나누기 (화면 글자 대신 칸으로 저장):
   - 지표 보드: `tools/metric_parse.py` 가 `data/metrics.json` 타일마다 `x` 를 붙인다 — 갈래(금액·비율·수량·지수·범위·비교·날짜·글), 숫자(조·억·만·천 계산), 단위, 기간(제목 괄호), 어림값·이상·연율. 나눌 수 없는 글은 `text` 로 두고 억지로 숫자로 만들지 않는다. 알림은 금액·비율·수량·지수만. `tools/insights_check.py --build` 가 저장할 때 붙이고, 검사는 `x` 가 없으면 실패.
   - 수주·투자: `tools/weights.py` 의 `status()` 가 접수번호마다 정정본(원공시 링크)·정정됨(고친 공시 링크)·해지 공시·해지 예정·해지됨을 붙인다. 원공시가 3년 장부에 없으면 비워 두고, 해지 공시는 같은 제출 회사에서 최초 공시일과 거래 상대가 모두 맞는 원공시가 하나일 때 잇는다. 효력일을 읽은 계약은 해지 공시일과 효력일 중 늦은 날부터 거래 비중과 90일 수주 합계에서 뺀다. 매출 인식은 분기 보고서와 맞춰 보기 전까지 `rev: 미확인`. 전체는 `data/contracts.json`, 화면에 나오는 것만 `data/weights.json` 의 `status`.
-  - 거래 관계: `tools/edge_evidence.py` → `data/edge_evidence.json`. 지도 선마다 근거(DART 공급계약·정기보고서·10-K·핵심 거래 출처), 확인 등급(A 공시 확인 · B 출처 확인 · C 근거 미첨부 — 틀렸다는 뜻 아님), 마지막 확인일, 1년 넘으면 `old`. 연쇄 카드 공급망 칸에 ‘거래 확인’ 줄로 보인다. C 가 대부분(1,474개 중 1,395개)이라 출시 전 0단계 정리에서 출처를 붙인다.
+  - 거래 관계: `tools/edge_evidence.py` → `data/edge_evidence.json`. 지도 선마다 근거(DART 공급계약·정기보고서·10-K·핵심 거래 출처), 확인 등급(A 공시 확인 · B 출처 확인 · C 근거 미첨부 — 틀렸다는 뜻 아님), 마지막 확인일, 1년 넘으면 `old`. 연쇄 카드 공급망 칸에 ‘거래 확인’ 줄로 보인다. C 가 대부분이라 출시 전 0단계 정리에서 출처를 붙인다. 최신 수치는 손으로 적지 않고 `data/edge_evidence.json` 의 `count`(관계선 = 품목 줄 기준, 합이 `data/graph.json` 관계선 수와 같음)와 `pairs`(공급→고객 방향 쌍 기준)를 본다 (HEF-T01 F-008·F-013).
 - 시험: `python -m unittest test_metric_parse.py test_edge_evidence.py test_digest.py test_fixes.py test_reported.py test_events.py test_prices.py test_signals.py test_weights.py test_lead.py test_customers.py`
 
 ## 다음 단계

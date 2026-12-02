@@ -142,6 +142,8 @@ def grades_at(day, P, cos, chains, cards):
         card = cards.get(cid)
         if card:
             q = [r for r in qrows(card) if (q_available(r.get("p")) or "9999") <= day]
+            if screen.stale_quarters(q, day):                 # 그날 기준으로도 옛 분기뿐이면 화면처럼 재무·가치를 매기지 않는다
+                q = []
             if len(q) >= 5:                                   # 재무: 그날까지 나온 분기로 (현금 질은 그날 값을 몰라 뺀다)
                 c5 = dict(card, quarters=dict(card.get("quarters") or {}, rows=q), _fin=dict(card.get("_fin") or {}, cf=None))
                 chs = [c["id"] for c in chains if cid in (c.get("companies") or [])]

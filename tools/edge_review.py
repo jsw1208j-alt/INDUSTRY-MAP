@@ -30,11 +30,30 @@ KINDS = ("공시", "보고서", "IR", "보도")
 DAY = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
+class BrokenReview(ValueError):
+    """검수 기록 파일이 깨졌다. 빈 기록으로 바꿔 계속하면 승인이 사라지고 기각 표시(rej=1)가 지워지므로 멈춘다."""
+
+
 def load(path=PATH):
+    """검수 기록을 읽는다. 파일이 아예 없으면 빈 기록, 있는데 깨졌으면 BrokenReview 로 멈춘다.
+
+    예전에는 깨진 파일도 빈 기록으로 바꿔 계속했다. 그래서 2026-11-26 에 review.html 내보내기를
+    기존 내용 아래에 이어 붙여 JSON 이 두 덩어리가 됐을 때, 승인 41줄이 통째로 무시됐는데도
+    --check 는 '오류 0' 으로 통과했다 (실사 보고서 F-01)."""
+    p = Path(path)
     try:
-        d = json.loads(Path(path).read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        d = {}
+        text = p.read_text(encoding="utf-8")
+    except FileNotFoundError:
+        return {"ok": [], "rej": []}
+    except OSError as e:
+        raise BrokenReview("%s 를 읽지 못함: %s" % (p.name, e)) from e
+    try:
+        d = json.loads(text)
+    except ValueError as e:
+        raise BrokenReview("%s 가 JSON 형식이 아님 (%s). review.html 내보내기를 붙여 넣을 때 "
+                           "기존 내용을 전부 지우고 붙였는지 확인하세요." % (p.name, e)) from e
+    if not isinstance(d, dict) or not isinstance(d.get("ok", []), list) or not isinstance(d.get("rej", []), list):
+        raise BrokenReview("%s 맨 바깥은 {\"ok\": [...], \"rej\": [...]} 모양이어야 함" % p.name)
     return {"ok": d.get("ok") or [], "rej": d.get("rej") or []}
 
 
@@ -144,7 +163,12 @@ def flag_graph(graph, review):
 
 def main(argv=None):
     argv = argv if argv is not None else sys.argv[1:]
-    review = load()
+    try:
+        review = load(PATH)
+    except BrokenReview as e:
+        print("✗", e)
+        print("승인 ?줄 · 기각 ?줄 · 오류 1 (파일을 읽지 못함)")
+        return 1
     if "--check" in argv:
         try:
             ids = set(json.loads((ROOT / "config" / "companies.json").read_text(encoding="utf-8")))

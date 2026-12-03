@@ -339,7 +339,11 @@ class Weights(unittest.TestCase):
             self.assertIn(k, w)
         for k, p in w["pairs"].items():
             self.assertEqual(k, p["sup"] + ">" + p["cust"])
-            self.assertIn(p["lv"], (1, 2, 3))
+            if p.get("rs") == "missing":          # F-012b: 매출 비율 원천이 없으면 수준을 매기지 않음 (0 대신 빈값)
+                self.assertIsNone(p["lv"], k)
+                self.assertIsNone(p.get("ratio"), k)
+            else:
+                self.assertIn(p["lv"], (1, 2, 3), k)
 
 
 def fake_zip(name, text):

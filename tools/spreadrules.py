@@ -132,7 +132,7 @@ class Partner(tuple):
 
 
 class Graph:
-    def __init__(self, graph, rules=None, pair=None, direct=None, is_ent=None):
+    def __init__(self, graph, rules=None, pair=None, direct=None, is_ent=None, as_of=None):
         self.ins, self.outs, self.peers_of = {}, {}, {}
         self.R = Rules(rules) if rules else None
         self.pair, self.direct = pair, direct
@@ -140,11 +140,11 @@ class Graph:
         names = (graph or {}).get("names") or {}
         self.is_ent = is_ent or (lambda i: len(names.get(i) or ()) > 1 and names[i][1] == "—")
         for e in (graph or {}).get("edges") or []:
-            if len(e) > 4 and isinstance(e[4], dict) and e[4].get("ended"):
-                continue
+            if len(e) > 4 and isinstance(e[4], dict) and e[4].get("ended") and not as_of:
+                continue                                   # 끝난 날을 모르는 'ended' 는 지금 화면에서만 뺀다 (과거 기준이면 그날엔 있었을 수 있음)
             if len(e) > 4 and isinstance(e[4], dict) and e[4].get("rej"):     # 관계선 검수에서 기각 (spread.js 와 같게)
                 continue
-            if len(e) > 4 and isinstance(e[4], dict) and e[4].get("until") and str(e[4]["until"]) < TODAY:
+            if len(e) > 4 and isinstance(e[4], dict) and e[4].get("until") and str(e[4]["until"]) < (as_of[:7] if as_of else TODAY):
                 continue
             if len(e) > 4 and isinstance(e[4], dict) and e[4].get("core"):
                 self.core[e[0] + ">" + e[1]] = e[4]["core"]
@@ -394,8 +394,10 @@ def fact_day(f):
     return (dt.datetime.fromisoformat(w.replace("Z", "+00:00")) + dt.timedelta(hours=9)).date().isoformat()
 
 
-def direct_fn(facts, days=1):
-    """회사 id → 그 회사가 이름이 나온 사실의 직접 방향 (날짜별). 번진 방향과 반대면 번진 쪽을 지운다."""
+def direct_fn(facts, days=1, past_only=False):
+    """회사 id → 그 회사가 이름이 나온 사실의 직접 방향 (날짜별). 번진 방향과 반대면 번진 쪽을 지운다.
+    past_only: 그 사실 날짜까지 나온 것만 본다 (성적표·과거 재현용, HEF-T01 F-011).
+    기본(화면)은 앞뒤 days 일을 본다 — 지금 화면은 최신 상태를 보여 줘도 되지만, 과거 예측에 다음 날 사실이 들어가면 미래 정보다."""
     import datetime as dt
     by = {}
     for f in facts:
@@ -413,15 +415,18 @@ def direct_fn(facts, days=1):
         for d, di, fid in by.get(co, ()):
             if fid == fact.get("id"):
                 continue
-            if abs((dt.date.fromisoformat(d) - t0).days) <= days:
+            gap = (dt.date.fromisoformat(d) - t0).days
+            if (-days <= gap <= 0) if past_only else abs(gap) <= days:
                 seen.add(di)
         return seen.pop() if len(seen) == 1 else ""
     return g
 
 
-def make(graph, facts=(), weights=None, customers=None, rules=None, sec=None):
+def make(graph, facts=(), weights=None, customers=None, rules=None, sec=None, as_of=None, core_dates=None):
     """저장소 파일로 번짐 그래프를 만든다 (레이더·조용한 종목·공시보다 먼저가 같이 쓴다).
-    facts 를 주면 '직접 증거 우선'(그 무렵 그 회사 자기 사실과 반대면 번진 방향을 지움)을 켠다."""
+    facts 를 주면 '직접 증거 우선'(그 무렵 그 회사 자기 사실과 반대면 번진 방향을 지움)을 켠다.
+    as_of(YYYY-MM-DD)를 주면 그날 기준 그래프 (HEF-T01 F-011): 직접 증거는 그날까지만, 끝난 관계(until)는 그날 달 기준,
+    핵심 거래(core)는 core_dates[키] (확인한 날)가 그날 이전인 것만. weights·customers·sec 는 부르는 쪽이 그날 기준으로 넘긴다."""
     def load(p):
         try:
             return json.loads((ROOT / p).read_text(encoding="utf-8"))
@@ -431,10 +436,27 @@ def make(graph, facts=(), weights=None, customers=None, rules=None, sec=None):
     weights = weights if weights is not None else load("data/weights.json")
     customers = customers if customers is not None else load("data/customers.json")
     sec = sec if sec is not None else load("data/customers_sec.json")
-    return Graph(graph, rules=rules, pair=pair_fn(weights, customers, sec), direct=direct_fn(list(facts)) if facts else None)
+    G = Graph(graph, rules=rules, pair=pair_fn(weights, customers, sec),
+              direct=direct_fn(list(facts), past_only=bool(as_of)) if facts else None, as_of=as_of)
+    if as_of:
+        cd = core_dates or {}
+        G.core = {k: v for k, v in G.core.items() if (cd.get(k) or "9999") < as_of}
+    return G
 
 
-def apply_confirms(facts, conf=None):
+def promo_day(row):
+    """승격 기록의 at(UTC) → 한국 날짜. 없으면 '' """
+    import datetime as dt
+    a = (row or {}).get("at") or ""
+    if not a:
+        return ""
+    try:
+        return (dt.datetime.fromisoformat(a.replace("Z", "+00:00")) + dt.timedelta(hours=9)).date().isoformat()
+    except ValueError:
+        return ""
+
+
+def apply_confirms(facts, conf=None, as_of=None):
     """data/confirm.json(tools/promote.py: 나중에 DART·다른 언론으로 확인된 단독 보도)을 사실에 덧입힌다. 새 목록을 돌려준다."""
     if conf is None:
         try:
@@ -445,6 +467,8 @@ def apply_confirms(facts, conf=None):
     out = []
     for f in facts:
         r = rows.get(f.get("id"))
+        if r and as_of is not None and (not promo_day(r) or promo_day(r) > as_of):
+            r = None                                   # 그날엔 아직 승격 전 (at 없으면 언제인지 몰라 승격 안 된 것으로)
         if r:
             f = dict(f, promoted=r.get("by"))
             if r.get("by") == "dart":

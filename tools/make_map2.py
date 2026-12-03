@@ -262,6 +262,7 @@ EMBED_JS = """<script>
   var inFrame = false; try { inFrame = window.self !== window.top; } catch (e) { inFrame = true; }
   if (!inFrame) return;
   document.documentElement.classList.add("embed");
+  var hm = document.querySelector(".hmark"); if (hm && hm.lastChild && hm.lastChild.nodeType === 3) hm.lastChild.textContent = "처음";   // 바깥 화면에 이미 '지도'가 있으니 겹치지 않게
   document.addEventListener("click", function (e) {
     var a = e.target.closest ? e.target.closest("a[href]") : null; if (!a) return;
     var h = a.getAttribute("href") || "";
@@ -276,7 +277,7 @@ EMBED_JS = """<script>
   }, true);
 })();
 </script>
-<style>.embed .hback { display: none; }</style>
+<style>.embed .hback, .embed .hmark i { display: none; } .embed body::before { display: none; } .embed .bar { top: 0; }</style>
 </body>"""
 s = exact_once("</body>", EMBED_JS, s)
 

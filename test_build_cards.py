@@ -603,5 +603,48 @@ class TestParallel(unittest.TestCase):
         self.assertEqual(out, {"ok": "ok"})
 
 
+class SecValueFiledDate(unittest.TestCase):
+    """HEF-T01 F-007: SEC 분기 값의 f 는 '그 값이 실린 공시일'. 다음 해 10-Q 비교 열이 다시 적은 값이면 그 날짜"""
+
+    def test_restated_comparative_uses_later_filed_date(self):
+        def e(val, start, end, filed, form="10-Q"):
+            return {"val": val, "start": start, "end": end, "filed": filed, "form": form, "accn": filed}
+        facts = {"facts": {"us-gaap": {"Revenues": {"units": {"USD": [
+            e(100, "2025-01-01", "2025-03-31", "2025-05-01"),
+            e(90, "2025-01-01", "2025-03-31", "2026-05-01")]}}}}}      # 1년 뒤 비교 열이 90 으로 다시 적음
+        ex = bc.extract_sec(facts)
+        if ex is None:
+            self.skipTest("이 태그 구성에서는 SEC 통화를 못 정함")
+        self.assertEqual(ex["q"]["rev"]["2025-03-31"][0], 90)               # 값은 나중 것을 쓰고
+        self.assertEqual(ex["used"]["2025-03-31"], "2026-05-01")             # 날짜도 그 값이 실린 날
+        self.assertEqual(ex["first"]["2025-03-31"], "2025-05-01")            # 처음 공시일은 따로 남김
+
+
 if __name__ == "__main__":
     unittest.main()
+
+
+class QhistValueSeen(unittest.TestCase):
+    """HEF-T01 F-007 보완: 같은 접수일로 값이 바뀌면 처음 본 날(s)부터만 쓴다 (T01 PIT-RESTATED-OLD-DATE)"""
+
+    def test_silent_change_gets_seen_date(self):
+        old = {"src": "dart", "qhist": [{"p": "3Q26", "f": "2026-11-14", "ni": 8.0}, {"p": "2Q26", "f": "2026-08-14", "ni": 7.0}]}
+        new = {"src": "dart", "qhist": [{"p": "3Q26", "f": "2026-11-14", "ni": 800.0}, {"p": "2Q26", "f": "2026-08-14", "ni": 7.0}]}
+        out = {r["p"]: r for r in bc.merge_qhist(new, old, today="2026-12-03")["qhist"]}
+        self.assertEqual(out["3Q26"].get("s"), "2026-12-03")
+        self.assertNotIn("s", out["2Q26"])
+        # 다음 실행: 값이 그대로면 s 를 잇는다
+        again = {"src": "dart", "qhist": [{"p": "3Q26", "f": "2026-11-14", "ni": 800.0}]}
+        self.assertEqual(bc.merge_qhist(again, {"src": "dart", "qhist": [out["3Q26"]]}, today="2026-12-10")["qhist"][-1]["s"], "2026-12-03")
+        # 정정 공시로 접수일이 바뀌면 s 가 필요 없다 (f 가 곧 가용일)
+        corr = {"src": "dart", "qhist": [{"p": "3Q26", "f": "2026-12-01", "ni": 800.0}]}
+        self.assertNotIn("s", bc.merge_qhist(corr, old, today="2026-12-03")["qhist"][-1])
+
+    def test_known_by_respects_seen(self):
+        import sys
+        from pathlib import Path
+        sys.path.insert(0, str(Path(__file__).resolve().parent / "tools"))
+        import screen_eval as E1
+        r = {"p": "3Q26", "f": "2026-11-14", "ni": 800.0, "s": "2026-12-03"}
+        self.assertFalse(E1.known_by(r, "2026-12-01"))     # 접수일은 지났지만 바뀐 값은 아직 못 봤다
+        self.assertTrue(E1.known_by(r, "2026-12-04"))

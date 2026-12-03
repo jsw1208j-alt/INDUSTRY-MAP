@@ -21,6 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import pit_shares as PS  # noqa: E402
 import screen  # noqa: E402
 
 OUT = ROOT / "data" / "screen_eval.json"
@@ -44,6 +45,19 @@ def q_available(p):
         return None
     end = dt.date(yy, qn * 3, 30 if qn in (2, 3) else 31)
     return (end + dt.timedelta(days=90 if qn == 4 else 45)).isoformat()
+
+
+def known_by(r, day):
+    """그날(day) 종가 때 이 분기 값을 알 수 있었나 (HEF-T01 F-007).
+    f(그 값이 실린 공시의 접수일)가 있으면 f 다음 날부터. 없으면 모른다 — 쓰지 않는다.
+    예전 v1 은 f 가 있어도 분기 끝 + 45일(4분기 90일)을 써서, 정정·늦은 공시 값이 접수일보다 먼저 들어갈 수 있었다."""
+    if not isinstance(r, dict):
+        return False
+    f = r.get("f")
+    if not f or f >= day:
+        return False
+    s = r.get("s")                    # 같은 접수일로 값이 나중에 바뀐 경우: 그 값을 처음 본 날 다음부터 (F-007 보완)
+    return not s or s < day
 
 
 def qrows(card):
@@ -118,6 +132,9 @@ class Px:
         return screen.excess_between(s, b, i0, i1)
 
 
+HOLD = {}      # 가치 축 보류 사유별 (종목×날짜) 수 — PIT_SHARES_UNAVAILABLE / PIT_SHARES_CHANGED
+
+
 def grades_at(day, P, cos, chains, cards):
     """day 종가까지 알 수 있었던 것으로 갈래별 등급: {갈래: {종목: 등급}}"""
     out = {"trend_new": {}, "trend_old": {}, "ind_new": {}, "ind_old": {}, "val": {}, "fin": {}}
@@ -141,7 +158,7 @@ def grades_at(day, P, cos, chains, cards):
             r60[cid] = P.ret(cid, i - 60, i)
         card = cards.get(cid)
         if card:
-            q = [r for r in qrows(card) if (q_available(r.get("p")) or "9999") <= day]
+            q = [r for r in qrows(card) if known_by(r, day)]
             if screen.stale_quarters(q, day):                 # 그날 기준으로도 옛 분기뿐이면 화면처럼 재무·가치를 매기지 않는다
                 q = []
             if len(q) >= 5:                                   # 재무: 그날까지 나온 분기로 (현금 질은 그날 값을 몰라 뺀다)
@@ -151,6 +168,10 @@ def grades_at(day, P, cos, chains, cards):
                 if g:
                     out["fin"][cid] = g
             if len(q) >= 4:
+                ok, why = PS.ok_at(cid, day)                  # HEF-T01 F-003: 그날 주식 수가 지금과 같다고 확인될 때만
+                if not ok:
+                    HOLD[why] = HOLD.get(why, 0) + 1
+                    continue
                 c2 = dict(card, quarters=dict(card.get("quarters") or {}, rows=q))
                 v = screen.valuation(c2, {"c": s["c"][i], "u": s.get("u")})
                 if v.get("per"):
@@ -251,12 +272,19 @@ def build(today=None):
                     "ic": round(statistics.fmean(ics), 3) if ics else None,
                     "by_grade": {str(g): {"n": len(x), "mean": round(statistics.fmean(x), 2)} for g, x in pooled[key].items() if x},
                     "from": rows[0]["d"] if rows else None, "to": rows[-1]["d"] if rows else None, "rows": rows}
+    if HOLD:                                                  # HEF-T01 F-003: 그날 주식 수를 확인 못 해 가치 축을 매기지 않은 (종목×날짜)
+        res["val"]["hold"] = dict(sorted(HOLD.items()))
+        res["val"]["hold_note"] = "그날 주식 수가 지금과 같다고 확인되지 않은 경우는 매기지 않음 (data/pit/shares_hist.json)"
+    if not res["val"]["dates"]:
+        res["val"]["text"] = TEXT["none"] + " — 그날 기준 주식 수 이력이 아직 모자람 (산정 보류)"
     if not res["fin"]["dates"]:
         res["fin"]["text"] = TEXT["none"] + " — 분기 기록(qhist)이 아직 쌓이지 않음 (기업 카드가 한 번 다시 만들어지면 생김)"
     res["sig"] = {"label": "공급망 신호", "used": "sig", "dates": 0, "v": "none", "text": TEXT["none"] + " — 팩트 요약 보관이 30일이라 20거래일 뒤를 잴 날짜가 모자람 (#track 성적표가 따로 잰다)"}
     now = (today or dt.datetime.now(dt.timezone.utc)).strftime("%Y-%m-%dT%H:%M:%SZ")
     return {"updated": now, "fwd": FWD, "step": STEP, "min_dates": MIN_DATES,
             "about": "지난 날짜에 그날 알던 자료로 등급을 다시 매겨, 상위(4·5)와 하위(1·2) 등급의 다음 20거래일 지수 대비 수익률 차이를 잰 것. 겹치는 구간, 최근 1년 남짓 한 장세. 투자 추천이 아님.",
+            "bias_note": "모집단은 지금 상장 종목·지금 업종 소속 기준 — 과거 상장폐지 종목이 빠져 생존 편향이 있을 수 있음 "
+                         "(HEF-T01 PIT-LISTING-UNIVERSE, 과거 상장 목록 원천 확보 전)",
             "groups": res}
 
 

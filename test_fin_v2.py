@@ -269,7 +269,23 @@ class EvalV2(unittest.TestCase):
         self.assertIsNone(p["_fin"]["ttm"])
         self.assertIsNone(p["_fin"]["bs_x"])
         old = [r["p"] for r in EV.pit_card(c, "2026-08-01")["_fin"]["qhist"]]
-        self.assertEqual(old[-1], "1Q26")                                                # 2Q26 은 8/14 뒤에야 (45일)
+        self.assertEqual(old, [])                    # HEF-T01 F-007: 접수일(f) 없는 분기는 짐작(분기 끝+45일)하지 않고 쓰지 않는다
+
+    def test_known_by_uses_value_filing_date(self):
+        """HEF-T01 F-007 · T02 PIT-004/006: 그 값이 실린 공시 접수일 다음 날부터만. 정정 값은 정정일부터"""
+        import screen_eval as E1
+        self.assertFalse(E1.known_by({"p": "1Q26"}, "2026-12-01"))                   # f 없음 → 모름
+        self.assertFalse(E1.known_by({"p": "1Q26", "f": "2026-05-15"}, "2026-05-15"))  # 당일은 아직
+        self.assertTrue(E1.known_by({"p": "1Q26", "f": "2026-05-15"}, "2026-05-16"))
+        # 원래 5/15 에 나왔지만 값은 9/1 정정본(f=9/1) → 6/1 에는 쓰지 않는다 (예전 v1 은 분기 끝+45일=5/15 부터 썼다)
+        self.assertFalse(E1.known_by({"p": "1Q26", "f": "2026-09-01", "op": 80}, "2026-06-01"))
+
+    def test_fin_snap_strict_drops_unseen_rows(self):
+        rows = [{"t": "2026-05-15", "end": "1Q26", "v": 1, "ttm": {"cfo": 1.0}},                      # seen 없음 (옛 기록)
+                {"t": "2026-08-14", "end": "2Q26", "v": 1, "seen": "2026-12-01", "ttm": {"cfo": 2.0}}]
+        self.assertEqual([r["end"] for r in fin_snap.as_of(rows, "2026-12-02")], ["1Q26", "2Q26"])
+        self.assertEqual([r["end"] for r in fin_snap.as_of(rows, "2026-12-02", strict=True)], ["2Q26"])
+        self.assertEqual(fin_snap.as_of(rows, "2026-11-30", strict=True), [])                       # 우리가 본 날 전
 
     def test_neutral_and_boot(self):
         n = EV.neutral({"a": 5.0, "b": 1.0, "c": 3.0, "d": 9.0}, {"a": ["x"], "b": ["x"], "c": ["x"], "d": ["y"]})
@@ -277,3 +293,42 @@ class EvalV2(unittest.TestCase):
         ci = EV.block_boot([1.0] * 10)
         self.assertEqual(ci, [1.0, 1.0])
         self.assertIsNone(EV.block_boot([1.0]))
+
+
+class PitShares(unittest.TestCase):
+    """HEF-T01 F-003 · T02 PIT-001/002: 그날 주식 수가 지금과 같다고 확인될 때만 가치 위치를 매긴다"""
+
+    def test_check_rules(self):
+        import pit_shares as PS
+        rows = [{"t": "2024-03-15", "n": 1_000_000}, {"t": "2026-03-15", "n": 1_010_000}]
+        self.assertEqual(PS.check(rows, "2024-03-15"), (False, "PIT_SHARES_UNAVAILABLE"))   # 공시 당일은 아직 모름
+        self.assertEqual(PS.check(rows, "2025-01-02"), (True, ""))                           # 1% 차이 → 같은 기준
+        self.assertEqual(PS.check([], "2025-01-02"), (False, "PIT_SHARES_UNAVAILABLE"))
+        doubled = [{"t": "2024-03-15", "n": 1_000_000}, {"t": "2026-03-15", "n": 2_000_000}]
+        self.assertEqual(PS.check(doubled, "2025-01-02"), (False, "PIT_SHARES_CHANGED"))      # 그 사이 2배 → 보류
+
+    def test_future_share_change_never_changes_past_value(self):
+        """PIT-001: 미래 주식 수만 1M→2M 으로 바꿔도 과거 E/P 가 바뀌지 않는다 (값이 같거나 둘 다 보류)"""
+        import json
+        import tempfile
+        import pit_shares as PS
+        import screen
+        out = []
+        for n_future in (1_000_000, 2_000_000):
+            with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as fh:
+                json.dump({"cos": {"x": [{"t": "2024-03-15", "n": 1_000_000}, {"t": "2026-03-15", "n": n_future}]}}, fh)
+            ok = PS.ok_at("x", "2025-01-02", path=Path(fh.name))
+            card = {"quarters": {"cur": "KRW", "rows": [{"p": "%dQ24" % k, "f": "2024-12-01", "ni": 25.0} for k in (1, 2, 3, 4)]},
+                    "stock": {"rows": [["발행주식 수", "보통 %s주" % format(n_future, ",")]]}, "_fin": {}}
+            v = screen.valuation(card, {"c": 50000, "u": "KRW"}) if ok[0] else {"hold": ok[1]}
+            out.append(v.get("per") or v.get("hold"))
+        self.assertEqual(out, [5.0, "PIT_SHARES_CHANGED"])   # 같으면 PER 5, 미래에 2배가 되면 과거도 보류 (10 으로 바뀌지 않음)
+
+
+class RoutedPending(unittest.TestCase):
+    """HEF-T01 PIT-INDUSTRY-ROUTING: 업종 소속으로 템플릿이 갈리는 회사는 과거 검증에서 보류"""
+
+    def test_routed_ids(self):
+        member = {"a": ["reit"], "b": ["semi"], "c": ["bank", "semi"]}
+        cfg = {"F": {"bank": ["c"]}, "R": ["d"]}
+        self.assertEqual(EV.routed_ids(member, cfg), {"a", "c", "d"})

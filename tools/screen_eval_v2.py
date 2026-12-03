@@ -3,7 +3,8 @@
 screen_eval.py 와 같은 날짜·같은 수익률(다음 거래일 종가에 사서 20거래일 뒤, 지수 대비)로 v1·v2 등급을 나란히 잰다.
 
 과거로 돌아가 다시 만들 수 있는 것만 잰다 (그날 알 수 있었던 자료만)
-  · 분기 손익(_fin.qhist): 공시 접수일(f)이 그날보다 앞선 분기만. 접수일이 없는 옛 기록은 분기 끝 + 45일(4분기 90일)
+  · 분기 손익(_fin.qhist): 그 값의 공시 접수일(f)이 그날보다 앞선 분기만. f 가 없으면 쓰지 않는다
+    (HEF-T01 F-007: 예전엔 분기 끝 + 45일로 짐작했는데, 늦게 낸 공시·정정 값이 과거로 들어갈 수 있었다)
   · 지금 시점 값 하나뿐인 것은 지운다: 현금흐름 TTM(FCF·발생액), 차입금·선수금(bs_x), 재무상태(bs)
     → v2 재무 체력은 '수익성 + 개선(자기 과거 대비·성장)' 부분, 수주형 판별은 못 함(일반으로)
     → v2 가치 위치는 E/P·경기조정 E/P. 주식 수는 지금 값이라 그 사이 자사주 소각·증자만큼 오차가 있다
@@ -37,6 +38,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fin_v2  # noqa: E402
+import pit_shares as PS  # noqa: E402
 import screen  # noqa: E402
 import screen_eval as E  # noqa: E402
 
@@ -48,28 +50,49 @@ GROUPS = {"fin_v1": "재무 체력 v1 (현금 질 빼고, 지금 쓰는 것)", "
 PAIRS = (("fin_v2", "fin_v1"), ("val_v2", "val_v1"))
 
 
+HOLD = {}      # 가치 축 보류 사유별 (종목×날짜) 수
+
+
 def pit_card(card, day):
     """day 종가 때 알 수 있었던 분기만 남기고, 지금 시점 값(현금흐름 TTM·차입금·재무상태)은 지운다"""
     q = []
     for r in E.qrows(card):
         if not isinstance(r, dict):
             continue
-        f = r.get("f")
-        if f:
-            if f < day:                                 # 접수일 다음 날부터 (그날 장 끝난 뒤 공시일 수 있어서)
-                q.append(r)
-        elif (E.q_available(r.get("p")) or "9999") <= day:
+        if E.known_by(r, day):
             q.append(r)
     fin = dict(screen.pyval(card.get("_fin")) or {}, qhist=q, ttm=None, bs_x=None, bs=None)
-    return dict(card, quarters=dict(card.get("quarters") or {}, rows=q[-5:]), _fin=fin)
+    # HEF-T01 F-003: 주식 수는 그날 기준으로 지금과 같다고 확인될 때만 (아니면 지워서 가치 위치를 매기지 않음).
+    # 카드 '주식' 표(stock.rows, 지금 발행주식 수)로 대신 채우는 길도 막는다
+    ok, why = PS.ok_at(card.get("id"), day)
+    if not ok:
+        fin["shares"] = None
+        HOLD[why] = HOLD.get(why, 0) + 1
+    return dict(card, quarters=dict(card.get("quarters") or {}, rows=q[-5:]), _fin=fin, stock=None)
+
+
+def routed_ids(member, cfg):
+    """리츠(산업 'reit' 소속)·금융(config/fin_v2.json F·R 목록) 회사. fin_v2 가 지금 소속으로 템플릿(R·F)을 정하는데
+    과거 소속 이력이 없어(chains.json 은 2026-11-05 부터) 과거 검증에서는 템플릿을 증명할 수 없다 → 전용 모형 승인 전 보류.
+    (T01 PIT-INDUSTRY-ROUTING: 지금 업종을 주면 과거 템플릿이 G↔R 로 바뀌었다)"""
+    out = {c for c, chs in member.items() if "reit" in chs}
+    out |= set(cfg.get("R") or [])
+    fl = cfg.get("F") or {}
+    for ids in (fl.values() if isinstance(fl, dict) else [fl]):
+        out |= set(ids or [])
+    return out
 
 
 def v2_grades(day, P, cards, member, cfg):
     """{fin_v2: {종목: 등급}, val_v2: {…}}"""
     pc, px = {}, {}
+    routed = routed_ids(member, cfg)
     for cid, card in cards.items():
         i = P.at(cid, day)
         if i is None:
+            continue
+        if cid in routed:                                   # HEF-T01 C09 · T02 ROUTED_PENDING: 업종 소속으로 템플릿이 갈리는 회사
+            HOLD["ROUTED_PENDING_INDUSTRY"] = HOLD.get("ROUTED_PENDING_INDUSTRY", 0) + 1
             continue
         s = P.p[cid]
         pc[cid] = pit_card(card, day)
@@ -222,7 +245,10 @@ def build(today=None):
     return {"updated": now, "fwd": E.FWD, "step": E.STEP, "boot": BOOT, "block": BLOCK, "rules": fin_v2.RULES["version"],
             "about": "v1·v2 등급을 지난 날짜에 그날 알던 자료로 다시 매겨 다음 20거래일 지수 대비 수익률로 비교. "
                      "v2 는 과거로 재현할 수 있는 손익·E/P 부분만. 최근 3년 한 장세. 투자 추천이 아님.",
-            "groups": res, "compare": cmp_}
+            "groups": res, "compare": cmp_, "val_hold": dict(sorted(HOLD.items())),
+            "val_hold_note": "가치 위치(E/P)는 그날 주식 수가 지금과 같다고 확인될 때만 매김 (HEF-T01 F-003, data/pit/shares_hist.json)",
+            "bias_note": "모집단은 지금 상장 종목(config/companies.json)·지금 업종 소속 기준 — 과거 상장폐지 종목이 빠져 생존 편향이 있을 수 있음. "
+                         "리츠·금융(업종으로 템플릿이 갈림)은 과거 소속을 증명할 수 없어 v2 검증에서 뺌 (HEF-T01 PIT-LISTING-UNIVERSE·C09, 원천 확보 전)"}
 
 
 def main(argv=None):

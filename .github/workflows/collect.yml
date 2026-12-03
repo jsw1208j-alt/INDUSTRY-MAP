@@ -74,7 +74,9 @@ jobs:
           python -m unittest -q test_screen.py test_fin_v2.py && python tools/screen.py && python tools/screen_eval.py
           python -m unittest -q test_event_lib.py && python tools/event_lib.py --no-prices
           python -m unittest -q test_kb.py && python tools/kinds.py && python tools/kb.py
-          python -m unittest -q test_ir_events.py test_calendar.py && python tools/ir_events.py --max-docs 40 && python tools/cal_build.py
+          # HEF-T01 F-015: IR 원문 받기가 느리면(2026-12-02 01:12 KST 실행에서 7분 넘게 멈춰 작업 전체가 10분 한도로 취소됨)
+          #   150초에서 끊고 일정 만들기는 그대로 한다 (못 받은 원문은 다음 회차에)
+          python -m unittest -q test_ir_events.py test_calendar.py && { timeout 150 python tools/ir_events.py --max-docs 40 || echo "IR 일정 원문: 시간 한도로 중단 (다음 회차에 이어서)"; } && python tools/cal_build.py
 
       - name: 결과 저장
         if: always()
@@ -92,6 +94,13 @@ jobs:
               echo "다른 실행과 겹쳐 이번 저장은 건너뜀 (다음 시간에 다시 모음)"
               exit 0
             fi
+            # HEF-T01 F-006: 합친 뒤 contracts·weights·edge_evidence 가 같은 입력 판인지 확인, 아니면 다시 계산
+            if ! python tools/revcheck.py --fix; then
+              echo "입력 판을 맞추지 못해 이번 저장은 건너뜀 (섞인 판을 올리지 않음)"
+              exit 0
+            fi
+            git add data/weights.json data/edge_evidence.json data/contracts.json data/graph.json
+            git diff --cached --quiet || git commit -q -m "입력 판 맞춤 (weights·edge_evidence 다시 계산)"
             git push
           fi
 

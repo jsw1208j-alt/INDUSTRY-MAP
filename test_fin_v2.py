@@ -323,3 +323,12 @@ class PitShares(unittest.TestCase):
             v = screen.valuation(card, {"c": 50000, "u": "KRW"}) if ok[0] else {"hold": ok[1]}
             out.append(v.get("per") or v.get("hold"))
         self.assertEqual(out, [5.0, "PIT_SHARES_CHANGED"])   # 같으면 PER 5, 미래에 2배가 되면 과거도 보류 (10 으로 바뀌지 않음)
+
+
+class RoutedPending(unittest.TestCase):
+    """HEF-T01 PIT-INDUSTRY-ROUTING: 업종 소속으로 템플릿이 갈리는 회사는 과거 검증에서 보류"""
+
+    def test_routed_ids(self):
+        member = {"a": ["reit"], "b": ["semi"], "c": ["bank", "semi"]}
+        cfg = {"F": {"bank": ["c"]}, "R": ["d"]}
+        self.assertEqual(EV.routed_ids(member, cfg), {"a", "c", "d"})

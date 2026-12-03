@@ -54,7 +54,10 @@ def known_by(r, day):
     if not isinstance(r, dict):
         return False
     f = r.get("f")
-    return bool(f) and f < day
+    if not f or f >= day:
+        return False
+    s = r.get("s")                    # 같은 접수일로 값이 나중에 바뀐 경우: 그 값을 처음 본 날 다음부터 (F-007 보완)
+    return not s or s < day
 
 
 def qrows(card):
@@ -280,6 +283,8 @@ def build(today=None):
     now = (today or dt.datetime.now(dt.timezone.utc)).strftime("%Y-%m-%dT%H:%M:%SZ")
     return {"updated": now, "fwd": FWD, "step": STEP, "min_dates": MIN_DATES,
             "about": "지난 날짜에 그날 알던 자료로 등급을 다시 매겨, 상위(4·5)와 하위(1·2) 등급의 다음 20거래일 지수 대비 수익률 차이를 잰 것. 겹치는 구간, 최근 1년 남짓 한 장세. 투자 추천이 아님.",
+            "bias_note": "모집단은 지금 상장 종목·지금 업종 소속 기준 — 과거 상장폐지 종목이 빠져 생존 편향이 있을 수 있음 "
+                         "(HEF-T01 PIT-LISTING-UNIVERSE, 과거 상장 목록 원천 확보 전)",
             "groups": res}
 
 

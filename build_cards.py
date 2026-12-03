@@ -1738,9 +1738,18 @@ def _qkey(p):
     return (int(m.group(2)), int(m.group(1))) if m else None
 
 
-def merge_qhist(new_fin, old_fin, n=QHIST):
+QMETA = ("p", "f", "f0", "s")
+
+
+def _qvals(r):
+    return {k: v for k, v in r.items() if k not in QMETA}
+
+
+def merge_qhist(new_fin, old_fin, n=QHIST, today=None):
     """이번에 받은 분기 기록에 지난번 카드에만 있던 (더 오래된) 분기를 붙인다. 같은 분기는 이번 값이 이긴다.
-    출처(DART·SEC)가 다르면 합치지 않는다."""
+    출처(DART·SEC)가 다르면 합치지 않는다.
+    HEF-T01 F-007 보완 (T01 PIT-RESTATED-OLD-DATE): 같은 분기의 값이 바뀌었는데 접수일(f)이 그대로면 원천이 날짜 없이
+    값을 고친 것이다. 그 값은 우리가 처음 본 날(s = today)부터만 알 수 있었던 것으로 기록한다. 값이 같으면 지난번 s 를 잇는다."""
     if not new_fin or not old_fin or new_fin.get("src") != old_fin.get("src"):
         return new_fin
     old = old_fin.get("qhist")
@@ -1749,6 +1758,12 @@ def merge_qhist(new_fin, old_fin, n=QHIST):
     rows = {r["p"]: r for r in old if isinstance(r, dict) and _qkey(r.get("p"))}
     for r in new_fin.get("qhist") or []:
         if _qkey(r.get("p")):
+            o = rows.get(r["p"])
+            if isinstance(o, dict) and o.get("f") and o.get("f") == r.get("f"):
+                if _qvals(o) != _qvals(r):
+                    r["s"] = str(today or today_kst())
+                elif o.get("s"):
+                    r["s"] = o["s"]
             rows[r["p"]] = r
     new_fin["qhist"] = sorted(rows.values(), key=lambda r: _qkey(r["p"]))[-n:]
     return new_fin
@@ -1798,7 +1813,7 @@ def build(only=None, dry_run=False, online=True, today=None, log=print, m=None, 
         prev = load_json(path)
         fin = fins.get(cid)
         if fin is not None and prev:
-            fin = merge_qhist(fin, prev.get("_fin"))
+            fin = merge_qhist(fin, prev.get("_fin"), today=str(today))
             pf = prev.get("_fin") or {}
             if not fin.get("shares") and pf.get("shares") and pf.get("src") == fin.get("src"):
                 fin["shares"] = pf["shares"]              # 이번에 주식 수를 못 받았으면 지난번 값 (기준일 date 가 같이 남는다)

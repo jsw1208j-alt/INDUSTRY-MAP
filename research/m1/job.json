@@ -1,1 +1,1 @@
-{"job": "cf_backfill", "max_calls": 5500, "from_year": 2015, "workers": 4, "minutes": 290, "per_min": 500, "run": 5, "note": "4회차가 잘린 JSON 응답으로 1h29m에 중단 → 수정 후 재개. 오늘(12/3) 4회차 약 5천회 사용분을 빼고 하루 11,000회 이내"}
+{"job": "cf_backfill", "max_calls": 11000, "from_year": 2015, "workers": 4, "minutes": 290, "per_min": 500, "run": 6, "note": "6회차: 12/4 0시 5분(KST) DART 한도 초기화 후. 427/561개사에서 재개"}

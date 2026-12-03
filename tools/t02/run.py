@@ -11,6 +11,7 @@ research/t02/job.json {"jobs": [이름, ...]} → 이 파일의 job_<이름>(job
   delist        : 과거 상장폐지 사건 (CEO 위임 2026-12-03, HEF-T01 LISTING-UNIVERSE)
                   한국: DART 공시검색(list.json) 거래소공시 → 상장폐지·정리매매 공시 메타데이터만
                   미국: SEC EDGAR 분기 색인(form.idx)의 Form 25-NSE·25 → 현재 상장 목록과 대조
+  delist2       : 기간 중 상장 → 지금 비상장 (합병·자진상폐 포함) + 규모(자산총계·public float)·업종
                   KIND 화면은 긁지 않는다 (이용 조건 미확인). 원문 문서는 받지 않는다.
 
 DART_API_KEY 는 환경 변수로만 받고 어디에도 쓰지 않는다.
@@ -578,6 +579,187 @@ def job_delist(job):
     save("delist.json", res)
     print(json.dumps({"kr_delist_cos": len(res["kr"].get("companies") or {}), "kr_listed_now": len(listed),
                       "us_issuers_25": len(res["us"].get("issuers") or {}), "dart_calls": calls,
+                      "notes": res["notes"]}, ensure_ascii=False))
+
+
+# ───────────────────────── delist2: 기간 중 상장 → 지금 비상장 (합병·자진상폐 포함) + 규모·업종
+def job_delist2(job):
+    """한국: 기간 중 거래소공시(I)를 낸 회사 = 그때 상장사. 그중 지금 corp_cls 가 Y·K 가 아닌 곳 = 기간 중 퇴출.
+       규모: 퇴출 직전 사업연도 단일회사 주요계정(자산총계·매출액). 회원사 규모도 같은 방식으로 받아 견준다.
+       미국: frames API 로 공시된 public float(dei) — 회원사와 퇴출 발행사 규모 비교, 업종은 submissions SIC."""
+    today = dt.date.today().strftime("%Y%m%d")
+    a, b = job.get("delist_from", DL_FROM), job.get("delist_to") or today
+    budget = int(job.get("max_dart_calls", 9000))
+    calls = 0
+    subprocess.run(["git", "fetch", "--depth=1", "origin", "main"], check=True)
+    members = json.loads(subprocess.run(["git", "show", "FETCH_HEAD:config/companies.json"], check=True,
+                                        capture_output=True).stdout)
+    prev = json.loads((OUT / "delist.json").read_text(encoding="utf-8"))
+    distress_cc = set()
+    for cc, g in (prev.get("kr") or {}).get("companies", {}).items():
+        for e in g["events"]:
+            nm = re.sub(r"\s+", "", e["nm"])
+            if ("정리매매개시" in nm) or ("상장폐지결정" in nm and "이전상장" not in nm):
+                distress_cc.add(cc)
+    res = {"updated": now(), "window": [a, b], "notes": [], "kr": {}, "us": {}}
+
+    # 1) 거래소공시 전체 훑기 → 회사별 첫·마지막 공시일, 공시 이름 전체 빈도
+    seen, names = {}, {}
+    for w0, w1 in windows(a, b):
+        page = 1
+        while calls < budget:
+            d = dart_json("list.json", bgn_de=w0, end_de=w1, pblntf_ty="I", page_no=page, page_count=100)
+            calls += 1
+            if d.get("status") == "013":
+                break
+            if d.get("status") != "000":
+                raise RuntimeError("DART list %s" % d.get("status"))
+            for x in d.get("list") or []:
+                cc, day = x.get("corp_code"), x.get("rcept_dt")
+                s0 = seen.setdefault(cc, {"n": x.get("corp_name"), "sc": x.get("stock_code"), "cls": x.get("corp_cls"),
+                                          "f": day, "l": day, "k": 0})
+                s0["f"], s0["l"], s0["k"] = min(s0["f"], day), max(s0["l"], day), s0["k"] + 1
+                nm = re.sub(r"\s+", "", x.get("report_nm") or "")
+                names[nm] = names.get(nm, 0) + 1
+                if "정리매매개시" in nm or ("상장폐지결정" in nm and "이전상장" not in nm and "가처분" not in nm):
+                    distress_cc.add(cc)
+                if re.search(r"합병|포괄적주식교환|포괄적교환|공개매수", nm):
+                    s0["merge_hint"] = nm[:40]
+            if page >= int(d.get("total_page") or 1):
+                break
+            page += 1
+            time.sleep(0.1)
+        print("거래소공시", w0, w1, "회사", len(seen), "호출", calls, flush=True)
+    res["kr"]["listed_in_window"] = len(seen)
+    res["kr"]["report_names"] = sorted(([k, v] for k, v in names.items()
+                                        if re.search(r"상장폐지|정리매매|매매거래정지|합병|공개매수|포괄적|자진|이전상장", k)),
+                                       key=lambda kv: -kv[1])
+
+    # 2) 지금 회사 구분·업종 (company.json)
+    zb = fetch(DART + "corpCode.xml?" + urllib.parse.urlencode({"crtfc_key": os.environ["DART_API_KEY"]}), timeout=120)
+    calls += 1
+    stock_cc = set()
+    for el in ET.fromstring(zipfile.ZipFile(io.BytesIO(zb)).read("CORPCODE.xml")).iter("list"):
+        if (el.findtext("stock_code") or "").strip():
+            stock_cc.add((el.findtext("corp_code") or "").strip())
+    info = {}
+    order = sorted((c for c in seen if c in stock_cc), key=lambda c: seen[c]["l"])   # 공시가 일찍 끊긴 곳부터
+    res["kr"]["with_stock_code"] = len(order)
+    for cc in order:
+        if calls >= budget:
+            res["notes"].append("DART 한도 — 회사 구분 %d/%d" % (len(info), len(order)))
+            break
+        try:
+            d = dart_json("company.json", corp_code=cc)
+            info[cc] = {"cls": d.get("corp_cls"), "ind": d.get("induty_code") or "", "sc": d.get("stock_code") or ""}
+        except Exception as e:  # noqa: BLE001
+            info[cc] = {"err": str(e)[:60]}
+        calls += 1
+        time.sleep(0.05)
+        if len(info) % 500 == 0:
+            print("회사 구분", len(info), "/", len(order), flush=True)
+
+    # 3) 퇴출 = 기간 중 거래소공시가 있었고(그때 상장), 종목코드가 있었고(채권만 상장한 회사 제외), 지금 Y·K·N 이 아님
+    #    (list.json 의 corp_cls 는 지금 값이라 당시 구분으로 거를 수 없다 — 첫 수집에서 확인)
+    gone = {}
+    for cc, s0 in seen.items():
+        i = info.get(cc) or {}
+        if not i or "err" in i or cc not in stock_cc:
+            continue
+        if i.get("cls") not in ("Y", "K", "N"):
+            gone[cc] = dict(s0, now=i.get("cls"), ind=i.get("ind"), why="distress" if cc in distress_cc else "other")
+    # 4) 규모: 퇴출 직전 사업연도 자산총계·매출 (단일회사 주요계정). 회원사도 같은 해(2023)로 받는다
+    def size_of(cc, year):
+        d = dart_json("fnlttSinglAcnt.json", corp_code=cc, bsns_year=str(year), reprt_code="11011")
+        if d.get("status") != "000":
+            return None
+        out = {}
+        for x in d.get("list") or []:
+            if x.get("fs_div") not in ("CFS", "OFS"):
+                continue
+            nm = x.get("account_nm")
+            v = (x.get("thstrm_amount") or "").replace(",", "")
+            if nm in ("자산총계", "매출액") and re.fullmatch(r"-?\d+", v):
+                key = "assets" if nm == "자산총계" else "sales"
+                if x.get("fs_div") == "CFS" or key not in out:
+                    out[key] = int(v)
+        return out or None
+    for cc, g in sorted(gone.items(), key=lambda kv: kv[1]["l"]):
+        if calls >= budget:
+            res["notes"].append("DART 한도 — 퇴출사 규모")
+            break
+        yr = int(g["l"][:4]) - 1
+        try:
+            g["size"] = size_of(cc, yr) or size_of(cc, yr - 1)
+            g["size_year"] = yr
+        except Exception as e:  # noqa: BLE001
+            g["size_err"] = str(e)[:50]
+        calls += 2 if g.get("size") is None else 1
+        time.sleep(0.05)
+    sc2cc = {s0["sc"]: cc for cc, s0 in seen.items() if s0.get("sc")}
+    msize = {}
+    for k, v in members.items():
+        if v.get("country") != "KR" or calls >= budget:
+            continue
+        cc = sc2cc.get(str(v.get("code") or ""))
+        if not cc:
+            msize[k] = None
+            continue
+        try:
+            msize[k] = {"size": size_of(cc, 2023), "ind": (info.get(cc) or {}).get("ind")}
+        except Exception as e:  # noqa: BLE001
+            msize[k] = {"err": str(e)[:50]}
+        calls += 1
+        time.sleep(0.05)
+    still = {cc: (info.get(cc) or {}).get("ind") for cc, s0 in seen.items()
+             if (info.get(cc) or {}).get("cls") in ("Y", "K")}
+    res["kr"].update({"gone": gone, "members": msize, "still_listed_induty": still,
+                      "distress_from_names": sorted(distress_cc), "dart_calls": calls})
+
+    # 5) 미국: public float (frames) + SIC
+    if not job.get("no_sec"):
+        floats = {}
+        for fr in job.get("frames") or ["CY2023Q2I", "CY2024Q2I", "CY2025Q2I"]:
+            try:
+                d = json.loads(sec_get("https://data.sec.gov/api/xbrl/frames/dei/EntityPublicFloat/USD/%s.json" % fr))
+                for x in d.get("data") or []:
+                    floats.setdefault(x["cik"], {})[fr] = x["val"]
+            except Exception as e:  # noqa: BLE001
+                res["notes"].append("frames %s: %s" % (fr, str(e)[:60]))
+        tick = json.loads(sec_get("https://www.sec.gov/files/company_tickers.json"))
+        t2c = {v["ticker"].upper(): int(v["cik_str"]) for v in tick.values()}
+        mem = {}
+        for k, v in members.items():
+            if v.get("country") != "US":
+                continue
+            for p in str(v.get("code") or "").split("·"):
+                c = t2c.get(p.strip().upper())
+                if c:
+                    mem[k] = c
+                    break
+        prev_us = (prev.get("us") or {}).get("issuers") or {}
+        gone_us = {int(c): g for c, g in prev_us.items() if not g.get("still_listed")}
+        m_f = {k: max((floats.get(c) or {}).values(), default=None) for k, c in mem.items()}
+        vals = sorted(x for x in m_f.values() if x)
+        p10 = vals[len(vals) // 10] if vals else None
+        big = {c: dict(g, float=max((floats.get(c) or {}).values())) for c, g in gone_us.items()
+               if floats.get(c) and p10 and max(floats[c].values()) >= p10}
+        sic = {}
+        for c in list(big) + list(mem.values()):
+            if c in sic:
+                continue
+            try:
+                s1 = json.loads(sec_get("https://data.sec.gov/submissions/CIK%010d.json" % c))
+                sic[c] = {"sic": s1.get("sic"), "desc": s1.get("sicDescription"), "name": s1.get("name")}
+            except Exception as e:  # noqa: BLE001
+                sic[c] = {"err": str(e)[:40]}
+        res["us"] = {"member_float": m_f, "member_cik": mem, "p10_float": p10, "big_gone": {str(c): v for c, v in big.items()},
+                     "sic": {str(c): v for c, v in sic.items()}, "gone_total": len(gone_us),
+                     "gone_with_float": sum(1 for c in gone_us if floats.get(c))}
+    save("delist2.json", res)
+    print(json.dumps({"kr_listed_in_window": len(seen), "kr_gone": len(gone),
+                      "kr_gone_distress": sum(1 for g in gone.values() if g["why"] == "distress"),
+                      "us_big_gone": len((res.get("us") or {}).get("big_gone") or {}), "dart_calls": calls,
                       "notes": res["notes"]}, ensure_ascii=False))
 
 if __name__ == "__main__":

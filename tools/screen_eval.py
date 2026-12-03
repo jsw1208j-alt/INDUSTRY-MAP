@@ -21,6 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import pit_shares as PS  # noqa: E402
 import screen  # noqa: E402
 
 OUT = ROOT / "data" / "screen_eval.json"
@@ -128,6 +129,9 @@ class Px:
         return screen.excess_between(s, b, i0, i1)
 
 
+HOLD = {}      # 가치 축 보류 사유별 (종목×날짜) 수 — PIT_SHARES_UNAVAILABLE / PIT_SHARES_CHANGED
+
+
 def grades_at(day, P, cos, chains, cards):
     """day 종가까지 알 수 있었던 것으로 갈래별 등급: {갈래: {종목: 등급}}"""
     out = {"trend_new": {}, "trend_old": {}, "ind_new": {}, "ind_old": {}, "val": {}, "fin": {}}
@@ -161,6 +165,10 @@ def grades_at(day, P, cos, chains, cards):
                 if g:
                     out["fin"][cid] = g
             if len(q) >= 4:
+                ok, why = PS.ok_at(cid, day)                  # HEF-T01 F-003: 그날 주식 수가 지금과 같다고 확인될 때만
+                if not ok:
+                    HOLD[why] = HOLD.get(why, 0) + 1
+                    continue
                 c2 = dict(card, quarters=dict(card.get("quarters") or {}, rows=q))
                 v = screen.valuation(c2, {"c": s["c"][i], "u": s.get("u")})
                 if v.get("per"):
@@ -261,6 +269,11 @@ def build(today=None):
                     "ic": round(statistics.fmean(ics), 3) if ics else None,
                     "by_grade": {str(g): {"n": len(x), "mean": round(statistics.fmean(x), 2)} for g, x in pooled[key].items() if x},
                     "from": rows[0]["d"] if rows else None, "to": rows[-1]["d"] if rows else None, "rows": rows}
+    if HOLD:                                                  # HEF-T01 F-003: 그날 주식 수를 확인 못 해 가치 축을 매기지 않은 (종목×날짜)
+        res["val"]["hold"] = dict(sorted(HOLD.items()))
+        res["val"]["hold_note"] = "그날 주식 수가 지금과 같다고 확인되지 않은 경우는 매기지 않음 (data/pit/shares_hist.json)"
+    if not res["val"]["dates"]:
+        res["val"]["text"] = TEXT["none"] + " — 그날 기준 주식 수 이력이 아직 모자람 (산정 보류)"
     if not res["fin"]["dates"]:
         res["fin"]["text"] = TEXT["none"] + " — 분기 기록(qhist)이 아직 쌓이지 않음 (기업 카드가 한 번 다시 만들어지면 생김)"
     res["sig"] = {"label": "공급망 신호", "used": "sig", "dates": 0, "v": "none", "text": TEXT["none"] + " — 팩트 요약 보관이 30일이라 20거래일 뒤를 잴 날짜가 모자람 (#track 성적표가 따로 잰다)"}

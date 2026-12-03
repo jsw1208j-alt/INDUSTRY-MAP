@@ -293,3 +293,33 @@ class EvalV2(unittest.TestCase):
         ci = EV.block_boot([1.0] * 10)
         self.assertEqual(ci, [1.0, 1.0])
         self.assertIsNone(EV.block_boot([1.0]))
+
+
+class PitShares(unittest.TestCase):
+    """HEF-T01 F-003 · T02 PIT-001/002: 그날 주식 수가 지금과 같다고 확인될 때만 가치 위치를 매긴다"""
+
+    def test_check_rules(self):
+        import pit_shares as PS
+        rows = [{"t": "2024-03-15", "n": 1_000_000}, {"t": "2026-03-15", "n": 1_010_000}]
+        self.assertEqual(PS.check(rows, "2024-03-15"), (False, "PIT_SHARES_UNAVAILABLE"))   # 공시 당일은 아직 모름
+        self.assertEqual(PS.check(rows, "2025-01-02"), (True, ""))                           # 1% 차이 → 같은 기준
+        self.assertEqual(PS.check([], "2025-01-02"), (False, "PIT_SHARES_UNAVAILABLE"))
+        doubled = [{"t": "2024-03-15", "n": 1_000_000}, {"t": "2026-03-15", "n": 2_000_000}]
+        self.assertEqual(PS.check(doubled, "2025-01-02"), (False, "PIT_SHARES_CHANGED"))      # 그 사이 2배 → 보류
+
+    def test_future_share_change_never_changes_past_value(self):
+        """PIT-001: 미래 주식 수만 1M→2M 으로 바꿔도 과거 E/P 가 바뀌지 않는다 (값이 같거나 둘 다 보류)"""
+        import json
+        import tempfile
+        import pit_shares as PS
+        import screen
+        out = []
+        for n_future in (1_000_000, 2_000_000):
+            with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as fh:
+                json.dump({"cos": {"x": [{"t": "2024-03-15", "n": 1_000_000}, {"t": "2026-03-15", "n": n_future}]}}, fh)
+            ok = PS.ok_at("x", "2025-01-02", path=Path(fh.name))
+            card = {"quarters": {"cur": "KRW", "rows": [{"p": "%dQ24" % k, "f": "2024-12-01", "ni": 25.0} for k in (1, 2, 3, 4)]},
+                    "stock": {"rows": [["발행주식 수", "보통 %s주" % format(n_future, ",")]]}, "_fin": {}}
+            v = screen.valuation(card, {"c": 50000, "u": "KRW"}) if ok[0] else {"hold": ok[1]}
+            out.append(v.get("per") or v.get("hold"))
+        self.assertEqual(out, [5.0, "PIT_SHARES_CHANGED"])   # 같으면 PER 5, 미래에 2배가 되면 과거도 보류 (10 으로 바뀌지 않음)

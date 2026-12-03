@@ -8,6 +8,11 @@ research/t02/job.json {"jobs": [이름, ...]} → 이 파일의 job_<이름>(job
                   ① 2012~2014 정기보고서 공시 목록 ② 2014 분기 원본 ③ 정정 전 원본 ④ 2015 분기 원본
                   잰 것: 원본 확보율 · 파싱 가능률 · 정정 전/후 값 차이 · 응답 크기
 
+  delist        : 과거 상장폐지 사건 (CEO 위임 2026-12-03, HEF-T01 LISTING-UNIVERSE)
+                  한국: DART 공시검색(list.json) 거래소공시 → 상장폐지·정리매매 공시 메타데이터만
+                  미국: SEC EDGAR 분기 색인(form.idx)의 Form 25-NSE·25 → 현재 상장 목록과 대조
+                  KIND 화면은 긁지 않는다 (이용 조건 미확인). 원문 문서는 받지 않는다.
+
 DART_API_KEY 는 환경 변수로만 받고 어디에도 쓰지 않는다.
 """
 import datetime as dt
@@ -340,6 +345,240 @@ def job_shares_hist(job):
     d = json.loads(src.read_text(encoding="utf-8"))
     print("회사", len(d.get("cos") or {}), "줄", sum(len(v) for v in (d.get("cos") or {}).values()))
 
+
+
+# ───────────────────────── delist (HEF-T01 LISTING-UNIVERSE, 생존 편향 크기 측정)
+DL_FROM, DL_TO = "20230701", None          # 성적표 장기 주가 시작(2023-09-12)보다 앞에서부터
+DL_PAT = re.compile(r"상장폐지|정리매매")
+
+
+def dart_json(path, **params):
+    key = os.environ.get("DART_API_KEY", "")
+    if not key:
+        raise RuntimeError("DART_API_KEY 없음")
+    q = urllib.parse.urlencode(dict(params, crtfc_key=key))
+    for i in range(3):
+        try:
+            d = json.loads(fetch(DART + path + "?" + q, timeout=30))
+            return d
+        except Exception as e:  # noqa: BLE001
+            last = e
+            time.sleep(2 * (i + 1))
+    raise RuntimeError(str(last)[:100])
+
+
+def windows(a, b, months=3):
+    """[a, b] 를 DART 공시검색 한도(회사 미지정 시 3개월) 안쪽 구간으로 나눈다"""
+    d0 = dt.date(int(a[:4]), int(a[4:6]), int(a[6:]))
+    end = dt.date(int(b[:4]), int(b[4:6]), int(b[6:]))
+    out = []
+    while d0 <= end:
+        m = d0.month - 1 + months
+        nxt = dt.date(d0.year + m // 12, m % 12 + 1, 1)
+        d1 = min(end, nxt - dt.timedelta(days=1))
+        out.append((d0.strftime("%Y%m%d"), d1.strftime("%Y%m%d")))
+        d0 = d1 + dt.timedelta(days=1)
+    return out
+
+
+def dart_market_actions(bgn, end, detail, budget):
+    rows, page, calls, names = [], 1, 0, {}
+    while calls < budget:
+        d = dart_json("list.json", bgn_de=bgn, end_de=end, pblntf_ty="I", pblntf_detail_ty=detail,
+                      page_no=page, page_count=100)
+        calls += 1
+        st = d.get("status")
+        if st == "013":
+            break
+        if st != "000":
+            raise RuntimeError("DART list %s %s" % (st, d.get("message", "")[:60]))
+        for x in d.get("list") or []:
+            nm = re.sub(r"\s+", "", x.get("report_nm") or "")
+            names[nm] = names.get(nm, 0) + 1
+            if DL_PAT.search(nm):
+                rows.append({k: x.get(k) for k in ("corp_code", "corp_name", "stock_code", "corp_cls",
+                                                    "report_nm", "rcept_no", "rcept_dt", "flr_nm", "rm")})
+        if page >= int(d.get("total_page") or 1):
+            break
+        page += 1
+        time.sleep(0.12)
+    return rows, calls, names
+
+
+def sec_get(url):
+    ua = os.environ.get("SEC_USER_AGENT", "")
+    if not ua:
+        raise RuntimeError("SEC_USER_AGENT 없음")
+    req = urllib.request.Request(url, headers={"User-Agent": ua, "Accept-Encoding": "gzip"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        b = r.read()
+        if r.headers.get("Content-Encoding") == "gzip":
+            b = gzip.decompress(b)
+    time.sleep(0.15)                                  # SEC 공정 이용 한도(초당 10회)보다 훨씬 느리게
+    return b
+
+
+def quarters(a, b):
+    y, q = int(a[:4]), (int(a[4:6]) - 1) // 3 + 1
+    out = []
+    while (y, q) <= (int(b[:4]), (int(b[4:6]) - 1) // 3 + 1):
+        out.append((y, q))
+        q += 1
+        if q == 5:
+            y, q = y + 1, 1
+    return out
+
+
+def parse_form_idx(text):
+    """EDGAR full-index form.idx (고정폭) → [(form, company, cik, date, path)]"""
+    out, body = [], False
+    for ln in text.splitlines():
+        if ln.startswith("-----"):
+            body = True
+            continue
+        if not body or not ln.strip():
+            continue
+        m = re.match(r"^(\S+(?: \S+)*?)\s{2,}(.+?)\s{2,}(\d+)\s+(\d{4}-\d{2}-\d{2})\s+(\S+)\s*$", ln)
+        if m:
+            out.append((m.group(1), m.group(2).strip(), int(m.group(3)), m.group(4), m.group(5)))
+    return out
+
+
+def job_delist(job):
+    today = dt.date.today().strftime("%Y%m%d")
+    a, b = job.get("delist_from", DL_FROM), job.get("delist_to") or today
+    budget = int(job.get("max_dart_calls", 3500))
+    calls = 0
+    RAW.mkdir(parents=True, exist_ok=True)
+    subprocess.run(["git", "fetch", "--depth=1", "origin", "main"], check=True)
+    members = json.loads(subprocess.run(["git", "show", "FETCH_HEAD:config/companies.json"], check=True,
+                                        capture_output=True).stdout)
+    res = {"updated": now(), "window": [a, b], "source": {}, "kr": {}, "us": {}, "notes": []}
+
+    # ── 한국: DART 거래소공시(I) 중 시장조치(I003) → 이름에 상장폐지·정리매매
+    kr_rows, names_all = [], {}
+    details = job.get("dart_details") or ["I003", "I001"]
+    for det in details:
+        for w0, w1 in windows(a, b):
+            if calls >= budget:
+                res["notes"].append("DART 호출 한도 도달 — %s %s 이후 미수집" % (det, w0))
+                break
+            r, c, nm = dart_market_actions(w0, w1, det, budget - calls)
+            calls += c
+            for x in r:
+                x["detail"] = det
+            kr_rows += r
+            for k, v in nm.items():
+                names_all[det + ":" + k] = names_all.get(det + ":" + k, 0) + v
+            print("DART", det, w0, w1, "호출", c, "상폐 관련", len(r), flush=True)
+    seen, uniq = set(), []
+    for x in kr_rows:
+        if x["rcept_no"] not in seen:
+            seen.add(x["rcept_no"])
+            uniq.append(x)
+    top = sorted(names_all.items(), key=lambda kv: -kv[1])
+    res["source"]["dart_list"] = {"calls": calls, "detail_types": details,
+                                  "report_names_top": top[:80],
+                                  "delist_report_names": sorted({x["report_nm"] for x in uniq})}
+
+    # 회사 단위로 묶고 업종(KSIC)을 붙인다 — 상장사(Y 유가·K 코스닥)만
+    by = {}
+    for x in uniq:
+        if x.get("corp_cls") not in ("Y", "K"):
+            continue
+        g = by.setdefault(x["corp_code"], {"corp_name": x["corp_name"], "stock_code": x["stock_code"],
+                                           "corp_cls": x["corp_cls"], "events": []})
+        g["events"].append({"d": x["rcept_dt"], "nm": x["report_nm"], "no": x["rcept_no"], "flr": x["flr_nm"]})
+    for g in by.values():
+        g["events"].sort(key=lambda e: e["d"])
+
+    # 현재 상장사 전체 업종 (모수) — corpCode.xml 의 종목코드 있는 회사
+    zb = fetch(DART + "corpCode.xml?" + urllib.parse.urlencode({"crtfc_key": os.environ["DART_API_KEY"]}), timeout=120)
+    calls += 1
+    xml = zipfile.ZipFile(io.BytesIO(zb)).read("CORPCODE.xml")
+    listed = {}
+    for el in ET.fromstring(xml).iter("list"):
+        sc = (el.findtext("stock_code") or "").strip()
+        if sc:
+            listed[(el.findtext("corp_code") or "").strip()] = {"name": (el.findtext("corp_name") or "").strip(), "sc": sc}
+    res["source"]["corpcode_listed"] = len(listed)
+
+    need = list(by) + [cc for cc in listed if cc not in by]
+    info = {}
+    for cc in need:
+        if calls >= budget:
+            res["notes"].append("DART 호출 한도 도달 — 업종 조회 %d/%d" % (len(info), len(need)))
+            break
+        try:
+            d = dart_json("company.json", corp_code=cc)
+        except Exception as e:  # noqa: BLE001
+            info[cc] = {"err": str(e)[:60]}
+            calls += 1
+            continue
+        calls += 1
+        info[cc] = {"cls": d.get("corp_cls"), "ind": d.get("induty_code") or "", "sc": d.get("stock_code") or ""}
+        time.sleep(0.07)
+        if len(info) % 500 == 0:
+            print("업종 조회", len(info), "/", len(need), flush=True)
+    for cc, g in by.items():
+        g["induty"] = (info.get(cc) or {}).get("ind", "")
+        g["now_listed"] = cc in listed
+    kr_members = {v.get("code"): k for k, v in members.items() if v.get("country") == "KR" and v.get("code")}
+    sc2cc = {v["sc"]: cc for cc, v in listed.items()}
+    mem_ind = {}
+    for sc, mid in kr_members.items():
+        cc = sc2cc.get(sc)
+        mem_ind[mid] = (info.get(cc) or {}).get("ind", "") if cc else None
+    listed_ind = {cc: (info.get(cc) or {}).get("ind", "") for cc in listed if cc in info}
+    res["kr"] = {"companies": by, "member_induty": mem_ind, "listed_induty": listed_ind,
+                 "members_in_delist": sorted(mid for sc, mid in kr_members.items()
+                                             if any(g["stock_code"] == sc for g in by.values()))}
+    res["source"]["dart_calls_total"] = calls
+
+    # ── 미국: EDGAR 분기 색인의 Form 25-NSE / 25
+    if not job.get("no_sec"):
+        ev = []
+        for y, q in quarters(a, b):
+            try:
+                t = sec_get("https://www.sec.gov/Archives/edgar/full-index/%d/QTR%d/form.idx" % (y, q)).decode("latin-1")
+            except Exception as e:  # noqa: BLE001
+                res["notes"].append("EDGAR %dQ%d 실패: %s" % (y, q, str(e)[:60]))
+                continue
+            rows = [r for r in parse_form_idx(t) if r[0] in ("25-NSE", "25", "25-NSE/A", "25/A")]
+            ev += rows
+            print("EDGAR %dQ%d 25계열 %d" % (y, q, len(rows)), flush=True)
+        tick = json.loads(sec_get("https://www.sec.gov/files/company_tickers.json"))
+        live = {int(v["cik_str"]) for v in tick.values()}
+        t2c = {v["ticker"].upper(): int(v["cik_str"]) for v in tick.values()}
+        nse = {}
+        for r in ev:
+            if r[0].startswith("25-NSE"):
+                nse[r[2]] = nse.get(r[2], 0) + 1
+        names_of = {r[2]: r[1] for r in ev}
+        exch = {c for c, n in nse.items() if n >= 30                       # 거래소는 분기마다 수십~수백 건
+                and re.search(r"EXCHANGE|NASDAQ|NYSE|CBOE|BATS|IEX|ARCA|MARKET", names_of[c].upper())}
+        by_us = {}
+        for f, name, cik, d, path in ev:
+            if cik in exch:
+                continue
+            g = by_us.setdefault(cik, {"name": name, "events": [], "still_listed": cik in live})
+            g["events"].append({"form": f, "d": d, "path": path})
+        us_members = {}
+        for k, v in members.items():
+            if v.get("country") != "US":
+                continue
+            for p in str(v.get("code") or "").split("·"):
+                c = t2c.get(p.strip().upper())
+                if c:
+                    us_members[k] = c
+                    break
+        res["us"] = {"issuers": {str(k): v for k, v in by_us.items()}, "exchange_ciks": sorted(exch),
+                     "tickers_now": len(live), "members_mapped": len(us_members),
+                     "members_with_25": sorted(k for k, c in us_members.items() if c in by_us)}
+    save("delist.json", res)
+    print(json.dumps({"kr_delist_cos": len(res["kr"].get("companies") or {}), "kr_listed_now": len(listed),
+                      "us_issuers_25": len(res["us"].get("issuers") or {}), "dart_calls": calls,
+                      "notes": res["notes"]}, ensure_ascii=False))
 
 if __name__ == "__main__":
     job = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))

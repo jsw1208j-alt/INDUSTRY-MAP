@@ -797,6 +797,74 @@ def job_delist2(job):
                       "us_big_gone": len((res.get("us") or {}).get("big_gone") or {}), "dart_calls": calls,
                       "notes": res["notes"]}, ensure_ascii=False))
 
+
+# ───────────────────────── delist_why: 퇴출 사유 판정 (회사별 공시 이름) + 미국 대형 퇴출 확인
+WHY_DISTRESS = re.compile(r"감사의견|관리종목|실질심사|상장적격성|상장폐지사유발생|회생절차|부도|파산|자본잠식|불성실공시")
+WHY_MA = re.compile(r"합병|주식교환|포괄적|공개매수|자진상장폐지|상장폐지신청|지주회사|주식이전|매도청구|공개매수신고")
+
+
+def job_delist_why(job):
+    d2 = json.loads((OUT / "delist2.json").read_text(encoding="utf-8"))
+    gone = d2["kr"]["gone"]
+    a = d2["window"][0]
+    budget = int(job.get("max_dart_calls", 1500))
+    calls, why = 0, {}
+    deadline = time.time() + 60 * float(job.get("minutes", 120))
+    for cc, g in sorted(gone.items(), key=lambda kv: -((kv[1].get("size") or {}).get("assets") or 0)):
+        if calls >= budget or time.time() > deadline:
+            break
+        names, page = [], 1
+        while True:
+            d = dart_json("list.json", corp_code=cc, bgn_de=str(int(a[:4]) - 1) + a[4:], end_de=g["l"],
+                          page_no=page, page_count=100)
+            calls += 1
+            if d.get("status") != "000":
+                break
+            names += [re.sub(r"\s+", "", x.get("report_nm") or "") for x in d.get("list") or []]
+            if page >= int(d.get("total_page") or 1) or page >= 5:
+                break
+            page += 1
+            time.sleep(0.05)
+        dis = sorted({m.group(0) for n in names for m in [WHY_DISTRESS.search(n)] if m})
+        ma = sorted({m.group(0) for n in names for m in [WHY_MA.search(n)] if m})
+        kind = ("부실" if dis and not ma else "인수합병·자진" if ma and not dis else "혼재" if dis and ma else "판단 불가")
+        why[cc] = {"kind": kind, "distress_terms": dis, "ma_terms": ma, "n_reports": len(names)}
+    out = {"updated": now(), "kr_why": why, "notes": [] if len(why) == len(gone) else ["사유 판정 %d/%d" % (len(why), len(gone))]}
+    # 미국: 대형 퇴출 발행사의 지금 티커·거래소·이전 사명·frames 값 일관성
+    if not job.get("no_sec"):
+        us = d2.get("us") or {}
+        chk = {}
+        for c, g in (us.get("big_gone") or {}).items():
+            try:
+                s1 = json.loads(sec_get("https://data.sec.gov/submissions/CIK%010d.json" % int(c)))
+            except Exception as e:  # noqa: BLE001
+                chk[c] = {"err": str(e)[:50]}
+                continue
+            rec = s1.get("filings", {}).get("recent", {})
+            forms = list(zip(rec.get("form", [])[:400], rec.get("filingDate", [])[:400]))
+            chk[c] = {"name": s1.get("name"), "tickers": s1.get("tickers"), "exchanges": s1.get("exchanges"),
+                      "former": [f.get("name") for f in s1.get("formerNames") or []][:5],
+                      "last_10k": next((d for f, d in forms if f in ("10-K", "20-F", "40-F")), None),
+                      "form15": next((d for f, d in forms if f.startswith("15")), None),
+                      "events25": g.get("events")}
+        fl = {}
+        for fr in job.get("frames") or ["CY2023Q2I", "CY2024Q2I", "CY2025Q2I"]:
+            try:
+                dd = json.loads(sec_get("https://data.sec.gov/api/xbrl/frames/dei/EntityPublicFloat/USD/%s.json" % fr))
+                for x in dd.get("data") or []:
+                    if str(x["cik"]) in chk:
+                        fl.setdefault(str(x["cik"]), {})[fr] = x["val"]
+            except Exception as e:  # noqa: BLE001
+                out["notes"].append("frames %s: %s" % (fr, str(e)[:50]))
+        for c, v in fl.items():
+            chk[c]["floats"] = v
+        out["us_check"] = chk
+    out["dart_calls"] = calls
+    save("delist_why.json", out)
+    print(json.dumps({"kr_why": len(why), "kinds": {k: sum(1 for v in why.values() if v["kind"] == k)
+                                                    for k in ("부실", "인수합병·자진", "혼재", "판단 불가")},
+                      "us_checked": len(out.get("us_check") or {}), "calls": calls}, ensure_ascii=False))
+
 if __name__ == "__main__":
     job = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
     OUT.mkdir(parents=True, exist_ok=True)

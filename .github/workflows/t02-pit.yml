@@ -42,4 +42,5 @@ jobs:
           git add research/t02/out
           git diff --cached --quiet && { echo "결과 변화 없음"; exit 0; }
           git commit -q -m "T02 연구 결과 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')"
+          git pull -q --rebase origin research/t02-pit || true   # 실행 중 다른 push 가 있어도 결과를 잃지 않게
           git push -q origin HEAD:research/t02-pit

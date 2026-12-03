@@ -307,6 +307,12 @@
  "filings": {
   "items": [
    {
+    "date": "2026.12.03",
+    "title": "투자판단관련주요경영사항",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800763",
+    "key": true
+   },
+   {
     "date": "2026.12.01",
     "title": "특수관계인으로부터받은담보",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261201000383",
@@ -359,12 +365,6 @@
     "title": "[기재정정]타인에대한채무보증결정",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112800944",
     "key": false
-   },
-   {
-    "date": "2026.11.06",
-    "title": "유상증자또는주식관련사채등의발행결과(자율공시)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261106800721",
-    "key": true
    }
   ],
   "note": "최근 90일 공시(임원 지분 신고처럼 매일 반복되는 공시는 뺌). '주요'는 실적·계약·배당·자사주·증자 같은 공시. 눌러서 원문을 본다."
@@ -413,13 +413,13 @@
  "calendar_src": [
   "dart"
  ],
- "as_of": "2026-12-03",
+ "as_of": "2026-12-04",
  "generated": {
   "auto": true,
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-12-03T02:00:05+09:00"
+  "built_at": "2026-12-04T06:12:10+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -465,6 +465,38 @@
    }
   ],
   "qhist": [
+   {
+    "p": "1Q16",
+    "f": "2016-05-16",
+    "rev": 4108.1,
+    "op": -7.5,
+    "ni": -259.9,
+    "margin": -0.2
+   },
+   {
+    "p": "2Q16",
+    "f": "2016-08-16",
+    "rev": 4772.7,
+    "op": 109.4,
+    "ni": -52.7,
+    "margin": 2.3
+   },
+   {
+    "p": "3Q16",
+    "f": "2016-11-14",
+    "rev": 4965.2,
+    "op": 332.1,
+    "ni": 47.9,
+    "margin": 6.7
+   },
+   {
+    "p": "4Q16",
+    "f": "2017-03-31",
+    "rev": 6747.1,
+    "op": 536.7,
+    "ni": 282.8,
+    "margin": 8.0
+   },
    {
     "p": "1Q17",
     "f": "2017-05-15",
@@ -835,6 +867,12 @@
   },
   "filings": [
    {
+    "date": "2026.12.03",
+    "title": "투자판단관련주요경영사항",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800763",
+    "key": true
+   },
+   {
     "date": "2026.12.01",
     "title": "특수관계인으로부터받은담보",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261201000383",
@@ -899,12 +937,6 @@
     "title": "중대재해발생",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261104800644",
     "key": false
-   },
-   {
-    "date": "2026.10.29",
-    "title": "단일판매ㆍ공급계약체결",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029800693",
-    "key": true
    }
   ],
   "calendar": [

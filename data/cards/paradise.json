@@ -287,6 +287,12 @@
  "filings": {
   "items": [
    {
+    "date": "2026.12.03",
+    "title": "유형자산취득결정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800533",
+    "key": false
+   },
+   {
     "date": "2026.12.02",
     "title": "연결재무제표기준영업(잠정)실적(공정공시)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261202800363",
@@ -339,12 +345,6 @@
     "title": "[발행조건확정]증권신고서(채무증권)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261007000495",
     "key": false
-   },
-   {
-    "date": "2026.10.07",
-    "title": "[기재정정]증권신고서(채무증권)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261007000489",
-    "key": false
    }
   ],
   "note": "최근 90일 공시(임원 지분 신고처럼 매일 반복되는 공시는 뺌). '주요'는 실적·계약·배당·자사주·증자 같은 공시. 눌러서 원문을 본다."
@@ -368,13 +368,13 @@
  "calendar_src": [
   "dart"
  ],
- "as_of": "2026-12-03",
+ "as_of": "2026-12-04",
  "generated": {
   "auto": true,
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-12-03T02:21:31+09:00"
+  "built_at": "2026-12-04T06:12:10+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -420,6 +420,38 @@
    }
   ],
   "qhist": [
+   {
+    "p": "1Q16",
+    "f": "2016-05-16",
+    "rev": 1569.7,
+    "op": 153.4,
+    "ni": 157.6,
+    "margin": 9.8
+   },
+   {
+    "p": "2Q16",
+    "f": "2016-08-16",
+    "rev": 1890.3,
+    "op": 327.7,
+    "ni": 270.2,
+    "margin": 17.3
+   },
+   {
+    "p": "3Q16",
+    "f": "2016-11-14",
+    "rev": 1752.1,
+    "op": 109.3,
+    "ni": 104.5,
+    "margin": 6.2
+   },
+   {
+    "p": "4Q16",
+    "f": "2017-03-31",
+    "rev": 1736.4,
+    "op": 67.4,
+    "ni": 44.0,
+    "margin": 3.9
+   },
    {
     "p": "1Q17",
     "f": "2017-05-15",
@@ -790,6 +822,12 @@
   },
   "filings": [
    {
+    "date": "2026.12.03",
+    "title": "유형자산취득결정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800533",
+    "key": false
+   },
+   {
     "date": "2026.12.02",
     "title": "연결재무제표기준영업(잠정)실적(공정공시)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261202800363",
@@ -854,12 +892,6 @@
     "title": "연결재무제표기준영업(잠정)실적(공정공시)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261002800293",
     "key": true
-   },
-   {
-    "date": "2026.09.30",
-    "title": "증권신고서(채무증권)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260930000816",
-    "key": false
    }
   ],
   "calendar": [

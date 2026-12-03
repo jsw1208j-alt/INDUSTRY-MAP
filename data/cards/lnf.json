@@ -356,6 +356,12 @@
  "filings": {
   "items": [
    {
+    "date": "2026.12.03",
+    "title": "불성실공시법인지정예고",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800778",
+    "key": false
+   },
+   {
     "date": "2026.12.02",
     "title": "[기재정정]자기교환사채만기전취득결정",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261202800713",
@@ -407,12 +413,6 @@
     "date": "2026.11.26",
     "title": "주요사항보고서(전환사채권발행결정)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261126000724",
-    "key": true
-   },
-   {
-    "date": "2026.11.26",
-    "title": "[기재정정]주요사항보고서(전환사채권발행결정)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261126000706",
     "key": true
    }
   ],
@@ -526,7 +526,7 @@
   "manual": true,
   "reviewed": false,
   "ai_assisted": true,
-  "built_at": "2026-12-03T02:21:31+09:00"
+  "built_at": "2026-12-04T06:12:10+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -572,6 +572,38 @@
    }
   ],
   "qhist": [
+   {
+    "p": "1Q16",
+    "f": "2016-05-13",
+    "rev": 488.6,
+    "op": -12.7,
+    "ni": -17.7,
+    "margin": -2.6
+   },
+   {
+    "p": "2Q16",
+    "f": "2016-08-11",
+    "rev": 581.6,
+    "op": 34.6,
+    "ni": 20.1,
+    "margin": 5.9
+   },
+   {
+    "p": "3Q16",
+    "f": "2016-11-11",
+    "rev": 703.4,
+    "op": 50.7,
+    "ni": 13.7,
+    "margin": 7.2
+   },
+   {
+    "p": "4Q16",
+    "f": "2017-05-25",
+    "rev": 723.8,
+    "op": 66.0,
+    "ni": 36.1,
+    "margin": 9.1
+   },
    {
     "p": "1Q17",
     "f": "2017-05-10",
@@ -942,6 +974,12 @@
   },
   "filings": [
    {
+    "date": "2026.12.03",
+    "title": "불성실공시법인지정예고",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800778",
+    "key": false
+   },
+   {
     "date": "2026.12.02",
     "title": "[기재정정]자기교환사채만기전취득결정",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261202800713",
@@ -1005,12 +1043,6 @@
     "date": "2026.11.26",
     "title": "[기재정정]주요사항보고서(자본으로인정되는채무증권발행결정)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261126000713",
-    "key": false
-   },
-   {
-    "date": "2026.11.19",
-    "title": "풍문또는보도에대한해명(미확정)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261119800586",
     "key": false
    }
   ],

@@ -185,6 +185,23 @@ def build(edges, weights, cus, sec, core_cfg, today, cards=None, review=None):
     return out
 
 
+def counts(edges, rows):
+    """등급 집계 (HEF-T01 F-013). count = 관계선(품목 줄) 하나하나의 등급 — 합이 관계선 수와 같다.
+    pairs = 방향 쌍(공급→고객) 기준 등급 — 한 쌍에 품목 줄이 여럿이면 한 번만 센다.
+    예전에는 A·B 를 쌍으로 세고 C 를 '관계선 수 − A − B' 로 빼서 두 분모가 섞였다."""
+    n = Counter({"A": 0, "B": 0, "C": 0, "X": 0})
+    seen = {}
+    for e in edges:
+        key = e[0] + ">" + e[1]
+        g = (rows.get(key) or {}).get("g") or "C"
+        n[g] += 1
+        seen[key] = g
+    p = Counter({"A": 0, "B": 0, "C": 0, "X": 0})
+    for g in seen.values():
+        p[g] += 1
+    return dict(n), dict(p, total=len(seen))
+
+
 def main():
     today = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date().isoformat()
     graph = load(ROOT / "data/graph.json")
@@ -192,15 +209,14 @@ def main():
     review = edge_review.load()
     rows = build(edges, load(ROOT / "data/weights.json"), load(ROOT / "data/customers.json"),
                  load(ROOT / "data/customers_sec.json"), load(ROOT / "config/core_edges.json"), today, card_of, review)
-    n = Counter(v["g"] for v in rows.values())
-    n["C"] = len(edges) - n["A"] - n["B"] - n["X"]
+    n, pairs = counts(edges, rows)
     if graph and edge_review.flag_graph(graph, review):       # 기각 표시를 거래 정보에 반영 (번짐에서 빠짐)
         (ROOT / "data/graph.json").write_text(json.dumps(graph, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    OUT.write_text(json.dumps({"updated": now, "grades": GRADE, "stale_days": STALE_DAYS, "count": dict(n), "edges": rows},
+    OUT.write_text(json.dumps({"updated": now, "grades": GRADE, "stale_days": STALE_DAYS, "count": dict(n), "pairs": pairs, "edges": rows},
                               ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    print("거래 선 %d개 · 공시 확인 %d · 출처 확인 %d · 근거 미첨부 %d · 기각 %d · 오래됨 %d · 공급사 쪽 비중 %d · 고객사 쪽 비중 %d(짐작 %d)"
-          % (len(edges), n["A"], n["B"], n["C"], n["X"], sum(1 for v in rows.values() if v.get("old")),
+    print("거래 선 %d개 · 공시 확인 %d · 출처 확인 %d · 근거 미첨부 %d · 기각 %d (방향 쌍 %d개: A %d · B %d · C %d · X %d) · 오래됨 %d · 공급사 쪽 비중 %d · 고객사 쪽 비중 %d(짐작 %d)"
+          % (len(edges), n["A"], n["B"], n["C"], n["X"], pairs["total"], pairs["A"], pairs["B"], pairs["C"], pairs["X"], sum(1 for v in rows.values() if v.get("old")),
              sum(1 for v in rows.values() if v.get("sr")), sum(1 for v in rows.values() if v.get("cr")),
              sum(1 for v in rows.values() if v.get("cr_est"))))
     return 0

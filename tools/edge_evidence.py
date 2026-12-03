@@ -213,7 +213,9 @@ def main():
     if graph and edge_review.flag_graph(graph, review):       # 기각 표시를 거래 정보에 반영 (번짐에서 빠짐)
         (ROOT / "data/graph.json").write_text(json.dumps(graph, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    OUT.write_text(json.dumps({"updated": now, "grades": GRADE, "stale_days": STALE_DAYS, "count": dict(n), "pairs": pairs, "edges": rows},
+    import revcheck  # noqa: E402  (HEF-T01 F-006: 이 결과를 만든 입력 판)
+    OUT.write_text(json.dumps({"updated": now, "inputs": revcheck.inputs_of(revcheck.GROUPS[1][1], ROOT),
+                               "grades": GRADE, "stale_days": STALE_DAYS, "count": dict(n), "pairs": pairs, "edges": rows},
                               ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print("거래 선 %d개 · 공시 확인 %d · 출처 확인 %d · 근거 미첨부 %d · 기각 %d (방향 쌍 %d개: A %d · B %d · C %d · X %d) · 오래됨 %d · 공급사 쪽 비중 %d · 고객사 쪽 비중 %d(짐작 %d)"
           % (len(edges), n["A"], n["B"], n["C"], n["X"], pairs["total"], pairs["A"], pairs["B"], pairs["C"], pairs["X"], sum(1 for v in rows.values() if v.get("old")),

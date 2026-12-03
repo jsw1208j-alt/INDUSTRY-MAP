@@ -50,9 +50,11 @@ jobs:
             git fetch -q origin main
             git reset -q --soft origin/main
             git restore --staged . 2>/dev/null || true
-            git checkout origin/main -- data/contracts.json data/deals.json data/graph.json config/ 2>/dev/null || true
+            git checkout origin/main -- data/contracts.json data/deals.json data/graph.json data/customers.json data/customers_sec.json config/ 2>/dev/null || true
             python tools/weights.py
-            git add data/contracts_old.json data/contracts.json data/weights.json
+            python tools/edge_evidence.py                          # HEF-T01 F-006: 가중치가 바뀌면 근거 등급도 같은 판으로
+            python tools/revcheck.py || { echo "입력 판 불일치 — 저장 안 함"; exit 1; }
+            git add data/contracts_old.json data/contracts.json data/weights.json data/edge_evidence.json data/graph.json
             if git diff --cached --quiet; then echo "바뀐 것 없음"; exit 0; fi
             git commit -q -m "지난 수주 공시 채움 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')"
             if git push origin HEAD:main; then exit 0; fi

@@ -582,7 +582,8 @@ def main(argv):
     w["rev"] = REV_UNKNOWN
     now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     save(ROOT / "data/contracts.json", {"updated": now, "keep_days": KEEP_DAYS, "rows": rows})
-    save(ROOT / "data/weights.json", dict(updated=now, **w))
+    import revcheck  # noqa: E402  (HEF-T01 F-006: 이 결과를 만든 입력 판)
+    save(ROOT / "data/weights.json", dict(updated=now, inputs=revcheck.inputs_of(revcheck.GROUPS[0][1], ROOT), **w))
     named = sum(1 for p in w["pairs"].values() if p["n"])
     print("계약 장부 %d건 (새로 %d, 지난 공시 %d) · 회사 짝 %d개 · 지도에 없던 짝 %d개 · 못 맞춘 이름 %d개"
           % (len(rows), added, len(old), named, len(w["new_pairs"]), len(w["unmatched"])))

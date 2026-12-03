@@ -23,6 +23,7 @@ jobs:
       - name: 작업
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
         run: python -u tools/t02/run.py research/t02/job.json
       - name: 원본 보관 (git 밖, 30일)
         if: always()

@@ -327,8 +327,12 @@ def job_shares_hist(job):
     br = job.get("shares_branch", "hef-t01/f003-shares")
     subprocess.run(["git", "fetch", "--depth=1", "origin", br], check=True)
     subprocess.run(["git", "checkout", "FETCH_HEAD", "--", "tools/shares_hist.py", "build_cards.py"], check=True)
+    seed = OUT / "shares_hist.json"                     # 지난 수집 결과에 이어 받는다
+    if seed.exists():
+        Path("data/pit").mkdir(parents=True, exist_ok=True)
+        Path("data/pit/shares_hist.json").write_bytes(seed.read_bytes())
     args = [sys.executable, "-u", "tools/shares_hist.py", "--years", job.get("years", "2023-2026"),
-            "--max-calls", str(job.get("max_share_calls", 8500))]
+            "--max-calls", str(job.get("max_share_calls", 8500))] + (job.get("shares_args") or [])
     subprocess.run(args, check=True)
     src = Path("data/pit/shares_hist.json")
     OUT.mkdir(parents=True, exist_ok=True)

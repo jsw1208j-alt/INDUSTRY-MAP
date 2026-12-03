@@ -591,10 +591,14 @@ def job_delist2(job):
     a, b = job.get("delist_from", DL_FROM), job.get("delist_to") or today
     budget = int(job.get("max_dart_calls", 9000))
     calls = 0
+    deadline = time.time() + 60 * float(job.get("minutes", 130))     # 작업 한도(150분) 전에 스스로 멈추고 저장
     subprocess.run(["git", "fetch", "--depth=1", "origin", "main"], check=True)
     members = json.loads(subprocess.run(["git", "show", "FETCH_HEAD:config/companies.json"], check=True,
                                         capture_output=True).stdout)
     prev = json.loads((OUT / "delist.json").read_text(encoding="utf-8"))
+    old2 = json.loads((OUT / "delist2.json").read_text(encoding="utf-8")) if (OUT / "delist2.json").exists() else {}
+    old_gone = ((old2.get("kr") or {}).get("gone")) or {}
+    old_mem = ((old2.get("kr") or {}).get("members")) or {}
     distress_cc = set()
     for cc, g in (prev.get("kr") or {}).get("companies", {}).items():
         for e in g["events"]:
@@ -603,10 +607,23 @@ def job_delist2(job):
                 distress_cc.add(cc)
     res = {"updated": now(), "window": [a, b], "notes": [], "kr": {}, "us": {}}
 
-    # 1) 거래소공시 전체 훑기 → 회사별 첫·마지막 공시일, 공시 이름 전체 빈도
-    seen, names = {}, {}
+    # 1) 거래소공시 전체 훑기 → 회사별 첫·마지막 공시일, 공시 이름 전체 빈도 (중간 저장 → 다음 회차가 이어받음)
+    ck = OUT / "delist2_ckpt.json"
+    cp = json.loads(ck.read_text(encoding="utf-8")) if ck.exists() else {}
+    seen, names = cp.get("seen") or {}, cp.get("names") or {}
+    distress_cc |= set(cp.get("distress") or [])
+    done_w = set(cp.get("done_w") or [])
+
+    def ckpt(**more):
+        cp.update(seen=seen, names=names, distress=sorted(distress_cc), done_w=sorted(done_w), **more)
+        ck.write_text(json.dumps(cp, ensure_ascii=False), encoding="utf-8")
     for w0, w1 in windows(a, b):
+        if w0 in done_w:
+            continue
         page = 1
+        if time.time() > deadline:
+            res["notes"].append("시간 한도 — 공시 훑기 %s 부터 다음 회차" % w0)
+            break
         while calls < budget:
             d = dart_json("list.json", bgn_de=w0, end_de=w1, pblntf_ty="I", page_no=page, page_count=100)
             calls += 1
@@ -629,6 +646,8 @@ def job_delist2(job):
                 break
             page += 1
             time.sleep(0.1)
+        done_w.add(w0)
+        ckpt()
         print("거래소공시", w0, w1, "회사", len(seen), "호출", calls, flush=True)
     res["kr"]["listed_in_window"] = len(seen)
     res["kr"]["report_names"] = sorted(([k, v] for k, v in names.items()
@@ -642,12 +661,15 @@ def job_delist2(job):
     for el in ET.fromstring(zipfile.ZipFile(io.BytesIO(zb)).read("CORPCODE.xml")).iter("list"):
         if (el.findtext("stock_code") or "").strip():
             stock_cc.add((el.findtext("corp_code") or "").strip())
-    info = {}
+    info = cp.get("info") or {}
     order = sorted((c for c in seen if c in stock_cc), key=lambda c: seen[c]["l"])   # 공시가 일찍 끊긴 곳부터
     res["kr"]["with_stock_code"] = len(order)
+    t_end = deadline
     for cc in order:
-        if calls >= budget:
-            res["notes"].append("DART 한도 — 회사 구분 %d/%d" % (len(info), len(order)))
+        if cc in info and "err" not in info[cc]:
+            continue
+        if calls >= budget or time.time() > t_end:
+            res["notes"].append("한도(호출·시간) — 회사 구분 %d/%d, 다음 회차에 이어서" % (len(info), len(order)))
             break
         try:
             d = dart_json("company.json", corp_code=cc)
@@ -656,8 +678,10 @@ def job_delist2(job):
             info[cc] = {"err": str(e)[:60]}
         calls += 1
         time.sleep(0.05)
-        if len(info) % 500 == 0:
+        if len(info) % 200 == 0:
+            ckpt(info=info)
             print("회사 구분", len(info), "/", len(order), flush=True)
+    ckpt(info=info)
 
     # 3) 퇴출 = 기간 중 거래소공시가 있었고(그때 상장), 종목코드가 있었고(채권만 상장한 회사 제외), 지금 Y·K·N 이 아님
     #    (list.json 의 corp_cls 는 지금 값이라 당시 구분으로 거를 수 없다 — 첫 수집에서 확인)
@@ -685,8 +709,11 @@ def job_delist2(job):
                     out[key] = int(v)
         return out or None
     for cc, g in sorted(gone.items(), key=lambda kv: kv[1]["l"]):
-        if calls >= budget:
-            res["notes"].append("DART 한도 — 퇴출사 규모")
+        if "size" in (old_gone.get(cc) or {}):
+            g["size"], g["size_year"] = old_gone[cc]["size"], old_gone[cc].get("size_year")
+            continue
+        if calls >= budget or time.time() > deadline:
+            res["notes"].append("한도(호출·시간) — 퇴출사 규모 일부, 다음 회차에 이어서")
             break
         yr = int(g["l"][:4]) - 1
         try:
@@ -699,7 +726,12 @@ def job_delist2(job):
     sc2cc = {s0["sc"]: cc for cc, s0 in seen.items() if s0.get("sc")}
     msize = {}
     for k, v in members.items():
-        if v.get("country") != "KR" or calls >= budget:
+        if v.get("country") != "KR":
+            continue
+        if isinstance(old_mem.get(k), dict) and "size" in old_mem[k]:
+            msize[k] = old_mem[k]
+            continue
+        if calls >= budget or time.time() > deadline:
             continue
         cc = sc2cc.get(str(v.get("code") or ""))
         if not cc:
@@ -717,7 +749,7 @@ def job_delist2(job):
                       "distress_from_names": sorted(distress_cc), "dart_calls": calls})
 
     # 5) 미국: public float (frames) + SIC
-    if not job.get("no_sec"):
+    if not job.get("no_sec") and time.time() < deadline + 600:
         floats = {}
         for fr in job.get("frames") or ["CY2023Q2I", "CY2024Q2I", "CY2025Q2I"]:
             try:

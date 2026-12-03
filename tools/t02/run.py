@@ -907,6 +907,45 @@ def job_delist_band(job):
     print(json.dumps({"still_sized": sum(1 for v in band.values() if v.get("assets")), "left": left, "calls": calls},
                      ensure_ascii=False))
 
+
+# ───────────────────────── us_band: 미국 같은 규모대 발행사 수 (분모)
+def float_of(vals):
+    """frames public float 여러 해 → 대표값. 해마다 10배 넘게 튀면(단위 오류 의심) 가장 작은 값"""
+    v = sorted(x for x in vals if x and x > 0)
+    if not v:
+        return None
+    return v[0] if v[-1] / v[0] > 10 else v[len(v) // 2]
+
+
+def job_us_band(job):
+    d2 = json.loads((OUT / "delist2.json").read_text(encoding="utf-8"))
+    p10 = d2["us"]["p10_float"]
+    fl = {}
+    for fr in job.get("frames") or ["CY2023Q2I", "CY2024Q2I", "CY2025Q2I"]:
+        dd = json.loads(sec_get("https://data.sec.gov/api/xbrl/frames/dei/EntityPublicFloat/USD/%s.json" % fr))
+        for x in dd.get("data") or []:
+            fl.setdefault(x["cik"], []).append(x["val"])
+    big = {c: float_of(v) for c, v in fl.items()}
+    big = {c: f for c, f in big.items() if f and f >= p10}
+    known = d2["us"].get("sic") or {}
+    sic, calls = {}, 0
+    deadline = time.time() + 60 * float(job.get("minutes", 60))
+    for c in big:
+        if str(c) in known and known[str(c)].get("sic"):
+            sic[str(c)] = known[str(c)]["sic"]
+            continue
+        if time.time() > deadline:
+            break
+        try:
+            s1 = json.loads(sec_get("https://data.sec.gov/submissions/CIK%010d.json" % c))
+            sic[str(c)] = s1.get("sic")
+            calls += 1
+        except Exception:  # noqa: BLE001
+            pass
+    save("us_band.json", {"updated": now(), "p10": p10, "n_filers_float": len(fl), "big": {str(c): f for c, f in big.items()},
+                          "sic": sic, "sec_calls": calls, "left": len(big) - len(sic)})
+    print(json.dumps({"filers": len(fl), "big": len(big), "sic": len(sic), "calls": calls}, ensure_ascii=False))
+
 if __name__ == "__main__":
     job = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
     OUT.mkdir(parents=True, exist_ok=True)

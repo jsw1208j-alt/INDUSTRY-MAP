@@ -1,25 +1,25 @@
 {
- "run_at": "2026-12-03T05:41:29+09:00",
+ "run_at": "2026-12-04T00:48:17+09:00",
  "extractor": "m1x-2026.12.02c",
  "rebuild": {
-  "rebuilt": 11733,
+  "rebuilt": 15726,
   "recovered": 0,
   "no_raw": 0,
   "truncated_files": []
  },
- "calls": 5500,
- "cap": 5500,
+ "calls": 6961,
+ "cap": 11000,
  "workers": 4,
- "seconds": 1323,
+ "seconds": 2488,
  "stats": {
-  "ok": 3993,
-  "none": 701,
+  "ok": 5027,
+  "none": 848,
   "err": 0,
-  "skip_prelist": 544,
-  "retry_empty": 205,
+  "skip_prelist": 664,
+  "retry_empty": 156,
   "recovered_on_retry": 0
  },
  "errors": {},
  "companies": 561,
- "left": 6383
+ "left": 0
 }

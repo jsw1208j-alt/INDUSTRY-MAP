@@ -124,7 +124,7 @@ def sec_rows(facts):
 
 def collect_sec(book, tried, only, log, since):
     import build_cards as bc
-    s = bc.Sec()
+    s = bc.Sec(os.environ.get("SEC_USER_AGENT", "").strip() or None)       # cards.yml 과 같은 연락처 (없으면 기본값 — SEC 가 막을 수 있음)
     n = 0
     for p in sorted((ROOT / "data" / "cards").glob("*.json")):
         card = load(p) or {}
@@ -153,6 +153,7 @@ def main(argv=None):
     ap.add_argument("--max-calls", type=int, default=6000)
     ap.add_argument("--only", default="")
     ap.add_argument("--no-sec", action="store_true")
+    ap.add_argument("--no-dart", action="store_true")
     a = ap.parse_args(argv)
     y0, y1 = (int(x) for x in a.years.split("-"))
     only = set(x for x in a.only.split(",") if x)
@@ -160,7 +161,7 @@ def main(argv=None):
     book, tried = prev.get("cos") or {}, prev.get("tried") or {}
     companies = load(ROOT / "config" / "companies.json", {}) or {}
     log = print
-    nd = collect_dart(book, tried, companies, range(y0, y1 + 1), a.max_calls, only, log)
+    nd = 0 if a.no_dart else collect_dart(book, tried, companies, range(y0, y1 + 1), a.max_calls, only, log)
     ns = 0 if a.no_sec else collect_sec(book, tried, only, log, "%d-01-01" % (y0 - 1))
     for rows in book.values():
         rows.sort(key=lambda r: (r["t"], r.get("end", "")))

@@ -240,19 +240,19 @@ class Weights(unittest.TestCase):
         """HEF-T01 F-012: 비율 칸이 없는 계약은 0% 로 세지 않고 미상(rs/rn)으로 남긴다"""
         miss = self.build([deal("1", "tes", "2026-10-01", "SK하이닉스", 100, None)])["pairs"]["tes>skh"]
         zero = self.build([deal("1", "tes", "2026-10-01", "SK하이닉스", 100, 0)])["pairs"]["tes>skh"]
-        self.assertEqual((miss["rs"], miss["rn"], miss["ratio"]), ("missing", 1, 0.0))
+        self.assertEqual((miss["rs"], miss["rn"], miss["ratio"], miss["lv"]), ("missing", 1, None, None))   # 0 이 아니라 모름
         self.assertEqual((zero["rs"], zero.get("rn")), ("known", None))          # 공시에 0 이라고 적힌 것과 구별
         part = self.build([deal("1", "tes", "2026-10-01", "SK하이닉스", 100, 3.0),
                            deal("2", "tes", "2026-11-01", "SK하이닉스", 50, None)])["pairs"]["tes>skh"]
         self.assertEqual((part["rs"], part["rn"], part["ratio"], part["n"]), ("partial", 1, 3.0, 2))
         bad = self.build([deal("1", "tes", "2026-10-01", "SK하이닉스", 100, "-")])["pairs"]["tes>skh"]
-        self.assertEqual(bad["rs"], "missing")
+        self.assertEqual((bad["rs"], bad["ratio"]), ("missing", None))
         w = self.build([deal("1", "tes", "2026-10-01", "SK하이닉스", 100, None)])
         self.assertEqual(w["by_co"]["tes"].get("rn"), 1)
 
     def test_ratio_state_via_and_joint(self):
         via = self.build([deal("1", "tes", "2026-10-01", "SK하이닉스", 100, 7.0, title="단일판매ㆍ공급계약체결(자회사의 주요경영사항)")])["pairs"]["tes>skh"]
-        self.assertEqual((via["rs"], via["ratio"]), ("via", 0.0))
+        self.assertEqual((via["rs"], via["ratio"]), ("via", 0.0))          # 자회사 공시: 이 회사 비율 칸이 원래 없음 (결측과 구별)
         joint = self.build([deal("1", "tes", "2026-10-01", "SK하이닉스 및 대한항공 주식회사", 100, 10.0)])["pairs"]["tes>skh"]
         self.assertEqual((joint["rs"], joint["joint"], joint["ratio"]), ("known", 1, 5.0))
 

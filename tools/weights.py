@@ -535,6 +535,13 @@ def build(rows, resolve, edges, today, window=WINDOW_DAYS, aff=None, statuses=No
     # 지주회사가 낸 자회사 계약은 지도에서 자회사 칸과 이어야 하므로 뺀다.
     new_pairs = sorted([k for k, p in pairs.items() if p["edge"] == 0 and p["n"] and p["how"] != "group" and not p.get("via")],
                        key=lambda k: (pairs[k]["lv"], pairs[k]["seen"], pairs[k]["ratio"]), reverse=True)
+    for p in pairs.values():
+        # HEF-T01 F-012 보완 (T01 재실행 SUP-UNKNOWN-DENOM): 비율이 하나도 안 적힌 짝은 ratio 를 0 이 아니라 null 로.
+        # 정렬·지도에 없던 짝 순서는 위에서 0 으로 이미 끝냈다. lv(비중 묶음)도 모르므로 null
+        if p.get("rs") == "missing":
+            p["ratio"] = None
+            p["lv"] = None
+            p.pop("raw", None)
     return {
         "since": since,
         "window_days": window,

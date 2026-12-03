@@ -54,7 +54,10 @@ def known_by(r, day):
     if not isinstance(r, dict):
         return False
     f = r.get("f")
-    return bool(f) and f < day
+    if not f or f >= day:
+        return False
+    s = r.get("s")                    # 같은 접수일로 값이 나중에 바뀐 경우: 그 값을 처음 본 날 다음부터 (F-007 보완)
+    return not s or s < day
 
 
 def qrows(card):

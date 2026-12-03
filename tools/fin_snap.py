@@ -88,10 +88,13 @@ def update(book, cards, today):
 
 def as_of(rows, day, strict=False):
     """그날(day) 알 수 있었던 줄들: 기준 분기마다 마지막 판. strict 면 우리가 실제로 본 날(seen)도 day 이전이어야 한다.
-    seen 이 없는 줄(2026-12-01 전 기록)은 t 를 본 날로 친다."""
+    strict: seen 이 없는 줄(2026-12-01 전 기록, 1,192줄 중 842줄)은 쓰지 않는다 — 가용 시점을 증명할 수 없다 (PIT_UNKNOWN_AVAILABILITY).
+    예전에는 t 를 본 날로 대신 써서, 나중에 고친 값이 그 날짜로 과거에 들어갈 수 있었다 (HEF-T01 F-007)."""
     best = {}
     for r in rows or []:
-        known = max(r["t"], r.get("seen") or r["t"]) if strict else r["t"]
+        if strict and not r.get("seen"):
+            continue                                      # HEF-T01 F-007: 우리가 언제 봤는지 모르는 줄은 엄격 모드에서 쓰지 않는다
+        known = max(r["t"], r["seen"]) if strict else r["t"]
         if known >= day:                                  # 접수일 당일은 아직 모른다 (screen_eval_v2 와 같은 규칙)
             continue
         cur = best.get(r["end"])

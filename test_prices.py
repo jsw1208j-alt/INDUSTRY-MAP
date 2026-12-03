@@ -168,3 +168,61 @@ class LongSeries(unittest.TestCase):
     def test_only_recent(self):
         self.put("c", {"id": "x", "s": "A", "d": ["2025-01-02"], "c": [2]})
         self.assertEqual(P.load_series("x", self.base.parent.parent)["c"], [2])
+
+
+class YahooBreaker(unittest.TestCase):
+    """HEF-T01 F-016: 야후가 막히면 이번 회차에서 끄고, 한국 종목은 네이버를 먼저 쓴다"""
+
+    def setUp(self):
+        self.saved = (P.fetch_yahoo, P.fetch_naver, P.YAHOO_OK[0], P.YAHOO_STREAK[0])
+        P.YAHOO_OK[0], P.YAHOO_STREAK[0] = True, 0
+        self.calls = []
+        self.rows = [("2026-11-%02d" % d, 100.0 + d) for d in range(2, 9)]
+
+    def tearDown(self):
+        P.fetch_yahoo, P.fetch_naver, P.YAHOO_OK[0], P.YAHOO_STREAK[0] = self.saved
+
+    def blocked(self, sym, rng):
+        self.calls.append(sym)
+        raise RuntimeError("HTTP Error 429: Too Many Requests")
+
+    def test_kr_uses_naver_first(self):
+        P.fetch_yahoo = self.blocked
+        P.fetch_naver = lambda code: ("KRW", self.rows)
+        cid, sym, cur, rows, how = P.one(("x", {"code": "005930", "country": "KR"}, "KOSPI"), {}, "1y")
+        self.assertEqual(how, "naver")
+        self.assertEqual(self.calls, [])              # 네이버가 되면 야후는 부르지도 않음
+        self.assertEqual(sym, P.candidates("005930", "KR", "KOSPI")[0])
+
+    def test_trips_after_streak(self):
+        P.fetch_yahoo = self.blocked
+        for _ in range(P.YAHOO_TRIP):
+            P.yahoo_result(False)
+        self.assertFalse(P.YAHOO_OK[0])
+
+    def test_blocked_run_stops_calling_yahoo(self):
+        P.fetch_yahoo = self.blocked
+        P.fetch_naver = lambda code: (_ for _ in ()).throw(RuntimeError("down"))
+        for i in range(P.YAHOO_TRIP + 5):
+            P.one(("k%d" % i, {"code": "%06d" % i, "country": "KR"}, "KOSPI"), {}, "1y")
+        self.assertFalse(P.YAHOO_OK[0])
+        self.assertLessEqual(len(self.calls), P.YAHOO_TRIP + 1)   # 꺼진 뒤로는 호출 없음
+
+    def test_404_not_counted(self):
+        for _ in range(P.YAHOO_TRIP * 2):
+            P.yahoo_result(True)  # 404는 yahoo_result(True)로 들어온다
+        self.assertTrue(P.YAHOO_OK[0])
+        P.fetch_yahoo = lambda sym, rng: (_ for _ in ()).throw(RuntimeError("HTTP Error 404: Not Found"))
+        P.fetch_naver = lambda code: (_ for _ in ()).throw(RuntimeError("down"))
+        for i in range(P.YAHOO_TRIP * 2):
+            P.one(("k%d" % i, {"code": "%06d" % i, "country": "KR"}, "KOSPI"), {}, "1y")
+        self.assertTrue(P.YAHOO_OK[0])
+        self.assertEqual(P.YAHOO_STREAK[0], 0)
+
+    def test_success_resets_streak(self):
+        for _ in range(P.YAHOO_TRIP - 1):
+            P.yahoo_result(False)
+        P.yahoo_result(True)
+        for _ in range(P.YAHOO_TRIP - 1):
+            P.yahoo_result(False)
+        self.assertTrue(P.YAHOO_OK[0])

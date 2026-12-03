@@ -22,6 +22,7 @@ import json
 import os
 import re
 import sys
+import threading
 import time
 import urllib.parse
 import urllib.request
@@ -340,6 +341,26 @@ def markets():
 
 
 YAHOO_OK = [True]
+# HEF-T01 F-016: 시작 때 MSFT 1회가 통과해도 곧바로 429로 막히는 일이 잦다. 그때 종목마다 재시도 대기(4초×2)를
+# 하다 보면 1,061종목이 25분 한도를 넘어 실행 전체가 취소되고 그날 주가가 하나도 저장되지 않았다
+# (2026-11-26, 2026-12-02). 야후가 연속으로 이만큼 실패하면 이번 회차에서는 야후를 끈다.
+YAHOO_TRIP = 8
+YAHOO_STREAK = [0]
+_YLOCK = threading.Lock()
+
+
+def yahoo_result(ok):
+    """야후 한 번의 성공·실패를 기록한다. 연속 실패가 YAHOO_TRIP에 이르면 YAHOO_OK를 끈다."""
+    with _YLOCK:
+        if ok:
+            YAHOO_STREAK[0] = 0
+            return
+        YAHOO_STREAK[0] += 1
+        if YAHOO_OK[0] and YAHOO_STREAK[0] >= YAHOO_TRIP:
+            YAHOO_OK[0] = False
+            print("야후 연속 실패 %d회: 이번 회차는 야후를 끔 (네이버·대만거래소만 사용)" % YAHOO_STREAK[0], flush=True)
+
+
 CUR = {"US": "USD", "JP": "JPY", "TW": "TWD", "HK": "HKD", "CN": "CNY", "DE": "EUR", "FR": "EUR", "NL": "EUR", "IT": "EUR", "ES": "EUR",
        "FI": "EUR", "BE": "EUR", "AT": "EUR", "GB": "GBP", "CH": "CHF", "DK": "DKK", "SE": "SEK", "NO": "NOK", "AU": "AUD", "CA": "CAD",
        "IN": "INR", "SG": "SGD", "IL": "ILS", "BR": "BRL", "SA": "SAR"}
@@ -382,15 +403,7 @@ def one(item, known, rng):
                     return cid, "TWSE:" + homes[0], "TWD", rows, "twse"
             except Exception:  # noqa: BLE001
                 pass
-    for sym in (cands if YAHOO_OK[0] else []):
-        try:
-            cur, rows = fetch_yahoo(sym, rng)
-            if len(rows) >= 5:
-                return cid, sym, cur, rows, "yahoo"
-        except Exception:  # noqa: BLE001
-            pass
-        time.sleep(0.15)
-    if cc == "KR" and cands:
+    if cc == "KR" and cands:                         # F-016: 한국은 네이버(수정주가 확인됨)를 먼저, 야후는 예비로만
         code = cands[0].split(".")[0]
         try:
             cur, rows = fetch_naver(code)
@@ -399,6 +412,19 @@ def one(item, known, rng):
                 return cid, sym, cur, rows, "naver"
         except Exception:  # noqa: BLE001
             pass
+    for sym in cands:
+        if not YAHOO_OK[0]:
+            break
+        try:
+            cur, rows = fetch_yahoo(sym, rng)
+        except Exception as e:  # noqa: BLE001
+            yahoo_result("404" in str(e))            # 404는 없는 심볼일 뿐 막힌 게 아님 → 연속 실패로 세지 않음
+            time.sleep(0.15)
+            continue
+        yahoo_result(True)                           # 응답이 왔으면 막힌 것은 아님 (빈 자료는 종목 문제)
+        if len(rows) >= 5:
+            return cid, sym, cur, rows, "yahoo"
+        time.sleep(0.15)
     return cid, None, None, [], "실패"
 
 

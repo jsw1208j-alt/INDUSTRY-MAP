@@ -724,7 +724,7 @@ def job_delist2(job):
         calls += 2 if g.get("size") is None else 1
         time.sleep(0.05)
     sc2cc = {s0["sc"]: cc for cc, s0 in seen.items() if s0.get("sc")}
-    msize = {}
+    msize, skipped_m = {}, 0
     for k, v in members.items():
         if v.get("country") != "KR":
             continue
@@ -732,6 +732,7 @@ def job_delist2(job):
             msize[k] = old_mem[k]
             continue
         if calls >= budget or time.time() > deadline:
+            skipped_m += 1
             continue
         cc = sc2cc.get(str(v.get("code") or ""))
         if not cc:
@@ -743,6 +744,8 @@ def job_delist2(job):
             msize[k] = {"err": str(e)[:50]}
         calls += 1
         time.sleep(0.05)
+    if skipped_m:
+        res["notes"].append("한도(호출·시간) — 회원사 규모 %d곳 못 받음, 다음 회차에 이어서" % skipped_m)
     still = {cc: (info.get(cc) or {}).get("ind") for cc, s0 in seen.items()
              if (info.get(cc) or {}).get("cls") in ("Y", "K")}
     res["kr"].update({"gone": gone, "members": msize, "still_listed_induty": still,

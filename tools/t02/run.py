@@ -865,6 +865,48 @@ def job_delist_why(job):
                                                     for k in ("부실", "인수합병·자진", "혼재", "판단 불가")},
                       "us_checked": len(out.get("us_check") or {}), "calls": calls}, ensure_ascii=False))
 
+
+# ───────────────────────── delist_band: 같은 규모대 생존 상장사 (퇴출률의 분모)
+def job_delist_band(job):
+    """지금 상장(Y·K) 중 회원사가 아닌 회사의 2023 사업연도 자산총계 — 규모대별 퇴출률 분모"""
+    d2 = json.loads((OUT / "delist2.json").read_text(encoding="utf-8"))
+    ck = json.loads((OUT / "delist2_ckpt.json").read_text(encoding="utf-8"))
+    seen, info = ck["seen"], ck["info"]
+    subprocess.run(["git", "fetch", "--depth=1", "origin", "main"], check=True)
+    members = json.loads(subprocess.run(["git", "show", "FETCH_HEAD:config/companies.json"], check=True,
+                                        capture_output=True).stdout)
+    mcodes = {str(v.get("code")) for v in members.values() if v.get("country") == "KR"}
+    prev = json.loads((OUT / "delist_band.json").read_text(encoding="utf-8")) if (OUT / "delist_band.json").exists() else {}
+    band = prev.get("still") or {}
+    budget, calls = int(job.get("max_dart_calls", 3000)), 0
+    deadline = time.time() + 60 * float(job.get("minutes", 120))
+    todo = [cc for cc, i in info.items() if (i or {}).get("cls") in ("Y", "K")
+            and (seen.get(cc) or {}).get("sc") not in mcodes and cc not in band]
+    for cc in todo:
+        if calls >= budget or time.time() > deadline:
+            break
+        try:
+            d = dart_json("fnlttSinglAcnt.json", corp_code=cc, bsns_year="2023", reprt_code="11011")
+            calls += 1
+            a = None
+            if d.get("status") == "000":
+                for x in d.get("list") or []:
+                    v = (x.get("thstrm_amount") or "").replace(",", "")
+                    if x.get("account_nm") == "자산총계" and re.fullmatch(r"-?\d+", v):
+                        if x.get("fs_div") == "CFS" or a is None:
+                            a = int(v)
+            band[cc] = {"assets": a, "ind": info[cc].get("ind")}
+        except Exception as e:  # noqa: BLE001
+            band[cc] = {"err": str(e)[:40]}
+        time.sleep(0.05)
+        if len(band) % 300 == 0:
+            save("delist_band.json", {"updated": now(), "still": band})
+            print("규모대 분모", len(band), "/", len(todo) + len(prev.get("still") or {}), flush=True)
+    left = len([cc for cc in todo if cc not in band])
+    save("delist_band.json", {"updated": now(), "still": band, "left": left, "dart_calls": calls})
+    print(json.dumps({"still_sized": sum(1 for v in band.values() if v.get("assets")), "left": left, "calls": calls},
+                     ensure_ascii=False))
+
 if __name__ == "__main__":
     job = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
     OUT.mkdir(parents=True, exist_ok=True)

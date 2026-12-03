@@ -70,6 +70,15 @@ class Parse(unittest.TestCase):
         self.assertEqual(P.adjust_splits([100, 125, 100], "KR"), [100, 125, 100])     # 제한폭 안: 그대로
         self.assertEqual(P.adjust_splits([100, 30], "US"), [100, 30])                 # 제한폭 없는 시장: 그대로
 
+    def test_jp_splits_by_price_band(self):
+        """HEF-T01 F-014: 일본은 구간별 제한값폭 표로 판정 — 분할은 맞추고, 저가주의 제한폭 안 급등은 그대로"""
+        self.assertAlmostEqual(P.jp_limit(6000), 1000 / 6000)
+        self.assertAlmostEqual(P.jp_limit(27), 30 / 27)
+        self.assertEqual(P.adjust_splits([6800, 6900, 3410, 3420], "JP"), [3400, 3450, 3410, 3420])     # 2:1 분할 (브리지스톤형)
+        self.assertEqual(P.adjust_splits([56000, 55700, 11140], "JP"), [11200, 11140, 11140])           # 5:1 (키엔스형)
+        self.assertEqual(P.adjust_splits([27, 52], "JP"), [27, 52])                                     # 27엔 → +92.6%: 제한폭 30엔 안 (JDI형)
+        self.assertEqual(P.adjust_splits([6000, 5100], "JP"), [6000, 5100])                             # −15%: 제한폭 1,000엔 안
+
     def test_summary(self):
         s = P.summary(["a", "b", "c"], [100, 110, 99])
         self.assertEqual((s["c"], s["r1"], s["r5"], s["hi"], s["lo"]), (99, -10.0, None, 110, 99))

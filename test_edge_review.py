@@ -84,8 +84,17 @@ class Load(unittest.TestCase):
             f.write(text)
         return p
 
-    def test_missing_file_is_empty(self):
-        self.assertEqual(ER.load(os.path.join(self.dir, "none.json")), {"ok": [], "rej": []})
+    def test_missing_file_stops(self):
+        """HEF-T01 F-009 보완: 파일이 없어지면 승인이 통째로 사라지므로 조용히 빈 기록으로 계속하지 않는다"""
+        with self.assertRaises(ER.BrokenReview):
+            ER.load(os.path.join(self.dir, "none.json"))
+
+    def test_empty_object_and_missing_key_stop(self):
+        """재감사 반례: {} 는 빈 기록으로 통과했다 → ok·rej 두 칸이 모두 있어야 한다"""
+        for bad in ("{}", '{"ok": []}', '{"rej": []}', '{"ok": [], "rej": null}'):
+            with self.assertRaises(ER.BrokenReview, msg=bad):
+                ER.load(self.path(bad))
+        self.assertEqual(ER.load(self.path('{"ok": [], "rej": []}')), {"ok": [], "rej": []})   # 처음 시작하는 빈 기록은 됨
 
     def test_two_objects_glued_stops(self):
         one = json.dumps({"ok": [ok()], "rej": []}, ensure_ascii=False)

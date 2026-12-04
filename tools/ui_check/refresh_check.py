@@ -1,4 +1,5 @@
 """F-004 Chromium 점검: 산업 개수는 그대로 두고 이름만 바꾼 뒤 10분 자동 갱신이 반영되는지 (HEF-T01).
++ updated 는 같고 내용만 바뀐 자료도 다시 그리는지 (재감사 v1.2 반례).
 
 저장소 사본에서만 돌린다 (config/chains.json 을 잠시 바꿨다가 되돌림):
     git worktree add /tmp/rc HEAD && python tools/ui_check/refresh_check.py /tmp/rc new
@@ -20,6 +21,8 @@ threading.Thread(target=srv.serve_forever, daemon=True).start()
 base = "http://127.0.0.1:%d/" % srv.server_address[1]
 cp = os.path.join(root, "config/chains.json")
 orig = open(cp, encoding="utf-8").read()
+dp = os.path.join(root, "data/digest.json")
+orig_d = open(dp, encoding="utf-8").read()
 
 
 def set_title(t):
@@ -67,9 +70,18 @@ try:
         pg.clock.run_for("10:05")
         pg.wait_for_timeout(3000)
         res["no_rerender_when_unchanged"] = pg.evaluate("window.__marker === document.querySelector('main, #view, body').firstElementChild")
+        # 4) HEF-T01 F-004 보완: updated 는 그대로, 내용만 바뀐 자료 → 다음 주기에 다시 그린다 (재감사 v1.2 반례)
+        d = json.loads(orig_d)
+        d["zz_refresh_probe"] = 1                      # updated 는 손대지 않음
+        open(dp, "w", encoding="utf-8").write(json.dumps(d, ensure_ascii=False))
+        pg.evaluate("window.__marker = document.querySelector('main, #view, body').firstElementChild")
+        pg.clock.run_for("10:05")
+        pg.wait_for_timeout(3000)
+        res["same_updated_content_change_rerenders"] = not pg.evaluate("window.__marker === document.querySelector('main, #view, body').firstElementChild")
         b.close()
 finally:
     open(cp, "w", encoding="utf-8").write(orig)
+    open(dp, "w", encoding="utf-8").write(orig_d)
     srv.shutdown()
 res["pageerrors"] = errors
 print(label, json.dumps(res, ensure_ascii=False))

@@ -116,14 +116,26 @@ function isPersonalOnlyValue(v) {
   return typeof v === "string" && /^https?:\/\//i.test(v.trim()) && personalOnlyUrl(v.trim());
 }
 
+// HEF-T01 F-002 보완 (재감사 v1.2): 배열 안의 객체는 칸 하나라도 구글 뉴스 주소면 통째로 뺀다. 출처 객체·기사 참조라면
+// 맞지만, 사실 같은 본문 행에 주소 칸이 붙어 있으면 본문까지 사라진다. 실제 자료(2026-12-04)에서 통째로 빠지는 것은
+// 출처 객체 {name,url} 518개(digest_month)·{n,u} 1,509개(사건 도서관 links)와 기사 참조 {p,s,t,u} 198개(buzz·trends)뿐
+// — 본문 행 0건. 그 밖의 모양이 통째로 빠지면 빌드를 멈춘다 (조용히 본문이 사라지지 않게).
+export const SOURCE_SHAPES = new Set(["name,url", "p,s,t,u", "s,t,u", "n,u"]);   // n,u = 사건 도서관 출처 링크, s,t,u = 시각 없는 기사 참조
+
 export function stripGoogle(data) {
   let n = 0;
+  const shapes = {};
   const clean = (o) => {
     if (Array.isArray(o)) {
       const out = [];
       for (const v of o) {
         if (isPersonalOnlyValue(v)) { n++; continue; }
-        if (v && typeof v === "object" && !Array.isArray(v) && Object.values(v).some(isPersonalOnlyValue)) { n++; continue; }
+        if (v && typeof v === "object" && !Array.isArray(v) && Object.values(v).some(isPersonalOnlyValue)) {
+          const sh = Object.keys(v).sort().join(",");
+          shapes[sh] = (shapes[sh] || 0) + 1;
+          n++;
+          continue;
+        }
         out.push(clean(v));
       }
       return out;
@@ -139,7 +151,8 @@ export function stripGoogle(data) {
     return o;
   };
   const out = clean(data);
-  return { data: out, removed: n };
+  const unknown = Object.keys(shapes).filter((k) => !SOURCE_SHAPES.has(k));
+  return { data: out, removed: n, shapes, unknown };
 }
 
 // 출시판용 JSON 한 개: 카드는 출처 id 참조까지 정리, 그 다음 모든 파일 공통으로 구글 뉴스 출처 빼기
@@ -152,7 +165,7 @@ export function publicJson(rel, data) {
     removed += r.removed.length;
   }
   const g = stripGoogle(out);
-  return { data: g.data, removed: removed + g.removed };
+  return { data: g.data, removed: removed + g.removed, unknown: g.unknown };
 }
 
 // ── 공개 이용 권리 상태 (HEF-T02 INT-010 · CEO 결정 2026-12-02: 권리 미확인은 '경고만', 빌드는 막지 않음)
@@ -224,6 +237,8 @@ function copy(rel) {
     fail(key + " 가 JSON 형식이 아닙니다 (" + e.message + ").");
   }
   const r = publicJson(key, data);
+  if (r.unknown && r.unknown.length) fail(key + " 에서 구글 뉴스 주소 때문에 출처가 아닌 모양의 행이 통째로 빠집니다 (" + r.unknown.join(" | ") +
+    "). 본문이 사라지지 않게 주소 칸만 빼도록 build_public.mjs 를 고치거나, 출처 모양이면 SOURCE_SHAPES 에 넣으세요 (HEF-T01 F-002).");
   if (!r.removed) { fs.copyFileSync(src, dst); return; }
   fs.writeFileSync(dst, JSON.stringify(r.data));
   stripped.push(key + " " + r.removed + "건");

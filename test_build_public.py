@@ -151,3 +151,26 @@ class BuildPublicTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class StripShapes(unittest.TestCase):
+    """HEF-T01 F-002 보완: 구글 주소 칸이 있는 '본문 행'은 통째로 빠지지 않게 빌드를 멈춘다 (출처 모양만 통째로)"""
+
+    def run_node(self, data):
+        import subprocess
+        js = ("import('./build_public.mjs').then(m=>{const r=m.stripGoogle(%s);"
+              "console.log(JSON.stringify({u:r.unknown,n:r.removed,d:r.data}))})" % json.dumps(data))
+        out = subprocess.run(["node", "--input-type=module", "-e", js], cwd=ROOT, capture_output=True, text=True, check=True)
+        return json.loads(out.stdout.strip().splitlines()[-1])
+
+    def test_source_shapes_removed_whole(self):
+        g = "https://news.google.com/rss/articles/x"
+        r = self.run_node({"a": [{"name": "x", "url": g}, {"n": "x", "u": g}, {"p": "1", "s": "x", "t": "제목", "u": g}, {"name": "y", "url": "https://dart.fss.or.kr"}]})
+        self.assertEqual(r["u"], [])
+        self.assertEqual(r["n"], 3)
+        self.assertEqual(r["d"]["a"], [{"name": "y", "url": "https://dart.fss.or.kr"}])
+
+    def test_content_row_flagged(self):
+        """재감사 반례: 평면 URL 칸이 있는 사실 행 → 통째 삭제 대상이 '출처 모양 아님'으로 잡힌다 (빌드가 멈춤)"""
+        r = self.run_node({"facts": [{"id": "f1", "text": "삼성 수주", "co": "sec", "url": "https://news.google.com/rss/x"}]})
+        self.assertEqual(r["u"], ["co,id,text,url"])

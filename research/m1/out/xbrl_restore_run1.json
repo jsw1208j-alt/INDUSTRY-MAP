@@ -1,0 +1,3783 @@
+{
+ "run_at": "2026-12-04T16:08:34+09:00",
+ "cap": 100,
+ "calls": 94,
+ "bundles": [
+  "samyang",
+  "sungwoo",
+  "raon",
+  "sampyocem",
+  "hanwha",
+  "kgsteel",
+  "soop",
+  "kakao",
+  "doosan",
+  "doosancorp",
+  "seojin",
+  "hankookco",
+  "huneed",
+  "kumhotire",
+  "tym",
+  "modetour",
+  "aste",
+  "harim",
+  "acetech",
+  "asiana",
+  "cswind",
+  "dongwha",
+  "eotech",
+  "iljinpower",
+  "kolon",
+  "leeno",
+  "lnf",
+  "sangsin",
+  "skoceanplant",
+  "tck",
+  "wonikpne",
+  "yg",
+  "kmelec",
+  "inicis",
+  "celltrionph",
+  "ktg",
+  "enertork",
+  "enchem",
+  "hdcd",
+  "samsungcnt",
+  "samsungea",
+  "lottetour"
+ ],
+ "receipts": 94,
+ "summary": {
+  "ok": 94,
+  "parsed": 94,
+  "verdict:SAME": 56,
+  "verdict:DIFF": 38
+ },
+ "log": [
+  {
+   "co": "samyang",
+   "rcept_no": "20230321001381",
+   "period": "202212",
+   "reused": false,
+   "bytes": 209095,
+   "sha256": "4e581b82a75d18b44ac5de07506d99241a74c6e4d0edd68d8ca3fcbcd1b1e7c1",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "op_q": 90375676138,
+     "rev_q": 909036571591
+    },
+    "OFS": {
+     "op_q": 86234040148,
+     "rev_q": 833227370465
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20251112000498",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      909036571591,
+      909036571591
+     ],
+     "op_q": [
+      90375676138,
+      90375676138
+     ]
+    },
+    "verdict": "SAME"
+   }
+  },
+  {
+   "co": "sungwoo",
+   "rcept_no": "20180402003421",
+   "period": "201712",
+   "reused": false,
+   "bytes": 196908,
+   "sha256": "8d28f12956321dc9ad8f7287b3005534765e1c5264793897e1aa15d9090d976f",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "rev_q": 3366358640608,
+     "op_q": 60837596312
+    },
+    "OFS": {
+     "rev_q": 1210755015177,
+     "op_q": 73181328573
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20200428000413",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      3366358640608,
+      3366358640608
+     ],
+     "op_q": [
+      60837596312,
+      60837596312
+     ]
+    },
+    "verdict": "SAME"
+   }
+  },
+  {
+   "co": "raon",
+   "rcept_no": "20210319000886",
+   "period": "202012",
+   "reused": false,
+   "bytes": 202321,
+   "sha256": "7c93426224eb8fe07180ec4d0e71248c437e52b68f9ee90ea79ce7f916b66f09",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "op_q": -3524664280,
+     "rev_q": 37151349080
+    },
+    "OFS": {
+     "op_q": -3432740735,
+     "rev_q": 28479792179
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20220831001680",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      37151349080,
+      37151349080
+     ],
+     "op_q": [
+      -3524664280,
+      -3524664280
+     ]
+    },
+    "verdict": "SAME"
+   }
+  },
+  {
+   "co": "sampyocem",
+   "rcept_no": "20210312001113",
+   "period": "202012",
+   "reused": false,
+   "bytes": 226519,
+   "sha256": "22336f930c36f5c3080ca8db9e67c750c2b9d2ea7a6445bde47402ed508b12c6",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "op_q": 61678605723,
+     "rev_q": 543151580297
+    },
+    "OFS": {
+     "op_q": 52560478677,
+     "rev_q": 535842464587
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20220729000145",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      543151580297,
+      543151580297
+     ],
+     "op_q": [
+      61678605723,
+      61678605723
+     ]
+    },
+    "verdict": "SAME"
+   }
+  },
+  {
+   "co": "hanwha",
+   "rcept_no": "20230321001313",
+   "period": "202212",
+   "reused": false,
+   "bytes": 229849,
+   "sha256": "e983b90b28b9ccbbc18f9e6e681046ed92b2eb5efa09eefbde2cc4b2c1666361",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "op_q": 2516091000000,
+     "rev_q": 62278395000000
+    },
+    "OFS": {
+     "op_q": 194528000000,
+     "rev_q": 3879925000000
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20251218000251",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      62278395000000,
+      62278395000000
+     ],
+     "op_q": [
+      2516091000000,
+      2516091000000
+     ]
+    },
+    "verdict": "SAME"
+   }
+  },
+  {
+   "co": "hanwha",
+   "rcept_no": "20240320001593",
+   "period": "202312",
+   "reused": false,
+   "bytes": 2507138,
+   "sha256": "4351c1c7527e88e271580ab2334aaa7b668b0cedd104a8c2501a29f2ff89953b",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "OFS": {
+     "op_q": 171786000000,
+     "rev_q": 7186351000000
+    },
+    "CFS": {
+     "rev_q": 53134813000000,
+     "op_q": 2411920000000
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20251218000264",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      53134813000000,
+      53134813000000
+     ],
+     "op_q": [
+      2411920000000,
+      2411920000000
+     ]
+    },
+    "verdict": "SAME"
+   }
+  },
+  {
+   "co": "kgsteel",
+   "rcept_no": "20190401003201",
+   "period": "201812",
+   "reused": false,
+   "bytes": 191301,
+   "sha256": "25f3c97f6ac76c34ec92b50c75bf3a4b4a05ac2d8d2b8e0b79a728f13a35adf7",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "op_q": -65614075009,
+     "rev_q": 2545097237645
+    },
+    "OFS": {
+     "op_q": -43442767499,
+     "rev_q": 1750903867403
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20200416000248",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      2545097237645,
+      2545097237645
+     ],
+     "op_q": [
+      -16372389798,
+      -65614075009
+     ]
+    },
+    "verdict": "DIFF"
+   }
+  },
+  {
+   "co": "soop",
+   "rcept_no": "20200330003952",
+   "period": "201912",
+   "reused": false,
+   "bytes": 211997,
+   "sha256": "4325576eba4bf7432251d4824f9751de30792e67e1a88b1b62585851d9d3f984",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "op_q": 36725813163,
+     "rev_q": 167868521676
+    },
+    "OFS": {
+     "op_q": 42024821309,
+     "rev_q": 154983900308
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20250310000698",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      167656442900,
+      167868521676
+     ],
+     "op_q": [
+      36725813163,
+      36725813163
+     ]
+    },
+    "verdict": "DIFF"
+   }
+  },
+  {
+   "co": "soop",
+   "rcept_no": "20210322000729",
+   "period": "202012",
+   "reused": false,
+   "bytes": 208532,
+   "sha256": "817c7b669b802b8de88247ab4ceb37bb2a090f41bf23c1930c2b670f7d0ac7ad",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "op_q": 50413528348,
+     "rev_q": 196566477876
+    },
+    "OFS": {
+     "op_q": 57077737210,
+     "rev_q": 186974362544
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20250310000703",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      195028225439,
+      196566477876
+     ],
+     "op_q": [
+      50413528348,
+      50413528348
+     ]
+    },
+    "verdict": "DIFF"
+   }
+  },
+  {
+   "co": "soop",
+   "rcept_no": "20220321000925",
+   "period": "202112",
+   "reused": false,
+   "bytes": 207612,
+   "sha256": "6b830691fff08e50984886c87b688b3cb125e192d1939cb8d64324159cd83942",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "op_q": 88822009755,
+     "rev_q": 272294771005
+    },
+    "OFS": {
+     "op_q": 94191463377,
+     "rev_q": 262651005409
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20250310000946",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      260479480423,
+      272294771005
+     ],
+     "op_q": [
+      88822009755,
+      88822009755
+     ]
+    },
+    "verdict": "DIFF"
+   }
+  },
+  {
+   "co": "soop",
+   "rcept_no": "20230321001336",
+   "period": "202212",
+   "reused": false,
+   "bytes": 206282,
+   "sha256": "2d8e6c2f7fe8eadce27f83d89700be5cca0fef04b993e3646d4971fc31bc826a",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "op_q": 82418820782,
+     "rev_q": 314976991328
+    },
+    "OFS": {
+     "op_q": 89475000152,
+     "rev_q": 304340328627
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20250310000722",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      289087250014,
+      314976991328
+     ],
+     "op_q": [
+      82418820782,
+      82418820782
+     ]
+    },
+    "verdict": "DIFF"
+   }
+  },
+  {
+   "co": "soop",
+   "rcept_no": "20240321001444",
+   "period": "202312",
+   "reused": false,
+   "bytes": 84389,
+   "sha256": "996358c5bb4a38ad42c4763fe5e3925364955dea3989dbbb0cbe3352264a7dfb",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "OFS": {
+     "rev_q": 326178821375,
+     "op_q": 94198864283
+    },
+    "CFS": {
+     "rev_q": 347618262906,
+     "op_q": 90309374651
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20250310000727",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      344016008889,
+      347618262906
+     ],
+     "op_q": [
+      90309374651,
+      90309374651
+     ]
+    },
+    "verdict": "DIFF"
+   }
+  },
+  {
+   "co": "kakao",
+   "rcept_no": "20210318001373",
+   "period": "202012",
+   "reused": false,
+   "bytes": 214969,
+   "sha256": "5481d433c0b5472873b73509407e715dd424e02d9e36162ca650563e9f75c505",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "op_q": 455855515211,
+     "rev_q": 4156816120723
+    },
+    "OFS": {
+     "op_q": 300064492177,
+     "rev_q": 1779194942006
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": [
+    "CFS:rev_q",
+    "OFS:rev_q"
+   ],
+   "compare": {
+    "book_rcept": "20240320000376",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      4071392494202,
+      4156816120723
+     ],
+     "op_q": [
+      450519574781,
+      455855515211
+     ]
+    },
+    "verdict": "DIFF"
+   }
+  },
+  {
+   "co": "kakao",
+   "rcept_no": "20220321001331",
+   "period": "202112",
+   "reused": false,
+   "bytes": 218904,
+   "sha256": "6a3f52eca9ab33ae438d8722a0ca7495d0903408258e0d381ad878f092c8c543",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "op_q": 594916913035,
+     "rev_q": 6136669167665
+    },
+    "OFS": {
+     "op_q": 402025254785,
+     "rev_q": 2132915884804
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": [
+    "CFS:rev_q",
+    "OFS:rev_q"
+   ],
+   "compare": {
+    "book_rcept": "20240320000386",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      5910512880994,
+      6136669167665
+     ],
+     "op_q": [
+      587884339202,
+      594916913035
+     ]
+    },
+    "verdict": "DIFF"
+   }
+  },
+  {
+   "co": "kakao",
+   "rcept_no": "20230320001096",
+   "period": "202212",
+   "reused": false,
+   "bytes": 220998,
+   "sha256": "02c022c27f89cd9b13be3739ab4f4efcaa8e09dd905a1ec163561f3f6a3d65ea",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "op_q": 580315993061,
+     "rev_q": 7106836860945
+    },
+    "OFS": {
+     "op_q": 551113878999,
+     "rev_q": 2456590805969
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": [
+    "CFS:rev_q",
+    "OFS:rev_q"
+   ],
+   "compare": {
+    "book_rcept": "20240320000393",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      6799047881222,
+      7106836860945
+     ],
+     "op_q": [
+      569355650551,
+      580315993061
+     ]
+    },
+    "verdict": "DIFF"
+   }
+  },
+  {
+   "co": "doosan",
+   "rcept_no": "20180330001846",
+   "period": "201712",
+   "reused": false,
+   "bytes": 221326,
+   "sha256": "4e12aa4e09dce67082c294dc20fda14514fe268d7bc39cdf1023c417403f0aab",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "rev_q": 14523554475823,
+     "op_q": 925739110107
+    },
+    "OFS": {
+     "rev_q": 4336698890521,
+     "op_q": 226269587381
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20240327001228",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      14518845928726,
+      14523554475823
+     ],
+     "op_q": [
+      830232035725,
+      925739110107
+     ]
+    },
+    "verdict": "DIFF"
+   }
+  },
+  {
+   "co": "doosan",
+   "rcept_no": "20190329003636",
+   "period": "201812",
+   "reused": false,
+   "bytes": 235515,
+   "sha256": "bb114ef5c346bf5d040bc267304bb258d8fd9ef43342981831bb815e0d1bd2c5",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "OFS": {
+     "op_q": 184610966137,
+     "rev_q": 4101664209950
+    },
+    "CFS": {
+     "rev_q": 14761064155393,
+     "op_q": 1001696987202
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20240327001230",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      14743600024720,
+      14761064155393
+     ],
+     "op_q": [
+      1000595715833,
+      1001696987202
+     ]
+    },
+    "verdict": "DIFF"
+   }
+  },
+  {
+   "co": "doosan",
+   "rcept_no": "20200330004372",
+   "period": "201912",
+   "reused": false,
+   "bytes": 238190,
+   "sha256": "fad3e6a65f658aec3379e72c7adfbcf9f7ca8e2bcb59adc427717a26811023b5",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "op_q": 1076886809953,
+     "rev_q": 15659674141321
+    },
+    "OFS": {
+     "op_q": 87680762067,
+     "rev_q": 3708635207378
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20240327001231",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      15570428849347,
+      15659674141321
+     ],
+     "op_q": [
+      918350222787,
+      1076886809953
+     ]
+    },
+    "verdict": "DIFF"
+   }
+  },
+  {
+   "co": "doosan",
+   "rcept_no": "20210319001033",
+   "period": "202012",
+   "reused": false,
+   "bytes": 238607,
+   "sha256": "ff17a4aa1f11c307ed394a7261e8f5fa73431612750a917b7ac6c79f8e8d9ad9",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "op_q": 154091200234,
+     "rev_q": 15132406695625
+    },
+    "OFS": {
+     "rev_q": 3451444902650,
+     "op_q": -473062186560
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20240516002209",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      15243824665369,
+      15132406695625
+     ],
+     "op_q": [
+      409236133151,
+      154091200234
+     ]
+    },
+    "verdict": "DIFF"
+   }
+  },
+  {
+   "co": "doosancorp",
+   "rcept_no": "20180330003064",
+   "period": "201712",
+   "reused": false,
+   "bytes": 232024,
+   "sha256": "9b42c592a7abf480d3dd321c7124590b82e52c7562a4d32a6d093ef1555a8f56",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "op_q": 1179916206607,
+     "rev_q": 17585204591735
+    },
+    "OFS": {
+     "rev_q": 2624828847232,
+     "op_q": 276756645816
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20241002000378",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      17580496044638,
+      17585204591735
+     ],
+     "op_q": [
+      1084409132225,
+      1179916206607
+     ]
+    },
+    "verdict": "DIFF"
+   }
+  },
+  {
+   "co": "doosancorp",
+   "rcept_no": "20190329003598",
+   "period": "201812",
+   "reused": false,
+   "bytes": 247595,
+   "sha256": "47ad0448cd47dee6e7c6636ea5ffbde174e06cf7ca966949b58c12a2dab66b0c",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "op_q": 1215881396046,
+     "rev_q": 18172166696843
+    },
+    "OFS": {
+     "op_q": 253362868517,
+     "rev_q": 2919400699091
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": [
+    "OFS:rev_q"
+   ],
+   "compare": {
+    "book_rcept": "20241002000384",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      18154702566170,
+      18172166696843
+     ],
+     "op_q": [
+      1214780124677,
+      1215881396046
+     ]
+    },
+    "verdict": "DIFF"
+   }
+  },
+  {
+   "co": "doosancorp",
+   "rcept_no": "20200330004497",
+   "period": "201912",
+   "reused": false,
+   "bytes": 251287,
+   "sha256": "361087570328e26343423db16819a31a235df2b6765921bb175ce5f1525509e4",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "op_q": 1261859934440,
+     "rev_q": 18535738102242
+    },
+    "OFS": {
+     "op_q": 161921862002,
+     "rev_q": 2060705339988
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": [
+    "OFS:rev_q"
+   ],
+   "compare": {
+    "book_rcept": "20241002000388",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      18446492810268,
+      18535738102242
+     ],
+     "op_q": [
+      1103323347274,
+      1261859934440
+     ]
+    },
+    "verdict": "DIFF"
+   }
+  },
+  {
+   "co": "doosancorp",
+   "rcept_no": "20210322001065",
+   "period": "202012",
+   "reused": false,
+   "bytes": 251858,
+   "sha256": "aa541037ea33f4ec915f2341ebd2c418ab82c873bd51fd235d294cf204b70a53",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "op_q": 274996524581,
+     "rev_q": 16969330881962
+    },
+    "OFS": {
+     "op_q": 108866492129,
+     "rev_q": 1549335936188
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": [
+    "OFS:rev_q"
+   ],
+   "compare": {
+    "book_rcept": "20241002000389",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      17080748851706,
+      16969330881962
+     ],
+     "op_q": [
+      530141457498,
+      274996524581
+     ]
+    },
+    "verdict": "DIFF"
+   }
+  },
+  {
+   "co": "seojin",
+   "rcept_no": "20220322000549",
+   "period": "202112",
+   "reused": false,
+   "bytes": 214858,
+   "sha256": "4039639a5ec53ea8810f28a298e0a7c69dea04691f28eb95dab6ec583fcecc05",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "op_q": 57999788641,
+     "rev_q": 606146777369
+    },
+    "OFS": {
+     "op_q": -3135294098,
+     "rev_q": 70755623363
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20231218000205",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      606146777369,
+      606146777369
+     ],
+     "op_q": [
+      57999788641,
+      57999788641
+     ]
+    },
+    "verdict": "SAME"
+   }
+  },
+  {
+   "co": "seojin",
+   "rcept_no": "20230302000541",
+   "period": "202212",
+   "reused": false,
+   "bytes": 215699,
+   "sha256": "1b020636269b47eecec4b93dad3dd4ce62c81e75fd6ff89e614d72a81b4e7b3e",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "op_q": 44398388581,
+     "rev_q": 787598942942
+    },
+    "OFS": {
+     "op_q": 4356757263,
+     "rev_q": 93253866805
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20231218000215",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      787598942942,
+      787598942942
+     ],
+     "op_q": [
+      44398388581,
+      44398388581
+     ]
+    },
+    "verdict": "SAME"
+   }
+  },
+  {
+   "co": "hankookco",
+   "rcept_no": "20200330004063",
+   "period": "201912",
+   "reused": false,
+   "bytes": 214434,
+   "sha256": "8f163194238ecc1e5aaf303e9c88f345983257698c0d1d52431a34a485fc8f31",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "op_q": 170875981774,
+     "rev_q": 847609750228
+    },
+    "OFS": {
+     "op_q": 58323923800,
+     "rev_q": 82651352225
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20221215000222",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      847609750228,
+      847609750228
+     ],
+     "op_q": [
+      170875981774,
+      170875981774
+     ]
+    },
+    "verdict": "SAME"
+   }
+  },
+  {
+   "co": "hankookco",
+   "rcept_no": "20210322000979",
+   "period": "202012",
+   "reused": false,
+   "bytes": 217737,
+   "sha256": "72d2cffc6fe9448809bfc2fac90368911b4bc913c92ac79fc605db900621e43e",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "op_q": 156524444435,
+     "rev_q": 820942186292
+    },
+    "OFS": {
+     "op_q": 38775888005,
+     "rev_q": 64144786904
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20221215000231",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      820942186292,
+      820942186292
+     ],
+     "op_q": [
+      156524444435,
+      156524444435
+     ]
+    },
+    "verdict": "SAME"
+   }
+  },
+  {
+   "co": "hankookco",
+   "rcept_no": "20220322000928",
+   "period": "202112",
+   "reused": false,
+   "bytes": 221119,
+   "sha256": "6fa64aaa412409bcb9ea77f002dc85d0a06446632c098d0921870052afc1ef99",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "op_q": 228305200484,
+     "rev_q": 963300354498
+    },
+    "OFS": {
+     "op_q": 91005790542,
+     "rev_q": 604888693377
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20221215000241",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      963300354498,
+      963300354498
+     ],
+     "op_q": [
+      228305200484,
+      228305200484
+     ]
+    },
+    "verdict": "SAME"
+   }
+  },
+  {
+   "co": "huneed",
+   "rcept_no": "20180330003726",
+   "period": "201712",
+   "reused": false,
+   "bytes": 110462,
+   "sha256": "67dffecad927d7eacc4e9aa1018db9cfd10711f9be0759ca3d7936821bc51add",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "OFS": {
+     "op_q": 18115463194,
+     "rev_q": 180853581251
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20191016000372",
+    "book_fs": "OFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      180853581251,
+      180853581251
+     ],
+     "op_q": [
+      16809732046,
+      18115463194
+     ]
+    },
+    "verdict": "DIFF"
+   }
+  },
+  {
+   "co": "huneed",
+   "rcept_no": "20190329004316",
+   "period": "201812",
+   "reused": false,
+   "bytes": 118011,
+   "sha256": "9b02656d077ec76f6b0347102ddfd5204f59d99eee2d4049942f28d19c3db1cc",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "OFS": {
+     "op_q": 30033833895,
+     "rev_q": 261298876464
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20191016000377",
+    "book_fs": "OFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      261298876464,
+      261298876464
+     ],
+     "op_q": [
+      29948018723,
+      30033833895
+     ]
+    },
+    "verdict": "DIFF"
+   }
+  },
+  {
+   "co": "kumhotire",
+   "rcept_no": "20180409002879",
+   "period": "201712",
+   "reused": false,
+   "bytes": 212911,
+   "sha256": "860031244d5234930a98542b45e3168af36d4f298a31cc3c292cdce08b47f4c5",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "OFS": {
+     "op_q": -143014288688,
+     "rev_q": 2177799854774
+    },
+    "CFS": {
+     "rev_q": 2876420253183,
+     "op_q": -157159967943
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20200429001485",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      2876420253183,
+      2876420253183
+     ],
+     "op_q": [
+      -164249896150,
+      -157159967943
+     ]
+    },
+    "verdict": "DIFF"
+   }
+  },
+  {
+   "co": "kumhotire",
+   "rcept_no": "20190401004613",
+   "period": "201812",
+   "reused": false,
+   "bytes": 229164,
+   "sha256": "c326473276cd6a044dff56644e9fb155256852a32c903c36567eb195904814dd",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "op_q": -78851504248,
+     "rev_q": 2558681154748
+    },
+    "OFS": {
+     "op_q": -21074572342,
+     "rev_q": 1881271577121
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20200504000163",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      2558681154748,
+      2558681154748
+     ],
+     "op_q": [
+      -98200820889,
+      -78851504248
+     ]
+    },
+    "verdict": "DIFF"
+   }
+  },
+  {
+   "co": "tym",
+   "rcept_no": "20180330001167",
+   "period": "201712",
+   "reused": false,
+   "bytes": 198844,
+   "sha256": "a6aa1260d430b5c6bf013a8aef05e1db6003b8d1fb4f225644fd81f3b901801c",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "rev_q": 373807893212,
+     "op_q": 10759837225
+    },
+    "OFS": {
+     "rev_q": 358790033106,
+     "op_q": 9436275284
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20190404002287",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      528335206354,
+      373807893212
+     ],
+     "op_q": [
+      -1921732045,
+      10759837225
+     ]
+    },
+    "verdict": "DIFF"
+   }
+  },
+  {
+   "co": "modetour",
+   "rcept_no": "20170331002291",
+   "period": "201612",
+   "reused": false,
+   "bytes": 156713,
+   "sha256": "72f6fd7d2a7a759c592891448c47452f481708c8f8326b1849690da38d7ea43e",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "op_q": 20129901731,
+     "rev_q": 237084494930
+    },
+    "OFS": {
+     "rev_q": 205831518128,
+     "op_q": 25498057187
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": [
+    "OFS:rev_q"
+   ],
+   "compare": {
+    "book_rcept": "20220908000077",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      237084494930,
+      237084494930
+     ],
+     "op_q": [
+      20129901731,
+      20129901731
+     ]
+    },
+    "verdict": "SAME"
+   }
+  },
+  {
+   "co": "modetour",
+   "rcept_no": "20180330003026",
+   "period": "201712",
+   "reused": false,
+   "bytes": 223265,
+   "sha256": "4c4c5757558d3d8a9bfe1d3f57e2fd1760da3ae3d279c84bed634085709fb8d8",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "op_q": 32123893981,
+     "rev_q": 290948152172
+    },
+    "OFS": {
+     "rev_q": 249355585422,
+     "op_q": 32921585860
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": [
+    "CFS:rev_q"
+   ],
+   "compare": {
+    "book_rcept": "20220908000083",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      290948152172,
+      290948152172
+     ],
+     "op_q": [
+      32123893981,
+      32123893981
+     ]
+    },
+    "verdict": "SAME"
+   }
+  },
+  {
+   "co": "modetour",
+   "rcept_no": "20190329004303",
+   "period": "201812",
+   "reused": false,
+   "bytes": 234499,
+   "sha256": "d807ba18f879cc562737b538c27a425dde57a3604d6e115b6aa2b2ecf220463b",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "op_q": 16610715303,
+     "rev_q": 364973001111
+    },
+    "OFS": {
+     "op_q": 21245037806,
+     "rev_q": 310858815110
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20220908000088",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      364973001111,
+      364973001111
+     ],
+     "op_q": [
+      16610715303,
+      16610715303
+     ]
+    },
+    "verdict": "SAME"
+   }
+  },
+  {
+   "co": "modetour",
+   "rcept_no": "20200330004664",
+   "period": "201912",
+   "reused": false,
+   "bytes": 235746,
+   "sha256": "c444bedf177de4f934291522f702d6f967fa54e1ea4e481b691eb5162435d63a",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "op_q": 3198026414,
+     "rev_q": 297168691342
+    },
+    "OFS": {
+     "op_q": 5348421559,
+     "rev_q": 242318994156
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20220908000100",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      297168691342,
+      297168691342
+     ],
+     "op_q": [
+      3198026414,
+      3198026414
+     ]
+    },
+    "verdict": "SAME"
+   }
+  },
+  {
+   "co": "aste",
+   "rcept_no": "20190320000749",
+   "period": "201812",
+   "reused": false,
+   "bytes": 184146,
+   "sha256": "489e3dcff1087dd7c5d7541f333b3344ca8a6ccc6d9190667315039b18a18a23",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "op_q": 10831917357,
+     "rev_q": 117013393875
+    },
+    "OFS": {
+     "op_q": 5109366712,
+     "rev_q": 116937658920
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20210205000367",
+    "book_fs": "OFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      116937658920,
+      116937658920
+     ],
+     "op_q": [
+      5109366712,
+      5109366712
+     ]
+    },
+    "verdict": "SAME"
+   }
+  },
+  {
+   "co": "aste",
+   "rcept_no": "20200330004548",
+   "period": "201912",
+   "reused": false,
+   "bytes": 185746,
+   "sha256": "a05ea5b769cbe0ed979115fa2bcfae4eefcff5321585e8ea1a16ea405ee69cb8",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "op_q": 14306565960,
+     "rev_q": 144613767032
+    },
+    "OFS": {
+     "op_q": 4462147577,
+     "rev_q": 145441531677
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20210205000383",
+    "book_fs": "OFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      145441531677,
+      145441531677
+     ],
+     "op_q": [
+      4462147577,
+      4462147577
+     ]
+    },
+    "verdict": "SAME"
+   }
+  },
+  {
+   "co": "aste",
+   "rcept_no": "20210322000920",
+   "period": "202012",
+   "reused": false,
+   "bytes": 185272,
+   "sha256": "1e61be5317c520e7b19337e0f61fb30fe7952c141f665bd875fa24b46cb845f2",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "op_q": -19082664038,
+     "rev_q": 54493053279
+    },
+    "OFS": {
+     "op_q": -7227841489,
+     "rev_q": 52807400719
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20240208001322",
+    "book_fs": "OFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      56291857549,
+      52807400719
+     ],
+     "op_q": [
+      -21527591092,
+      -7227841489
+     ]
+    },
+    "verdict": "DIFF"
+   }
+  },
+  {
+   "co": "aste",
+   "rcept_no": "20220321001101",
+   "period": "202112",
+   "reused": false,
+   "bytes": 187889,
+   "sha256": "aed074f0ab7d2e9f4d6a1cbe5ef09d2a26179a5b82dbc9ab26ef0f0b418cc8ba",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "op_q": -13753753148,
+     "rev_q": 81161917298
+    },
+    "OFS": {
+     "op_q": -2062610297,
+     "rev_q": 77812067218
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20240208001317",
+    "book_fs": "OFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      76466731672,
+      77812067218
+     ],
+     "op_q": [
+      2387583530,
+      -2062610297
+     ]
+    },
+    "verdict": "DIFF"
+   }
+  },
+  {
+   "co": "aste",
+   "rcept_no": "20230323001344",
+   "period": "202212",
+   "reused": false,
+   "bytes": 175559,
+   "sha256": "ec941b3fd50547aa6ff60cbde0ddb807950a67374af31a3af4755ecd93b025a7",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "op_q": -938962417,
+     "rev_q": 160214264595
+    },
+    "OFS": {
+     "op_q": 4480787455,
+     "rev_q": 153504599890
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20240408000001",
+    "book_fs": "OFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      155415518089,
+      153504599890
+     ],
+     "op_q": [
+      -6839205216,
+      4480787455
+     ]
+    },
+    "verdict": "DIFF"
+   }
+  },
+  {
+   "co": "harim",
+   "rcept_no": "20190327000943",
+   "period": "201812",
+   "reused": false,
+   "bytes": 207185,
+   "sha256": "a201005a3518a119fb1f97a7aab8c8f0fb263e6d964df86d3e733ef8a25c897f",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "op_q": 1510920232,
+     "rev_q": 828599248190
+    },
+    "OFS": {
+     "op_q": -919711312,
+     "rev_q": 828006891156
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20200330002027",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      828599248190,
+      828599248190
+     ],
+     "op_q": [
+      1510920232,
+      1510920232
+     ]
+    },
+    "verdict": "SAME"
+   }
+  },
+  {
+   "co": "harim",
+   "rcept_no": "20210322000321",
+   "period": "202012",
+   "reused": false,
+   "bytes": 214053,
+   "sha256": "20ac0346273d17175fe4dddf934c8c4329bcdd2b209ad0a3eba1691657888382",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "op_q": 6110452226,
+     "rev_q": 895465451202
+    },
+    "OFS": {
+     "op_q": 2338069094,
+     "rev_q": 869657818687
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20210810000311",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      895465451202,
+      895465451202
+     ],
+     "op_q": [
+      6110452226,
+      6110452226
+     ]
+    },
+    "verdict": "SAME"
+   }
+  },
+  {
+   "co": "acetech",
+   "rcept_no": "20230323000662",
+   "period": "202212",
+   "reused": false,
+   "bytes": 197735,
+   "sha256": "554425d8858ee57ca443c6131eeb0ceec734a963868cfb623fcf7aef85760478",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "op_q": -20058514812,
+     "rev_q": 240405466099
+    },
+    "OFS": {
+     "op_q": 3479331571,
+     "rev_q": 172046071972
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20230711000233",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      240405466099,
+      240405466099
+     ],
+     "op_q": [
+      -20058514812,
+      -20058514812
+     ]
+    },
+    "verdict": "SAME"
+   }
+  },
+  {
+   "co": "asiana",
+   "rcept_no": "20230323001444",
+   "period": "202212",
+   "reused": false,
+   "bytes": 221598,
+   "sha256": "7555e2a8fa6933c12558afa65143e1c20467d56de82ce8358c3490a46849845d",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "op_q": 598763774896,
+     "rev_q": 6206669334674
+    },
+    "OFS": {
+     "op_q": 733537790891,
+     "rev_q": 5630017478049
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20230829000707",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      6206669334674,
+      6206669334674
+     ],
+     "op_q": [
+      598763774896,
+      598763774896
+     ]
+    },
+    "verdict": "SAME"
+   }
+  },
+  {
+   "co": "cswind",
+   "rcept_no": "20230316001501",
+   "period": "202212",
+   "reused": false,
+   "bytes": 220673,
+   "sha256": "79542f878e2d6c4cd4109e0adeb7a090444b18d89a2c5daa997cea7790326b96",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "op_q": 42121940314,
+     "rev_q": 1374893317788
+    },
+    "OFS": {
+     "op_q": -20342529748,
+     "rev_q": 574487904194
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20230831001644",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      1374893317788,
+      1374893317788
+     ],
+     "op_q": [
+      42121940314,
+      42121940314
+     ]
+    },
+    "verdict": "SAME"
+   }
+  },
+  {
+   "co": "dongwha",
+   "rcept_no": "20230322001020",
+   "period": "202212",
+   "reused": false,
+   "bytes": 253779,
+   "sha256": "01d5df6f7c159abdf42faf80a770c72adb79119e4fe2d27a8ee3c0ef426cd778",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "op_q": 72435427545,
+     "rev_q": 1100415112505
+    },
+    "OFS": {
+     "op_q": 42321099995,
+     "rev_q": 505782012193
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20230814001955",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      1100415112505,
+      1100415112505
+     ],
+     "op_q": [
+      72435427545,
+      72435427545
+     ]
+    },
+    "verdict": "SAME"
+   }
+  },
+  {
+   "co": "eotech",
+   "rcept_no": "20230321001354",
+   "period": "202212",
+   "reused": false,
+   "bytes": 202526,
+   "sha256": "2210b6413ac3523bbb6042668f7e807a6fff6d82b2fba9d8724c834d74d7ec20",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "op_q": 92798680886,
+     "rev_q": 447157589742
+    },
+    "OFS": {
+     "op_q": 84556151685,
+     "rev_q": 409143031245
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20230814001346",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      447157589742,
+      447157589742
+     ],
+     "op_q": [
+      92798680886,
+      92798680886
+     ]
+    },
+    "verdict": "SAME"
+   }
+  },
+  {
+   "co": "iljinpower",
+   "rcept_no": "20230321000783",
+   "period": "202212",
+   "reused": false,
+   "bytes": 196109,
+   "sha256": "948c800051bf5ae91bee432eeef4e6bddbc35d6d93ccafef06c84d382b314ac0",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "op_q": 17902701235,
+     "rev_q": 196015491303
+    },
+    "OFS": {
+     "op_q": 13369843610,
+     "rev_q": 109252665653
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20230725000269",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      196015491303,
+      196015491303
+     ],
+     "op_q": [
+      17902701235,
+      17902701235
+     ]
+    },
+    "verdict": "SAME"
+   }
+  },
+  {
+   "co": "kolon",
+   "rcept_no": "20180402002849",
+   "period": "201712",
+   "reused": false,
+   "bytes": 214975,
+   "sha256": "7f5f6394fb7d86df88ff2a449d02411ce20b522dbf951f947ac99fbb627a4e61",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "OFS": {
+     "op_q": 206112851373,
+     "rev_q": 3210151211364
+    },
+    "CFS": {
+     "op_q": 197977056789,
+     "rev_q": 4607039925823
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20190626000395",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      4607039925823,
+      4607039925823
+     ],
+     "op_q": [
+      197977056789,
+      197977056789
+     ]
+    },
+    "verdict": "SAME"
+   }
+  },
+  {
+   "co": "leeno",
+   "rcept_no": "20230321000231",
+   "period": "202212",
+   "reused": false,
+   "bytes": 110829,
+   "sha256": "9a70b1bd3748e686da20a28c35feea59c13abf68f2955d99bc5bf78907a5d68e",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "OFS": {
+     "op_q": 136634729982,
+     "rev_q": 322422803089
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20230814000718",
+    "book_fs": "OFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      322422803089,
+      322422803089
+     ],
+     "op_q": [
+      136634729982,
+      136634729982
+     ]
+    },
+    "verdict": "SAME"
+   }
+  },
+  {
+   "co": "lnf",
+   "rcept_no": "20230314001151",
+   "period": "202212",
+   "reused": false,
+   "bytes": 220831,
+   "sha256": "eeb7cf19abb4aded2d307575990b3dab9237ca3fc7a09a61c1223d48c3c60cee",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "op_q": 266321029961,
+     "rev_q": 3887293713353
+    },
+    "OFS": {
+     "op_q": 265358083903,
+     "rev_q": 3886225572896
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20230828000596",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      3887293713353,
+      3887293713353
+     ],
+     "op_q": [
+      266321029961,
+      266321029961
+     ]
+    },
+    "verdict": "SAME"
+   }
+  },
+  {
+   "co": "sangsin",
+   "rcept_no": "20180330002795",
+   "period": "201712",
+   "reused": false,
+   "bytes": 187290,
+   "sha256": "04b14f01622814b41705ddb63ced237a4e9470bf2e9328498845c5cbc0e64012",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "OFS": {
+     "rev_q": 68576415648,
+     "op_q": 4118737497
+    },
+    "CFS": {
+     "rev_q": 99827047148,
+     "op_q": 6130265173
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20190111000538",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      99827047148,
+      99827047148
+     ],
+     "op_q": [
+      6130265173,
+      6130265173
+     ]
+    },
+    "verdict": "SAME"
+   }
+  },
+  {
+   "co": "skoceanplant",
+   "rcept_no": "20230321000779",
+   "period": "202212",
+   "reused": false,
+   "bytes": 207586,
+   "sha256": "390a0c9e00025ceb746260e9671064d0927f7c62855c4cb8783772a857819d00",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "op_q": 71940779701,
+     "rev_q": 691830139228
+    },
+    "OFS": {
+     "op_q": 51600144493,
+     "rev_q": 654274379270
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20230831000707",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      691830139228,
+      691830139228
+     ],
+     "op_q": [
+      71940779701,
+      71940779701
+     ]
+    },
+    "verdict": "SAME"
+   }
+  },
+  {
+   "co": "tck",
+   "rcept_no": "20230321000788",
+   "period": "202212",
+   "reused": false,
+   "bytes": 113567,
+   "sha256": "d6576740b2de8e964328f68ffca5f819d0b52bbf6e0786b7d62598aae24dfaa7",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "OFS": {
+     "op_q": 127026641350,
+     "rev_q": 319562836196
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20230831000624",
+    "book_fs": "OFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      319562836196,
+      319562836196
+     ],
+     "op_q": [
+      127026641350,
+      127026641350
+     ]
+    },
+    "verdict": "SAME"
+   }
+  },
+  {
+   "co": "wonikpne",
+   "rcept_no": "20230321001377",
+   "period": "202212",
+   "reused": false,
+   "bytes": 219693,
+   "sha256": "071147d6b3686a92f130300b2062d57b3a23537482145913ebfcce263e8e82fd",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "op_q": 3947745331,
+     "rev_q": 288843655010
+    },
+    "OFS": {
+     "op_q": 13272557504,
+     "rev_q": 233972664948
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20230720000408",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      288843655010,
+      288843655010
+     ],
+     "op_q": [
+      3947745331,
+      3947745331
+     ]
+    },
+    "verdict": "SAME"
+   }
+  },
+  {
+   "co": "yg",
+   "rcept_no": "20230316001185",
+   "period": "202212",
+   "reused": false,
+   "bytes": 235962,
+   "sha256": "0b1094dff33582e9bac095c6a43353e9e85512562b2ced264ef42ebfcb2d0ca3",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "op_q": 46639449138,
+     "rev_q": 391174512956
+    },
+    "OFS": {
+     "op_q": 39830398546,
+     "rev_q": 281950903406
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20230814002127",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      391174512956,
+      391174512956
+     ],
+     "op_q": [
+      46639449138,
+      46639449138
+     ]
+    },
+    "verdict": "SAME"
+   }
+  },
+  {
+   "co": "kmelec",
+   "rcept_no": "20170331002144",
+   "period": "201612",
+   "reused": false,
+   "bytes": 126930,
+   "sha256": "c1ffc45564b2338d37571a6ccba4581ee1115fc7d36ba82d3dd13ea962f19a9f",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "rev_q": 96942910688,
+     "op_q": 3616733351
+    },
+    "OFS": {
+     "rev_q": 96931492941,
+     "op_q": 3818917360
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20241114000221",
+    "book_fs": "OFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      96931492941,
+      96931492941
+     ],
+     "op_q": [
+      3818917360,
+      3818917360
+     ]
+    },
+    "verdict": "SAME"
+   }
+  },
+  {
+   "co": "kmelec",
+   "rcept_no": "20180330003205",
+   "period": "201712",
+   "reused": false,
+   "bytes": 191691,
+   "sha256": "046de308ca8a575618d2a8afdf8162a3e3c1b417354f64f3d23d5c6d91d77e48",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "rev_q": 101561159344,
+     "op_q": 2192454376
+    },
+    "OFS": {
+     "rev_q": 105083041641,
+     "op_q": 3754871530
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20241114000230",
+    "book_fs": "OFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      105083041641,
+      105083041641
+     ],
+     "op_q": [
+      3754871530,
+      3754871530
+     ]
+    },
+    "verdict": "SAME"
+   }
+  },
+  {
+   "co": "kmelec",
+   "rcept_no": "20190329002847",
+   "period": "201812",
+   "reused": false,
+   "bytes": 205557,
+   "sha256": "199493eea8a62dd6ebd5e2840c2cb582e989c22b465f49411591b46f520b741d",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "op_q": 3257515608,
+     "rev_q": 114110653583
+    },
+    "OFS": {
+     "op_q": 2970975960,
+     "rev_q": 96949804030
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20241114000237",
+    "book_fs": "OFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      96949804030,
+      96949804030
+     ],
+     "op_q": [
+      2970975960,
+      2970975960
+     ]
+    },
+    "verdict": "SAME"
+   }
+  },
+  {
+   "co": "kmelec",
+   "rcept_no": "20200330002247",
+   "period": "201912",
+   "reused": false,
+   "bytes": 208526,
+   "sha256": "7c1132321d0f0a3aca56271c75390fb8a8436304a6b92580b450735f8ef8ac85",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "op_q": 7985837022,
+     "rev_q": 131864294017
+    },
+    "OFS": {
+     "op_q": 7313078312,
+     "rev_q": 125009206085
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20241114000265",
+    "book_fs": "OFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      125009206085,
+      125009206085
+     ],
+     "op_q": [
+      7424448887,
+      7313078312
+     ]
+    },
+    "verdict": "DIFF"
+   }
+  },
+  {
+   "co": "kmelec",
+   "rcept_no": "20210322000258",
+   "period": "202012",
+   "reused": false,
+   "bytes": 213192,
+   "sha256": "30b2aaf6cfcd6bb38530dd47716ffc7718251c5d48d93ea6b3b10e1dc265d518",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "op_q": 4237432604,
+     "rev_q": 123548324516
+    },
+    "OFS": {
+     "op_q": 4730458544,
+     "rev_q": 112536085866
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20241114000271",
+    "book_fs": "OFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      112536085866,
+      112536085866
+     ],
+     "op_q": [
+      4730458544,
+      4730458544
+     ]
+    },
+    "verdict": "SAME"
+   }
+  },
+  {
+   "co": "kmelec",
+   "rcept_no": "20220322000565",
+   "period": "202112",
+   "reused": false,
+   "bytes": 214910,
+   "sha256": "358a737febca3bef50b921856f7c23308a681b2b8c3d5e575436f0d8284a2119",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "op_q": 2865250702,
+     "rev_q": 137092770026
+    },
+    "OFS": {
+     "op_q": 2324391450,
+     "rev_q": 122750668305
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20241114000278",
+    "book_fs": "OFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      122750668305,
+      122750668305
+     ],
+     "op_q": [
+      2324391450,
+      2324391450
+     ]
+    },
+    "verdict": "SAME"
+   }
+  },
+  {
+   "co": "kmelec",
+   "rcept_no": "20230321000645",
+   "period": "202212",
+   "reused": false,
+   "bytes": 214243,
+   "sha256": "4e7ebd5078317a36d4d055847e7922947c1f13fc4c8ca9ccb75dbf2e2b597213",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "op_q": 4635070783,
+     "rev_q": 138239355910
+    },
+    "OFS": {
+     "op_q": 4340164693,
+     "rev_q": 130228175504
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20241113000753",
+    "book_fs": "OFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      130228175504,
+      130228175504
+     ],
+     "op_q": [
+      4340164693,
+      4340164693
+     ]
+    },
+    "verdict": "SAME"
+   }
+  },
+  {
+   "co": "kmelec",
+   "rcept_no": "20240320000466",
+   "period": "202312",
+   "reused": false,
+   "bytes": 88153,
+   "sha256": "7eb014abaabce2a3ffcf49c0c4bf3f2d4f1243e93adc2dce8183683b8916c9d2",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "OFS": {
+     "rev_q": 152731989209,
+     "op_q": -2925749320
+    },
+    "CFS": {
+     "rev_q": 161220121788,
+     "op_q": -2273334035
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20241113000752",
+    "book_fs": "OFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      152731989209,
+      152731989209
+     ],
+     "op_q": [
+      -2925749320,
+      -2925749320
+     ]
+    },
+    "verdict": "SAME"
+   }
+  },
+  {
+   "co": "inicis",
+   "rcept_no": "20170331003840",
+   "period": "201612",
+   "reused": false,
+   "bytes": 134803,
+   "sha256": "434ea431a4e5a5b3fb6e85cf4b1805facc2b178b6670abd9a1e17507ac1f0601",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "OFS": {
+     "rev_q": 338859888796,
+     "op_q": 26286557614
+    },
+    "CFS": {
+     "rev_q": 701048399482,
+     "op_q": 29504477508
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20200217000840",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      701048399482,
+      701048399482
+     ],
+     "op_q": [
+      29504477508,
+      29504477508
+     ]
+    },
+    "verdict": "SAME"
+   }
+  },
+  {
+   "co": "inicis",
+   "rcept_no": "20220316001321",
+   "period": "202112",
+   "reused": false,
+   "bytes": 230167,
+   "sha256": "2b9423a729f4952d7081bec17aa654d999304ade4aa49a6b57c7bca01da667fb",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "op_q": 106647236661,
+     "rev_q": 1011974554186
+    },
+    "OFS": {
+     "op_q": 53087914599,
+     "rev_q": 598222352764
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20220929000447",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      1011974554186,
+      1011974554186
+     ],
+     "op_q": [
+      106647236661,
+      106647236661
+     ]
+    },
+    "verdict": "SAME"
+   }
+  },
+  {
+   "co": "celltrionph",
+   "rcept_no": "20170331004345",
+   "period": "201612",
+   "reused": false,
+   "bytes": 130408,
+   "sha256": "f5dd3dc8816ed8c62bc69723b18e47ba8eeca1b3caf3117435b74daa31006149",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "OFS": {
+     "op_q": 7139564219,
+     "rev_q": 101569415059
+    },
+    "CFS": {
+     "rev_q": 104811184059,
+     "op_q": 7268765838
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20220512000899",
+    "book_fs": "OFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      101569415059,
+      101569415059
+     ],
+     "op_q": [
+      -14907073853,
+      7139564219
+     ]
+    },
+    "verdict": "DIFF"
+   }
+  },
+  {
+   "co": "celltrionph",
+   "rcept_no": "20180402004900",
+   "period": "201712",
+   "reused": false,
+   "bytes": 201914,
+   "sha256": "7ef9928c899cef893574694aa0088661370c8def6e180893ee4b32e9823403bf",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "OFS": {
+     "op_q": 4647719188,
+     "rev_q": 129529518127
+    },
+    "CFS": {
+     "op_q": 4519437500,
+     "rev_q": 135860255627
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20220512000912",
+    "book_fs": "OFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      129529518127,
+      129529518127
+     ],
+     "op_q": [
+      8727561649,
+      4647719188
+     ]
+    },
+    "verdict": "DIFF"
+   }
+  },
+  {
+   "co": "celltrionph",
+   "rcept_no": "20220308000883",
+   "period": "202112",
+   "reused": false,
+   "bytes": 123607,
+   "sha256": "1407b5fa6562d8f4bc9b5ac4fbbbc92a10d11c9597f0b53b4894362f1a3bfc77",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "OFS": {
+     "op_q": 47797892085,
+     "rev_q": 398738209298
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20220816001432",
+    "book_fs": "OFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      398738209298,
+      398738209298
+     ],
+     "op_q": [
+      47797892085,
+      47797892085
+     ]
+    },
+    "verdict": "SAME"
+   }
+  },
+  {
+   "co": "ktg",
+   "rcept_no": "20170331002190",
+   "period": "201612",
+   "reused": false,
+   "bytes": 137780,
+   "sha256": "0a0452ec43c37f8da49e778eec1954bb82053e2d8421bf19c1dfc5d9172f761b",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "op_q": 1470101185762,
+     "rev_q": 4503279695367
+    },
+    "OFS": {
+     "rev_q": 2968174762491,
+     "op_q": 1305077195901
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20201116001970",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      4468855746161,
+      4503279695367
+     ],
+     "op_q": [
+      1468833905970,
+      1470101185762
+     ]
+    },
+    "verdict": "DIFF"
+   }
+  },
+  {
+   "co": "ktg",
+   "rcept_no": "20180402002962",
+   "period": "201712",
+   "reused": false,
+   "bytes": 204117,
+   "sha256": "741a7eb626078a675754723fa7b771519ed523808ce1bceabc32636fcad3246b",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "op_q": 1426114404116,
+     "rev_q": 4667193482245
+    },
+    "OFS": {
+     "op_q": 1244847677193,
+     "rev_q": 3000087862709
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20201119000225",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      4667193482245,
+      4667193482245
+     ],
+     "op_q": [
+      1441057249907,
+      1426114404116
+     ]
+    },
+    "verdict": "DIFF"
+   }
+  },
+  {
+   "co": "ktg",
+   "rcept_no": "20190329004247",
+   "period": "201812",
+   "reused": false,
+   "bytes": 216825,
+   "sha256": "fa15231682c8db7e6172d9f24d5495ca135bafe789c276e8a007063da1884165",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "op_q": 1255106692610,
+     "rev_q": 4471515592060
+    },
+    "OFS": {
+     "op_q": 1004431446885,
+     "rev_q": 2624616092571
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20201230000709",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      4471515592060,
+      4471515592060
+     ],
+     "op_q": [
+      1253459370040,
+      1255106692610
+     ]
+    },
+    "verdict": "DIFF"
+   }
+  },
+  {
+   "co": "enertork",
+   "rcept_no": "20220317001066",
+   "period": "202112",
+   "reused": false,
+   "bytes": 171397,
+   "sha256": "35368cfe0bb7705445e965c9724628dcf461681b5765679f98fd5eb478d15561",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "op_q": 1417520715,
+     "rev_q": 22574208001
+    },
+    "OFS": {
+     "op_q": 1879435500,
+     "rev_q": 22509433830
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20240528000274",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      22574208001,
+      22574208001
+     ],
+     "op_q": [
+      1417520715,
+      1417520715
+     ]
+    },
+    "verdict": "SAME"
+   }
+  },
+  {
+   "co": "enertork",
+   "rcept_no": "20220812001320",
+   "period": "202206",
+   "reused": false,
+   "bytes": 169667,
+   "sha256": "cc430ede73b4f994cb85c199945824341960c8ad2522d515183028a3014ce6eb",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "op_cum": 1365447049,
+     "op_q": 264075768,
+     "rev_cum": 12193498735,
+     "rev_q": 7664980541
+    },
+    "OFS": {
+     "op_cum": 1213338679,
+     "op_q": 583266662,
+     "rev_cum": 12181930618,
+     "rev_q": 7653412424
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20240404003185",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      7664980541,
+      7664980541
+     ],
+     "rev_cum": [
+      12193498735,
+      12193498735
+     ],
+     "op_q": [
+      296271638,
+      264075768
+     ],
+     "op_cum": [
+      1397642919,
+      1365447049
+     ]
+    },
+    "verdict": "DIFF"
+   }
+  },
+  {
+   "co": "enertork",
+   "rcept_no": "20230316001528",
+   "period": "202212",
+   "reused": false,
+   "bytes": 171666,
+   "sha256": "7637dddb3a954b6add6c7848290a7d97e844c67b392b0325bf98adcb6b1393bf",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "op_q": 945762856,
+     "rev_q": 26287076336
+    },
+    "OFS": {
+     "op_q": 375377061,
+     "rev_q": 26282406391
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20240319000007",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      26287076336,
+      26287076336
+     ],
+     "op_q": [
+      1011710533,
+      945762856
+     ]
+    },
+    "verdict": "DIFF"
+   }
+  },
+  {
+   "co": "enertork",
+   "rcept_no": "20230814000620",
+   "period": "202306",
+   "reused": false,
+   "bytes": 169570,
+   "sha256": "feea2462e195558e56cdccbbef7826c2ee1aae2957fb2ff8828b2b6565d693b7",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "op_cum": 10097852,
+     "op_q": 231179585,
+     "rev_cum": 15227398995,
+     "rev_q": 8050153814
+    },
+    "OFS": {
+     "op_cum": 122228280,
+     "op_q": 302822824,
+     "rev_cum": 15227398995,
+     "rev_q": 8050153814
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20240404003200",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      8050153814,
+      8050153814
+     ],
+     "rev_cum": [
+      15227398995,
+      15227398995
+     ],
+     "op_q": [
+      231179585,
+      231179585
+     ],
+     "op_cum": [
+      10097852,
+      10097852
+     ]
+    },
+    "verdict": "SAME"
+   }
+  },
+  {
+   "co": "enchem",
+   "rcept_no": "20240321001825",
+   "period": "202312",
+   "reused": false,
+   "bytes": 87047,
+   "sha256": "14f3efa0c879171c8fe4265f96ca57f3f1d4a97066e57de1846d9268cedbf12e",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "OFS": {
+     "op_q": -13030688513,
+     "rev_q": 89826683148
+    },
+    "CFS": {
+     "op_q": 3047263237,
+     "rev_q": 424691399327
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20260326001028",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      424691399327,
+      424691399327
+     ],
+     "op_q": [
+      5120718637,
+      3047263237
+     ]
+    },
+    "verdict": "DIFF"
+   }
+  },
+  {
+   "co": "hdcd",
+   "rcept_no": "20230316001400",
+   "period": "202212",
+   "reused": false,
+   "bytes": 206612,
+   "sha256": "cb06e454599595ce71c675a41794760ee5f813c0dc66d5248900bd346e6724e0",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "op_q": 116379700606,
+     "rev_q": 3298299641730
+    },
+    "OFS": {
+     "op_q": 110039015342,
+     "rev_q": 3283542070017
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20230713000082",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      3298299641730,
+      3298299641730
+     ],
+     "op_q": [
+      116379700606,
+      116379700606
+     ]
+    },
+    "verdict": "SAME"
+   }
+  },
+  {
+   "co": "samsungcnt",
+   "rcept_no": "20170515004369",
+   "period": "201703",
+   "reused": false,
+   "bytes": 146322,
+   "sha256": "dba2f2af4107ec5c6b71b1a151511a0e4190ff8546b8f6f47094d216fff79baa",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "OFS": {
+     "op_q": 57361676450,
+     "rev_q": 4662924298843
+    },
+    "CFS": {
+     "op_q": 136999225279,
+     "rev_q": 6702301634004
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20190920000346",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      6702301634004,
+      6702301634004
+     ],
+     "op_q": [
+      136999225279,
+      136999225279
+     ]
+    },
+    "verdict": "SAME"
+   }
+  },
+  {
+   "co": "samsungcnt",
+   "rcept_no": "20170814001779",
+   "period": "201706",
+   "reused": false,
+   "bytes": 135527,
+   "sha256": "c4dbf400f5d165f8d869ecfe09dcb967c2483c9b58c9592d19fc0d8171706700",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "OFS": {
+     "op_cum": 267390564637,
+     "rev_cum": 10081417086028,
+     "op_q": 210028888187,
+     "rev_q": 5418492787185
+    },
+    "CFS": {
+     "op_cum": 392448682230,
+     "rev_cum": 14021546435420,
+     "op_q": 255449456951,
+     "rev_q": 7319244801416
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20190920000354",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      7319244801416,
+      7319244801416
+     ],
+     "rev_cum": [
+      14021546435420,
+      14021546435420
+     ],
+     "op_q": [
+      255449456951,
+      255449456951
+     ],
+     "op_cum": [
+      392448682230,
+      392448682230
+     ]
+    },
+    "verdict": "SAME"
+   }
+  },
+  {
+   "co": "samsungcnt",
+   "rcept_no": "20171114002478",
+   "period": "201709",
+   "reused": false,
+   "bytes": 208654,
+   "sha256": "4cc17bd024740dfe1cfa5a4a2c20e18c99f90f54d62c69fd216726693b0f757b",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "OFS": {
+     "op_cum": 395746364209,
+     "rev_cum": 15289397739972,
+     "op_q": 128355799572,
+     "rev_q": 5207980653944
+    },
+    "CFS": {
+     "rev_q": 7492644756187,
+     "op_q": 220179406036,
+     "rev_cum": 21514191191607,
+     "op_cum": 612628088266
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20190920000360",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      7492644756187,
+      7492644756187
+     ],
+     "rev_cum": [
+      21514191191607,
+      21514191191607
+     ],
+     "op_q": [
+      220179406036,
+      220179406036
+     ],
+     "op_cum": [
+      612628088266,
+      612628088266
+     ]
+    },
+    "verdict": "SAME"
+   }
+  },
+  {
+   "co": "samsungcnt",
+   "rcept_no": "20180515002205",
+   "period": "201803",
+   "reused": false,
+   "bytes": 206103,
+   "sha256": "47940301c9eab563fb4eabdc155065dc8e0d39ad84129b2ad649a38daa6281da",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "op_q": 209171274737,
+     "rev_q": 7476321536258
+    },
+    "OFS": {
+     "op_q": 113266978485,
+     "rev_q": 5026550552344
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20190314001137",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      7476321536258,
+      7476321536258
+     ],
+     "op_q": [
+      209171274737,
+      209171274737
+     ]
+    },
+    "verdict": "SAME"
+   }
+  },
+  {
+   "co": "samsungcnt",
+   "rcept_no": "20180814002386",
+   "period": "201806",
+   "reused": false,
+   "bytes": 221145,
+   "sha256": "875e6085773f2f9a86a7679979876635fd7e100521ddec17a6fee9eeb88df943",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "rev_q": 7927726817922,
+     "op_q": 378125665629,
+     "rev_cum": 15404048354180,
+     "op_cum": 587296940366
+    },
+    "OFS": {
+     "rev_q": 5398029600842,
+     "op_q": 227015991119,
+     "rev_cum": 10424580153186,
+     "op_cum": 340282969604
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20190314001151",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      7927726817922,
+      7927726817922
+     ],
+     "rev_cum": [
+      15404048354180,
+      15404048354180
+     ],
+     "op_q": [
+      378125665629,
+      378125665629
+     ],
+     "op_cum": [
+      587296940366,
+      587296940366
+     ]
+    },
+    "verdict": "SAME"
+   }
+  },
+  {
+   "co": "samsungcnt",
+   "rcept_no": "20220310000790",
+   "period": "202112",
+   "reused": false,
+   "bytes": 230818,
+   "sha256": "d7c8a79535501ace70620537109ceadbbc1807a64a902653ed01f19dde9aaa31",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "op_q": 1195982736408,
+     "rev_q": 34455181882704
+    },
+    "OFS": {
+     "op_q": 249274050080,
+     "rev_q": 21120591426321
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20241220000371",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      34455181882704,
+      34455181882704
+     ],
+     "op_q": [
+      1195982736408,
+      1195982736408
+     ]
+    },
+    "verdict": "SAME"
+   }
+  },
+  {
+   "co": "samsungea",
+   "rcept_no": "20170331004200",
+   "period": "201612",
+   "reused": false,
+   "bytes": 146215,
+   "sha256": "1e2da6efaeecce29570cba9ae2f0926a5d0df3c797602dcd4e99b8fe5ccd3e14",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "rev_q": 7009433382245,
+     "op_q": 70055694791
+    },
+    "OFS": {
+     "rev_q": 5601616928417,
+     "op_q": 132802804059
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20210517001985",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      7010541652838,
+      7009433382245
+     ],
+     "op_q": [
+      71163965384,
+      70055694791
+     ]
+    },
+    "verdict": "DIFF"
+   }
+  },
+  {
+   "co": "samsungea",
+   "rcept_no": "20180402004671",
+   "period": "201712",
+   "reused": false,
+   "bytes": 208604,
+   "sha256": "c3d70db8369e8cc1e8ee2855bc4336deb976a53310422048ad496dc348716afe",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "OFS": {
+     "op_q": -101021430304,
+     "rev_q": 4503784057985
+    },
+    "CFS": {
+     "rev_q": 5536227288788,
+     "op_q": 46895480879
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20210517002027",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      5513446635564,
+      5536227288788
+     ],
+     "op_q": [
+      21715981313,
+      46895480879
+     ]
+    },
+    "verdict": "DIFF"
+   }
+  },
+  {
+   "co": "samsungea",
+   "rcept_no": "20190401004801",
+   "period": "201812",
+   "reused": false,
+   "bytes": 227417,
+   "sha256": "5ad5102aea452cf58415f1cdbb3b3523c2c77757bed4c1465f4b09ef204d8f67",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "op_q": 206080791050,
+     "rev_q": 5479801108738
+    },
+    "OFS": {
+     "op_q": 5246565432,
+     "rev_q": 4277761985765
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20210517002048",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      5466957803292,
+      5479801108738
+     ],
+     "op_q": [
+      196396324670,
+      206080791050
+     ]
+    },
+    "verdict": "DIFF"
+   }
+  },
+  {
+   "co": "samsungea",
+   "rcept_no": "20200330004392",
+   "period": "201912",
+   "reused": false,
+   "bytes": 227780,
+   "sha256": "2476a563e40c531e004888da667b16a03f0e4de8c099adccca1e81a81b7adb48",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "op_q": 385475795703,
+     "rev_q": 6367980186611
+    },
+    "OFS": {
+     "op_q": 193974284978,
+     "rev_q": 4771295437948
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20210517002064",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      6392058453386,
+      6367980186611
+     ],
+     "op_q": [
+      422717496667,
+      385475795703
+     ]
+    },
+    "verdict": "DIFF"
+   }
+  },
+  {
+   "co": "samsungea",
+   "rcept_no": "20230308000595",
+   "period": "202212",
+   "reused": false,
+   "bytes": 221417,
+   "sha256": "5d8e520255c0867463b25a69eda57e75e3464bc7d6cedfb3d5bba02e9b5ce536",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "op_q": 702942994188,
+     "rev_q": 10054344625186
+    },
+    "OFS": {
+     "op_q": 504880671976,
+     "rev_q": 6673315540111
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20230831001403",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      10054344625186,
+      10054344625186
+     ],
+     "op_q": [
+      702942994188,
+      702942994188
+     ]
+    },
+    "verdict": "SAME"
+   }
+  },
+  {
+   "co": "lottetour",
+   "rcept_no": "20180330003413",
+   "period": "201712",
+   "reused": false,
+   "bytes": 205641,
+   "sha256": "284be41e6476892427750bf69f7c6ef3f019d3666decdbbff06e0c53b22cdc4f",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "OFS": {
+     "rev_q": 67062151879,
+     "op_q": 5038511916
+    },
+    "CFS": {
+     "rev_q": 70291534811,
+     "op_q": 5219754478
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20180615000509",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      70291534811,
+      70291534811
+     ],
+     "op_q": [
+      5219754478,
+      5219754478
+     ]
+    },
+    "verdict": "SAME"
+   }
+  },
+  {
+   "co": "lottetour",
+   "rcept_no": "20210318001374",
+   "period": "202012",
+   "reused": false,
+   "bytes": 219924,
+   "sha256": "6dc91df228cf4aebc595f7fddee97d4e9cf071afa8e6a2823b4b6857023b478e",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "OFS": {
+     "op_q": -65429035074,
+     "rev_q": 14066102887
+    },
+    "CFS": {
+     "op_q": -71384718491,
+     "rev_q": 16769428645
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20220701000479",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      16769428645,
+      16769428645
+     ],
+     "op_q": [
+      -71384718491,
+      -71384718491
+     ]
+    },
+    "verdict": "SAME"
+   }
+  },
+  {
+   "co": "lottetour",
+   "rcept_no": "20230316001517",
+   "period": "202212",
+   "reused": false,
+   "bytes": 219785,
+   "sha256": "3b796525ddcc4e874dd61d4192ba23c16d482bfb5cc672753dc2fccf5f09c1d0",
+   "ok": true,
+   "parsed": true,
+   "facts": {
+    "CFS": {
+     "op_q": -118719752733,
+     "rev_q": 183670906051
+    },
+    "OFS": {
+     "rev_q": 159119880793,
+     "op_q": -86507063241
+    }
+   },
+   "flags": [],
+   "note": null,
+   "label_based": null,
+   "compare": {
+    "book_rcept": "20230418000483",
+    "book_fs": "CFS",
+    "book_status": "ok",
+    "fields": {
+     "rev_q": [
+      183670906051,
+      183670906051
+     ],
+     "op_q": [
+      -118719752733,
+      -118719752733
+     ]
+    },
+    "verdict": "SAME"
+   }
+  }
+ ]
+}

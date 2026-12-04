@@ -16,13 +16,16 @@ def facts(blob):
 
 def main(job):
     raw = Path(job.get("raw_dir", "research/m1/raw/xbrl"))
-    d = json.loads((O / "xbrl_restore_run1.json").read_text(encoding="utf-8"))
+    logs = [r for f in sorted(O.glob("xbrl_restore_run*.json")) for r in json.loads(f.read_text(encoding="utf-8"))["log"]]
     out = []
-    for r in d["log"]:
+    for r in logs:
         c = r.get("compare") or {}
         if c.get("verdict") != "DIFF":
             continue
-        F = facts((raw / ("%s_%s.zip" % (r["co"], r["rcept_no"]))).read_bytes())
+        zp = raw / ("%s_%s.zip" % (r["co"], r["rcept_no"]))
+        if not zp.exists():
+            out.append({"co": r["co"], "period": r["period"], "rcept_no": r["rcept_no"], "판정": "zip 없음(표본 시험 값 재사용)"}); continue
+        F = facts(zp.read_bytes())
         row = {"co": r["co"], "period": r["period"], "rcept_no": r["rcept_no"], "fs": c["book_fs"], "fields": {}}
         for k, (b, x) in c["fields"].items():
             if b == x:

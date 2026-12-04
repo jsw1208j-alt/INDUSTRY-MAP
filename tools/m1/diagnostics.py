@@ -165,7 +165,7 @@ def orig_version(co, y, q, r, rep, fp, rest, fs):
         held = rr.get("rcept_no") or ""
         if f.get("orig_rcp") and held != f["orig_rcp"]:
             x = rest.get("%s|%s" % (co, pe))
-            if not x or x["rcept_no"] != f["orig_rcp"] or not f.get("orig"):
+            if not x or x.get("hold") or x["rcept_no"] != f["orig_rcp"] or not f.get("orig"):
                 return None
             v = (x["facts"] or {}).get(fs) or {}
             parts.append((qq, {"rev_q": v.get("rev_q"), "op_q": v.get("op_q"), "rev_cum": v.get("rev_cum"), "op_cum": v.get("op_cum")}, f["orig"]))

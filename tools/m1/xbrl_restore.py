@@ -131,5 +131,10 @@ def build_store():
             if r.get("parsed"):
                 store["%s|%s" % (r["co"], r["period"])] = {"rcept_no": r["rcept_no"], "facts": r["facts"], "run": f.name,
                                                           "matches_amended": (r.get("compare") or {}).get("verdict")}
+    au = O / "xbrl_restore_audit.json"      # 원문 대조에서 '추출 의심'이면 쓰지 않고 보류 (원문 확인 전까지)
+    for a in (json.loads(au.read_text(encoding="utf-8")) if au.exists() else []):
+        k = "%s|%s" % (a["co"], a["period"])
+        if a.get("판정") == "추출 의심" and k in store:
+            store[k]["hold"] = "EXTRACTION_SUSPECT"
     (O / "xbrl_restored.json").write_text(json.dumps(store, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
     return store

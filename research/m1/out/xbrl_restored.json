@@ -14,6 +14,189 @@
   "rcept_no": "20230323000662",
   "run": "xbrl_restore_run1.json"
  },
+ "adtech|202012": {
+  "facts": {
+   "CFS": {
+    "op_q": 13481725541,
+    "rev_q": 292360369641
+   },
+   "OFS": {
+    "op_q": 12497221588,
+    "rev_q": 279705837518
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20210319001008",
+  "run": "xbrl_restore_run2.json"
+ },
+ "aekyungchem|201812": {
+  "facts": {
+   "CFS": {
+    "op_q": 52021632545,
+    "rev_q": 1031357748503
+   },
+   "OFS": {
+    "op_q": 52286561061,
+    "rev_q": 863420791630
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20190401002356",
+  "run": "xbrl_restore_run2.json"
+ },
+ "aekyungchem|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": 93260474911,
+    "rev_q": 1570089788220
+   },
+   "OFS": {
+    "op_q": 90364772919,
+    "rev_q": 1116312988328
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220318001115",
+  "run": "xbrl_restore_run2.json"
+ },
+ "airbusan|201903": {
+  "facts": {
+   "OFS": {
+    "op_q": 5494162928,
+    "rev_q": 174000431027
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20190515001249",
+  "run": "xbrl_restore_run2.json"
+ },
+ "airbusan|201906": {
+  "facts": {
+   "OFS": {
+    "op_cum": -16400443877,
+    "op_q": -21894606805,
+    "rev_cum": 330248010874,
+    "rev_q": 156247579847
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20190814002296",
+  "run": "xbrl_restore_run2.json"
+ },
+ "airbusan|201909": {
+  "facts": {
+   "OFS": {
+    "op_cum": -35936186825,
+    "op_q": -19535742948,
+    "rev_cum": 490065881610,
+    "rev_q": 159817870736
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20191114002146",
+  "run": "xbrl_restore_run2.json"
+ },
+ "airbusan|201912": {
+  "facts": {
+   "OFS": {
+    "op_q": -37843356648,
+    "rev_q": 633183493115
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20200330003714",
+  "run": "xbrl_restore_run2.json"
+ },
+ "airbusan|202212": {
+  "facts": {
+   "OFS": {
+    "op_q": -81307511001,
+    "rev_q": 404992920145
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20230323001342",
+  "run": "xbrl_restore_run2.json"
+ },
+ "alteogen|202012": {
+  "facts": {
+   "CFS": {
+    "op_q": 103718349,
+    "rev_q": 42425842457
+   },
+   "OFS": {
+    "op_q": 5648881966,
+    "rev_q": 26211818564
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20210319001028",
+  "run": "xbrl_restore_run2.json"
+ },
+ "amoreg|202106": {
+  "facts": {
+   "CFS": {
+    "op_cum": 302210645639,
+    "op_q": 104557059495,
+    "rev_cum": 2690925116681,
+    "rev_q": 1303428935442
+   },
+   "OFS": {
+    "op_cum": 21928145562,
+    "op_q": -2064523684,
+    "rev_cum": 31819925761,
+    "rev_q": 2265212226
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20210817000766",
+  "run": "xbrl_restore_run2.json"
+ },
+ "amore|201712": {
+  "facts": {
+   "CFS": {
+    "op_q": 596399136908,
+    "rev_q": 5123825882104
+   },
+   "OFS": {
+    "op_q": 474371353865,
+    "rev_q": 3627543045012
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20180402001990",
+  "run": "xbrl_restore_run2.json"
+ },
+ "amore|202106": {
+  "facts": {
+   "CFS": {
+    "op_cum": 267463536948,
+    "op_q": 91219161378,
+    "rev_cum": 2429439568174,
+    "rev_q": 1176655740224
+   },
+   "OFS": {
+    "op_cum": 224495052098,
+    "op_q": 89679774053,
+    "rev_cum": 1736337746430,
+    "rev_q": 836488591739
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20210817000690",
+  "run": "xbrl_restore_run2.json"
+ },
+ "apsat|201712": {
+  "facts": {
+   "OFS": {
+    "op_q": 2721418039,
+    "rev_q": 30047518280
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20180330002587",
+  "run": "xbrl_restore_run2.json"
+ },
  "asiana|202212": {
   "facts": {
    "CFS": {
@@ -104,6 +287,81 @@
   "rcept_no": "20230323001344",
   "run": "xbrl_restore_run1.json"
  },
+ "bhi|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": -30610880045,
+    "rev_q": 234883716342
+   },
+   "OFS": {
+    "op_q": -28123104459,
+    "rev_q": 233458106073
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220318000817",
+  "run": "xbrl_restore_run2.json"
+ },
+ "bh|202012": {
+  "facts": {
+   "CFS": {
+    "op_q": 34045702993,
+    "rev_q": 721358197178
+   },
+   "OFS": {
+    "op_q": 5330313944,
+    "rev_q": 323300321751
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20210318001181",
+  "run": "xbrl_restore_run2.json"
+ },
+ "binggrae|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": 26243919355,
+    "rev_q": 1147435118625
+   },
+   "OFS": {
+    "op_q": 31253100579,
+    "rev_q": 984002599272
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220316000608",
+  "run": "xbrl_restore_run2.json"
+ },
+ "bobcat|201612": {
+  "facts": {
+   "CFS": {
+    "op_q": 414006056000,
+    "rev_q": 3949929034000
+   },
+   "OFS": {
+    "op_q": -4962263000,
+    "rev_q": 12692933000
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20170331005642",
+  "run": "xbrl_restore_run2.json"
+ },
+ "bobcat|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": 595338266000,
+    "rev_q": 5816199969000
+   },
+   "OFS": {
+    "op_q": -13531865000,
+    "rev_q": 29835153000
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220318001112",
+  "run": "xbrl_restore_run2.json"
+ },
  "celltrionph|201612": {
   "facts": {
    "CFS": {
@@ -145,6 +403,290 @@
   "rcept_no": "20220308000883",
   "run": "xbrl_restore_run1.json"
  },
+ "celltrion|201612": {
+  "facts": {
+   "CFS": {
+    "op_q": 249694241819,
+    "rev_q": 670580961669
+   },
+   "OFS": {
+    "op_q": 252691405375,
+    "rev_q": 577574961774
+   }
+  },
+  "matches_amended": "DIFF",
+  "rcept_no": "20170331004698",
+  "run": "xbrl_restore_run2.json"
+ },
+ "celltrion|201712": {
+  "facts": {
+   "CFS": {
+    "op_q": 522001227232,
+    "rev_q": 949079965214
+   },
+   "OFS": {
+    "op_q": 517385221829,
+    "rev_q": 828917201749
+   }
+  },
+  "matches_amended": "DIFF",
+  "rcept_no": "20180402004060",
+  "run": "xbrl_restore_run2.json"
+ },
+ "celltrion|201812": {
+  "facts": {
+   "CFS": {
+    "op_q": 338694787468,
+    "rev_q": 982074959799
+   },
+   "OFS": {
+    "op_q": 334976430311,
+    "rev_q": 861884226306
+   }
+  },
+  "matches_amended": "DIFF",
+  "rcept_no": "20190401004234",
+  "run": "xbrl_restore_run2.json"
+ },
+ "celltrion|201912": {
+  "facts": {
+   "CFS": {
+    "op_q": 378058980939,
+    "rev_q": 1128459877886
+   },
+   "OFS": {
+    "op_q": 359917605596,
+    "rev_q": 981870268852
+   }
+  },
+  "matches_amended": "DIFF",
+  "rcept_no": "20200330003829",
+  "run": "xbrl_restore_run2.json"
+ },
+ "celltrion|202012": {
+  "facts": {
+   "CFS": {
+    "op_q": 712106830453,
+    "rev_q": 1849115532111
+   },
+   "OFS": {
+    "op_q": 703303610768,
+    "rev_q": 1689786996813
+   }
+  },
+  "matches_amended": "DIFF",
+  "rcept_no": "20210318001338",
+  "run": "xbrl_restore_run2.json"
+ },
+ "celltrion|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": 752485791729,
+    "rev_q": 1911601263030
+   },
+   "OFS": {
+    "op_q": 712791337063,
+    "rev_q": 1615839889808
+   }
+  },
+  "matches_amended": "DIFF",
+  "rcept_no": "20220308000956",
+  "run": "xbrl_restore_run2.json"
+ },
+ "cgv|201812": {
+  "facts": {
+   "CFS": {
+    "op_q": 77706738825,
+    "rev_q": 1769356467477
+   },
+   "OFS": {
+    "op_q": 36116779124,
+    "rev_q": 974760401941
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20190401002116",
+  "run": "xbrl_restore_run2.json"
+ },
+ "chunbo|202212": {
+  "facts": {
+   "CFS": {
+    "op_q": 56473078225,
+    "rev_q": 328858944972
+   },
+   "OFS": {
+    "op_q": 15765466743,
+    "rev_q": 94444385643
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20230315001377",
+  "run": "xbrl_restore_run2.json"
+ },
+ "cjcj|201712": {
+  "facts": {
+   "CFS": {
+    "op_q": 776575241000,
+    "rev_q": 16477174023000
+   },
+   "OFS": {
+    "op_q": 253126513000,
+    "rev_q": 5267127916000
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20180330003168",
+  "run": "xbrl_restore_run2.json"
+ },
+ "cjlog|201812": {
+  "facts": {
+   "CFS": {
+    "op_q": 242686925620,
+    "rev_q": 9219680477069
+   },
+   "OFS": {
+    "op_q": 111335541515,
+    "rev_q": 6228285653420
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20190401004105",
+  "run": "xbrl_restore_run2.json"
+ },
+ "cjlog|201903": {
+  "facts": {
+   "CFS": {
+    "op_q": 45346970499,
+    "rev_q": 2432724848781
+   },
+   "OFS": {
+    "op_q": 16326246926,
+    "rev_q": 1564971585892
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20190515002136",
+  "run": "xbrl_restore_run2.json"
+ },
+ "com2us|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": 52622753512,
+    "rev_q": 558680670101
+   },
+   "OFS": {
+    "op_q": 65310965738,
+    "rev_q": 485354403996
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220321001504",
+  "run": "xbrl_restore_run2.json"
+ },
+ "contentree|201812": {
+  "facts": {
+   "CFS": {
+    "op_q": 34745942709,
+    "rev_q": 511279166205
+   },
+   "OFS": {
+    "op_q": 5019788461,
+    "rev_q": 69870675937
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20190401004270",
+  "run": "xbrl_restore_run2.json"
+ },
+ "cosmax|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": 122599910142,
+    "rev_q": 1591487621503
+   },
+   "OFS": {
+    "op_q": 77596940893,
+    "rev_q": 853145123069
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220322000743",
+  "run": "xbrl_restore_run2.json"
+ },
+ "cosmoam|201612": {
+  "facts": {
+   "OFS": {
+    "op_q": 5035642895,
+    "rev_q": 190281005201
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20170329000268",
+  "run": "xbrl_restore_run2.json"
+ },
+ "cosmoam|201712": {
+  "facts": {
+   "OFS": {
+    "op_q": 8476107631,
+    "rev_q": 314604636517
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20180328000235",
+  "run": "xbrl_restore_run2.json"
+ },
+ "cosmoam|201912": {
+  "facts": {
+   "OFS": {
+    "op_q": -3620826252,
+    "rev_q": 243904528628
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20200327001453",
+  "run": "xbrl_restore_run2.json"
+ },
+ "cosmoam|202112": {
+  "facts": {
+   "OFS": {
+    "op_q": 21792842464,
+    "rev_q": 305893094697
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220316000534",
+  "run": "xbrl_restore_run2.json"
+ },
+ "coway|201812": {
+  "facts": {
+   "CFS": {
+    "op_q": 519827214801,
+    "rev_q": 2707315204077
+   },
+   "OFS": {
+    "op_q": 477215964201,
+    "rev_q": 2395498525541
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20190401005004",
+  "run": "xbrl_restore_run2.json"
+ },
+ "coway|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": 640219263049,
+    "rev_q": 3664259556788
+   },
+   "OFS": {
+    "op_q": 451701647931,
+    "rev_q": 2814648161557
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220323001050",
+  "run": "xbrl_restore_run2.json"
+ },
  "cswind|202212": {
   "facts": {
    "CFS": {
@@ -160,6 +702,589 @@
   "rcept_no": "20230316001501",
   "run": "xbrl_restore_run1.json"
  },
+ "cuckoo|202212": {
+  "facts": {
+   "CFS": {
+    "op_q": 119943993497,
+    "rev_q": 938072669980
+   },
+   "OFS": {
+    "op_q": 99955620525,
+    "rev_q": 691580207443
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20230320001105",
+  "run": "xbrl_restore_run2.json"
+ },
+ "daechang|201812": {
+  "facts": {
+   "CFS": {
+    "op_q": 17326993246,
+    "rev_q": 951257321175
+   },
+   "OFS": {
+    "op_q": 12767003819,
+    "rev_q": 453110792000
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20190328000325",
+  "run": "xbrl_restore_run2.json"
+ },
+ "daejoo|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": 17596082568,
+    "rev_q": 198707699319
+   },
+   "OFS": {
+    "op_q": 18045735493,
+    "rev_q": 152501528210
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220318000798",
+  "run": "xbrl_restore_run2.json"
+ },
+ "daejoo|202212": {
+  "facts": {
+   "CFS": {
+    "op_q": 11970916445,
+    "rev_q": 174098407326
+   },
+   "OFS": {
+    "op_q": 13488921212,
+    "rev_q": 130745875873
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20230320000973",
+  "run": "xbrl_restore_run2.json"
+ },
+ "daesang|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": 153245195127,
+    "rev_q": 3469992522829
+   },
+   "OFS": {
+    "op_q": 129061945593,
+    "rev_q": 2875271857567
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220317001167",
+  "run": "xbrl_restore_run2.json"
+ },
+ "daewoo|201912": {
+  "facts": {
+   "CFS": {
+    "op_q": 364061074652,
+    "rev_q": 8651852221280
+   },
+   "OFS": {
+    "op_q": 156152991270,
+    "rev_q": 8091938554367
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20200330004031",
+  "run": "xbrl_restore_run2.json"
+ },
+ "daeyang|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": 7259306665,
+    "rev_q": 136604762213
+   },
+   "OFS": {
+    "op_q": 6762911464,
+    "rev_q": 119165653971
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220321001412",
+  "run": "xbrl_restore_run2.json"
+ },
+ "danal|202012": {
+  "facts": {
+   "CFS": {
+    "op_q": 14966204135,
+    "rev_q": 229418196805
+   },
+   "OFS": {
+    "op_q": 26113512980,
+    "rev_q": 195200998711
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20210323000539",
+  "run": "xbrl_restore_run2.json"
+ },
+ "danal|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": 15959749229,
+    "rev_q": 285550121673
+   },
+   "OFS": {
+    "op_q": 20640842890,
+    "rev_q": 224119870231
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220323001317",
+  "run": "xbrl_restore_run2.json"
+ },
+ "dbhitek|201712": {
+  "facts": {
+   "CFS": {
+    "op_q": 143195167751,
+    "rev_q": 679737743507
+   },
+   "OFS": {
+    "op_q": 142353689375,
+    "rev_q": 679737743507
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20180329001143",
+  "run": "xbrl_restore_run2.json"
+ },
+ "dexter|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": -569745007,
+    "rev_q": 43025492366
+   },
+   "OFS": {
+    "op_q": -2595738589,
+    "rev_q": 30452760431
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220317001217",
+  "run": "xbrl_restore_run2.json"
+ },
+ "dio|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": 34800123350,
+    "rev_q": 150037237084
+   },
+   "OFS": {
+    "op_q": 27196224006,
+    "rev_q": 102663557238
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220318000260",
+  "run": "xbrl_restore_run2.json"
+ },
+ "di|201612": {
+  "facts": {
+   "CFS": {
+    "op_q": 5481932699,
+    "rev_q": 109725349302
+   },
+   "OFS": {
+    "op_q": 327608553,
+    "rev_q": 52288688931
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20170331003673",
+  "run": "xbrl_restore_run2.json"
+ },
+ "di|201712": {
+  "facts": {
+   "CFS": {
+    "op_q": 11515168561,
+    "rev_q": 152165620184
+   },
+   "OFS": {
+    "op_q": 3909652573,
+    "rev_q": 81473533884
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20180330001486",
+  "run": "xbrl_restore_run2.json"
+ },
+ "di|201812": {
+  "facts": {
+   "CFS": {
+    "op_q": 21524010641,
+    "rev_q": 195994249820
+   },
+   "OFS": {
+    "op_q": 1016705408,
+    "rev_q": 80608154056
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20190329003470",
+  "run": "xbrl_restore_run2.json"
+ },
+ "di|201912": {
+  "facts": {
+   "CFS": {
+    "op_q": -6535241328,
+    "rev_q": 109539464715
+   },
+   "OFS": {
+    "op_q": -4641487465,
+    "rev_q": 68875685214
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20200330003463",
+  "run": "xbrl_restore_run2.json"
+ },
+ "di|202012": {
+  "facts": {
+   "CFS": {
+    "op_q": 5521898717,
+    "rev_q": 162257537446
+   },
+   "OFS": {
+    "op_q": 2368196875,
+    "rev_q": 101864283840
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20210318000533",
+  "run": "xbrl_restore_run2.json"
+ },
+ "di|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": 16476140212,
+    "rev_q": 226567361019
+   },
+   "OFS": {
+    "op_q": 15668095969,
+    "rev_q": 185866363773
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220317001034",
+  "run": "xbrl_restore_run2.json"
+ },
+ "dlholding|201712": {
+  "facts": {
+   "CFS": {
+    "op_q": 545898850454,
+    "rev_q": 12335536232606
+   },
+   "OFS": {
+    "op_q": 355634685816,
+    "rev_q": 11227998422157
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20180327000210",
+  "run": "xbrl_restore_run2.json"
+ },
+ "dlholding|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": 221893397682,
+    "rev_q": 2385420753496
+   },
+   "OFS": {
+    "op_q": -14342195735,
+    "rev_q": 46197655946
+   }
+  },
+  "matches_amended": "DIFF",
+  "rcept_no": "20220317001283",
+  "run": "xbrl_restore_run2.json"
+ },
+ "dlholding|202212": {
+  "facts": {
+   "CFS": {
+    "op_q": 280713485110,
+    "rev_q": 5170810757434
+   },
+   "OFS": {
+    "op_q": 195878366235,
+    "rev_q": 223739891845
+   }
+  },
+  "matches_amended": "DIFF",
+  "rcept_no": "20230317000003",
+  "run": "xbrl_restore_run2.json"
+ },
+ "dongbu|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": 61251228945,
+    "rev_q": 1144872823605
+   },
+   "OFS": {
+    "op_q": 57703357127,
+    "rev_q": 1015792261054
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220315000790",
+  "run": "xbrl_restore_run2.json"
+ },
+ "dongsung|201606": {
+  "facts": {
+   "CFS": {
+    "op_cum": 12440403018,
+    "op_q": 4689533842,
+    "rev_cum": 186859210806,
+    "rev_q": 83837378549
+   },
+   "OFS": {
+    "op_cum": 12307466405,
+    "op_q": 4657565192,
+    "rev_cum": 185266345047,
+    "rev_q": 83294377169
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20160816002099",
+  "run": "xbrl_restore_run2.json"
+ },
+ "dongsung|201609": {
+  "facts": {
+   "CFS": {
+    "op_cum": 16086424694,
+    "op_q": 3646021676,
+    "rev_cum": 252366165431,
+    "rev_q": 65506954625
+   },
+   "OFS": {
+    "op_cum": 16174294147,
+    "op_q": 3866827742,
+    "rev_cum": 250708428152,
+    "rev_q": 65442083105
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20161114002227",
+  "run": "xbrl_restore_run2.json"
+ },
+ "dongsung|201612": {
+  "facts": {
+   "CFS": {
+    "op_q": 13342349369,
+    "rev_q": 335005288907
+   },
+   "OFS": {
+    "op_q": 16690261283,
+    "rev_q": 332654028171
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20170331004029",
+  "run": "xbrl_restore_run2.json"
+ },
+ "dongsung|201703": {
+  "facts": {
+   "CFS": {
+    "op_q": -3405476511,
+    "rev_q": 68669330594
+   },
+   "OFS": {
+    "op_q": -2374046205,
+    "rev_q": 68112676251
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20170515004669",
+  "run": "xbrl_restore_run2.json"
+ },
+ "dongsung|201706": {
+  "facts": {
+   "CFS": {
+    "op_cum": -12525991810,
+    "op_q": -9120515299,
+    "rev_cum": 132861193662,
+    "rev_q": 64191863068
+   },
+   "OFS": {
+    "op_cum": -9801168198,
+    "op_q": -7427121993,
+    "rev_cum": 125649431258,
+    "rev_q": 57536755007
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20170814002254",
+  "run": "xbrl_restore_run2.json"
+ },
+ "dongsung|201712": {
+  "facts": {
+   "CFS": {
+    "op_q": -25196806375,
+    "rev_q": 230970493899
+   },
+   "OFS": {
+    "op_q": -21017198260,
+    "rev_q": 212626848870
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20180402004400",
+  "run": "xbrl_restore_run2.json"
+ },
+ "dongsung|201803": {
+  "facts": {
+   "CFS": {
+    "op_q": 1429068046,
+    "rev_q": 46371850995
+   },
+   "OFS": {
+    "op_q": 2228106686,
+    "rev_q": 45092801111
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20180515002116",
+  "run": "xbrl_restore_run2.json"
+ },
+ "dongsung|201806": {
+  "facts": {
+   "CFS": {
+    "op_cum": -1002764200,
+    "op_q": -2431832246,
+    "rev_cum": 85519064242,
+    "rev_q": 39147213247
+   },
+   "OFS": {
+    "op_cum": 1694448039,
+    "op_q": -533658647,
+    "rev_cum": 84147634816,
+    "rev_q": 39054833705
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20180814002711",
+  "run": "xbrl_restore_run2.json"
+ },
+ "dongsung|201809": {
+  "facts": {
+   "CFS": {
+    "op_cum": -2984825789,
+    "op_q": -1982061589,
+    "rev_cum": 133958189153,
+    "rev_q": 48439124911
+   },
+   "OFS": {
+    "op_cum": 946888207,
+    "op_q": -747559832,
+    "rev_cum": 132394031625,
+    "rev_q": 48246396809
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20181114001797",
+  "run": "xbrl_restore_run2.json"
+ },
+ "dongsung|201812": {
+  "facts": {
+   "CFS": {
+    "op_q": -8528861133,
+    "rev_q": 188129063326
+   },
+   "OFS": {
+    "op_q": -4026693559,
+    "rev_q": 185329973818
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20190401002717",
+  "run": "xbrl_restore_run2.json"
+ },
+ "dongsung|201912": {
+  "facts": {
+   "CFS": {
+    "op_q": 26936736224,
+    "rev_q": 253271781604
+   },
+   "OFS": {
+    "op_q": 26542888530,
+    "rev_q": 238406561842
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20200330001870",
+  "run": "xbrl_restore_run2.json"
+ },
+ "dongsung|202003": {
+  "facts": {
+   "CFS": {
+    "op_q": 7075882689,
+    "rev_q": 89991413536
+   },
+   "OFS": {
+    "op_q": 8142173803,
+    "rev_q": 89992306945
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20200515001554",
+  "run": "xbrl_restore_run2.json"
+ },
+ "dongsung|202006": {
+  "facts": {
+   "CFS": {
+    "op_cum": 18147691261,
+    "op_q": 11071808572,
+    "rev_cum": 189202146296,
+    "rev_q": 99210732760
+   },
+   "OFS": {
+    "op_cum": 20919240471,
+    "op_q": 12777066668,
+    "rev_cum": 188411139856,
+    "rev_q": 98418832911
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20200814001154",
+  "run": "xbrl_restore_run2.json"
+ },
+ "dongsung|202009": {
+  "facts": {
+   "CFS": {
+    "op_cum": 32221632316,
+    "op_q": 14073941055,
+    "rev_cum": 284856877308,
+    "rev_q": 95654731012
+   },
+   "OFS": {
+    "op_cum": 39261926282,
+    "op_q": 18342685811,
+    "rev_cum": 283889499740,
+    "rev_q": 95478359884
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20201116000212",
+  "run": "xbrl_restore_run2.json"
+ },
+ "dongsung|202012": {
+  "facts": {
+   "CFS": {
+    "op_q": 31975546018,
+    "rev_q": 387985981714
+   },
+   "OFS": {
+    "op_q": 45903579019,
+    "rev_q": 387128789807
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20210316000566",
+  "run": "xbrl_restore_run2.json"
+ },
  "dongwha|202212": {
   "facts": {
    "CFS": {
@@ -174,6 +1299,51 @@
   "matches_amended": "SAME",
   "rcept_no": "20230322001020",
   "run": "xbrl_restore_run1.json"
+ },
+ "dongwon|201712": {
+  "facts": {
+   "CFS": {
+    "op_q": 224589506938,
+    "rev_q": 2381067231865
+   },
+   "OFS": {
+    "op_q": 82450320057,
+    "rev_q": 917357060052
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20180330000706",
+  "run": "xbrl_restore_run2.json"
+ },
+ "dongwon|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": 260726838588,
+    "rev_q": 2802218863760
+   },
+   "OFS": {
+    "op_q": 71703338585,
+    "rev_q": 710001713759
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220317001268",
+  "run": "xbrl_restore_run2.json"
+ },
+ "dongwon|202212": {
+  "facts": {
+   "CFS": {
+    "op_q": 494432749962,
+    "rev_q": 9026258367482
+   },
+   "OFS": {
+    "op_q": 152484430310,
+    "rev_q": 1031477175356
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20230321000819",
+  "run": "xbrl_restore_run2.json"
  },
  "doosancorp|201712": {
   "facts": {
@@ -295,6 +1465,66 @@
   "rcept_no": "20210319001033",
   "run": "xbrl_restore_run1.json"
  },
+ "ecopro|201712": {
+  "facts": {
+   "CFS": {
+    "op_q": 21781770682,
+    "rev_q": 329012474711
+   },
+   "OFS": {
+    "op_q": 487450031,
+    "rev_q": 40605615299
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20180402002079",
+  "run": "xbrl_restore_run2.json"
+ },
+ "ecopro|201803": {
+  "facts": {
+   "CFS": {
+    "op_q": 10231087509,
+    "rev_q": 127950242259
+   },
+   "OFS": {
+    "op_q": 420734535,
+    "rev_q": 15126633807
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20180515001663",
+  "run": "xbrl_restore_run2.json"
+ },
+ "emart|201903": {
+  "facts": {
+   "CFS": {
+    "op_q": 74292336146,
+    "rev_q": 4585350624571
+   },
+   "OFS": {
+    "op_q": 106817657651,
+    "rev_q": 3323289970431
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20190515000734",
+  "run": "xbrl_restore_run2.json"
+ },
+ "emart|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": 316790902379,
+    "rev_q": 24932680935679
+   },
+   "OFS": {
+    "op_q": 265917890742,
+    "rev_q": 15053811467511
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220321000371",
+  "run": "xbrl_restore_run2.json"
+ },
  "enchem|202312": {
   "facts": {
    "CFS": {
@@ -393,6 +1623,276 @@
   "rcept_no": "20230321001354",
   "run": "xbrl_restore_run1.json"
  },
+ "farmsco|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": 36128221585,
+    "rev_q": 1536856092415
+   },
+   "OFS": {
+    "op_q": 30332308551,
+    "rev_q": 1322927817880
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220321000655",
+  "run": "xbrl_restore_run2.json"
+ },
+ "fasoo|201912": {
+  "facts": {
+   "CFS": {
+    "op_q": -2974988674,
+    "rev_q": 35379830497
+   },
+   "OFS": {
+    "op_q": -1302152711,
+    "rev_q": 27164793131
+   }
+  },
+  "matches_amended": "DIFF",
+  "rcept_no": "20200330002673",
+  "run": "xbrl_restore_run2.json"
+ },
+ "fila|201712": {
+  "facts": {
+   "CFS": {
+    "op_q": 217465971954,
+    "rev_q": 2530323756958
+   },
+   "OFS": {
+    "op_q": 1414940660,
+    "rev_q": 342462021500
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20180330003692",
+  "run": "xbrl_restore_run2.json"
+ },
+ "fila|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": 492851154169,
+    "rev_q": 3793958639955
+   },
+   "OFS": {
+    "op_q": 95414766824,
+    "rev_q": 106259523685
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220321000810",
+  "run": "xbrl_restore_run2.json"
+ },
+ "fnf|202212": {
+  "facts": {
+   "CFS": {
+    "op_q": 524882680312,
+    "rev_q": 1808894546708
+   },
+   "OFS": {
+    "op_q": 523701827770,
+    "rev_q": 1615587864718
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20230321001459",
+  "run": "xbrl_restore_run2.json"
+ },
+ "gaon|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": 16571777888,
+    "rev_q": 1070383204799
+   },
+   "OFS": {
+    "op_q": 13688939083,
+    "rev_q": 906022358213
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220316001030",
+  "run": "xbrl_restore_run2.json"
+ },
+ "genians|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": 5906832874,
+    "rev_q": 31917740934
+   },
+   "OFS": {
+    "op_q": 6406776222,
+    "rev_q": 31464911847
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220315000824",
+  "run": "xbrl_restore_run2.json"
+ },
+ "gkl|202212": {
+  "facts": {
+   "CFS": {
+    "op_q": -13917278200,
+    "rev_q": 262110551065
+   },
+   "OFS": {
+    "op_q": -14794587875,
+    "rev_q": 262110551065
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20230321000076",
+  "run": "xbrl_restore_run2.json"
+ },
+ "gsr|201603": {
+  "facts": {
+   "CFS": {
+    "op_q": 26471009482,
+    "rev_q": 1640297197487
+   },
+   "OFS": {
+    "op_q": 26743281079,
+    "rev_q": 1597603817700
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20160516001492",
+  "run": "xbrl_restore_run2.json"
+ },
+ "gsr|201912": {
+  "facts": {
+   "CFS": {
+    "op_q": 238835955920,
+    "rev_q": 9006928792999
+   },
+   "OFS": {
+    "op_q": 180325416814,
+    "rev_q": 8621105977396
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20200330002113",
+  "run": "xbrl_restore_run2.json"
+ },
+ "gsr|202009": {
+  "facts": {
+   "CFS": {
+    "op_cum": 226886367254,
+    "op_q": 78961137133,
+    "rev_cum": 6701373878668,
+    "rev_q": 2348767653227
+   },
+   "OFS": {
+    "op_cum": 231670249667,
+    "op_q": 71536234083,
+    "rev_cum": 6488675176723,
+    "rev_q": 2275999220891
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20201116000581",
+  "run": "xbrl_restore_run2.json"
+ },
+ "gsr|202012": {
+  "facts": {
+   "CFS": {
+    "op_q": 252567215539,
+    "rev_q": 8862318939407
+   },
+   "OFS": {
+    "op_q": 259756724787,
+    "rev_q": 8569243339808
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20210317000726",
+  "run": "xbrl_restore_run2.json"
+ },
+ "gst|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": 46406987615,
+    "rev_q": 304487495915
+   },
+   "OFS": {
+    "op_q": 39016136532,
+    "rev_q": 289753440680
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220318000490",
+  "run": "xbrl_restore_run2.json"
+ },
+ "hanall|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": 10099118837,
+    "rev_q": 101594443691
+   },
+   "OFS": {
+    "op_q": 10159789691,
+    "rev_q": 101594443691
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220321000707",
+  "run": "xbrl_restore_run2.json"
+ },
+ "hanamat|202112": {
+  "facts": {
+   "OFS": {
+    "op_q": 82270294505,
+    "rev_q": 271100564703
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220311001059",
+  "run": "xbrl_restore_run2.json"
+ },
+ "hancom|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": 43289598197,
+    "rev_q": 391669684818
+   },
+   "OFS": {
+    "op_q": 43716984981,
+    "rev_q": 115301322410
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220322000598",
+  "run": "xbrl_restore_run2.json"
+ },
+ "handsome|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": 152192853992,
+    "rev_q": 1387401660671
+   },
+   "OFS": {
+    "op_q": 159662714308,
+    "rev_q": 1384773095673
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220316001004",
+  "run": "xbrl_restore_run2.json"
+ },
+ "hanjin|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": 99432891702,
+    "rev_q": 2504131193753
+   },
+   "OFS": {
+    "op_q": 24532730860,
+    "rev_q": 2155710481939
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220316001287",
+  "run": "xbrl_restore_run2.json"
+ },
  "hankookco|201912": {
   "facts": {
    "CFS": {
@@ -438,6 +1938,175 @@
   "rcept_no": "20220322000928",
   "run": "xbrl_restore_run1.json"
  },
+ "hanmi|202109": {
+  "facts": {
+   "CFS": {
+    "op_cum": 86696455011,
+    "op_q": 30929900640,
+    "rev_cum": 271525354010,
+    "rev_q": 91698275697
+   },
+   "OFS": {
+    "op_cum": 84333488827,
+    "op_q": 30133285134,
+    "rev_cum": 270241206816,
+    "rev_q": 90989587334
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20211115000059",
+  "run": "xbrl_restore_run2.json"
+ },
+ "hanmi|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": 122419465500,
+    "rev_q": 373169401913
+   },
+   "OFS": {
+    "op_q": 119521542590,
+    "rev_q": 371740896190
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220310001098",
+  "run": "xbrl_restore_run2.json"
+ },
+ "hanon|201812": {
+  "facts": {
+   "CFS": {
+    "op_q": 433776007220,
+    "rev_q": 5937585095470
+   },
+   "OFS": {
+    "op_q": 61836542323,
+    "rev_q": 2604670991036
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20190329003030",
+  "run": "xbrl_restore_run2.json"
+ },
+ "hanon|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": 325771299303,
+    "rev_q": 7351423825664
+   },
+   "OFS": {
+    "op_q": 42988278189,
+    "rev_q": 2860878991599
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220321001049",
+  "run": "xbrl_restore_run2.json"
+ },
+ "hanon|202212": {
+  "facts": {
+   "CFS": {
+    "op_q": 256590023453,
+    "rev_q": 8627727574148
+   },
+   "OFS": {
+    "op_q": -8710688060,
+    "rev_q": 3202875799921
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20230321001540",
+  "run": "xbrl_restore_run2.json"
+ },
+ "hansaem|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": 69264260432,
+    "rev_q": 2231220949302
+   },
+   "OFS": {
+    "op_q": 63938355670,
+    "rev_q": 1773410963282
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220315001288",
+  "run": "xbrl_restore_run2.json"
+ },
+ "hansae|202012": {
+  "facts": {
+   "CFS": {
+    "op_q": 64864260293,
+    "rev_q": 1698262209445
+   },
+   "OFS": {
+    "op_q": 54015595429,
+    "rev_q": 1657328003744
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20210322001146",
+  "run": "xbrl_restore_run2.json"
+ },
+ "hanwhaaero|201712": {
+  "facts": {
+   "CFS": {
+    "op_q": 82908571814,
+    "rev_q": 4215471442145
+   },
+   "OFS": {
+    "op_q": -55726468477,
+    "rev_q": 1913924765645
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20180402004533",
+  "run": "xbrl_restore_run2.json"
+ },
+ "hanwhaaero|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": 383046885903,
+    "rev_q": 6415087932347
+   },
+   "OFS": {
+    "op_q": -17754959161,
+    "rev_q": 1224759749996
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220318000602",
+  "run": "xbrl_restore_run2.json"
+ },
+ "hanwhaocean|201612": {
+  "facts": {
+   "CFS": {
+    "op_q": -1530841427434,
+    "rev_q": 12819220833774
+   },
+   "OFS": {
+    "op_q": -1413547727826,
+    "rev_q": 11385449714442
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20170331005227",
+  "run": "xbrl_restore_run2.json"
+ },
+ "hanwhaocean|201712": {
+  "facts": {
+   "CFS": {
+    "op_q": 733003720153,
+    "rev_q": 11101818030373
+   },
+   "OFS": {
+    "op_q": 716502803893,
+    "rev_q": 10634033269884
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20180330001629",
+  "run": "xbrl_restore_run2.json"
+ },
  "hanwha|202212": {
   "facts": {
    "CFS": {
@@ -467,6 +2136,36 @@
   "matches_amended": "SAME",
   "rcept_no": "20240320001593",
   "run": "xbrl_restore_run1.json"
+ },
+ "harimh|201812": {
+  "facts": {
+   "CFS": {
+    "op_q": 354948850685,
+    "rev_q": 7357069317679
+   },
+   "OFS": {
+    "op_q": 5941631829,
+    "rev_q": 12377913963
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20190401001791",
+  "run": "xbrl_restore_run2.json"
+ },
+ "harimh|201903": {
+  "facts": {
+   "CFS": {
+    "op_q": 75644749954,
+    "rev_q": 1717396944084
+   },
+   "OFS": {
+    "op_q": 2539616878,
+    "rev_q": 5260980660
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20190515001799",
+  "run": "xbrl_restore_run2.json"
  },
  "harim|201812": {
   "facts": {
@@ -513,6 +2212,585 @@
   "rcept_no": "20230316001400",
   "run": "xbrl_restore_run1.json"
  },
+ "hdce|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": 160708836000,
+    "rev_q": 3284339623000
+   },
+   "OFS": {
+    "op_q": 67065401000,
+    "rev_q": 2143144798000
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220311001171",
+  "run": "xbrl_restore_run2.json"
+ },
+ "hdelev|201712": {
+  "facts": {
+   "CFS": {
+    "op_q": 135284765368,
+    "rev_q": 1993700559079
+   },
+   "OFS": {
+    "op_q": 179180117546,
+    "rev_q": 1706857199781
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20180402005092",
+  "run": "xbrl_restore_run2.json"
+ },
+ "hhme|201812": {
+  "facts": {
+   "CFS": {
+    "op_q": -14501435691,
+    "rev_q": 214807698669
+   },
+   "OFS": {
+    "op_q": -14478826430,
+    "rev_q": 214807698669
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20190401003192",
+  "run": "xbrl_restore_run2.json"
+ },
+ "hhme|201912": {
+  "facts": {
+   "CFS": {
+    "op_q": -10695548571,
+    "rev_q": 253982739416
+   },
+   "OFS": {
+    "op_q": -10677632307,
+    "rev_q": 253982739416
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20200330003318",
+  "run": "xbrl_restore_run2.json"
+ },
+ "hhme|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": -10897076267,
+    "rev_q": 163850811869
+   },
+   "OFS": {
+    "op_q": -8013558459,
+    "rev_q": 133488768566
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220323001155",
+  "run": "xbrl_restore_run2.json"
+ },
+ "hhme|202212": {
+  "facts": {
+   "CFS": {
+    "op_q": 11342142575,
+    "rev_q": 179328152621
+   },
+   "OFS": {
+    "op_q": 10861146793,
+    "rev_q": 174916295321
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20230323001496",
+  "run": "xbrl_restore_run2.json"
+ },
+ "hitejinro|201603": {
+  "facts": {
+   "CFS": {
+    "op_q": 27195894770,
+    "rev_q": 409258661503
+   },
+   "OFS": {
+    "op_q": 25717191263,
+    "rev_q": 353358132663
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20160516000902",
+  "run": "xbrl_restore_run2.json"
+ },
+ "hitejinro|201606": {
+  "facts": {
+   "CFS": {
+    "op_cum": 54798054333,
+    "op_q": 27602159563,
+    "rev_cum": 909787648044,
+    "rev_q": 500528986541
+   },
+   "OFS": {
+    "op_cum": 53035355034,
+    "op_q": 27318163771,
+    "rev_cum": 788123879123,
+    "rev_q": 434765746460
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20160812000106",
+  "run": "xbrl_restore_run2.json"
+ },
+ "hitejinro|201609": {
+  "facts": {
+   "CFS": {
+    "op_cum": 82545721251,
+    "op_q": 27747666918,
+    "rev_cum": 1399195511510,
+    "rev_q": 489407863466
+   },
+   "OFS": {
+    "op_cum": 78042459267,
+    "op_q": 25007104233,
+    "rev_cum": 1209835942555,
+    "rev_q": 421712063432
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20161114000295",
+  "run": "xbrl_restore_run2.json"
+ },
+ "hitejinro|201612": {
+  "facts": {
+   "CFS": {
+    "op_q": 124005913762,
+    "rev_q": 1890232768003
+   },
+   "OFS": {
+    "op_q": 117918739821,
+    "rev_q": 1637185183396
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20170331000549",
+  "run": "xbrl_restore_run2.json"
+ },
+ "hitejinro|201703": {
+  "facts": {
+   "CFS": {
+    "op_q": -27379572932,
+    "rev_q": 413376170689
+   },
+   "OFS": {
+    "op_q": -29986731389,
+    "rev_q": 362283704746
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20170515001633",
+  "run": "xbrl_restore_run2.json"
+ },
+ "hitejinro|201706": {
+  "facts": {
+   "CFS": {
+    "op_cum": 7598463632,
+    "op_q": 34978036564,
+    "rev_cum": 904727091305,
+    "rev_q": 491350920616
+   },
+   "OFS": {
+    "op_cum": 4081888969,
+    "op_q": 34068620358,
+    "rev_cum": 793721702248,
+    "rev_q": 431437997502
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20170814000278",
+  "run": "xbrl_restore_run2.json"
+ },
+ "hitejinro|201709": {
+  "facts": {
+   "CFS": {
+    "op_cum": 64177889901,
+    "op_q": 56579426269,
+    "rev_cum": 1432991825910,
+    "rev_q": 528264734605
+   },
+   "OFS": {
+    "op_cum": 57954506497,
+    "op_q": 53872617528,
+    "rev_cum": 1263159618419,
+    "rev_q": 469437916171
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20171114000220",
+  "run": "xbrl_restore_run2.json"
+ },
+ "hitejinro|201712": {
+  "facts": {
+   "CFS": {
+    "op_q": 87249748641,
+    "rev_q": 1889910216355
+   },
+   "OFS": {
+    "op_q": 83493972546,
+    "rev_q": 1664922295167
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20180330000582",
+  "run": "xbrl_restore_run2.json"
+ },
+ "hitejinro|201803": {
+  "facts": {
+   "CFS": {
+    "op_q": 16724813910,
+    "rev_q": 420659885865
+   },
+   "OFS": {
+    "op_q": 18653965780,
+    "rev_q": 370440897398
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20180515000842",
+  "run": "xbrl_restore_run2.json"
+ },
+ "hitejinro|201806": {
+  "facts": {
+   "CFS": {
+    "op_cum": 43551868264,
+    "op_q": 26827054354,
+    "rev_cum": 913859075411,
+    "rev_q": 493199189546
+   },
+   "OFS": {
+    "op_cum": 43047883920,
+    "op_q": 24393918140,
+    "rev_cum": 804886641621,
+    "rev_q": 434445744223
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20180814000953",
+  "run": "xbrl_restore_run2.json"
+ },
+ "hitejinro|201809": {
+  "facts": {
+   "CFS": {
+    "op_cum": 72827504372,
+    "op_q": 29275636108,
+    "rev_cum": 1413916828000,
+    "rev_q": 500057752589
+   },
+   "OFS": {
+    "op_cum": 68793167589,
+    "op_q": 25745283669,
+    "rev_cum": 1243382560630,
+    "rev_q": 438495919009
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20181114000940",
+  "run": "xbrl_restore_run2.json"
+ },
+ "hitejinro|201812": {
+  "facts": {
+   "CFS": {
+    "op_q": 90442082687,
+    "rev_q": 1885626108724
+   },
+   "OFS": {
+    "op_q": 90049447871,
+    "rev_q": 1657621697751
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20190401001777",
+  "run": "xbrl_restore_run2.json"
+ },
+ "hitejinro|201903": {
+  "facts": {
+   "CFS": {
+    "op_q": -4184476865,
+    "rev_q": 422971682234
+   },
+   "OFS": {
+    "op_q": -5509142995,
+    "rev_q": 378773795490
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20190515001366",
+  "run": "xbrl_restore_run2.json"
+ },
+ "hlb|201812": {
+  "facts": {
+   "CFS": {
+    "op_q": -29315170102,
+    "rev_q": 36185983416
+   },
+   "OFS": {
+    "op_q": 1654470013,
+    "rev_q": 27271379358
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20190329001621",
+  "run": "xbrl_restore_run2.json"
+ },
+ "hlb|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": -101018424284,
+    "rev_q": 69825991454
+   },
+   "OFS": {
+    "op_q": -14452296085,
+    "rev_q": 36375292629
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220322000768",
+  "run": "xbrl_restore_run2.json"
+ },
+ "hlmando|201712": {
+  "facts": {
+   "CFS": {
+    "op_q": 83526492676,
+    "rev_q": 5684704725016
+   },
+   "OFS": {
+    "op_q": -72983597514,
+    "rev_q": 3095560471582
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20180402004022",
+  "run": "xbrl_restore_run2.json"
+ },
+ "hlmando|202012": {
+  "facts": {
+   "CFS": {
+    "op_q": 88701330636,
+    "rev_q": 5563504491650
+   },
+   "OFS": {
+    "op_q": -10675618149,
+    "rev_q": 3009765572269
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20210311001007",
+  "run": "xbrl_restore_run2.json"
+ },
+ "hmc|201612": {
+  "facts": {
+   "CFS": {
+    "op_q": 5193500000000,
+    "rev_q": 93649024000000
+   },
+   "OFS": {
+    "op_q": 2699482000000,
+    "rev_q": 41713632000000
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20170331004820",
+  "run": "xbrl_restore_run2.json"
+ },
+ "hmc|201712": {
+  "facts": {
+   "CFS": {
+    "op_q": 4574667000000,
+    "rev_q": 96376079000000
+   },
+   "OFS": {
+    "op_q": 2163447000000,
+    "rev_q": 41604869000000
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20180402004162",
+  "run": "xbrl_restore_run2.json"
+ },
+ "hmc|201812": {
+  "facts": {
+   "CFS": {
+    "op_q": 2422165000000,
+    "rev_q": 96812609000000
+   },
+   "OFS": {
+    "op_q": -59322000000,
+    "rev_q": 43160108000000
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20190401004132",
+  "run": "xbrl_restore_run2.json"
+ },
+ "hmc|201912": {
+  "facts": {
+   "CFS": {
+    "op_q": 3605505000000,
+    "rev_q": 105746422000000
+   },
+   "OFS": {
+    "op_q": 1580164000000,
+    "rev_q": 49155693000000
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20200330004041",
+  "run": "xbrl_restore_run2.json"
+ },
+ "hmc|202012": {
+  "facts": {
+   "CFS": {
+    "op_q": 2394671000000,
+    "rev_q": 103997601000000
+   },
+   "OFS": {
+    "op_q": 768626000000,
+    "rev_q": 50661002000000
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20210316000986",
+  "run": "xbrl_restore_run2.json"
+ },
+ "hmc|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": 6678949000000,
+    "rev_q": 117610626000000
+   },
+   "OFS": {
+    "op_q": 661623000000,
+    "rev_q": 55605120000000
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220316001052",
+  "run": "xbrl_restore_run2.json"
+ },
+ "hmc|202212": {
+  "facts": {
+   "CFS": {
+    "op_q": 9819769000000,
+    "rev_q": 142527535000000
+   },
+   "OFS": {
+    "op_q": 2828569000000,
+    "rev_q": 65308350000000
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20230315001030",
+  "run": "xbrl_restore_run2.json"
+ },
+ "hmm|201612": {
+  "facts": {
+   "CFS": {
+    "op_q": -833391000000,
+    "rev_q": 4584810000000
+   },
+   "OFS": {
+    "op_q": -879949000000,
+    "rev_q": 4348724000000
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20170331005062",
+  "run": "xbrl_restore_run2.json"
+ },
+ "hmm|201712": {
+  "facts": {
+   "CFS": {
+    "op_q": -406780000000,
+    "rev_q": 5028016000000
+   },
+   "OFS": {
+    "op_q": -418105000000,
+    "rev_q": 4925843000000
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20180402005150",
+  "run": "xbrl_restore_run2.json"
+ },
+ "hmm|202212": {
+  "facts": {
+   "CFS": {
+    "op_q": 9951555000000,
+    "rev_q": 18582770000000
+   },
+   "OFS": {
+    "op_q": 9919892000000,
+    "rev_q": 18429889000000
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20230323001372",
+  "run": "xbrl_restore_run2.json"
+ },
+ "hsol|201712": {
+  "facts": {
+   "CFS": {
+    "op_q": 756410990517,
+    "rev_q": 9341813226373
+   },
+   "OFS": {
+    "op_q": 588389343157,
+    "rev_q": 3965438745840
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20180330002761",
+  "run": "xbrl_restore_run2.json"
+ },
+ "hsol|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": 738347655292,
+    "rev_q": 10725192384822
+   },
+   "OFS": {
+    "op_q": 558108483949,
+    "rev_q": 7395684853708
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220315001240",
+  "run": "xbrl_restore_run2.json"
+ },
+ "hugel|201712": {
+  "facts": {
+   "CFS": {
+    "op_q": 101924345474,
+    "rev_q": 182085496975
+   },
+   "OFS": {
+    "op_q": 61743505804,
+    "rev_q": 94364853910
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20180402003686",
+  "run": "xbrl_restore_run2.json"
+ },
+ "hugel|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": 97159823859,
+    "rev_q": 245153111424
+   },
+   "OFS": {
+    "op_q": 65338124007,
+    "rev_q": 201136525815
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220317001293",
+  "run": "xbrl_restore_run2.json"
+ },
  "huneed|201712": {
   "facts": {
    "OFS": {
@@ -535,6 +2813,36 @@
   "rcept_no": "20190329004316",
   "run": "xbrl_restore_run1.json"
  },
+ "hwengine|201812": {
+  "facts": {
+   "CFS": {
+    "op_q": -35326999804,
+    "rev_q": 511302114055
+   },
+   "OFS": {
+    "op_q": -36540937196,
+    "rev_q": 509321424662
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20190401004300",
+  "run": "xbrl_restore_run2.json"
+ },
+ "ildong|202312": {
+  "facts": {
+   "CFS": {
+    "op_q": -53943619731,
+    "rev_q": 600757839592
+   },
+   "OFS": {
+    "op_q": -40722855101,
+    "rev_q": 599153465073
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20240314001048",
+  "run": "xbrl_restore_run2.json"
+ },
  "iljinpower|202212": {
   "facts": {
    "CFS": {
@@ -549,6 +2857,21 @@
   "matches_amended": "SAME",
   "rcept_no": "20230321000783",
   "run": "xbrl_restore_run1.json"
+ },
+ "inhwa|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": 3629936675,
+    "rev_q": 110475018706
+   },
+   "OFS": {
+    "op_q": 2282790697,
+    "rev_q": 54595370405
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220317000321",
+  "run": "xbrl_restore_run2.json"
  },
  "inicis|201612": {
   "facts": {
@@ -579,6 +2902,333 @@
   "matches_amended": "SAME",
   "rcept_no": "20220316001321",
   "run": "xbrl_restore_run1.json"
+ },
+ "inox|201903": {
+  "facts": {
+   "CFS": {
+    "op_q": 12005057742,
+    "rev_q": 85651103972
+   },
+   "OFS": {
+    "op_q": 11793574731,
+    "rev_q": 85881544629
+   }
+  },
+  "matches_amended": "DIFF",
+  "rcept_no": "20190515000696",
+  "run": "xbrl_restore_run2.json"
+ },
+ "intellian|201912": {
+  "facts": {
+   "CFS": {
+    "op_q": 8220446104,
+    "rev_q": 117971769760
+   },
+   "OFS": {
+    "op_q": 2698374303,
+    "rev_q": 98415264320
+   }
+  },
+  "matches_amended": "DIFF",
+  "rcept_no": "20200330002577",
+  "run": "xbrl_restore_run2.json"
+ },
+ "interflex|201712": {
+  "facts": {
+   "CFS": {
+    "op_q": 61450798604,
+    "rev_q": 805539294769
+   },
+   "OFS": {
+    "op_q": 30633923088,
+    "rev_q": 703865073771
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20180330003256",
+  "run": "xbrl_restore_run2.json"
+ },
+ "jejusemi|201806": {
+  "facts": {
+   "CFS": {
+    "op_cum": 8682791355,
+    "op_q": 4569960365,
+    "rev_cum": 79517551789,
+    "rev_q": 38628413771
+   },
+   "OFS": {
+    "op_cum": 10282387605,
+    "op_q": 5842086491,
+    "rev_cum": 79517551789,
+    "rev_q": 38628413771
+   }
+  },
+  "matches_amended": "DIFF",
+  "rcept_no": "20180814000575",
+  "run": "xbrl_restore_run2.json"
+ },
+ "jejusemi|201812": {
+  "facts": {
+   "CFS": {
+    "op_q": 12795520423,
+    "rev_q": 148727536842
+   },
+   "OFS": {
+    "op_q": 15898458937,
+    "rev_q": 144450015046
+   }
+  },
+  "matches_amended": "DIFF",
+  "rcept_no": "20190329000562",
+  "run": "xbrl_restore_run2.json"
+ },
+ "jejusemi|201906": {
+  "facts": {
+   "CFS": {
+    "op_cum": 1459878027,
+    "op_q": 1156777560,
+    "rev_cum": 75992089793,
+    "rev_q": 39808222014
+   },
+   "OFS": {
+    "op_cum": 1790227731,
+    "op_q": 835330942,
+    "rev_cum": 49778105788,
+    "rev_q": 26535136969
+   }
+  },
+  "matches_amended": "DIFF",
+  "rcept_no": "20190814000414",
+  "run": "xbrl_restore_run2.json"
+ },
+ "jejusemi|201912": {
+  "facts": {
+   "CFS": {
+    "op_q": 6146949292,
+    "rev_q": 162112445831
+   },
+   "OFS": {
+    "op_q": 5605684436,
+    "rev_q": 109039430534
+   }
+  },
+  "matches_amended": "DIFF",
+  "rcept_no": "20200330002326",
+  "run": "xbrl_restore_run2.json"
+ },
+ "jejusemi|202006": {
+  "facts": {
+   "CFS": {
+    "op_cum": 5473870119,
+    "op_q": 4281026793,
+    "rev_cum": 90015697262,
+    "rev_q": 49460915353
+   },
+   "OFS": {
+    "op_cum": 3153310261,
+    "op_q": 2746028934,
+    "rev_cum": 56354832740,
+    "rev_q": 32146318365
+   }
+  },
+  "matches_amended": "DIFF",
+  "rcept_no": "20200814000466",
+  "run": "xbrl_restore_run2.json"
+ },
+ "jejusemi|202012": {
+  "facts": {
+   "CFS": {
+    "op_q": 5296443753,
+    "rev_q": 181540828816
+   },
+   "OFS": {
+    "op_q": 2719780411,
+    "rev_q": 110454753340
+   }
+  },
+  "matches_amended": "DIFF",
+  "rcept_no": "20210322000504",
+  "run": "xbrl_restore_run2.json"
+ },
+ "jeju|201812": {
+  "facts": {
+   "CFS": {
+    "op_q": 101202718455,
+    "rev_q": 1259395676060
+   },
+   "OFS": {
+    "op_q": 102277550736,
+    "rev_q": 1256645052185
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20190401001701",
+  "run": "xbrl_restore_run2.json"
+ },
+ "jeju|201912": {
+  "facts": {
+   "CFS": {
+    "op_q": -32889587459,
+    "rev_q": 1383976261743
+   },
+   "OFS": {
+    "op_q": -34799483193,
+    "rev_q": 1376135272085
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20200330002692",
+  "run": "xbrl_restore_run2.json"
+ },
+ "jeju|202012": {
+  "facts": {
+   "CFS": {
+    "op_q": -335816214073,
+    "rev_q": 377045660697
+   },
+   "OFS": {
+    "op_q": -331308530130,
+    "rev_q": 374030897575
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20210322000989",
+  "run": "xbrl_restore_run2.json"
+ },
+ "jscorp|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": 60970128693,
+    "rev_q": 987023677957
+   },
+   "OFS": {
+    "op_q": 9310501547,
+    "rev_q": 237504109361
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220316000879",
+  "run": "xbrl_restore_run2.json"
+ },
+ "jusung|202212": {
+  "facts": {
+   "CFS": {
+    "op_q": 123884000542,
+    "rev_q": 437938720318
+   },
+   "OFS": {
+    "op_q": 124367867136,
+    "rev_q": 437759041680
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20230321001180",
+  "run": "xbrl_restore_run2.json"
+ },
+ "jw|201612": {
+  "facts": {
+   "CFS": {
+    "op_q": 20331271017,
+    "rev_q": 467465120987
+   },
+   "OFS": {
+    "op_q": 20051708354,
+    "rev_q": 467465120987
+   }
+  },
+  "matches_amended": "DIFF",
+  "rcept_no": "20170331001903",
+  "run": "xbrl_restore_run2.json"
+ },
+ "jw|201712": {
+  "facts": {
+   "CFS": {
+    "op_q": 21718133966,
+    "rev_q": 502918586614
+   },
+   "OFS": {
+    "op_q": 21539938607,
+    "rev_q": 502918586614
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20180402003909",
+  "run": "xbrl_restore_run2.json"
+ },
+ "jw|201812": {
+  "facts": {
+   "CFS": {
+    "op_q": 21584082789,
+    "rev_q": 537181974037
+   },
+   "OFS": {
+    "op_q": 21516349103,
+    "rev_q": 537181974037
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20190401004924",
+  "run": "xbrl_restore_run2.json"
+ },
+ "kai|201712": {
+  "facts": {
+   "CFS": {
+    "op_q": -208873254329,
+    "rev_q": 2072249142312
+   },
+   "OFS": {
+    "op_q": -208940620193,
+    "rev_q": 2072249142312
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20180402003837",
+  "run": "xbrl_restore_run2.json"
+ },
+ "kai|201812": {
+  "facts": {
+   "CFS": {
+    "op_q": 146382520066,
+    "rev_q": 2786023511399
+   },
+   "OFS": {
+    "op_q": 150996492838,
+    "rev_q": 2786108140062
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20190401004416",
+  "run": "xbrl_restore_run2.json"
+ },
+ "kakaogames|202212": {
+  "facts": {
+   "CFS": {
+    "op_q": 175817282307,
+    "rev_q": 1147692623364
+   },
+   "OFS": {
+    "op_q": 75015153193,
+    "rev_q": 753476400183
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20230317001061",
+  "run": "xbrl_restore_run2.json"
+ },
+ "kakaopay|202312": {
+  "facts": {
+   "CFS": {
+    "op_q": -56589696679,
+    "rev_q": 615362834408
+   },
+   "OFS": {
+    "op_q": 32828133824,
+    "rev_q": 555634950638
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20240315000698",
+  "run": "xbrl_restore_run2.json"
  },
  "kakao|202012": {
   "facts": {
@@ -625,6 +3275,103 @@
   "rcept_no": "20230320001096",
   "run": "xbrl_restore_run1.json"
  },
+ "kal|201712": {
+  "facts": {
+   "CFS": {
+    "op_q": 939782249585,
+    "rev_q": 12092211497503
+   },
+   "OFS": {
+    "op_q": 956151143021,
+    "rev_q": 11802818528120
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20180330003442",
+  "run": "xbrl_restore_run2.json"
+ },
+ "kcarbon|201812": {
+  "facts": {
+   "CFS": {
+    "op_q": 6173677815,
+    "rev_q": 226695049819
+   },
+   "OFS": {
+    "op_q": 5013956805,
+    "rev_q": 225982161615
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20190401002650",
+  "run": "xbrl_restore_run2.json"
+ },
+ "kepcoec|201612": {
+  "facts": {
+   "OFS": {
+    "op_q": 5945817453,
+    "rev_q": 506012235393
+   }
+  },
+  "matches_amended": "DIFF",
+  "rcept_no": "20170331002504",
+  "run": "xbrl_restore_run2.json"
+ },
+ "kepcoec|201712": {
+  "facts": {
+   "OFS": {
+    "op_q": 18053979324,
+    "rev_q": 490192813674
+   }
+  },
+  "matches_amended": "DIFF",
+  "rcept_no": "20180402004277",
+  "run": "xbrl_restore_run2.json"
+ },
+ "kepco|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": -5860143000000,
+    "rev_q": 60574819000000
+   },
+   "OFS": {
+    "op_q": -7425576000000,
+    "rev_q": 59660600000000
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220321001499",
+  "run": "xbrl_restore_run2.json"
+ },
+ "kepco|202212": {
+  "facts": {
+   "CFS": {
+    "op_q": -32655153000000,
+    "rev_q": 71257863000000
+   },
+   "OFS": {
+    "op_q": -33908575000000,
+    "rev_q": 68951546000000
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20230320001084",
+  "run": "xbrl_restore_run2.json"
+ },
+ "kgm|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": -261260796567,
+    "rev_q": 2429327700801
+   },
+   "OFS": {
+    "op_q": -260691568697,
+    "rev_q": 2417230988886
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220331003528",
+  "run": "xbrl_restore_run2.json"
+ },
  "kgsteel|201812": {
   "facts": {
    "CFS": {
@@ -639,6 +3386,156 @@
   "matches_amended": "DIFF",
   "rcept_no": "20190401003201",
   "run": "xbrl_restore_run1.json"
+ },
+ "kia|201612": {
+  "facts": {
+   "CFS": {
+    "op_q": 2461480000000,
+    "rev_q": 52712906000000
+   },
+   "OFS": {
+    "op_q": 1947039000000,
+    "rev_q": 31641854000000
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20170331005108",
+  "run": "xbrl_restore_run2.json"
+ },
+ "kia|201712": {
+  "facts": {
+   "CFS": {
+    "op_q": 662226000000,
+    "rev_q": 53535680000000
+   },
+   "OFS": {
+    "op_q": 602609000000,
+    "rev_q": 32109883000000
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20180402005061",
+  "run": "xbrl_restore_run2.json"
+ },
+ "kia|201812": {
+  "facts": {
+   "CFS": {
+    "op_q": 1157475000000,
+    "rev_q": 54169813000000
+   },
+   "OFS": {
+    "op_q": 392641000000,
+    "rev_q": 31912189000000
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20190401004356",
+  "run": "xbrl_restore_run2.json"
+ },
+ "kia|201912": {
+  "facts": {
+   "CFS": {
+    "op_q": 2009680000000,
+    "rev_q": 58145959000000
+   },
+   "OFS": {
+    "op_q": 1479048000000,
+    "rev_q": 33857781000000
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20200330004692",
+  "run": "xbrl_restore_run2.json"
+ },
+ "kia|202012": {
+  "facts": {
+   "CFS": {
+    "op_q": 2066457000000,
+    "rev_q": 59168096000000
+   },
+   "OFS": {
+    "op_q": 1169129000000,
+    "rev_q": 34362327000000
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20210312000609",
+  "run": "xbrl_restore_run2.json"
+ },
+ "kisco|202112": {
+  "facts": {
+   "OFS": {
+    "op_q": 103286644200,
+    "rev_q": 886650133446
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220317000785",
+  "run": "xbrl_restore_run2.json"
+ },
+ "kiswire|201712": {
+  "facts": {
+   "CFS": {
+    "op_q": 38829615701,
+    "rev_q": 1550456862874
+   },
+   "OFS": {
+    "op_q": 22034609177,
+    "rev_q": 459185338963
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20180330002534",
+  "run": "xbrl_restore_run2.json"
+ },
+ "kln|201812": {
+  "facts": {
+   "CFS": {
+    "op_q": 143741437587,
+    "rev_q": 1334681501487
+   },
+   "OFS": {
+    "op_q": 75606165036,
+    "rev_q": 837501397302
+   }
+  },
+  "matches_amended": "DIFF",
+  "rcept_no": "20190401003978",
+  "run": "xbrl_restore_run2.json"
+ },
+ "kln|201903": {
+  "facts": {
+   "CFS": {
+    "op_q": 41879468275,
+    "rev_q": 262015607704
+   },
+   "OFS": {
+    "op_q": 26284089037,
+    "rev_q": 168564449062
+   }
+  },
+  "matches_amended": "DIFF",
+  "rcept_no": "20190515001966",
+  "run": "xbrl_restore_run2.json"
+ },
+ "kln|201906": {
+  "facts": {
+   "CFS": {
+    "op_cum": 76101645496,
+    "op_q": 34222177221,
+    "rev_cum": 521515463782,
+    "rev_q": 259499856078
+   },
+   "OFS": {
+    "op_cum": 54225813828,
+    "op_q": 27941724791,
+    "rev_cum": 325269597329,
+    "rev_q": 156705148267
+   }
+  },
+  "matches_amended": "DIFF",
+  "rcept_no": "20190814001869",
+  "run": "xbrl_restore_run2.json"
  },
  "kmelec|201612": {
   "facts": {
@@ -760,6 +3657,21 @@
   "rcept_no": "20240320000466",
   "run": "xbrl_restore_run1.json"
  },
+ "kolonglobal|202212": {
+  "facts": {
+   "CFS": {
+    "op_q": 166687315258,
+    "rev_q": 2602076874673
+   },
+   "OFS": {
+    "op_q": 166628587129,
+    "rev_q": 2541197415205
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20230320001072",
+  "run": "xbrl_restore_run2.json"
+ },
  "kolon|201712": {
   "facts": {
    "CFS": {
@@ -774,6 +3686,183 @@
   "matches_amended": "SAME",
   "rcept_no": "20180402002849",
   "run": "xbrl_restore_run1.json"
+ },
+ "krzinc|202212": {
+  "facts": {
+   "CFS": {
+    "op_q": 919171130822,
+    "rev_q": 11219358600107
+   },
+   "OFS": {
+    "op_q": 931364083676,
+    "rev_q": 8081377635065
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20230309000731",
+  "run": "xbrl_restore_run2.json"
+ },
+ "krzinc|202303": {
+  "facts": {
+   "CFS": {
+    "op_q": 145757284544,
+    "rev_q": 2527300329186
+   },
+   "OFS": {
+    "op_q": 154869497788,
+    "rev_q": 1814888130440
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20230515001843",
+  "run": "xbrl_restore_run2.json"
+ },
+ "krzinc|202306": {
+  "facts": {
+   "CFS": {
+    "op_cum": 301471709090,
+    "op_q": 155714424546,
+    "rev_cum": 4996746763977,
+    "rev_q": 2469446434791
+   },
+   "OFS": {
+    "op_cum": 319492536895,
+    "op_q": 164623039107,
+    "rev_cum": 3602287010727,
+    "rev_q": 1787398880287
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20230811002242",
+  "run": "xbrl_restore_run2.json"
+ },
+ "krzinc|202309": {
+  "facts": {
+   "CFS": {
+    "op_cum": 461890896942,
+    "op_q": 160419187852,
+    "rev_cum": 7289986269746,
+    "rev_q": 2293239505769
+   },
+   "OFS": {
+    "op_cum": 486142364087,
+    "op_q": 166649827192,
+    "rev_cum": 5385224393334,
+    "rev_q": 1782937382607
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20231114002871",
+  "run": "xbrl_restore_run2.json"
+ },
+ "krzinc|202312": {
+  "facts": {
+   "CFS": {
+    "op_q": 659935424598,
+    "rev_q": 9704521343024
+   },
+   "OFS": {
+    "op_q": 707392462861,
+    "rev_q": 7291069464175
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20240311000892",
+  "run": "xbrl_restore_run2.json"
+ },
+ "krzinc|202403": {
+  "facts": {
+   "CFS": {
+    "op_q": 184518281418,
+    "rev_q": 2375364686871
+   },
+   "OFS": {
+    "op_q": 190660942895,
+    "rev_q": 1813648823870
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20240514001401",
+  "run": "xbrl_restore_run2.json"
+ },
+ "krzinc|202406": {
+  "facts": {
+   "CFS": {
+    "op_cum": 453241879248,
+    "op_q": 268723597830,
+    "rev_cum": 5433530917929,
+    "rev_q": 3058166231058
+   },
+   "OFS": {
+    "op_cum": 448034493784,
+    "op_q": 257373550889,
+    "rev_cum": 3801382075499,
+    "rev_q": 1987733251629
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20240814000817",
+  "run": "xbrl_restore_run2.json"
+ },
+ "ksoe|201612": {
+  "facts": {
+   "CFS": {
+    "op_q": 1641853272000,
+    "rev_q": 39317290030000
+   },
+   "OFS": {
+    "op_q": 379152924000,
+    "rev_q": 19541421822000
+   }
+  },
+  "matches_amended": "DIFF",
+  "rcept_no": "20170331005458",
+  "run": "xbrl_restore_run2.json"
+ },
+ "ksoe|201712": {
+  "facts": {
+   "CFS": {
+    "op_q": 14645630000,
+    "rev_q": 15468835510000
+   },
+   "OFS": {
+    "op_q": 13865283000,
+    "rev_q": 10105838945000
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20180402005259",
+  "run": "xbrl_restore_run2.json"
+ },
+ "ksoe|201803": {
+  "facts": {
+   "CFS": {
+    "op_q": -123795238000,
+    "rev_q": 3042532194000
+   },
+   "OFS": {
+    "op_q": -78117728000,
+    "rev_q": 1836999507000
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20180514005989",
+  "run": "xbrl_restore_run2.json"
+ },
+ "kss|201912": {
+  "facts": {
+   "CFS": {
+    "op_q": 52934661884,
+    "rev_q": 231240042004
+   },
+   "OFS": {
+    "op_q": 52687111811,
+    "rev_q": 231049579080
+   }
+  },
+  "matches_amended": "DIFF",
+  "rcept_no": "20200330001565",
+  "run": "xbrl_restore_run2.json"
  },
  "ktg|201612": {
   "facts": {
@@ -820,6 +3909,21 @@
   "rcept_no": "20190329004247",
   "run": "xbrl_restore_run1.json"
  },
+ "kt|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": 1671824000000,
+    "rev_q": 24898005000000
+   },
+   "OFS": {
+    "op_q": 1068273000000,
+    "rev_q": 18387434000000
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220323001025",
+  "run": "xbrl_restore_run2.json"
+ },
  "kumhotire|201712": {
   "facts": {
    "CFS": {
@@ -850,6 +3954,21 @@
   "rcept_no": "20190401004613",
   "run": "xbrl_restore_run1.json"
  },
+ "kyeryong|202012": {
+  "facts": {
+   "CFS": {
+    "op_q": 174797290180,
+    "rev_q": 2199961908176
+   },
+   "OFS": {
+    "op_q": 151990194050,
+    "rev_q": 1571292959736
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20210315000993",
+  "run": "xbrl_restore_run2.json"
+ },
  "leeno|202212": {
   "facts": {
    "OFS": {
@@ -860,6 +3979,36 @@
   "matches_amended": "SAME",
   "rcept_no": "20230321000231",
   "run": "xbrl_restore_run1.json"
+ },
+ "lghh|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": 1289630423605,
+    "rev_q": 8091511297961
+   },
+   "OFS": {
+    "op_q": 980044257285,
+    "rev_q": 4956147582105
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220318000818",
+  "run": "xbrl_restore_run2.json"
+ },
+ "ligachem|201712": {
+  "facts": {
+   "CFS": {
+    "op_q": -9842081174,
+    "rev_q": 22056557550
+   },
+   "OFS": {
+    "op_q": -8099205818,
+    "rev_q": 20876264497
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20180330001422",
+  "run": "xbrl_restore_run2.json"
  },
  "lnf|202212": {
   "facts": {
@@ -875,6 +4024,21 @@
   "matches_amended": "SAME",
   "rcept_no": "20230314001151",
   "run": "xbrl_restore_run1.json"
+ },
+ "lotteem|201912": {
+  "facts": {
+   "CFS": {
+    "op_q": 46850000000,
+    "rev_q": 550214000000
+   },
+   "OFS": {
+    "op_q": 33981000000,
+    "rev_q": 294788000000
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20200330004517",
+  "run": "xbrl_restore_run2.json"
  },
  "lottetour|201712": {
   "facts": {
@@ -920,6 +4084,353 @@
   "matches_amended": "SAME",
   "rcept_no": "20230316001517",
   "run": "xbrl_restore_run1.json"
+ },
+ "lotte|201812": {
+  "facts": {
+   "CFS": {
+    "op_q": 1967399409446,
+    "rev_q": 16545013876662
+   },
+   "OFS": {
+    "op_q": 1522808152879,
+    "rev_q": 10133832338956
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20190401004835",
+  "run": "xbrl_restore_run2.json"
+ },
+ "ls|201703": {
+  "facts": {
+   "CFS": {
+    "op_q": 159631000000,
+    "rev_q": 2639542000000
+   },
+   "OFS": {
+    "op_q": 73824000000,
+    "rev_q": 80970000000
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20170515003882",
+  "run": "xbrl_restore_run2.json"
+ },
+ "ls|201706": {
+  "facts": {
+   "CFS": {
+    "op_cum": 291686000000,
+    "op_q": 132055000000,
+    "rev_cum": 5291907000000,
+    "rev_q": 2652365000000
+   },
+   "OFS": {
+    "op_cum": 74088000000,
+    "op_q": 264000000,
+    "rev_cum": 89894000000,
+    "rev_q": 8924000000
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20170814001246",
+  "run": "xbrl_restore_run2.json"
+ },
+ "ls|201709": {
+  "facts": {
+   "CFS": {
+    "op_cum": 380516000000,
+    "op_q": 128863000000,
+    "rev_cum": 7120911000000,
+    "rev_q": 2382291000000
+   },
+   "OFS": {
+    "op_cum": 75871000000,
+    "op_q": 1783000000,
+    "rev_cum": 98805000000,
+    "rev_q": 8911000000
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20171114001452",
+  "run": "xbrl_restore_run2.json"
+ },
+ "ls|201712": {
+  "facts": {
+   "CFS": {
+    "op_q": 532167000000,
+    "rev_q": 9515114000000
+   },
+   "OFS": {
+    "op_q": 85163000000,
+    "rev_q": 115262000000
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20180402005195",
+  "run": "xbrl_restore_run2.json"
+ },
+ "ls|201803": {
+  "facts": {
+   "CFS": {
+    "op_q": 180143000000,
+    "rev_q": 2434074000000
+   },
+   "OFS": {
+    "op_q": 79203000000,
+    "rev_q": 87003000000
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20180515001598",
+  "run": "xbrl_restore_run2.json"
+ },
+ "ls|201806": {
+  "facts": {
+   "CFS": {
+    "op_cum": 340613000000,
+    "op_q": 161662000000,
+    "rev_cum": 5025989000000,
+    "rev_q": 2576670000000
+   },
+   "OFS": {
+    "op_cum": 75825000000,
+    "op_q": -3378000000,
+    "rev_cum": 96207000000,
+    "rev_q": 9204000000
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20180814002478",
+  "run": "xbrl_restore_run2.json"
+ },
+ "ls|201809": {
+  "facts": {
+   "CFS": {
+    "op_cum": 460436000000,
+    "op_q": 117069000000,
+    "rev_cum": 7514225000000,
+    "rev_q": 2499261000000
+   },
+   "OFS": {
+    "op_cum": 77037000000,
+    "op_q": 1213000000,
+    "rev_cum": 105414000000,
+    "rev_q": 9208000000
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20181114001717",
+  "run": "xbrl_restore_run2.json"
+ },
+ "ls|201812": {
+  "facts": {
+   "CFS": {
+    "op_q": 509088000000,
+    "rev_q": 10110159000000
+   },
+   "OFS": {
+    "op_q": 205226000000,
+    "rev_q": 242003000000
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20190401004913",
+  "run": "xbrl_restore_run2.json"
+ },
+ "ls|201903": {
+  "facts": {
+   "CFS": {
+    "op_q": 99483000000,
+    "rev_q": 2405566000000
+   },
+   "OFS": {
+    "op_q": 77947000000,
+    "rev_q": 86077000000
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20190515002589",
+  "run": "xbrl_restore_run2.json"
+ },
+ "ls|201906": {
+  "facts": {
+   "CFS": {
+    "op_cum": 220786000000,
+    "op_q": 120480000000,
+    "rev_cum": 4993545000000,
+    "rev_q": 2592760000000
+   },
+   "OFS": {
+    "op_cum": 72292000000,
+    "op_q": -5655000000,
+    "rev_cum": 95715000000,
+    "rev_q": 9638000000
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20190814001923",
+  "run": "xbrl_restore_run2.json"
+ },
+ "ls|201909": {
+  "facts": {
+   "CFS": {
+    "op_cum": 319112000000,
+    "op_q": 98328000000,
+    "rev_cum": 7482204000000,
+    "rev_q": 2488659000000
+   },
+   "OFS": {
+    "op_cum": 73420000000,
+    "op_q": 1128000000,
+    "rev_cum": 105322000000,
+    "rev_q": 9607000000
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20191114001595",
+  "run": "xbrl_restore_run2.json"
+ },
+ "ls|201912": {
+  "facts": {
+   "CFS": {
+    "op_q": 351981000000,
+    "rev_q": 10176243000000
+   },
+   "OFS": {
+    "op_q": 45259000000,
+    "rev_q": 87110000000
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20200330004547",
+  "run": "xbrl_restore_run2.json"
+ },
+ "ls|202003": {
+  "facts": {
+   "CFS": {
+    "op_q": 93308000000,
+    "rev_q": 2581451000000
+   },
+   "OFS": {
+    "op_q": 9144000000,
+    "rev_q": 18745000000
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20200515002084",
+  "run": "xbrl_restore_run2.json"
+ },
+ "ls|202006": {
+  "facts": {
+   "CFS": {
+    "op_cum": 187560000000,
+    "op_q": 94252000000,
+    "rev_cum": 5080818000000,
+    "rev_q": 2499367000000
+   },
+   "OFS": {
+    "op_cum": 49371000000,
+    "op_q": 40228000000,
+    "rev_cum": 72060000000,
+    "rev_q": 53315000000
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20200814002039",
+  "run": "xbrl_restore_run2.json"
+ },
+ "ls|202009": {
+  "facts": {
+   "CFS": {
+    "op_cum": 311339000000,
+    "op_q": 123778000000,
+    "rev_cum": 7650663000000,
+    "rev_q": 2569844000000
+   },
+   "OFS": {
+    "op_cum": 67528000000,
+    "op_q": 18156000000,
+    "rev_cum": 99049000000,
+    "rev_q": 26989000000
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20201116000991",
+  "run": "xbrl_restore_run2.json"
+ },
+ "ls|202012": {
+  "facts": {
+   "CFS": {
+    "op_q": 419168000000,
+    "rev_q": 10444316000000
+   },
+   "OFS": {
+    "op_q": 124861000000,
+    "rev_q": 165747000000
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20210319001409",
+  "run": "xbrl_restore_run2.json"
+ },
+ "medytox|202012": {
+  "facts": {
+   "CFS": {
+    "op_q": -37069534839,
+    "rev_q": 140827514747
+   },
+   "OFS": {
+    "op_q": -36062589487,
+    "rev_q": 123329298002
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20210323001149",
+  "run": "xbrl_restore_run2.json"
+ },
+ "medytox|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": 34491517174,
+    "rev_q": 184869547955
+   },
+   "OFS": {
+    "op_q": 43566393244,
+    "rev_q": 168715458487
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220323000918",
+  "run": "xbrl_restore_run2.json"
+ },
+ "mico|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": 69667993298,
+    "rev_q": 365490680610
+   },
+   "OFS": {
+    "op_q": 3072777397,
+    "rev_q": 43428375283
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220322001043",
+  "run": "xbrl_restore_run2.json"
+ },
+ "mobis|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": 2040112000000,
+    "rev_q": 41702184000000
+   },
+   "OFS": {
+    "op_q": 1358350000000,
+    "rev_q": 27328555000000
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220315000823",
+  "run": "xbrl_restore_run2.json"
  },
  "modetour|201612": {
   "facts": {
@@ -981,6 +4492,637 @@
   "rcept_no": "20200330004664",
   "run": "xbrl_restore_run1.json"
  },
+ "motrex|201712": {
+  "facts": {
+   "CFS": {
+    "op_q": 26559274000,
+    "rev_q": 254864665120
+   },
+   "OFS": {
+    "op_q": 25113091324,
+    "rev_q": 209489966242
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20180330002519",
+  "run": "xbrl_restore_run2.json"
+ },
+ "motrex|201803": {
+  "facts": {
+   "CFS": {
+    "op_q": 5886652064,
+    "rev_q": 63116634605
+   },
+   "OFS": {
+    "op_q": 6852940886,
+    "rev_q": 49473213924
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20180515000070",
+  "run": "xbrl_restore_run2.json"
+ },
+ "motrex|201806": {
+  "facts": {
+   "CFS": {
+    "op_cum": 8373483344,
+    "op_q": 2486831280,
+    "rev_cum": 116794438071,
+    "rev_q": 53677803466
+   },
+   "OFS": {
+    "op_cum": 8128073519,
+    "op_q": 1275132633,
+    "rev_cum": 89579321984,
+    "rev_q": 40106108060
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20180814000422",
+  "run": "xbrl_restore_run2.json"
+ },
+ "motrex|201809": {
+  "facts": {
+   "CFS": {
+    "op_cum": 5707846250,
+    "op_q": -2665637094,
+    "rev_cum": 154468506205,
+    "rev_q": 37674068134
+   },
+   "OFS": {
+    "op_cum": 6608877819,
+    "op_q": -1519195700,
+    "rev_cum": 118436844558,
+    "rev_q": 28857522574
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20181114002546",
+  "run": "xbrl_restore_run2.json"
+ },
+ "motrex|201812": {
+  "facts": {
+   "CFS": {
+    "op_q": 4560861570,
+    "rev_q": 212859110116
+   },
+   "OFS": {
+    "op_q": 4282486271,
+    "rev_q": 161689686307
+   }
+  },
+  "matches_amended": "DIFF",
+  "rcept_no": "20190401000636",
+  "run": "xbrl_restore_run2.json"
+ },
+ "motrex|201903": {
+  "facts": {
+   "CFS": {
+    "op_q": -4259495178,
+    "rev_q": 67467207182
+   },
+   "OFS": {
+    "op_q": -6474397251,
+    "rev_q": 35188467043
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20190514000987",
+  "run": "xbrl_restore_run2.json"
+ },
+ "motrex|201906": {
+  "facts": {
+   "CFS": {
+    "op_cum": -2443610586,
+    "op_q": 1815884592,
+    "rev_cum": 146245404066,
+    "rev_q": 78778196884
+   },
+   "OFS": {
+    "op_cum": -8931545741,
+    "op_q": -2457148490,
+    "rev_cum": 73504798572,
+    "rev_q": 38316331529
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20190814000297",
+  "run": "xbrl_restore_run2.json"
+ },
+ "nanoshin|201712": {
+  "facts": {
+   "CFS": {
+    "op_q": 8531076426,
+    "rev_q": 45568866446
+   },
+   "OFS": {
+    "op_q": 8506726659,
+    "rev_q": 45568866446
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20180330003794",
+  "run": "xbrl_restore_run2.json"
+ },
+ "neowiz|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": 21249585884,
+    "rev_q": 261199905958
+   },
+   "OFS": {
+    "op_q": 23335065711,
+    "rev_q": 216097083820
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220316001366",
+  "run": "xbrl_restore_run2.json"
+ },
+ "nepes|201812": {
+  "facts": {
+   "CFS": {
+    "op_q": 21751419541,
+    "rev_q": 270611829307
+   },
+   "OFS": {
+    "op_q": 22623028640,
+    "rev_q": 264799281902
+   }
+  },
+  "matches_amended": "DIFF",
+  "rcept_no": "20190401004277",
+  "run": "xbrl_restore_run2.json"
+ },
+ "nepes|201906": {
+  "facts": {
+   "CFS": {
+    "op_cum": 25420054655,
+    "op_q": 15434431773,
+    "rev_cum": 161058551116,
+    "rev_q": 88661713130
+   },
+   "OFS": {
+    "op_cum": 19480915118,
+    "op_q": 9584859539,
+    "rev_cum": 156944039869,
+    "rev_q": 86181092602
+   }
+  },
+  "matches_amended": "DIFF",
+  "rcept_no": "20190814001975",
+  "run": "xbrl_restore_run2.json"
+ },
+ "nepes|201912": {
+  "facts": {
+   "CFS": {
+    "op_q": 59975295606,
+    "rev_q": 351586078737
+   },
+   "OFS": {
+    "op_q": 41105470813,
+    "rev_q": 340596686161
+   }
+  },
+  "matches_amended": "DIFF",
+  "rcept_no": "20200330004599",
+  "run": "xbrl_restore_run2.json"
+ },
+ "nepes|202006": {
+  "facts": {
+   "CFS": {
+    "op_cum": 1501882674,
+    "op_q": -5325644873,
+    "rev_cum": 173936053190,
+    "rev_q": 77791373459
+   },
+   "OFS": {
+    "op_cum": 7702419357,
+    "op_q": 422019190,
+    "rev_cum": 155295583996,
+    "rev_q": 68201053278
+   }
+  },
+  "matches_amended": "DIFF",
+  "rcept_no": "20200814002541",
+  "run": "xbrl_restore_run2.json"
+ },
+ "nepes|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": -16401042931,
+    "rev_q": 418366537537
+   },
+   "OFS": {
+    "op_q": 18048485699,
+    "rev_q": 345459276939
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220321000855",
+  "run": "xbrl_restore_run2.json"
+ },
+ "oci|201712": {
+  "facts": {
+   "CFS": {
+    "op_q": 284447725000,
+    "rev_q": 3631633189000
+   },
+   "OFS": {
+    "op_q": 259173150000,
+    "rev_q": 2494394059000
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20180330002993",
+  "run": "xbrl_restore_run2.json"
+ },
+ "oscotec|201712": {
+  "facts": {
+   "CFS": {
+    "op_q": -1637183469,
+    "rev_q": 3908490780
+   },
+   "OFS": {
+    "op_q": -682391509,
+    "rev_q": 3700344977
+   }
+  },
+  "matches_amended": "DIFF",
+  "rcept_no": "20180322000599",
+  "run": "xbrl_restore_run2.json"
+ },
+ "oscotec|202212": {
+  "facts": {
+   "CFS": {
+    "op_q": -28638371344,
+    "rev_q": 5062376493
+   },
+   "OFS": {
+    "op_q": -16592868743,
+    "rev_q": 4520854204
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20230317000843",
+  "run": "xbrl_restore_run2.json"
+ },
+ "panocean|201712": {
+  "facts": {
+   "CFS": {
+    "op_q": 195023000000,
+    "rev_q": 2336240000000
+   },
+   "OFS": {
+    "op_q": 201675000000,
+    "rev_q": 2013013000000
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20180330003352",
+  "run": "xbrl_restore_run2.json"
+ },
+ "park|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": 17580876116,
+    "rev_q": 85250257554
+   },
+   "OFS": {
+    "op_q": 17556071239,
+    "rev_q": 76303989768
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220321001339",
+  "run": "xbrl_restore_run2.json"
+ },
+ "park|202212": {
+  "facts": {
+   "CFS": {
+    "op_q": 32648280440,
+    "rev_q": 124522011401
+   },
+   "OFS": {
+    "op_q": 31600941359,
+    "rev_q": 108270391665
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20230320001011",
+  "run": "xbrl_restore_run2.json"
+ },
+ "park|202403": {
+  "facts": {
+   "CFS": {
+    "op_q": 509570226,
+    "rev_q": 25664386428
+   },
+   "OFS": {
+    "op_q": 2233456196,
+    "rev_q": 21272966332
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20240514001487",
+  "run": "xbrl_restore_run2.json"
+ },
+ "partron|201812": {
+  "facts": {
+   "CFS": {
+    "op_q": 30532440260,
+    "rev_q": 796482853132
+   },
+   "OFS": {
+    "op_q": 35972100158,
+    "rev_q": 745601469555
+   }
+  },
+  "matches_amended": "DIFF",
+  "rcept_no": "20190401002846",
+  "run": "xbrl_restore_run2.json"
+ },
+ "peptron|201712": {
+  "facts": {
+   "OFS": {
+    "op_q": -4773838998,
+    "rev_q": 3215383994
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20180402004436",
+  "run": "xbrl_restore_run2.json"
+ },
+ "peptron|202012": {
+  "facts": {
+   "OFS": {
+    "op_q": -17605941700,
+    "rev_q": 3120697694
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20210319000723",
+  "run": "xbrl_restore_run2.json"
+ },
+ "pharmaresearch|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": 52488896037,
+    "rev_q": 154082897894
+   },
+   "OFS": {
+    "op_q": 52838451519,
+    "rev_q": 138555801248
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220317001307",
+  "run": "xbrl_restore_run2.json"
+ },
+ "pnt|202212": {
+  "facts": {
+   "CFS": {
+    "op_q": 77765165313,
+    "rev_q": 417814489256
+   },
+   "OFS": {
+    "op_q": 77806207695,
+    "rev_q": 410117851613
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20230320001029",
+  "run": "xbrl_restore_run2.json"
+ },
+ "pnt|202406": {
+  "facts": {
+   "CFS": {
+    "op_cum": 64224742179,
+    "op_q": 26141121424,
+    "rev_cum": 444991699674,
+    "rev_q": 240513040213
+   },
+   "OFS": {
+    "op_cum": 71708584020,
+    "op_q": 35865161589,
+    "rev_cum": 420528401030,
+    "rev_q": 225581247271
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20240812000085",
+  "run": "xbrl_restore_run2.json"
+ },
+ "poscodx|201712": {
+  "facts": {
+   "CFS": {
+    "op_q": 56071083954,
+    "rev_q": 950592312530
+   },
+   "OFS": {
+    "op_q": 56584959603,
+    "rev_q": 918344969596
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20180329000873",
+  "run": "xbrl_restore_run2.json"
+ },
+ "poscodx|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": -19477262841,
+    "rev_q": 869274143659
+   },
+   "OFS": {
+    "op_q": -21675055032,
+    "rev_q": 839245466509
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220311000948",
+  "run": "xbrl_restore_run2.json"
+ },
+ "poscofm|202012": {
+  "facts": {
+   "CFS": {
+    "op_q": 60269659752,
+    "rev_q": 1566235713095
+   },
+   "OFS": {
+    "op_q": 60449786310,
+    "rev_q": 1524145792626
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20210305000646",
+  "run": "xbrl_restore_run2.json"
+ },
+ "poscoint|201712": {
+  "facts": {
+   "CFS": {
+    "op_q": 401313863000,
+    "rev_q": 22571653747000
+   },
+   "OFS": {
+    "op_q": 352814280000,
+    "rev_q": 20891525634000
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20180330003874",
+  "run": "xbrl_restore_run2.json"
+ },
+ "poscomtech|201712": {
+  "facts": {
+   "OFS": {
+    "op_q": 12168273575,
+    "rev_q": 257832361349
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20180330001536",
+  "run": "xbrl_restore_run2.json"
+ },
+ "posco|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": 9238089232877,
+    "rev_q": 76332345050013
+   },
+   "OFS": {
+    "op_q": 6649599886191,
+    "rev_q": 39920200836624
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220310001226",
+  "run": "xbrl_restore_run2.json"
+ },
+ "protec|201612": {
+  "facts": {
+   "CFS": {
+    "op_q": 14996930097,
+    "rev_q": 94840057507
+   },
+   "OFS": {
+    "op_q": 17348716615,
+    "rev_q": 89322691675
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20170331004744",
+  "run": "xbrl_restore_run2.json"
+ },
+ "protec|201712": {
+  "facts": {
+   "CFS": {
+    "op_q": 30086112515,
+    "rev_q": 149802231169
+   },
+   "OFS": {
+    "op_q": 32198447333,
+    "rev_q": 145728441179
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20180402001574",
+  "run": "xbrl_restore_run2.json"
+ },
+ "protec|201812": {
+  "facts": {
+   "CFS": {
+    "op_q": 32129193695,
+    "rev_q": 153993869645
+   },
+   "OFS": {
+    "op_q": 38790867600,
+    "rev_q": 150087378237
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20190401003975",
+  "run": "xbrl_restore_run2.json"
+ },
+ "protec|201912": {
+  "facts": {
+   "CFS": {
+    "op_q": 46006680376,
+    "rev_q": 179775053145
+   },
+   "OFS": {
+    "op_q": 46214706643,
+    "rev_q": 175007967288
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20200330003798",
+  "run": "xbrl_restore_run2.json"
+ },
+ "protec|202012": {
+  "facts": {
+   "CFS": {
+    "op_q": 15395009805,
+    "rev_q": 86503551330
+   },
+   "OFS": {
+    "op_q": 14162117002,
+    "rev_q": 72656625472
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20210318001382",
+  "run": "xbrl_restore_run2.json"
+ },
+ "protec|202403": {
+  "facts": {
+   "CFS": {
+    "op_q": -4753976118,
+    "rev_q": 25301817179
+   },
+   "OFS": {
+    "op_q": -2903021566,
+    "rev_q": 14795519573
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20240516000406",
+  "run": "xbrl_restore_run2.json"
+ },
+ "protec|202406": {
+  "facts": {
+   "CFS": {
+    "op_cum": 6971084591,
+    "op_q": 11725060709,
+    "rev_cum": 77879093914,
+    "rev_q": 52577276735
+   },
+   "OFS": {
+    "op_cum": 9030073638,
+    "op_q": 11933095204,
+    "rev_cum": 58191592396,
+    "rev_q": 43396072823
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20240814000808",
+  "run": "xbrl_restore_run2.json"
+ },
+ "pskh|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": 22626646738,
+    "rev_q": 81623934759
+   },
+   "OFS": {
+    "op_q": 12156521580,
+    "rev_q": 61021451236
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220322001071",
+  "run": "xbrl_restore_run2.json"
+ },
  "raon|202012": {
   "facts": {
    "CFS": {
@@ -995,6 +5137,66 @@
   "matches_amended": "SAME",
   "rcept_no": "20210319000886",
   "run": "xbrl_restore_run1.json"
+ },
+ "robotis|202012": {
+  "facts": {
+   "CFS": {
+    "op_q": -1764338548,
+    "rev_q": 19231375419
+   },
+   "OFS": {
+    "op_q": -2374491298,
+    "rev_q": 17014597859
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20210319000812",
+  "run": "xbrl_restore_run2.json"
+ },
+ "robotis|202212": {
+  "facts": {
+   "CFS": {
+    "op_q": -2160534050,
+    "rev_q": 25856449323
+   },
+   "OFS": {
+    "op_q": -2278988219,
+    "rev_q": 24382955525
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20230320000477",
+  "run": "xbrl_restore_run2.json"
+ },
+ "rsauto|202312": {
+  "facts": {
+   "CFS": {
+    "op_q": -3197758262,
+    "rev_q": 79747736814
+   },
+   "OFS": {
+    "op_q": -2979760886,
+    "rev_q": 78630802724
+   }
+  },
+  "matches_amended": "DIFF",
+  "rcept_no": "20240320000185",
+  "run": "xbrl_restore_run2.json"
+ },
+ "samchundang|201712": {
+  "facts": {
+   "CFS": {
+    "op_q": 26511831248,
+    "rev_q": 161111597304
+   },
+   "OFS": {
+    "op_q": 13666200649,
+    "rev_q": 120421592221
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20180328000550",
+  "run": "xbrl_restore_run2.json"
  },
  "sampyocem|202012": {
   "facts": {
@@ -1188,6 +5390,36 @@
   "rcept_no": "20230308000595",
   "run": "xbrl_restore_run1.json"
  },
+ "samyangcorp|201712": {
+  "facts": {
+   "CFS": {
+    "op_q": 88885000000,
+    "rev_q": 2041175000000
+   },
+   "OFS": {
+    "op_q": 50120000000,
+    "rev_q": 1624180000000
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20180402003023",
+  "run": "xbrl_restore_run2.json"
+ },
+ "samyangcorp|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": 82553000000,
+    "rev_q": 2384454000000
+   },
+   "OFS": {
+    "op_q": 19471000000,
+    "rev_q": 1784425000000
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220317001130",
+  "run": "xbrl_restore_run2.json"
+ },
  "samyang|202212": {
   "facts": {
    "CFS": {
@@ -1217,6 +5449,141 @@
   "matches_amended": "SAME",
   "rcept_no": "20180330002795",
   "run": "xbrl_restore_run1.json"
+ },
+ "sdbio|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": 1364040578912,
+    "rev_q": 2929960839878
+   },
+   "OFS": {
+    "op_q": 1362655330173,
+    "rev_q": 2847242798444
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220321001483",
+  "run": "xbrl_restore_run2.json"
+ },
+ "sdbio|202212": {
+  "facts": {
+   "CFS": {
+    "op_q": 1146624395447,
+    "rev_q": 2932001440304
+   },
+   "OFS": {
+    "op_q": 1115338663815,
+    "rev_q": 2820638097875
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20230321001475",
+  "run": "xbrl_restore_run2.json"
+ },
+ "sdbio|202312": {
+  "facts": {
+   "CFS": {
+    "op_q": -248084569658,
+    "rev_q": 655676513230
+   },
+   "OFS": {
+    "op_q": -152822051484,
+    "rev_q": 291658487859
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20240320001291",
+  "run": "xbrl_restore_run2.json"
+ },
+ "seah|201812": {
+  "facts": {
+   "CFS": {
+    "op_q": 55861842226,
+    "rev_q": 3278056472831
+   },
+   "OFS": {
+    "op_q": 13076974727,
+    "rev_q": 2042371454111
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20190329001845",
+  "run": "xbrl_restore_run2.json"
+ },
+ "seegene|201812": {
+  "facts": {
+   "CFS": {
+    "op_q": 9002143470,
+    "rev_q": 100823494403
+   },
+   "OFS": {
+    "op_q": 9673400732,
+    "rev_q": 82496302148
+   }
+  },
+  "matches_amended": "DIFF",
+  "rcept_no": "20190401003051",
+  "run": "xbrl_restore_run2.json"
+ },
+ "seegene|201903": {
+  "facts": {
+   "CFS": {
+    "op_q": 5805734234,
+    "rev_q": 27490728653
+   },
+   "OFS": {
+    "op_q": 4789651401,
+    "rev_q": 21578876753
+   }
+  },
+  "matches_amended": "DIFF",
+  "rcept_no": "20190515000028",
+  "run": "xbrl_restore_run2.json"
+ },
+ "seegene|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": 666658312398,
+    "rev_q": 1370833012026
+   },
+   "OFS": {
+    "op_q": 575752899089,
+    "rev_q": 1148586421479
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220317000631",
+  "run": "xbrl_restore_run2.json"
+ },
+ "sejin|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": 3715273239,
+    "rev_q": 250380851313
+   },
+   "OFS": {
+    "op_q": 1169497905,
+    "rev_q": 221657468730
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220323000790",
+  "run": "xbrl_restore_run2.json"
+ },
+ "semco|201712": {
+  "facts": {
+   "CFS": {
+    "op_q": 306203428562,
+    "rev_q": 6838474133399
+   },
+   "OFS": {
+    "op_q": -50658652829,
+    "rev_q": 5003041031793
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20180402004345",
+  "run": "xbrl_restore_run2.json"
  },
  "seojin|202112": {
   "facts": {
@@ -1248,6 +5615,66 @@
   "rcept_no": "20230302000541",
   "run": "xbrl_restore_run1.json"
  },
+ "shinsung|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": 2386598711,
+    "rev_q": 454523692263
+   },
+   "OFS": {
+    "op_q": -5390425467,
+    "rev_q": 329555144489
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220317000994",
+  "run": "xbrl_restore_run2.json"
+ },
+ "skc|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": 464743373689,
+    "rev_q": 3396056746194
+   },
+   "OFS": {
+    "op_q": 13583853367,
+    "rev_q": 552607379482
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220316000971",
+  "run": "xbrl_restore_run2.json"
+ },
+ "skgas|201712": {
+  "facts": {
+   "CFS": {
+    "op_q": 125439007276,
+    "rev_q": 6689683933938
+   },
+   "OFS": {
+    "op_q": 82454905526,
+    "rev_q": 4151828216431
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20180330003953",
+  "run": "xbrl_restore_run2.json"
+ },
+ "skiet|202212": {
+  "facts": {
+   "CFS": {
+    "op_q": -52295439000,
+    "rev_q": 585798633000
+   },
+   "OFS": {
+    "op_q": -127701008000,
+    "rev_q": 310749280000
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20230317000887",
+  "run": "xbrl_restore_run2.json"
+ },
  "skoceanplant|202212": {
   "facts": {
    "CFS": {
@@ -1262,6 +5689,107 @@
   "matches_amended": "SAME",
   "rcept_no": "20230321000779",
   "run": "xbrl_restore_run1.json"
+ },
+ "sktel|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": 1387162000000,
+    "rev_q": 16748585000000
+   },
+   "OFS": {
+    "op_q": 1114323000000,
+    "rev_q": 12102830000000
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220316000250",
+  "run": "xbrl_restore_run2.json"
+ },
+ "sk|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": 4935539000000,
+    "rev_q": 98325016000000
+   },
+   "OFS": {
+    "op_q": 830132000000,
+    "rev_q": 2749536000000
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220321001011",
+  "run": "xbrl_restore_run2.json"
+ },
+ "sl|201612": {
+  "facts": {
+   "CFS": {
+    "op_q": 99335301663,
+    "rev_q": 1619199790629
+   },
+   "OFS": {
+    "op_q": 32585236902,
+    "rev_q": 638836988023
+   }
+  },
+  "matches_amended": "DIFF",
+  "rcept_no": "20170331002619",
+  "run": "xbrl_restore_run2.json"
+ },
+ "sl|201712": {
+  "facts": {
+   "CFS": {
+    "op_q": 54758159433,
+    "rev_q": 1485474657664
+   },
+   "OFS": {
+    "op_q": 32846468707,
+    "rev_q": 720851054785
+   }
+  },
+  "matches_amended": "DIFF",
+  "rcept_no": "20180402003384",
+  "run": "xbrl_restore_run2.json"
+ },
+ "sl|201812": {
+  "facts": {
+   "CFS": {
+    "op_q": 16680644594,
+    "rev_q": 1601986892231
+   },
+   "OFS": {
+    "op_q": 5529595158,
+    "rev_q": 735139557681
+   }
+  },
+  "matches_amended": "DIFF",
+  "rcept_no": "20190401004849",
+  "run": "xbrl_restore_run2.json"
+ },
+ "sl|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": 110540923374,
+    "rev_q": 3001142196348
+   },
+   "OFS": {
+    "op_q": 132936985084,
+    "rev_q": 1994229561933
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220321001030",
+  "run": "xbrl_restore_run2.json"
+ },
+ "snstech|201803": {
+  "facts": {
+   "OFS": {
+    "op_q": 1038564064,
+    "rev_q": 14422633566
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20180511005168",
+  "run": "xbrl_restore_run2.json"
  },
  "soop|201912": {
   "facts": {
@@ -1338,6 +5866,62 @@
   "rcept_no": "20240321001444",
   "run": "xbrl_restore_run1.json"
  },
+ "soulbrain|202212": {
+  "facts": {
+   "CFS": {
+    "op_q": 207050667237,
+    "rev_q": 1090867446512
+   },
+   "OFS": {
+    "op_q": 178249759520,
+    "rev_q": 1047568421958
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20230321001420",
+  "run": "xbrl_restore_run2.json"
+ },
+ "speco|201712": {
+  "facts": {
+   "CFS": {
+    "op_q": 1362133421,
+    "rev_q": 68786455745
+   },
+   "OFS": {
+    "op_q": 829625273,
+    "rev_q": 37963618568
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20180330001588",
+  "run": "xbrl_restore_run2.json"
+ },
+ "ssgic|202112": {
+  "facts": {
+   "OFS": {
+    "op_q": 35527094479,
+    "rev_q": 526089047774
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220316001142",
+  "run": "xbrl_restore_run2.json"
+ },
+ "stxengine|201812": {
+  "facts": {
+   "CFS": {
+    "op_q": 31337000000,
+    "rev_q": 577328000000
+   },
+   "OFS": {
+    "op_q": 28424000000,
+    "rev_q": 566487000000
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20190329001601",
+  "run": "xbrl_restore_run2.json"
+ },
  "sungwoo|201712": {
   "facts": {
    "CFS": {
@@ -1353,6 +5937,206 @@
   "rcept_no": "20180402003421",
   "run": "xbrl_restore_run1.json"
  },
+ "taekwangind|201606": {
+  "facts": {
+   "CFS": {
+    "op_cum": 66116669853,
+    "op_q": 35271810403,
+    "rev_cum": 1334585932269,
+    "rev_q": 676930454900
+   },
+   "OFS": {
+    "op_cum": 7558601964,
+    "op_q": 11659449965,
+    "rev_cum": 849206126492,
+    "rev_q": 434751038053
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20160816001901",
+  "run": "xbrl_restore_run2.json"
+ },
+ "taekwangind|201609": {
+  "facts": {
+   "CFS": {
+    "op_cum": 98264848776,
+    "op_q": 32148178923,
+    "rev_cum": 1984859147735,
+    "rev_q": 650273215466
+   },
+   "OFS": {
+    "op_cum": 13369799246,
+    "op_q": 5811197282,
+    "rev_cum": 1259516071773,
+    "rev_q": 410309945281
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20161114002253",
+  "run": "xbrl_restore_run2.json"
+ },
+ "taekwangind|201612": {
+  "facts": {
+   "CFS": {
+    "op_q": 160118559466,
+    "rev_q": 2671107287343
+   },
+   "OFS": {
+    "op_q": 43217362320,
+    "rev_q": 1703181028934
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20170331005032",
+  "run": "xbrl_restore_run2.json"
+ },
+ "taekwangind|201703": {
+  "facts": {
+   "CFS": {
+    "op_q": 58557907224,
+    "rev_q": 712149209030
+   },
+   "OFS": {
+    "op_q": 24190787918,
+    "rev_q": 472642105805
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20170515004847",
+  "run": "xbrl_restore_run2.json"
+ },
+ "taekwangind|201706": {
+  "facts": {
+   "CFS": {
+    "op_cum": 114521710714,
+    "op_q": 55963803490,
+    "rev_cum": 1422147346790,
+    "rev_q": 709998137760
+   },
+   "OFS": {
+    "op_cum": 53281033533,
+    "op_q": 29090245615,
+    "rev_cum": 951594883715,
+    "rev_q": 478952777910
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20170814001441",
+  "run": "xbrl_restore_run2.json"
+ },
+ "taekwangind|201709": {
+  "facts": {
+   "CFS": {
+    "op_cum": 166036425619,
+    "op_q": 51514714905,
+    "rev_cum": 2147212465672,
+    "rev_q": 725065118882
+   },
+   "OFS": {
+    "op_cum": 72390623945,
+    "op_q": 19109590412,
+    "rev_cum": 1430489247126,
+    "rev_q": 478894363411
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20171114002610",
+  "run": "xbrl_restore_run2.json"
+ },
+ "taekwangind|201712": {
+  "facts": {
+   "CFS": {
+    "op_q": 241194125170,
+    "rev_q": 2915823076742
+   },
+   "OFS": {
+    "op_q": 107734934862,
+    "rev_q": 1940253080454
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20180402004743",
+  "run": "xbrl_restore_run2.json"
+ },
+ "taekwangind|201803": {
+  "facts": {
+   "CFS": {
+    "op_q": 48448347041,
+    "rev_q": 723504729213
+   },
+   "OFS": {
+    "op_q": 17426329822,
+    "rev_q": 485806117733
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20180515002607",
+  "run": "xbrl_restore_run2.json"
+ },
+ "taekwangind|201806": {
+  "facts": {
+   "CFS": {
+    "op_cum": 142306377678,
+    "op_q": 93858030637,
+    "rev_cum": 1471411946987,
+    "rev_q": 747907217774
+   },
+   "OFS": {
+    "op_cum": 81450184997,
+    "op_q": 64023855175,
+    "rev_cum": 989601939911,
+    "rev_q": 503795822178
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20180814002794",
+  "run": "xbrl_restore_run2.json"
+ },
+ "taekwangind|202012": {
+  "facts": {
+   "CFS": {
+    "op_q": 53540948314,
+    "rev_q": 1740588227396
+   },
+   "OFS": {
+    "op_q": 47892155398,
+    "rev_q": 1495625845032
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20210318001243",
+  "run": "xbrl_restore_run2.json"
+ },
+ "taekwang|201912": {
+  "facts": {
+   "CFS": {
+    "op_q": 8686994081,
+    "rev_q": 189754435072
+   },
+   "OFS": {
+    "op_q": 9006206458,
+    "rev_q": 189754435072
+   }
+  },
+  "matches_amended": "DIFF",
+  "rcept_no": "20200330002746",
+  "run": "xbrl_restore_run2.json"
+ },
+ "taeyoung|202312": {
+  "facts": {
+   "CFS": {
+    "op_q": -45110972558,
+    "rev_q": 3371117789921
+   },
+   "OFS": {
+    "op_q": -39138770444,
+    "rev_q": 3237970787340
+   }
+  },
+  "matches_amended": "DIFF",
+  "rcept_no": "20240320001781",
+  "run": "xbrl_restore_run2.json"
+ },
  "tck|202212": {
   "facts": {
    "OFS": {
@@ -1363,6 +6147,81 @@
   "matches_amended": "SAME",
   "rcept_no": "20230321000788",
   "run": "xbrl_restore_run1.json"
+ },
+ "techwing|201712": {
+  "facts": {
+   "CFS": {
+    "op_q": 41515988469,
+    "rev_q": 222772282250
+   },
+   "OFS": {
+    "op_q": 36059404747,
+    "rev_q": 185196624132
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20180330003110",
+  "run": "xbrl_restore_run2.json"
+ },
+ "telechips|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": 8077364494,
+    "rev_q": 136412498512
+   },
+   "OFS": {
+    "op_q": 8725826489,
+    "rev_q": 136417730512
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220321000583",
+  "run": "xbrl_restore_run2.json"
+ },
+ "trobotics|202212": {
+  "facts": {
+   "CFS": {
+    "op_q": -2339634861,
+    "rev_q": 56729389196
+   },
+   "OFS": {
+    "op_q": 278895993,
+    "rev_q": 52836559903
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20230322001140",
+  "run": "xbrl_restore_run2.json"
+ },
+ "tse|201812": {
+  "facts": {
+   "CFS": {
+    "op_q": 14834006807,
+    "rev_q": 184431173453
+   },
+   "OFS": {
+    "op_q": 14099968636,
+    "rev_q": 107150369493
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20190329003349",
+  "run": "xbrl_restore_run2.json"
+ },
+ "tse|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": 54644719033,
+    "rev_q": 307663254437
+   },
+   "OFS": {
+    "op_q": 55724458292,
+    "rev_q": 215277647282
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220317001095",
+  "run": "xbrl_restore_run2.json"
  },
  "tym|201712": {
   "facts": {
@@ -1379,6 +6238,224 @@
   "rcept_no": "20180330001167",
   "run": "xbrl_restore_run1.json"
  },
+ "vatech|201712": {
+  "facts": {
+   "CFS": {
+    "op_q": 39074841087,
+    "rev_q": 218808933623
+   },
+   "OFS": {
+    "op_q": 29110660573,
+    "rev_q": 153296438710
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20180330003318",
+  "run": "xbrl_restore_run2.json"
+ },
+ "vitzrocell|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": 17422339204,
+    "rev_q": 113249924593
+   },
+   "OFS": {
+    "op_q": 16788987795,
+    "rev_q": 111662407362
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220318000944",
+  "run": "xbrl_restore_run2.json"
+ },
+ "vt|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": 26390742456,
+    "rev_q": 226769601349
+   },
+   "OFS": {
+    "op_q": 17217813730,
+    "rev_q": 142415830859
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220322000837",
+  "run": "xbrl_restore_run2.json"
+ },
+ "wdx|201812": {
+  "facts": {
+   "CFS": {
+    "op_q": 21957311354,
+    "rev_q": 105542799816
+   },
+   "OFS": {
+    "op_q": 15027479852,
+    "rev_q": 75606398964
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20190329001145",
+  "run": "xbrl_restore_run2.json"
+ },
+ "webcash|202203": {
+  "facts": {
+   "OFS": {
+    "op_q": 4248573814,
+    "rev_q": 19060647745
+   }
+  },
+  "matches_amended": "DIFF",
+  "rcept_no": "20220513000023",
+  "run": "xbrl_restore_run2.json"
+ },
+ "wemade|201712": {
+  "facts": {
+   "CFS": {
+    "op_q": 5975219701,
+    "rev_q": 109568498519
+   },
+   "OFS": {
+    "op_q": 14600083717,
+    "rev_q": 43973608891
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20180402005401",
+  "run": "xbrl_restore_run2.json"
+ },
+ "wemade|202212": {
+  "facts": {
+   "CFS": {
+    "op_q": -84938285329,
+    "rev_q": 463491566220
+   },
+   "OFS": {
+    "op_q": -130968389634,
+    "rev_q": 240670818339
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20230327000993",
+  "run": "xbrl_restore_run2.json"
+ },
+ "winix|201612": {
+  "facts": {
+   "CFS": {
+    "op_q": 2498618036,
+    "rev_q": 213152599991
+   },
+   "OFS": {
+    "op_q": 2014034631,
+    "rev_q": 165009065878
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20170331004293",
+  "run": "xbrl_restore_run2.json"
+ },
+ "winix|201703": {
+  "facts": {
+   "CFS": {
+    "op_q": 4370694131,
+    "rev_q": 53225396071
+   },
+   "OFS": {
+    "op_q": 3150038628,
+    "rev_q": 37458507940
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20170515001112",
+  "run": "xbrl_restore_run2.json"
+ },
+ "winix|201706": {
+  "facts": {
+   "CFS": {
+    "op_cum": 12652826711,
+    "op_q": 8282132580,
+    "rev_cum": 132370181811,
+    "rev_q": 79144785740
+   },
+   "OFS": {
+    "op_cum": 10837907292,
+    "op_q": 7687868664,
+    "rev_cum": 101128499793,
+    "rev_q": 63669991853
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20170814001391",
+  "run": "xbrl_restore_run2.json"
+ },
+ "winix|201709": {
+  "facts": {
+   "CFS": {
+    "op_cum": 16754741998,
+    "op_q": 4101915287,
+    "rev_cum": 205565931195,
+    "rev_q": 73195749384
+   },
+   "OFS": {
+    "op_cum": 14835638175,
+    "op_q": 3997730883,
+    "rev_cum": 167300351171,
+    "rev_q": 66171851378
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20171114001661",
+  "run": "xbrl_restore_run2.json"
+ },
+ "winix|201812": {
+  "facts": {
+   "CFS": {
+    "op_q": 20571019700,
+    "rev_q": 330556897475
+   },
+   "OFS": {
+    "op_q": 20830488189,
+    "rev_q": 281970690693
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20190401003014",
+  "run": "xbrl_restore_run2.json"
+ },
+ "winix|201906": {
+  "facts": {
+   "CFS": {
+    "op_cum": 43333535354,
+    "op_q": 10199805688,
+    "rev_cum": 234961860035,
+    "rev_q": 103196757028
+   },
+   "OFS": {
+    "op_cum": 43116172087,
+    "op_q": 11861070205,
+    "rev_cum": 203551794710,
+    "rev_q": 90314239465
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20190814002528",
+  "run": "xbrl_restore_run2.json"
+ },
+ "winix|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": 25564756337,
+    "rev_q": 400233479027
+   },
+   "OFS": {
+    "op_q": 7468077007,
+    "rev_q": 315872478101
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220321001399",
+  "run": "xbrl_restore_run2.json"
+ },
  "wonikpne|202212": {
   "facts": {
    "CFS": {
@@ -1394,6 +6471,66 @@
   "rcept_no": "20230321001377",
   "run": "xbrl_restore_run1.json"
  },
+ "wonikqnc|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": 86750053571,
+    "rev_q": 624119007652
+   },
+   "OFS": {
+    "op_q": 64499720392,
+    "rev_q": 313154672648
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220321001284",
+  "run": "xbrl_restore_run2.json"
+ },
+ "yc|202012": {
+  "facts": {
+   "CFS": {
+    "op_q": 24843098268,
+    "rev_q": 171938082703
+   },
+   "OFS": {
+    "op_q": 16956726601,
+    "rev_q": 135985764495
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20210319000991",
+  "run": "xbrl_restore_run2.json"
+ },
+ "yc|202112": {
+  "facts": {
+   "CFS": {
+    "op_q": 54621634142,
+    "rev_q": 311270371895
+   },
+   "OFS": {
+    "op_q": 39839282954,
+    "rev_q": 263681532484
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20220318000570",
+  "run": "xbrl_restore_run2.json"
+ },
+ "yc|202212": {
+  "facts": {
+   "CFS": {
+    "op_q": 36409046432,
+    "rev_q": 285267759686
+   },
+   "OFS": {
+    "op_q": 21667091748,
+    "rev_q": 235134702427
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20230321001572",
+  "run": "xbrl_restore_run2.json"
+ },
  "yg|202212": {
   "facts": {
    "CFS": {
@@ -1408,5 +6545,35 @@
   "matches_amended": "SAME",
   "rcept_no": "20230316001185",
   "run": "xbrl_restore_run1.json"
+ },
+ "youngpoong|202212": {
+  "facts": {
+   "CFS": {
+    "op_q": 68871997441,
+    "rev_q": 4429488166601
+   },
+   "OFS": {
+    "op_q": -107770434993,
+    "rev_q": 1793609461249
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20230314000637",
+  "run": "xbrl_restore_run2.json"
+ },
+ "youngpoong|202312": {
+  "facts": {
+   "CFS": {
+    "op_q": -169812608768,
+    "rev_q": 3761732632263
+   },
+   "OFS": {
+    "op_q": -142395500339,
+    "rev_q": 1546654798272
+   }
+  },
+  "matches_amended": "SAME",
+  "rcept_no": "20240312000923",
+  "run": "xbrl_restore_run2.json"
  }
 }

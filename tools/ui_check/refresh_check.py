@@ -66,18 +66,18 @@ try:
         except Exception:
             res["applied_after_typing"] = False
         # 3) 아무것도 안 바뀌면 화면을 다시 그리지 않는다 (스크롤 유지 대신 DOM 노드 동일성으로 확인)
-        pg.evaluate("window.__marker = document.querySelector('main, #view, body').firstElementChild")
+        pg.evaluate("window.__marker = document.getElementById('view').firstElementChild")
         pg.clock.run_for("10:05")
         pg.wait_for_timeout(3000)
-        res["no_rerender_when_unchanged"] = pg.evaluate("window.__marker === document.querySelector('main, #view, body').firstElementChild")
+        res["no_rerender_when_unchanged"] = pg.evaluate("window.__marker === document.getElementById('view').firstElementChild")
         # 4) HEF-T01 F-004 보완: updated 는 그대로, 내용만 바뀐 자료 → 다음 주기에 다시 그린다 (재감사 v1.2 반례)
         d = json.loads(orig_d)
         d["zz_refresh_probe"] = 1                      # updated 는 손대지 않음
         open(dp, "w", encoding="utf-8").write(json.dumps(d, ensure_ascii=False))
-        pg.evaluate("window.__marker = document.querySelector('main, #view, body').firstElementChild")
+        pg.evaluate("window.__marker = document.getElementById('view').firstElementChild")
         pg.clock.run_for("10:05")
         pg.wait_for_timeout(3000)
-        res["same_updated_content_change_rerenders"] = not pg.evaluate("window.__marker === document.querySelector('main, #view, body').firstElementChild")
+        res["same_updated_content_change_rerenders"] = not pg.evaluate("window.__marker === document.getElementById('view').firstElementChild")
         b.close()
 finally:
     open(cp, "w", encoding="utf-8").write(orig)

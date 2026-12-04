@@ -25,6 +25,12 @@ def selection(limit):
     return pick, todo
 
 
+def probe_facts():
+    d = json.loads((O / "xbrl_probe.json").read_text(encoding="utf-8"))
+    return {st["rcept_no"]: st["facts"] for c in d["companies"].values() for st in c.get("steps", [])
+            if st.get("ok") and st.get("parsed") and st.get("rcept_no")}
+
+
 def compare(book, pe, facts):
     """정정본(원장) 값 vs 원본 XBRL 값. 같은 회계범위(원장 fs)에서 매출·영업이익의 당기(q)·누적(cum)"""
     y, mm = pe[:4], pe[4:]
@@ -54,6 +60,12 @@ def compare(book, pe, facts):
 def main(job):
     cap = int(job.get("max_calls", 100))
     pick, todo = selection(int(job.get("select_calls", 94)))
+    done = json.loads((O / "xbrl_restored.json").read_text(encoding="utf-8")) if (O / "xbrl_restored.json").exists() else {}
+    done_rc = {v["rcept_no"] for v in done.values()}
+    if job.get("skip_done"):           # 이전 회차에서 이미 받아 파싱한 접수번호는 다시 부르지 않는다
+        pick = [b for b in pick if any(r not in done_rc for r in b["접수번호"].split())]
+        todo = [x for x in todo if x[1] not in done_rc]
+    out_name = "xbrl_restore_%s.json" % job.get("tag", "run1")
     budget = Budget(cap, 300)
     d = bc.Dart(os.environ["DART_API_KEY"]); d.pace = budget
     RAW.mkdir(parents=True, exist_ok=True)
@@ -67,8 +79,12 @@ def main(job):
             path = RAW / ("%s_%s.zip" % (co, rcp))
             if held and path.exists():
                 blob = path.read_bytes()
-            elif held:
-                rec.update(ok=False, why="reused_zip_missing"); log.append(rec); continue
+            elif held:   # zip 이 이번 작업 공간에 없으면 표본 시험(xbrl_probe.json)에서 이미 파싱한 값을 그대로 쓴다
+                pr = probe_facts().get(rcp)
+                if not pr:
+                    rec.update(ok=False, why="reused_zip_missing"); log.append(rec); continue
+                rec.update(ok=True, parsed=True, facts=pr, flags=[], note="reused_from_xbrl_probe",
+                           compare=compare(books[co], pe, pr)); log.append(rec); continue
             else:
                 try:
                     blob = d.raw("fnlttXbrl.xml", rcept_no=rcp, reprt_code=CODE[pe[4:]])
@@ -99,10 +115,11 @@ def main(job):
         if r.get("parsed"):
             summ["parsed"] += 1
             summ["verdict:" + r["compare"]["verdict"]] += 1
-    (O / "xbrl_restore_run1.json").write_text(json.dumps({
+    (O / out_name).write_text(json.dumps({
         "run_at": dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).isoformat(timespec="seconds"),
         "cap": cap, "calls": budget.calls, "bundles": [b["회사"] for b in pick], "receipts": len(todo),
         "summary": dict(summ), "log": log}, ensure_ascii=False, indent=1), encoding="utf-8")
+    build_store()
     print("복원 시험: 호출 %d/%d, 묶음 %d, 접수번호 %d, %s" % (budget.calls, cap, len(pick), len(todo), dict(summ)))
 
 

@@ -1,1 +1,1 @@
-{"job": "xbrl_restore", "max_calls": 100, "select_calls": 94, "run": "restore-1", "note": "RD-003 §5 1차 복원 시험, CEO 승인 2026-12-04. 상위 42개 묶음·신규 94회, 재시도 포함 상한 100회"}
+{"job": "xbrl_restore", "max_calls": 340, "select_calls": 424, "skip_done": true, "tag": "run2", "note": "RD-003 §5 2차 복원: 남은 묶음 전부(신규 330회). CEO 승인 2026-12-04 17:01 '승인해줄게 그렇게 해'. 연구소 검토는 사후 보고. 누적 94+340 ≤ 잠정 상한 840"}

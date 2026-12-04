@@ -27,7 +27,7 @@ import screen  # noqa: E402
 
 OUT = ROOT / "data" / "screen_eval.json"
 STEP = 10
-LISTING_MEASURED = ('측정(2026-12-04, DART 거래소공시·SEC Form 25/15): 회원사 규모 이상·같은 업종 상장사 중 2023-07 이후 퇴출은 한국 44/1,447곳(3.0%, 부실 9곳), 미국 14/472곳(3.0%, 모두 인수합병). 20일 스프레드 영향 추정 상한 ±0.06%p로 판정을 바꾸는 크기는 아님 (HEF-T01 PIT-LISTING-UNIVERSE, 연구 브랜치 research/t02/out/delist*.json)')
+LISTING_MEASURED = ('측정(2026-12-04, DART 거래소공시·SEC Form 25/15): 회원사 규모 이상·같은 업종 상장사 중 2023-07 이후 퇴출은 한국 44/1,447곳(3.0%, 부실 9곳), 미국 14/472곳(3.0%, 모두 인수합병). 20일 스프레드 영향은 가정 기반 민감도 추정 약 ±0.06%p(인수 프리미엄 +30%·부실 −70%·한쪽 등급 몰림 가정)이며 검증된 상한이 아님 — 실제 퇴출 기업 수익률·당시 모집단·등급 배분은 복원하지 못함 (HEF-T01 PIT-LISTING-UNIVERSE, 재감사 v1.2 지적 반영, 연구 브랜치 research/t02/out/delist*.json)')
 FWD = 20
 MIN_DATES = 12
 

@@ -104,3 +104,15 @@ def main(job):
         "cap": cap, "calls": budget.calls, "bundles": [b["회사"] for b in pick], "receipts": len(todo),
         "summary": dict(summ), "log": log}, ensure_ascii=False, indent=1), encoding="utf-8")
     print("복원 시험: 호출 %d/%d, 묶음 %d, 접수번호 %d, %s" % (budget.calls, cap, len(pick), len(todo), dict(summ)))
+
+
+def build_store():
+    """받은 원본 XBRL 값 → research/m1/out/xbrl_restored.json ("회사|보고기간" → 접수번호·원본 공시일·범위별 값). 호출 없음"""
+    store = {}
+    for f in sorted(O.glob("xbrl_restore_run*.json")):
+        for r in json.loads(f.read_text(encoding="utf-8"))["log"]:
+            if r.get("parsed"):
+                store["%s|%s" % (r["co"], r["period"])] = {"rcept_no": r["rcept_no"], "facts": r["facts"], "run": f.name,
+                                                          "matches_amended": (r.get("compare") or {}).get("verdict")}
+    (O / "xbrl_restored.json").write_text(json.dumps(store, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
+    return store

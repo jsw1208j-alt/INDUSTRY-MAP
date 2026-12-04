@@ -129,7 +129,67 @@ def series(book, co, fp):
                            # 구성 원천 전부 (R09): 4분기는 사업보고서 + 3분기 보고서
                            "srcs": [[rcp, "%s-%s-%s" % (rcp[:4], rcp[4:6], rcp[6:8]) if len(rcp) >= 8 else None]]
                                    + ([[q3_rcp, q3_pub]] if q == 4 and q3_vs else [])}
+    rest = restored()
+    if rest:
+        for (y, q), r in rep.items():
+            i = qidx(y, q)
+            if i in out:
+                ov = orig_version(co, y, q, r, rep, fp, rest, out[i]["fs"])
+                if ov:
+                    out[i]["orig_v"] = ov
     return mark_jumps(out)
+
+
+_REST = None
+
+
+def restored():
+    """1차 이후 복원 시험에서 받은 정정 전 원본 XBRL 값 (tools/m1/xbrl_restore.py → xbrl_restored.json). 없으면 {}"""
+    global _REST
+    if _REST is None:
+        p = O / "xbrl_restored.json"
+        _REST = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+    return _REST
+
+
+def orig_version(co, y, q, r, rep, fp, rest, fs):
+    """R15 판 저장: 정정본(B)을 이루는 보고서의 원본 값이 복원돼 있으면, 원본 공시일에 알려진 '원본 판'(A1)을 만든다.
+    분기 독립값 규칙은 같다 (4분기 = 원본 연간 − 그때 알려진 3분기 누적, 같은 회계범위). 하나라도 빠지면 만들지 않는다"""
+    parts, anyb = [], False
+    for qq in ((3, 4) if q == 4 else (q,)):
+        rr = rep.get((y, qq))
+        if not rr:
+            return None
+        pe = "%d%02d" % (y, QEND[qq][0])
+        f = fp.get((co, pe)) or {}
+        held = rr.get("rcept_no") or ""
+        if f.get("orig_rcp") and held != f["orig_rcp"]:
+            x = rest.get("%s|%s" % (co, pe))
+            if not x or x["rcept_no"] != f["orig_rcp"] or not f.get("orig"):
+                return None
+            v = (x["facts"] or {}).get(fs) or {}
+            parts.append((qq, {"rev_q": v.get("rev_q"), "op_q": v.get("op_q"), "rev_cum": v.get("rev_cum"), "op_cum": v.get("op_cum")}, f["orig"]))
+            anyb = True
+        else:
+            if rr.get("fs") != fs:
+                return None
+            (rq, _), (oq, _), (rc, _), (oc, _) = pick(rr, "rev", "q"), pick(rr, "op", "q"), pick(rr, "rev", "cum"), pick(rr, "op", "cum")
+            parts.append((qq, {"rev_q": rq, "op_q": oq, "rev_cum": rc, "op_cum": oc}, "%s-%s-%s" % (held[:4], held[4:6], held[6:8]) if len(held) >= 8 else None))
+    if not anyb:
+        return None
+    if q < 4:
+        rev, op = parts[0][1]["rev_q"], parts[0][1]["op_q"]
+        if rev is None and q == 1:
+            rev, op = parts[0][1]["rev_cum"], parts[0][1]["op_cum"]
+    else:
+        q3, fy = parts[0][1], parts[1][1]
+        if None in (fy["rev_q"], fy["op_q"], q3["rev_cum"], q3["op_cum"]):
+            return None
+        rev, op = fy["rev_q"] - q3["rev_cum"], fy["op_q"] - q3["op_cum"]
+    pubs = [p_ for _, _, p_ in parts]
+    if rev is None or op is None or not all(pubs) or (rev > 0 and op > rev):
+        return None
+    return {"rev": rev, "op": op, "pub": max(pubs), "vs": "A1"}
 
 
 def mark_jumps(out):
@@ -148,6 +208,9 @@ def ttm_at(s, q, known=None):
     rows = [s.get(q - k) for k in range(4)]
     if any(r is None for r in rows):
         return None, "MISSING_TTM"
+    if known:   # 가진 값(정정본)이 t 이후에 나왔고 원본 판이 t 전에 나왔으면 원본 판을 쓴다 (as-of, R15)
+        rows = [dict(r, rev=r["orig_v"]["rev"], op=r["orig_v"]["op"], pub=r["orig_v"]["pub"], vs="A1", bad=None, fix=True)
+                if r.get("orig_v") and (r["pub"] is None or r["pub"] >= known) and r["orig_v"]["pub"] < known else r for r in rows]
     for r in rows:      # 격리·단위 급변·4분기 계산 불가는 사유를 그대로 (결측과 구분)
         if r["bad"] in ("QUARANTINE", "UNIT_JUMP", "Q4_SCOPE_OR_CUR_MISMATCH"):
             return None, r["bad"]

@@ -188,7 +188,8 @@ def run(books, fp, ks, evaluate, series, policy=None, tag=""):
             ans = [tq - j for j in range(4)]
             s_ = S[co]
             pit["checked"] += 1
-            if any(s_[i]["pub"] is None or s_[i]["pub"] >= nxt for i in inq):
+            eff = lambda x: x["pub"] if x["pub"] and x["pub"] < nxt else (x.get("orig_v") or {}).get("pub")   # 쓰인 판의 공개일
+            if any(eff(s_[i]) is None or eff(s_[i]) >= nxt for i in inq):
                 pit["input_after_origin"] += 1
             if max(s_[i]["pub"] for i in ans) > cutoff[name]:
                 pit["answer_after_cutoff"] += 1
@@ -196,7 +197,7 @@ def run(books, fp, ks, evaluate, series, policy=None, tag=""):
                 pit["scope_mixed"] += 1
             if {s_[i]["cur"] for i in inq + ans} != {"KRW"}:
                 pit["non_krw"] += 1
-            if any(s_[i]["rev"] is None or s_[i]["op"] is None for i in inq + ans):
+            if any((s_[i]["rev"] is None or s_[i]["op"] is None) and not (i in inq and s_[i].get("orig_v")) for i in inq + ans):
                 pit["missing_value"] += 1
             if tq <= q:
                 pit["target_not_future"] += 1

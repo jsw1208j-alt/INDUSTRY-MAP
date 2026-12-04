@@ -169,3 +169,93 @@ class PointInTime(unittest.TestCase):
         self.assertEqual({(r["co"], r["dir"], r["g"]) for r in res["rows"]}, {("tsmc", "up", "est")})
         self.assertTrue(all(r.get("fz") for r in res["rows"]))
         self.assertEqual(T.frozen_from({"pit_v": 0, "rows": [{"m": "live", "f": "x", "d0": "d", "co": "a", "dir": "up", "g": "est"}]}), {})
+
+
+class GraphAsOf(unittest.TestCase):
+    """HEF-T01 F-011 재개방 — 재감사 반례: 미래 기각·미래 가용 관계가 과거 그래프를 바꾸면 안 된다"""
+
+    def g(self, meta_ab=None, extra=None):
+        edges = [["a", "b", "부품", ["semi"], dict(meta_ab or {})]] + (extra or [])
+        return {"names": {"a": ["A"], "b": ["B"], "c": ["C"]}, "edges": edges}
+
+    def test_future_rejection_keeps_past_relation(self):
+        """반례 1: 2026-11-25 에 기각된 선은 그 전 날짜 그래프엔 있다 (예전: 있음→없음)"""
+        g = self.g({"rej": "2026-11-25"})
+        self.assertEqual([e[1] for e in SR.Graph(g, as_of="2025-06-01").outs.get("a", [])], ["b"])
+        self.assertEqual(SR.Graph(g, as_of="2026-11-25").outs.get("a", []), [g["edges"][0]])   # 결정 당일은 아직
+        self.assertEqual(SR.Graph(g, as_of="2026-11-26").outs.get("a"), None)                  # 다음 날부터 기각
+        self.assertEqual(SR.Graph(g).outs.get("a"), None)                                       # 지금 화면은 그대로 기각
+
+    def test_rejection_without_date_excluded(self):
+        g = self.g({"rej": 1})
+        self.assertIsNone(SR.Graph(g, as_of="2025-06-01").outs.get("a"))
+
+    def test_future_available_relation_not_added(self):
+        """반례 2: 가용 시각이 그날 뒤인 관계를 넣어도 그날 관계 수 불변 (예전: 1→2)"""
+        base = SR.Graph(self.g(), as_of="2025-06-01")
+        g2 = self.g(extra=[["a", "c", "부품", ["semi"], {"avail": "2026-03-01"}]])
+        self.assertEqual(len(SR.Graph(g2, as_of="2025-06-01").outs["a"]), len(base.outs["a"]))
+        self.assertEqual(len(SR.Graph(g2, as_of="2026-03-02").outs["a"]), 2)
+        self.assertEqual(len(SR.Graph(g2).outs["a"]), 2)                                        # 지금 화면은 그대로
+
+    def test_replay_est_is_held(self):
+        """F-011: 지난 기록 재채점의 '추정'(공개 시점 미입증 지도 관계)은 엄격한 판정에서 보류, 숫자는 남김"""
+        rows = [{"m": "replay", "g": "est", "f": "f%d" % i, "dir": "up", "x14": 1.0} for i in range(40)]
+        rows += [{"m": "live", "g": "est", "f": "g%d" % i, "dir": "up", "x14": 1.0} for i in range(40)]
+        st = T.stats(rows, [14], {"edge": 0.5, "min_n": 30}, None)
+        self.assertEqual(st["replay"]["est"]["h14"]["verdict"], T.HOLD_EST)
+        self.assertEqual(st["replay"]["est"]["h14"]["n"], 40)
+        self.assertEqual(st["replay"]["est"]["pit"], "PIT_UNKNOWN_AVAILABILITY")
+        self.assertNotEqual(st["live"]["est"]["h14"]["verdict"], T.HOLD_EST)
+
+
+class RealGraphInvariance(unittest.TestCase):
+    """HEF-T01 F-011 — 실제 자료(사실·그래프·계약·매출처)로 track.targets 를 과거 사실 날짜에 돌리고
+    미래 기각·미래 가용 관계·미래 매출처 공시를 넣어도 번짐 대상이 같은지 (PIT-008·009·010)"""
+
+    @classmethod
+    def setUpClass(cls):
+        import copy
+        import lead as L
+        m, d = T.load(T.ROOT / "data/digest_month.json", {}), T.load(T.ROOT / "data/digest.json", {})
+        facts = [dict(f, chain=ch) for ch, f in L.fact_list(m, d)]
+        if not facts:
+            raise unittest.SkipTest("사실 없음")
+        facts.sort(key=lambda f: (SR.fact_day(f), f.get("id", "")))
+        cls.facts = facts[:: max(1, len(facts) // 60)][:60]
+        cls.all_facts = facts
+        cls.graph = T.load(T.ROOT / "data/graph.json", {}) or {}
+        cls.copy = copy
+
+    def run_with(self, graph):
+        G_at = T.pit_world(graph, self.all_facts)
+        is_ent = SR.make(graph, []).is_ent
+        out = []
+        for f in self.facts:
+            day = SR.fact_day(f)
+            if not day:
+                continue
+            out.append((f.get("id"), sorted(T.targets(G_at(day), f, is_ent), key=str)))
+        return out
+
+    def test_future_rejection_and_relations(self):
+        base = self.run_with(self.graph)
+        self.assertTrue(any(t for _, t in base))
+        g = self.copy.deepcopy(self.graph)
+        for e in g["edges"]:
+            while len(e) < 5:
+                e.append({} if len(e) == 4 else [])
+            e[4] = dict(e[4] or {}, rej="2099-01-01")                 # 모든 선이 먼 미래에 기각
+        ids = sorted({e[0] for e in g["edges"]})[:80]
+        for a, b in zip(ids, ids[1:]):                                # 미래에야 공개되는 새 관계
+            g["edges"].append([a, b, "부품", [], {"avail": "2099-01-01"}])
+        self.assertEqual(self.run_with(g), base)
+
+    def test_positive_control_past_rejection(self):
+        base = self.run_with(self.graph)
+        g = self.copy.deepcopy(self.graph)
+        for e in g["edges"]:
+            while len(e) < 5:
+                e.append({} if len(e) == 4 else [])
+            e[4] = dict(e[4] or {}, rej="2020-01-01")                 # 모든 사실 날짜 전에 기각 → 번짐이 줄어야
+        self.assertNotEqual(self.run_with(g), base)

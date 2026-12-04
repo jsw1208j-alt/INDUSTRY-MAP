@@ -47,6 +47,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "track.json"
 DEF = {"horizons": [14, 30, 90], "main": 30, "edge": 2.0, "min_n": 30, "small": 2.0, "priced": 3.0, "market": 5.0}
 GROUPS = ("sure", "est", "direct")
+HOLD_EST = "보류 (공개 시점 미입증 관계 — 연구용)"
 
 
 def load(p, default=None):
@@ -223,6 +224,16 @@ def stats(rows, H, R, base):
                 sm.update(outs)
                 g["h%d" % h] = sm
             g["pending"] = len({(r["f"], r["dir"]) for r in rows if r["m"] == mode and r["g"] == grp and r.get("b") and r.get("x%d" % H[0]) is None})
+            if mode == "replay" and grp == "est":
+                # HEF-T01 F-011: 지난 기록을 다시 채점할 때 '추정'은 그때 공개됐는지 입증 못 한 지도 관계 → 엄격한 판정에서 보류
+                # (CEO 결정 2026-12-02: 빼지 않고 따로 센다 — 숫자는 남기고 판정만 보류)
+                for h in H:
+                    sm = g.get("h%d" % h) or {}
+                    if sm.get("n"):
+                        sm["verdict"] = HOLD_EST
+                        if sm.get("vs_base"):
+                            sm["vs_base"]["verdict"] = HOLD_EST
+                g["pit"] = "PIT_UNKNOWN_AVAILABILITY"
             out[mode][grp] = g
     return out
 

@@ -142,11 +142,14 @@ class Evidence(unittest.TestCase):
 class FlagGraph(unittest.TestCase):
     def test_add_and_remove(self):
         g = {"edges": [["a", "b", "x", [], {}], ["c", "d", "y", [], {"rej": 1}]]}
-        n = ER.flag_graph(g, {"ok": [], "rej": [{"sup": "a", "cust": "b", "why": "w", "at": "2026-11-25"}]})
+        rv = {"ok": [], "rej": [{"sup": "a", "cust": "b", "why": "w", "at": "2026-11-25"}]}
+        n = ER.flag_graph(g, rv)
         self.assertEqual(n, 2)
-        self.assertEqual(g["edges"][0][4], {"rej": 1})
+        self.assertEqual(g["edges"][0][4], {"rej": "2026-11-25"})       # HEF-T01 F-011: 기각 결정일을 남긴다
         self.assertEqual(g["edges"][1][4], {})
-        self.assertEqual(ER.flag_graph(g, {"ok": [], "rej": [{"sup": "a", "cust": "b"}]}), 0)   # 두 번 돌려도 같다
+        self.assertEqual(ER.flag_graph(g, rv), 0)                       # 두 번 돌려도 같다
+        self.assertEqual(ER.flag_graph(g, {"ok": [], "rej": [{"sup": "a", "cust": "b"}]}), 1)   # 결정일 없는 기록 → 1
+        self.assertEqual(g["edges"][0][4], {"rej": 1})
 
 
 class Queue(unittest.TestCase):

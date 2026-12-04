@@ -152,8 +152,9 @@ def flag_graph(graph, review):
             elif not isinstance(e[4], dict):
                 e[4] = {}
         k = e[0] + ">" + e[1]
-        if k in rej and not e[4].get("rej"):
-            e[4]["rej"] = 1
+        mark = str(rej[k].get("at") or "")[:10] or 1 if k in rej else None   # HEF-T01 F-011: 기각 결정일 (과거 기준 그래프는 그 다음 날부터만 뺌)
+        if k in rej and e[4].get("rej") != mark:
+            e[4]["rej"] = mark
             n += 1
         elif k not in rej and e[4].get("rej"):
             del e[4]["rej"]

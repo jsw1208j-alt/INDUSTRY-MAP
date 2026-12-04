@@ -143,7 +143,12 @@ class Graph:
             if len(e) > 4 and isinstance(e[4], dict) and e[4].get("ended") and not as_of:
                 continue                                   # 끝난 날을 모르는 'ended' 는 지금 화면에서만 뺀다 (과거 기준이면 그날엔 있었을 수 있음)
             if len(e) > 4 and isinstance(e[4], dict) and e[4].get("rej"):     # 관계선 검수에서 기각 (spread.js 와 같게)
-                continue
+                rj = e[4]["rej"]
+                # HEF-T01 F-011: 과거 기준이면 기각은 결정일 다음 날부터만 (내부 검수는 결정 시각 이후에만 적용 — T02 §4)
+                if not (as_of and isinstance(rj, str) and rj >= as_of):
+                    continue
+            if as_of and len(e) > 4 and isinstance(e[4], dict) and e[4].get("avail") and str(e[4]["avail"]) >= as_of:
+                continue                                   # HEF-T01 F-011: 그날 뒤에 공개된 관계 (가용 시각이 있는 선)
             if len(e) > 4 and isinstance(e[4], dict) and e[4].get("until") and str(e[4]["until"]) < (as_of[:7] if as_of else TODAY):
                 continue
             if len(e) > 4 and isinstance(e[4], dict) and e[4].get("core"):

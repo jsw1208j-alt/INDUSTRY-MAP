@@ -106,6 +106,8 @@ jobs:
             fi
             git add data/weights.json data/edge_evidence.json data/contracts.json data/graph.json
             git diff --cached --quiet || git commit -q -m "입력 판 맞춤 (weights·edge_evidence 다시 계산)"
+            # HEF-T01 F-006 보완: 게시 직전 최종 검사 (고치지 않고 확인만). 다르면 올리지 않고 실패로 드러낸다
+            python tools/revcheck.py || { echo "✗ 게시 직전 입력 판 불일치 — 올리지 않음"; exit 1; }
             git push
           fi
 
@@ -125,5 +127,6 @@ jobs:
             if [ "${{ inputs.deploy }}" != "true" ]; then echo "손 실행: 배포 안 함 (deploy=true 일 때만)"; exit 0; fi
           elif [ $(( 10#$(date -u +%H) % 4 )) -ne 0 ]; then echo "4시간마다만 올림"; exit 0; fi
           git pull -q --ff-only origin main || true
+          python tools/revcheck.py || { echo "✗ 입력 판 불일치 — 출시판을 올리지 않음 (HEF-T01 F-006)"; exit 1; }
           node build_public.mjs
           npx -y wrangler@3 pages deploy public --project-name handari --branch main --commit-dirty=true

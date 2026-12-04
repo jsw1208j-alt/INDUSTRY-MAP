@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "17 */2 * * *"     # 2시간마다 (개인판 2 요약 주기와 같게. 매시간이면 무료 2,000분을 넘는다)
   workflow_dispatch:
+    inputs:
+      deploy:
+        description: "출시판을 Cloudflare 에 올릴까요? (CEO 승인 배포만 true)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -115,7 +120,10 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then echo "Cloudflare 키 없음: 건너뜀"; exit 0; fi
-          if [ $(( 10#$(date -u +%H) % 4 )) -ne 0 ] && [ "${{ github.event_name }}" != "workflow_dispatch" ]; then echo "4시간마다만 올림"; exit 0; fi
+          # HEF-T01 F-017: 손으로 돌리는 실행(뉴스만 새로 받기)이 배포까지 하지 않도록, 손 실행은 deploy=true 일 때만 올린다
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            if [ "${{ inputs.deploy }}" != "true" ]; then echo "손 실행: 배포 안 함 (deploy=true 일 때만)"; exit 0; fi
+          elif [ $(( 10#$(date -u +%H) % 4 )) -ne 0 ]; then echo "4시간마다만 올림"; exit 0; fi
           git pull -q --ff-only origin main || true
           node build_public.mjs
           npx -y wrangler@3 pages deploy public --project-name handari --branch main --commit-dirty=true

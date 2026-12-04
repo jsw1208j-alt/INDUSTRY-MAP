@@ -21,6 +21,7 @@ import glob
 import json
 import os
 import re
+import statistics
 import sys
 import threading
 import time
@@ -28,6 +29,9 @@ import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import price_basis as PB  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data/prices"
@@ -453,6 +457,8 @@ def main(argv):
         YAHOO_OK[0] = False
         print("야후 시험 실패:", e)
     print("야후 %s · 종목 %d개" % ("사용" if YAHOO_OK[0] else "건너뜀", len(items)), flush=True)
+    pb = PB.load()
+    today = dt.date.today().isoformat()
     ok, fail, via = 0, [], {"yahoo": 0, "naver": 0}
     done = 0
     with ThreadPoolExecutor(4) as ex:
@@ -470,8 +476,17 @@ def main(argv):
             days, closes = merge(old.get("d"), old.get("c"), [(d, rnd(c)) for d, c in rows])
             cc = cos[cid].get("country") or ""
             closes = adjust_splits(closes, "US" if cur == "USD" else cc)
+            # HEF-T01 F-003: 원천이 과거 가격을 소급 조정했는지 감시 → 가격 기준 원장 (과거 시가총액의 F)
+            fm = dict(zip(days, closes))
+            found = PB.detect(old.get("d"), old.get("c"), [(d, fm[d]) for d, _ in rows if d in fm])
+            new_adj = PB.record(pb, cid, found, today)
+            if new_adj:
+                print("  가격 기준 %s: %s" % (cid, found[:3] if found[0] == "adjust" else "값 정정 %d일" % len(found[1])), flush=True)
+            PB.start(pb, [cid], today)
             b = "SPX" if cc != "KR" and cur == "USD" else bench_of(sym, cc, mk.get(cid, ""))
             save(p, {"id": cid, "s": sym, "u": cur or old.get("u", ""), "b": b, "d": days, "c": closes})
+            if new_adj and found[0] == "adjust" and not LONG[0]:
+                fix_long(cid, found[1], found[2])            # 새 기준으로 저장한 최근 기록과 견줘 긴 기록을 맞춘다
             known[cid] = sym
             ok += 1
             via[how] = via.get(how, 0) + 1
@@ -492,6 +507,7 @@ def main(argv):
         except Exception as e:  # noqa: BLE001
             print("지수 실패", key, e)
     save(OUT / "symbols.json", dict(sorted(known.items())))
+    PB.save(pb, today=today)
     if not LONG[0]:
         write_index()
     print("주가: 성공 %d (야후 %d · 네이버 %d · 대만거래소 %d) · 실패 %d · %.0f초" % (ok, via.get("yahoo", 0), via.get("naver", 0), via.get("twse", 0), len(fail), time.time() - t0))
@@ -501,6 +517,21 @@ def main(argv):
         print("✗ 성공이 30% 미만: 사이트가 막혔을 수 있음")
         return 1
     return 0
+
+
+def fix_long(cid, ex, k):
+    """원천이 소급 조정했는데 긴 기록(long/)이 아직 예전 기준이면 ex 앞 날짜를 같은 기준으로 (HEF-T01 F-003).
+    긴 기록과 최근 기록이 겹치는 ex 앞 날짜에서 long/c 비율이 k 일 때만 바꾼다 (이미 맞으면 그대로)"""
+    lp, cp = OUT / "long" / ("%s.json" % cid), OUT / "c" / ("%s.json" % cid)
+    lg, rc = load(lp, {}) or {}, load(cp, {}) or {}
+    cm = dict(zip(rc.get("d") or [], rc.get("c") or []))
+    rs = [lv / cm[d] for d, lv in zip(lg.get("d") or [], lg.get("c") or []) if d < ex and cm.get(d) and lv]
+    if not rs or abs(statistics.median(rs) / k - 1) > PB.TOL:
+        return 0
+    lg["c"], n = PB.rescale_long(lg["d"], lg["c"], ex, k)
+    save(lp, lg)
+    print("  긴 기록 %s: ex %s 앞 %d일을 1/%s 로 맞춤" % (cid, ex, n, k), flush=True)
+    return n
 
 
 def load_series(cid, root=None):

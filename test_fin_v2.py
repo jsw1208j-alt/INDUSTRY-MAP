@@ -263,6 +263,13 @@ class EvalV2(unittest.TestCase):
     def test_pit_card_drops_future_and_snapshot_values(self):
         c = card(flat(8), bs=BS, ttm={"end": "3Q26", "cfo": 1.0}, bs_x={"debt": 1.0})
         c["_fin"]["qhist"][-1]["f"] = "2026-11-14"
+        c["id"] = "t_pitcard"
+        import fin_ledger as FL                       # HEF-T01 F-007: pit_card 는 카드 qhist 가 아니라 판본 원장을 읽는다
+        book = {"schema": FL.SCHEMA, "cos": {}}
+        FL.record(book, "t_pitcard", c["_fin"], "2026-11-14")
+        saved = FL._BOOK.get(str(FL.PATH))
+        FL._BOOK[str(FL.PATH)] = book
+        self.addCleanup(lambda: FL._BOOK.__setitem__(str(FL.PATH), saved) if saved is not None else FL._BOOK.pop(str(FL.PATH), None))
         p = EV.pit_card(c, "2026-11-14")
         self.assertNotIn("3Q26", [r["p"] for r in p["_fin"]["qhist"]])                  # 접수일 당일은 아직 모름
         self.assertIn("3Q26", [r["p"] for r in EV.pit_card(c, "2026-11-15")["_fin"]["qhist"]])
@@ -296,33 +303,122 @@ class EvalV2(unittest.TestCase):
 
 
 class PitShares(unittest.TestCase):
-    """HEF-T01 F-003 · T02 PIT-001/002: 그날 주식 수가 지금과 같다고 확인될 때만 가치 위치를 매긴다"""
+    """HEF-T01 F-003 재개방 · T02 PIT-001/002/003/015: 그날 주식 수 × 가격 기준 계수. 미래 주식 수는 적격성·값에 쓰지 않는다"""
+    M = "2026-12-04"                                                   # 가격 기준 감시 시작일
 
-    def test_check_rules(self):
-        import pit_shares as PS
-        rows = [{"t": "2024-03-15", "n": 1_000_000}, {"t": "2026-03-15", "n": 1_010_000}]
-        self.assertEqual(PS.check(rows, "2024-03-15"), (False, "PIT_SHARES_UNAVAILABLE"))   # 공시 당일은 아직 모름
-        self.assertEqual(PS.check(rows, "2025-01-02"), (True, ""))                           # 1% 차이 → 같은 기준
-        self.assertEqual(PS.check([], "2025-01-02"), (False, "PIT_SHARES_UNAVAILABLE"))
-        doubled = [{"t": "2024-03-15", "n": 1_000_000}, {"t": "2026-03-15", "n": 2_000_000}]
-        self.assertEqual(PS.check(doubled, "2025-01-02"), (False, "PIT_SHARES_CHANGED"))      # 그 사이 2배 → 보류
+    def pb(self, events=None):
+        return {"monitored_since": {"x": self.M}, "events": {"x": events or []}}
 
-    def test_future_share_change_never_changes_past_value(self):
-        """PIT-001: 미래 주식 수만 1M→2M 으로 바꿔도 과거 E/P 가 바뀌지 않는다 (값이 같거나 둘 다 보류)"""
-        import json
-        import tempfile
+    def per(self, rows, day="2025-01-02", price=50000, pb=None):
         import pit_shares as PS
         import screen
-        out = []
-        for n_future in (1_000_000, 2_000_000):
-            with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as fh:
-                json.dump({"cos": {"x": [{"t": "2024-03-15", "n": 1_000_000}, {"t": "2026-03-15", "n": n_future}]}}, fh)
-            ok = PS.ok_at("x", "2025-01-02", path=Path(fh.name))
-            card = {"quarters": {"cur": "KRW", "rows": [{"p": "%dQ24" % k, "f": "2024-12-01", "ni": 25.0} for k in (1, 2, 3, 4)]},
-                    "stock": {"rows": [["발행주식 수", "보통 %s주" % format(n_future, ",")]]}, "_fin": {}}
-            v = screen.valuation(card, {"c": 50000, "u": "KRW"}) if ok[0] else {"hold": ok[1]}
-            out.append(v.get("per") or v.get("hold"))
-        self.assertEqual(out, [5.0, "PIT_SHARES_CHANGED"])   # 같으면 PER 5, 미래에 2배가 되면 과거도 보류 (10 으로 바뀌지 않음)
+        b = PS.basis(rows, day, pb=pb or self.pb(), cid="x")
+        if not b["ok"]:
+            return b["why"]
+        card = {"quarters": {"cur": "KRW", "rows": [{"p": "%dQ24" % k, "f": "2024-12-01", "ni": 25.0} for k in (1, 2, 3, 4)]},
+                "stock": {"rows": [["발행주식", "보통 %d주" % round(b["issued"])]]}, "_fin": {}}
+        return screen.valuation(card, {"c": price, "u": "KRW"}).get("per")
+
+    def test_unavailable_and_same_day(self):
+        import pit_shares as PS
+        rows = [{"t": "2024-03-15", "end": "2023-12-31", "n": 1_000_000, "src": "dart"}]
+        self.assertEqual(PS.basis(rows, "2024-03-15", pb=self.pb(), cid="x")["why"], "PIT_SHARES_UNAVAILABLE")   # 공시 당일은 아직 모름
+        self.assertEqual(PS.basis([], "2025-01-02", pb=self.pb(), cid="x")["why"], "PIT_SHARES_UNAVAILABLE")
+        self.assertEqual(PS.basis(rows, "2025-06-02", pb=self.pb(), cid="x")["why"], "PIT_SHARES_STALE")         # 기준일 1년 반 전 보고서
+
+    def test_audit_counterexample_future_double(self):
+        """재감사 반례 1: 미래(감시 시작 뒤) 주식 수 1M→2M 을 넣어도 과거 적격성·PER 불변 (예전: 허용→보류)"""
+        base = [{"t": "2024-11-14", "end": "2024-09-30", "n": 1_000_000, "src": "dart"}]
+        fut = base + [{"t": "2027-03-15", "end": "2026-12-31", "n": 2_000_000, "src": "dart"}]
+        self.assertEqual(self.per(base), 5.0)
+        self.assertEqual(self.per(fut), 5.0)
+
+    def test_audit_counterexample_future_one_percent(self):
+        """재감사 반례 2: 미래 1% 증자(1M→1.01M)를 넣어도 과거 E/P 불변 (예전: 0.064→0.0634, 지금 주식 수를 썼음)"""
+        import pit_shares as PS
+        base = [{"t": "2024-11-14", "end": "2024-09-30", "n": 1_000_000, "src": "dart"}]
+        fut = base + [{"t": "2027-03-15", "end": "2026-12-31", "n": 1_010_000, "src": "dart"}]
+        self.assertEqual(PS.basis(base, "2025-01-02", pb=self.pb(), cid="x")["issued"],
+                         PS.basis(fut, "2025-01-02", pb=self.pb(), cid="x")["issued"])
+
+    def test_future_split_ledger_keeps_market_cap(self):
+        """PIT-003·015: 미래 2:1 분할 → 원천이 과거 가격을 1/2 로 고치고 원장에 k=2 → 과거 시가총액 불변"""
+        import pit_shares as PS
+        base = [{"t": "2024-11-14", "end": "2024-09-30", "n": 1_000_000, "src": "dart"}]
+        fut = base + [{"t": "2027-03-15", "end": "2026-12-31", "n": 2_000_000, "src": "dart"}]
+        b0 = PS.basis(base, "2025-01-02", pb=self.pb(), cid="x")
+        b1 = PS.basis(fut, "2025-01-02", pb=self.pb([{"ex": "2027-02-01", "k": 2.0}]), cid="x")
+        self.assertEqual(50000 * b0["issued"], 25000 * b1["issued"])
+        self.assertEqual(self.per(base), self.per(fut, price=25000, pb=self.pb([{"ex": "2027-02-01", "k": 2.0}])))
+
+    def test_pre_monitor_large_change_holds(self):
+        """감시 시작 전 구간의 큰 변화(종류·비율 원천 없음)는 보류 — 이미 공시된 자료만 보므로 미래 주입과 무관"""
+        rows = [{"t": "2024-11-14", "end": "2024-09-30", "n": 1_000_000, "src": "dart"},
+                {"t": "2025-08-14", "end": "2025-06-30", "n": 2_000_000, "src": "dart"}]
+        self.assertEqual(self.per(rows), "PIT_PRICE_BASIS_UNPROVEN")
+        self.assertEqual(self.per(rows, day="2025-09-01"), 5.0 * 2)      # 변화 뒤 날짜는 그날 주식 수로
+
+    def test_pre_monitor_change_explained_by_ledger(self):
+        rows = [{"t": "2024-11-14", "end": "2024-09-30", "n": 1_000_000, "src": "dart"},
+                {"t": "2025-08-14", "end": "2025-06-30", "n": 2_000_000, "src": "dart"}]
+        pb = self.pb([{"ex": "2025-04-01", "k": 2.0}])
+        self.assertEqual(self.per(rows, price=25000, pb=pb), 5.0)
+
+    def test_buyback_steps_sec(self):
+        """SEC 유통주식이 자사주 매입으로 조금씩 줄어도(단계 5% 이하) 가격 조정 아님 → 그날 주식 수 그대로"""
+        import pit_shares as PS
+        rows = [{"t": "2024-11-01", "end": "2024-10-20", "n": 1_000_000, "src": "sec"},
+                {"t": "2025-02-01", "end": "2025-01-20", "n": 970_000, "src": "sec"},
+                {"t": "2025-05-01", "end": "2025-04-20", "n": 940_000, "src": "sec"}]
+        b = PS.basis(rows, "2025-01-02", pb=self.pb(), cid="x")
+        self.assertTrue(b["ok"])
+        self.assertEqual(b["n"], 1_000_000)
+
+    def test_no_monitor_holds(self):
+        import pit_shares as PS
+        rows = [{"t": "2024-11-14", "end": "2024-09-30", "n": 1_000_000, "src": "dart"}]
+        self.assertEqual(PS.basis(rows, "2025-01-02", pb={"monitored_since": {}, "events": {}}, cid="x")["why"],
+                         "PIT_PRICE_BASIS_UNPROVEN")
+
+
+class PriceBasisMonitor(unittest.TestCase):
+    """HEF-T01 F-003: 원천의 소급 가격 조정 감시"""
+
+    def test_detect_adjust(self):
+        import price_basis as PB
+        d = ["2026-01-%02d" % i for i in range(1, 21)]
+        old = [100.0] * 20
+        new = [(x, 50.0 if x < "2026-01-15" else 100.0) for x in d]
+        self.assertEqual(PB.detect(d, old, new), ("adjust", "2026-01-15", 2.0))
+
+    def test_detect_split_right_after(self):
+        """분할 직후 수집: 저장 날짜 전부 1/2 → ex = 저장된 마지막 날 다음 첫 새 날짜"""
+        import price_basis as PB
+        d = ["2026-01-%02d" % i for i in range(1, 21)]
+        new = [(x, 50.0) for x in d] + [("2026-01-21", 49.0)]
+        self.assertEqual(PB.detect(d, [100.0] * 20, new), ("adjust", "2026-01-21", 2.0))
+        self.assertEqual(PB.detect(d, [100.0] * 20, [(x, 50.0) for x in d]), ("adjust", "2026-01-21", 2.0))
+
+    def test_detect_none_and_last_two_days(self):
+        import price_basis as PB
+        d = ["2026-01-%02d" % i for i in range(1, 21)]
+        old = [100.0] * 20
+        new = [(x, 101.0 if x >= "2026-01-19" else 100.0) for x in d]   # 마지막 이틀(장중) 차이는 보지 않음
+        self.assertIsNone(PB.detect(d, old, new))
+
+    def test_detect_isolated_correction(self):
+        import price_basis as PB
+        d = ["2026-01-%02d" % i for i in range(1, 21)]
+        new = [(x, 120.0 if x == "2026-01-05" else 100.0) for x in d]
+        self.assertEqual(PB.detect(d, [100.0] * 20, new)[0], "correction")
+
+    def test_record_once_and_factor(self):
+        import price_basis as PB
+        b = PB.load(path="/nonexistent")
+        self.assertTrue(PB.record(b, "x", ("adjust", "2026-01-15", 2.0), "2026-01-16"))
+        self.assertFalse(PB.record(b, "x", ("adjust", "2026-01-15", 2.0), "2026-01-17"))
+        self.assertEqual(PB.factor_after(b, "x", "2026-01-14"), 2.0)
+        self.assertEqual(PB.factor_after(b, "x", "2026-01-15"), 1.0)
 
 
 class RoutedPending(unittest.TestCase):

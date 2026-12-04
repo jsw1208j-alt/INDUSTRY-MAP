@@ -57,12 +57,25 @@ def pit_card(card, day):
     """day 종가 때 알 수 있었던 분기만 남기고, 지금 시점 값(현금흐름 TTM·차입금·재무상태)은 지운다"""
     q = E.FL.as_of(E.FL.book_cached(), card.get("id"), day, why=E.FIN_HOLD)   # HEF-T01 F-007: 판본 원장에서 그날 판본만
     fin = dict(screen.pyval(card.get("_fin")) or {}, qhist=q, ttm=None, bs_x=None, bs=None)
-    # HEF-T01 F-003: 주식 수는 그날 기준으로 지금과 같다고 확인될 때만 (아니면 지워서 가치 위치를 매기지 않음).
+    # HEF-T01 F-003: 주식 수는 그날까지 공시된 값 × 가격 기준 계수 (pit_shares.basis). 입증 못 하면 지워서 가치 위치를 매기지 않음.
     # 카드 '주식' 표(stock.rows, 지금 발행주식 수)로 대신 채우는 길도 막는다
-    ok, why = PS.ok_at(card.get("id"), day)
-    if not ok:
+    b = PS.at(card.get("id"), day)
+    if not b["ok"]:
         fin["shares"] = None
-        HOLD[why] = HOLD.get(why, 0) + 1
+        HOLD[b["why"]] = HOLD.get(b["why"], 0) + 1
+    else:
+        now_sh = screen.pyval((screen.pyval(card.get("_fin")) or {}).get("shares")) or {}
+        if "pref" in b:
+            pref = b["pref"]
+        elif now_sh.get("pref") or now_sh.get("pref_float"):
+            pref = None                                     # 우선주가 있는데 그때 수를 모름 → 보통주 몫을 증명 못 함
+        else:
+            pref = 0
+        if pref is None:
+            fin["shares"] = None
+            HOLD["PIT_SHARE_CLASS_UNAVAILABLE"] = HOLD.get("PIT_SHARE_CLASS_UNAVAILABLE", 0) + 1
+        else:
+            fin["shares"] = {"common": b["n"], "outstanding": True, "pref": pref}
     return dict(card, quarters=dict(card.get("quarters") or {}, rows=q[-5:]), _fin=fin, stock=None)
 
 
@@ -241,7 +254,7 @@ def build(today=None):
             "about": "v1·v2 등급을 지난 날짜에 그날 알던 자료로 다시 매겨 다음 20거래일 지수 대비 수익률로 비교. "
                      "v2 는 과거로 재현할 수 있는 손익·E/P 부분만. 최근 3년 한 장세. 투자 추천이 아님.",
             "groups": res, "compare": cmp_, "val_hold": dict(sorted(HOLD.items())), "fin_hold": dict(sorted(E.FIN_HOLD.items())),
-            "val_hold_note": "가치 위치(E/P)는 그날 주식 수가 지금과 같다고 확인될 때만 매김 (HEF-T01 F-003, data/pit/shares_hist.json)",
+            "val_hold_note": "가치 위치(E/P)는 그날까지 공시된 유통주식 × 가격 기준 계수로 계산, 입증 못 하면 매기지 않음 (HEF-T01 F-003, data/pit/shares_hist.json·price_basis.json)",
             "bias_note": "모집단은 지금 상장 종목(config/companies.json)·지금 업종 소속 기준이라 기간 중 상장폐지 종목이 빠짐(생존 편향). "
                          + E.LISTING_MEASURED + " 리츠·금융(업종으로 템플릿이 갈림)은 과거 소속을 증명할 수 없어 v2 검증에서 뺌 (C09)"}
 

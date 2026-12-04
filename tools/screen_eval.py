@@ -135,7 +135,7 @@ class Px:
 
 
 FIN_HOLD = {}  # 분기 손익 판본을 그날 기준으로 못 고른 (종목×날짜) — PIT_REVISION_MISSING / PIT_REVISION_CONFLICT
-HOLD = {}      # 가치 축 보류 사유별 (종목×날짜) 수 — PIT_SHARES_UNAVAILABLE / PIT_SHARES_CHANGED
+HOLD = {}      # 가치 축 보류 사유별 (종목×날짜) 수 — PIT_SHARES_UNAVAILABLE / _STALE / PIT_PRICE_BASIS_UNPROVEN
 
 
 def grades_at(day, P, cos, chains, cards):
@@ -172,11 +172,12 @@ def grades_at(day, P, cos, chains, cards):
                 if g:
                     out["fin"][cid] = g
             if len(q) >= 4:
-                ok, why = PS.ok_at(cid, day)                  # HEF-T01 F-003: 그날 주식 수가 지금과 같다고 확인될 때만
-                if not ok:
-                    HOLD[why] = HOLD.get(why, 0) + 1
+                b = PS.at(cid, day)                           # HEF-T01 F-003: 그날 발행주식 × 가격 기준 계수 (지금 주식 수는 안 씀)
+                if not b["ok"]:
+                    HOLD[b["why"]] = HOLD.get(b["why"], 0) + 1
                     continue
-                c2 = dict(card, quarters=dict(card.get("quarters") or {}, rows=q))
+                c2 = dict(card, quarters=dict(card.get("quarters") or {}, rows=q),
+                          stock={"rows": [["발행주식", "보통 %d주" % round(b["issued"])]]})
                 v = screen.valuation(c2, {"c": s["c"][i], "u": s.get("u")})
                 if v.get("per"):
                     per[cid] = v["per"]
@@ -281,7 +282,7 @@ def build(today=None):
         res["fin"]["hold_note"] = "분기 손익은 판본 원장(data/pit/fin_versions.json)에서 그날 알 수 있었던 판본만 씀. 없거나 충돌하면 매기지 않음"
     if HOLD:                                                  # HEF-T01 F-003: 그날 주식 수를 확인 못 해 가치 축을 매기지 않은 (종목×날짜)
         res["val"]["hold"] = dict(sorted(HOLD.items()))
-        res["val"]["hold_note"] = "그날 주식 수가 지금과 같다고 확인되지 않은 경우는 매기지 않음 (data/pit/shares_hist.json)"
+        res["val"]["hold_note"] = "그날까지 공시된 주식 수 × 가격 기준 계수로 계산. 주식 수가 없거나 감시 시작 전 큰 변화를 입증 못 하면 매기지 않음 (data/pit/shares_hist.json·price_basis.json)"
     if not res["val"]["dates"]:
         res["val"]["text"] = TEXT["none"] + " — 그날 기준 주식 수 이력이 아직 모자람 (산정 보류)"
     if not res["fin"]["dates"]:

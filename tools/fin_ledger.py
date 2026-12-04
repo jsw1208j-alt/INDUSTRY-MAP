@@ -38,7 +38,8 @@ META = ("p", "f", "f0", "s")
 SCHEMA = 1
 
 
-def load(path=PATH):
+def load(path=None):
+    path = path or PATH                     # 호출할 때 정한다 (시험에서 PATH 를 바꿀 수 있게)
     try:
         b = json.loads(Path(path).read_text(encoding="utf-8"))
     except (OSError, ValueError):
@@ -49,7 +50,8 @@ def load(path=PATH):
     return b
 
 
-def save(book, path=PATH, today=None):
+def save(book, path=None, today=None):
+    path = path or PATH
     book["updated"] = str(today or dt.date.today())
     book["about"] = ("HEF-T01 F-007 분기 손익 판본 원장 (추가 전용). 과거 평가(tools/screen_eval*.py)는 이것만 읽는다. "
                      "available_at < 기준일 인 판본 중 분기별 마지막 것")
@@ -142,8 +144,8 @@ def as_of(book, cid, day, mode="public", why=None):
 _BOOK = {}
 
 
-def book_cached(path=PATH):
-    p = str(path)
+def book_cached(path=None):
+    p = str(path or PATH)
     if p not in _BOOK:
         _BOOK[p] = load(path)
     return _BOOK[p]

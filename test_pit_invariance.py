@@ -13,6 +13,8 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 sys.path.insert(0, str(ROOT / "tools"))
 import fin_ledger as FL  # noqa: E402
+import pit_shares as PS  # noqa: E402
+import price_basis as PB  # noqa: E402
 import screen  # noqa: E402
 import screen_eval as E  # noqa: E402
 import screen_eval_v2 as V  # noqa: E402
@@ -68,10 +70,16 @@ class FutureInjection(unittest.TestCase):
         cls.ctx = Ctx.get()
         cls.real_book = FL.load()
         FL._BOOK[str(FL.PATH)] = cls.real_book
+        cls.real_sh = PS.book()
+        cls.real_pb = PB.book_cached()
+        cls.real_P = cls.ctx["P"]
         cls.base = run_all(cls.ctx)
 
     def tearDown(self):
         FL._BOOK[str(FL.PATH)] = self.real_book
+        PS._BOOK[PS.PATH] = self.real_sh
+        PB._BOOK[str(PB.PATH)] = self.real_pb
+        self.ctx["P"] = self.real_P
 
     def _with_book(self, book):
         FL._BOOK[str(FL.PATH)] = book
@@ -109,6 +117,76 @@ class FutureInjection(unittest.TestCase):
                     vs.append(dict(v, x=x, h="ctl", available_at=first[:8] + "01" if first[8:] > "01" else v["available_at"],
                                    revision_id=v["revision_id"] + "|ctl", n=len(vs)))
         self.assertNotEqual(self._with_book(b)[first], self.base[first])
+
+    # ── F-003 (재개방): 주식 수·가격 기준
+    def _with(self, sh=None, pb=None, P=None):
+        PS._BOOK[PS.PATH] = sh if sh is not None else self.real_sh
+        PB._BOOK[str(PB.PATH)] = pb if pb is not None else self.real_pb
+        self.ctx["P"] = P if P is not None else self.real_P
+        try:
+            return run_all(self.ctx)
+        finally:
+            PS._BOOK[PS.PATH], PB._BOOK[str(PB.PATH)], self.ctx["P"] = self.real_sh, self.real_pb, self.real_P
+
+    def _future_rows(self, mult):
+        sh = copy.deepcopy(self.real_sh)
+        for cid, rows in sh.items():
+            if rows:
+                last = max(rows, key=lambda r: r["t"])
+                rows.append(dict(last, t="2027-03-15", end="2026-12-31", rcp="20270315999999",
+                                 n=round(last["n"] * mult), issued=round((last.get("issued") or last["n"]) * mult)))
+        return sh
+
+    def test_base_has_values(self):
+        for d, r in self.base.items():
+            self.assertTrue(r["v1"]["val"], d)
+            self.assertTrue(r["v2"]["val_v2"], d)
+
+    def test_f003_audit_future_double_and_one_percent(self):
+        """재감사 반례: 모든 회사에 미래(감시 시작 뒤) 주식 수 ×2, ×1.01 을 넣어도 과거 등급 불변 (PIT-001·002)"""
+        for mult in (2.0, 1.01, 0.5):
+            self.assertEqual(self._with(sh=self._future_rows(mult)), self.base, mult)
+
+    def _split_half(self, record=True):
+        """회사 절반(이름순 짝수번째)에 미래 2:1 분할: 원천이 과거 주가를 1/2 로 고치고, 주식 수 2배, (감시가 k=2 기록)"""
+        ex = "2027-02-01"
+        pb = copy.deepcopy(self.real_pb)
+        sh = copy.deepcopy(self.real_sh)
+        P = copy.copy(self.real_P)
+        P.p = dict(self.real_P.p)
+        for i, cid in enumerate(sorted(self.real_P.p)):
+            if i % 2:
+                continue
+            s = self.real_P.p[cid]
+            P.p[cid] = dict(s, c=[(c / 2.0 if c is not None and d < ex else c) for d, c in zip(s["d"], s["c"])])
+            if record:
+                pb["events"].setdefault(cid, []).append({"ex": ex, "k": 2.0, "seen": ex, "src": "test", "n": 0})
+            rows = sh.get(cid) or []
+            if rows:
+                last = max(rows, key=lambda r: r["t"])
+                rows.append(dict(last, t="2027-03-15", end="2026-12-31", rcp="20270315999999", n=last["n"] * 2,
+                                 issued=(last.get("issued") or last["n"]) * 2))
+        return self._with(sh=sh, pb=pb, P=P)
+
+    def test_f003_future_split_half(self):
+        """PIT-003·015: 일부 회사의 미래 분할 → 과거 등급 불변 (업종 안 순위가 바뀌므로 F 를 무시하면 달라진다)"""
+        self.assertEqual(self._split_half(record=True), self.base)
+
+    def test_f003_split_without_ledger_differs(self):
+        """대조군: 원천은 과거 주가를 고쳤는데 원장에 조정이 없으면(감시 실패) 과거 등급이 달라진다 — 감시가 필수인 이유"""
+        self.assertNotEqual(self._split_half(record=False), self.base)
+
+    def test_f003_positive_control(self):
+        """대조군: 기준일 '전'에 공시된 주식 수를 바꾸면 가치 등급이 달라져야 한다"""
+        first = min(self.ctx["days"])
+        sh = copy.deepcopy(self.real_sh)
+        for rows in sh.values():
+            for r in rows:
+                if r["t"] < first:
+                    r["n"] = r["n"] * 7
+                    if r.get("issued"):
+                        r["issued"] = r["issued"] * 7
+        self.assertNotEqual(self._with(sh=sh)[first], self.base[first])
 
     def test_f007_order_and_duplicates(self):
         b = copy.deepcopy(self.real_book)

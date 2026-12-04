@@ -53,8 +53,10 @@ def dart_row(rows, rcp_hint=""):
         return None                                      # 공시일을 증명할 수 없으면 싣지 않는다
     tr = c.get("treasury") or 0
     n = c.get("float") or (c["issued"] - tr)
+    pf = st.get("우선주") or {}                         # HEF-T01 F-003: 우선주도 그때 값으로 (v2 보통주 몫 비율). 없으면 0 을 명시
     return {"end": ymd(st.get("_date")), "t": ymd(rcp[:8]), "rcp": rcp, "issued": int(c["issued"]),
-            "treasury": int(tr), "n": int(n), "src": "dart"}
+            "treasury": int(tr), "n": int(n), "src": "dart",
+            "pref": int(pf.get("issued") or 0), "pref_treasury": int(pf.get("treasury") or 0)}
 
 
 def due_ok(year, rc, today):
@@ -63,7 +65,7 @@ def due_ok(year, rc, today):
     return dt.date(y, m, d) <= today
 
 
-def collect_dart(book, tried, companies, years, max_calls, only, log):
+def collect_dart(book, tried, companies, years, max_calls, only, log, refetch_pref=False):
     import build_cards as bc
     key = os.environ.get("DART_API_KEY")
     if not key:
@@ -78,7 +80,9 @@ def collect_dart(book, tried, companies, years, max_calls, only, log):
         for y in years:
             for rc in REPORTS:
                 k = "%s:%s:%s" % (cid, y, rc)
-                if k in tried or not due_ok(y, rc, today):
+                if not due_ok(y, rc, today):
+                    continue
+                if k in tried and not (refetch_pref and tried[k] == "000" and need_pref(book.get(cid), y, rc)):
                     continue
                 if d.calls >= max_calls:
                     return d.calls
@@ -91,9 +95,18 @@ def collect_dart(book, tried, companies, years, max_calls, only, log):
                 row = dart_row(res.get("list") or [])
                 if row:
                     rows = book.setdefault(cid, [])
-                    if not any(r.get("rcp") == row["rcp"] for r in rows):
+                    old = next((r for r in rows if r.get("rcp") == row["rcp"]), None)
+                    if old is None:
                         rows.append(row)
+                    elif "pref" not in old:                 # 같은 보고서: 우선주 칸만 채운다 (다른 값은 그대로)
+                        old["pref"], old["pref_treasury"] = row["pref"], row["pref_treasury"]
     return d.calls
+
+
+def need_pref(rows, y, rc):
+    """그 해·그 보고서 줄에 우선주 칸이 아직 없으면 True (예전 수집분)"""
+    y = int(y) + (1 if rc == "11011" else 0)
+    return any("pref" not in r and str(r.get("t", ""))[:4] in (str(y), str(y + 1)) for r in rows or [] if r.get("src") == "dart")
 
 
 def sec_cik(card):
@@ -154,6 +167,7 @@ def main(argv=None):
     ap.add_argument("--only", default="")
     ap.add_argument("--no-sec", action="store_true")
     ap.add_argument("--no-dart", action="store_true")
+    ap.add_argument("--refetch-pref", action="store_true", help="우선주 칸 없는 예전 DART 줄을 다시 받아 채움 (HEF-T01 F-003)")
     a = ap.parse_args(argv)
     y0, y1 = (int(x) for x in a.years.split("-"))
     only = set(x for x in a.only.split(",") if x)
@@ -161,7 +175,7 @@ def main(argv=None):
     book, tried = prev.get("cos") or {}, prev.get("tried") or {}
     companies = load(ROOT / "config" / "companies.json", {}) or {}
     log = print
-    nd = 0 if a.no_dart else collect_dart(book, tried, companies, range(y0, y1 + 1), a.max_calls, only, log)
+    nd = 0 if a.no_dart else collect_dart(book, tried, companies, range(y0, y1 + 1), a.max_calls, only, log, a.refetch_pref)
     ns = 0 if a.no_sec else collect_sec(book, tried, only, log, "%d-01-01" % (y0 - 1))
     for rows in book.values():
         rows.sort(key=lambda r: (r["t"], r.get("end", "")))

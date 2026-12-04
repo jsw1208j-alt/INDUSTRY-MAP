@@ -226,3 +226,65 @@ class YahooBreaker(unittest.TestCase):
         for _ in range(P.YAHOO_TRIP - 1):
             P.yahoo_result(False)
         self.assertTrue(P.YAHOO_OK[0])
+
+
+class FixLong(unittest.TestCase):
+    """HEF-T01 F-003: 원천이 소급 조정하면 긴 기록(long/)도 같은 기준으로, 이미 맞으면 다시 나누지 않는다"""
+
+    def test_fix_long_once(self):
+        import json
+        import tempfile
+        from pathlib import Path as _P
+        saved = P.OUT
+        with tempfile.TemporaryDirectory() as t:
+            P.OUT = _P(t)
+            (P.OUT / "long").mkdir()
+            (P.OUT / "c").mkdir()
+            d = ["2026-01-%02d" % i for i in range(1, 21)]
+            json.dump({"d": d, "c": [100.0] * 20}, open(P.OUT / "long" / "x.json", "w"))
+            json.dump({"d": d[10:], "c": [50.0 if x < "2026-01-15" else 100.0 for x in d[10:]]}, open(P.OUT / "c" / "x.json", "w"))
+            try:
+                self.assertEqual(P.fix_long("x", "2026-01-15", 2.0), 14)
+                lg = json.load(open(P.OUT / "long" / "x.json"))
+                self.assertEqual(lg["c"][:14], [50.0] * 14)
+                self.assertEqual(lg["c"][14:], [100.0] * 6)
+                self.assertEqual(P.fix_long("x", "2026-01-15", 2.0), 0)     # 두 번째는 이미 맞음
+            finally:
+                P.OUT = saved
+
+
+class MonitorInMain(unittest.TestCase):
+    """HEF-T01 F-003: 주가 수집 본체가 저장된 값과 새 값을 비교해 가격 기준 원장에 조정을 남기고 긴 기록을 맞춘다"""
+
+    def test_main_records_source_readjustment(self):
+        import json
+        import tempfile
+        from pathlib import Path as _P
+        import price_basis as PB
+        saved = (P.OUT, P.one, P.fetch_yahoo, P.fetch_naver, P.fetch_naver_foreign, PB.PATH, P.write_index, P.LONG[0])
+        d = ["2026-01-%02d" % i for i in range(1, 21)]
+        with tempfile.TemporaryDirectory() as t:
+            P.OUT = _P(t)
+            for sub in ("c", "long"):
+                (P.OUT / sub).mkdir()
+            json.dump({"id": "sec", "s": "005930.KS", "u": "KRW", "d": d, "c": [100.0] * 20}, open(P.OUT / "c" / "sec.json", "w"))
+            json.dump({"id": "sec", "s": "005930.KS", "u": "KRW", "d": d, "c": [100.0] * 20}, open(P.OUT / "long" / "sec.json", "w"))
+            PB.PATH = P.OUT / "pb.json"
+            new = [(x, 50.0) for x in d] + [("2026-01-21", 50.0)]        # 실제 2:1 분할: 저장 날짜 전부 1/2, 다음 날 새 값
+            P.one = lambda it, known, rng: (it[0], "005930.KS", "KRW", new, "naver")
+            P.fetch_yahoo = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("x"))
+            P.fetch_naver = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("x"))
+            P.fetch_naver_foreign = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("x"))
+            P.write_index = lambda: None
+            P.LONG[0] = False
+            try:
+                P.main(["--only", "sec"])
+                b = PB.load(PB.PATH)
+                self.assertEqual([(e["ex"], e["k"]) for e in b["events"]["sec"]], [("2026-01-21", 2.0)])
+                self.assertIn("sec", b["monitored_since"])
+                lg = json.load(open(P.OUT / "long" / "sec.json"))
+                self.assertEqual(lg["c"][0], 50.0)                              # 긴 기록도 같은 기준
+                P.main(["--only", "sec"])                                       # 다시 받아도 사건은 하나
+                self.assertEqual(len(PB.load(PB.PATH)["events"]["sec"]), 1)
+            finally:
+                P.OUT, P.one, P.fetch_yahoo, P.fetch_naver, P.fetch_naver_foreign, PB.PATH, P.write_index, P.LONG[0] = saved

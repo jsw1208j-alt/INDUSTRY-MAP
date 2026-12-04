@@ -71,7 +71,7 @@ jobs:
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
-        run: python -u tools/shares_hist.py --max-calls 1500 || echo "주식 수 이력 실패 (카드는 그대로 저장)"
+        run: python -u tools/shares_hist.py --max-calls 1500 --refetch-pref || echo "주식 수 이력 실패 (카드는 그대로 저장)"
 
       - name: 결과 저장
         if: always()

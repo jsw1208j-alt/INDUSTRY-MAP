@@ -31,6 +31,7 @@ jobs:
             mkdir -p research/m1/raw/fshist
             for f in research/m1/raw-prev/*/fshist/*.jsonl.gz; do [ -e "$f" ] && cat "$f" >> "research/m1/raw/fshist/$(basename "$f")"; done
             cp -n research/m1/raw-prev/*/*.zip research/m1/raw/ 2>/dev/null || true
+            mkdir -p research/m1/raw/xbrl && cp -n research/m1/raw-prev/*/xbrl/*.zip research/m1/raw/xbrl/ 2>/dev/null || true
             rm -rf research/m1/raw-prev
           fi
           du -sh research/m1/raw || true

@@ -175,3 +175,12 @@ def test_truncated_json_response_is_an_error_not_a_crash(tmp_path, monkeypatch):
     cb.main({"today": "2016-06-01", "from_year": 2016, "max_calls": 5, "workers": 2, "per_min": 10 ** 6, "minutes": 1})
     prog = json.loads((tmp_path / "research/m1/out/fshist_progress.json").read_text())
     assert prog["stats"]["err"] >= 1 and any(k.startswith("bad_json") for k in prog["errors"])
+
+
+def test_xbrl_restore_compare():
+    import xbrl_restore as X
+    book = {"2017_11014": {"rcept_no": "B", "fs": "CFS", "inc": {"status": "ok", "rev": {"q": 100, "cum": 300}, "op": {"q": 10, "cum": 30}}}}
+    assert X.compare(book, "201709", {"CFS": {"rev_q": 100, "rev_cum": 300, "op_q": 10, "op_cum": 30}})["verdict"] == "SAME"
+    assert X.compare(book, "201709", {"CFS": {"rev_q": 100, "rev_cum": 300, "op_q": 12, "op_cum": 30}})["verdict"] == "DIFF"
+    assert X.compare(book, "201709", {"OFS": {"rev_q": 100}})["verdict"] == "NO_SAME_SCOPE"     # 범위가 다르면 비교하지 않는다
+    assert X.compare(book, "201709", {"CFS": {"other": 1}})["verdict"] == "NO_COMPARABLE_FIELD"

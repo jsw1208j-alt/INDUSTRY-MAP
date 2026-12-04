@@ -247,8 +247,8 @@ def build(today=None):
                      "v2 는 과거로 재현할 수 있는 손익·E/P 부분만. 최근 3년 한 장세. 투자 추천이 아님.",
             "groups": res, "compare": cmp_, "val_hold": dict(sorted(HOLD.items())),
             "val_hold_note": "가치 위치(E/P)는 그날 주식 수가 지금과 같다고 확인될 때만 매김 (HEF-T01 F-003, data/pit/shares_hist.json)",
-            "bias_note": "모집단은 지금 상장 종목(config/companies.json)·지금 업종 소속 기준 — 과거 상장폐지 종목이 빠져 생존 편향이 있을 수 있음. "
-                         "리츠·금융(업종으로 템플릿이 갈림)은 과거 소속을 증명할 수 없어 v2 검증에서 뺌 (HEF-T01 PIT-LISTING-UNIVERSE·C09, 원천 확보 전)"}
+            "bias_note": "모집단은 지금 상장 종목(config/companies.json)·지금 업종 소속 기준이라 기간 중 상장폐지 종목이 빠짐(생존 편향). "
+                         + E.LISTING_MEASURED + " 리츠·금융(업종으로 템플릿이 갈림)은 과거 소속을 증명할 수 없어 v2 검증에서 뺌 (C09)"}
 
 
 def main(argv=None):

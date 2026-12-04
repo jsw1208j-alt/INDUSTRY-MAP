@@ -21,6 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import fin_ledger as FL  # noqa: E402
 import pit_shares as PS  # noqa: E402
 import screen  # noqa: E402
 
@@ -133,6 +134,7 @@ class Px:
         return screen.excess_between(s, b, i0, i1)
 
 
+FIN_HOLD = {}  # 분기 손익 판본을 그날 기준으로 못 고른 (종목×날짜) — PIT_REVISION_MISSING / PIT_REVISION_CONFLICT
 HOLD = {}      # 가치 축 보류 사유별 (종목×날짜) 수 — PIT_SHARES_UNAVAILABLE / PIT_SHARES_CHANGED
 
 
@@ -159,7 +161,8 @@ def grades_at(day, P, cos, chains, cards):
             r60[cid] = P.ret(cid, i - 60, i)
         card = cards.get(cid)
         if card:
-            q = [r for r in qrows(card) if known_by(r, day)]
+            # HEF-T01 F-007: 카드 qhist(최신 값으로 덮임)가 아니라 판본 원장에서 그날 알 수 있었던 판본만 (data/pit/fin_versions.json)
+            q = FL.as_of(FL.book_cached(), cid, day, why=FIN_HOLD)
             if screen.stale_quarters(q, day):                 # 그날 기준으로도 옛 분기뿐이면 화면처럼 재무·가치를 매기지 않는다
                 q = []
             if len(q) >= 5:                                   # 재무: 그날까지 나온 분기로 (현금 질은 그날 값을 몰라 뺀다)
@@ -273,13 +276,16 @@ def build(today=None):
                     "ic": round(statistics.fmean(ics), 3) if ics else None,
                     "by_grade": {str(g): {"n": len(x), "mean": round(statistics.fmean(x), 2)} for g, x in pooled[key].items() if x},
                     "from": rows[0]["d"] if rows else None, "to": rows[-1]["d"] if rows else None, "rows": rows}
+    if FIN_HOLD:                                              # HEF-T01 F-007: 그날 판본을 못 고른 (종목×날짜)
+        res["fin"]["hold"] = dict(sorted(FIN_HOLD.items()))
+        res["fin"]["hold_note"] = "분기 손익은 판본 원장(data/pit/fin_versions.json)에서 그날 알 수 있었던 판본만 씀. 없거나 충돌하면 매기지 않음"
     if HOLD:                                                  # HEF-T01 F-003: 그날 주식 수를 확인 못 해 가치 축을 매기지 않은 (종목×날짜)
         res["val"]["hold"] = dict(sorted(HOLD.items()))
         res["val"]["hold_note"] = "그날 주식 수가 지금과 같다고 확인되지 않은 경우는 매기지 않음 (data/pit/shares_hist.json)"
     if not res["val"]["dates"]:
         res["val"]["text"] = TEXT["none"] + " — 그날 기준 주식 수 이력이 아직 모자람 (산정 보류)"
     if not res["fin"]["dates"]:
-        res["fin"]["text"] = TEXT["none"] + " — 분기 기록(qhist)이 아직 쌓이지 않음 (기업 카드가 한 번 다시 만들어지면 생김)"
+        res["fin"]["text"] = TEXT["none"] + " — 분기 손익 판본 원장이 비어 있음 (python tools/fin_ledger.py)"
     res["sig"] = {"label": "공급망 신호", "used": "sig", "dates": 0, "v": "none", "text": TEXT["none"] + " — 팩트 요약 보관이 30일이라 20거래일 뒤를 잴 날짜가 모자람 (#track 성적표가 따로 잰다)"}
     now = (today or dt.datetime.now(dt.timezone.utc)).strftime("%Y-%m-%dT%H:%M:%SZ")
     return {"updated": now, "fwd": FWD, "step": STEP, "min_dates": MIN_DATES,

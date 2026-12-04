@@ -105,7 +105,8 @@ def record(book, cid, found, today, src="source_readjust"):
 
 
 def start(book, cids, today):
-    """감시 시작일 — 처음 감시하는 회사만 오늘로 (이미 있으면 그대로)"""
+    """감시 시작일 — 처음 감시하는 회사만 오늘로 (이미 있으면 그대로).
+    실제로 감시한 주가 회차만 부른다. 미리 날짜를 넣어 두면 감시하지 않은 기간을 감시했다고 주장하게 된다"""
     for c in cids:
         book["monitored_since"].setdefault(c, str(today))
 

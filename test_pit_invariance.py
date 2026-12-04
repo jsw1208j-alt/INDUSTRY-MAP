@@ -71,7 +71,10 @@ class FutureInjection(unittest.TestCase):
         cls.real_book = FL.load()
         FL._BOOK[str(FL.PATH)] = cls.real_book
         cls.real_sh = PS.book()
-        cls.real_pb = PB.book_cached()
+        # 가격 기준 감시는 병합 뒤 첫 주가 회차가 회사마다 시작일을 적는다. 시험은 그 뒤 상태(감시 중)를 흉내 낸다
+        cls.real_pb = copy.deepcopy(PB.book_cached())
+        cls.real_pb["monitored_since"] = {c: "2026-12-04" for c in cls.ctx["cos"]}
+        PB._BOOK[str(PB.PATH)] = cls.real_pb
         cls.real_P = cls.ctx["P"]
         cls.base = run_all(cls.ctx)
 

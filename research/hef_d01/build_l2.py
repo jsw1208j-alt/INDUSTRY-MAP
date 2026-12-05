@@ -17,7 +17,8 @@ L1 values 에서 당기값(cur_balance·cur_cum·cur_3m)만 골라
   pit_eligible=False, use_restriction='BULK_LATEST_NON_PIT'
 
 출력: L2_DIR/values/*.parquet, conflicts/, identity_unresolved/, core_long.parquet, core_conflicts.parquet,
-      core_selected.parquet(연결 우선 적용 결과), scope_switches.parquet, l2_core_wide.parquet
+      core_selected.parquet(연결 우선 적용 결과), scope_switches.parquet, l2_core_wide.parquet,
+      revenue_composite/*.parquet (격리 원천 행; L2 values 및 핵심 표에서 제외)
 사용: python build_l2.py L1_DIR L2_DIR
 """
 import os
@@ -25,7 +26,11 @@ import sys
 
 import polars as pl
 
-L2_VERSION = "hef-d01-l2-0.2.0"
+L2_VERSION = "hef-d01-l2-0.2.1"
+# Revenue tag alone is not proof of pure revenue. Keep source rows for review.
+REVENUE_TAGS = ["ifrs-full_Revenue", "ifrs_Revenue"]
+EQUITY_METHOD_LABEL = r"(?i)지\s*분\s*법|equity[\s_-]*method|share\s+of\s+(?:the\s+)?(?:profit|loss|earnings|results)"
+REVENUE_QUARANTINE_REASON = "REVENUE_EQUITY_METHOD_COMPOSITE"
 VALID_CODE = r"^[0-9A-Z]{6}$"  # 종목코드 형식. 'null'·빈칸은 식별 불가 → 격리 (이름만으로 연결하지 않음)
 KEY = ["stock_code", "scope", "fy_end_month", "period_end", "report_type", "statement", "item_code", "role"]
 PERIOD = ["stock_code", "fy_end_month", "period_end", "report_type"]
@@ -57,6 +62,25 @@ CORE = {
     "capex_ppe": ("CF", "ifrs-full_PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities"),
     "capex_intangible": ("CF", "ifrs-full_PurchaseOfIntangibleAssetsClassifiedAsInvestingActivities"),
 }
+
+
+def composite_revenue_expr() -> pl.Expr:
+    """Conservative guard for explicitly equity-method-labelled revenue facts."""
+    return (
+        (pl.col("statement") == "PL")
+        & pl.col("item_code").is_in(REVENUE_TAGS)
+        & pl.col("item_name").str.contains(EQUITY_METHOD_LABEL)
+    ).fill_null(False)
+
+
+def partition_composite_revenue(V: pl.LazyFrame):
+    """Run before grouping: L1 labels and complete source coordinates survive."""
+    mask = composite_revenue_expr()
+    quarantine = V.filter(mask).with_columns(
+        pl.lit(REVENUE_QUARANTINE_REASON).alias("quarantine_reason"),
+        pl.lit(L2_VERSION).alias("quarantine_version"),
+    )
+    return V.filter(~mask), quarantine
 
 
 def l2_file(V: pl.LazyFrame) -> pl.DataFrame:
@@ -103,10 +127,10 @@ def mem(tag):
 
 def main():
     l1, l2 = sys.argv[1], sys.argv[2]
-    for sub in ("values", "conflicts", "identity_unresolved"):
+    for sub in ("values", "conflicts", "identity_unresolved", "revenue_composite"):
         os.makedirs(os.path.join(l2, sub), exist_ok=True)
     files = sorted(f for f in os.listdir(os.path.join(l1, "values")) if f.endswith(".parquet"))
-    n_ok = n_conf = excluded = n_unres = 0
+    n_ok = n_conf = excluded = n_unres = n_composite = 0
     for f in files:  # 같은 키는 한 원천파일 안에서만 생긴다 → 파일 단위로 처리해 바로 저장
         V = (pl.scan_parquet(os.path.join(l1, "values", f))
              .filter(pl.col("role").is_in(["cur_balance", "cur_cum", "cur_3m"])))
@@ -116,6 +140,12 @@ def main():
             unres.write_parquet(os.path.join(l2, "identity_unresolved", f))
             n_unres += unres.height
         V = V.filter(pl.col("stock_code").str.contains(VALID_CODE) & ~pl.col("flags").str.contains("MAGNITUDE"))
+        V, composite = partition_composite_revenue(V)
+        quarantined = composite.collect()
+        # Write empty partitions too, so re-running a file cannot leave stale evidence.
+        quarantined.write_parquet(os.path.join(l2, "revenue_composite", f))
+        n_composite += quarantined.height
+        del quarantined
         g = l2_file(V)
         g = g.with_columns(pl.col("item_code").str.replace(r"^ifrs_", "ifrs-full_").alias("item_std"))
         bad = (pl.col("n_vals") > 1) | (pl.col("n_cur") > 1)
@@ -185,6 +215,7 @@ def main():
     wide = wide.join(meta, on=idx)
     wide.write_parquet(os.path.join(l2, "l2_core_wide.parquet"))
     print({"l2_values": n_ok, "l2_conflicts": n_conf, "magnitude_excluded": excluded, "identity_unresolved": n_unres,
+           "revenue_composite_quarantined": n_composite,
            "core_long": core.height, "core_conflicts": core_conf.height, "core_selected": selected.height,
            "scope_switches": sw.height, "core_wide_rows": wide.height})
 

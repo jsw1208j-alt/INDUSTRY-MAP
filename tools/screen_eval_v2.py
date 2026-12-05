@@ -256,7 +256,10 @@ def build(today=None):
             "about": "v1·v2 등급을 지난 날짜에 그날 알던 자료로 다시 매겨 다음 20거래일 지수 대비 수익률로 비교. "
                      "v2 는 과거로 재현할 수 있는 손익·E/P 부분만. 최근 3년 한 장세. 투자 추천이 아님.",
             "groups": res, "compare": cmp_, "val_hold": dict(sorted(HOLD.items())), "fin_hold": dict(sorted(E.FIN_HOLD.items())),
-            "val_hold_note": "가치 위치(E/P)는 그날까지 공시된 유통주식 × 가격 기준 계수로 계산, 입증 못 하면 매기지 않음 (HEF-T01 F-003, data/pit/shares_hist.json·price_basis.json)",
+            "val_hold_note": ("가치 위치(E/P)는 그날 관측 종가 × 그날까지 공시된 유통주식(종류별 이력)으로 계산, 입증 못 하면 매기지 않음 "
+                              "(HEF-T01 F-003, data/pit/shares_hist.json·price_obs.json). 재무 판본은 원천 식별자로 공개 시각이 입증된 것만, "
+                              "산업 소속은 그날 이력만 (F-007·F-011)"),
+            "ind_hold": dict(sorted(E.IND_HOLD.items())),
             "bias_note": "모집단은 지금 상장 종목(config/companies.json)·지금 업종 소속 기준이라 기간 중 상장폐지 종목이 빠짐(생존 편향). "
                          + E.LISTING_MEASURED + " 리츠·금융(업종으로 템플릿이 갈림)은 과거 소속을 증명할 수 없어 v2 검증에서 뺌 (C09)"}
 

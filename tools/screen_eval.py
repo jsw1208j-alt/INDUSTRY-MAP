@@ -309,7 +309,11 @@ def build(today=None):
     if not res["val"]["dates"]:
         res["val"]["text"] = TEXT["none"] + " — 그날 기준 주식 수 이력이 아직 모자람 (산정 보류)"
     if not res["fin"]["dates"]:
-        res["fin"]["text"] = TEXT["none"] + " — 분기 손익 판본 원장이 비어 있음 (python tools/fin_ledger.py)"
+        res["fin"]["text"] = TEXT["none"] + (" — 그날 공개가 입증된 분기 손익 판본이 없음 (원천 식별자 재고정 전 보류, HEF-T01 F-007)"
+                                             if FIN_HOLD else " — 분기 손익 판본 원장이 비어 있음 (python tools/fin_ledger.py)")
+    for key in ("ind_old", "ind_new"):
+        if not res[key]["dates"] and IND_HOLD:
+            res[key]["text"] = TEXT["none"] + " — 그날 산업 소속 이력이 없음 (구성 원장은 2026-11 부터, HEF-T01 F-011)"
     res["sig"] = {"label": "공급망 신호", "used": "sig", "dates": 0, "v": "none", "text": TEXT["none"] + " — 팩트 요약 보관이 30일이라 20거래일 뒤를 잴 날짜가 모자람 (#track 성적표가 따로 잰다)"}
     now = (today or dt.datetime.now(dt.timezone.utc)).strftime("%Y-%m-%dT%H:%M:%SZ")
     return {"updated": now, "fwd": FWD, "step": STEP, "min_dates": MIN_DATES,

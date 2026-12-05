@@ -109,10 +109,23 @@ def _graph(meta):
     return {"names": {"a": ["A"], "b": ["B"], "c": ["C"]}, "edges": [["a", "b", "부품", ["semi"], dict(meta)]]}
 
 
+def _G(SR, g, as_of, base=None):
+    """구성 판본 원장이 있는 판(PLN-001 뒤)이면 '기존 관계(base)는 예전부터 알던 것', 나중 변화는 그 날짜로 원장에 덧붙여
+    같은 의도로 부른다. 원장이 없는 옛 판이면 예전처럼 부른다"""
+    try:
+        CFG = mod("cfg_ledger")
+    except Exception:  # noqa: BLE001
+        return SR.Graph(g, as_of=as_of)
+    import json as _j
+    pit = CFG.ledger_for(base or _graph({}), "2024-01-01")
+    CFG.update(pit, CFG.snapshot(lambda rel: _j.dumps(g) if rel == "data/graph.json" else None), "2026-11-25")
+    return SR.Graph(g, as_of=as_of, pit=pit)
+
+
 @case("C06", "F-011", "미래(결정일 2026-11-25) 기각이 2025-06-01 그래프 관계를 지우지 않음", "FAIL")
 def c06():
     SR = mod("spreadrules")
-    outs = SR.Graph(_graph({"rej": "2026-11-25"}), as_of="2025-06-01").outs.get("a") or []
+    outs = _G(SR, _graph({"rej": "2026-11-25"}), "2025-06-01").outs.get("a") or []
     return len(outs) == 1, "관계 %d" % len(outs)
 
 
@@ -121,7 +134,7 @@ def c07():
     SR = mod("spreadrules")
     g = _graph({})
     g["edges"].append(["a", "c", "부품", ["semi"], {"avail": "2026-03-01"}])
-    n = len(SR.Graph(g, as_of="2025-06-01").outs.get("a") or [])
+    n = len(_G(SR, g, "2025-06-01").outs.get("a") or [])
     return n == 1, "관계 %d" % n
 
 

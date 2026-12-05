@@ -496,6 +496,7 @@ def extract_main(rows):
     rc = next((str(r.get("rcept_no") or "") for r in use if re.fullmatch(r"\d{14}", str(r.get("rcept_no") or ""))), "")
     if rc:                                          # 접수번호 앞 8자리 = 공시 접수일 (그날부터 시장이 안 숫자)
         out["_filed"] = "%s-%s-%s" % (rc[:4], rc[4:6], rc[6:8])
+        out["_rc"] = rc                             # HEF-T01 F-007: 값을 실은 공시 식별자 (판본 원장이 원천 대조에 쓴다)
     return out
 
 
@@ -530,6 +531,21 @@ def quarters_from(periods, n=QUARTERS_SHOWN, filed=False):
             row = {"p": plabel(y, r), "_y": y, "_q": REPRT_Q[r]}
             if filed and p.get("_filed"):
                 row["f"] = p["_filed"]
+            if filed:
+                # HEF-T01 F-007: 분기 단독값 = 이 보고서 누적 − 직전 보고서 누적 → 두 공시가 모두 값의 원천이다.
+                # 원천 식별자·회계 범위·보고 기간을 같이 남겨 판본 원장이 대조할 수 있게 한다.
+                i = order.index(r)
+                pp = None
+                if i > 0:
+                    pp = periods.get((str(y), order[i - 1])) or periods.get((y, order[i - 1]))
+                srcs = [x for x in [(p.get("_rc") or ""), ((pp or {}).get("_rc") or "")] if x]
+                if srcs:
+                    row["src"] = ["dart:" + x for x in dict.fromkeys(srcs)]
+                fss = {p.get("_fs")} | ({pp.get("_fs")} if pp else set())
+                fss.discard(None)
+                if fss:
+                    row["fs"] = fss.pop() if len(fss) == 1 else "혼합"
+                row["per"] = "%s/%s" % (y, r)
             for f in IS_FIELDS:
                 cum = (p.get(f) or {}).get("cum")
                 if cum is not None and prev_ok[f]:
@@ -1151,11 +1167,13 @@ def extract_sec(facts_json):
     if not cur:
         return None
     q, a, inst, ytd, first = {}, {}, {}, {}, {}
+    acc = {}                                        # HEF-T01 F-007: (id(store), field, key) → 그 값을 실은 공시 accn
 
-    def put(store, field, key, val, start, prio, filed):
+    def put(store, field, key, val, start, prio, filed, accn=""):
         old = store.setdefault(field, {}).get(key)
         if old is None or prio < old[2] or (prio == old[2] and filed > old[3]):
             store[field][key] = (val, start, prio, filed)
+            acc[(id(store), field, key)] = "%s@%s" % (accn, filed[:10]) if accn else ""
 
     for field, tags in SEC_DUR.items():
         unit = cur + "/shares" if field == "dps" else cur
@@ -1166,7 +1184,7 @@ def extract_sec(facts_json):
                 days = (_d(e["end"]) - _d(e["start"])).days
                 store = q if 80 <= days <= 100 else (a if 350 <= days <= 380 else None)
                 if store is not None:
-                    put(store, field, e["end"][:10], e["val"], e["start"][:10], prio, e.get("filed", ""))
+                    put(store, field, e["end"][:10], e["val"], e["start"][:10], prio, e.get("filed", ""), e.get("accn", ""))
                 if field in SEC_TTM and 80 <= days <= 380:     # 10-Q 현금흐름은 연초부터 누적(3·6·9개월)이라 기간별로 모아 둔다
                     put(ytd, field, (e["start"][:10], e["end"][:10]), e["val"], e["start"][:10], prio, e.get("filed", ""))
                 if field in IS_FIELDS and e.get("filed") and 80 <= days <= 100:   # 그 분기 숫자가 처음 공시된 날
@@ -1196,14 +1214,21 @@ def extract_sec(facts_json):
             inside = [v[0] for k, v in qs.items() if s + timedelta(days=60) < _d(k) <= e - timedelta(days=60)]
             if len(inside) == 3:
                 qs[end] = (val - sum(inside), None, 9, "")
+                acc[(id(q), field, end)] = "|".join(x for x in [acc.get((id(a), field, end), "")] + [
+                    acc.get((id(q), field, k), "") for k, v in qs.items()
+                    if k != end and s + timedelta(days=60) < _d(k) <= e - timedelta(days=60)] if x)
                 af = ann[end][3]
                 if af and (end not in first or af < first[end]):
                     first[end] = af
     # HEF-T01 F-007: 그 분기에 실제로 쓴 값이 공시된 날 (put 은 같은 우선순위면 나중 공시 값을 고른다 —
     # 다음 해 10-Q 의 비교 열처럼 다시 적힌 값일 수 있다). 성적표는 이 날짜부터 그 값을 쓴다.
     # first(그 분기가 처음 공시된 날)를 쓰면 나중 값이 처음 날짜로 과거에 들어간다.
-    used = {}
+    used, used_src = {}, {}
     for field in IS_FIELDS:
+        for end in (q.get(field) or {}):
+            for x in (acc.get((id(q), field, end)) or "").split("|"):
+                if x:
+                    used_src.setdefault(end, set()).add(x)
         for end, v in (q.get(field) or {}).items():
             fd = v[3] if len(v) > 3 else ""
             if not fd and end in (a.get(field) or {}):
@@ -1212,7 +1237,8 @@ def extract_sec(facts_json):
                 fd = max([fd] + inside) if fd else ""
             if fd and (end not in used or fd > used[end]):
                 used[end] = fd
-    return {"cur": cur, "q": q, "a": a, "i": inst, "shares": shares, "ytd": ytd, "first": first, "used": used}
+    return {"cur": cur, "q": q, "a": a, "i": inst, "shares": shares, "ytd": ytd, "first": first, "used": used,
+            "used_src": {k: sorted(v) for k, v in used_src.items()}}
 
 
 def sec_ttm(entries):
@@ -1315,6 +1341,11 @@ def normalize_sec(ex, subs, cik, today):
             h["f"] = fd[:10]
             if first.get(r["_end"]) and first[r["_end"]][:10] != h["f"]:
                 h["f0"] = first[r["_end"]][:10]
+        us = (ex.get("used_src") or {}).get(r["_end"])
+        if us:
+            h["src"] = ["sec:" + x for x in us]            # HEF-T01 F-007: 값을 실은 공시 (accn@접수일)
+        h["end"] = r["_end"]
+        h["fs"] = "연결"
         # 값의 공시일을 모르면 f 를 붙이지 않는다 → 성적표가 그 분기를 쓰지 않는다 (예전엔 처음 공시일을 붙였다)
         qhist.append(h)
     rows = [dict(r) for r in allq[-QUARTERS_SHOWN:]]
@@ -1738,7 +1769,7 @@ def _qkey(p):
     return (int(m.group(2)), int(m.group(1))) if m else None
 
 
-QMETA = ("p", "f", "f0", "s")
+QMETA = ("p", "f", "f0", "s", "src", "fs", "per", "end")
 
 
 def _qvals(r):

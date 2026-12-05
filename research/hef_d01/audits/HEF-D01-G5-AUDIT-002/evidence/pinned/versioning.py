@@ -1,0 +1,104 @@
+"""판 판정·대조 공통 규칙 (HEF-D01 Gate 5-A 보완, 감사 G4-A01~A07).
+
+build_store.py · compare_old_new.py · gate4_metrics.py 가 모두 이 모듈만 쓴다 (규칙 한 곳).
+"""
+from __future__ import annotations
+
+import re
+
+# ---------- 공시 제목 분류 (G4-A03) ----------
+KIND_RE = re.compile(r"^(?P<prefix>(\[[^\]]+\])*)\s*(?P<kind>사업보고서|반기보고서|분기보고서)\s*\((?P<y>\d{4})\.(?P<m>\d{2})\)")
+CONTENT_AMEND = "기재정정"          # 본문(재무 수치 포함 가능) 정정
+ATTACH_AMEND = ("첨부정정", "첨부추가")  # 첨부서류 정정·추가 (재무제표 본문 수치 변경 아님으로 간주하되 기록)
+REPORT_CODE = {"11013": ("분기보고서", "03"), "11012": ("반기보고서", "06"), "11014": ("분기보고서", "09"),
+               "11011": ("사업보고서", "12")}
+
+
+def classify_title(title: str):
+    """제목 → (보고서종류, 'YYYY.MM', 정정유형 목록) 또는 None (정기보고서 아님, 예: 제출기한연장신고서)."""
+    m = KIND_RE.match(title.strip())
+    if not m:
+        return None
+    tags = re.findall(r"\[([^\]]+)\]", m.group("prefix") or "")
+    return m.group("kind"), f"{m.group('y')}.{m.group('m')}", tags
+
+
+def period_filings(filings, year: str, reprt_code: str):
+    """filings: [[rcept_no, YYYYMMDD, title], ...] → 해당 기간 정기보고서 목록 (분류 포함, 접수일·번호 순)."""
+    kind, mm = REPORT_CODE[reprt_code]
+    out = []
+    for rc, d, t in filings:
+        c = classify_title(t)
+        if c and c[0] == kind and c[1] == f"{year}.{mm}":
+            out.append({"rcept_no": rc, "date": d, "title": t, "tags": c[2]})
+    return sorted(out, key=lambda f: (f["date"], f["rcept_no"]))
+
+
+def grade_version(rcept_no: str, filings, year: str, reprt_code: str):
+    """값이 온 접수번호의 판 등급.
+    원본 = 정정 태그 없는 제목. 원본이 정확히 하나가 아니면 이력 불완전/모호 → U.
+    A2: 값=원본, 이후 정정 없음 · A2R: 값=원본, 이후 정정(태그 기록) · B: 값=정정본 · U: 확인 불가.
+    반환 dict(grade, available_at, original_rcept_no, amend_tags, reason)."""
+    pf = period_filings(filings, year, reprt_code)
+    originals = [f for f in pf if not f["tags"]]
+    if not pf:
+        return {"grade": "U", "available_at": None, "original_rcept_no": None, "amend_tags": "", "reason": "NO_FILING_FOR_PERIOD"}
+    if len(originals) != 1:
+        return {"grade": "U", "available_at": None, "original_rcept_no": None,
+                "amend_tags": "|".join(sorted({t for f in pf for t in f["tags"]})),
+                "reason": "NO_ORIGINAL_IN_HISTORY" if not originals else "MULTIPLE_ORIGINALS"}
+    orig = originals[0]
+    amends = [f for f in pf if f["tags"]]
+    if any(f["date"] < orig["date"] for f in amends):
+        return {"grade": "U", "available_at": None, "original_rcept_no": orig["rcept_no"], "amend_tags": "",
+                "reason": "AMENDMENT_BEFORE_ORIGINAL"}
+    tags = "|".join(sorted({t for f in amends for t in f["tags"]}))
+    if rcept_no == orig["rcept_no"] and any(f["date"] == orig["date"] for f in amends):
+        # 같은 날 정정: 일 단위 as-of(available_at < t) 에서는 원본 값이 쓰일 구간이 없다. 원본 등급을 주지 않는다 (G5 증거: 058630·084870).
+        return {"grade": "U", "available_at": None, "original_rcept_no": orig["rcept_no"], "amend_tags": tags,
+                "reason": "SAME_DAY_AMENDMENT"}
+    if rcept_no == orig["rcept_no"]:
+        return {"grade": "A2R" if amends else "A2", "available_at": orig["date"], "original_rcept_no": orig["rcept_no"],
+                "amend_tags": tags, "reason": None}
+    for f in amends:
+        if f["rcept_no"] == rcept_no:
+            return {"grade": "B", "available_at": f["date"], "original_rcept_no": orig["rcept_no"], "amend_tags": tags,
+                    "reason": None}
+    return {"grade": "U", "available_at": None, "original_rcept_no": orig["rcept_no"], "amend_tags": tags,
+            "reason": "RCEPT_NOT_IN_PERIOD_HISTORY"}
+
+
+# ---------- 대조 판정 (G4-A04) ----------
+def compare_verdict(old, new_vals, currency: str | None = None):
+    """old: 기존 값(int|None), new_vals: 신규 후보 값 목록(중복 제거 전 가능).
+    신규 후보가 서로 다른 값 둘 이상이면 하나가 일치해도 EXACT 아님 → MULTI_CANDIDATE."""
+    nv = sorted({v for v in (new_vals or []) if v is not None})
+    if old is None and not nv:
+        return "NONE"
+    if not nv:
+        return "ONLY_OLD"
+    if old is None:
+        return "ONLY_NEW"
+    if len(nv) > 1:
+        return "MULTI_CANDIDATE"
+    d = abs(nv[0] - old)
+    if d == 0:
+        return "EXACT"
+    tol = tolerance(currency, old)
+    return "NEAR" if tol is not None and d <= tol else "DIFF"
+
+
+# ---------- 허용오차 (G4-A06) ----------
+def tolerance(currency: str | None, ref_value: int | None = None):
+    """원화만 반올림 허용오차(100만원 또는 값의 1e-6 중 큰 값). 원화가 아니거나 통화 미확인이면 허용오차 없음(None=정확 일치만)."""
+    if currency != "KRW":
+        return None
+    return max(10**6, abs(ref_value or 0) // 10**6)
+
+
+# ---------- 통화·단위 (G4-A01) ----------
+def currency_unit(cur: str | None):
+    """DART 재무 API·일괄다운로드 금액은 해당 통화의 기본 단위 정수. 통화가 없으면 미확인 → 격리."""
+    if not cur:
+        return None, "UNCONFIRMED", "CURRENCY_UNCONFIRMED"
+    return cur, f"{cur}_base_unit", None

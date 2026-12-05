@@ -1,0 +1,73 @@
+{
+ "compare_key": [
+  "corp_key",
+  "period_end",
+  "scope",
+  "item_std",
+  "value_kind",
+  "currency",
+  "unit"
+ ],
+ "total_keys": 4968927,
+ "verdicts_all": {
+  "EXACT": 1933661,
+  "ONLY_OLD": 261104,
+  "NEAR": 101,
+  "DIFF": 62,
+  "ONLY_NEW": 2773999
+ },
+ "verdicts_excl_SCE": {
+  "EXACT": 1933661,
+  "ONLY_OLD": 124627,
+  "NEAR": 101,
+  "DIFF": 62,
+  "ONLY_NEW": 2773999
+ },
+ "by_currency_excl_SCE": [
+  {
+   "currency": "KRW",
+   "verdict": "DIFF",
+   "len": 18
+  },
+  {
+   "currency": "KRW",
+   "verdict": "EXACT",
+   "len": 1929316
+  },
+  {
+   "currency": "KRW",
+   "verdict": "NEAR",
+   "len": 101
+  },
+  {
+   "currency": "KRW",
+   "verdict": "ONLY_NEW",
+   "len": 2772876
+  },
+  {
+   "currency": "KRW",
+   "verdict": "ONLY_OLD",
+   "len": 122124
+  },
+  {
+   "currency": "USD",
+   "verdict": "DIFF",
+   "len": 44
+  },
+  {
+   "currency": "USD",
+   "verdict": "EXACT",
+   "len": 4345
+  },
+  {
+   "currency": "USD",
+   "verdict": "ONLY_NEW",
+   "len": 1123
+  },
+  {
+   "currency": "USD",
+   "verdict": "ONLY_OLD",
+   "len": 2503
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+id,priority,finding,evidence_status,fix
+A01,P0,미확인 정정 태그 B 승격,합성 반례 재현,화이트리스트, 미확인 U
+A02,P0,UNKNOWN 및 공백 통화 허용,합성 반례 재현,원천 통화 단위 검증
+A03,P0,API/XBRL 경로 합성 수익 및 원본 통화 상속,정적 위험,전 경로 의미 guard, 원문 unit
+A04,P0,지주사 시점 소급 위험,정적 위험 및 102 목록 집계,법인 known_at·valid_from/to
+A05,P0,정정 fact 누락시 오래된 적격 판 fallback,정적 위험,latest valid receipt 없으면 BLOCKED
+A06,P1,요약 JSON/CSV 29건 불일치,산출물 확인,동일 run_id 및 M1 표본 재대사
+A07,P0,연결/별도 1177 전환 연속성,원천 미확보,모든 영향창 격리
+A08,P0,현재 법인 매핑과 생존편향,정적 위험,historical universe 및 유효기간
+A09,P0,최초 공시 누락 112 및 동일일 29,보고 미해결,원장 복원; U 유지
+A10,P1,37회귀 및 원본 ZIP/응답 미검증,실행 보류,원천 제공 후 전수 재현
+A11,P0,노출 키 회전 증거 미확보,기존 장부,CEO 회전 확인
+A12,P0,회계 57/단위 517 격리 누출 미증명,부분 재현,원천 확인 및 anti-join

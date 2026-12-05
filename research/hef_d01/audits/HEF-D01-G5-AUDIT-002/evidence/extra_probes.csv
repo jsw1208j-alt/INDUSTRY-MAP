@@ -1,0 +1,10 @@
+case,actual,expected,status
+058630 original,U,U,PASS
+058630 amendment,B,B,PASS
+084870 original,U,U,PASS
+084870 amendment,B,B,PASS
+unknown amendment tag,B,U,FAIL
+missing receipt,U,U,PASS
+invalid currency,null,CURRENCY_UNCONFIRMED,FAIL
+whitespace currency,null,CURRENCY_UNCONFIRMED,FAIL
+multi-candidate,MULTI_CANDIDATE,MULTI_CANDIDATE,PASS

@@ -1,0 +1,19 @@
+basis,currency,check,n,tol,pass,rate,material
+all_scopes,KRW,A=L+E,176194,0,175880,0.998218,
+all_scopes,KRW,A=L+E,176194,1000,176072,0.999308,
+all_scopes,KRW,A=L+E,176194,1000000,176108,0.999512,
+all_scopes,KRW,A=L+E material(>1e6 KRW & >0.1%),176194,,,,57
+all_scopes,KRW,GP=Rev-COGS,156139,0,156100,0.99975,
+all_scopes,KRW,GP=Rev-COGS,156139,1000,156100,0.99975,
+all_scopes,KRW,GP=Rev-COGS,156139,1000000,156101,0.999757,
+all_scopes,non-KRW,A=L+E,1236,0,1224,0.990291,
+all_scopes,non-KRW,GP=Rev-COGS,1141,0,1141,1.0,
+selected_scope,KRW,A=L+E,97992,0,97763,0.997663,
+selected_scope,KRW,A=L+E,97992,1000,97914,0.999204,
+selected_scope,KRW,A=L+E,97992,1000000,97937,0.999439,
+selected_scope,KRW,A=L+E material(>1e6 KRW & >0.1%),97992,,,,39
+selected_scope,KRW,GP=Rev-COGS,87992,0,87966,0.999705,
+selected_scope,KRW,GP=Rev-COGS,87992,1000,87966,0.999705,
+selected_scope,KRW,GP=Rev-COGS,87992,1000000,87966,0.999705,
+selected_scope,non-KRW,A=L+E,946,0,934,0.987315,
+selected_scope,non-KRW,GP=Rev-COGS,896,0,896,1.0,

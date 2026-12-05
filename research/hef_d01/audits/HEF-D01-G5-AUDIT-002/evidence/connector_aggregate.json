@@ -1,0 +1,97 @@
+{
+  "base": "ef141e8b6d6093105afd29312af1bebd33fc50e1",
+  "api": {
+    "rows": 50,
+    "distinct_corp": 50,
+    "verdicts": {
+      "EXACT": 46,
+      "HISTORY_OR_RECEIPT_UNVERIFIED": 2,
+      "REVENUE_LABEL_INCLUDES_EQUITY_METHOD": 2
+    },
+    "exact_by_chain": {
+      "CORRECTED": 13,
+      "UNCORRECTED": 33
+    },
+    "exact_hash_format_valid": true,
+    "raw_response_rehashed": false
+  },
+  "holding": {
+    "count": 102,
+    "groups": {
+      "true|false": 95,
+      "true|true": 4,
+      "false|true": 3
+    },
+    "first_evidence_after_2019": 6,
+    "e2_rows": 1201
+  },
+  "accounting": {
+    "count": 57,
+    "stock_codes": 49,
+    "scope": {
+      "CFS": 31,
+      "OFS": 26
+    },
+    "material": 57,
+    "abs_gap_ge_1bn": 30,
+    "relative_gap_ge_10pct": 8,
+    "source": "Gate3 ledger; identity with Gate5 gaps not proven"
+  },
+  "pit_json": {
+    "window": "전체",
+    "eligible_firms": 551,
+    "eligible_firm_quarters": 20525,
+    "eligible_revenue_obs": 20269,
+    "eligible_opincome_obs": 20516,
+    "firm_quarters_total": 20651,
+    "A2": 18240,
+    "A2R": 114,
+    "B": 2171,
+    "U": 126,
+    "A1_original_restored": 431,
+    "group": "기존561(12월결산)"
+  },
+  "pit_csv": [
+    {
+      "window": "전체",
+      "eligible_firms": "551",
+      "eligible_firm_quarters": "20496",
+      "eligible_revenue_obs": "20241",
+      "eligible_opincome_obs": "20487",
+      "firm_quarters_total": "20651",
+      "A2": "18240",
+      "A2R": "85",
+      "B": "2171",
+      "U": "155",
+      "A1_original_restored": "431",
+      "group": "기존561(12월결산)"
+    },
+    {
+      "window": "전체",
+      "eligible_firms": "0",
+      "eligible_firm_quarters": "0",
+      "eligible_revenue_obs": "0",
+      "eligible_opincome_obs": "0",
+      "firm_quarters_total": "",
+      "A2": "",
+      "A2R": "",
+      "B": "",
+      "U": "",
+      "A1_original_restored": "",
+      "group": "신규(561 밖)"
+    }
+  ],
+  "execution": {
+    "upstream_regression_pass": 12,
+    "upstream_not_run": 37,
+    "extra_probes_pass": 6,
+    "extra_probes_fail": 3,
+    "reference_prototype_pass": 16,
+    "raw_zip_access": false,
+    "l2_store_rebuild": false,
+    "dart_calls": 0,
+    "colab": 0,
+    "actions_requested": 0,
+    "m1_training": 0
+  }
+}

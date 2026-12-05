@@ -259,7 +259,7 @@ SEC_LAG_DAYS = 120      # 10-K 주요 고객: 회계기간 말일 + 120일이 �
 PIT_V = 1               # 그날 기준 규칙 판 (이 판으로 만든 track.json 의 live 표본만 다음 실행에서 고정해 이어받는다)
 
 
-def pit_world(graph, facts, rules=None):
+def pit_world(graph, facts, rules=None, pit=None, pit_mode="strict"):
     """'그날 → 그날 기준 번짐 그래프' 함수 (HEF-T01 F-011). 계약 비중은 weights.build(today=그날)로 다시 센다"""
     import customers as CU  # noqa: E402
     import weights as W  # noqa: E402
@@ -294,7 +294,7 @@ def pit_world(graph, facts, rules=None):
             lag = (dt.date.fromisoformat(day) - dt.timedelta(days=SEC_LAG_DAYS)).isoformat()
             sc = {k: v for k, v in sec.items() if (v.get("date") or "9999") < lag}
             cache[day] = SR.make(graph, facts, weights=w, customers={"pairs": c}, rules=rules, sec={"pairs": sc},
-                                 as_of=day, core_dates=core_dates)
+                                 as_of=day, core_dates=core_dates, pit=pit, pit_mode=pit_mode)
         return cache[day]
     return at
 

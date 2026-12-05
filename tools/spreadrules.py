@@ -132,14 +132,28 @@ class Partner(tuple):
 
 
 class Graph:
-    def __init__(self, graph, rules=None, pair=None, direct=None, is_ent=None, as_of=None):
+    def __init__(self, graph, rules=None, pair=None, direct=None, is_ent=None, as_of=None, pit=None, pit_mode="strict"):
+        """as_of 가 있으면 그날 기준 그래프 (HEF-T01 F-011, PLN-001 §3.3): 구성 판본 원장(pit, 기본 data/pit/cfg_versions.json)에
+        그날 전에 있던 관계선·속성·묶음 구성원만 쓴다. 원장에 없는 것은 '지금 처음 안 것'이라 쓰지 않는다.
+        pit_mode='strict'(STRICT_OPERATIONAL, 기본) | 'evidence'(PUBLIC_EVIDENCE — 관계선을 공시 근거 최초일부터. 역사 복원 연구 전용)"""
         self.ins, self.outs, self.peers_of = {}, {}, {}
+        if as_of and pit is None:
+            import cfg_ledger as CFG  # noqa: E402
+            pit = CFG.book_cached()
+        if as_of:
+            import cfg_ledger as CFG  # noqa: E402,F811
+            self.pit_mode = pit_mode
+            self.held = {"PIT_UNKNOWN_AVAILABILITY": 0}
         self.R = Rules(rules) if rules else None
         self.pair, self.direct = pair, direct
         self.core = {}
         names = (graph or {}).get("names") or {}
         self.is_ent = is_ent or (lambda i: len(names.get(i) or ()) > 1 and names[i][1] == "—")
         for e in (graph or {}).get("edges") or []:
+            if as_of:
+                e = self._pit_edge(e, as_of, pit, pit_mode, CFG)
+                if e is None:
+                    continue
             if len(e) > 4 and isinstance(e[4], dict) and e[4].get("ended") and not as_of:
                 continue                                   # 끝난 날을 모르는 'ended' 는 지금 화면에서만 뺀다 (과거 기준이면 그날엔 있었을 수 있음)
             if len(e) > 4 and isinstance(e[4], dict) and e[4].get("rej"):     # 관계선 검수에서 기각 (spread.js 와 같게)
@@ -147,8 +161,6 @@ class Graph:
                 # HEF-T01 F-011: 과거 기준이면 기각은 결정일 다음 날부터만 (내부 검수는 결정 시각 이후에만 적용 — T02 §4)
                 if not (as_of and isinstance(rj, str) and rj >= as_of):
                     continue
-            if as_of and len(e) > 4 and isinstance(e[4], dict) and e[4].get("avail") and str(e[4]["avail"]) >= as_of:
-                continue                                   # HEF-T01 F-011: 그날 뒤에 공개된 관계 (가용 시각이 있는 선)
             if len(e) > 4 and isinstance(e[4], dict) and e[4].get("until") and str(e[4]["until"]) < (as_of[:7] if as_of else TODAY):
                 continue
             if len(e) > 4 and isinstance(e[4], dict) and e[4].get("core"):
@@ -157,6 +169,8 @@ class Graph:
             self.ins.setdefault(e[1], []).append(e)
         # 묶음 고객군(config/entity_members.json → graph.json groups): spread.js build 와 같은 순서로 붙인다
         for g, members in ((graph or {}).get("groups") or {}).items():
+            if as_of:                                      # 그날 전에 그 묶음에 들어 있던 회사만 (나중에 들어온 회사로 과거 선이 생기지 않게)
+                members = [m for m in members if m in CFG.members_at(pit, g, as_of)]
             for m in members:
                 for e in list(self.ins.get(g) or []):
                     if e[0] != m:
@@ -169,6 +183,24 @@ class Graph:
                 continue
             for i in p.get("m") or []:
                 self.peers_of.setdefault(i, []).append(p)
+
+    def _pit_edge(self, e, as_of, pit, mode, CFG):
+        """그날 기준 관계선 하나 → 그날 효력 속성으로 바꾼 선 | None (그날 쓸 수 없음)"""
+        key = e[0] + ">" + e[1]
+        meta = e[4] if len(e) > 4 and isinstance(e[4], dict) else {}
+        if not CFG.edge_ok(pit, key, as_of, mode):
+            self.held["PIT_UNKNOWN_AVAILABILITY"] += 1
+            return None
+        if meta.get("avail") and str(meta["avail"]) >= as_of:
+            return None                                    # 생산자가 적은 가용 시각이 그날 뒤
+        m = {k: v for k, v in meta.items() if k not in CFG.ATTRS or k == "avail"}
+        for a in CFG.ATTRS:
+            if a == "avail":
+                continue
+            v = CFG.attr_at(pit, key, a, as_of)            # 그날 전에 설정된 값만. 설정일을 모르면 '지금 안 것' → 없음
+            if v is not None:
+                m[a] = v
+        return [e[0], e[1], e[2], e[3] if len(e) > 3 else [], m]
 
     @staticmethod
     def _pick(lst, idx, chain, strict):
@@ -427,7 +459,8 @@ def direct_fn(facts, days=1, past_only=False):
     return g
 
 
-def make(graph, facts=(), weights=None, customers=None, rules=None, sec=None, as_of=None, core_dates=None):
+def make(graph, facts=(), weights=None, customers=None, rules=None, sec=None, as_of=None, core_dates=None,
+         pit=None, pit_mode="strict"):
     """저장소 파일로 번짐 그래프를 만든다 (레이더·조용한 종목·공시보다 먼저가 같이 쓴다).
     facts 를 주면 '직접 증거 우선'(그 무렵 그 회사 자기 사실과 반대면 번진 방향을 지움)을 켠다.
     as_of(YYYY-MM-DD)를 주면 그날 기준 그래프 (HEF-T01 F-011): 직접 증거는 그날까지만, 끝난 관계(until)는 그날 달 기준,
@@ -442,7 +475,8 @@ def make(graph, facts=(), weights=None, customers=None, rules=None, sec=None, as
     customers = customers if customers is not None else load("data/customers.json")
     sec = sec if sec is not None else load("data/customers_sec.json")
     G = Graph(graph, rules=rules, pair=pair_fn(weights, customers, sec),
-              direct=direct_fn(list(facts), past_only=bool(as_of)) if facts else None, as_of=as_of)
+              direct=direct_fn(list(facts), past_only=bool(as_of)) if facts else None, as_of=as_of,
+              pit=pit, pit_mode=pit_mode)
     if as_of:
         cd = core_dates or {}
         G.core = {k: v for k, v in G.core.items() if (cd.get(k) or "9999") < as_of}

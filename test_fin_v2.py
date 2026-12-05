@@ -413,6 +413,19 @@ class PitCardShareClass(unittest.TestCase):
         self.assertEqual((sh["common"], sh["pref"], hold), (1_000_000, 200, {}))
 
 
+class IndustryAsOf(unittest.TestCase):
+    """HEF-T01 F-011 (PLN-001 §3.3): 성적표의 산업 소속은 구성 판본 원장에서 그날 전에 있던 것만"""
+
+    def test_chains_at(self):
+        import screen_eval as SE
+        pit = {"industry": {"a": {"semi": [["2026-11-08", None]]}, "b": {"semi": [["2025-01-01", "2026-01-01"]]}}}
+        ch = [{"id": "semi", "companies": ["a", "b", "c"]}]
+        SE.IND_HOLD.clear()
+        self.assertEqual(SE.chains_at(ch, "2025-06-01", pit=pit)[0]["companies"], ["b"])
+        self.assertEqual(SE.chains_at(ch, "2026-12-01", pit=pit)[0]["companies"], ["a"])   # b 는 빠졌고, c 는 원장에 없음
+        self.assertEqual(SE.IND_HOLD["PIT_INDUSTRY_UNKNOWN"], 4)
+
+
 class PriceBasisMonitor(unittest.TestCase):
     """HEF-T01 F-003: 원천의 소급 가격 조정 감시"""
 

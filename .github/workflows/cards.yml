@@ -65,6 +65,9 @@ jobs:
       - name: 분기 손익 판본 원장 (HEF-T01 F-007, 추가 전용)
         if: always()
         run: python tools/fin_ledger.py || echo "판본 원장 실패 (카드는 그대로 저장, 과거 평가는 지난 판본만 씀)"
+      - name: 구성 판본 원장 (HEF-T01 F-011 — 관계선·묶음·별칭·산업 소속을 오늘 날짜로 덧붙임)
+        if: always()
+        run: python tools/cfg_ledger.py || echo "구성 원장 실패 (과거 평가는 지난 원장만 씀)"
 
       - name: 시점별 주식 수 이력 (HEF-T01 F-003 — 새 정기보고서만, 받은 보고서는 다시 안 받음)
         if: always()

@@ -206,7 +206,12 @@ def build(today=None):
     pooled = {k: {g: [] for g in range(1, 6)} for k in GROUPS}
     common = {a: [] for a, _ in PAIRS}
     for day in dates:
-        g1 = E.grades_at(day, P, cos, chains, cards)
+        ch_day = E.chains_at(chains, day)                   # HEF-T01 F-011: 그날 기준 산업 소속
+        member = {}
+        for c in ch_day:
+            for co in c.get("companies") or []:
+                member.setdefault(co, []).append(c["id"])
+        g1 = E.grades_at(day, P, cos, ch_day, cards)
         G = {"fin_v1": g1["fin"], "val_v1": g1["val"]}
         G.update(v2_grades(day, P, cards, member, cfg))
         fwd = {}

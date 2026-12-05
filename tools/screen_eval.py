@@ -138,6 +138,24 @@ FIN_HOLD = {}  # 분기 손익 판본을 그날 기준으로 못 고른 (종목�
 HOLD = {}      # 가치 축 보류 사유별 (종목×날짜) 수 — PIT_SHARES_UNAVAILABLE / _STALE / PIT_PRICE_BASIS_UNPROVEN
 
 
+IND_HOLD = {}   # 산업 소속을 그날 기준으로 증명 못 해 뺀 (종목×산업×날짜) 수
+
+
+def chains_at(chains, day, pit=None):
+    """HEF-T01 F-011 (PLN-001 §3.3): 산업 소속은 구성 판본 원장에서 그날 전에 있던 것만 (STRICT_OPERATIONAL).
+    지금 소속으로 과거 업종 등급·재무 업종 비교를 매기면 미래 정보다. 원장에 없는 소속은 쓰지 않는다"""
+    import cfg_ledger as CFG  # noqa: E402
+    pit = pit if pit is not None else CFG.book_cached()
+    out = []
+    for c in chains:
+        keep = [co for co in c.get("companies") or [] if c.get("id") in CFG.industry_at(pit, co, day)]
+        n = len(c.get("companies") or []) - len(keep)
+        if n:
+            IND_HOLD["PIT_INDUSTRY_UNKNOWN"] = IND_HOLD.get("PIT_INDUSTRY_UNKNOWN", 0) + n
+        out.append(dict(c, companies=keep))
+    return out
+
+
 def grades_at(day, P, cos, chains, cards):
     """day 종가까지 알 수 있었던 것으로 갈래별 등급: {갈래: {종목: 등급}}"""
     out = {"trend_new": {}, "trend_old": {}, "ind_new": {}, "ind_old": {}, "val": {}, "fin": {}}
@@ -244,7 +262,7 @@ def build(today=None):
     per_date = {k: [] for k in LABEL}
     pooled = {k: {g: [] for g in range(1, 6)} for k in LABEL}
     for day in dates:
-        G = grades_at(day, P, cos, chains, cards)
+        G = grades_at(day, P, cos, chains_at(chains, day), cards)
         for key, gm in G.items():
             gx, fx = [], []
             by = {g: [] for g in range(1, 6)}
@@ -282,7 +300,12 @@ def build(today=None):
         res["fin"]["hold_note"] = "분기 손익은 판본 원장(data/pit/fin_versions.json)에서 그날 알 수 있었던 판본만 씀. 없거나 충돌하면 매기지 않음"
     if HOLD:                                                  # HEF-T01 F-003: 그날 주식 수를 확인 못 해 가치 축을 매기지 않은 (종목×날짜)
         res["val"]["hold"] = dict(sorted(HOLD.items()))
-        res["val"]["hold_note"] = "그날까지 공시된 주식 수 × 가격 기준 계수로 계산. 주식 수가 없거나 감시 시작 전 큰 변화를 입증 못 하면 매기지 않음 (data/pit/shares_hist.json·price_basis.json)"
+        res["val"]["hold_note"] = ("그날까지 공시된 주식 수 × 가격 기준 계수로 계산. 가격 기준(관측 종가 또는 감시 원장)이 그날과 보고서 기준일을 "
+                                   "덮지 못하거나, 그 사이 가격 조정 사건이 있으면 매기지 않음 (data/pit/shares_hist.json·price_basis.json·price_obs.json)")
+    if IND_HOLD:                                              # HEF-T01 F-011: 그날 산업 소속을 증명 못 해 업종 비교에서 뺀 수
+        for key in ("ind_old", "ind_new"):
+            res[key]["hold"] = dict(sorted(IND_HOLD.items()))
+            res[key]["hold_note"] = "산업 소속은 구성 판본 원장(data/pit/cfg_versions.json)에서 그날 전에 있던 것만 (지금 소속은 미래 정보)"
     if not res["val"]["dates"]:
         res["val"]["text"] = TEXT["none"] + " — 그날 기준 주식 수 이력이 아직 모자람 (산정 보류)"
     if not res["fin"]["dates"]:

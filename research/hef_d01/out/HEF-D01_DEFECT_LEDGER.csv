@@ -18,4 +18,4 @@ D01-G3-02,Claude G3,P0,pre-2019 taxonomy prefix 'ifrs_' missed by standard mappi
 D01-G3-03,Claude G3,P1,financial-sector firms absent from bulk before 2023 Q3,OPEN (source limit),banks/insurers/securities appear from 2023 Q3 (financial variant files); 2023 Q3 entry spike 196 is format change not listings; use fshist/API for financials
 D01-G3-04,Claude G3,P1,header mislabel spans 2023Q2-2026Q3 PL/CF financial variants (168 members),HANDLED,override verified 24406/24406 comparable values equal cumulative across 10 quarters
 D01-G3-05,Claude G3,P1,exit count low (376 codes over 2015Q4-2026Q2),OPEN,needs official delisting statistics to judge completeness; survivorship not claimed
-D01-G3-06,Claude G3,P1,corp_code mapping not built,BLOCKED,OpenDART corpCode 1 call approved but API key not available in workspace
+D01-G3-06,Claude G3,P1,corp_code mapping,DONE (partial verify),"corpCode 2 calls (1 truncated). 3119 bulk codes all found in corpCode (delisted codes retained); VERIFIED 2741 (code+normalized name match, no gap), CANDIDATE 378 (name change or gap) not counted as verified"

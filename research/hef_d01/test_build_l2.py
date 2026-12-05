@@ -13,7 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 def row(**kw):
     base = {"stock_code": "000001", "scope": "CFS", "fy_end_month": "12", "period_end": "2017-12-31",
-            "report_type": "사업보고서", "statement": "PL", "item_code": "ifrs_Revenue", "role": "cur_cum",
+            "report_type": "사업보고서", "statement": "PL", "item_code": "ifrs_Revenue", "item_name": "매출액", "role": "cur_cum",
             "value_int": 100, "currency": "KRW", "corp_name": "가", "market": "코스닥", "ind_code": "1",
             "industry_variant": "일반", "file_year": 2017, "file_q": 4, "file_generated": "20241115030423",
             "src_sha256": "x" * 64, "flags": "", "member": "m.txt", "line_no": 2, "col_index": 12,

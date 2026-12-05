@@ -1,0 +1,75 @@
+"""build_l2 회귀 시험: 식별 불가 격리, 별칭, 충돌 격리, 비-PIT 표시, 연결·별도 비합산."""
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+import polars as pl
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def row(**kw):
+    base = {"stock_code": "000001", "scope": "CFS", "fy_end_month": "12", "period_end": "2017-12-31",
+            "report_type": "사업보고서", "statement": "PL", "item_code": "ifrs_Revenue", "role": "cur_cum",
+            "value_int": 100, "currency": "KRW", "corp_name": "가", "market": "코스닥", "ind_code": "1",
+            "industry_variant": "일반", "file_year": 2017, "file_q": 4, "file_generated": "20241115030423",
+            "src_sha256": "x", "flags": ""}
+    base.update(kw)
+    return base
+
+
+class TestL2(unittest.TestCase):
+    def setUp(self):
+        self.d = tempfile.mkdtemp()
+        os.makedirs(os.path.join(self.d, "l1", "values"))
+
+    def tearDown(self):
+        shutil.rmtree(self.d)
+
+    def build(self, rows):
+        pl.DataFrame(rows, schema_overrides={"value_int": pl.Int64}).write_parquet(os.path.join(self.d, "l1", "values", "a.parquet"))
+        out = os.path.join(self.d, "l2")
+        subprocess.run([sys.executable, "-W", "ignore", os.path.join(HERE, "build_l2.py"), os.path.join(self.d, "l1"), out],
+                       check=True, capture_output=True)
+        return out
+
+    def test_identity_null_code_quarantined(self):
+        out = self.build([row(), row(stock_code="null", corp_name="나"), row(stock_code="null", corp_name="다", value_int=5)])
+        v = pl.read_parquet(os.path.join(out, "values", "a.parquet"))
+        self.assertEqual(v["stock_code"].to_list(), ["000001"])
+        u = pl.read_parquet(os.path.join(out, "identity_unresolved", "a.parquet"))
+        self.assertEqual(u.height, 2)
+
+    def test_alias_and_flags(self):
+        out = self.build([row()])
+        v = pl.read_parquet(os.path.join(out, "values", "a.parquet"))
+        self.assertEqual(v["item_std"][0], "ifrs-full_Revenue")
+        self.assertEqual(v["item_code"][0], "ifrs_Revenue")  # 원래 코드 보존
+        self.assertFalse(v["pit_eligible"][0])
+        self.assertEqual(v["source"][0], "bulk_latest")
+        w = pl.read_parquet(os.path.join(out, "l2_core_wide.parquet"))
+        self.assertEqual(w["revenue__cur_cum"][0], 100)
+
+    def test_conflict_quarantined(self):
+        out = self.build([row(), row(value_int=101, corp_name="가")])
+        self.assertFalse(os.path.exists(os.path.join(out, "values", "a.parquet")) and
+                         pl.read_parquet(os.path.join(out, "values", "a.parquet")).height > 0)
+        c = pl.read_parquet(os.path.join(out, "conflicts", "a.parquet"))
+        self.assertEqual(c.height, 1)
+
+    def test_scopes_not_summed(self):
+        out = self.build([row(), row(scope="OFS", value_int=40)])
+        w = pl.read_parquet(os.path.join(out, "l2_core_wide.parquet")).sort("scope")
+        self.assertEqual(w["revenue__cur_cum"].to_list(), [100, 40])
+
+    def test_magnitude_excluded(self):
+        out = self.build([row(), row(item_code="ifrs_CostOfSales", value_int=3 * 10**15, flags="MAGNITUDE_SUSPECT")])
+        v = pl.read_parquet(os.path.join(out, "values", "a.parquet"))
+        self.assertEqual(v.height, 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

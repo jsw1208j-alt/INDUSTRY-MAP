@@ -1,0 +1,78 @@
+{
+ "parse": {
+  "files": 176,
+  "file_status": {
+   "PARSED": 132,
+   "RAW_ONLY": 44
+  },
+  "member_status": {
+   "OK": 508,
+   "RAW_ONLY_CE": 196,
+   "HEADER_MISLABEL": 168
+  },
+  "values": 50737793,
+  "quarantine": 1172,
+  "raw_lines": 27987397,
+  "failed": 0,
+  "secs": 664,
+  "peak_mb": 2776,
+  "quarantine_reasons": {
+   "HEADER_MISLABEL_UNVERIFIED_COLUMN": 1172
+  }
+ },
+ "unique_codes_all": 3119,
+ "unique_codes_latest_quarter": 2743,
+ "latest_in561": 549,
+ "latest_new_candidates": 2194,
+ "ever_new_candidates": 2559,
+ "codes_last_seen_before_latest": 376,
+ "identity_confidence": {
+  "HIGH": 2222,
+  "MEDIUM": 654,
+  "LOW": 243
+ },
+ "accounting": [
+  {
+   "check": "A=L+E",
+   "n": 177430,
+   "tol_won": 0,
+   "pass_rate": 0.998163,
+   "count": null
+  },
+  {
+   "check": "A=L+E",
+   "n": 177430,
+   "tol_won": 1000,
+   "pass_rate": 0.999307,
+   "count": null
+  },
+  {
+   "check": "A=L+E",
+   "n": 177430,
+   "tol_won": 1000000,
+   "pass_rate": 0.999515,
+   "count": null
+  },
+  {
+   "check": "A=L+E material",
+   "n": 177430,
+   "tol_won": null,
+   "pass_rate": null,
+   "count": 57
+  },
+  {
+   "check": "GP=Rev-COGS",
+   "n": 157280,
+   "tol_won": 0,
+   "pass_rate": 0.999752,
+   "count": null
+  },
+  {
+   "check": "GP=Rev-COGS",
+   "n": 157280,
+   "tol_won": 1000000,
+   "pass_rate": 0.999758,
+   "count": null
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "files": 176,
+ "file_status": {
+  "PARSED": 132,
+  "RAW_ONLY": 44
+ },
+ "member_status": {
+  "OK": 508,
+  "RAW_ONLY_CE": 196,
+  "HEADER_MISLABEL": 168
+ },
+ "values": 50737793,
+ "quarantine": 1172,
+ "raw_lines": 27987397,
+ "failed": 0,
+ "secs": 664,
+ "peak_mb": 2776,
+ "quarantine_reasons": {
+  "HEADER_MISLABEL_UNVERIFIED_COLUMN": 1172
+ }
+}

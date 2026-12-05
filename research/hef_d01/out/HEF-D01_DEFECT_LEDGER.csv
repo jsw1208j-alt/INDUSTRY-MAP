@@ -1,0 +1,15 @@
+id,source,grade,title,status,fix_or_evidence
+D01-F01,lab audit G3-AUTH-001,P0,checkpoint keyed by file name,FIXED v0.2.0,key=(src sha256 parser_version schema_version); test_F01_key_is_hash_not_name
+D01-F02,lab audit G3-AUTH-001,P0,skip despite missing output,FIXED v0.2.0,outputs sha256 re-verified before skip; atomic tmp->verify->replace; test_F02 test_atomic_no_tmp_left. Gate2 "recovery test" had actually reproduced this bug
+D01-F03,lab audit G3-AUTH-001,P1->P0 (measured),float storage,FIXED v0.2.0,Int64 value_int; 287 sample values exceeded 2^53 under v0.1; test_F03_integer_precision
+D01-F04,lab audit G3-AUTH-001,P1,CE marked DONE without parsing,FIXED v0.2.0,file_status RAW_ONLY; CE dedicated parser still OPEN (Gate 3)
+D01-F05,lab audit G3-AUTH-001,P1,raw line truncated / empty cells dropped,FIXED v0.2.0,rows table keeps full raw_line per line; values carry line_no col_index header_raw; test_F05
+D01-F06,lab audit G3-AUTH-001,P1,weak header defence,FIXED v0.2.0,header registry; unknown schema -> quarantine; unnamed-column values -> quarantine; tests
+D01-F07,lab audit G3-AUTH-001,P1,no reproducible verification code,FIXED v0.2.0,verify_g2.py reproduces Gate2 numbers exactly (out/verify/summary.json)
+D01-G2-01,Claude G2,P1,2026 3Q financial-variant PL/CF header mislabel,HANDLED explicit,'당기 Q말'->cur_cum flagged HEADER_OVERRIDE; evidence PL 1158/1158 and CF 1310/1310 equal fshist cumulative; other columns quarantined (118)
+D01-G2-02,Claude G2,P1,source unit anomaly (values x1e6),OPEN,MAGNITUDE_SUSPECT flag >=2e15 won: 517 values 3 firms (소프트센 032680 에이아이비트 039230 3S 060310); excluded from L2 pending review
+D01-G2-03,Claude G2,P1,no corp_code / rcept_no / filing date in bulk; stock code with multiple names,OPEN,needs valid-time identity map (Gate 3)
+D01-G2-04,Claude G2,P1,non-December FY period alignment,OPEN,file quarter != fiscal quarter
+D01-G2-05,Claude G2,P1,cross-file cumulative inconsistency,OPEN rule,156/7959 in 2022 3Q; no auto-differencing -> quarantine
+D01-G2-06,Claude G2,P2,A=L+E material gaps,OPEN,5 cases review list
+D01-G2-07,Claude G2,P2,XBRL fact bulk 2026_1Q provenance,OPEN,separate study (G3-AUTH art.7)

@@ -1,0 +1,195 @@
+{
+ "fshist": [
+  {
+   "sj": "BS",
+   "verdict": "DIFF",
+   "len": 3
+  },
+  {
+   "sj": "BS",
+   "verdict": "EXACT",
+   "len": 130527
+  },
+  {
+   "sj": "BS",
+   "verdict": "FS_NULL",
+   "len": 1534
+  },
+  {
+   "sj": "BS",
+   "verdict": "NO_BULK",
+   "len": 708
+  },
+  {
+   "sj": "CF",
+   "verdict": "EXACT",
+   "len": 105394
+  },
+  {
+   "sj": "CF",
+   "verdict": "FS_NULL",
+   "len": 6411
+  },
+  {
+   "sj": "CF",
+   "verdict": "NO_BULK",
+   "len": 713
+  },
+  {
+   "sj": "CIS",
+   "verdict": "DIFF",
+   "len": 1161
+  },
+  {
+   "sj": "CIS",
+   "verdict": "EXACT",
+   "len": 66089
+  },
+  {
+   "sj": "CIS",
+   "verdict": "FS_NULL",
+   "len": 776
+  },
+  {
+   "sj": "CIS",
+   "verdict": "NO_BULK",
+   "len": 410
+  },
+  {
+   "sj": "IS",
+   "verdict": "DIFF",
+   "len": 2
+  },
+  {
+   "sj": "IS",
+   "verdict": "EXACT",
+   "len": 8546
+  },
+  {
+   "sj": "IS",
+   "verdict": "FS_NULL",
+   "len": 53
+  },
+  {
+   "sj": "SCE",
+   "verdict": "DIFF",
+   "len": 4168
+  },
+  {
+   "sj": "SCE",
+   "verdict": "EXACT",
+   "len": 2979
+  },
+  {
+   "sj": "SCE",
+   "verdict": "FS_NULL",
+   "len": 1467
+  },
+  {
+   "sj": "SCE",
+   "verdict": "NO_BULK",
+   "len": 12341
+  }
+ ],
+ "restore": [
+  {
+   "bulk_verdict": "MATCH_CORRECTED",
+   "len": 133
+  }
+ ],
+ "accounting": [
+  {
+   "check": "A=L+E",
+   "n": 21506,
+   "tol_won": 0,
+   "pass_rate": 0.9981865525899749,
+   "count": null
+  },
+  {
+   "check": "A=L+E",
+   "n": 21506,
+   "tol_won": 1000,
+   "pass_rate": 0.9995350134846089,
+   "count": null
+  },
+  {
+   "check": "A=L+E",
+   "n": 21506,
+   "tol_won": 1000000,
+   "pass_rate": 0.9997210080907654,
+   "count": null
+  },
+  {
+   "check": "A=L+E material(>1e6 & >0.1%)",
+   "n": 21506,
+   "tol_won": null,
+   "pass_rate": null,
+   "count": 5
+  },
+  {
+   "check": "GP=Rev-COGS",
+   "n": 37409,
+   "tol_won": 0,
+   "pass_rate": 0.9995455639017349,
+   "count": null
+  },
+  {
+   "check": "2022 3Q 3m = 3Q cum - H1 cum",
+   "n": 7959,
+   "tol_won": 0,
+   "pass_rate": 0.973237843950245,
+   "count": 156
+  }
+ ],
+ "universe": [
+  {
+   "file_year": 2015,
+   "file_q": 4,
+   "firms": 1817,
+   "in561": 366,
+   "non_dec": 48
+  },
+  {
+   "file_year": 2016,
+   "file_q": 1,
+   "firms": 1811,
+   "in561": 364,
+   "non_dec": 42
+  },
+  {
+   "file_year": 2022,
+   "file_q": 1,
+   "firms": 2232,
+   "in561": 479,
+   "non_dec": 35
+  },
+  {
+   "file_year": 2022,
+   "file_q": 2,
+   "firms": 2289,
+   "in561": 492,
+   "non_dec": 50
+  },
+  {
+   "file_year": 2022,
+   "file_q": 3,
+   "firms": 2298,
+   "in561": 495,
+   "non_dec": 37
+  },
+  {
+   "file_year": 2022,
+   "file_q": 4,
+   "firms": 2355,
+   "in561": 503,
+   "non_dec": 54
+  },
+  {
+   "file_year": 2026,
+   "file_q": 3,
+   "firms": 2744,
+   "in561": 549,
+   "non_dec": 22
+  }
+ ]
+}

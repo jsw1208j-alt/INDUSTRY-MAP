@@ -54,11 +54,15 @@ class TestStore(unittest.TestCase):
                                                          "available_at": "2026-11-28", "revision_id": "r"}]}})
         os.makedirs(os.path.join(l2, "values"))
         os.makedirs(os.path.join(l2, "identity_unresolved"))
+        os.makedirs(os.path.join(l2, "revenue_composite"))
+        pl.DataFrame({"stock_code": ["000003"], "item_name": ["매출액 및 지분법손익"],
+                      "quarantine_reason": ["REVENUE_EQUITY_METHOD_COMPOSITE"]}).write_parquet(
+            os.path.join(l2, "revenue_composite", "a.parquet"))
         base = {"fy_end_month": "12", "period_end": "2018-12-31", "report_type": "사업보고서", "statement": "PL",
                 "item_code": "ifrs-full_ProfitLoss", "item_std": "ifrs-full_ProfitLoss", "role": "cur_cum", "currency": "KRW",
                 "scope": "CFS", "file_year": 2018, "file_q": 4, "rcept_no": "UNCONFIRMED", "pit_eligible": False,
                 "use_restriction": "BULK_LATEST_NON_PIT", "value_version": "v", "src_sha256": "s", "l1_refs": "r",
-                "parser_version": "p", "l2_version": "l"}
+                "parser_version": "p", "l2_version": "hef-d01-l2-0.2.1"}
         pl.DataFrame([dict(base, stock_code="000001", value_int=100), dict(base, stock_code="000003", value_int=555)],
                      schema_overrides={"value_int": pl.Int64}).write_parquet(os.path.join(l2, "values", "a.parquet"))
         pl.DataFrame({"x": [1]}).write_parquet(os.path.join(l2, "identity_unresolved", "a.parquet"))
@@ -101,6 +105,25 @@ class TestStore(unittest.TestCase):
         self.assertEqual(before, [(9, ["A1"])])
         after = self.q("select value, grades from value_asof('2020-05-01') where corp_key='00000001' and item_std='ifrs-full_ProfitLoss' and value_kind='cur_cum'")
         self.assertEqual(after, [(100, ["B"])])
+
+    def test_revenue_quarantine_auditable(self):
+        self.assertEqual(self.q("select stock_code, quarantine_reason from q_revenue_composite"),
+                         [("000003", "REVENUE_EQUITY_METHOD_COMPOSITE")])
+        self.assertEqual(self.q("select count(*) from bulk_latest where item_std='ifrs-full_Revenue'"), [(0,)])
+
+    def test_store_rejects_missing_quarantine(self):
+        l2 = os.path.join(self.d, "l2")
+        q = os.path.join(l2, "revenue_composite")
+        os.rename(q, q + ".hold")
+        try:
+            target = os.path.join(self.d, "unsafe.duckdb")
+            r = subprocess.run([sys.executable, os.path.join(HERE, "build_store.py"), target, l2, "b", "c", "d", "e"],
+                               capture_output=True, text=True)
+            self.assertNotEqual(r.returncode, 0)
+            self.assertIn("Revenue quarantine partitions", r.stderr)
+            self.assertFalse(os.path.exists(target))
+        finally:
+            os.rename(q + ".hold", q)
 
     def test_store_not_overwritten(self):
         r = subprocess.run([sys.executable, "-W", "ignore", os.path.join(HERE, "build_store.py"), self.store, "a", "b", "c", "d", "e"],

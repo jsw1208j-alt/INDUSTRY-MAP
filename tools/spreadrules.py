@@ -149,8 +149,13 @@ class Graph:
         self.core = {}
         names = (graph or {}).get("names") or {}
         self.is_ent = is_ent or (lambda i: len(names.get(i) or ()) > 1 and names[i][1] == "—")
+        seen_keys = set()
         for e in (graph or {}).get("edges") or []:
             if as_of:
+                k = CFG.ekey(e)
+                if k in seen_keys:                         # 같은 공급>고객|품목 줄이 둘이면 한 번만 (원장은 키 하나로 기록 — 중복 집계 방지)
+                    continue
+                seen_keys.add(k)
                 e = self._pit_edge(e, as_of, pit, pit_mode, CFG)
                 if e is None:
                     continue
@@ -186,7 +191,7 @@ class Graph:
 
     def _pit_edge(self, e, as_of, pit, mode, CFG):
         """그날 기준 관계선 하나 → 그날 효력 속성으로 바꾼 선 | None (그날 쓸 수 없음)"""
-        key = e[0] + ">" + e[1]
+        key = CFG.ekey(e)
         meta = e[4] if len(e) > 4 and isinstance(e[4], dict) else {}
         if not CFG.edge_ok(pit, key, as_of, mode):
             self.held["PIT_UNKNOWN_AVAILABILITY"] += 1

@@ -24,7 +24,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PATH = ROOT / "data" / "pit" / "cfg_versions.json"
-SCHEMA = 1
+SCHEMA = 2                                   # 2: 관계선 키에 품목 포함
 ATTRS = ("until", "ended", "rej", "core", "sole", "avail")
 MODES = ("strict", "evidence")
 
@@ -34,6 +34,11 @@ def _git(root, *a):
 
 
 FILES = ("map.html", "data/graph.json", "config/party_alias.json", "config/chains.json")
+
+
+def ekey(e):
+    """관계선 키 = 공급>고객|품목 (같은 두 회사 사이 새 품목은 새 관계선 — 쌍만으로 키를 잡으면 나중 품목이 예전 날짜를 얻는다)"""
+    return "%s>%s|%s" % (e[0], e[1], e[2] if len(e) > 2 else "")
 
 
 def snapshot(read):
@@ -47,12 +52,12 @@ def snapshot(read):
         g = None
     if isinstance(g, dict) and g.get("edges"):
         for e in g["edges"]:
-            snap["edges"][e[0] + ">" + e[1]] = e[4] if len(e) > 4 and isinstance(e[4], dict) else {}
+            snap["edges"][ekey(e)] = e[4] if len(e) > 4 and isinstance(e[4], dict) else {}
         snap["groups"] = g.get("groups") or {}
     else:
         m = re.search(r"^const E = (\[.*?\]);$", read("map.html") or "", re.M)
         if m:
-            snap["edges"] = {e[0] + ">" + e[1]: {} for e in json.loads(m.group(1))}
+            snap["edges"] = {ekey(e): {} for e in json.loads(m.group(1))}
     try:
         snap["alias"] = (json.loads(read("config/party_alias.json") or "{}") or {}).get("names") or {}
     except ValueError:
@@ -131,9 +136,14 @@ def build(root=ROOT, evidence=None):
 
 
 def add_evidence(book, evidence):
-    for k, info in (evidence or {}).items():
-        if k in book["edges"] and info.get("first") and info.get("g") in ("A", "B"):
-            book["edges"][k]["evidence_at"] = str(info["first"])[:10]
+    """edge_evidence 는 회사 쌍 단위 → 그 쌍의 모든 품목 선에 근거 최초일 (PUBLIC_EVIDENCE 연구 모드 전용)"""
+    by_pair = {}
+    for k in book["edges"]:
+        by_pair.setdefault(k.split("|", 1)[0], []).append(k)
+    for pair, info in (evidence or {}).items():
+        if info.get("first") and info.get("g") in ("A", "B"):
+            for k in by_pair.get(pair, []):
+                book["edges"][k]["evidence_at"] = str(info["first"])[:10]
 
 
 def load(path=None):
@@ -203,7 +213,7 @@ def alias_at(book, name, day):
 def ledger_for(graph, since):
     """시험·연구용: graph 의 모든 구성이 since 부터 있었다고 보는 원장 (실데이터 원장 대신 합성 그래프에 쓴다)"""
     book = empty()
-    snap = {"edges": {e[0] + ">" + e[1]: (e[4] if len(e) > 4 and isinstance(e[4], dict) else {}) for e in graph.get("edges") or []},
+    snap = {"edges": {ekey(e): (e[4] if len(e) > 4 and isinstance(e[4], dict) else {}) for e in graph.get("edges") or []},
             "groups": graph.get("groups") or {}, "alias": {}, "industry": set()}
     return update(book, snap, since)
 

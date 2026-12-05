@@ -3,6 +3,13 @@
 저장소의 실제 자료(카드·주가·원장)로 성적표의 등급 계산(screen_eval.grades_at, screen_eval_v2.v2_grades)을
 과거 날짜 몇 개에서 돌린 뒤, 그 날짜 이후에만 알 수 있는 자료를 원장에 넣고 다시 돌려 결과가 같은지 본다.
 (T02-SPEC §17 PIT-001·002·003·004·007·015, 순서 변경·중복 변형)
+
+모의 조건 (PLN-001 이후, 2026-12-05): 실제 원장 그대로면 과거 날짜는 전부 보류다 (재무 판본에 원천 식별자가 없고,
+시점 가격 원장은 이제 막 쌓이기 시작). 그러면 불변성 시험이 헛돈다. 그래서 실제 값이 계산 경로를 지나가도록
+  · 재무 판본: 옛 원천 날짜(evidence_at)를 원천 식별자로 입증됐다고 '가정'한 사본 (S4 재고정이 끝난 상태 흉내)
+  · 시점 가격 원장: 저장된 종가를 그날 관측값으로, 연속 감시를 2015년부터로 '가정'한 사본
+  · 주식 수 이력: 우선주 칸이 없는 행에 우선주 0 을 '가정'한 사본 (우선주 이력 재수집 전에는 v2 가치가 전부 보류)
+을 쓴다. 이 가정은 시험 안에서만 쓰며, 실제 원장·운영 결과에는 쓰지 않는다.
 """
 import copy
 import json
@@ -62,26 +69,59 @@ def run_all(ctx):
     return json.loads(json.dumps(out, sort_keys=True, default=str))
 
 
+def simulated_book(real):
+    """재무 판본 모의: evidence_at 이 있는 옛 판본을 원천 식별자로 입증됐다고 가정 (시험 전용)"""
+    b = copy.deepcopy(real)
+    for vs in b["cos"].values():
+        for v in vs:
+            if v.get("evidence_at"):
+                v.update(available_at=v["evidence_at"], basis="published", pinned=True, src=["sim"])
+    return b
+
+
+def simulated_obs(P):
+    """시점 가격 원장 모의: 저장된 종가를 그날 관측값으로, 연속 감시 2015-01-01 부터 (시험 전용)"""
+    out = {"cos": {}}
+    for cid, s in P.p.items():
+        out["cos"][cid] = {d: {"c": c, "at": d + "T08:00:00+00:00", "cs": "2015-01-01"}
+                           for d, c in zip(s.get("d") or [], s.get("c") or []) if c}
+    return out
+
+
 class FutureInjection(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        import price_obs as PO
+        cls.PO = PO
         if not (ROOT / "data" / "pit" / "fin_versions.json").exists():
             raise unittest.SkipTest("판본 원장 없음")
         cls.ctx = Ctx.get()
-        cls.real_book = FL.load()
+        cls.real_book = simulated_book(FL.load())
         FL._BOOK[str(FL.PATH)] = cls.real_book
-        cls.real_sh = PS.book()
-        # 가격 기준 감시는 병합 뒤 첫 주가 회차가 회사마다 시작일을 적는다. 시험은 그 뒤 상태(감시 중)를 흉내 낸다
+        cls.real_sh = copy.deepcopy(PS.book())
+        for rows in cls.real_sh.values():                      # 모의: 우선주 칸 없음 → 0 (시험 전용)
+            for r in rows:
+                r.setdefault("pref", 0)
+        PS._BOOK[PS.PATH] = cls.real_sh
         cls.real_pb = copy.deepcopy(PB.book_cached())
-        cls.real_pb["monitored_since"] = {c: "2026-12-04" for c in cls.ctx["cos"]}
         PB._BOOK[str(PB.PATH)] = cls.real_pb
         cls.real_P = cls.ctx["P"]
+        cls.real_po = simulated_obs(cls.real_P)
+        PO._BOOK[str(PO.PATH)] = cls.real_po
         cls.base = run_all(cls.ctx)
+
+    @classmethod
+    def tearDownClass(cls):
+        FL._BOOK.pop(str(FL.PATH), None)
+        PS._BOOK.pop(PS.PATH, None)
+        PB._BOOK.pop(str(PB.PATH), None)
+        cls.PO._BOOK.pop(str(cls.PO.PATH), None)
 
     def tearDown(self):
         FL._BOOK[str(FL.PATH)] = self.real_book
         PS._BOOK[PS.PATH] = self.real_sh
         PB._BOOK[str(PB.PATH)] = self.real_pb
+        self.PO._BOOK[str(self.PO.PATH)] = self.real_po
         self.ctx["P"] = self.real_P
 
     def _with_book(self, book):
@@ -104,8 +144,8 @@ class FutureInjection(unittest.TestCase):
             for v in list(vs):
                 for avail, basis, f in (("2099-01-01", "first_seen", v["published_at"]), (last, "published", last)):
                     x = {k: (val * 0.5 if isinstance(val, (int, float)) else val) for k, val in v["x"].items()}
-                    vs.append(dict(v, x=x, h="fut" + str(n), available_at=avail, basis=basis, published_at=f,
-                                   ingested_at=avail, revision_id=v["revision_id"] + "|fut%d" % n, n=n))
+                    vs.append(dict(v, x=x, content_hash="fut" + str(n), available_at=avail, basis=basis, published_at=f,
+                                   ingested_at=avail, revision_id=v["revision_id"] + "|fut%d" % n, n=n, evidence_at=avail))
                     n += 1
         self.assertEqual(self._with_book(b), self.base)
 
@@ -117,19 +157,21 @@ class FutureInjection(unittest.TestCase):
             for v in list(vs):
                 if v["available_at"] < first:
                     x = {k: (-abs(val) * 3 if k == "ni" and isinstance(val, (int, float)) else val) for k, val in v["x"].items()}
-                    vs.append(dict(v, x=x, h="ctl", available_at=first[:8] + "01" if first[8:] > "01" else v["available_at"],
+                    vs.append(dict(v, x=x, content_hash="ctl", available_at=first[:8] + "01" if first[8:] > "01" else v["available_at"],
                                    revision_id=v["revision_id"] + "|ctl", n=len(vs)))
         self.assertNotEqual(self._with_book(b)[first], self.base[first])
 
     # ── F-003 (재개방): 주식 수·가격 기준
-    def _with(self, sh=None, pb=None, P=None):
+    def _with(self, sh=None, pb=None, P=None, po=None):
         PS._BOOK[PS.PATH] = sh if sh is not None else self.real_sh
         PB._BOOK[str(PB.PATH)] = pb if pb is not None else self.real_pb
+        self.PO._BOOK[str(self.PO.PATH)] = po if po is not None else self.real_po
         self.ctx["P"] = P if P is not None else self.real_P
         try:
             return run_all(self.ctx)
         finally:
             PS._BOOK[PS.PATH], PB._BOOK[str(PB.PATH)], self.ctx["P"] = self.real_sh, self.real_pb, self.real_P
+            self.PO._BOOK[str(self.PO.PATH)] = self.real_po
 
     def _future_rows(self, mult):
         sh = copy.deepcopy(self.real_sh)
@@ -175,9 +217,18 @@ class FutureInjection(unittest.TestCase):
         """PIT-003·015: 일부 회사의 미래 분할 → 과거 등급 불변 (업종 안 순위가 바뀌므로 F 를 무시하면 달라진다)"""
         self.assertEqual(self._split_half(record=True), self.base)
 
-    def test_f003_split_without_ledger_differs(self):
-        """대조군: 원천은 과거 주가를 고쳤는데 원장에 조정이 없으면(감시 실패) 과거 등급이 달라진다 — 감시가 필수인 이유"""
-        self.assertNotEqual(self._split_half(record=False), self.base)
+    def test_f003_split_without_ledger_same(self):
+        """관측 종가 경로는 F 를 측정하므로 원장에 조정 기록이 없어도 값이 같다 (사건 기록은 주식 수 쪽 보류 판정에만 쓴다)"""
+        self.assertEqual(self._split_half(record=False), self.base)
+
+    def test_f003_wrong_observation_differs(self):
+        """대조군: 관측 종가가 틀리면(수정주가를 관측값으로 잘못 넣음) 과거 등급이 달라진다 — 관측값이 실제로 쓰이는지"""
+        po = copy.deepcopy(self.real_po)
+        for i, cid in enumerate(sorted(po["cos"])):
+            if i % 2 == 0:
+                for e in po["cos"][cid].values():
+                    e["c"] = e["c"] / 2.0
+        self.assertNotEqual(self._with(po=po), self.base)
 
     def test_f003_positive_control(self):
         """대조군: 기준일 '전'에 공시된 주식 수를 바꾸면 가치 등급이 달라져야 한다"""

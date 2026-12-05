@@ -1,89 +1,58 @@
-"""제6조 기존(fshist) ↔ 신규(L2 bulk_latest) 대조 — 전 기간, 12월 결산, 기존 561개사.
+"""기존(api_latest) ↔ 신규(bulk_latest) 대조 v0.2 — 통일 비교키 (감사 G4-A04, A07).
 
-값 대응: fshist std 배열 0번(thstrm) ↔ L2 역할
-  BS → cur_balance, CF → cur_cum, IS/CIS 1~3분기 → cur_3m, IS/CIS 사업보고서 → cur_cum
-계정 키는 양쪽 모두 item_std(ifrs_ → ifrs-full_ 별칭) 로 맞춘다. 연결/별도는 fshist 가 고른 범위와 같은 범위만 비교.
-사용: python compare_old_new.py L2_DIR M1_DIR OUT_DIR
+비교키 = 통합 저장소 조회 키와 동일: (corp_key, period_end, scope, item_std, value_kind, currency, unit)
+양쪽 모두 키별 후보 값 목록을 만든 뒤 versioning.compare_verdict 로 판정:
+  양쪽 중 어느 한쪽이라도 서로 다른 후보가 둘 이상이면 MULTI_CANDIDATE (하나만 맞아도 EXACT 아님)
+  원화만 반올림 허용오차, 그 외 통화는 정확 일치만.
+대상: 기존 561 중 12월 결산·통화 확인된 판. 신규 쪽은 같은 법인 키(corp_key)로만 연결 (검증 안 된 종목코드는 UNRESOLVED 키라 연결 안 됨).
+사용: python compare_old_new.py STORE.duckdb OUT_DIR
 """
-import gzip
 import json
 import os
 import sys
 
+import duckdb
 import polars as pl
 
-L2, M1, OUT = sys.argv[1:4]
-Q = {"11013": 1, "11012": 2, "11014": 3, "11011": 4}
+from versioning import compare_verdict
+
+KEY = ["corp_key", "period_end", "scope", "item_std", "value_kind", "currency", "unit"]
 
 
 def main():
-    ci = json.load(open(os.path.join(M1, "company_info.json"), encoding="utf-8"))
-    recs, slots = [], []
-    for slug, c in ci.items():
-        if c.get("acc_mt") != "12":
-            continue
-        p = os.path.join(M1, "fshist", f"{slug}.json.gz")
-        if not os.path.exists(p):
-            continue
-        for k, v in json.load(gzip.open(p)).items():
-            y, rc = k.split("_")
-            filled = isinstance(v, dict) and "std" in v
-            slots.append({"stock_code": c["stock_code"], "y": int(y), "q": Q[rc], "fs_filled": filled,
-                          "fs_scope": v.get("fs") if filled else None})
-            if not filled:
-                continue
-            for key, arr in v["std"].items():
-                sj, item = key.split("|", 1)
-                role = "cur_balance" if sj == "BS" else "cur_cum" if sj == "CF" else ("cur_3m" if Q[rc] < 4 else "cur_cum")
-                recs.append({"stock_code": c["stock_code"], "y": int(y), "q": Q[rc], "scope": v["fs"], "sj": sj,
-                             "item_std": item.replace("ifrs_", "ifrs-full_", 1) if item.startswith("ifrs_") else item,
-                             "role": role, "old": arr[0]})
-    F = pl.DataFrame(recs, schema_overrides={"old": pl.Int64}, infer_schema_length=None).unique(
-        ["stock_code", "y", "q", "scope", "item_std", "role", "old"])
-    S = pl.DataFrame(slots)
-    codes = S["stock_code"].unique().to_list()
-    N = (pl.scan_parquet(os.path.join(L2, "values", "*.parquet"))
-         .filter(pl.col("stock_code").is_in(codes) & (pl.col("fy_end_month") == "12"))
-         .select([pl.col("file_year").alias("y"), pl.col("file_q").alias("q"), "stock_code", "scope", "statement",
-                  "item_std", "role", pl.col("value_int").alias("new")])
-         .group_by(["stock_code", "y", "q", "scope", "item_std", "role"])
-         .agg(pl.col("new").unique().alias("new_vals"), pl.col("statement").first())
-         .collect(engine="streaming"))
-    # 기존이 고른 범위와 같은 범위만 (기존 범위가 없는 기간은 신규 쪽 전체)
-    scope_pick = S.filter(pl.col("fs_filled")).select(["stock_code", "y", "q", "fs_scope"])
-    J = F.join(N, on=["stock_code", "y", "q", "scope", "item_std", "role"], how="full", coalesce=True)
-    J = J.join(scope_pick, on=["stock_code", "y", "q"], how="left")
-    J = J.filter(pl.col("fs_scope").is_null() | (pl.col("scope") == pl.col("fs_scope")))
-    J = J.with_columns(
-        pl.when(pl.col("old").is_null() & pl.col("new_vals").is_null()).then(pl.lit("NONE"))
-        .when(pl.col("new_vals").is_null()).then(pl.lit("ONLY_OLD"))
-        .when(pl.col("old").is_null() & pl.col("fs_scope").is_null()).then(pl.lit("ONLY_NEW_PERIOD_MISSING_IN_OLD"))
-        .when(pl.col("old").is_null()).then(pl.lit("ONLY_NEW_ITEM"))
-        .when(pl.col("new_vals").list.contains(pl.col("old"))).then(pl.lit("EXACT"))
-        .when(((pl.col("new_vals").list.first() - pl.col("old")).abs() <= pl.max_horizontal(
-            pl.lit(10**6), pl.col("old").abs() // 10**6))).then(pl.lit("NEAR"))
-        .otherwise(pl.lit("DIFF")).alias("verdict"))
-    J = J.with_columns(pl.coalesce(pl.col("sj"), pl.col("statement")).alias("stmt"))
+    store, out = sys.argv[1], sys.argv[2]
+    con = duckdb.connect(store, read_only=True, config={"memory_limit": "2500MB", "threads": 2,
+                                                         "preserve_insertion_order": False})
+    k = ", ".join(KEY)
+    q = f"""
+      WITH a AS (SELECT {k}, list(DISTINCT value) AS old_vals, min(statement_raw) AS stmt
+                 FROM fact_version WHERE source='api_latest' AND period_end IS NOT NULL AND currency IS NOT NULL GROUP BY ALL),
+           keys AS (SELECT DISTINCT corp_key FROM a),
+           b AS (SELECT {k}, list(DISTINCT value) AS new_vals, min(statement) AS bstmt
+                 FROM bulk_latest WHERE corp_key IN (SELECT corp_key FROM keys) GROUP BY ALL)
+      SELECT {k}, old_vals, new_vals, coalesce(stmt, bstmt) AS stmt
+      FROM a FULL OUTER JOIN b USING ({k})"""
+    J = pl.from_arrow(con.execute(q).to_arrow_table())
+
+    def verdict(r):
+        ov, nv = r["old_vals"] or [], r["new_vals"] or []
+        if len(set(ov)) > 1:
+            return "MULTI_CANDIDATE_OLD"
+        return compare_verdict(ov[0] if ov else None, nv, r["currency"])
+
+    J = J.with_columns(pl.struct(["old_vals", "new_vals", "currency"]).map_elements(verdict, return_dtype=pl.String).alias("verdict"))
     summ = J.group_by(["stmt", "verdict"]).len().sort(["stmt", "verdict"])
-    summ.write_csv(os.path.join(OUT, "old_new_compare.csv"))
-    both = J.filter(pl.col("verdict").is_in(["EXACT", "NEAR", "DIFF"]))
-    common_fp = both.select(["stock_code", "y", "q"]).unique().height
-    common_items = both.select("item_std").unique().height
-    # 기존 결측 보완: fshist 에 기간 자체가 비었는데(slot none) 신규에 매출·영업이익이 있는 기업·기간
-    gap = S.filter(~pl.col("fs_filled")).select(["stock_code", "y", "q"])
-    core_new = (N.filter(pl.col("item_std").is_in(["ifrs-full_Revenue", "dart_OperatingIncomeLoss"]))
-                .select(["stock_code", "y", "q"]).unique())
-    fill = gap.join(core_new, on=["stock_code", "y", "q"], how="inner")
-    out = {"firms_compared": S["stock_code"].n_unique(), "common_firm_periods": common_fp, "common_items": common_items,
-           "verdicts": {r["verdict"]: r["len"] for r in J.group_by("verdict").len().to_dicts()},
-           "old_empty_slots": gap.height, "old_empty_slots_filled_by_new_core": fill.height,
-           "fill_by_year": fill.group_by("y").len().sort("y").to_dicts()}
-    diff = J.filter(pl.col("verdict") == "DIFF")
-    diff.select(["stock_code", "y", "q", "scope", "stmt", "item_std", "role", "old",
-                 pl.col("new_vals").cast(pl.List(pl.String)).list.join("|")]).write_csv(os.path.join(OUT, "old_new_diff_rows.csv"))
-    out["diff_by_stmt_year"] = diff.group_by(["stmt", "y"]).len().sort(["stmt", "y"]).to_dicts()
-    json.dump(out, open(os.path.join(OUT, "old_new_compare.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print(json.dumps(out, ensure_ascii=False)[:3000])
+    summ.write_csv(os.path.join(out, "old_new_compare_v2.csv"))
+    nonsce = J.filter(pl.col("stmt") != "SCE")
+    res = {"compare_key": KEY, "total_keys": J.height,
+           "verdicts_all": {r["verdict"]: r["len"] for r in J.group_by("verdict").len().to_dicts()},
+           "verdicts_excl_SCE": {r["verdict"]: r["len"] for r in nonsce.group_by("verdict").len().to_dicts()},
+           "by_currency_excl_SCE": nonsce.group_by(["currency", "verdict"]).len().sort(["currency", "verdict"]).to_dicts()}
+    J.filter(pl.col("verdict").is_in(["DIFF", "NEAR", "MULTI_CANDIDATE", "MULTI_CANDIDATE_OLD"])).with_columns(
+        pl.col("old_vals").cast(pl.List(pl.String)).list.join("|"), pl.col("new_vals").cast(pl.List(pl.String)).list.join("|")
+    ).write_csv(os.path.join(out, "old_new_mismatch_v2.csv"))
+    json.dump(res, open(os.path.join(out, "old_new_compare_v2.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(json.dumps(res, ensure_ascii=False)[:2500])
     print(summ)
 
 

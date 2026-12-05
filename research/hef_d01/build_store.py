@@ -21,7 +21,7 @@ import polars as pl
 
 from versioning import currency_unit, grade_version
 
-STORE_VERSION = "hfvs-proto-0.2.1"
+STORE_VERSION = "hfvs-proto-0.2.2"
 Q = {"11013": (1, "03"), "11012": (2, "06"), "11014": (3, "09"), "11011": (4, "12")}
 LAST_DAY = {"03": "31", "06": "30", "09": "30", "12": "31"}
 KEY = "corp_key, period_end, scope, item_std, value_kind, currency, unit"
@@ -52,6 +52,18 @@ def main():
     store, L2, M1, G3, G4, FV = sys.argv[1:7]
     if os.path.exists(store):
         raise SystemExit(f"{store} exists — 시제품은 새 경로에 재생성한다 (기존 파일 덮어쓰기 금지)")
+    # Old L2 is unsafe for this build: composite revenue can bypass core tables.
+    def partitions(sub):
+        folder = os.path.join(L2, sub)
+        return {f for f in os.listdir(folder) if f.endswith(".parquet")} if os.path.isdir(folder) else set()
+
+    value_parts = partitions("values")
+    if not value_parts or value_parts != partitions("revenue_composite"):
+        raise SystemExit("Revenue quarantine partitions missing/mismatched; rebuild L2 in a fresh directory")
+    versions = (pl.scan_parquet(os.path.join(L2, "values", "*.parquet"))
+                .select(pl.col("l2_version").unique()).collect()["l2_version"].to_list())
+    if versions != ["hef-d01-l2-0.2.1"]:
+        raise SystemExit(f"Unexpected L2 versions {versions}; rebuild with revenue guard")
     con = duckdb.connect(store, config={"memory_limit": "2GB", "threads": 2})
     ci = json.load(open(os.path.join(M1, "company_info.json"), encoding="utf-8"))
     fp = json.load(open(os.path.join(M1, "filings_periodic.json"), encoding="utf-8"))
@@ -182,6 +194,7 @@ def main():
     for name in ("core_conflicts", "scope_switches"):
         con.execute(f"CREATE VIEW q_{name} AS SELECT * FROM read_parquet('{os.path.abspath(L2)}/{name}.parquet')")
     con.execute(f"CREATE VIEW q_identity_unresolved AS SELECT * FROM read_parquet('{os.path.abspath(L2)}/identity_unresolved/*.parquet')")
+    con.execute(f"CREATE VIEW q_revenue_composite AS SELECT * FROM read_parquet('{os.path.abspath(L2)}/revenue_composite/*.parquet')")
     con.execute("CREATE VIEW q_currency_unconfirmed AS SELECT * FROM fact_version WHERE use_restriction='CURRENCY_UNCONFIRMED'")
     con.execute("CREATE VIEW q_entity_conflicts AS SELECT * FROM entity WHERE corp_code_conflict")
     con.execute(f"""CREATE VIEW latest_view AS

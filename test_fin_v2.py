@@ -378,6 +378,13 @@ class PitShares(unittest.TestCase):
         pb = {"events": {"x": [{"ex": "2024-11-01", "k": 2.0, "seen": "2024-11-01"}]}}
         self.assertEqual(self.per(self.BASE, pb=pb), "PIT_SHARES_CAPITAL_EVENT")
 
+    def test_unit_jump_quarantined(self):
+        """실측 단위 오류(SEC 표지 ×1,000,000): 직전 보고서 대비 20배 넘게 변한 행은 쓰지 않는다. 미래 행은 비교에 안 씀"""
+        bad = self.BASE + [{"t": "2024-12-20", "end": "2024-12-15", "n": 1_000_000 * 10**6, "src": "sec"}]
+        self.assertEqual(self.basis(bad)["why"], "PIT_SHARES_UNIT_SUSPECT")
+        fut = self.BASE + [{"t": "2025-02-01", "end": "2025-01-20", "n": 1_000_000 * 10**6, "src": "sec"}]
+        self.assertTrue(self.basis(fut)["ok"])                                   # 그날 뒤 행이면 영향 없음
+
     def test_later_monitoring_records_do_not_change_past(self):
         """나중 회차의 끊김·사건 기록은 그날 관측에 고정된 판정을 바꾸지 않는다"""
         a = self.basis(self.BASE)

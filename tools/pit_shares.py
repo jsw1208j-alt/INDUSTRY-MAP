@@ -17,6 +17,7 @@ d 에 쓸 수 있는 조건은 d 의 관측 기록에 함께 고정된 것만 �
   그 길은 d 뒤에 생기는 감시 끊김·감시 회차로 d 의 적격성이 바뀌었다 (무작위 미래 주입 시험에서 확인, 2026-12-05).
 
 보류 사유: PIT_SHARES_UNAVAILABLE · PIT_SHARES_STALE · PIT_PRICE_BASIS_UNPROVEN · PIT_SHARES_CAPITAL_EVENT
+          PIT_SHARES_UNIT_SUSPECT (직전 보고서 대비 20배 넘는 변화 — 실측: SEC 표지 ×1,000,000, DART ×1,000 행)
           PIT_SHARE_CLASS_UNAVAILABLE (우선주 그때 값 없음 — screen_eval_v2)
 """
 import json
@@ -28,6 +29,7 @@ import price_obs as PO
 ROOT = Path(__file__).resolve().parent.parent
 PATH = ROOT / "data" / "pit" / "shares_hist.json"
 STALE_DAYS = 400
+UNIT_JUMP = 20.0              # 직전 보고서 대비 이만큼(또는 1/이만큼) 넘게 변하면 단위 오류 의심 (×1,000·×1,000,000 실측)
 
 _BOOK = {}
 
@@ -58,6 +60,11 @@ def basis(rows, day, pb=None, cid=None, po=None, adj=None):
     base = str(r0.get("end") or r0["t"])[:10]
     if _days(base, day) > STALE_DAYS:
         return {"ok": False, "why": "PIT_SHARES_STALE", "row": r0}
+    prev = [r for r in then[:-1] if (r.get("end") or r["t"]) < (r0.get("end") or r0["t"])]
+    if prev:                                          # 그날 전 두 보고서끼리만 비교 (미래 행 안 봄)
+        a, b = (prev[-1].get("issued") or prev[-1]["n"]), (r0.get("issued") or r0["n"])
+        if a and b and (b / a >= UNIT_JUMP or a / b >= UNIT_JUMP):
+            return {"ok": False, "why": "PIT_SHARES_UNIT_SUSPECT", "row": r0, "at": round(b / a, 4)}
     pb = pb if pb is not None else PB.book_cached()
     po = po if po is not None else PO.book_cached()
     ob = PO.entry(po, cid, day) if adj else None

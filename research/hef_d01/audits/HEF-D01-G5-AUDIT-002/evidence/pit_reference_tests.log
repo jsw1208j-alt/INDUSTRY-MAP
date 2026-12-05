@@ -1,0 +1,21 @@
+test_a1 (test_pit_policy_reference.Policy.test_a1) ... ok
+test_attach_uncertain (test_pit_policy_reference.Policy.test_attach_uncertain) ... ok
+test_corrected_next_day (test_pit_policy_reference.Policy.test_corrected_next_day) ... ok
+test_future_append_invariant (test_pit_policy_reference.Policy.test_future_append_invariant) ... ok
+test_identity_unknown (test_pit_policy_reference.Policy.test_identity_unknown) ... ok
+test_incomplete_history (test_pit_policy_reference.Policy.test_incomplete_history) ... ok
+test_missing_current_blocks_stale (test_pit_policy_reference.Policy.test_missing_current_blocks_stale) ... ok
+test_next_day (test_pit_policy_reference.Policy.test_next_day) ... ok
+test_same_day_conflict (test_pit_policy_reference.Policy.test_same_day_conflict) ... ok
+test_same_day_proven_terminal (test_pit_policy_reference.Policy.test_same_day_proven_terminal) ... ok
+test_strict_day (test_pit_policy_reference.Policy.test_strict_day) ... ok
+test_unknown_currency (test_pit_policy_reference.Policy.test_unknown_currency) ... ok
+test_unknown_tag (test_pit_policy_reference.Policy.test_unknown_tag) ... ok
+test_unproven_bulk (test_pit_policy_reference.Policy.test_unproven_bulk) ... ok
+test_unverified_original (test_pit_policy_reference.Policy.test_unverified_original) ... ok
+test_withdraw (test_pit_policy_reference.Policy.test_withdraw) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.000s
+
+OK

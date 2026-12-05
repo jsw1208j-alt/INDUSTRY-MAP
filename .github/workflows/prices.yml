@@ -77,19 +77,6 @@ jobs:
             echo "바뀐 것 없음"
           else
             git commit -q -m "주가 수집 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')"
-            if ! git pull --rebase -X theirs origin main; then
-              git rebase --abort || true
-              echo "다른 실행과 겹쳐 이번 저장은 건너뜀"
-              exit 0
-            fi
-            # HEF-T01 F-006: 합친 뒤 contracts·weights·edge_evidence 가 같은 입력 판인지 확인, 아니면 다시 계산
-            if ! python tools/revcheck.py --fix; then
-              echo "입력 판을 맞추지 못해 이번 저장은 건너뜀 (섞인 판을 올리지 않음)"
-              exit 0
-            fi
-            git add data/weights.json data/edge_evidence.json data/contracts.json data/graph.json
-            git diff --cached --quiet || git commit -q -m "입력 판 맞춤 (weights·edge_evidence 다시 계산)"
-            # HEF-T01 F-006 보완: 게시 직전 최종 검사 (고치지 않고 확인만). 다르면 올리지 않고 실패로 드러낸다
-            python tools/revcheck.py || { echo "✗ 게시 직전 입력 판 불일치 — 올리지 않음"; exit 1; }
-            git push origin HEAD:main
+            # HEF-T01 F-006 (PLN-001 §3.4): 파일별 정책으로 합치고 파생 파일 다시 계산 → 게시 직전 revcheck → push
+            python tools/sync_push.py main
           fi

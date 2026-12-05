@@ -51,10 +51,5 @@ jobs:
             echo "바뀐 것 없음"
           else
             git commit -q -m "긴 주가 기록 $(TZ=Asia/Seoul date '+%Y-%m-%d')"
-            if ! git pull --rebase -X theirs origin main; then
-              git rebase --abort || true
-              echo "다른 실행과 겹쳐 이번 저장은 건너뜀"
-              exit 0
-            fi
-            git push origin HEAD:main
+            python tools/sync_push.py main            # HEF-T01 F-006: -X theirs 대신 파일별 정책 (tools/sync_push.py)
           fi

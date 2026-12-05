@@ -49,12 +49,7 @@ jobs:
             echo "바뀐 것 없음"
           else
             git commit -q -m "팩트 요약 $(TZ=Asia/Seoul date '+%H:%M') (자동)"
-            for i in 1 2; do
-              if git pull --rebase -X theirs origin main && git push origin HEAD:main; then exit 0; fi
-              git rebase --abort 2>/dev/null || true
-              sleep 10
-            done
-            echo "다른 실행과 겹쳐 이번 저장은 건너뜀"
+            python tools/sync_push.py main            # HEF-T01 F-006: -X theirs 대신 파일별 정책 (tools/sync_push.py)
           fi
 
       - name: 고장 검사

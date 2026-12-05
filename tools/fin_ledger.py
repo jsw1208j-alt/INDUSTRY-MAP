@@ -159,6 +159,7 @@ def record(book, cid, fin, today, origin=None, change="observe"):
         f = max(str(row["f"])[:10], last or "")
         same = [v for v in vs if v["p"] == row["p"] and v["key"] == k]
         prev = max(same, key=lambda v: (v["available_at"], v["ingested_at"], v["n"])) if same else None
+        fresh = seen = None
         if change == "restore":
             if not pinned or chk:
                 continue                                # 복원은 원천으로 입증된 원본만
@@ -180,8 +181,10 @@ def record(book, cid, fin, today, origin=None, change="observe"):
              "content_hash": h, "revision_id": "%s|%s|%s|r%d" % (cid, row["p"], k, n),
              "supersedes": prev["revision_id"] if (prev and change == "observe") else None,
              "x": x, "origin": origin or ("card@" if change == "observe" else "restore@") + today, "n": n}
-        if basis == "first_seen" and not pinned and f < a:
-            v["evidence_at"] = f                        # 원천 날짜는 붙어 있었지만 식별자가 없어 입증 못 함 (연구 모드 전용)
+        if basis == "first_seen" and not pinned and f < a and fresh and not chk and not (seen and seen > f):
+            # 새 분기·새 접수일인데 식별자만 없음 → 원천 날짜를 연구 모드 근거로 남김. 같은 접수일로 값만 바뀐 판본에는 안 준다
+            # (그러면 나중에 본 값이 원래 접수일로 과거에 들어간다 — 무작위 미래 주입 시험)
+            v["evidence_at"] = f
         vs.append(v)
         added += 1
     if added:

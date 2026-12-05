@@ -11,6 +11,10 @@ research/t02/job.json {"jobs": [이름, ...]} → 이 파일의 job_<이름>(job
   delist        : 과거 상장폐지 사건 (CEO 위임 2026-12-03, HEF-T01 LISTING-UNIVERSE)
                   한국: DART 공시검색(list.json) 거래소공시 → 상장폐지·정리매매 공시 메타데이터만
                   미국: SEC EDGAR 분기 색인(form.idx)의 Form 25-NSE·25 → 현재 상장 목록과 대조
+  s4_sample     : HEF-T01 S4 재무 판본 표본 (CEO 승인 2026-12-05 PLN-001 조건부 승인 §3, 140회 이하)
+                  카드 qhist 접수일(f)이 '원 보고서' 날짜인데 그 기간에 더 늦은 정정 보고서가 있는 76행(53개사)
+                  + 정정일이 붙은 대조군 20행. fnlttSinglAcnt 가 지금 어느 접수번호·어떤 값을 주는지 잰다
+                  (정정본 값이 원 접수번호로 나오는가 = 원천 식별자 고정 규칙을 정하는 근거). 원문은 받지 않는다
   delist2       : 기간 중 상장 → 지금 비상장 (합병·자진상폐 포함) + 규모(자산총계·public float)·업종
                   KIND 화면은 긁지 않는다 (이용 조건 미확인). 원문 문서는 받지 않는다.
 
@@ -945,6 +949,57 @@ def job_us_band(job):
     save("us_band.json", {"updated": now(), "p10": p10, "n_filers_float": len(fl), "big": {str(c): f for c, f in big.items()},
                           "sic": sic, "sec_calls": calls, "left": len(big) - len(sic)})
     print(json.dumps({"filers": len(fl), "big": len(big), "sic": len(sic), "calls": calls}, ensure_ascii=False))
+
+S4_ACC = {"rev": ("매출액", "수익(매출액)", "영업수익", "매출"), "op": ("영업이익",), "ni": ("당기순이익", "분기순이익", "반기순이익")}
+
+
+def job_s4_sample(job):
+    """행마다 fnlttSinglAcnt(회사, 연도, 보고서) 1회 → 응답 접수번호가 원 보고서·정정 보고서 중 무엇인가, 주요 계정 누적값.
+    카드 qhist 값(분기 단독, 억 원)과의 대조는 결과 JSON 을 받은 뒤 제품 브랜치에서 한다 (여기서는 원천 값만 남김)"""
+    key = os.environ.get("DART_API_KEY")
+    if not key:
+        print("DART_API_KEY 없음 — 건너뜀")
+        return
+    d = Dart(key, int(job.get("max_calls", 140)))
+    out, tally = [], {}
+    for r in job.get("rows") or []:
+        rec = {k: r[k] for k in ("id", "p", "bsns_year", "reprt_code", "original", "corrections", "group")}
+        try:
+            body = json.loads(d.raw("fnlttSinglAcnt.json", corp_code=r["corp_code"], bsns_year=r["bsns_year"],
+                                    reprt_code=r["reprt_code"]).decode("utf-8"))
+        except RuntimeError as e:
+            rec["error"] = str(e)[:80]
+            out.append(rec)
+            if "상한" in str(e):
+                break
+            continue
+        rec["status"] = body.get("status")
+        lst = body.get("list") or []
+        rcs = sorted({x.get("rcept_no") for x in lst if x.get("rcept_no")})
+        rec["api_rcept"] = rcs
+        days = sorted({x[:8] for x in rcs})
+        kind = ("none" if not days else "correction" if days and days[-1] in r["corrections"] and days[-1] != r["original"]
+                else "original" if days == [r["original"]] else "other")
+        rec["api_is"] = kind
+        tally[(r["group"], kind)] = tally.get((r["group"], kind), 0) + 1
+        vals = {}
+        for fs in ("CFS", "OFS"):
+            for x in lst:
+                if x.get("fs_div") != fs:
+                    continue
+                nm = re.sub(r"\s", "", x.get("account_nm") or "")
+                for f, names in S4_ACC.items():
+                    if f not in vals.get(fs, {}) and any(nm.startswith(n) for n in names):
+                        raw = (x.get("thstrm_add_amount") or x.get("thstrm_amount") or "").strip()
+                        v = re.sub(r"[^0-9]", "", raw)
+                        neg = raw.startswith("(") or raw.startswith("-")
+                        vals.setdefault(fs, {})[f] = (-int(v) if neg else int(v)) if v else None
+        rec["values"] = vals
+        out.append(rec)
+    save("s4_sample.json", {"updated": now(), "calls": d.calls, "cap": d.cap, "rows": out,
+                            "tally": {"%s|%s" % k: v for k, v in sorted(tally.items())}})
+    print(json.dumps({"calls": d.calls, "tally": {"%s|%s" % k: v for k, v in sorted(tally.items())}}, ensure_ascii=False))
+
 
 if __name__ == "__main__":
     job = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))

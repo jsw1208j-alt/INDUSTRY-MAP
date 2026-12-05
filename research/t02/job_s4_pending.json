@@ -1,0 +1,1165 @@
+{
+"jobs": [
+"s4_sample"
+],
+"max_calls": 140,
+"rows": [
+{
+"id": "hanjin",
+"corp_code": "00163512",
+"p": "2Q21",
+"bsns_year": "2021",
+"reprt_code": "11012",
+"original": "20210813",
+"corrections": [
+"20210817"
+],
+"group": "risk"
+},
+{
+"id": "skh",
+"corp_code": "00164779",
+"p": "1Q17",
+"bsns_year": "2017",
+"reprt_code": "11013",
+"original": "20170515",
+"corrections": [
+"20170814"
+],
+"group": "risk"
+},
+{
+"id": "daeati",
+"corp_code": "00318316",
+"p": "4Q20",
+"bsns_year": "2020",
+"reprt_code": "11011",
+"original": "20210317",
+"corrections": [
+"20210318",
+"20210318"
+],
+"group": "risk"
+},
+{
+"id": "daeati",
+"corp_code": "00318316",
+"p": "3Q21",
+"bsns_year": "2021",
+"reprt_code": "11014",
+"original": "20211112",
+"corrections": [
+"20211115"
+],
+"group": "risk"
+},
+{
+"id": "seojeon",
+"corp_code": "00869272",
+"p": "4Q17",
+"bsns_year": "2017",
+"reprt_code": "11011",
+"original": "20180330",
+"corrections": [
+"20180514"
+],
+"group": "risk"
+},
+{
+"id": "hanwhaaero",
+"corp_code": "00126566",
+"p": "4Q25",
+"bsns_year": "2025",
+"reprt_code": "11011",
+"original": "20260316",
+"corrections": [
+"20260319"
+],
+"group": "risk"
+},
+{
+"id": "inicis",
+"corp_code": "00264547",
+"p": "1Q22",
+"bsns_year": "2022",
+"reprt_code": "11013",
+"original": "20220513",
+"corrections": [
+"20220516"
+],
+"group": "risk"
+},
+{
+"id": "kgsteel",
+"corp_code": "00115676",
+"p": "4Q23",
+"bsns_year": "2023",
+"reprt_code": "11011",
+"original": "20240318",
+"corrections": [
+"20240326"
+],
+"group": "risk"
+},
+{
+"id": "taekwang",
+"corp_code": "00153375",
+"p": "4Q25",
+"bsns_year": "2025",
+"reprt_code": "11011",
+"original": "20260320",
+"corrections": [
+"20260326"
+],
+"group": "risk"
+},
+{
+"id": "kangwon",
+"corp_code": "00255619",
+"p": "4Q20",
+"bsns_year": "2020",
+"reprt_code": "11011",
+"original": "20210322",
+"corrections": [
+"20210323"
+],
+"group": "risk"
+},
+{
+"id": "kolon",
+"corp_code": "00795135",
+"p": "4Q21",
+"bsns_year": "2021",
+"reprt_code": "11011",
+"original": "20220321",
+"corrections": [
+"20220325"
+],
+"group": "risk"
+},
+{
+"id": "hylok",
+"corp_code": "00165060",
+"p": "4Q23",
+"bsns_year": "2023",
+"reprt_code": "11011",
+"original": "20240314",
+"corrections": [
+"20240325"
+],
+"group": "risk"
+},
+{
+"id": "di",
+"corp_code": "00118275",
+"p": "4Q25",
+"bsns_year": "2025",
+"reprt_code": "11011",
+"original": "20260312",
+"corrections": [
+"20260605"
+],
+"group": "risk"
+},
+{
+"id": "kett",
+"corp_code": "00157070",
+"p": "4Q25",
+"bsns_year": "2025",
+"reprt_code": "11011",
+"original": "20260312",
+"corrections": [
+"20260317"
+],
+"group": "risk"
+},
+{
+"id": "kcc",
+"corp_code": "00105271",
+"p": "1Q17",
+"bsns_year": "2017",
+"reprt_code": "11013",
+"original": "20170515",
+"corrections": [
+"20210317"
+],
+"group": "risk"
+},
+{
+"id": "kcc",
+"corp_code": "00105271",
+"p": "2Q17",
+"bsns_year": "2017",
+"reprt_code": "11012",
+"original": "20170814",
+"corrections": [
+"20210317"
+],
+"group": "risk"
+},
+{
+"id": "kcc",
+"corp_code": "00105271",
+"p": "3Q17",
+"bsns_year": "2017",
+"reprt_code": "11014",
+"original": "20171114",
+"corrections": [
+"20210317"
+],
+"group": "risk"
+},
+{
+"id": "kcc",
+"corp_code": "00105271",
+"p": "4Q17",
+"bsns_year": "2017",
+"reprt_code": "11011",
+"original": "20180330",
+"corrections": [
+"20210317"
+],
+"group": "risk"
+},
+{
+"id": "kcc",
+"corp_code": "00105271",
+"p": "1Q18",
+"bsns_year": "2018",
+"reprt_code": "11013",
+"original": "20180515",
+"corrections": [
+"20210317"
+],
+"group": "risk"
+},
+{
+"id": "kcc",
+"corp_code": "00105271",
+"p": "2Q18",
+"bsns_year": "2018",
+"reprt_code": "11012",
+"original": "20180814",
+"corrections": [
+"20210317"
+],
+"group": "risk"
+},
+{
+"id": "kcc",
+"corp_code": "00105271",
+"p": "3Q18",
+"bsns_year": "2018",
+"reprt_code": "11014",
+"original": "20181114",
+"corrections": [
+"20210317"
+],
+"group": "risk"
+},
+{
+"id": "kcc",
+"corp_code": "00105271",
+"p": "4Q18",
+"bsns_year": "2018",
+"reprt_code": "11011",
+"original": "20190329",
+"corrections": [
+"20210317"
+],
+"group": "risk"
+},
+{
+"id": "kcc",
+"corp_code": "00105271",
+"p": "1Q19",
+"bsns_year": "2019",
+"reprt_code": "11013",
+"original": "20190515",
+"corrections": [
+"20210317"
+],
+"group": "risk"
+},
+{
+"id": "kcc",
+"corp_code": "00105271",
+"p": "2Q19",
+"bsns_year": "2019",
+"reprt_code": "11012",
+"original": "20190814",
+"corrections": [
+"20210317"
+],
+"group": "risk"
+},
+{
+"id": "kcc",
+"corp_code": "00105271",
+"p": "3Q19",
+"bsns_year": "2019",
+"reprt_code": "11014",
+"original": "20191114",
+"corrections": [
+"20210317"
+],
+"group": "risk"
+},
+{
+"id": "kcc",
+"corp_code": "00105271",
+"p": "4Q19",
+"bsns_year": "2019",
+"reprt_code": "11011",
+"original": "20200330",
+"corrections": [
+"20210317"
+],
+"group": "risk"
+},
+{
+"id": "kcc",
+"corp_code": "00105271",
+"p": "1Q20",
+"bsns_year": "2020",
+"reprt_code": "11013",
+"original": "20200515",
+"corrections": [
+"20210317"
+],
+"group": "risk"
+},
+{
+"id": "kcc",
+"corp_code": "00105271",
+"p": "2Q20",
+"bsns_year": "2020",
+"reprt_code": "11012",
+"original": "20200814",
+"corrections": [
+"20210317"
+],
+"group": "risk"
+},
+{
+"id": "kcc",
+"corp_code": "00105271",
+"p": "3Q20",
+"bsns_year": "2020",
+"reprt_code": "11014",
+"original": "20201116",
+"corrections": [
+"20210317"
+],
+"group": "risk"
+},
+{
+"id": "hsol",
+"corp_code": "00162461",
+"p": "4Q22",
+"bsns_year": "2022",
+"reprt_code": "11011",
+"original": "20230315",
+"corrections": [
+"20230316"
+],
+"group": "risk"
+},
+{
+"id": "ncsoft",
+"corp_code": "00261443",
+"p": "4Q17",
+"bsns_year": "2017",
+"reprt_code": "11011",
+"original": "20180330",
+"corrections": [
+"20180402"
+],
+"group": "risk"
+},
+{
+"id": "ncsoft",
+"corp_code": "00261443",
+"p": "4Q19",
+"bsns_year": "2019",
+"reprt_code": "11011",
+"original": "20200330",
+"corrections": [
+"20200401"
+],
+"group": "risk"
+},
+{
+"id": "ecoprobm",
+"corp_code": "01160363",
+"p": "4Q21",
+"bsns_year": "2021",
+"reprt_code": "11011",
+"original": "20220321",
+"corrections": [
+"20220323"
+],
+"group": "risk"
+},
+{
+"id": "samfire",
+"corp_code": "00139214",
+"p": "4Q25",
+"bsns_year": "2025",
+"reprt_code": "11011",
+"original": "20260312",
+"corrections": [
+"20260313"
+],
+"group": "risk"
+},
+{
+"id": "dongsung",
+"corp_code": "00231105",
+"p": "4Q25",
+"bsns_year": "2025",
+"reprt_code": "11011",
+"original": "20260318",
+"corrections": [
+"20260319"
+],
+"group": "risk"
+},
+{
+"id": "hankookco",
+"corp_code": "00160047",
+"p": "1Q17",
+"bsns_year": "2017",
+"reprt_code": "11013",
+"original": "20170515",
+"corrections": [
+"20170814"
+],
+"group": "risk"
+},
+{
+"id": "naver",
+"corp_code": "00266961",
+"p": "1Q17",
+"bsns_year": "2017",
+"reprt_code": "11013",
+"original": "20170515",
+"corrections": [
+"20170908"
+],
+"group": "risk"
+},
+{
+"id": "dexter",
+"corp_code": "01021949",
+"p": "4Q17",
+"bsns_year": "2017",
+"reprt_code": "11011",
+"original": "20180402",
+"corrections": [
+"20180612"
+],
+"group": "risk"
+},
+{
+"id": "dexter",
+"corp_code": "01021949",
+"p": "2Q26",
+"bsns_year": "2026",
+"reprt_code": "11012",
+"original": "20260814",
+"corrections": [
+"20260820"
+],
+"group": "risk"
+},
+{
+"id": "robostar",
+"corp_code": "00536523",
+"p": "4Q25",
+"bsns_year": "2025",
+"reprt_code": "11011",
+"original": "20260312",
+"corrections": [
+"20260331",
+"20260424"
+],
+"group": "risk"
+},
+{
+"id": "shinsung",
+"corp_code": "00136271",
+"p": "4Q18",
+"bsns_year": "2018",
+"reprt_code": "11011",
+"original": "20190401",
+"corrections": [
+"20210621"
+],
+"group": "risk"
+},
+{
+"id": "shinsung",
+"corp_code": "00136271",
+"p": "4Q19",
+"bsns_year": "2019",
+"reprt_code": "11011",
+"original": "20200330",
+"corrections": [
+"20210621"
+],
+"group": "risk"
+},
+{
+"id": "hsteel",
+"corp_code": "00145880",
+"p": "4Q25",
+"bsns_year": "2025",
+"reprt_code": "11011",
+"original": "20260318",
+"corrections": [
+"20260319",
+"20260319"
+],
+"group": "risk"
+},
+{
+"id": "geniemusic",
+"corp_code": "00223762",
+"p": "4Q25",
+"bsns_year": "2025",
+"reprt_code": "11011",
+"original": "20260318",
+"corrections": [
+"20260605"
+],
+"group": "risk"
+},
+{
+"id": "hanwhavision",
+"corp_code": "01867758",
+"p": "4Q25",
+"bsns_year": "2025",
+"reprt_code": "11011",
+"original": "20260316",
+"corrections": [
+"20260330"
+],
+"group": "risk"
+},
+{
+"id": "clio",
+"corp_code": "00957735",
+"p": "1Q17",
+"bsns_year": "2017",
+"reprt_code": "11013",
+"original": "20170515",
+"corrections": [
+"20170811"
+],
+"group": "risk"
+},
+{
+"id": "nanoshin",
+"corp_code": "00439965",
+"p": "4Q22",
+"bsns_year": "2022",
+"reprt_code": "11011",
+"original": "20230317",
+"corrections": [
+"20230331"
+],
+"group": "risk"
+},
+{
+"id": "nanoshin",
+"corp_code": "00439965",
+"p": "4Q23",
+"bsns_year": "2023",
+"reprt_code": "11011",
+"original": "20240315",
+"corrections": [
+"20240329"
+],
+"group": "risk"
+},
+{
+"id": "nanoshin",
+"corp_code": "00439965",
+"p": "4Q24",
+"bsns_year": "2024",
+"reprt_code": "11011",
+"original": "20250321",
+"corrections": [
+"20250331"
+],
+"group": "risk"
+},
+{
+"id": "nanoshin",
+"corp_code": "00439965",
+"p": "4Q25",
+"bsns_year": "2025",
+"reprt_code": "11011",
+"original": "20260320",
+"corrections": [
+"20260330"
+],
+"group": "risk"
+},
+{
+"id": "oci",
+"corp_code": "00148896",
+"p": "2Q20",
+"bsns_year": "2020",
+"reprt_code": "11012",
+"original": "20200813",
+"corrections": [
+"20200814"
+],
+"group": "risk"
+},
+{
+"id": "telechips",
+"corp_code": "00423177",
+"p": "4Q18",
+"bsns_year": "2018",
+"reprt_code": "11011",
+"original": "20190329",
+"corrections": [
+"20190408"
+],
+"group": "risk"
+},
+{
+"id": "bcnc",
+"corp_code": "01301623",
+"p": "4Q22",
+"bsns_year": "2022",
+"reprt_code": "11011",
+"original": "20230321",
+"corrections": [
+"20230322"
+],
+"group": "risk"
+},
+{
+"id": "vt",
+"corp_code": "00150165",
+"p": "2Q24",
+"bsns_year": "2024",
+"reprt_code": "11012",
+"original": "20240812",
+"corrections": [
+"20240813"
+],
+"group": "risk"
+},
+{
+"id": "sama",
+"corp_code": "00126779",
+"p": "4Q21",
+"bsns_year": "2021",
+"reprt_code": "11011",
+"original": "20220317",
+"corrections": [
+"20220325"
+],
+"group": "risk"
+},
+{
+"id": "jusung",
+"corp_code": "00252135",
+"p": "4Q19",
+"bsns_year": "2019",
+"reprt_code": "11011",
+"original": "20200330",
+"corrections": [
+"20200331"
+],
+"group": "risk"
+},
+{
+"id": "kogas",
+"corp_code": "00261285",
+"p": "4Q18",
+"bsns_year": "2018",
+"reprt_code": "11011",
+"original": "20190401",
+"corrections": [
+"20190627"
+],
+"group": "risk"
+},
+{
+"id": "kogas",
+"corp_code": "00261285",
+"p": "4Q20",
+"bsns_year": "2020",
+"reprt_code": "11011",
+"original": "20210322",
+"corrections": [
+"20210402"
+],
+"group": "risk"
+},
+{
+"id": "poscomtech",
+"corp_code": "00128111",
+"p": "4Q18",
+"bsns_year": "2018",
+"reprt_code": "11011",
+"original": "20190329",
+"corrections": [
+"20190402"
+],
+"group": "risk"
+},
+{
+"id": "pnctech",
+"corp_code": "00525864",
+"p": "4Q25",
+"bsns_year": "2025",
+"reprt_code": "11011",
+"original": "20260318",
+"corrections": [
+"20260320"
+],
+"group": "risk"
+},
+{
+"id": "park",
+"corp_code": "00244747",
+"p": "4Q19",
+"bsns_year": "2019",
+"reprt_code": "11011",
+"original": "20200330",
+"corrections": [
+"20200331"
+],
+"group": "risk"
+},
+{
+"id": "hybe",
+"corp_code": "01204056",
+"p": "3Q23",
+"bsns_year": "2023",
+"reprt_code": "11014",
+"original": "20231114",
+"corrections": [
+"20231115"
+],
+"group": "risk"
+},
+{
+"id": "komico",
+"corp_code": "00997812",
+"p": "4Q22",
+"bsns_year": "2022",
+"reprt_code": "11011",
+"original": "20230323",
+"corrections": [
+"20230331"
+],
+"group": "risk"
+},
+{
+"id": "rsauto",
+"corp_code": "00858124",
+"p": "2Q26",
+"bsns_year": "2026",
+"reprt_code": "11012",
+"original": "20260814",
+"corrections": [
+"20260929"
+],
+"group": "risk"
+},
+{
+"id": "solus",
+"corp_code": "01412822",
+"p": "1Q22",
+"bsns_year": "2022",
+"reprt_code": "11013",
+"original": "20220513",
+"corrections": [
+"20220516"
+],
+"group": "risk"
+},
+{
+"id": "glovis",
+"corp_code": "00360595",
+"p": "4Q24",
+"bsns_year": "2024",
+"reprt_code": "11011",
+"original": "20250317",
+"corrections": [
+"20250318"
+],
+"group": "risk"
+},
+{
+"id": "lginnotek",
+"corp_code": "00105961",
+"p": "4Q23",
+"bsns_year": "2023",
+"reprt_code": "11011",
+"original": "20240228",
+"corrections": [
+"20240313"
+],
+"group": "risk"
+},
+{
+"id": "lginnotek",
+"corp_code": "00105961",
+"p": "1Q26",
+"bsns_year": "2026",
+"reprt_code": "11013",
+"original": "20260514",
+"corrections": [
+"20260515"
+],
+"group": "risk"
+},
+{
+"id": "sunic",
+"corp_code": "00327819",
+"p": "2Q21",
+"bsns_year": "2021",
+"reprt_code": "11012",
+"original": "20210813",
+"corrections": [
+"20210817"
+],
+"group": "risk"
+},
+{
+"id": "eotech",
+"corp_code": "00246417",
+"p": "4Q19",
+"bsns_year": "2019",
+"reprt_code": "11011",
+"original": "20200330",
+"corrections": [
+"20200710"
+],
+"group": "risk"
+},
+{
+"id": "seoyon",
+"corp_code": "01036446",
+"p": "4Q25",
+"bsns_year": "2025",
+"reprt_code": "11011",
+"original": "20260318",
+"corrections": [
+"20260319"
+],
+"group": "risk"
+},
+{
+"id": "satrec",
+"corp_code": "00449254",
+"p": "1Q17",
+"bsns_year": "2017",
+"reprt_code": "11013",
+"original": "20170515",
+"corrections": [
+"20170814"
+],
+"group": "risk"
+},
+{
+"id": "jeju",
+"corp_code": "00555874",
+"p": "4Q25",
+"bsns_year": "2025",
+"reprt_code": "11011",
+"original": "20260318",
+"corrections": [
+"20260515"
+],
+"group": "risk"
+},
+{
+"id": "curexo",
+"corp_code": "00356802",
+"p": "4Q16",
+"bsns_year": "2016",
+"reprt_code": "11011",
+"original": "20170330",
+"corrections": [
+"20170426"
+],
+"group": "risk"
+},
+{
+"id": "hdes",
+"corp_code": "01199550",
+"p": "4Q20",
+"bsns_year": "2020",
+"reprt_code": "11011",
+"original": "20210315",
+"corrections": [
+"20210331"
+],
+"group": "risk"
+},
+{
+"id": "woojin",
+"corp_code": "00173944",
+"p": "1Q17",
+"bsns_year": "2017",
+"reprt_code": "11013",
+"original": "20170511",
+"corrections": [
+"20170810"
+],
+"group": "risk"
+},
+{
+"id": "amoreg",
+"corp_code": "00154462",
+"p": "4Q19",
+"bsns_year": "2019",
+"reprt_code": "11011",
+"original": "20200330",
+"corrections": [
+"20200429",
+"20200429"
+],
+"group": "control"
+},
+{
+"id": "solus",
+"corp_code": "01412822",
+"p": "1Q21",
+"bsns_year": "2021",
+"reprt_code": "11013",
+"original": "20210528",
+"corrections": [
+"20210603"
+],
+"group": "control"
+},
+{
+"id": "kakao",
+"corp_code": "00258801",
+"p": "4Q24",
+"bsns_year": "2024",
+"reprt_code": "11011",
+"original": "20250318",
+"corrections": [
+"20250324"
+],
+"group": "control"
+},
+{
+"id": "poscomtech",
+"corp_code": "00128111",
+"p": "4Q17",
+"bsns_year": "2017",
+"reprt_code": "11011",
+"original": "20180330",
+"corrections": [
+"20180622"
+],
+"group": "control"
+},
+{
+"id": "asiacem",
+"corp_code": "00990165",
+"p": "4Q24",
+"bsns_year": "2024",
+"reprt_code": "11011",
+"original": "20250312",
+"corrections": [
+"20250320"
+],
+"group": "control"
+},
+{
+"id": "apsat",
+"corp_code": "00874803",
+"p": "1Q21",
+"bsns_year": "2021",
+"reprt_code": "11013",
+"original": "20210514",
+"corrections": [
+"20210517"
+],
+"group": "control"
+},
+{
+"id": "rfhic",
+"corp_code": "01078178",
+"p": "4Q25",
+"bsns_year": "2025",
+"reprt_code": "11011",
+"original": "20260319",
+"corrections": [
+"20260331"
+],
+"group": "control"
+},
+{
+"id": "jeryong",
+"corp_code": "00185356",
+"p": "4Q22",
+"bsns_year": "2022",
+"reprt_code": "11011",
+"original": "20230320",
+"corrections": [
+"20230331"
+],
+"group": "control"
+},
+{
+"id": "kia",
+"corp_code": "00106641",
+"p": "4Q23",
+"bsns_year": "2023",
+"reprt_code": "11011",
+"original": "20240307",
+"corrections": [
+"20240312"
+],
+"group": "control"
+},
+{
+"id": "motrex",
+"corp_code": "00876908",
+"p": "4Q18",
+"bsns_year": "2018",
+"reprt_code": "11011",
+"original": "20190401",
+"corrections": [
+"20191224",
+"20200626"
+],
+"group": "control"
+},
+{
+"id": "farmsco",
+"corp_code": "00260408",
+"p": "4Q18",
+"bsns_year": "2018",
+"reprt_code": "11011",
+"original": "20190327",
+"corrections": [
+"20190328"
+],
+"group": "control"
+},
+{
+"id": "dawonsys",
+"corp_code": "00523307",
+"p": "4Q17",
+"bsns_year": "2017",
+"reprt_code": "11011",
+"original": "20180402",
+"corrections": [
+"20180515"
+],
+"group": "control"
+},
+{
+"id": "lottehold",
+"corp_code": "00120562",
+"p": "4Q24",
+"bsns_year": "2024",
+"reprt_code": "11011",
+"original": "20250318",
+"corrections": [
+"20250620"
+],
+"group": "control"
+},
+{
+"id": "mico",
+"corp_code": "00366942",
+"p": "3Q25",
+"bsns_year": "2025",
+"reprt_code": "11014",
+"original": "20251114",
+"corrections": [
+"20251120"
+],
+"group": "control"
+},
+{
+"id": "samsungcnt",
+"corp_code": "00149655",
+"p": "3Q17",
+"bsns_year": "2017",
+"reprt_code": "11014",
+"original": "20171114",
+"corrections": [
+"20190920"
+],
+"group": "control"
+},
+{
+"id": "seegene",
+"corp_code": "00788773",
+"p": "4Q21",
+"bsns_year": "2021",
+"reprt_code": "11011",
+"original": "20220317",
+"corrections": [
+"20220816"
+],
+"group": "control"
+},
+{
+"id": "coway",
+"corp_code": "00170558",
+"p": "4Q21",
+"bsns_year": "2021",
+"reprt_code": "11011",
+"original": "20220323",
+"corrections": [
+"20220816"
+],
+"group": "control"
+},
+{
+"id": "poscosteelion",
+"corp_code": "00155258",
+"p": "2Q18",
+"bsns_year": "2018",
+"reprt_code": "11012",
+"original": "20180814",
+"corrections": [
+"20180820"
+],
+"group": "control"
+},
+{
+"id": "seojin",
+"corp_code": "00838005",
+"p": "4Q17",
+"bsns_year": "2017",
+"reprt_code": "11011",
+"original": "20180402",
+"corrections": [
+"20180810"
+],
+"group": "control"
+},
+{
+"id": "hanwhalife",
+"corp_code": "00113058",
+"p": "4Q25",
+"bsns_year": "2025",
+"reprt_code": "11011",
+"original": "20260316",
+"corrections": [
+"20260331"
+],
+"group": "control"
+}
+]
+}

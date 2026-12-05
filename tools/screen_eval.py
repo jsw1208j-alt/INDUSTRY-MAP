@@ -21,12 +21,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import fin_ledger as FL  # noqa: E402
 import pit_shares as PS  # noqa: E402
 import screen  # noqa: E402
 
 OUT = ROOT / "data" / "screen_eval.json"
 STEP = 10
-LISTING_MEASURED = ('측정(2026-12-04, DART 거래소공시·SEC Form 25/15): 회원사 규모 이상·같은 업종 상장사 중 2023-07 이후 퇴출은 한국 44/1,447곳(3.0%, 부실 9곳), 미국 14/472곳(3.0%, 모두 인수합병). 20일 스프레드 영향 추정 상한 ±0.06%p로 판정을 바꾸는 크기는 아님 (HEF-T01 PIT-LISTING-UNIVERSE, 연구 브랜치 research/t02/out/delist*.json)')
+LISTING_MEASURED = ('측정(2026-12-04, DART 거래소공시·SEC Form 25/15): 회원사 규모 이상·같은 업종 상장사 중 2023-07 이후 퇴출은 한국 44/1,447곳(3.0%, 부실 9곳), 미국 14/472곳(3.0%, 모두 인수합병). 20일 스프레드 영향은 가정 기반 민감도 추정 약 ±0.06%p(인수 프리미엄 +30%·부실 −70%·한쪽 등급 몰림 가정)이며 검증된 상한이 아님 — 실제 퇴출 기업 수익률·당시 모집단·등급 배분은 복원하지 못함 (HEF-T01 PIT-LISTING-UNIVERSE, 재감사 v1.2 지적 반영, 연구 브랜치 research/t02/out/delist*.json)')
 FWD = 20
 MIN_DATES = 12
 
@@ -133,7 +134,26 @@ class Px:
         return screen.excess_between(s, b, i0, i1)
 
 
-HOLD = {}      # 가치 축 보류 사유별 (종목×날짜) 수 — PIT_SHARES_UNAVAILABLE / PIT_SHARES_CHANGED
+FIN_HOLD = {}  # 분기 손익 판본을 그날 기준으로 못 고른 (종목×날짜) — PIT_REVISION_MISSING / PIT_REVISION_CONFLICT
+HOLD = {}      # 가치 축 보류 사유별 (종목×날짜) 수 — PIT_SHARES_UNAVAILABLE / _STALE / PIT_PRICE_BASIS_UNPROVEN
+
+
+IND_HOLD = {}   # 산업 소속을 그날 기준으로 증명 못 해 뺀 (종목×산업×날짜) 수
+
+
+def chains_at(chains, day, pit=None):
+    """HEF-T01 F-011 (PLN-001 §3.3): 산업 소속은 구성 판본 원장에서 그날 전에 있던 것만 (STRICT_OPERATIONAL).
+    지금 소속으로 과거 업종 등급·재무 업종 비교를 매기면 미래 정보다. 원장에 없는 소속은 쓰지 않는다"""
+    import cfg_ledger as CFG  # noqa: E402
+    pit = pit if pit is not None else CFG.book_cached()
+    out = []
+    for c in chains:
+        keep = [co for co in c.get("companies") or [] if c.get("id") in CFG.industry_at(pit, co, day)]
+        n = len(c.get("companies") or []) - len(keep)
+        if n:
+            IND_HOLD["PIT_INDUSTRY_UNKNOWN"] = IND_HOLD.get("PIT_INDUSTRY_UNKNOWN", 0) + n
+        out.append(dict(c, companies=keep))
+    return out
 
 
 def grades_at(day, P, cos, chains, cards):
@@ -159,7 +179,8 @@ def grades_at(day, P, cos, chains, cards):
             r60[cid] = P.ret(cid, i - 60, i)
         card = cards.get(cid)
         if card:
-            q = [r for r in qrows(card) if known_by(r, day)]
+            # HEF-T01 F-007: 카드 qhist(최신 값으로 덮임)가 아니라 판본 원장에서 그날 알 수 있었던 판본만 (data/pit/fin_versions.json)
+            q = FL.as_of(FL.book_cached(), cid, day, why=FIN_HOLD)
             if screen.stale_quarters(q, day):                 # 그날 기준으로도 옛 분기뿐이면 화면처럼 재무·가치를 매기지 않는다
                 q = []
             if len(q) >= 5:                                   # 재무: 그날까지 나온 분기로 (현금 질은 그날 값을 몰라 뺀다)
@@ -169,11 +190,12 @@ def grades_at(day, P, cos, chains, cards):
                 if g:
                     out["fin"][cid] = g
             if len(q) >= 4:
-                ok, why = PS.ok_at(cid, day)                  # HEF-T01 F-003: 그날 주식 수가 지금과 같다고 확인될 때만
-                if not ok:
-                    HOLD[why] = HOLD.get(why, 0) + 1
+                b = PS.at(cid, day, adj=s["c"][i])            # HEF-T01 F-003: 그날 발행주식 × 가격 기준 계수 (지금 주식 수는 안 씀)
+                if not b["ok"]:
+                    HOLD[b["why"]] = HOLD.get(b["why"], 0) + 1
                     continue
-                c2 = dict(card, quarters=dict(card.get("quarters") or {}, rows=q))
+                c2 = dict(card, quarters=dict(card.get("quarters") or {}, rows=q),
+                          stock={"rows": [["발행주식", "보통 %d주" % round(b["issued"])]]})
                 v = screen.valuation(c2, {"c": s["c"][i], "u": s.get("u")})
                 if v.get("per"):
                     per[cid] = v["per"]
@@ -240,7 +262,7 @@ def build(today=None):
     per_date = {k: [] for k in LABEL}
     pooled = {k: {g: [] for g in range(1, 6)} for k in LABEL}
     for day in dates:
-        G = grades_at(day, P, cos, chains, cards)
+        G = grades_at(day, P, cos, chains_at(chains, day), cards)
         for key, gm in G.items():
             gx, fx = [], []
             by = {g: [] for g in range(1, 6)}
@@ -273,13 +295,25 @@ def build(today=None):
                     "ic": round(statistics.fmean(ics), 3) if ics else None,
                     "by_grade": {str(g): {"n": len(x), "mean": round(statistics.fmean(x), 2)} for g, x in pooled[key].items() if x},
                     "from": rows[0]["d"] if rows else None, "to": rows[-1]["d"] if rows else None, "rows": rows}
+    if FIN_HOLD:                                              # HEF-T01 F-007: 그날 판본을 못 고른 (종목×날짜)
+        res["fin"]["hold"] = dict(sorted(FIN_HOLD.items()))
+        res["fin"]["hold_note"] = "분기 손익은 판본 원장(data/pit/fin_versions.json)에서 그날 알 수 있었던 판본만 씀. 없거나 충돌하면 매기지 않음"
     if HOLD:                                                  # HEF-T01 F-003: 그날 주식 수를 확인 못 해 가치 축을 매기지 않은 (종목×날짜)
         res["val"]["hold"] = dict(sorted(HOLD.items()))
-        res["val"]["hold_note"] = "그날 주식 수가 지금과 같다고 확인되지 않은 경우는 매기지 않음 (data/pit/shares_hist.json)"
+        res["val"]["hold_note"] = ("그날까지 공시된 주식 수 × 가격 기준 계수로 계산. 가격 기준(관측 종가 또는 감시 원장)이 그날과 보고서 기준일을 "
+                                   "덮지 못하거나, 그 사이 가격 조정 사건이 있으면 매기지 않음 (data/pit/shares_hist.json·price_basis.json·price_obs.json)")
+    if IND_HOLD:                                              # HEF-T01 F-011: 그날 산업 소속을 증명 못 해 업종 비교에서 뺀 수
+        for key in ("ind_old", "ind_new"):
+            res[key]["hold"] = dict(sorted(IND_HOLD.items()))
+            res[key]["hold_note"] = "산업 소속은 구성 판본 원장(data/pit/cfg_versions.json)에서 그날 전에 있던 것만 (지금 소속은 미래 정보)"
     if not res["val"]["dates"]:
         res["val"]["text"] = TEXT["none"] + " — 그날 기준 주식 수 이력이 아직 모자람 (산정 보류)"
     if not res["fin"]["dates"]:
-        res["fin"]["text"] = TEXT["none"] + " — 분기 기록(qhist)이 아직 쌓이지 않음 (기업 카드가 한 번 다시 만들어지면 생김)"
+        res["fin"]["text"] = TEXT["none"] + (" — 그날 공개가 입증된 분기 손익 판본이 없음 (원천 식별자 재고정 전 보류, HEF-T01 F-007)"
+                                             if FIN_HOLD else " — 분기 손익 판본 원장이 비어 있음 (python tools/fin_ledger.py)")
+    for key in ("ind_old", "ind_new"):
+        if not res[key]["dates"] and IND_HOLD:
+            res[key]["text"] = TEXT["none"] + " — 그날 산업 소속 이력이 없음 (구성 원장은 2026-11 부터, HEF-T01 F-011)"
     res["sig"] = {"label": "공급망 신호", "used": "sig", "dates": 0, "v": "none", "text": TEXT["none"] + " — 팩트 요약 보관이 30일이라 20거래일 뒤를 잴 날짜가 모자람 (#track 성적표가 따로 잰다)"}
     now = (today or dt.datetime.now(dt.timezone.utc)).strftime("%Y-%m-%dT%H:%M:%SZ")
     return {"updated": now, "fwd": FWD, "step": STEP, "min_dates": MIN_DATES,

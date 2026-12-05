@@ -3,6 +3,7 @@
   python -m unittest test_track.py
 """
 import datetime as dt
+import json
 import os
 import sys
 import unittest
@@ -10,11 +11,13 @@ import unittest
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools"))
 import spreadrules as SR  # noqa: E402
 import track as T  # noqa: E402
+import cfg_ledger as CFG  # noqa: E402
 
 GRAPH = {"names": {"skh": ["SK하이닉스", "000660", "KR", ""], "hanmi": ["한미반도체", "042700", "KR", ""],
                    "tsmc": ["TSMC", "2330", "TW", ""]},
          "edges": [["hanmi", "skh", "TC 본더", ["hbm"]], ["tsmc", "skh", "HBM4 베이스 다이 생산", ["hbm"]]]}
 WT = {"pairs": {"hanmi>skh": {"n": 2, "ratio": 30.0}}}
+PIT = CFG.ledger_for(GRAPH, "2000-01-01")          # 합성 그래프 구성은 처음부터 있었다고 본다 (구성 원장 시험은 GraphAsOf·RealGraph)
 
 
 def days(n, start="2026-08-03"):
@@ -112,7 +115,7 @@ class PointInTime(unittest.TestCase):
         """그날 기준 그래프 함수 흉내: hanmi>skh 계약이 wt_first 에 처음 공시"""
         def G_at(day):
             w = WT if (wt_first is None or wt_first < day) else {"pairs": {}}
-            return SR.make(GRAPH, [], weights=w, customers={}, rules=SR.load_rules(), sec={}, as_of=day)
+            return SR.make(GRAPH, [], weights=w, customers={}, rules=SR.load_rules(), sec={}, as_of=day, pit=PIT)
         return G_at
 
     def build(self, facts, G_at, conf=None, fixed="", frozen=None):
@@ -133,7 +136,7 @@ class PointInTime(unittest.TestCase):
         f0 = fact()
         f1 = fact(id="f2", text="한미반도체 수주 취소", companies=["hanmi"], impact=[{"co": "hanmi", "dir": "down"}], date=DAYS[6])
         def G_at(day):
-            return SR.make(GRAPH, [f0, f1], weights=WT, customers={}, rules=SR.load_rules(), sec={}, as_of=day)
+            return SR.make(GRAPH, [f0, f1], weights=WT, customers={}, rules=SR.load_rules(), sec={}, as_of=day, pit=PIT)
         rows = [r for r in self.build([f0], G_at)["rows"] if r["f"] == "f1"]
         self.assertIn(("hanmi", "up"), {(r["co"], r["dir"]) for r in rows})
         # 지금 화면(as_of 없음)은 앞뒤 하루를 보므로 지운다 — 화면 동작은 그대로
@@ -157,9 +160,10 @@ class PointInTime(unittest.TestCase):
         # PIT-010: until(끝난 달)이 사실 뒤면 그날엔 관계가 있었다
         g = {"names": GRAPH["names"], "edges": [["hanmi", "skh", "TC 본더", ["hbm"], {"until": DAYS[60][:7]}],
                                                 ["tsmc", "skh", "HBM4 베이스 다이 생산", ["hbm"]]]}
-        G_past = SR.make(g, [], weights=WT, customers={}, rules=SR.load_rules(), sec={}, as_of=DAYS[5])
+        pit = CFG.ledger_for(g, "2000-01-01")                     # until 이 예전부터 알려져 있던 경우
+        G_past = SR.make(g, [], weights=WT, customers={}, rules=SR.load_rules(), sec={}, as_of=DAYS[5], pit=pit)
         self.assertIn("hanmi", {cid for cid, _, _, _ in T.targets(G_past, fact(), lambda i: False)})
-        G_after = SR.make(g, [], weights=WT, customers={}, rules=SR.load_rules(), sec={}, as_of=DAYS[90])
+        G_after = SR.make(g, [], weights=WT, customers={}, rules=SR.load_rules(), sec={}, as_of=DAYS[90], pit=pit)
         self.assertNotIn("hanmi", {cid for cid, _, _, _ in T.targets(G_after, fact(), lambda i: False)})
 
     def test_live_targets_frozen(self):
@@ -169,3 +173,173 @@ class PointInTime(unittest.TestCase):
         self.assertEqual({(r["co"], r["dir"], r["g"]) for r in res["rows"]}, {("tsmc", "up", "est")})
         self.assertTrue(all(r.get("fz") for r in res["rows"]))
         self.assertEqual(T.frozen_from({"pit_v": 0, "rows": [{"m": "live", "f": "x", "d0": "d", "co": "a", "dir": "up", "g": "est"}]}), {})
+
+
+class GraphAsOf(unittest.TestCase):
+    """HEF-T01 F-011 재개방 — 재감사 반례: 미래 기각·미래 가용 관계가 과거 그래프를 바꾸면 안 된다"""
+
+    def g(self, meta_ab=None, extra=None):
+        edges = [["a", "b", "부품", ["semi"], dict(meta_ab or {})]] + (extra or [])
+        return {"names": {"a": ["A"], "b": ["B"], "c": ["C"]}, "edges": edges}
+
+    def G(self, g, as_of=None):
+        """구성 원장: 이 합성 그래프의 선·속성이 2000-01-01 부터 있었다고 본다"""
+        return SR.Graph(g, as_of=as_of, pit=CFG.ledger_for(g, "2000-01-01") if as_of else None)
+
+    def test_future_rejection_keeps_past_relation(self):
+        """반례 1: 2026-11-25 에 기각된 선은 그 전 날짜 그래프엔 있다 (예전: 있음→없음)"""
+        g = self.g({"rej": "2026-11-25"})
+        self.assertEqual([e[1] for e in self.G(g, as_of="2025-06-01").outs.get("a", [])], ["b"])
+        self.assertEqual(self.G(g, as_of="2026-11-25").outs.get("a", []), [g["edges"][0]])   # 결정 당일은 아직
+        self.assertEqual(self.G(g, as_of="2026-11-26").outs.get("a"), None)                  # 다음 날부터 기각
+        self.assertEqual(self.G(g).outs.get("a"), None)                                       # 지금 화면은 그대로 기각
+
+    def test_rejection_without_date_excluded(self):
+        g = self.g({"rej": 1})
+        self.assertIsNone(self.G(g, as_of="2025-06-01").outs.get("a"))
+
+    def test_future_available_relation_not_added(self):
+        """반례 2: 가용 시각이 그날 뒤인 관계를 넣어도 그날 관계 수 불변 (예전: 1→2)"""
+        base = self.G(self.g(), as_of="2025-06-01")
+        g2 = self.g(extra=[["a", "c", "부품", ["semi"], {"avail": "2026-03-01"}]])
+        self.assertEqual(len(self.G(g2, as_of="2025-06-01").outs["a"]), len(base.outs["a"]))
+        self.assertEqual(len(self.G(g2, as_of="2026-03-02").outs["a"]), 2)
+        self.assertEqual(len(self.G(g2).outs["a"]), 2)                                        # 지금 화면은 그대로
+
+    def test_replay_est_is_held(self):
+        """F-011: 지난 기록 재채점의 '추정'(공개 시점 미입증 지도 관계)은 엄격한 판정에서 보류, 숫자는 남김"""
+        rows = [{"m": "replay", "g": "est", "f": "f%d" % i, "dir": "up", "x14": 1.0} for i in range(40)]
+        rows += [{"m": "live", "g": "est", "f": "g%d" % i, "dir": "up", "x14": 1.0} for i in range(40)]
+        st = T.stats(rows, [14], {"edge": 0.5, "min_n": 30}, None)
+        self.assertEqual(st["replay"]["est"]["h14"]["verdict"], T.HOLD_EST)
+        self.assertEqual(st["replay"]["est"]["h14"]["n"], 40)
+        self.assertEqual(st["replay"]["est"]["pit"], "PIT_UNKNOWN_AVAILABILITY")
+        self.assertNotEqual(st["live"]["est"]["h14"]["verdict"], T.HOLD_EST)
+
+
+class CfgLedgerCases(unittest.TestCase):
+    """재감사 v1.3 011-unknown-edge · 011-later-until-change · 011-group-change, CEO 조건 4 (STRICT/EVIDENCE 분리)"""
+
+    def base(self):
+        return {"names": {"a": ["A"], "b": ["B"], "c": ["C"], "g": ["G", "—"]},
+                "edges": [["a", "b", "부품", [], {}]], "groups": {}}
+
+    def outs(self, g, day, pit, mode="strict"):
+        G = SR.Graph(g, as_of=day, pit=pit, pit_mode=mode)
+        return sorted(e[1] for es in G.outs.values() for e in es), G
+
+    def test_unknown_edge_excluded(self):
+        g = self.base()
+        pit = CFG.ledger_for(g, "2025-01-01")
+        g["edges"].append(["a", "c", "부품", [], {}])               # 원장에 없는 선 (언제 알았는지 모름)
+        got, G = self.outs(g, "2025-06-01", pit)
+        self.assertEqual(got, ["b"])
+        self.assertEqual(G.held["PIT_UNKNOWN_AVAILABILITY"], 1)
+
+    def test_later_until_change_ignored(self):
+        g = self.base()
+        pit = CFG.ledger_for(g, "2025-01-01")
+        before, _ = self.outs(g, "2025-06-01", pit)
+        g2 = self.base()
+        g2["edges"][0][4] = {"until": "2025-03"}                    # 나중에 '2025-03 에 끝남'이라고 적음
+        CFG.update(pit, CFG.snapshot(lambda rel: json.dumps(g2) if rel == "data/graph.json" else None), "2026-12-01")
+        after, _ = self.outs(g2, "2025-06-01", pit)
+        self.assertEqual(after, before)                             # 그날엔 몰랐던 종료
+        self.assertEqual(self.outs(g2, "2026-12-02", pit)[0], [])   # 안 뒤부터는 반영
+
+    def test_group_change_no_new_past_edges(self):
+        g = self.base()
+        g["edges"] = [["a", "g", "부품", [], {}]]
+        g["groups"] = {"g": ["b"]}
+        pit = CFG.ledger_for(g, "2025-01-01")
+        G0 = SR.Graph(g, as_of="2025-06-01", pit=pit)
+        g2 = json.loads(json.dumps(g))
+        g2["groups"]["g"] = ["b", "c"]                              # 나중에 c 가 묶음에 들어옴
+        CFG.update(pit, CFG.snapshot(lambda rel: json.dumps(g2) if rel == "data/graph.json" else None), "2026-12-01")
+        G1 = SR.Graph(g2, as_of="2025-06-01", pit=pit)
+        self.assertEqual(sorted(G0.ins), sorted(G1.ins))
+        self.assertNotIn("c", G1.ins)
+        self.assertIn("c", SR.Graph(g2, as_of="2026-12-02", pit=pit).ins)
+
+    def test_evidence_mode_separate(self):
+        g = self.base()
+        pit = CFG.ledger_for(g, "2026-11-07")
+        self.assertEqual(self.outs(g, "2025-06-01", pit)[0], [])                       # STRICT: 원장 전엔 없음
+        CFG.add_evidence(pit, {"a>b": {"g": "A", "first": "2024-05-01"}})
+        self.assertEqual(self.outs(g, "2025-06-01", pit)[0], [])                       # STRICT 는 근거일을 안 씀
+        self.assertEqual(self.outs(g, "2025-06-01", pit, mode="evidence")[0], ["b"])  # EVIDENCE(연구 전용)만
+        with self.assertRaises(ValueError):
+            CFG.edge_ok(pit, "a>b", "2025-06-01", mode="loose")
+
+    def test_ledger_append_only_and_rebuild_deterministic(self):
+        if CFG._git(T.ROOT, "rev-parse", "--is-shallow-repository").strip() == "true":
+            self.skipTest("얕은 복제 (Actions) — 이력 재구성 시험은 전체 이력 사본에서")
+        a = CFG.build(T.ROOT)
+        b = CFG.build(T.ROOT)
+        self.assertEqual(a, b)
+        first = min(sp[0][0] for v in a["edges"].values() for sp in [v["spans"]])
+        self.assertEqual(first, "2026-11-07")
+
+
+class RealGraphInvariance(unittest.TestCase):
+    """HEF-T01 F-011 — 실제 자료(사실·그래프·계약·매출처)로 track.targets 를 과거 사실 날짜에 돌리고
+    미래 기각·미래 가용 관계·미래 매출처 공시를 넣어도 번짐 대상이 같은지 (PIT-008·009·010)"""
+
+    @classmethod
+    def setUpClass(cls):
+        import copy
+        import lead as L
+        m, d = T.load(T.ROOT / "data/digest_month.json", {}), T.load(T.ROOT / "data/digest.json", {})
+        facts = [dict(f, chain=ch) for ch, f in L.fact_list(m, d)]
+        if not facts:
+            raise unittest.SkipTest("사실 없음")
+        facts.sort(key=lambda f: (SR.fact_day(f), f.get("id", "")))
+        cls.facts = facts[:: max(1, len(facts) // 60)][:60]
+        cls.all_facts = facts
+        cls.graph = T.load(T.ROOT / "data/graph.json", {}) or {}
+        cls.copy = copy
+
+    def run_with(self, graph, pit=None):
+        G_at = T.pit_world(graph, self.all_facts, pit=pit)
+        is_ent = SR.make(graph, []).is_ent
+        out = []
+        for f in self.facts:
+            day = SR.fact_day(f)
+            if not day:
+                continue
+            out.append((f.get("id"), sorted(T.targets(G_at(day), f, is_ent), key=str)))
+        return out
+
+    def test_future_rejection_and_relations(self):
+        base = self.run_with(self.graph)
+        self.assertTrue(any(t for _, t in base))
+        g = self.copy.deepcopy(self.graph)
+        for e in g["edges"]:
+            while len(e) < 5:
+                e.append({} if len(e) == 4 else [])
+            e[4] = dict(e[4] or {}, rej="2099-01-01")                 # 모든 선이 먼 미래에 기각
+        ids = sorted({e[0] for e in g["edges"]})[:80]
+        for a, b in zip(ids, ids[1:]):                                # 미래에야 공개되는 새 관계
+            g["edges"].append([a, b, "부품", [], {"avail": "2099-01-01"}])
+        self.assertEqual(self.run_with(g), base)
+
+    def test_positive_control_past_rejection(self):
+        """양성 대조: 구성 원장에 '과거에 이미 기각'을 적으면 번짐이 줄어야 한다 (원장이 판정에 실제로 쓰이는지).
+        실제 원장은 관계선이 2026-11-07 부터라 과거 사실 대부분이 비어 있으므로, 같은 그래프가 2000년부터 있었다고 본 원장으로 비교"""
+        pit0 = CFG.ledger_for(self.graph, "2000-01-01")
+        base = self.run_with(self.graph, pit=pit0)
+        self.assertTrue(any(t for _, t in base))
+        g = self.copy.deepcopy(self.graph)
+        for e in g["edges"]:
+            while len(e) < 5:
+                e.append({} if len(e) == 4 else [])
+            e[4] = dict(e[4] or {}, rej="2020-01-01")                 # 모든 사실 날짜 전에 기각 → 번짐이 줄어야
+        self.assertNotEqual(self.run_with(g, pit=CFG.ledger_for(g, "2000-01-01")), base)
+
+    def test_strict_real_ledger_holds_pre_ledger_relations(self):
+        """STRICT_OPERATIONAL: 실제 원장에서 관계선이 처음 들어온 2026-11-07 전 날짜에는 관계선을 쓰지 않는다"""
+        G = SR.Graph(self.graph, as_of="2026-10-01")
+        self.assertEqual(sum(len(v) for v in G.outs.values()), 0)
+        self.assertGreater(G.held["PIT_UNKNOWN_AVAILABILITY"], 1000)
+        G2 = SR.Graph(self.graph, as_of="2026-12-01")
+        self.assertGreater(sum(len(v) for v in G2.outs.values()), 1000)

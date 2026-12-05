@@ -21,16 +21,75 @@ ROOT = Path(__file__).resolve().parent.parent
 
 GROUPS = [
     # (출력 파일, 입력 파일들, 다시 만드는 명령)
-    ("data/weights.json", ["data/deals.json", "data/contracts.json", "data/contracts_old.json"], ["tools/weights.py"]),
+    # HEF-T01 F-006 보완(재감사 v1.2): weights 는 그래프(이름·관계)·회사 목록·상대방 별칭도 읽는다 → 입력에 넣는다.
+    # 그래프는 edge_evidence 가 기각 표시(rej)를 써 넣는 파일이라 그대로 해시하면 weights→edge_evidence→graph→weights
+    # 순환이 된다. 그래서 기각 표시를 뺀 '기본 그래프'(data/graph.json#base)만 입력으로 본다.
+    ("data/weights.json", ["data/deals.json", "data/contracts.json", "data/contracts_old.json", "data/graph.json#base",
+                           "config/companies.json", "config/party_alias.json"], ["tools/weights.py"]),
     ("data/edge_evidence.json", ["data/weights.json", "data/customers.json", "data/customers_sec.json",
-                                 "config/edge_review.json", "config/core_edges.json"], ["tools/edge_evidence.py"]),
+                                 "config/edge_review.json", "config/core_edges.json", "data/graph.json#base"],
+     ["tools/edge_evidence.py"]),
 ]
+WRITES = {"data/weights.json": ["data/weights.json", "data/contracts.json"],
+          "data/edge_evidence.json": ["data/edge_evidence.json", "data/graph.json#rej"]}   # 각 단계가 쓰는 것 (순환 검사용)
+
+
+def graph_base(g):
+    """기각 표시(rej)를 뺀 그래프 — edge_evidence 가 쓰는 칸을 빼야 입력 해시가 순환하지 않는다"""
+    out = dict(g)
+    es = []
+    for e in g.get("edges") or []:
+        if len(e) > 4 and isinstance(e[4], dict) and "rej" in e[4]:
+            e = list(e[:4]) + [{k: v for k, v in e[4].items() if k != "rej"}] + list(e[5:])
+        es.append(e)
+    out["edges"] = es
+    return out
+
+
+def _overlap(a, b):
+    """같은 파일의 같은 부분인가 ('x.json' 전체는 'x.json#어느 부분' 과 겹친다)"""
+    pa, _, xa = a.partition("#")
+    pb, _, xb = b.partition("#")
+    return pa == pb and (not xa or not xb or xa == xb)
+
+
+def acyclic(groups=None, writes=None):
+    """단계 사이 의존(A 가 쓴 것을 B 가 읽음, A≠B)에 되돌아오는 길이 없는지.
+    한 단계가 자기가 쓴 파일을 읽는 것(weights 가 contracts 를 쓰고 그 뒤 해시)은 같은 단계 안이라 허용"""
+    groups = groups or GROUPS
+    writes = writes or WRITES
+    names = [g[0] for g in groups]
+    edge = {a: set() for a in names}
+    for a in names:
+        for b, ins, _ in groups:
+            if a != b and any(_overlap(w, i) for w in writes.get(a, [a]) for i in ins):
+                edge[a].add(b)
+    state = {}
+
+    def visit(n):
+        if state.get(n) == 1:
+            return False
+        if state.get(n) == 2:
+            return True
+        state[n] = 1
+        ok = all(visit(m) for m in edge[n])
+        state[n] = 2
+        return ok
+    return all(visit(n) for n in names)
 
 
 def digest(rel, root=ROOT):
-    p = Path(root) / rel
+    path, _, part = rel.partition("#")
+    p = Path(root) / path
     if not p.exists():
         return None
+    if part == "base":
+        try:
+            g = graph_base(json.loads(p.read_text(encoding="utf-8")))
+        except ValueError:
+            return "unreadable"
+        b = json.dumps(g, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
+        return hashlib.sha256(b).hexdigest()[:16]
     return hashlib.sha256(p.read_bytes()).hexdigest()[:16]
 
 

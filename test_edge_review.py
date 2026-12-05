@@ -84,8 +84,17 @@ class Load(unittest.TestCase):
             f.write(text)
         return p
 
-    def test_missing_file_is_empty(self):
-        self.assertEqual(ER.load(os.path.join(self.dir, "none.json")), {"ok": [], "rej": []})
+    def test_missing_file_stops(self):
+        """HEF-T01 F-009 보완: 파일이 없어지면 승인이 통째로 사라지므로 조용히 빈 기록으로 계속하지 않는다"""
+        with self.assertRaises(ER.BrokenReview):
+            ER.load(os.path.join(self.dir, "none.json"))
+
+    def test_empty_object_and_missing_key_stop(self):
+        """재감사 반례: {} 는 빈 기록으로 통과했다 → ok·rej 두 칸이 모두 있어야 한다"""
+        for bad in ("{}", '{"ok": []}', '{"rej": []}', '{"ok": [], "rej": null}'):
+            with self.assertRaises(ER.BrokenReview, msg=bad):
+                ER.load(self.path(bad))
+        self.assertEqual(ER.load(self.path('{"ok": [], "rej": []}')), {"ok": [], "rej": []})   # 처음 시작하는 빈 기록은 됨
 
     def test_two_objects_glued_stops(self):
         one = json.dumps({"ok": [ok()], "rej": []}, ensure_ascii=False)
@@ -142,11 +151,14 @@ class Evidence(unittest.TestCase):
 class FlagGraph(unittest.TestCase):
     def test_add_and_remove(self):
         g = {"edges": [["a", "b", "x", [], {}], ["c", "d", "y", [], {"rej": 1}]]}
-        n = ER.flag_graph(g, {"ok": [], "rej": [{"sup": "a", "cust": "b", "why": "w", "at": "2026-11-25"}]})
+        rv = {"ok": [], "rej": [{"sup": "a", "cust": "b", "why": "w", "at": "2026-11-25"}]}
+        n = ER.flag_graph(g, rv)
         self.assertEqual(n, 2)
-        self.assertEqual(g["edges"][0][4], {"rej": 1})
+        self.assertEqual(g["edges"][0][4], {"rej": "2026-11-25"})       # HEF-T01 F-011: 기각 결정일을 남긴다
         self.assertEqual(g["edges"][1][4], {})
-        self.assertEqual(ER.flag_graph(g, {"ok": [], "rej": [{"sup": "a", "cust": "b"}]}), 0)   # 두 번 돌려도 같다
+        self.assertEqual(ER.flag_graph(g, rv), 0)                       # 두 번 돌려도 같다
+        self.assertEqual(ER.flag_graph(g, {"ok": [], "rej": [{"sup": "a", "cust": "b"}]}), 1)   # 결정일 없는 기록 → 1
+        self.assertEqual(g["edges"][0][4], {"rej": 1})
 
 
 class Queue(unittest.TestCase):

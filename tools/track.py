@@ -47,6 +47,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "track.json"
 DEF = {"horizons": [14, 30, 90], "main": 30, "edge": 2.0, "min_n": 30, "small": 2.0, "priced": 3.0, "market": 5.0}
 GROUPS = ("sure", "est", "direct")
+HOLD_EST = "보류 (공개 시점 미입증 관계 — 연구용)"
 
 
 def load(p, default=None):
@@ -223,6 +224,16 @@ def stats(rows, H, R, base):
                 sm.update(outs)
                 g["h%d" % h] = sm
             g["pending"] = len({(r["f"], r["dir"]) for r in rows if r["m"] == mode and r["g"] == grp and r.get("b") and r.get("x%d" % H[0]) is None})
+            if mode == "replay" and grp == "est":
+                # HEF-T01 F-011: 지난 기록을 다시 채점할 때 '추정'은 그때 공개됐는지 입증 못 한 지도 관계 → 엄격한 판정에서 보류
+                # (CEO 결정 2026-12-02: 빼지 않고 따로 센다 — 숫자는 남기고 판정만 보류)
+                for h in H:
+                    sm = g.get("h%d" % h) or {}
+                    if sm.get("n"):
+                        sm["verdict"] = HOLD_EST
+                        if sm.get("vs_base"):
+                            sm["vs_base"]["verdict"] = HOLD_EST
+                g["pit"] = "PIT_UNKNOWN_AVAILABILITY"
             out[mode][grp] = g
     return out
 
@@ -248,7 +259,7 @@ SEC_LAG_DAYS = 120      # 10-K 주요 고객: 회계기간 말일 + 120일이 �
 PIT_V = 1               # 그날 기준 규칙 판 (이 판으로 만든 track.json 의 live 표본만 다음 실행에서 고정해 이어받는다)
 
 
-def pit_world(graph, facts, rules=None):
+def pit_world(graph, facts, rules=None, pit=None, pit_mode="strict"):
     """'그날 → 그날 기준 번짐 그래프' 함수 (HEF-T01 F-011). 계약 비중은 weights.build(today=그날)로 다시 센다"""
     import customers as CU  # noqa: E402
     import weights as W  # noqa: E402
@@ -283,7 +294,7 @@ def pit_world(graph, facts, rules=None):
             lag = (dt.date.fromisoformat(day) - dt.timedelta(days=SEC_LAG_DAYS)).isoformat()
             sc = {k: v for k, v in sec.items() if (v.get("date") or "9999") < lag}
             cache[day] = SR.make(graph, facts, weights=w, customers={"pairs": c}, rules=rules, sec={"pairs": sc},
-                                 as_of=day, core_dates=core_dates)
+                                 as_of=day, core_dates=core_dates, pit=pit, pit_mode=pit_mode)
         return cache[day]
     return at
 

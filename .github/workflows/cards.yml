@@ -34,7 +34,7 @@ jobs:
           python-version: "3.12"
 
       - name: 테스트
-        run: python -m unittest -q test_build_cards.py test_changed_cards.py test_fin_v2.py
+        run: python -m unittest -q test_build_cards.py test_changed_cards.py test_fin_v2.py test_fin_ledger.py
 
       - name: 카드 만들기
         env:
@@ -62,13 +62,19 @@ jobs:
       - name: 재무 장부 (재무 v2 검증용, 그때 알던 현금흐름·재무상태)
         if: always()
         run: python tools/fin_snap.py || echo "재무 장부 실패 (카드는 그대로 저장)"
+      - name: 분기 손익 판본 원장 (HEF-T01 F-007, 추가 전용)
+        if: always()
+        run: python tools/fin_ledger.py || echo "판본 원장 실패 (카드는 그대로 저장, 과거 평가는 지난 판본만 씀)"
+      - name: 구성 판본 원장 (HEF-T01 F-011 — 관계선·묶음·별칭·산업 소속을 오늘 날짜로 덧붙임)
+        if: always()
+        run: python tools/cfg_ledger.py || echo "구성 원장 실패 (과거 평가는 지난 원장만 씀)"
 
       - name: 시점별 주식 수 이력 (HEF-T01 F-003 — 새 정기보고서만, 받은 보고서는 다시 안 받음)
         if: always()
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
-        run: python -u tools/shares_hist.py --max-calls 1500 || echo "주식 수 이력 실패 (카드는 그대로 저장)"
+        run: python -u tools/shares_hist.py --max-calls 1500 --refetch-pref || echo "주식 수 이력 실패 (카드는 그대로 저장)"
 
       - name: 결과 저장
         if: always()
@@ -80,10 +86,5 @@ jobs:
             echo "바뀐 것 없음"
           else
             git commit -m "기업 카드 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')"
-            if ! git pull --rebase -X theirs origin "$GITHUB_REF_NAME"; then
-              git rebase --abort || true
-              echo "다른 실행과 겹쳐 이번 저장은 건너뜀 (내일 다시 만듦)"
-              exit 0
-            fi
-            git push origin HEAD:"$GITHUB_REF_NAME"
+            python tools/sync_push.py "$GITHUB_REF_NAME"   # HEF-T01 F-006: -X theirs 대신 파일별 정책 (tools/sync_push.py)
           fi

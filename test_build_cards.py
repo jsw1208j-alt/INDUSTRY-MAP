@@ -648,3 +648,33 @@ class QhistValueSeen(unittest.TestCase):
         r = {"p": "3Q26", "f": "2026-11-14", "ni": 800.0, "s": "2026-12-03"}
         self.assertFalse(E1.known_by(r, "2026-12-01"))     # 접수일은 지났지만 바뀐 값은 아직 못 봤다
         self.assertTrue(E1.known_by(r, "2026-12-04"))
+
+
+class SourceIdentity(unittest.TestCase):
+    """HEF-T01 F-007 (CEO 조건 3): 분기 행에 값을 실은 공시 식별자·회계 범위·보고 기간을 남긴다"""
+
+    def test_dart_source_scope_period(self):
+        def per(cum, rc, fs="연결"):
+            return {"rev": {"cum": cum}, "op": {"cum": cum // 10}, "_filed": "%s-%s-%s" % (rc[:4], rc[4:6], rc[6:8]),
+                    "_rc": rc, "_fs": fs}
+        periods = {("2025", "11013"): per(100 * 10**8, "20250515000001"),
+                   ("2025", "11012"): per(250 * 10**8, "20250814000002", fs="별도")}
+        rows = {r["p"]: r for r in bc.quarters_from(periods, n=10, filed=True)}
+        self.assertEqual(rows["1Q25"]["src"], ["dart:20250515000001"])
+        self.assertEqual(rows["1Q25"]["per"], "2025/11013")
+        self.assertEqual(rows["2Q25"]["src"], ["dart:20250814000002", "dart:20250515000001"])   # 반기 누적 − 1분기 누적
+        self.assertEqual(rows["2Q25"]["fs"], "혼합")                                            # 연결·별도가 섞임
+        self.assertEqual(rows["2Q25"]["rev"], 150.0)
+        screen_rows = bc.quarters_from(periods, n=10)                                         # 화면용은 그대로
+        self.assertNotIn("src", screen_rows[0])
+
+    def test_sec_accn_kept(self):
+        def e(val, start, end, filed, accn):
+            return {"val": val, "start": start, "end": end, "filed": filed, "form": "10-Q", "accn": accn}
+        facts = {"facts": {"us-gaap": {"Revenues": {"units": {"USD": [
+            e(100, "2025-01-01", "2025-03-31", "2025-05-01", "0000000001-25-000001"),
+            e(90, "2025-01-01", "2025-03-31", "2026-05-01", "0000000001-26-000002")]}}}}}
+        ex = bc.extract_sec(facts)
+        if ex is None:
+            self.skipTest("이 태그 구성에서는 SEC 통화를 못 정함")
+        self.assertEqual(ex["used_src"]["2025-03-31"], ["0000000001-26-000002@2026-05-01"])

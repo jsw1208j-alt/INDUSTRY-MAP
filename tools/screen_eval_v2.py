@@ -53,21 +53,26 @@ PAIRS = (("fin_v2", "fin_v1"), ("val_v2", "val_v1"))
 HOLD = {}      # 가치 축 보류 사유별 (종목×날짜) 수
 
 
-def pit_card(card, day):
-    """day 종가 때 알 수 있었던 분기만 남기고, 지금 시점 값(현금흐름 TTM·차입금·재무상태)은 지운다"""
-    q = []
-    for r in E.qrows(card):
-        if not isinstance(r, dict):
-            continue
-        if E.known_by(r, day):
-            q.append(r)
+def pit_card(card, day, adj=None):
+    """day 종가 때 알 수 있었던 분기만 남기고, 지금 시점 값(현금흐름 TTM·차입금·재무상태)은 지운다.
+    adj: day 의 수정주가 (시점 가격 원장 경로용)"""
+    q = E.FL.as_of(E.FL.book_cached(), card.get("id"), day, why=E.FIN_HOLD)   # HEF-T01 F-007: 판본 원장에서 그날 판본만
     fin = dict(screen.pyval(card.get("_fin")) or {}, qhist=q, ttm=None, bs_x=None, bs=None)
-    # HEF-T01 F-003: 주식 수는 그날 기준으로 지금과 같다고 확인될 때만 (아니면 지워서 가치 위치를 매기지 않음).
+    # HEF-T01 F-003: 주식 수는 그날까지 공시된 값 × 가격 기준 계수 (pit_shares.basis). 입증 못 하면 지워서 가치 위치를 매기지 않음.
     # 카드 '주식' 표(stock.rows, 지금 발행주식 수)로 대신 채우는 길도 막는다
-    ok, why = PS.ok_at(card.get("id"), day)
-    if not ok:
+    b = PS.at(card.get("id"), day, adj=adj)
+    if not b["ok"]:
         fin["shares"] = None
-        HOLD[why] = HOLD.get(why, 0) + 1
+        HOLD[b["why"]] = HOLD.get(b["why"], 0) + 1
+    else:
+        # 주식 종류는 그날까지 공시된 주식 수 이력(shares_hist 의 그 행)만 본다. 지금 카드의 우선주 여부로 판정하지 않는다
+        # (재감사 v1.3 003-future-preferred: 나중에 우선주가 생기면 과거 적격성이 바뀌었다). 이력에 종류 정보가 없으면 보류.
+        pref = b.get("pref")
+        if pref is None:
+            fin["shares"] = None
+            HOLD["PIT_SHARE_CLASS_UNAVAILABLE"] = HOLD.get("PIT_SHARE_CLASS_UNAVAILABLE", 0) + 1
+        else:
+            fin["shares"] = {"common": b["n"], "outstanding": True, "pref": pref}
     return dict(card, quarters=dict(card.get("quarters") or {}, rows=q[-5:]), _fin=fin, stock=None)
 
 
@@ -95,7 +100,7 @@ def v2_grades(day, P, cards, member, cfg):
             HOLD["ROUTED_PENDING_INDUSTRY"] = HOLD.get("ROUTED_PENDING_INDUSTRY", 0) + 1
             continue
         s = P.p[cid]
-        pc[cid] = pit_card(card, day)
+        pc[cid] = pit_card(card, day, adj=s["c"][i])
         px[cid] = {"c": s["c"][i], "u": s.get("u")}
     out, _ = fin_v2.build(pc, member, px, now=dt.date.fromisoformat(day), cfg=cfg, need_axes=1)
     return {"fin_v2": {c: x["g_fin"] for c, x in out.items() if x.get("g_fin")},
@@ -201,7 +206,12 @@ def build(today=None):
     pooled = {k: {g: [] for g in range(1, 6)} for k in GROUPS}
     common = {a: [] for a, _ in PAIRS}
     for day in dates:
-        g1 = E.grades_at(day, P, cos, chains, cards)
+        ch_day = E.chains_at(chains, day)                   # HEF-T01 F-011: 그날 기준 산업 소속
+        member = {}
+        for c in ch_day:
+            for co in c.get("companies") or []:
+                member.setdefault(co, []).append(c["id"])
+        g1 = E.grades_at(day, P, cos, ch_day, cards)
         G = {"fin_v1": g1["fin"], "val_v1": g1["val"]}
         G.update(v2_grades(day, P, cards, member, cfg))
         fwd = {}
@@ -245,8 +255,11 @@ def build(today=None):
     return {"updated": now, "fwd": E.FWD, "step": E.STEP, "boot": BOOT, "block": BLOCK, "rules": fin_v2.RULES["version"],
             "about": "v1·v2 등급을 지난 날짜에 그날 알던 자료로 다시 매겨 다음 20거래일 지수 대비 수익률로 비교. "
                      "v2 는 과거로 재현할 수 있는 손익·E/P 부분만. 최근 3년 한 장세. 투자 추천이 아님.",
-            "groups": res, "compare": cmp_, "val_hold": dict(sorted(HOLD.items())),
-            "val_hold_note": "가치 위치(E/P)는 그날 주식 수가 지금과 같다고 확인될 때만 매김 (HEF-T01 F-003, data/pit/shares_hist.json)",
+            "groups": res, "compare": cmp_, "val_hold": dict(sorted(HOLD.items())), "fin_hold": dict(sorted(E.FIN_HOLD.items())),
+            "val_hold_note": ("가치 위치(E/P)는 그날 관측 종가 × 그날까지 공시된 유통주식(종류별 이력)으로 계산, 입증 못 하면 매기지 않음 "
+                              "(HEF-T01 F-003, data/pit/shares_hist.json·price_obs.json). 재무 판본은 원천 식별자로 공개 시각이 입증된 것만, "
+                              "산업 소속은 그날 이력만 (F-007·F-011)"),
+            "ind_hold": dict(sorted(E.IND_HOLD.items())),
             "bias_note": "모집단은 지금 상장 종목(config/companies.json)·지금 업종 소속 기준이라 기간 중 상장폐지 종목이 빠짐(생존 편향). "
                          + E.LISTING_MEASURED + " 리츠·금융(업종으로 템플릿이 갈림)은 과거 소속을 증명할 수 없어 v2 검증에서 뺌 (C09)"}
 

@@ -226,3 +226,106 @@ class YahooBreaker(unittest.TestCase):
         for _ in range(P.YAHOO_TRIP - 1):
             P.yahoo_result(False)
         self.assertTrue(P.YAHOO_OK[0])
+
+
+class FixLong(unittest.TestCase):
+    """HEF-T01 F-003: 원천이 소급 조정하면 긴 기록(long/)도 같은 기준으로, 이미 맞으면 다시 나누지 않는다"""
+
+    def test_fix_long_once(self):
+        import json
+        import tempfile
+        from pathlib import Path as _P
+        saved = P.OUT
+        with tempfile.TemporaryDirectory() as t:
+            P.OUT = _P(t)
+            (P.OUT / "long").mkdir()
+            (P.OUT / "c").mkdir()
+            d = ["2026-01-%02d" % i for i in range(1, 21)]
+            json.dump({"d": d, "c": [100.0] * 20}, open(P.OUT / "long" / "x.json", "w"))
+            json.dump({"d": d[10:], "c": [50.0 if x < "2026-01-15" else 100.0 for x in d[10:]]}, open(P.OUT / "c" / "x.json", "w"))
+            try:
+                self.assertEqual(P.fix_long("x", "2026-01-15", 2.0), 14)
+                lg = json.load(open(P.OUT / "long" / "x.json"))
+                self.assertEqual(lg["c"][:14], [50.0] * 14)
+                self.assertEqual(lg["c"][14:], [100.0] * 6)
+                self.assertEqual(P.fix_long("x", "2026-01-15", 2.0), 0)     # 두 번째는 이미 맞음
+            finally:
+                P.OUT = saved
+
+
+class PriceObs(unittest.TestCase):
+    """HEF-T01 F-003 경로 A: 시점 가격 원장 (장 마감 뒤 ~ 다음 장 시작 전 관측만)"""
+
+    def test_windows(self):
+        import datetime as _dt
+        import price_obs as PO
+        u = lambda *a: _dt.datetime(*a, tzinfo=_dt.timezone.utc)  # noqa: E731
+        self.assertTrue(PO.eligible("KR", "2026-01-21", u(2026, 1, 21, 7, 40)))     # 16:40 KST
+        self.assertFalse(PO.eligible("KR", "2026-01-21", u(2026, 1, 21, 5, 0)))     # 장중
+        self.assertFalse(PO.eligible("KR", "2026-01-21", u(2026, 1, 22, 0, 5)))     # 다음 장 시작 뒤
+        self.assertTrue(PO.eligible("KR", "2026-01-23", u(2026, 1, 25, 12, 0)))     # 금요일 종가, 일요일 관측
+        self.assertTrue(PO.eligible("US", "2026-01-21", u(2026, 1, 21, 21, 40)))
+        self.assertFalse(PO.eligible("US", "2026-01-21", u(2026, 1, 22, 14, 0)))
+        self.assertFalse(PO.eligible("XX", "2026-01-21", u(2026, 1, 21, 21, 40)))  # 모르는 시장은 기록 안 함
+
+    def test_append_only_and_conflict(self):
+        import datetime as _dt
+        import price_obs as PO
+        b = PO.load("/nonexistent")
+        t = _dt.datetime(2026, 1, 21, 7, 40, tzinfo=_dt.timezone.utc)
+        self.assertTrue(PO.observe(b, "a", "KR", "2026-01-21", 100.0, t, "naver"))
+        self.assertFalse(PO.observe(b, "a", "KR", "2026-01-21", 100.0, t, "naver"))
+        self.assertEqual(PO.at(b, "a", "2026-01-21"), 100.0)
+        PO.observe(b, "a", "KR", "2026-01-21", 101.0, t, "yahoo")
+        self.assertEqual(PO.at(b, "a", "2026-01-21"), 100.0)                         # 처음 값 그대로 (나중 기록이 과거를 못 바꿈)
+        self.assertEqual(b["conflicts"]["a"][0]["seen"], 101.0)                     # 다른 값은 기록만
+        PO.observe(b, "a", "KR", "2026-01-22", 102.0, t.replace(day=22), "naver", chain_since="2026-01-10")
+        self.assertEqual(PO.entry(b, "a", "2026-01-22")["cs"], "2026-01-10")        # 그 회차의 연속 감시 시작을 함께 고정
+
+
+class MonitorInMain(unittest.TestCase):
+    """HEF-T01 F-003: 주가 수집 본체가 저장된 값과 새 값을 비교해 가격 기준 원장에 조정을 남기고 긴 기록을 맞춘다"""
+
+    def test_main_records_source_readjustment(self):
+        import json
+        import tempfile
+        from pathlib import Path as _P
+        import price_basis as PB
+        import price_obs as PO
+        saved = (P.OUT, P.one, P.fetch_yahoo, P.fetch_naver, P.fetch_naver_foreign, PB.PATH, P.write_index, P.LONG[0], PO.PATH, P.NOW)
+        d = ["2026-01-%02d" % i for i in range(1, 21)]
+        with tempfile.TemporaryDirectory() as t:
+            P.OUT = _P(t)
+            for sub in ("c", "long"):
+                (P.OUT / sub).mkdir()
+            json.dump({"id": "sec", "s": "005930.KS", "u": "KRW", "d": d, "c": [100.0] * 20}, open(P.OUT / "c" / "sec.json", "w"))
+            json.dump({"id": "sec", "s": "005930.KS", "u": "KRW", "d": d, "c": [100.0] * 20}, open(P.OUT / "long" / "sec.json", "w"))
+            PB.PATH = P.OUT / "pb.json"
+            PO.PATH = P.OUT / "po.json"
+            import datetime as _dt
+            P.NOW = lambda: _dt.datetime(2026, 1, 21, 7, 40, tzinfo=_dt.timezone.utc)   # 한국 장 마감 뒤
+            new = [(x, 50.0) for x in d] + [("2026-01-21", 50.0)]        # 실제 2:1 분할: 저장 날짜 전부 1/2, 다음 날 새 값
+            P.one = lambda it, known, rng: (it[0], "005930.KS", "KRW", new, "naver")
+            P.fetch_yahoo = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("x"))
+            P.fetch_naver = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("x"))
+            P.fetch_naver_foreign = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("x"))
+            P.write_index = lambda: None
+            P.LONG[0] = False
+            try:
+                P.main(["--only", "sec"])
+                b = PB.load(PB.PATH)
+                self.assertEqual([(e["ex"], e["k"]) for e in b["events"]["sec"]], [("2026-01-21", 2.0)])
+                self.assertIn("sec", b["monitored_since"])
+                lg = json.load(open(P.OUT / "long" / "sec.json"))
+                self.assertEqual(lg["c"][0], 50.0)                              # 긴 기록도 같은 기준
+                o = PO.load(PO.PATH)
+                self.assertEqual(o["cos"]["sec"]["2026-01-21"]["c"], 50.0)        # 마감 뒤 관측 종가 + 관측 시각
+                self.assertEqual(o["cos"]["sec"]["2026-01-21"]["at"], "2026-01-21T07:40:00+00:00")
+                self.assertEqual(o["cos"]["sec"]["2026-01-21"]["cs"], "2026-01-20")     # 결정적 첫 비교: (지난 저장 마지막 날, 오늘]
+                P.main(["--only", "sec"])                                       # 다시 받아도 사건은 하나
+                self.assertEqual(len(PB.load(PB.PATH)["events"]["sec"]), 1)
+                P.NOW = lambda: _dt.datetime(2026, 1, 21, 3, 0, tzinfo=_dt.timezone.utc)    # 장중
+                o2 = PO.load(PO.PATH)
+                self.assertEqual(PO.observe(o2, "x", "KR", "2026-01-21", 1.0, P.NOW(), "t"), False)
+            finally:
+                P.OUT, P.one, P.fetch_yahoo, P.fetch_naver, P.fetch_naver_foreign, PB.PATH, P.write_index, P.LONG[0], PO.PATH, P.NOW = saved

@@ -35,7 +35,7 @@ class BrokenReview(ValueError):
 
 
 def load(path=PATH):
-    """검수 기록을 읽는다. 파일이 아예 없으면 빈 기록, 있는데 깨졌으면 BrokenReview 로 멈춘다.
+    """검수 기록을 읽는다. 파일이 없거나, 깨졌거나, ok·rej 칸이 없으면 BrokenReview 로 멈춘다.
 
     예전에는 깨진 파일도 빈 기록으로 바꿔 계속했다. 그래서 2026-11-26 에 review.html 내보내기를
     기존 내용 아래에 이어 붙여 JSON 이 두 덩어리가 됐을 때, 승인 41줄이 통째로 무시됐는데도
@@ -43,8 +43,10 @@ def load(path=PATH):
     p = Path(path)
     try:
         text = p.read_text(encoding="utf-8")
-    except FileNotFoundError:
-        return {"ok": [], "rej": []}
+    except FileNotFoundError as e:
+        # HEF-T01 F-009 보완(재감사 v1.2): 파일이 없어지면 승인이 통째로 사라지는데 예전엔 빈 기록으로 조용히 계속했다.
+        # 저장소에는 늘 있는 파일이라(2026-11-25 부터) 없으면 멈춘다. 새로 시작할 땐 {"ok": [], "rej": []} 파일을 만든다
+        raise BrokenReview("%s 가 없음 — 지워졌다면 되살리고, 처음이면 {\"ok\": [], \"rej\": []} 로 만드세요" % p.name) from e
     except OSError as e:
         raise BrokenReview("%s 를 읽지 못함: %s" % (p.name, e)) from e
     try:
@@ -52,8 +54,9 @@ def load(path=PATH):
     except ValueError as e:
         raise BrokenReview("%s 가 JSON 형식이 아님 (%s). review.html 내보내기를 붙여 넣을 때 "
                            "기존 내용을 전부 지우고 붙였는지 확인하세요." % (p.name, e)) from e
-    if not isinstance(d, dict) or not isinstance(d.get("ok", []), list) or not isinstance(d.get("rej", []), list):
-        raise BrokenReview("%s 맨 바깥은 {\"ok\": [...], \"rej\": [...]} 모양이어야 함" % p.name)
+    # HEF-T01 F-009 보완: ok·rej 두 칸이 모두 '있어야' 한다. {} 나 한쪽만 있는 파일은 승인·기각이 사라진 것과 구별할 수 없다
+    if not isinstance(d, dict) or not isinstance(d.get("ok"), list) or not isinstance(d.get("rej"), list):
+        raise BrokenReview("%s 맨 바깥은 {\"ok\": [...], \"rej\": [...]} 모양이어야 함 (두 칸 모두 필요)" % p.name)
     return {"ok": d.get("ok") or [], "rej": d.get("rej") or []}
 
 
@@ -152,8 +155,9 @@ def flag_graph(graph, review):
             elif not isinstance(e[4], dict):
                 e[4] = {}
         k = e[0] + ">" + e[1]
-        if k in rej and not e[4].get("rej"):
-            e[4]["rej"] = 1
+        mark = str(rej[k].get("at") or "")[:10] or 1 if k in rej else None   # HEF-T01 F-011: 기각 결정일 (과거 기준 그래프는 그 다음 날부터만 뺌)
+        if k in rej and e[4].get("rej") != mark:
+            e[4]["rej"] = mark
             n += 1
         elif k not in rej and e[4].get("rej"):
             del e[4]["rej"]

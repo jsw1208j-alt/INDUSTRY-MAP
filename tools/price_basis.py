@@ -31,7 +31,7 @@ SCHEMA = 2
 MIN_RUN = 5          # 조정으로 보려면 ex 앞에 같은 비율인 날짜가 이만큼 있어야 (한두 날 값 정정과 구별)
 TOL = 0.005          # (긴 기록 맞춤 등 옛 호출부용) 같은 비율로 보는 넓은 차이
 REL_FLOOR = 1e-4     # 반올림 허용 하한 (상대)
-KEYS = ("monitored_since", "checked", "events", "gaps", "corrections")
+KEYS = ("monitored_since", "checked", "events", "gaps", "corrections", "chain")
 
 
 def load(path=None):
@@ -117,12 +117,24 @@ def detect(old_d, old_c, new_rows):
     return ("correction", off) if off else ("no_change",)
 
 
-def record(book, cid, found, today, src="source_readjust", prev_check=None):
-    """detect 결과를 원장에 남긴다. → 감시 판정이 결정적이었나 (no_change·adjust·correction = True, unknown = False)"""
+def record(book, cid, found, today, src="source_readjust", prev_check=None, last_stored=None):
+    """detect 결과를 원장에 남긴다. → 감시 판정이 결정적이었나 (no_change·adjust·correction = True, unknown = False)
+    연속 감시(chain): 결정적 판정이 끊김 없이 이어진 구간의 시작. 결정적 회차는 (지난 저장 마지막 날, 오늘] 의
+    소급 조정을 모두 본다 → 처음 이어질 때 since = 지난 저장 마지막 날(last_stored). 판정 불가면 사슬이 끊긴다"""
     today = str(today)
     if not found:
         found = ("unknown", "none", [])
     kind = found[0]
+    ch = book.setdefault("chain", {})
+    if kind == "unknown":
+        ch[cid] = {"since": None, "at": today}
+    else:
+        cur = ch.get(cid) or {}
+        if not cur.get("since"):
+            since = last_stored or prev_check or book["checked"].get(cid)
+            ch[cid] = {"since": str(since) if since else None, "at": today}
+        else:
+            ch[cid] = dict(cur, at=today)
     if kind == "adjust":
         _, ex, k = found
         evs = book["events"].setdefault(cid, [])
@@ -147,6 +159,11 @@ def start(book, cids, today, decisive=True):
         return
     for c in cids:
         book["monitored_since"].setdefault(c, str(today))
+
+
+def chain_since(book, cid):
+    """지금 이어지고 있는 연속 감시의 시작 (이 날 뒤 효력의 소급 조정은 모두 잡혔다). 끊겼거나 없으면 None"""
+    return ((book.get("chain") or {}).get(cid) or {}).get("since")
 
 
 def proven(book, cid, day):

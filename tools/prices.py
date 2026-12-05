@@ -487,7 +487,7 @@ def main(argv):
             # HEF-T01 F-003: 원천이 과거 가격을 소급 조정했는지 감시 → 가격 기준 원장 (과거 시가총액의 F)
             fm = dict(zip(days, closes))
             found = PB.detect(old.get("d"), old.get("c"), [(d, fm[d]) for d, _ in rows if d in fm])
-            decisive = PB.record(pb, cid, found, today)
+            decisive = PB.record(pb, cid, found, today, last_stored=max(old.get("d") or [""]) or None)
             new_adj = found[0] == "adjust"
             if found[0] not in ("no_change",):
                 print("  가격 기준 %s: %s" % (cid, found[:3] if new_adj else "%s %s" % (found[0], found[1] if found[0] == "unknown" else len(found[1]))), flush=True)
@@ -495,7 +495,7 @@ def main(argv):
             # HEF-T01 F-003 경로 A: 장 마감 뒤 ~ 다음 장 시작 전에 받은 그날 원천 종가 (소급 조정 전 실제 가격)
             if rows and not LONG[0]:
                 ld, lc = max(rows)
-                PO.observe(po, cid, "US" if cur == "USD" else cc, ld, rnd(lc), NOW(), how)
+                PO.observe(po, cid, "US" if cur == "USD" else cc, ld, rnd(lc), NOW(), how, chain_since=PB.chain_since(pb, cid))
             b = "SPX" if cc != "KR" and cur == "USD" else bench_of(sym, cc, mk.get(cid, ""))
             save(p, {"id": cid, "s": sym, "u": cur or old.get("u", ""), "b": b, "d": days, "c": closes})
             if new_adj and not LONG[0]:

@@ -303,86 +303,87 @@ class EvalV2(unittest.TestCase):
 
 
 class PitShares(unittest.TestCase):
-    """HEF-T01 F-003 (PLN-001 §3.1): 그날 주식 수 × 가격 기준 계수. 통과 여부는 원장 커버리지로만 정한다.
-    미래 주식 수·미래 보고서는 적격성·값에 쓰지 않고, 가격 조정 비율로 주식 수를 고치지 않는다 (CEO 조건 1)"""
-    M = "2024-06-01"                                                   # 가격 기준 감시 시작일 (과거 날짜를 덮는 경우)
+    """HEF-T01 F-003 (PLN-001 §3.1): 그날 관측 종가 × 그날까지 공시된 주식 수. 판정은 그날 관측 기록에 고정된 것만 본다.
+    미래 주식 수·미래 보고서·나중 감시 기록은 적격성·값에 쓰지 않고, 가격 조정 비율로 주식 수를 고치지 않는다 (CEO 조건 1)"""
+    BASE = [{"t": "2024-11-14", "end": "2024-09-30", "n": 1_000_000, "src": "dart"}]
+    DAY = "2025-01-02"
 
-    def pb(self, events=None, m=None, gaps=None):
-        return {"monitored_since": {"x": m or self.M}, "events": {"x": events or []}, "gaps": {"x": gaps or []}}
+    def po(self, day=None, c=50000.0, cs="2024-06-01", at=None):
+        day = day or self.DAY
+        e = {"c": c, "at": (at or day) + "T07:40:00+00:00"}
+        if cs:
+            e["cs"] = cs
+        return {"cos": {"x": {day: e}}}
 
-    def per(self, rows, day="2025-01-02", price=50000, pb=None):
+    def basis(self, rows, day=None, adj=50000.0, pb=None, po=None):
         import pit_shares as PS
+        day = day or self.DAY
+        return PS.basis(rows, day, pb=pb or {"events": {}}, cid="x", po=po if po is not None else self.po(day), adj=adj)
+
+    def per(self, rows, day=None, price=50000, **k):
         import screen
-        b = PS.basis(rows, day, pb=pb or self.pb(), cid="x", po={"cos": {}})
+        b = self.basis(rows, day, adj=float(price), **k)
         if not b["ok"]:
             return b["why"]
-        card = {"quarters": {"cur": "KRW", "rows": [{"p": "%dQ24" % k, "f": "2024-12-01", "ni": 25.0} for k in (1, 2, 3, 4)]},
+        card = {"quarters": {"cur": "KRW", "rows": [{"p": "%dQ24" % q, "f": "2024-12-01", "ni": 25.0} for q in (1, 2, 3, 4)]},
                 "stock": {"rows": [["발행주식", "보통 %d주" % round(b["issued"])]]}, "_fin": {}}
         return screen.valuation(card, {"c": price, "u": "KRW"}).get("per")
 
-    BASE = [{"t": "2024-11-14", "end": "2024-09-30", "n": 1_000_000, "src": "dart"}]
-
     def test_unavailable_and_same_day(self):
-        import pit_shares as PS
         rows = [{"t": "2024-03-15", "end": "2023-12-31", "n": 1_000_000, "src": "dart"}]
-        po = {"cos": {}}
-        self.assertEqual(PS.basis(rows, "2024-03-15", pb=self.pb(), cid="x", po=po)["why"], "PIT_SHARES_UNAVAILABLE")
-        self.assertEqual(PS.basis([], "2025-01-02", pb=self.pb(), cid="x", po=po)["why"], "PIT_SHARES_UNAVAILABLE")
-        self.assertEqual(PS.basis(rows, "2025-06-02", pb=self.pb(), cid="x", po=po)["why"], "PIT_SHARES_STALE")
+        self.assertEqual(self.basis(rows, "2024-03-15")["why"], "PIT_SHARES_UNAVAILABLE")   # 공시 당일은 아직 모름
+        self.assertEqual(self.basis([])["why"], "PIT_SHARES_UNAVAILABLE")
+        self.assertEqual(self.basis(rows, "2025-06-02")["why"], "PIT_SHARES_STALE")
 
     def test_normal_calculation(self):
-        """정상 계산 가능성 (CEO 조건 6): 덮인 구간·사건 없음 → 그날 보고서 주식 수 그대로, PER 계산됨"""
+        """정상 계산 가능성 (CEO 조건 6): 관측 종가 + 연속 감시가 기준일을 덮음 → PER 계산됨"""
         self.assertEqual(self.per(self.BASE), 5.0)
+        self.assertEqual(self.basis(self.BASE)["route"], "obs")
+
+    def test_no_observation_holds(self):
+        self.assertEqual(self.basis(self.BASE, po={"cos": {}})["why"], "PIT_PRICE_BASIS_UNPROVEN")
+        self.assertEqual(self.basis(self.BASE, adj=None)["why"], "PIT_PRICE_BASIS_UNPROVEN")
 
     def test_audit_counterexample_future_double(self):
         fut = self.BASE + [{"t": "2027-03-15", "end": "2026-12-31", "n": 2_000_000, "src": "dart"}]
-        self.assertEqual(self.per(self.BASE), self.per(fut))
+        self.assertEqual(self.basis(self.BASE), self.basis(fut))
 
     def test_audit_counterexample_future_one_percent(self):
-        import pit_shares as PS
         fut = self.BASE + [{"t": "2027-03-15", "end": "2026-12-31", "n": 1_010_000, "src": "dart"}]
-        po = {"cos": {}}
-        self.assertEqual(PS.basis(self.BASE, "2025-01-02", pb=self.pb(), cid="x", po=po),
-                         PS.basis(fut, "2025-01-02", pb=self.pb(), cid="x", po=po))
+        self.assertEqual(self.basis(self.BASE), self.basis(fut))
 
-    def test_future_split_ledger_keeps_market_cap(self):
-        """미래 2:1 분할 → 원천이 과거 가격을 1/2 로 고치고 원장에 k=2 → 과거 시가총액 불변 (가격 쪽만 F 로 환원)"""
-        pb = self.pb([{"ex": "2027-02-01", "k": 2.0}])
+    def test_future_split_keeps_market_cap(self):
+        """미래 2:1 분할 → 원천이 그날 수정주가를 25,000 으로 고침. 관측 종가(50,000)는 그대로 → 시가총액·PER 불변"""
         fut = self.BASE + [{"t": "2027-03-15", "end": "2026-12-31", "n": 2_000_000, "src": "dart"}]
+        pb = {"events": {"x": [{"ex": "2027-02-01", "k": 2.0, "seen": "2027-02-02"}]}}
         self.assertEqual(self.per(self.BASE), self.per(fut, price=25000, pb=pb))
 
     def test_pre_monitor_invariant_to_future_report(self):
-        """재감사 v1.3 003-pre-monitor: 감시 시작 전 날짜는 보류. 감시 시작 전 사이 보고서를 더해도 판정 불변"""
-        late = self.pb(m="2026-12-04")
+        """재감사 v1.3 003-pre-monitor: 연속 감시가 기준일을 못 덮으면 보류. 사이 보고서를 더해도 판정 불변"""
+        late = self.po(cs="2026-12-04")
         mid = self.BASE + [{"t": "2025-08-14", "end": "2025-06-30", "n": 2_000_000, "src": "dart"}]
-        self.assertEqual(self.per(self.BASE, pb=late), "PIT_PRICE_BASIS_UNPROVEN")
-        self.assertEqual(self.per(mid, pb=late), "PIT_PRICE_BASIS_UNPROVEN")
+        self.assertEqual(self.per(self.BASE, po=late), "PIT_PRICE_BASIS_UNPROVEN")
+        self.assertEqual(self.per(mid, po=late), "PIT_PRICE_BASIS_UNPROVEN")
+        self.assertEqual(self.per(self.BASE, po=self.po(cs=None)), "PIT_PRICE_BASIS_UNPROVEN")
 
     def test_small_change_not_inferred(self):
-        """재감사 v1.3 003-small-unproven-adjustment: 1% 변화를 '가격 조정 아님'으로 추론하지 않는다 — 감시가 안 덮으면 보류"""
+        """재감사 v1.3 003-small-unproven-adjustment: 1% 변화를 '가격 조정 아님'으로 추론하지 않는다"""
         rows = self.BASE + [{"t": "2025-08-14", "end": "2025-06-30", "n": 1_010_000, "src": "dart"}]
-        self.assertEqual(self.per(rows, day="2025-09-01", pb=self.pb(m="2026-12-04")), "PIT_PRICE_BASIS_UNPROVEN")
-        import pit_shares as PS
-        self.assertEqual(PS.basis(rows, "2025-09-01", pb=self.pb(), cid="x", po={"cos": {}})["issued"], 1_010_000)  # 덮이면 그날 보고서 주식 수
+        d = "2025-09-01"
+        self.assertEqual(self.basis(rows, d, po=self.po(d, cs="2026-12-04"))["why"], "PIT_PRICE_BASIS_UNPROVEN")
+        self.assertEqual(self.basis(rows, d, po=self.po(d))["issued"], 1_010_000)       # 덮이면 그날 보고서 주식 수
 
     def test_capital_event_between_report_and_day_holds(self):
-        """CEO 조건 1: 보고서 기준일 뒤 가격 조정 사건이 있으면 k 로 주식 수를 고치지 않고 보류"""
-        pb = self.pb([{"ex": "2024-11-01", "k": 2.0}])
+        """CEO 조건 1: 보고서 기준일 뒤 가격 조정 사건이 그 관측 전에 잡혔으면 k 로 주식 수를 고치지 않고 보류"""
+        pb = {"events": {"x": [{"ex": "2024-11-01", "k": 2.0, "seen": "2024-11-01"}]}}
         self.assertEqual(self.per(self.BASE, pb=pb), "PIT_SHARES_CAPITAL_EVENT")
 
-    def test_gap_after_report_holds(self):
-        pb = self.pb(gaps=[{"from": "2024-10-01", "to": "2024-12-01", "why": "no_overlap"}])
-        self.assertEqual(self.per(self.BASE, pb=pb), "PIT_PRICE_BASIS_UNPROVEN")
-
-    def test_obs_route(self):
-        """경로 A: 관측 종가가 있으면 F = 관측 종가 / 수정주가 (측정값)"""
-        import pit_shares as PS
-        po = {"cos": {"x": {"2025-01-02": {"c": 50000.0, "at": "2025-01-02T07:40:00+00:00"}}}}
-        pb = self.pb([{"ex": "2027-02-01", "k": 2.0}])
-        b = PS.basis(self.BASE, "2025-01-02", pb=pb, cid="x", po=po, adj=25000.0)
-        self.assertEqual((b["route"], b["F"]), ("obs", 2.0))
-        b2 = PS.basis(self.BASE, "2025-01-02", pb=pb, cid="x", po={"cos": {}}, adj=25000.0)
-        self.assertEqual((b2["route"], b2["F"]), ("events", 2.0))        # 두 길이 같은 값
+    def test_later_monitoring_records_do_not_change_past(self):
+        """나중 회차의 끊김·사건 기록은 그날 관측에 고정된 판정을 바꾸지 않는다"""
+        a = self.basis(self.BASE)
+        pb = {"events": {"x": [{"ex": "2024-12-01", "k": 2.0, "seen": "2025-03-01"}]},     # 그날 뒤에야 잡힌 사건
+              "gaps": {"x": [{"from": "2025-02-01", "to": "2025-03-01", "why": "no_overlap"}]}}
+        self.assertEqual(self.basis(self.BASE, pb=pb), a)
 
 
 class PitCardShareClass(unittest.TestCase):
@@ -391,8 +392,8 @@ class PitCardShareClass(unittest.TestCase):
     def run_card(self, card_pref, row):
         import pit_shares as PS
         saved = PS.at
-        PS.at = lambda cid, day, adj=None, **k: PS.basis([row], day, pb={"monitored_since": {"x": "2024-01-01"}, "events": {}},
-                                                       cid="x", po={"cos": {}}, adj=adj)
+        po = {"cos": {"x": {"2025-01-02": {"c": 100.0, "at": "2025-01-02T07:40:00+00:00", "cs": "2024-01-01"}}}}
+        PS.at = lambda cid, day, adj=None, **k: PS.basis([row], day, pb={"events": {}}, cid="x", po=po, adj=adj)
         EV.HOLD.clear()
         try:
             card = {"id": "x", "_fin": {"shares": {"common": 1000, "pref": card_pref}}, "quarters": {"rows": []}}
@@ -487,6 +488,19 @@ class PriceBasisMonitor(unittest.TestCase):
         self.assertFalse(ok)
         self.assertNotIn("x", b["monitored_since"])
         self.assertEqual(b["gaps"]["x"][0]["why"], "no_overlap")
+
+    def test_chain(self):
+        """연속 감시: 결정적 첫 비교는 (지난 저장 마지막 날, 오늘], 판정 불가면 끊기고 다음 결정적 회차부터 다시"""
+        import price_basis as PB
+        b = PB.load(path="/nonexistent")
+        PB.record(b, "x", ("no_change",), "2025-01-20", last_stored="2025-01-17")
+        self.assertEqual(PB.chain_since(b, "x"), "2025-01-17")
+        PB.record(b, "x", ("adjust", "2025-01-22", 2.0), "2025-01-22", last_stored="2025-01-20")
+        self.assertEqual(PB.chain_since(b, "x"), "2025-01-17")            # 이어짐
+        PB.record(b, "x", ("unknown", "no_overlap", []), "2025-02-01", last_stored="2025-01-22")
+        self.assertIsNone(PB.chain_since(b, "x"))
+        PB.record(b, "x", ("no_change",), "2025-02-03", last_stored="2025-01-31")
+        self.assertEqual(PB.chain_since(b, "x"), "2025-01-31")            # 끊긴 뒤 새 사슬
 
     def test_gap_blocks_earlier_days(self):
         import price_basis as PB

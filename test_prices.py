@@ -277,8 +277,10 @@ class PriceObs(unittest.TestCase):
         self.assertFalse(PO.observe(b, "a", "KR", "2026-01-21", 100.0, t, "naver"))
         self.assertEqual(PO.at(b, "a", "2026-01-21"), 100.0)
         PO.observe(b, "a", "KR", "2026-01-21", 101.0, t, "yahoo")
-        self.assertIsNone(PO.at(b, "a", "2026-01-21"))                              # 충돌 → 쓰지 않음
-        self.assertEqual(b["cos"]["a"]["2026-01-21"]["c"], 100.0)                   # 처음 값 보존
+        self.assertEqual(PO.at(b, "a", "2026-01-21"), 100.0)                         # 처음 값 그대로 (나중 기록이 과거를 못 바꿈)
+        self.assertEqual(b["conflicts"]["a"][0]["seen"], 101.0)                     # 다른 값은 기록만
+        PO.observe(b, "a", "KR", "2026-01-22", 102.0, t.replace(day=22), "naver", chain_since="2026-01-10")
+        self.assertEqual(PO.entry(b, "a", "2026-01-22")["cs"], "2026-01-10")        # 그 회차의 연속 감시 시작을 함께 고정
 
 
 class MonitorInMain(unittest.TestCase):
@@ -319,6 +321,7 @@ class MonitorInMain(unittest.TestCase):
                 o = PO.load(PO.PATH)
                 self.assertEqual(o["cos"]["sec"]["2026-01-21"]["c"], 50.0)        # 마감 뒤 관측 종가 + 관측 시각
                 self.assertEqual(o["cos"]["sec"]["2026-01-21"]["at"], "2026-01-21T07:40:00+00:00")
+                self.assertEqual(o["cos"]["sec"]["2026-01-21"]["cs"], "2026-01-20")     # 결정적 첫 비교: (지난 저장 마지막 날, 오늘]
                 P.main(["--only", "sec"])                                       # 다시 받아도 사건은 하나
                 self.assertEqual(len(PB.load(PB.PATH)["events"]["sec"]), 1)
                 P.NOW = lambda: _dt.datetime(2026, 1, 21, 3, 0, tzinfo=_dt.timezone.utc)    # 장중

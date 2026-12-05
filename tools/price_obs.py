@@ -8,7 +8,8 @@
   {"schema":1, "cos": {cid: {날짜: {"c": 종가, "at": 관측 UTC 시각, "src": 원천, "cc": 시장}}},
    "conflicts": {cid: [{d, kept, seen, at}]}}
 
-  · 같은 날짜를 두 번 관측하면 처음 값을 남긴다 (값이 다르면 conflicts 에 기록하고, 그 날짜는 쓰지 않는다)
+  · 같은 날짜를 두 번 관측하면 처음 값을 남긴다 (값이 다르면 conflicts 에 기록. 처음 값은 바꾸지 않는다)
+  · cs = 그 관측 회차의 연속 감시 시작 (price_basis chain). 관측과 함께 고정된다
   · 창 밖(장중·다음 장 시작 뒤)에 받은 값은 기록하지 않는다 → 그날은 관측 없음 (보류), 틀린 값이 되지 않는다
   · 예약 실행이 건너뛴 날도 관측 없음
   · 시장별 창은 서머타임까지 넣어 보수적으로 잡았다 (마감은 늦은 쪽, 개장은 이른 쪽)
@@ -49,7 +50,7 @@ def save(book, path=None, today=None):
     path = path or PATH
     book["updated"] = str(today or dt.date.today())
     book["about"] = ("HEF-T01 F-003 시점 가격 원장: 장 마감 뒤 ~ 다음 장 시작 전에 관측한 그날 종가(소급 조정 전 실제 가격)와 "
-                     "관측 시각. 추가 전용. 같은 날짜 값이 다르게 관측되면 conflicts 에 남기고 그 날짜는 쓰지 않는다")
+                     "관측 시각, 그 회차의 연속 감시 시작(cs). 추가 전용. 같은 날짜 값이 다르게 관측되면 conflicts 에 기록만")
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     Path(path).write_text(json.dumps(book, ensure_ascii=False, separators=(",", ":"), sort_keys=True), encoding="utf-8")
 
@@ -79,8 +80,10 @@ def eligible(cc, day, now):
     return bool(w) and w[0] <= now < w[1]
 
 
-def observe(book, cid, cc, day, close, now, src):
-    """그날 종가 관측 하나. 창 안이고 값이 있으면 기록 → True"""
+def observe(book, cid, cc, day, close, now, src, chain_since=None):
+    """그날 종가 관측 하나. 창 안이고 값이 있으면 기록 → True
+    chain_since: 이 관측 회차에서 가격 기준 원장의 연속 감시 시작 (price_basis.chain_since) — 관측과 함께 고정해 둔다.
+    나중 회차의 감시 기록으로 이 날의 판정이 바뀌지 않게 (미래 정보 불변)"""
     if not close or not day or not eligible(cc, day, now):
         return False
     day = str(day)
@@ -91,17 +94,21 @@ def observe(book, cid, cc, day, close, now, src):
             book["conflicts"].setdefault(cid, []).append({"d": day, "kept": rows[day]["c"], "seen": close, "at": at})
         return False
     rows[day] = {"c": close, "at": at, "src": src, "cc": cc}
+    if chain_since:
+        rows[day]["cs"] = str(chain_since)
     return True
 
 
+def entry(book, cid, day):
+    """day 의 관측 기록 (처음 관측한 값 그대로). 없으면 None. 나중 관측과 값이 달랐던 기록은 conflicts 에만 남는다
+    (처음 값을 바꾸거나 지우지 않는다 — 나중 기록으로 과거 판정이 바뀌지 않게)"""
+    return ((book.get("cos") or {}).get(cid) or {}).get(str(day))
+
+
 def at(book, cid, day):
-    """day 의 관측 종가. 없거나 충돌이면 None"""
-    r = ((book.get("cos") or {}).get(cid) or {}).get(str(day))
-    if not r:
-        return None
-    if any(x.get("d") == str(day) for x in (book.get("conflicts") or {}).get(cid) or []):
-        return None
-    return r["c"]
+    """day 의 관측 종가 (처음 관측값). 없으면 None"""
+    r = entry(book, cid, day)
+    return r["c"] if r else None
 
 
 _BOOK = {}

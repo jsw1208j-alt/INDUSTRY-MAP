@@ -1,0 +1,404 @@
+{
+ "accounting": [
+  {
+   "basis": "all_scopes",
+   "check": "A=L+E",
+   "n": 177430,
+   "tol": 0,
+   "pass": 177104,
+   "rate": 0.998163,
+   "material": null
+  },
+  {
+   "basis": "all_scopes",
+   "check": "A=L+E",
+   "n": 177430,
+   "tol": 1000,
+   "pass": 177307,
+   "rate": 0.999307,
+   "material": null
+  },
+  {
+   "basis": "all_scopes",
+   "check": "A=L+E",
+   "n": 177430,
+   "tol": 1000000,
+   "pass": 177344,
+   "rate": 0.999515,
+   "material": null
+  },
+  {
+   "basis": "all_scopes",
+   "check": "A=L+E material",
+   "n": 177430,
+   "tol": null,
+   "pass": null,
+   "rate": null,
+   "material": 57
+  },
+  {
+   "basis": "all_scopes",
+   "check": "GP=Rev-COGS",
+   "n": 157280,
+   "tol": 0,
+   "pass": 157241,
+   "rate": 0.999752,
+   "material": null
+  },
+  {
+   "basis": "all_scopes",
+   "check": "GP=Rev-COGS",
+   "n": 157280,
+   "tol": 1000,
+   "pass": 157241,
+   "rate": 0.999752,
+   "material": null
+  },
+  {
+   "basis": "all_scopes",
+   "check": "GP=Rev-COGS",
+   "n": 157280,
+   "tol": 1000000,
+   "pass": 157242,
+   "rate": 0.999758,
+   "material": null
+  },
+  {
+   "basis": "all_scopes",
+   "check": "non-KRW rows in table",
+   "n": 178284,
+   "tol": null,
+   "pass": null,
+   "rate": null,
+   "material": 1237
+  },
+  {
+   "basis": "selected_scope",
+   "check": "A=L+E",
+   "n": 98938,
+   "tol": 0,
+   "pass": 98697,
+   "rate": 0.997564,
+   "material": null
+  },
+  {
+   "basis": "selected_scope",
+   "check": "A=L+E",
+   "n": 98938,
+   "tol": 1000,
+   "pass": 98859,
+   "rate": 0.999202,
+   "material": null
+  },
+  {
+   "basis": "selected_scope",
+   "check": "A=L+E",
+   "n": 98938,
+   "tol": 1000000,
+   "pass": 98883,
+   "rate": 0.999444,
+   "material": null
+  },
+  {
+   "basis": "selected_scope",
+   "check": "A=L+E material",
+   "n": 98938,
+   "tol": null,
+   "pass": null,
+   "rate": null,
+   "material": 39
+  },
+  {
+   "basis": "selected_scope",
+   "check": "GP=Rev-COGS",
+   "n": 88888,
+   "tol": 0,
+   "pass": 88862,
+   "rate": 0.999707,
+   "material": null
+  },
+  {
+   "basis": "selected_scope",
+   "check": "GP=Rev-COGS",
+   "n": 88888,
+   "tol": 1000,
+   "pass": 88862,
+   "rate": 0.999707,
+   "material": null
+  },
+  {
+   "basis": "selected_scope",
+   "check": "GP=Rev-COGS",
+   "n": 88888,
+   "tol": 1000000,
+   "pass": 88862,
+   "rate": 0.999707,
+   "material": null
+  },
+  {
+   "basis": "selected_scope",
+   "check": "non-KRW rows in table",
+   "n": 99421,
+   "tol": null,
+   "pass": null,
+   "rate": null,
+   "material": 946
+  }
+ ],
+ "scope": {
+  "selected_reason": [
+   {
+    "scope_reason": "RULE_CFS_FIRST:NO_CFS_USE_OFS",
+    "len": 19905
+   },
+   {
+    "scope_reason": "RULE_CFS_FIRST:CFS_AVAILABLE",
+    "len": 79516
+   }
+  ],
+  "scope_switch_periods": 1177,
+  "firms_with_switch": 772
+ },
+ "count_basis": {
+  "rows": [
+   {
+    "basis": "A_file_2026_3Q (원천파일 분기)",
+    "firms": 2743
+   },
+   {
+    "basis": "B_period_end_2026-09-30 (실제 회계기간 종료일, 모든 파일)",
+    "firms": 2754
+   },
+   {
+    "basis": "C_last_period_end_max (Gate3 고유번호 연결표 기준)",
+    "firms": 2754
+   }
+  ],
+  "detail": {
+   "A_minus_B": 8,
+   "B_minus_A": 19,
+   "C_minus_A": 19,
+   "A_minus_C": 8,
+   "C_minus_A_fy_months": [
+    {
+     "fy_end_month": "03",
+     "len": 13
+    },
+    {
+     "fy_end_month": "06",
+     "len": 4
+    },
+    {
+     "fy_end_month": "12",
+     "len": 2
+    }
+   ],
+   "A_minus_C_fy_months": [
+    {
+     "fy_end_month": "04",
+     "len": 1
+    },
+    {
+     "fy_end_month": "08",
+     "len": 1
+    },
+    {
+     "fy_end_month": "09",
+     "len": 5
+    },
+    {
+     "fy_end_month": "11",
+     "len": 1
+    }
+   ],
+   "A_minus_B_fy_months": [
+    {
+     "fy_end_month": "04",
+     "len": 1
+    },
+    {
+     "fy_end_month": "08",
+     "len": 1
+    },
+    {
+     "fy_end_month": "09",
+     "len": 5
+    },
+    {
+     "fy_end_month": "11",
+     "len": 1
+    }
+   ],
+   "C_minus_A_where": [
+    {
+     "file_year": 2026,
+     "file_q": 2,
+     "len": 19
+    }
+   ],
+   "A_by_market (시장구분 = 해당 시점 상장 상태의 근거)": [
+    {
+     "market": "기타법인",
+     "stock_code": 123
+    },
+    {
+     "market": "코스닥시장상장법인",
+     "stock_code": 1825
+    },
+    {
+     "market": "유가증권시장상장법인",
+     "stock_code": 795
+    }
+   ]
+  }
+ },
+ "identity": {
+  "grades": [
+   {
+    "grade": "CONFLICT",
+    "len": 89
+   },
+   {
+    "grade": "PROVISIONAL",
+    "len": 154
+   },
+   {
+    "grade": "UNRESOLVED",
+    "len": 135
+   },
+   {
+    "grade": "VERIFIED_CURRENT_LINK",
+    "len": 2741
+   }
+  ],
+  "candidate_types": {
+   "회사명 변경": 105,
+   "최신 관측 이름≠현재 DART 이름(관측 이후 변경 또는 다른 법인)": 149,
+   "공백 분기 존재": 243,
+   "공백 전후 이름 다름(코드 재사용·합병·재상장 가능)": 89,
+   "시장 이전": 1
+  },
+  "needs_krx": 378
+ },
+ "pit": {
+  "existing": [
+   {
+    "window": "개발",
+    "eligible_firms": 445,
+    "eligible_firm_quarters": 6858,
+    "eligible_revenue_obs": 6848,
+    "eligible_opincome_obs": 6850,
+    "firm_quarters_total": 6871,
+    "A2": 5968,
+    "A2R": 57,
+    "B": 833,
+    "U": 13,
+    "A1_original_restored": 226,
+    "group": "기존561(12월결산)"
+   },
+   {
+    "window": "독립시험",
+    "eligible_firms": 551,
+    "eligible_firm_quarters": 6455,
+    "eligible_revenue_obs": 6278,
+    "eligible_opincome_obs": 6454,
+    "firm_quarters_total": 6455,
+    "A2": 5694,
+    "A2R": 34,
+    "B": 727,
+    "U": 0,
+    "A1_original_restored": 21,
+    "group": "기존561(12월결산)"
+   },
+   {
+    "window": "보정",
+    "eligible_firms": 499,
+    "eligible_firm_quarters": 5671,
+    "eligible_revenue_obs": 5670,
+    "eligible_opincome_obs": 5671,
+    "firm_quarters_total": 5672,
+    "A2": 5089,
+    "A2R": 21,
+    "B": 561,
+    "U": 1,
+    "A1_original_restored": 183,
+    "group": "기존561(12월결산)"
+   },
+   {
+    "window": "운영후보",
+    "eligible_firms": 551,
+    "eligible_firm_quarters": 1653,
+    "eligible_revenue_obs": 1584,
+    "eligible_opincome_obs": 1653,
+    "firm_quarters_total": 1653,
+    "A2": 1548,
+    "A2R": 2,
+    "B": 103,
+    "U": 0,
+    "A1_original_restored": 0,
+    "group": "기존561(12월결산)"
+   },
+   {
+    "window": "전체",
+    "eligible_firms": 551,
+    "eligible_firm_quarters": 20637,
+    "eligible_revenue_obs": 20380,
+    "eligible_opincome_obs": 20628,
+    "firm_quarters_total": 20651,
+    "A2": 18299,
+    "A2R": 114,
+    "B": 2224,
+    "U": 14,
+    "A1_original_restored": 430,
+    "group": "기존561(12월결산)"
+   }
+  ],
+  "new": "0 (접수 이력·판 증거 없음; bulk_latest 비-PIT)",
+  "existing_non_dec_excluded": 9,
+  "a1_rcepts_loaded": 431
+ },
+ "m1_samples": [
+  {
+   "모형": "Lite",
+   "구간": "개발",
+   "h": "1",
+   "Dataset S(입력·정답 모두 U·C·R 제외) 행": "2398",
+   "Dataset S 기업 수": "366"
+  },
+  {
+   "모형": "Lite",
+   "구간": "개발",
+   "h": "2",
+   "Dataset S(입력·정답 모두 U·C·R 제외) 행": "2289",
+   "Dataset S 기업 수": "362"
+  },
+  {
+   "모형": "Lite",
+   "구간": "보정",
+   "h": "1",
+   "Dataset S(입력·정답 모두 U·C·R 제외) 행": "1910",
+   "Dataset S 기업 수": "404"
+  },
+  {
+   "모형": "Lite",
+   "구간": "보정",
+   "h": "2",
+   "Dataset S(입력·정답 모두 U·C·R 제외) 행": "345",
+   "Dataset S 기업 수": "345"
+  },
+  {
+   "모형": "Lite",
+   "구간": "시험",
+   "h": "1",
+   "Dataset S(입력·정답 모두 U·C·R 제외) 행": "3127",
+   "Dataset S 기업 수": "476"
+  },
+  {
+   "모형": "Lite",
+   "구간": "시험",
+   "h": "2",
+   "Dataset S(입력·정답 모두 U·C·R 제외) 행": "2531",
+   "Dataset S 기업 수": "472"
+  }
+ ]
+}

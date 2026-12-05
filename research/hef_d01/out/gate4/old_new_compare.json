@@ -1,0 +1,94 @@
+{
+ "firms_compared": 552,
+ "common_firm_periods": 20572,
+ "common_items": 2098,
+ "verdicts": {
+  "EXACT": 2038286,
+  "ONLY_NEW_ITEM": 749850,
+  "DIFF": 13102,
+  "NEAR": 290,
+  "ONLY_NEW_PERIOD_MISSING_IN_OLD": 292,
+  "ONLY_OLD": 125764,
+  "NONE": 65065
+ },
+ "old_empty_slots": 5293,
+ "old_empty_slots_filled_by_new_core": 1,
+ "fill_by_year": [
+  {
+   "y": 2017,
+   "len": 1
+  }
+ ],
+ "diff_by_stmt_year": [
+  {
+   "stmt": "BS",
+   "y": 2025,
+   "len": 12
+  },
+  {
+   "stmt": "BS",
+   "y": 2026,
+   "len": 6
+  },
+  {
+   "stmt": "SCE",
+   "y": 2015,
+   "len": 127
+  },
+  {
+   "stmt": "SCE",
+   "y": 2016,
+   "len": 563
+  },
+  {
+   "stmt": "SCE",
+   "y": 2017,
+   "len": 782
+  },
+  {
+   "stmt": "SCE",
+   "y": 2018,
+   "len": 893
+  },
+  {
+   "stmt": "SCE",
+   "y": 2019,
+   "len": 906
+  },
+  {
+   "stmt": "SCE",
+   "y": 2020,
+   "len": 1028
+  },
+  {
+   "stmt": "SCE",
+   "y": 2021,
+   "len": 1113
+  },
+  {
+   "stmt": "SCE",
+   "y": 2022,
+   "len": 1091
+  },
+  {
+   "stmt": "SCE",
+   "y": 2023,
+   "len": 1024
+  },
+  {
+   "stmt": "SCE",
+   "y": 2024,
+   "len": 1577
+  },
+  {
+   "stmt": "SCE",
+   "y": 2025,
+   "len": 2118
+  },
+  {
+   "stmt": "SCE",
+   "y": 2026,
+   "len": 1862
+  }
+ ]
+}

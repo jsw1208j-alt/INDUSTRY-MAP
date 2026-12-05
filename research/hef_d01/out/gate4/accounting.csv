@@ -1,0 +1,17 @@
+basis,check,n,tol,pass,rate,material
+all_scopes,A=L+E,177430,0,177104,0.998163,
+all_scopes,A=L+E,177430,1000,177307,0.999307,
+all_scopes,A=L+E,177430,1000000,177344,0.999515,
+all_scopes,A=L+E material,177430,,,,57
+all_scopes,GP=Rev-COGS,157280,0,157241,0.999752,
+all_scopes,GP=Rev-COGS,157280,1000,157241,0.999752,
+all_scopes,GP=Rev-COGS,157280,1000000,157242,0.999758,
+all_scopes,non-KRW rows in table,178284,,,,1237
+selected_scope,A=L+E,98938,0,98697,0.997564,
+selected_scope,A=L+E,98938,1000,98859,0.999202,
+selected_scope,A=L+E,98938,1000000,98883,0.999444,
+selected_scope,A=L+E material,98938,,,,39
+selected_scope,GP=Rev-COGS,88888,0,88862,0.999707,
+selected_scope,GP=Rev-COGS,88888,1000,88862,0.999707,
+selected_scope,GP=Rev-COGS,88888,1000000,88862,0.999707,
+selected_scope,non-KRW rows in table,99421,,,,946

@@ -1,0 +1,49 @@
+{
+ "new_firms": 2559,
+ "new_firm_quarters": 78640,
+ "new_firm_quarters_dec": 76800,
+ "by_window": [
+  {
+   "window": "독립시험",
+   "firms": 2347,
+   "fq": 25044
+  },
+  {
+   "window": "개발",
+   "firms": 1754,
+   "fq": 26072
+  },
+  {
+   "window": "보정",
+   "firms": 1916,
+   "fq": 20966
+  },
+  {
+   "window": "운영후보",
+   "firms": 2246,
+   "fq": 6558
+  }
+ ],
+ "by_grade": [
+  {
+   "grade": "CONFLICT",
+   "firms": 78,
+   "fq": 2535
+  },
+  {
+   "grade": "VERIFIED_CURRENT_LINK",
+   "firms": 2220,
+   "fq": 71129
+  },
+  {
+   "grade": "UNRESOLVED",
+   "firms": 135,
+   "fq": 1477
+  },
+  {
+   "grade": "PROVISIONAL",
+   "firms": 126,
+   "fq": 3499
+  }
+ ]
+}

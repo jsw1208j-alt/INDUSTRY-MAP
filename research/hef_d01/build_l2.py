@@ -1,12 +1,23 @@
-"""HEF-D01 L2 표준화 (bulk_latest, 비-PIT).
+"""HEF-D01 L2 표준화 v0.2 (bulk_latest, 비-PIT).
 
 L1 values 에서 당기값(cur_balance·cur_cum·cur_3m)만 골라
 키 (stock_code, scope, fy_end_month, period_end, report_type, statement, item_code, role) 당 값 하나로 만든다.
-- 같은 키의 값이 여러 멤버(예: 손익계산서·포괄손익계산서)에 있고 모두 같으면 하나로, 다르면 L2_CONFLICT 로 격리.
-- MAGNITUDE_SUSPECT 값은 L2 에서 제외(격리).
-- 비교 열(전기·전전기)은 L2 에 넣지 않는다 (비교값은 별도 등급 C).
-- source='bulk_latest', pit_eligible=False 고정. file_generated 는 원천파일 판 정보일 뿐 공개 시점이 아니다.
-출력: L2_DIR/l2_values.parquet, l2_conflicts.parquet, l2_core_wide.parquet
+
+중복 처리 규칙 (감사 3.2)
+- 같은 키의 값이 모두 같으면 하나로 합치고, 근거 줄을 l1_refs 에 모두 남긴다.
+- 값이 다르면 conflicts 로 격리 (자동 선택 없음).
+- 핵심 계정 표(core): 같은 (기업, 범위, 기간, 지표, 역할)에 표준 ID 별칭(ifrs_ / ifrs-full_)이 둘 다 있으면
+  값이 같을 때만 합치고 다르면 core_conflicts 로 격리. 'first' 선택 없음.
+- 연결 우선 규칙은 select_scope() 한 곳에서만 적용하고, 선택 범위·근거를 기록한다.
+- 같은 기업 시계열에서 선택 범위가 바뀐 기간은 scope_switches 로 따로 기록한다 (비교 가능성 검토 대상).
+
+추적성 (감사 3.3)
+- l1_refs: '원천sha256 앞16|멤버|줄|열' 목록 → L1 values·rows 로 원본까지 역추적
+- item_code(원래) / item_std(표준), parser_version, l2_version, value_version, rcept_no='UNCONFIRMED',
+  pit_eligible=False, use_restriction='BULK_LATEST_NON_PIT'
+
+출력: L2_DIR/values/*.parquet, conflicts/, identity_unresolved/, core_long.parquet, core_conflicts.parquet,
+      core_selected.parquet(연결 우선 적용 결과), scope_switches.parquet, l2_core_wide.parquet
 사용: python build_l2.py L1_DIR L2_DIR
 """
 import os
@@ -14,11 +25,12 @@ import sys
 
 import polars as pl
 
-L2_VERSION = "hef-d01-l2-0.1.2"
+L2_VERSION = "hef-d01-l2-0.2.0"
 VALID_CODE = r"^[0-9A-Z]{6}$"  # 종목코드 형식. 'null'·빈칸은 식별 불가 → 격리 (이름만으로 연결하지 않음)
 KEY = ["stock_code", "scope", "fy_end_month", "period_end", "report_type", "statement", "item_code", "role"]
+PERIOD = ["stock_code", "fy_end_month", "period_end", "report_type"]
 
-# 핵심 계정 (표준 ID만. 회사 자체 계정 매핑은 후속). M1_FIELD_MAPPING §2 와 같은 ID.
+# 핵심 계정 (표준 ID). M1_FIELD_MAPPING §2 와 같은 ID.
 CORE = {
     "revenue": ("PL", "ifrs-full_Revenue"),
     "cogs": ("PL", "ifrs-full_CostOfSales"),
@@ -47,6 +59,48 @@ CORE = {
 }
 
 
+def l2_file(V: pl.LazyFrame) -> pl.DataFrame:
+    V = V.with_columns(pl.concat_str([pl.col("src_sha256").str.slice(0, 16), pl.col("member"),
+                                      pl.col("line_no").cast(pl.String), pl.col("col_index").cast(pl.String)],
+                                     separator="|").alias("l1_ref"))
+    return (V.group_by(KEY).agg(
+        pl.col("value_int").n_unique().alias("n_vals"),
+        pl.col("value_int").min().alias("value_int"),
+        pl.col("value_int").max().alias("value_max"),
+        pl.col("currency").n_unique().alias("n_cur"),
+        pl.col("currency").min().alias("currency"),
+        pl.col("corp_name").unique().sort().str.join("|").alias("corp_name"),
+        pl.col("market").unique().sort().str.join("|").alias("market"),
+        pl.col("ind_code").unique().sort().str.join("|").alias("ind_code"),
+        pl.col("industry_variant").unique().sort().str.join("|").alias("industry_variant"),
+        pl.col("file_year").min(), pl.col("file_q").min(), pl.col("file_generated").min(),
+        pl.col("src_sha256").min(), pl.col("parser_version").min(),
+        pl.col("flags").unique().sort().str.join("|").alias("flags"),
+        pl.col("l1_ref").sort().str.join(";").alias("l1_refs"),
+        pl.len().alias("n_sources")).collect())
+
+
+def select_scope(core: pl.DataFrame) -> pl.DataFrame:
+    """연구 규칙: 기업·기간마다 연결(CFS) 핵심값이 하나라도 있으면 연결, 없으면 별도(OFS). 범위를 섞지 않는다."""
+    avail = core.group_by(PERIOD).agg((pl.col("scope") == "CFS").any().alias("has_cfs"))
+    sel = avail.with_columns(
+        pl.when(pl.col("has_cfs")).then(pl.lit("CFS")).otherwise(pl.lit("OFS")).alias("scope_selected"),
+        pl.when(pl.col("has_cfs")).then(pl.lit("RULE_CFS_FIRST:CFS_AVAILABLE"))
+        .otherwise(pl.lit("RULE_CFS_FIRST:NO_CFS_USE_OFS")).alias("scope_reason"))
+    return core.join(sel, on=PERIOD).filter(pl.col("scope") == pl.col("scope_selected")).drop("has_cfs")
+
+
+def scope_switches(selected: pl.DataFrame) -> pl.DataFrame:
+    p = (selected.select(PERIOD + ["scope_selected"]).unique().sort(["stock_code", "period_end", "report_type"])
+         .with_columns(pl.col("scope_selected").shift(1).over("stock_code").alias("prev_scope")))
+    return p.filter(pl.col("prev_scope").is_not_null() & (pl.col("prev_scope") != pl.col("scope_selected")))
+
+
+def mem(tag):
+    import resource
+    print(tag, resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024, "MB", flush=True)
+
+
 def main():
     l1, l2 = sys.argv[1], sys.argv[2]
     for sub in ("values", "conflicts", "identity_unresolved"):
@@ -61,51 +115,78 @@ def main():
         if unres.height:
             unres.write_parquet(os.path.join(l2, "identity_unresolved", f))
             n_unres += unres.height
-        V = V.filter(pl.col("stock_code").str.contains(VALID_CODE))
-        g = (V.filter(~pl.col("flags").str.contains("MAGNITUDE")).group_by(KEY).agg(
-            pl.col("value_int").n_unique().alias("n_vals"),
-            pl.col("value_int").min().alias("value_int"),
-            pl.col("value_int").max().alias("value_max"),
-            pl.col("currency").n_unique().alias("n_cur"),
-            pl.col("currency").first(),
-            pl.col("corp_name").first(), pl.col("market").first(), pl.col("ind_code").first(),
-            pl.col("industry_variant").unique().sort().str.join("|").alias("industry_variant"),
-            pl.col("file_year").first(), pl.col("file_q").first(), pl.col("file_generated").first(),
-            pl.col("src_sha256").first(),
-            pl.col("flags").unique().sort().str.join("|").alias("flags"),
-            pl.len().alias("n_sources")).collect())
-        # 2018년 이전 택소노미는 'ifrs_' 접두어 → 표준 ID 'ifrs-full_' 로 별칭 (원래 item_code 는 보존)
+        V = V.filter(pl.col("stock_code").str.contains(VALID_CODE) & ~pl.col("flags").str.contains("MAGNITUDE"))
+        g = l2_file(V)
         g = g.with_columns(pl.col("item_code").str.replace(r"^ifrs_", "ifrs-full_").alias("item_std"))
         bad = (pl.col("n_vals") > 1) | (pl.col("n_cur") > 1)
         ok = g.filter(~bad).drop(["value_max", "n_vals", "n_cur"]).with_columns(
-            pl.lit("bulk_latest").alias("source"), pl.lit(False).alias("pit_eligible"), pl.lit(L2_VERSION).alias("l2_version"))
+            pl.lit("bulk_latest").alias("source"),
+            (pl.lit("bulk_latest@") + pl.col("file_generated")).alias("value_version"),
+            pl.lit("UNCONFIRMED").alias("rcept_no"),
+            pl.lit(False).alias("pit_eligible"),
+            pl.lit("BULK_LATEST_NON_PIT").alias("use_restriction"),
+            pl.lit(L2_VERSION).alias("l2_version"))
         ok.write_parquet(os.path.join(l2, "values", f))
         conf = g.filter(bad)
         if conf.height:
             conf.write_parquet(os.path.join(l2, "conflicts", f))
         n_ok += ok.height
         n_conf += conf.height
+    mem("per-file done")
     L = pl.scan_parquet(os.path.join(l2, "values", "*.parquet"))
-    dup = L.group_by(KEY).len().filter(pl.col("len") > 1).select(pl.len()).collect().item()
+    # 키 유일성: 64비트 해시 기준 (메모리 절약). 해시 수 < 행 수면 실제 중복 또는 충돌 → 오류로 멈춤
+    hs = L.select(pl.struct(KEY).hash().alias("h")).collect(engine="streaming")["h"]
+    dup = hs.len() - hs.n_unique()
+    del hs
+    mem("dup check")
     if dup:
         raise RuntimeError(f"same L2 key from more than one source file: {dup}")
-    k_std = [c for c in KEY if c != "item_code"] + ["item_std"]
-    alias_clash = L.group_by(k_std).agg(pl.col("value_int").n_unique().alias("n")).filter(pl.col("n") > 1).select(pl.len()).collect().item()
-    if alias_clash:
-        print("WARN alias clash (ifrs_ vs ifrs-full_ different values):", alias_clash)
-    rows = []
-    for name, (st, item) in CORE.items():
-        rows.append(L.filter((pl.col("statement") == st) & (pl.col("item_std") == item))
-                    .with_columns(pl.lit(name).alias("metric")))
-    core = (pl.concat(rows).unique(["stock_code", "scope", "period_end", "report_type", "metric", "role"], keep="first").select(["stock_code", "corp_name", "market", "scope", "fy_end_month", "period_end",
-                                    "report_type", "file_year", "file_q", "metric", "role", "value_int", "currency"])
-            .collect())
-    core = core.with_columns(pl.concat_str([pl.col("metric"), pl.col("role")], separator="__").alias("mr"))
-    wide = core.pivot(on="mr", index=["stock_code", "corp_name", "market", "scope", "fy_end_month", "period_end",
-                                      "report_type", "file_year", "file_q", "currency"], values="value_int",
-                      aggregate_function="first")
+    cmap = pl.DataFrame({"metric": list(CORE), "statement": [v[0] for v in CORE.values()],
+                         "item_std": [v[1] for v in CORE.values()]}).lazy()
+    need = ["stock_code", "scope", "fy_end_month", "period_end", "report_type", "statement", "item_std", "item_code",
+            "role", "value_int", "l1_refs", "corp_name", "market", "currency", "file_year", "file_q",
+            "value_version", "src_sha256"]
+    raw = (L.select(need).filter(pl.col("item_std").is_in([v[1] for v in CORE.values()]))
+           .join(cmap, on=["statement", "item_std"], how="inner").collect(engine="streaming"))
+    mem("raw core " + str(raw.height))
+    ck = ["stock_code", "scope", "fy_end_month", "period_end", "report_type", "metric", "role"]
+    # 대부분 키에 값이 하나 → 단일 행은 그대로, 여러 행인 키만 묶는다 (메모리 절약)
+    raw = raw.with_columns(pl.len().over(ck).alias("_n"))
+    single = raw.filter(pl.col("_n") == 1).drop("_n").with_columns(
+        pl.lit(1, dtype=pl.UInt32).alias("n_vals"), pl.col("item_code").alias("item_codes"))
+    multi = raw.filter(pl.col("_n") > 1).drop("_n")
+    del raw
+    multi = multi.group_by(ck).agg(
+        pl.col("value_int").n_unique().alias("n_vals"), pl.col("value_int").min().alias("value_int"),
+        pl.col("item_code").unique().sort().str.join("|").alias("item_codes"),
+        pl.col("l1_refs").sort().str.join(";").alias("l1_refs"),
+        pl.col("corp_name").min(), pl.col("market").min(), pl.col("currency").min(),
+        pl.col("file_year").min(), pl.col("file_q").min(), pl.col("value_version").min(),
+        pl.col("src_sha256").min())
+    cols = ck + ["n_vals", "value_int", "item_codes", "l1_refs", "corp_name", "market", "currency", "file_year",
+                 "file_q", "value_version", "src_sha256"]
+    core = pl.concat([single.select(cols), multi.select(cols)], how="vertical_relaxed")
+    del single, multi
+    core_conf = core.filter(pl.col("n_vals") > 1)
+    core = core.filter(pl.col("n_vals") == 1).drop("n_vals").with_columns(
+        pl.lit(L2_VERSION).alias("l2_version"), pl.lit(False).alias("pit_eligible"),
+        pl.lit("BULK_LATEST_NON_PIT").alias("use_restriction"))
+    core.write_parquet(os.path.join(l2, "core_long.parquet"))
+    core_conf.write_parquet(os.path.join(l2, "core_conflicts.parquet"))
+    selected = select_scope(core)
+    selected.write_parquet(os.path.join(l2, "core_selected.parquet"))
+    sw = scope_switches(selected)
+    sw.write_parquet(os.path.join(l2, "scope_switches.parquet"))
+    idx = ["stock_code", "scope", "fy_end_month", "period_end", "report_type"]
+    meta = core.group_by(idx).agg(pl.col("corp_name").min(), pl.col("market").min(), pl.col("currency").min(),
+                                  pl.col("file_year").min(), pl.col("file_q").min())
+    wide = (core.with_columns(pl.concat_str([pl.col("metric"), pl.col("role")], separator="__").alias("mr"))
+            .pivot(on="mr", index=idx, values="value_int"))  # 키가 유일 → 집계 함수 없음 (중복이면 오류)
+    wide = wide.join(meta, on=idx)
     wide.write_parquet(os.path.join(l2, "l2_core_wide.parquet"))
-    print({"l2_values": n_ok, "l2_conflicts": n_conf, "magnitude_excluded": excluded, "identity_unresolved": n_unres, "core_wide_rows": wide.height})
+    print({"l2_values": n_ok, "l2_conflicts": n_conf, "magnitude_excluded": excluded, "identity_unresolved": n_unres,
+           "core_long": core.height, "core_conflicts": core_conf.height, "core_selected": selected.height,
+           "scope_switches": sw.height, "core_wide_rows": wide.height})
 
 
 if __name__ == "__main__":

@@ -16,7 +16,8 @@ def row(**kw):
             "report_type": "사업보고서", "statement": "PL", "item_code": "ifrs_Revenue", "role": "cur_cum",
             "value_int": 100, "currency": "KRW", "corp_name": "가", "market": "코스닥", "ind_code": "1",
             "industry_variant": "일반", "file_year": 2017, "file_q": 4, "file_generated": "20241115030423",
-            "src_sha256": "x", "flags": ""}
+            "src_sha256": "x" * 64, "flags": "", "member": "m.txt", "line_no": 2, "col_index": 12,
+            "parser_version": "hef-d01-bulk-0.2.0"}
     base.update(kw)
     return base
 
@@ -64,6 +65,22 @@ class TestL2(unittest.TestCase):
         out = self.build([row(), row(scope="OFS", value_int=40)])
         w = pl.read_parquet(os.path.join(out, "l2_core_wide.parquet")).sort("scope")
         self.assertEqual(w["revenue__cur_cum"].to_list(), [100, 40])
+
+    def test_traceability_and_selection(self):
+        out = self.build([row(), row(scope="OFS", value_int=40, line_no=3), row(item_code="ifrs-full_Revenue", line_no=4)])
+        c = pl.read_parquet(os.path.join(out, "core_long.parquet")).sort("scope")
+        self.assertEqual(c["value_int"].to_list(), [100, 40])  # ifrs_ 와 ifrs-full_ 같은 값 → 합침, 근거 둘 다
+        self.assertIn("|m.txt|2|12", c["l1_refs"][0])
+        self.assertIn("|m.txt|4|12", c["l1_refs"][0])
+        s = pl.read_parquet(os.path.join(out, "core_selected.parquet"))
+        self.assertEqual(s["scope_selected"].unique().to_list(), ["CFS"])
+        self.assertEqual(s["scope_reason"][0], "RULE_CFS_FIRST:CFS_AVAILABLE")
+
+    def test_alias_conflict_quarantined_not_first(self):
+        out = self.build([row(), row(item_code="ifrs-full_Revenue", value_int=999, line_no=4)])
+        cc = pl.read_parquet(os.path.join(out, "core_conflicts.parquet"))
+        self.assertEqual(cc.height, 1)
+        self.assertEqual(pl.read_parquet(os.path.join(out, "core_long.parquet")).height, 0)
 
     def test_magnitude_excluded(self):
         out = self.build([row(), row(item_code="ifrs_CostOfSales", value_int=3 * 10**15, flags="MAGNITUDE_SUSPECT")])

@@ -30,6 +30,20 @@ class TestGrade(unittest.TestCase):
         g = grade_version("20190415000002", only_amend, "2018", "11011")
         self.assertEqual((g["grade"], g["reason"]), ("U", "NO_ORIGINAL_IN_HISTORY"))
 
+    def test_same_day_amendment_original_not_graded(self):
+        """G5 증거 058630·084870: 최초와 기재정정이 같은 접수일 → 원본 등급(A2/A2R) 금지, 정정본은 B."""
+        F = [["20190814001267", "20190814", "반기보고서 (2019.06)"],
+             ["20190814002112", "20190814", "[기재정정]반기보고서 (2019.06)"]]
+        o = grade_version("20190814001267", F, "2019", "11012")
+        self.assertEqual((o["grade"], o["reason"], o["available_at"]), ("U", "SAME_DAY_AMENDMENT", None))
+        b = grade_version("20190814002112", F, "2019", "11012")
+        self.assertEqual((b["grade"], b["available_at"]), ("B", "20190814"))
+
+    def test_next_day_amendment_still_A2R(self):
+        F = [["20190814001267", "20190814", "반기보고서 (2019.06)"],
+             ["20190815000001", "20190815", "[기재정정]반기보고서 (2019.06)"]]
+        self.assertEqual(grade_version("20190814001267", F, "2019", "11012")["grade"], "A2R")
+
     def test_multiple_originals_ambiguous(self):
         two = F[:1] + [["20190402000005", "20190402", "사업보고서 (2018.12)"]]
         self.assertEqual(grade_version("20190401000001", two, "2018", "11011")["reason"], "MULTIPLE_ORIGINALS")

@@ -53,6 +53,10 @@ def grade_version(rcept_no: str, filings, year: str, reprt_code: str):
         return {"grade": "U", "available_at": None, "original_rcept_no": orig["rcept_no"], "amend_tags": "",
                 "reason": "AMENDMENT_BEFORE_ORIGINAL"}
     tags = "|".join(sorted({t for f in amends for t in f["tags"]}))
+    if rcept_no == orig["rcept_no"] and any(f["date"] == orig["date"] for f in amends):
+        # 같은 날 정정: 일 단위 as-of(available_at < t) 에서는 원본 값이 쓰일 구간이 없다. 원본 등급을 주지 않는다 (G5 증거: 058630·084870).
+        return {"grade": "U", "available_at": None, "original_rcept_no": orig["rcept_no"], "amend_tags": tags,
+                "reason": "SAME_DAY_AMENDMENT"}
     if rcept_no == orig["rcept_no"]:
         return {"grade": "A2R" if amends else "A2", "available_at": orig["date"], "original_rcept_no": orig["rcept_no"],
                 "amend_tags": tags, "reason": None}

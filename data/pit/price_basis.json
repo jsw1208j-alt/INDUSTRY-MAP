@@ -1,1 +1,1 @@
-{"about":"HEF-T01 F-003 가격 기준 원장: 원천이 과거 주가를 소급 조정한 사건(ex 효력일, k = 예전 값/새 값). 과거 시가총액 = 수정주가 × (ex > 그날 인 k 의 곱) × 그날 주식 수. monitored_since 이후 조정은 빠짐없이 기록","corrections":{},"events":{},"monitored_since":{},"schema":1,"updated":"2026-12-04"}
+{"about":"HEF-T01 F-003 가격 기준 원장 (가격 조정 사건만 — 자본행위 아님): 원천이 과거 주가를 소급 조정한 사건(ex 효력일, k = 예전 값/새 값). 실제 가격(d) = 수정주가(d) × (ex > d 인 k 의 곱). 감시 시작일 ≤ d 이고 d 뒤에 끝나는 끊김(gaps)이 없을 때만 쓴다","checked":{},"corrections":{},"events":{},"gaps":{},"monitored_since":{},"schema":2,"updated":"2026-12-05"}

@@ -172,7 +172,7 @@ def grades_at(day, P, cos, chains, cards):
                 if g:
                     out["fin"][cid] = g
             if len(q) >= 4:
-                b = PS.at(cid, day)                           # HEF-T01 F-003: 그날 발행주식 × 가격 기준 계수 (지금 주식 수는 안 씀)
+                b = PS.at(cid, day, adj=s["c"][i])            # HEF-T01 F-003: 그날 발행주식 × 가격 기준 계수 (지금 주식 수는 안 씀)
                 if not b["ok"]:
                     HOLD[b["why"]] = HOLD.get(b["why"], 0) + 1
                     continue

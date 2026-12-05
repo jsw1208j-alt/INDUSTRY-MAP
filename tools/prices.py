@@ -31,7 +31,14 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import price_basis as PB  # noqa: E402
+import price_basis as PB
+import price_obs as PO  # noqa: E402
+
+
+def NOW():
+    """관측 시각 (UTC). 시험에서 바꿀 수 있게 함수로"""
+    return dt.datetime.now(dt.timezone.utc)
+
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data/prices"
@@ -458,6 +465,7 @@ def main(argv):
         print("야후 시험 실패:", e)
     print("야후 %s · 종목 %d개" % ("사용" if YAHOO_OK[0] else "건너뜀", len(items)), flush=True)
     pb = PB.load()
+    po = PO.load()
     today = dt.date.today().isoformat()
     ok, fail, via = 0, [], {"yahoo": 0, "naver": 0}
     done = 0
@@ -479,13 +487,18 @@ def main(argv):
             # HEF-T01 F-003: 원천이 과거 가격을 소급 조정했는지 감시 → 가격 기준 원장 (과거 시가총액의 F)
             fm = dict(zip(days, closes))
             found = PB.detect(old.get("d"), old.get("c"), [(d, fm[d]) for d, _ in rows if d in fm])
-            new_adj = PB.record(pb, cid, found, today)
-            if new_adj:
-                print("  가격 기준 %s: %s" % (cid, found[:3] if found[0] == "adjust" else "값 정정 %d일" % len(found[1])), flush=True)
-            PB.start(pb, [cid], today)
+            decisive = PB.record(pb, cid, found, today)
+            new_adj = found[0] == "adjust"
+            if found[0] not in ("no_change",):
+                print("  가격 기준 %s: %s" % (cid, found[:3] if new_adj else "%s %s" % (found[0], found[1] if found[0] == "unknown" else len(found[1]))), flush=True)
+            PB.start(pb, [cid], today, decisive=decisive and bool(old.get("d")))   # 비교할 예전 값이 있던 회차만 감시로 인정
+            # HEF-T01 F-003 경로 A: 장 마감 뒤 ~ 다음 장 시작 전에 받은 그날 원천 종가 (소급 조정 전 실제 가격)
+            if rows and not LONG[0]:
+                ld, lc = max(rows)
+                PO.observe(po, cid, "US" if cur == "USD" else cc, ld, rnd(lc), NOW(), how)
             b = "SPX" if cc != "KR" and cur == "USD" else bench_of(sym, cc, mk.get(cid, ""))
             save(p, {"id": cid, "s": sym, "u": cur or old.get("u", ""), "b": b, "d": days, "c": closes})
-            if new_adj and found[0] == "adjust" and not LONG[0]:
+            if new_adj and not LONG[0]:
                 fix_long(cid, found[1], found[2])            # 새 기준으로 저장한 최근 기록과 견줘 긴 기록을 맞춘다
             known[cid] = sym
             ok += 1
@@ -508,6 +521,8 @@ def main(argv):
             print("지수 실패", key, e)
     save(OUT / "symbols.json", dict(sorted(known.items())))
     PB.save(pb, today=today)
+    if not LONG[0]:
+        PO.save(po, today=today)
     if not LONG[0]:
         write_index()
     print("주가: 성공 %d (야후 %d · 네이버 %d · 대만거래소 %d) · 실패 %d · %.0f초" % (ok, via.get("yahoo", 0), via.get("naver", 0), via.get("twse", 0), len(fail), time.time() - t0))

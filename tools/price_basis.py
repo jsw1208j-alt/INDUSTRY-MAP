@@ -1,17 +1,24 @@
-"""가격 기준(자본행위) 원장 → data/pit/price_basis.json   — HEF-T01 F-003 (T02 share_capital_history·가격 원장의 최소판)
+"""가격 기준(소급 조정) 원장 → data/pit/price_basis.json   — HEF-T01 F-003 (HEF-T01-PLN-001 §3.1)
 
-저장된 주가는 원천이 분할·병합·무상증자 같은 '주식 수가 바뀌는 사건'을 과거 가격에 소급 반영한 수정주가다
-(배당은 반영하지 않음 — 삼성전자·애플·MS 2024-01-02 종가가 실제 종가와 같음, 2026-12-04 확인).
-그래서 과거 날짜 d 의 시가총액 = d 의 수정주가 × F(d) × d 의 주식 수 이고,
-F(d) = d 다음에 효력이 생긴 가격 조정 사건 비율의 곱이다. F 는 이 원장에 기록된 사건으로만 정한다.
+저장된 주가는 원천이 분할·병합·무상증자·권리락 같은 사건을 과거 가격에 소급 반영한 수정주가다(배당은 반영 안 함).
+과거 날짜 d 의 실제 가격 = d 의 수정주가 × F(d),  F(d) = d 다음에 효력이 생긴 가격 조정 비율 k 의 곱.
 
-원장이 사건을 아는 방법 (감시):
-  주가를 받을 때마다 예전에 저장한 값과 새로 받은 값을 같은 날짜끼리 비교한다. 어느 날(ex) 앞의 날짜들이 모두 같은
-  비율 k 로 바뀌고 ex 부터는 그대로면, 원천이 그날 효력의 조정을 소급 반영한 것 → {ex, k} 를 기록하고,
-  긴 기록(long/)의 그 앞 날짜도 같은 기준으로 맞춘다. 감시를 시작한 날(monitored_since) 이후의 조정은 빠짐없이 잡힌다.
-  감시 시작 전 구간은 이 원장이 모른다 → 과거 평가(pit_shares.basis)가 주식 수 연속성으로 따로 입증하고, 못 하면 보류.
+이 원장은 '가격 조정 사건'만 기록한다. 자본행위(실제 주식 수 변화)와 같은 것으로 보지 않는다 (CEO 조건 1):
+  권리락(주주배정 유상증자)의 k 는 주식 수 비율이 아니다. 그래서 k 로 주식 수를 복원하지 않는다(pit_shares 참고).
 
-  {"schema":1, "monitored_since": {cid: 날짜}, "events": {cid: [{ex, k, seen, src, n}]}, "corrections": {cid: [...]}}
+감시: 주가를 받을 때마다 예전 저장값과 새 값을 같은 날짜끼리 비교한다 (detect).
+  no_change : 겹치는 날짜가 모두 같음 (반올림 허용 안)
+  adjust    : 어느 날(ex) 앞 날짜들이 모두 같은 비율 k 로 바뀌고 ex 부터 그대로 → {ex, k}. 크기 하한 없음
+              (예전 MIN_MOVE 1% 하한 때문에 0.8% 조정이 '값 정정'으로 빠졌다 — 재감사 v1.3 003-subthreshold)
+  correction: 몇몇 날짜만 다름 (같은 비율 구간이 아님) — 가격 기준은 그대로, 기록만
+  unknown   : 판정할 수 없음 — 겹치는 날짜 없음 · 두 단계 이상 · 반올림 오차와 구별 안 되는 작은 비율.
+              감시가 끊긴 것으로 기록(gaps)하고 감시 시작으로 치지 않는다 (예전엔 None 으로 '정상' 취급 → v1.3 003-no-overlap)
+
+F(d) 를 쓸 수 있는 조건 (proven): 감시 시작일 ≤ d 이고, d 뒤에 끝나는 끊김(gap)이 없을 때.
+  (d 다음 효력 조정은 모두 감시 중에 일어났어야 잡힌다)
+
+  {"schema":2, "monitored_since": {cid: 날짜}, "checked": {cid: 마지막 판정 날짜},
+   "events": {cid: [{ex, k, seen, src, n}]}, "gaps": {cid: [{from, to, why, seen}]}, "corrections": {cid: [...]}}
 """
 import datetime as dt
 import json
@@ -20,10 +27,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PATH = ROOT / "data" / "pit" / "price_basis.json"
-SCHEMA = 1
+SCHEMA = 2
 MIN_RUN = 5          # 조정으로 보려면 ex 앞에 같은 비율인 날짜가 이만큼 있어야 (한두 날 값 정정과 구별)
-TOL = 0.005          # 같은 비율로 보는 차이
-MIN_MOVE = 0.01      # 이보다 작은 비율 변화는 조정으로 보지 않음
+TOL = 0.005          # (긴 기록 맞춤 등 옛 호출부용) 같은 비율로 보는 넓은 차이
+REL_FLOOR = 1e-4     # 반올림 허용 하한 (상대)
+KEYS = ("monitored_since", "checked", "events", "gaps", "corrections")
 
 
 def load(path=None):
@@ -32,9 +40,11 @@ def load(path=None):
         b = json.loads(Path(path).read_text(encoding="utf-8"))
     except (OSError, ValueError):
         b = None
+    if isinstance(b, dict) and b.get("schema") == 1:
+        b["schema"] = SCHEMA                # 1 → 2: 칸만 늘어난다 (1판 감시 기록은 비어 있었다)
     if not isinstance(b, dict) or b.get("schema") != SCHEMA:
-        b = {"schema": SCHEMA, "monitored_since": {}, "events": {}, "corrections": {}}
-    for k in ("monitored_since", "events", "corrections"):
+        b = {"schema": SCHEMA}
+    for k in KEYS:
         b.setdefault(k, {})
     return b
 
@@ -42,77 +52,123 @@ def load(path=None):
 def save(book, path=None, today=None):
     path = path or PATH
     book["updated"] = str(today or dt.date.today())
-    book["about"] = ("HEF-T01 F-003 가격 기준 원장: 원천이 과거 주가를 소급 조정한 사건(ex 효력일, k = 예전 값/새 값). "
-                     "과거 시가총액 = 수정주가 × (ex > 그날 인 k 의 곱) × 그날 주식 수. monitored_since 이후 조정은 빠짐없이 기록")
+    book["about"] = ("HEF-T01 F-003 가격 기준 원장 (가격 조정 사건만 — 자본행위 아님): 원천이 과거 주가를 소급 조정한 사건"
+                     "(ex 효력일, k = 예전 값/새 값). 실제 가격(d) = 수정주가(d) × (ex > d 인 k 의 곱). "
+                     "감시 시작일 ≤ d 이고 d 뒤에 끝나는 끊김(gaps)이 없을 때만 쓴다")
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     Path(path).write_text(json.dumps(book, ensure_ascii=False, separators=(",", ":"), sort_keys=True), encoding="utf-8")
 
 
+def unit(x):
+    """prices.rnd 의 반올림 단위 (≥1000 정수 · ≥100 소수 1자리 · ≥1 소수 2자리 · 그 아래 유효숫자 5자리)"""
+    x = abs(x)
+    if x >= 1000:
+        return 1.0
+    if x >= 100:
+        return 0.1
+    if x >= 1:
+        return 0.01
+    return x * 1e-4 if x else 1e-9
+
+
+def tol(old, new):
+    """두 저장값 비율의 반올림 허용: 양쪽 반올림 오차(각 반 단위)의 합 + 하한"""
+    return max(REL_FLOOR, 0.5 * unit(old) / abs(old) + 0.5 * unit(new) / abs(new)) * 1.01
+
+
 def detect(old_d, old_c, new_rows):
-    """예전 저장값과 새로 받은 값 비교 → ('adjust', ex, k) | ('correction', [날짜…]) | None
-    원천이 ex 효력의 조정을 소급 반영하면 ex 앞 저장 날짜는 모두 같은 비율 k(= 예전/새 값)가 되고 ex 부터는 1 이다.
-    분할 바로 다음 수집이면 저장된 날짜가 전부 ex 앞이라 모두 k → ex = 저장된 마지막 날 다음 첫 새 날짜.
+    """예전 저장값과 새로 받은 값 비교 →
+       ('no_change',) | ('adjust', ex, k) | ('correction', [날짜…]) | ('unknown', 사유, [날짜…])
     저장된 마지막 이틀은 장중 값이 바뀔 수 있어 '1 이어야 하는' 쪽 검사에서는 뺀다."""
     old = {d: c for d, c in zip(old_d or [], old_c or []) if c}
     if not old:
-        return None
+        return ("unknown", "no_history", [])
     last_old = max(old)
     noisy = set(sorted(old)[-2:])
-    pairs = sorted((d, old[d] / c) for d, c in new_rows if c and d in old)
-    if not pairs:
-        return None
-    if all(abs(r - 1) <= TOL or d in noisy for d, r in pairs):
-        return None
-    for j in range(len(pairs) + 1):
-        before, after = pairs[:j], pairs[j:]
-        if len(before) < MIN_RUN or any(abs(r - 1) > TOL and d not in noisy for d, r in after):
+    trip = sorted((d, old[d] / c, tol(old[d], c)) for d, c in new_rows if c and d in old)
+    if not trip:
+        return ("unknown", "no_overlap", [])
+    same = lambda r, t: abs(r - 1) <= t          # noqa: E731
+    if all(same(r, t) or d in noisy for d, r, t in trip):
+        return ("no_change",)
+    for j in range(len(trip) + 1):
+        before, after = trip[:j], trip[j:]
+        if len(before) < MIN_RUN or any(not same(r, t) and d not in noisy for d, r, t in after):
             continue
-        k = statistics.median(r for _, r in before)
-        if abs(k - 1) < MIN_MOVE or any(abs(r / k - 1) > TOL for _, r in before):
+        k = statistics.median(r for _, r, _ in before)
+        if any(abs(r / k - 1) > t for _, r, t in before):
             continue
-        firm_after = [d for d, r in after if d not in noisy]
+        big = statistics.median(t for _, _, t in before)
+        if abs(k - 1) <= 2 * big:
+            return ("unknown", "below_rounding", [d for d, _, _ in before][:20])   # 반올림 오차와 구별 못 함
+        firm_after = [d for d, r, t in after if d not in noisy]
         if firm_after:
             ex = firm_after[0]
         else:                                           # 저장 날짜가 전부 ex 앞 (마지막 이틀도 k 면 거기까지 포함)
+            if any(abs(r / k - 1) > t for d, r, t in after):
+                return ("unknown", "tail_ambiguous", [d for d, _, _ in after])
             later = sorted(d for d, _ in new_rows if d > last_old)
             ex = later[0] if later else (dt.date.fromisoformat(last_old) + dt.timedelta(days=1)).isoformat()
-            if any(abs(r / k - 1) > TOL for d, r in after):
-                continue                                # 마지막 이틀이 k 도 1 도 아니면 판단 보류
-        return ("adjust", ex, round(k, 6))
-    off = [d for d, r in pairs if abs(r - 1) > TOL and d not in noisy]
-    return ("correction", off) if off else None
+        return ("adjust", ex, round(k, 8))
+    off = [d for d, r, t in trip if not same(r, t) and d not in noisy]
+    # 같은 비율 구간이 아닌데 바뀐 날이 많으면 (두 단계 조정 등) 판정할 수 없다
+    if len(off) >= MIN_RUN and len(off) * 2 >= len(trip):
+        return ("unknown", "multi_step", off[:20])
+    return ("correction", off) if off else ("no_change",)
 
 
-def record(book, cid, found, today, src="source_readjust"):
-    """detect 결과를 원장에 남긴다. 같은 (ex, k) 는 한 번만"""
-    if not found:
-        return False
+def record(book, cid, found, today, src="source_readjust", prev_check=None):
+    """detect 결과를 원장에 남긴다. → 감시 판정이 결정적이었나 (no_change·adjust·correction = True, unknown = False)"""
     today = str(today)
-    if found[0] == "adjust":
+    if not found:
+        found = ("unknown", "none", [])
+    kind = found[0]
+    if kind == "adjust":
         _, ex, k = found
-        if ex is None:
-            book["corrections"].setdefault(cid, []).append({"seen": today, "why": "전 구간 비율 변화 (ex 없음)", "k": k})
-            return True
         evs = book["events"].setdefault(cid, [])
-        if any(e["ex"] == ex and abs(e["k"] / k - 1) <= TOL for e in evs):
-            return False
-        evs.append({"ex": ex, "k": k, "seen": today, "src": src, "n": len(evs)})
-        return True
-    cs = book["corrections"].setdefault(cid, [])
-    cs.append({"seen": today, "dates": found[1][:20], "count": len(found[1])})
-    del cs[:-20]                                         # 회사당 최근 20번만
+        if not any(e["ex"] == ex and abs(e["k"] / k - 1) <= REL_FLOOR for e in evs):
+            evs.append({"ex": ex, "k": k, "seen": today, "src": src, "n": len(evs)})
+    elif kind == "correction":
+        cs = book["corrections"].setdefault(cid, [])
+        cs.append({"seen": today, "dates": found[1][:20], "count": len(found[1])})
+        del cs[:-20]                                     # 회사당 최근 20번만
+    elif kind == "unknown":
+        since = prev_check or book["checked"].get(cid) or book["monitored_since"].get(cid)
+        book["gaps"].setdefault(cid, []).append({"from": since, "to": today, "why": found[1], "seen": today})
+        return False
+    book["checked"][cid] = today
     return True
 
 
-def start(book, cids, today):
-    """감시 시작일 — 처음 감시하는 회사만 오늘로 (이미 있으면 그대로).
-    실제로 감시한 주가 회차만 부른다. 미리 날짜를 넣어 두면 감시하지 않은 기간을 감시했다고 주장하게 된다"""
+def start(book, cids, today, decisive=True):
+    """감시 시작일 — 판정이 결정적이었던 회차에서만, 처음 감시하는 회사만 오늘로 (이미 있으면 그대로).
+    미리 날짜를 넣거나 판정 불가 회차에 넣으면 감시하지 않은 기간을 감시했다고 주장하게 된다"""
+    if not decisive:
+        return
     for c in cids:
         book["monitored_since"].setdefault(c, str(today))
 
 
+def proven(book, cid, day):
+    """F(day) 를 원장만으로 확정할 수 있나 → (bool, 사유)"""
+    m = (book.get("monitored_since") or {}).get(cid)
+    if not m:
+        return False, "감시 시작 전"
+    if str(day) < m:
+        return False, "감시 시작(%s) 전" % m
+    for g in (book.get("gaps") or {}).get(cid) or []:
+        if str(g.get("to") or "") > str(day):
+            return False, "감시 끊김 %s~%s (%s)" % (g.get("from"), g.get("to"), g.get("why"))
+    return True, ""
+
+
+def events_between(book, cid, a, b):
+    """a < ex ≤ b 인 가격 조정 사건"""
+    return [e for e in (book.get("events") or {}).get(cid) or [] if str(a) < e["ex"] <= str(b)]
+
+
 def factor_after(book, cid, day):
-    """day 다음에 효력이 생긴 조정 비율의 곱 (수정주가 → 그날 실제 가격)"""
+    """day 다음에 효력이 생긴 조정 비율의 곱 (수정주가 → 그날 실제 가격). proven 일 때만 의미가 있다"""
     f = 1.0
     for e in (book.get("events") or {}).get(cid) or []:
         if e.get("ex") and e["ex"] > str(day):

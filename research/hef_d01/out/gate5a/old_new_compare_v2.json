@@ -8,20 +8,20 @@
   "currency",
   "unit"
  ],
- "total_keys": 4968927,
+ "total_keys": 4968709,
  "verdicts_all": {
-  "EXACT": 1933661,
-  "ONLY_OLD": 261104,
+  "EXACT": 1933575,
+  "ONLY_OLD": 261190,
   "NEAR": 101,
   "DIFF": 62,
-  "ONLY_NEW": 2773999
+  "ONLY_NEW": 2773781
  },
  "verdicts_excl_SCE": {
-  "EXACT": 1933661,
-  "ONLY_OLD": 124627,
+  "EXACT": 1933575,
+  "ONLY_OLD": 124713,
   "NEAR": 101,
   "DIFF": 62,
-  "ONLY_NEW": 2773999
+  "ONLY_NEW": 2773781
  },
  "by_currency_excl_SCE": [
   {
@@ -32,7 +32,7 @@
   {
    "currency": "KRW",
    "verdict": "EXACT",
-   "len": 1929316
+   "len": 1929230
   },
   {
    "currency": "KRW",
@@ -42,12 +42,12 @@
   {
    "currency": "KRW",
    "verdict": "ONLY_NEW",
-   "len": 2772876
+   "len": 2772658
   },
   {
    "currency": "KRW",
    "verdict": "ONLY_OLD",
-   "len": 122124
+   "len": 122210
   },
   {
    "currency": "USD",

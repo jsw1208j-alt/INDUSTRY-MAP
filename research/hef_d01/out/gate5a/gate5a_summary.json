@@ -44,30 +44,30 @@
    "basis": "all_scopes",
    "currency": "KRW",
    "check": "GP=Rev-COGS",
-   "n": 156139,
+   "n": 155916,
    "tol": 0,
-   "pass": 156100,
-   "rate": 0.99975,
+   "pass": 155881,
+   "rate": 0.999776,
    "material": null
   },
   {
    "basis": "all_scopes",
    "currency": "KRW",
    "check": "GP=Rev-COGS",
-   "n": 156139,
+   "n": 155916,
    "tol": 1000,
-   "pass": 156100,
-   "rate": 0.99975,
+   "pass": 155881,
+   "rate": 0.999776,
    "material": null
   },
   {
    "basis": "all_scopes",
    "currency": "KRW",
    "check": "GP=Rev-COGS",
-   "n": 156139,
+   "n": 155916,
    "tol": 1000000,
-   "pass": 156101,
-   "rate": 0.999757,
+   "pass": 155882,
+   "rate": 0.999782,
    "material": null
   },
   {
@@ -134,30 +134,30 @@
    "basis": "selected_scope",
    "currency": "KRW",
    "check": "GP=Rev-COGS",
-   "n": 87992,
+   "n": 87841,
    "tol": 0,
-   "pass": 87966,
-   "rate": 0.999705,
+   "pass": 87819,
+   "rate": 0.99975,
    "material": null
   },
   {
    "basis": "selected_scope",
    "currency": "KRW",
    "check": "GP=Rev-COGS",
-   "n": 87992,
+   "n": 87841,
    "tol": 1000,
-   "pass": 87966,
-   "rate": 0.999705,
+   "pass": 87819,
+   "rate": 0.99975,
    "material": null
   },
   {
    "basis": "selected_scope",
    "currency": "KRW",
    "check": "GP=Rev-COGS",
-   "n": 87992,
+   "n": 87841,
    "tol": 1000000,
-   "pass": 87966,
-   "rate": 0.999705,
+   "pass": 87819,
+   "rate": 0.99975,
    "material": null
   },
   {
@@ -274,12 +274,12 @@
    ],
    "A_by_market (시장구분 = 해당 시점 상장 상태의 근거)": [
     {
-     "market": "기타법인",
-     "stock_code": 123
-    },
-    {
      "market": "유가증권시장상장법인",
      "stock_code": 795
+    },
+    {
+     "market": "기타법인",
+     "stock_code": 123
     },
     {
      "market": "코스닥시장상장법인",
@@ -321,42 +321,42 @@
    {
     "window": "개발",
     "eligible_firms": 445,
-    "eligible_firm_quarters": 6834,
-    "eligible_revenue_obs": 6824,
-    "eligible_opincome_obs": 6826,
+    "eligible_firm_quarters": 6825,
+    "eligible_revenue_obs": 6815,
+    "eligible_opincome_obs": 6817,
     "firm_quarters_total": 6871,
     "A2": 5952,
-    "A2R": 58,
+    "A2R": 49,
     "B": 824,
-    "U": 37,
+    "U": 46,
     "A1_original_restored": 227,
     "group": "기존561(12월결산)"
    },
    {
     "window": "독립시험",
     "eligible_firms": 551,
-    "eligible_firm_quarters": 6427,
-    "eligible_revenue_obs": 6250,
-    "eligible_opincome_obs": 6426,
+    "eligible_firm_quarters": 6414,
+    "eligible_revenue_obs": 6238,
+    "eligible_opincome_obs": 6413,
     "firm_quarters_total": 6455,
     "A2": 5681,
-    "A2R": 34,
+    "A2R": 21,
     "B": 712,
-    "U": 28,
+    "U": 41,
     "A1_original_restored": 21,
     "group": "기존561(12월결산)"
    },
    {
     "window": "보정",
     "eligible_firms": 499,
-    "eligible_firm_quarters": 5662,
-    "eligible_revenue_obs": 5661,
-    "eligible_opincome_obs": 5662,
+    "eligible_firm_quarters": 5655,
+    "eligible_revenue_obs": 5654,
+    "eligible_opincome_obs": 5655,
     "firm_quarters_total": 5672,
     "A2": 5082,
-    "A2R": 21,
+    "A2R": 14,
     "B": 559,
-    "U": 10,
+    "U": 17,
     "A1_original_restored": 183,
     "group": "기존561(12월결산)"
    },
@@ -377,14 +377,14 @@
    {
     "window": "전체",
     "eligible_firms": 551,
-    "eligible_firm_quarters": 20525,
-    "eligible_revenue_obs": 20269,
-    "eligible_opincome_obs": 20516,
+    "eligible_firm_quarters": 20496,
+    "eligible_revenue_obs": 20241,
+    "eligible_opincome_obs": 20487,
     "firm_quarters_total": 20651,
     "A2": 18240,
-    "A2R": 114,
+    "A2R": 85,
     "B": 2171,
-    "U": 126,
+    "U": 155,
     "A1_original_restored": 431,
     "group": "기존561(12월결산)"
    }
@@ -393,19 +393,24 @@
   "existing_non_dec_excluded": 9,
   "a1_rcepts_loaded": 431
  },
- "m1_samples_note": "적격 관측치(pit_eligibility)는 기업·분기 단위 판 적격 수. M1 Dataset S 행은 연속 이력(성장률 K개·TTM)과 정답 공개까지 갖춘 실제 전망 가능 행 — 둘은 다른 개념. M1 진단은 원본=정정 태그 없는 제목 규칙을 이미 사용(tools/m1/diagnostics.py filings()) → 이번 A03 수정의 영향 없음, 재계산 불필요",
+ "m1_samples_note": "적격 관측치(pit_eligibility)는 기업·분기 단위 판 적격 수. M1 Dataset S 행은 연속 이력(성장률 K개·TTM)과 정답 공개까지 갖춘 실제 전망 가능 행 — 둘은 다른 개념. m1_samples 는 기존 M1 진단의 재사용 값이며 같은 날 정정·미확인 태그·통화 검증 규칙(G5-AUDIT A01·A02·A09) 반영 전 값이다 → 최종 표본으로 쓰지 않는다. M1 진단 재실행 전까지 참고용.",
+ "m1_samples_reused_before_G5_rules": true,
  "pit_U_reasons": [
   {
-   "grade_reason": "NO_ORIGINAL_IN_HISTORY",
-   "len": 112
+   "grade_reason": "RCEPT_NOT_IN_PERIOD_HISTORY",
+   "len": 6
   },
   {
    "grade_reason": "NO_FILING_FOR_PERIOD",
    "len": 8
   },
   {
-   "grade_reason": "RCEPT_NOT_IN_PERIOD_HISTORY",
-   "len": 6
+   "grade_reason": "NO_ORIGINAL_IN_HISTORY",
+   "len": 112
+  },
+  {
+   "grade_reason": "SAME_DAY_AMENDMENT",
+   "len": 29
   }
  ],
  "m1_samples": [
@@ -553,5 +558,6 @@
    "Dataset S(입력·정답 모두 U·C·R 제외) 행": "2244",
    "Dataset S 기업 수": "417"
   }
- ]
+ ],
+ "run_id": "g5b_20261206"
 }

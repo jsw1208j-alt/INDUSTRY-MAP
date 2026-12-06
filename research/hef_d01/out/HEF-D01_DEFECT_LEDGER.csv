@@ -1,13 +1,13 @@
 id,source,grade,title,status,fix_or_evidence
 D01-F01,lab audit G3-AUTH-001,P0,checkpoint keyed by file name,FIXED v0.2.0,key=(src sha256 parser_version schema_version); test_F01_key_is_hash_not_name
-D01-F02,lab audit G3-AUTH-001,P0,skip despite missing output,FIXED v0.2.0,outputs sha256 re-verified before skip; atomic tmp->verify->replace; test_F02 test_atomic_no_tmp_left. Gate2 "recovery test" had actually reproduced this bug
+D01-F02,lab audit G3-AUTH-001,P0,skip despite missing output,FIXED v0.2.0,"outputs sha256 re-verified before skip; atomic tmp->verify->replace; test_F02 test_atomic_no_tmp_left. Gate2 ""recovery test"" had actually reproduced this bug"
 D01-F03,lab audit G3-AUTH-001,P1->P0 (measured),float storage,FIXED v0.2.0,Int64 value_int; 287 sample values exceeded 2^53 under v0.1; test_F03_integer_precision
 D01-F04,lab audit G3-AUTH-001,P1,CE marked DONE without parsing,FIXED v0.2.0,file_status RAW_ONLY; CE dedicated parser still OPEN (Gate 3)
 D01-F05,lab audit G3-AUTH-001,P1,raw line truncated / empty cells dropped,FIXED v0.2.0,rows table keeps full raw_line per line; values carry line_no col_index header_raw; test_F05
 D01-F06,lab audit G3-AUTH-001,P1,weak header defence,FIXED v0.2.0,header registry; unknown schema -> quarantine; unnamed-column values -> quarantine; tests
 D01-F07,lab audit G3-AUTH-001,P1,no reproducible verification code,FIXED v0.2.0,verify_g2.py reproduces Gate2 numbers exactly (out/verify/summary.json)
 D01-G2-01,Claude G2,P1,2026 3Q financial-variant PL/CF header mislabel,HANDLED explicit,'당기 Q말'->cur_cum flagged HEADER_OVERRIDE; evidence PL 1158/1158 and CF 1310/1310 equal fshist cumulative; other columns quarantined (118)
-D01-G2-02,Claude G2,P1,source unit anomaly (values x1e6),OPEN,MAGNITUDE_SUSPECT flag >=2e15 won: 517 values 3 firms (소프트센 032680 에이아이비트 039230 3S 060310); excluded from L2 pending review
+D01-G2-02,Claude G2,P1,source unit anomaly (values x1e6),OPEN,"CORRECTED 2026-12-06: stale count (517/3 firms was from the first parse). Re-measured on current L1: 968 cur-role values / 13 firms (2,086 all roles). All excluded from L2 (present_in_l2=0, anti-join). Row-level manual review of the 13 firms still pending"
 D01-G2-03,Claude G2,P1,no corp_code / rcept_no / filing date in bulk; stock code with multiple names,OPEN,needs valid-time identity map (Gate 3)
 D01-G2-04,Claude G2,P1,non-December FY period alignment,OPEN,file quarter != fiscal quarter
 D01-G2-05,Claude G2,P1,cross-file cumulative inconsistency,OPEN rule,156/7959 in 2022 3Q; no auto-differencing -> quarantine
@@ -38,4 +38,16 @@ D01-G5-01,Claude G5A,P1,filing history incomplete for 112 firm-periods (only tag
 G5-E01,lab Gate5 evidence (058630·084870),P1,same-day original+amendment graded as original (A2R),FIXED versioning.grade_version,"SAME_DAY_AMENDMENT -> original U, amended B; PIT eligible 20,525->20,496 (29 firm-quarters); tests +2"
 G5-E02,lab Gate5 evidence / CEO 2026-12-06,P1,equity-method composite revenue (ifrs-full_Revenue),INTEGRATED research/hef-d01-g5a-revenue-guard,ChatGPT guard integrated; 573 rows/7 firms quarantined at L2; test fixture item_name fixed; 45/45
 G5-E03,CEO 2026-12-06,P1,holding companies mixed with general firms,DONE holding_split.py,"102 firms separated (ind715 99, equity-method label 7, both 4); 16 in M1-561; out/gate5a/holding_firms.csv"
-G5-E04,Claude G5,P0,API key identical to previously exposed key,WAIVED by CEO 2026-12-06 (rotate key after pilot),authorization G5-AUTH-001: exposed key must be replaced by CEO; 49 API calls at most (46 first run incl. 3 transport errors + 3 retry); key never written to files
+G5-E04,Claude G5,P0,API key identical to previously exposed key,WAIVED by CEO 2026-12-06 (rotation evidence still required to close A11),authorization G5-AUTH-001: exposed key must be replaced by CEO; 49 API calls at most (46 first run incl. 3 transport errors + 3 retry); key never written to files
+G5A2-A01,lab G5-AUDIT-002,P0,unknown amendment tag promoted to B,FIXED,"KNOWN_TAGS allowlist; unknown tag => period U (UNKNOWN_AMEND_TAG). Real data: 0 occurrences in 30,250 titles; 3 known tags only"
+G5A2-A02,lab G5-AUDIT-002,P0,currency input fail-open,FIXED,"currency_unit allowlist; blank/space/lowercase/unknown => CURRENCY_UNCONFIRMED. Real data: 6 valid codes, 0 invalid"
+G5A2-A03,lab G5-AUDIT-002,P0,API/XBRL path revenue definition and inherited currency,PARTIAL,XBRL: no currency inheritance for firms with any non-KRW period (8 rows blocked). API: holding-candidate revenue not PIT-eligible (748 rows/16 firms). Residual: API fshist has no account names so revenue definition for non-holding firms remains unverified at row level
+G5A2-A04,lab G5-AUDIT-002,P0,holding classification leaks future info,FIXED,holding_known_from = first-evidence period + 120d; entity_class_asof(t). 102 firms; 86 known by 2017-06-01. Evidence start is after 2019 for 6 firms
+G5A2-A05,lab G5-AUDIT-002,P1,stale prior version served after unrestored amendment,FIXED,"value_asof blocks (BLOCKED_AMENDMENT_NOT_RESTORED). Measured: 436 (corp,period) / 4,223 values blocked as of 2026-12-07. Severity P1 (stale, not look-ahead)"
+G5A2-A06,lab G5-AUDIT-002,P1,summary JSON vs CSV mismatch,FIXED,"single run g5b_20261206: JSON == CSV (20,496), run_id in summary; M1 sample reuse flagged as pre-G5-rules"
+G5A2-A07,lab G5-AUDIT-002,P0,CFS/OFS switch contaminates growth/TTM,PARTIAL,"ledger 1,177 periods/772 firms; scope_mixed windows 4,147 period keys (111,678 core rows) excluded from strict; per-firm analyst review not done"
+G5A2-A08,lab G5-AUDIT-002,P0,current identity link applied to history; survivorship,OPEN,"entity.historical_identity_status: 561 FSHIST_CORP_CODE vs 2,559 CURRENT_LINK_ONLY (strict PIT stays existing-561 only; new firms 0). Needs historical listing evidence (378 candidates, delisted coverage)"
+G5A2-A09,lab G5-AUDIT-002,P0,112 missing originals + 29 same-day,PARTIAL,"pit_u_ledger.csv: U=155 (NO_ORIGINAL 112, SAME_DAY 29, NO_FILING 8, RCEPT_NOT_IN_HISTORY 6). Restoration needs API approval; no retroactive dating"
+G5A2-A10,lab G5-AUDIT-002,P1,independent reproduction evidence,PARTIAL,62 tests pass; two full L2 builds logical-hash identical (5 datasets); run_manifest with 26 output sha256. Raw ZIP/DB not transferable to lab sandbox; Claude-run logs are the evidence
+G5A2-A11,lab G5-AUDIT-002,P0,exposed key rotation unconfirmed,OPEN (CEO),CEO waived pre-use rotation 2026-12-06; rotation proof needed
+G5A2-A12,lab G5-AUDIT-002,P0,accounting 57 / unit anomalies leakage,FIXED (flag+anti-join),KRW material 57 (selected 39) + non-KRW exact 12 quarantined; strict anti-join leak 0; unit anomaly 968 cur-role values present in L2 = 0

@@ -19,7 +19,7 @@ python3 -W ignore "$CODE/holding_split.py" "$L1" "$RUN/holding_firms.csv" > "$RU
 python3 -W ignore "$CODE/quarantine_guards.py" "$L1" "$RUN/l2_a" "$RUN/guards" > "$RUN/guards.log"
 mkdir -p "$RUN/metrics"
 python3 -W ignore "$CODE/gate5a_metrics.py" "$L1" "$RUN/l2_a" "$M1" "$G3" "$RUN/metrics" > "$RUN/metrics.log"
-python3 -W ignore "$CODE/build_store.py" "$RUN/store.duckdb" "$RUN/l2_a" "$M1" "$G3" "$G4" "$FV" "$RUN/holding_firms.csv" > "$RUN/store.log"
+python3 -W ignore "$CODE/build_store.py" "$RUN/store.duckdb" "$RUN/l2_a" "$M1" "$G3" "$G4" "$FV" "$RUN/holding_firms.csv" "$RUN/guards" > "$RUN/store.log"
 t2=$(date +%s)
 python3 - "$RUN" "$CODE" "$t0" "$t2" <<'PY'
 import hashlib, json, os, subprocess, sys

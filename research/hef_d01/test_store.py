@@ -87,10 +87,27 @@ class TestStore(unittest.TestCase):
         pl.DataFrame({"x": [1]}).write_parquet(os.path.join(l2, "identity_unresolved", "a.parquet"))
         for n in ("core_conflicts", "scope_switches"):
             pl.DataFrame({"x": [1]}).write_parquet(os.path.join(l2, n + ".parquet"))
-        cls.store = os.path.join(d, "s.duckdb")
-        subprocess.run([sys.executable, "-W", "ignore", os.path.join(HERE, "build_store.py"), cls.store, l2, m1, g3, g4,
-                        os.path.join(d, "fv.json"), cls.hold], check=True, capture_output=True)
+        cls.args = (l2, m1, g3, g4, os.path.join(d, "fv.json"), cls.hold)
+        cls.store = cls.make_store("s.duckdb", acct=False, mixed=False)
+        cls.store_acct = cls.make_store("acct.duckdb", acct=True, mixed=False)
+        cls.store_mixed = cls.make_store("mixed.duckdb", acct=False, mixed=True)
         cls.con = duckdb.connect(cls.store, read_only=True)
+
+    @classmethod
+    def make_store(cls, name, acct, mixed):
+        g = os.path.join(cls.d, "guards_" + name)
+        os.makedirs(g)
+        pl.DataFrame({"stock_code": ["000001"] if acct else [], "scope": ["CFS"] if acct else [],
+                      "period_end": ["2018-12-31"] if acct else [], "currency": ["KRW"] if acct else [],
+                      "kind": ["KRW_MATERIAL"] if acct else []},
+                     schema={"stock_code": pl.String, "scope": pl.String, "period_end": pl.String, "currency": pl.String,
+                             "kind": pl.String}).write_csv(os.path.join(g, "accounting_quarantine.csv"))
+        pl.DataFrame({"stock_code": ["000001", "000001"], "period_end": ["2018-12-31", "2017-12-31"],
+                      "scope_mixed": [bool(mixed), False]}).write_parquet(os.path.join(g, "core_strict_flags.parquet"))
+        target = os.path.join(cls.d, name)
+        subprocess.run([sys.executable, "-W", "ignore", os.path.join(HERE, "build_store.py"), target, *cls.args, g],
+                       check=True, capture_output=True)
+        return target
 
     @classmethod
     def tearDownClass(cls):
@@ -150,6 +167,34 @@ class TestStore(unittest.TestCase):
         r = dict(self.q("select stock_code, historical_identity_status from entity where stock_code in ('000001','000003')"))
         self.assertEqual(r, {"000001": "FSHIST_CORP_CODE", "000003": "CURRENT_LINK_ONLY"})
 
+    def strict(self, store, t="2020-05-01"):
+        con = duckdb.connect(store, read_only=True)
+        try:
+            # 일반 조회는 status OK 인 값만 비교 대상으로 센다 (정정 미복원 차단은 별도 시험)
+            return con.execute(f"select count(*) from strict_value_asof('{t}') where corp_key='00000001'").fetchone()[0], \
+                   con.execute(f"select count(*) from value_asof('{t}') where corp_key='00000001' and status='OK'").fetchone()[0]
+        finally:
+            con.close()
+
+    def test_strict_macro_passes_clean_values(self):
+        strict, plain = self.strict(self.store)
+        self.assertGreater(plain, 0)
+        self.assertEqual(strict, plain)
+
+    def test_A12_strict_macro_blocks_accounting_quarantine(self):
+        strict, plain = self.strict(self.store_acct)
+        self.assertGreater(plain, 0)   # 일반 조회에는 값이 있지만
+        self.assertEqual(strict, 0)    # 강제 조회에는 나오지 않는다
+
+    def test_A07_strict_macro_blocks_scope_mixed_period(self):
+        strict, plain = self.strict(self.store_mixed)
+        self.assertGreater(plain, 0)
+        self.assertEqual(strict, 0)
+
+    def test_strict_macro_blocks_unrestored_amendment(self):
+        strict, plain = self.strict(self.store, "2021-06-01")  # 정정 공시는 나왔으나 값 없음
+        self.assertEqual(strict, 0)
+
     def test_A04_entity_class_known_only_after_known_from(self):
         pre = self.q("select entity_class from entity_class_asof('2019-04-01') where stock_code='000004'")
         post = self.q("select entity_class from entity_class_asof('2019-06-01') where stock_code='000004'")
@@ -167,7 +212,7 @@ class TestStore(unittest.TestCase):
         os.rename(q, q + ".hold")
         try:
             target = os.path.join(self.d, "unsafe.duckdb")
-            r = subprocess.run([sys.executable, os.path.join(HERE, "build_store.py"), target, l2, "b", "c", "d", "e", "h"],
+            r = subprocess.run([sys.executable, os.path.join(HERE, "build_store.py"), target, l2, "b", "c", "d", "e", "h", "g"],
                                capture_output=True, text=True)
             self.assertNotEqual(r.returncode, 0)
             self.assertIn("Revenue quarantine partitions", r.stderr)
@@ -176,7 +221,7 @@ class TestStore(unittest.TestCase):
             os.rename(q + ".hold", q)
 
     def test_store_not_overwritten(self):
-        r = subprocess.run([sys.executable, "-W", "ignore", os.path.join(HERE, "build_store.py"), self.store, "a", "b", "c", "d", "e", "h"],
+        r = subprocess.run([sys.executable, "-W", "ignore", os.path.join(HERE, "build_store.py"), self.store, "a", "b", "c", "d", "e", "h", "g"],
                            capture_output=True)
         self.assertNotEqual(r.returncode, 0)
 

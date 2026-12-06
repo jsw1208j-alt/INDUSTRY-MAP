@@ -9,7 +9,7 @@ v0.2 변경 (감사 G4-A01~A03)
 - 원본 판정: versioning.grade_version (정정 태그 없는 제목이 정확히 하나일 때만 원본, 아니면 U).
 - 조회 키: (corp_key, period_end, scope, item_std, value_kind, currency, unit).
 
-사용: python build_store.py STORE_PATH L2_DIR M1_DIR G3_DIR G4_DIR HEF_T01_FIN_VERSIONS_JSON HOLDING_FIRMS_CSV
+사용: python build_store.py STORE_PATH L2_DIR M1_DIR G3_DIR G4_DIR HEF_T01_FIN_VERSIONS_JSON HOLDING_FIRMS_CSV GUARDS_DIR
 """
 import gzip
 import json
@@ -21,7 +21,7 @@ import polars as pl
 
 from versioning import KNOWN_TAGS, classify_title, currency_unit, grade_version
 
-STORE_VERSION = "hfvs-proto-0.3.0"
+STORE_VERSION = "hfvs-proto-0.3.1"
 Q = {"11013": (1, "03"), "11012": (2, "06"), "11014": (3, "09"), "11011": (4, "12")}
 LAST_DAY = {"03": "31", "06": "30", "09": "30", "12": "31"}
 KEY = "corp_key, period_end, scope, item_std, value_kind, currency, unit"
@@ -49,7 +49,7 @@ def flush(con, rows, table):
 
 
 def main():
-    store, L2, M1, G3, G4, FV, HOLD = sys.argv[1:8]
+    store, L2, M1, G3, G4, FV, HOLD, GUARDS = sys.argv[1:9]
     if os.path.exists(store):
         raise SystemExit(f"{store} exists — 시제품은 새 경로에 재생성한다 (기존 파일 덮어쓰기 금지)")
     # Old L2 is unsafe for this build: composite revenue can bypass core tables.
@@ -248,11 +248,28 @@ def main():
              CASE WHEN lf.latest_filed > r.available_at THEN 'BLOCKED_AMENDMENT_NOT_RESTORED' ELSE r.status END AS status,
              r.grades, r.rcepts, r.sources, lf.latest_filed
       FROM r LEFT JOIN lf ON lf.corp_key = r.corp_key AND lf.period_end = r.period_end""")
+    G = os.path.abspath(GUARDS)
+    con.execute(f"""CREATE TABLE q_accounting AS
+      SELECT stock_code::VARCHAR AS stock_code, scope, period_end, currency, kind
+      FROM read_csv('{G}/accounting_quarantine.csv', header=true, types={{'stock_code': 'VARCHAR'}})""")
+    con.execute(f"""CREATE TABLE q_scope_mixed AS
+      SELECT DISTINCT stock_code, period_end FROM read_parquet('{G}/core_strict_flags.parquet') WHERE scope_mixed""")
     con.execute("""CREATE MACRO entity_class_asof(t) AS TABLE
       SELECT stock_code, corp_code,
              CASE WHEN holding_known_from IS NOT NULL AND holding_known_from < t THEN 'HOLDING' ELSE 'GENERAL' END AS entity_class,
              holding_from_period, holding_known_from
       FROM entity""")
+    # 분석 엔진용 강제 조회: 격리된 값은 이 매크로로는 나오지 않는다 (G5-AUDIT A12·A07·A04).
+    #  - 정정 미복원·충돌(status != OK)  - 회계 중대 불일치 키  - 연결·별도 전환 영향 기간  - 지주사의 매출
+    con.execute("""CREATE MACRO strict_value_asof(t) AS TABLE
+      SELECT v.* FROM value_asof(t) v
+      JOIN entity en ON en.corp_code = v.corp_key
+      JOIN entity_class_asof(t) c ON c.stock_code = en.stock_code
+      WHERE v.status = 'OK'
+        AND NOT (c.entity_class = 'HOLDING' AND v.item_std = 'ifrs-full_Revenue')
+        AND NOT EXISTS (SELECT 1 FROM q_accounting a WHERE a.stock_code = en.stock_code AND a.scope = v.scope
+                        AND a.period_end = v.period_end AND a.currency = v.currency)
+        AND NOT EXISTS (SELECT 1 FROM q_scope_mixed m WHERE m.stock_code = en.stock_code AND m.period_end = v.period_end)""")
     con.execute("CREATE TABLE store_meta AS SELECT ? AS store_version, now() AS built_at", [STORE_VERSION])
     stats = {r[0]: r[1] for r in con.execute(
         "SELECT source, count(*) FROM fact_version GROUP BY 1 UNION ALL SELECT 'card_first_seen', count(*) FROM card_version "

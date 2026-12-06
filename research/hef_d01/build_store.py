@@ -77,6 +77,9 @@ def main():
               .join(m561, on="stock_code", how="full", coalesce=True)
               .with_columns((pl.col("corp_code_561").is_not_null() & pl.col("corp_code").is_not_null() &
                              (pl.col("corp_code_561") != pl.col("corp_code"))).alias("corp_code_conflict")))
+    # G5-AUDIT A08: VERIFIED_CURRENT_LINK 는 '현재' 연결이다. 과거 시점 법인 식별은 기존 561(fshist 가 corp_code 단위 이력)만 근거가 있다.
+    entity = entity.with_columns(pl.when(pl.col("corp_code_561").is_not_null()).then(pl.lit("FSHIST_CORP_CODE"))
+                                 .otherwise(pl.lit("CURRENT_LINK_ONLY")).alias("historical_identity_status"))
     hold = pl.read_csv(HOLD, schema_overrides={"stock_code": pl.String}).select(
         ["stock_code", "holding_from_period", "holding_known_from"])
     entity = entity.join(hold, on="stock_code", how="left")

@@ -146,6 +146,10 @@ class TestStore(unittest.TestCase):
         r = self.q("select currency, pit_eligible, use_restriction from fact_version where source='xbrl_original' and corp_key='00000005'")
         self.assertEqual(r, [(None, False, "CURRENCY_INHERITED_UNCONFIRMED")])
 
+    def test_A08_historical_identity_status_explicit(self):
+        r = dict(self.q("select stock_code, historical_identity_status from entity where stock_code in ('000001','000003')"))
+        self.assertEqual(r, {"000001": "FSHIST_CORP_CODE", "000003": "CURRENT_LINK_ONLY"})
+
     def test_A04_entity_class_known_only_after_known_from(self):
         pre = self.q("select entity_class from entity_class_asof('2019-04-01') where stock_code='000004'")
         post = self.q("select entity_class from entity_class_asof('2019-06-01') where stock_code='000004'")

@@ -64,7 +64,7 @@ class TestEndToEnd(unittest.TestCase):
         import json
         c = json.load(open(os.path.join(out, "leak_antijoin.json"), encoding="utf-8"))
         self.assertEqual((c["strict_rows"], c["strict_acct_antijoin_leak"], c["strict_scope_mixed_antijoin_leak"]), (0, 0, 0))
-        self.assertEqual((c["magnitude_values"], c["magnitude_values_present_in_l2"]), (1, 0))
+        self.assertEqual((c["magnitude_values_all_roles"], c["magnitude_values_present_in_l2"]), (1, 0))
 
 
 if __name__ == "__main__":

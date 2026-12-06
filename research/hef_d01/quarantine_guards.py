@@ -49,27 +49,36 @@ def scope_windows(selected: pl.DataFrame, switches: pl.DataFrame) -> pl.DataFram
 def main():
     l1, l2, out = sys.argv[1:4]
     os.makedirs(out, exist_ok=True)
-    W = pl.read_parquet(os.path.join(l2, "l2_core_wide.parquet"))
-    S = pl.read_parquet(os.path.join(l2, "core_selected.parquet"))
+    W = (pl.scan_parquet(os.path.join(l2, "l2_core_wide.parquet"))
+         .select("stock_code", "scope", "fy_end_month", "period_end", "report_type", "currency",
+                 "assets__cur_balance", "liabilities__cur_balance", "equity__cur_balance").collect())
+    sel_idx = ["stock_code", "scope", "fy_end_month", "period_end", "report_type", "currency"]
+    # core_selected 는 l1_refs 같은 긴 열이 있어 통째로 읽으면 메모리가 크다 → 키별 행 수만 센다 (열 선택)
+    K = (pl.scan_parquet(os.path.join(l2, "core_selected.parquet")).group_by(sel_idx).agg(pl.len().alias("n_rows")).collect())
     SW = pl.read_parquet(os.path.join(l2, "scope_switches.parquet"))
 
     acct = accounting_keys(W)
+    del W
     acct.write_csv(os.path.join(out, "accounting_quarantine.csv"))
-    sel_idx = ["stock_code", "scope", "fy_end_month", "period_end", "report_type", "currency"]
-    acct_sel = S.select(sel_idx).unique().join(acct.select(sel_idx), on=sel_idx, how="semi")
+    acct_sel = K.select(sel_idx).join(acct.select(sel_idx), on=sel_idx, how="semi")
 
     ledger = SW.sort("stock_code", "period_end")
     ledger.write_csv(os.path.join(out, "scope_transition_ledger.csv"))
-    mixed = scope_windows(S, SW)
+    pkey = ["stock_code", "fy_end_month", "period_end", "report_type"]
+    mixed = scope_windows(K, SW)
 
-    flags = (S.join(acct.select(sel_idx).with_columns(pl.lit(True).alias("acct_quarantined")), on=sel_idx, how="left")
-             .join(mixed, on=["stock_code", "fy_end_month", "period_end", "report_type"], how="left")
+    flags = (K.join(acct.select(sel_idx).with_columns(pl.lit(True).alias("acct_quarantined")), on=sel_idx, how="left")
+             .join(mixed, on=pkey, how="left")
              .with_columns(pl.col("acct_quarantined").fill_null(False), pl.col("scope_mixed").fill_null(False)))
     flags.write_parquet(os.path.join(out, "core_strict_flags.parquet"))
     strict = flags.filter(~pl.col("acct_quarantined") & ~pl.col("scope_mixed"))
+    S_rows = int(K["n_rows"].sum())
+    strict_rows = int(strict["n_rows"].sum())
+    removed_acct = int(flags.filter(pl.col("acct_quarantined"))["n_rows"].sum())
+    removed_mixed = int(flags.filter(pl.col("scope_mixed"))["n_rows"].sum())
 
     # 단위 이상: L1 의 MAGNITUDE 행 위치와 L2 values 의 l1_refs 를 대조
-    mag_rows, l2_refs = [], set()
+    mag_rows = []
     for f in sorted(glob.glob(os.path.join(l1, "values", "*.parquet"))):
         d = (pl.scan_parquet(f).filter(pl.col("flags").str.contains(FLAGGED))
              .select(pl.concat_str([pl.col("src_sha256").str.slice(0, 16), pl.col("member"), pl.col("line_no").cast(pl.String),
@@ -77,28 +86,35 @@ def main():
                      "stock_code", "corp_name", "scope", "period_end", "report_type", "statement", "item_code", "role").collect())
         if d.height:
             mag_rows.append(d)
-    for f in sorted(glob.glob(os.path.join(l2, "values", "*.parquet"))):
-        l2_refs.update(pl.scan_parquet(f).select("l1_refs").collect()["l1_refs"].to_list())
     M = pl.concat(mag_rows) if mag_rows else pl.DataFrame(schema={"l1_ref": pl.String})
     M.write_csv(os.path.join(out, "magnitude_quarantine.csv"))
-    leaked = [r for r in M["l1_ref"].to_list() if r in l2_refs]
+    refs = M["l1_ref"].to_list()
+    present = 0
+    for f in sorted(glob.glob(os.path.join(l2, "values", "*.parquet"))):
+        present += pl.scan_parquet(f).filter(pl.col("l1_refs").is_in(refs)).select(pl.len()).collect().item()
+    CUR = ["cur_balance", "cur_cum", "cur_3m"]  # L2 가 읽는 역할. 나머지(전기 등)는 L2 에 들어오지 않는다.
+    Mc = M.filter(pl.col("role").is_in(CUR)) if M.height else M
 
     chk = {
         "accounting_quarantine_keys_all_scope": acct.height,
         "accounting_quarantine_keys_selected_scope": acct_sel.height,
+        "accounting_quarantine_selected_by_kind": {r["kind"]: r["len"] for r in acct_sel.join(acct.select(sel_idx + ["kind"]), on=sel_idx).group_by("kind").len().iter_rows(named=True)},
         "accounting_quarantine_by_kind": {r["kind"]: r["len"] for r in acct.group_by("kind").len().iter_rows(named=True)},
         "scope_transition_periods": ledger.height,
         "scope_transition_firms": ledger["stock_code"].n_unique(),
         "scope_mixed_period_keys": mixed.height,
-        "core_selected_rows": S.height,
-        "strict_rows": strict.height,
-        "strict_rows_removed_acct": int(flags["acct_quarantined"].sum()),
-        "strict_rows_removed_scope_mixed": int(flags["scope_mixed"].sum()),
+        "core_selected_rows": S_rows,
+        "core_selected_keys": K.height,
+        "strict_rows": strict_rows,
+        "strict_rows_removed_acct": removed_acct,
+        "strict_rows_removed_scope_mixed": removed_mixed,
         "strict_acct_antijoin_leak": strict.join(acct.select(sel_idx), on=sel_idx, how="semi").height,
-        "strict_scope_mixed_antijoin_leak": strict.join(mixed, on=["stock_code", "fy_end_month", "period_end", "report_type"], how="semi").height,
-        "magnitude_values": M.height,
-        "magnitude_firms": M["stock_code"].n_unique() if M.height else 0,
-        "magnitude_values_present_in_l2": len(leaked),
+        "strict_scope_mixed_antijoin_leak": strict.join(mixed, on=pkey, how="semi").height,
+        "magnitude_values_all_roles": M.height,
+        "magnitude_firms_all_roles": M["stock_code"].n_unique() if M.height else 0,
+        "magnitude_values_cur_roles": Mc.height,
+        "magnitude_firms_cur_roles": Mc["stock_code"].n_unique() if Mc.height else 0,
+        "magnitude_values_present_in_l2": present,
     }
     json.dump(chk, open(os.path.join(out, "leak_antijoin.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(json.dumps(chk, ensure_ascii=False))

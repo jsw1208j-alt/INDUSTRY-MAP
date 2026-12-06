@@ -1,6 +1,6 @@
 """HEF-D01 Gate 5-A 보완 측정 (Gate 4 측정 + 감사 G4-A03·A05·A06 반영). 보고서의 모든 수치는 이 스크립트 출력(OUT_DIR/*.csv, gate4_summary.json)에서만 인용한다.
 
-사용: python gate4_metrics.py L1_DIR L2_DIR M1_DIR G3_DIR OUT_DIR
+사용: HEF_RUN_ID=<실행ID> python gate5a_metrics.py L1_DIR L2_DIR M1_DIR G3_DIR OUT_DIR
   - accounting.csv          회계식 검증 (전체 범위 / 연결우선 선택 범위 각각) + 허용오차 근거
   - core_coverage.csv       분기별 핵심 계정 보유율 (select_scope 결과 사용)
   - count_basis.csv         최신 분기 기업 수 기준별 집계와 차이 원인
@@ -194,7 +194,7 @@ def pit():
                         restored.add(vv["rcept_no"])
     except Exception:
         pass
-    from versioning import grade_version
+    from versioning import currency_unit, grade_version
     rows = []
     for slug, c in ci.items():
         if c.get("acc_mt") != "12":
@@ -217,7 +217,7 @@ def pit():
                          "rev_ok": (inc.get("rev") or {}).get("q") is not None,
                          "op_ok": (inc.get("op") or {}).get("q") is not None})
     P = pl.DataFrame(rows, infer_schema_length=None).with_columns(window_of(pl.col("year")).alias("window"),
-                                        (pl.col("grade").is_in(["A2", "A2R", "B"]) & pl.col("currency").is_not_null()).alias("pit_eligible"))
+                                        (pl.col("grade").is_in(["A2", "A2R", "B"]) & pl.col("currency").map_elements(lambda c: currency_unit(c)[2] is None, return_dtype=pl.Boolean)).alias("pit_eligible"))
     agg = P.group_by("window").agg(
         pl.col("stock_code").filter(pl.col("pit_eligible")).n_unique().alias("eligible_firms"),
         pl.col("pit_eligible").sum().alias("eligible_firm_quarters"),
@@ -250,8 +250,13 @@ def pit():
     H.select(["모형", "성장률 개수 K", "구간", "h", "채점 가능 행", "Dataset S(입력·정답 모두 U·C·R 제외) 행", "Dataset S 기업 수"]).write_csv(
         os.path.join(OUT, "m1_sample_reuse.csv"))
     SUMMARY["m1_samples_note"] = ("적격 관측치(pit_eligibility)는 기업·분기 단위 판 적격 수. M1 Dataset S 행은 연속 이력(성장률 K개·TTM)과 "
-                                  "정답 공개까지 갖춘 실제 전망 가능 행 — 둘은 다른 개념. M1 진단은 원본=정정 태그 없는 제목 규칙을 "
-                                  "이미 사용(tools/m1/diagnostics.py filings()) → 이번 A03 수정의 영향 없음, 재계산 불필요")
+                                  "정답 공개까지 갖춘 실제 전망 가능 행 — 둘은 다른 개념. m1_samples 는 기존 M1 진단의 재사용 값이며 "
+                                  "같은 날 정정·미확인 태그·통화 검증 규칙(G5-AUDIT A01·A02·A09) 반영 전 값이다 → 최종 표본으로 쓰지 않는다. "
+                                  "M1 진단 재실행 전까지 참고용.")
+    SUMMARY["m1_samples_reused_before_G5_rules"] = True
+    # A09: U 로 격리된 기간 원장 (금액 없음). 사유별 112·29 같은 수는 이 파일에서 센다.
+    P.filter(pl.col("grade") == "U").select("stock_code", "year", "rc", "grade_reason").sort("stock_code", "year", "rc").write_csv(
+        os.path.join(OUT, "pit_u_ledger.csv"))
     P2 = P.filter(pl.col("grade") == "U").group_by("grade_reason").len()
     SUMMARY["pit_U_reasons"] = P2.to_dicts()
     SUMMARY["m1_samples"] = H.select(["모형", "성장률 개수 K", "구간", "h", "Dataset S(입력·정답 모두 U·C·R 제외) 행", "Dataset S 기업 수"]).to_dicts()
@@ -263,7 +268,8 @@ def main():
     count_basis()
     identity()
     pit()
-    json.dump(SUMMARY, open(os.path.join(OUT, "gate4_summary.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    SUMMARY["run_id"] = os.environ.get("HEF_RUN_ID", "UNSET")
+    json.dump(SUMMARY, open(os.path.join(OUT, "gate5a_summary.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(json.dumps(SUMMARY, ensure_ascii=False)[:6000])
 
 

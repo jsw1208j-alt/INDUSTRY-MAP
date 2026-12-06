@@ -9,7 +9,7 @@ v0.2 변경 (감사 G4-A01~A03)
 - 원본 판정: versioning.grade_version (정정 태그 없는 제목이 정확히 하나일 때만 원본, 아니면 U).
 - 조회 키: (corp_key, period_end, scope, item_std, value_kind, currency, unit).
 
-사용: python build_store.py STORE_PATH L2_DIR M1_DIR G3_DIR G4_DIR HEF_T01_FIN_VERSIONS_JSON
+사용: python build_store.py STORE_PATH L2_DIR M1_DIR G3_DIR G4_DIR HEF_T01_FIN_VERSIONS_JSON HOLDING_FIRMS_CSV
 """
 import gzip
 import json
@@ -19,9 +19,9 @@ import sys
 import duckdb
 import polars as pl
 
-from versioning import currency_unit, grade_version
+from versioning import KNOWN_TAGS, classify_title, currency_unit, grade_version
 
-STORE_VERSION = "hfvs-proto-0.2.2"
+STORE_VERSION = "hfvs-proto-0.3.0"
 Q = {"11013": (1, "03"), "11012": (2, "06"), "11014": (3, "09"), "11011": (4, "12")}
 LAST_DAY = {"03": "31", "06": "30", "09": "30", "12": "31"}
 KEY = "corp_key, period_end, scope, item_std, value_kind, currency, unit"
@@ -49,7 +49,7 @@ def flush(con, rows, table):
 
 
 def main():
-    store, L2, M1, G3, G4, FV = sys.argv[1:7]
+    store, L2, M1, G3, G4, FV, HOLD = sys.argv[1:8]
     if os.path.exists(store):
         raise SystemExit(f"{store} exists — 시제품은 새 경로에 재생성한다 (기존 파일 덮어쓰기 금지)")
     # Old L2 is unsafe for this build: composite revenue can bypass core tables.
@@ -77,17 +77,28 @@ def main():
               .join(m561, on="stock_code", how="full", coalesce=True)
               .with_columns((pl.col("corp_code_561").is_not_null() & pl.col("corp_code").is_not_null() &
                              (pl.col("corp_code_561") != pl.col("corp_code"))).alias("corp_code_conflict")))
+    hold = pl.read_csv(HOLD, schema_overrides={"stock_code": pl.String}).select(
+        ["stock_code", "holding_from_period", "holding_known_from"])
+    entity = entity.join(hold, on="stock_code", how="left")
     con.register("entity_df", entity.to_arrow())
     con.execute("CREATE TABLE entity AS SELECT * FROM entity_df")
 
     frows = []
     for slug, lst in fp.items():
         for r in lst:
+            c = classify_title(r[2])
+            tags = c[2] if c else []
+            ym = c[1] if c else None  # 'YYYY.MM'
+            pe = f"{ym[:4]}-{ym[5:7]}-{LAST_DAY[ym[5:7]]}" if ym and ym[5:7] in LAST_DAY else None
+            # 값을 바꿀 수 있는 공시: 원본(태그 없음), 기재정정, 알 수 없는 태그. 첨부정정·첨부추가는 재무제표 값 변경이 아니다.
+            bearing = bool(c) and (not tags or "기재정정" in tags or any(t not in KNOWN_TAGS for t in tags))
             frows.append({"slug": slug, "corp_code": ci.get(slug, {}).get("corp_code"), "stock_code": ci.get(slug, {}).get("stock_code"),
-                          "rcept_no": r[0], "filed_date": iso(r[1]), "title": r[2], "has_amend_tag": r[2].startswith("[")})
+                          "rcept_no": r[0], "filed_date": iso(r[1]), "title": r[2], "has_amend_tag": r[2].startswith("["),
+                          "period_end": pe, "value_bearing": bearing})
     con.register("filing_df", pl.DataFrame(frows).to_arrow())
     con.execute("CREATE TABLE filing AS SELECT * FROM filing_df")
 
+    holding_codes = set(hold["stock_code"].to_list())
     rows, cur_ctx = [], {}
     for slug, c in ci.items():
         p = os.path.join(M1, "fshist", f"{slug}.json.gz")
@@ -105,13 +116,16 @@ def main():
             cur_ctx[(slug, y, rc)] = cur
             g = grade_version(v["rcept_no"], fil, y, rc) if dec else {
                 "grade": "U", "available_at": None, "original_rcept_no": None, "amend_tags": "", "reason": "NON_DEC_FY"}
-            eligible = g["grade"] in ("A2", "A2R", "B") and cur_flag is None
-            restriction = cur_flag or g["reason"]
+            eligible0 = g["grade"] in ("A2", "A2R", "B") and cur_flag is None
+            restriction0 = cur_flag or g["reason"]
             pe = f"{y}-{mm}-{LAST_DAY[mm]}" if dec else None
             for key, arr in v["std"].items():
                 sj, item = key.split("|", 1)
                 if arr[0] is None:
                     continue
+                eligible, restriction = eligible0, restriction0
+                if c["stock_code"] in holding_codes and item.replace("ifrs_", "ifrs-full_", 1) == "ifrs-full_Revenue":
+                    eligible, restriction = False, "REVENUE_DEFINITION_UNVERIFIED_HOLDING"  # API 응답에는 계정명이 없어 지분법 합산 여부를 알 수 없다
                 # 자본변동표 값은 자본 구성요소별 변동액이라 손익 계정과 같은 문맥으로 묶지 않는다 (sce_cur)
                 role = ("cur_balance" if sj == "BS" else "cur_cum" if sj == "CF" else "sce_cur" if sj == "SCE"
                         else ("cur_3m" if q < 4 else "cur_cum"))
@@ -129,6 +143,7 @@ def main():
                              "ingested_at": v.get("fetched"), "transform_version": STORE_VERSION})
             if len(rows) > 200_000:
                 flush(con, rows, "fact_version")
+    nonkrw_slugs = {k[0] for k, v in cur_ctx.items() if v != "KRW"}
     xr = json.load(open(os.path.join(M1, "xbrl_restored.json"), encoding="utf-8"))
     for key, v in xr.items():
         slug, per = key.split("|")
@@ -141,7 +156,11 @@ def main():
             continue
         g = grade_version(v["rcept_no"], fp.get(slug, []), y, rc)
         cur, unit, cur_flag = currency_unit(cur_ctx.get((slug, y, rc)))
+        if cur_flag is None and slug in nonkrw_slugs:
+            # 원본 XBRL 의 통화는 당시 원문 단위가 아니라 같은 기간 최신 fshist 통화에서 온다. KRW 만 쓴 회사에만 그 상속을 허용한다.
+            cur, unit, cur_flag = None, "UNCONFIRMED", "CURRENCY_INHERITED_UNCONFIRMED"
         is_orig = g["grade"] in ("A2", "A2R")
+        revenue_holding = c["stock_code"] in holding_codes
         for scope, facts in (v.get("facts") or {}).items():
             for f, val in (facts or {}).items():
                 if val is None:
@@ -157,8 +176,9 @@ def main():
                              "amend_tags": g["amend_tags"], "published_at": iso(g["available_at"]),
                              "available_at": iso(g["available_at"]), "grade": "A1" if is_orig else "U",
                              "grade_reason": None if is_orig else (g["reason"] or "RCEPT_NOT_ORIGINAL"),
-                             "pit_eligible": is_orig and cur_flag is None,
-                             "use_restriction": cur_flag or (None if is_orig else "RCEPT_NOT_ORIGINAL"),
+                             "pit_eligible": is_orig and cur_flag is None and not (revenue_holding and item == "ifrs-full_Revenue"),
+                             "use_restriction": cur_flag or (None if is_orig else "RCEPT_NOT_ORIGINAL")
+                             or ("REVENUE_DEFINITION_UNVERIFIED_HOLDING" if revenue_holding and item == "ifrs-full_Revenue" else None),
                              "source_ref": f"research/m1-data:research/m1/out/xbrl_restored.json#{key}/{scope}/{f}; Release m1-raw",
                              "ingested_at": None, "transform_version": STORE_VERSION})
     flush(con, rows, "fact_version")
@@ -209,13 +229,27 @@ def main():
       FROM u GROUP BY ALL""")
     con.execute(f"""CREATE MACRO value_asof(t) AS TABLE
       WITH e AS (SELECT * FROM fact_version WHERE pit_eligible AND available_at IS NOT NULL AND available_at < t),
-           m AS (SELECT {KEY}, max(available_at) AS a FROM e GROUP BY ALL)
-      SELECT e.corp_key, e.period_end, e.scope, e.item_std, e.value_kind, e.currency, e.unit, m.a AS available_at,
-             CASE WHEN count(DISTINCT e.value)=1 THEN min(e.value) END AS value,
-             CASE WHEN count(DISTINCT e.value)=1 THEN 'OK' ELSE 'CONFLICT' END AS status,
-             list(DISTINCT e.grade) AS grades, list(DISTINCT e.rcept_no) AS rcepts, list(DISTINCT e.source) AS sources
-      FROM e JOIN m USING ({KEY})
-      WHERE e.available_at = m.a GROUP BY ALL""")
+           m AS (SELECT {KEY}, max(available_at) AS a FROM e GROUP BY ALL),
+           lf AS (SELECT corp_code AS corp_key, period_end, max(filed_date) AS latest_filed
+                  FROM filing WHERE value_bearing AND period_end IS NOT NULL AND filed_date < t GROUP BY ALL),
+           r AS (
+             SELECT e.corp_key, e.period_end, e.scope, e.item_std, e.value_kind, e.currency, e.unit, m.a AS available_at,
+                    CASE WHEN count(DISTINCT e.value)=1 THEN min(e.value) END AS value,
+                    CASE WHEN count(DISTINCT e.value)=1 THEN 'OK' ELSE 'CONFLICT' END AS status,
+                    list(DISTINCT e.grade) AS grades, list(DISTINCT e.rcept_no) AS rcepts, list(DISTINCT e.source) AS sources
+             FROM e JOIN m USING ({KEY})
+             WHERE e.available_at = m.a GROUP BY ALL)
+      -- 값을 바꿀 수 있는 더 늦은 공시가 t 이전에 나왔는데 그 판의 값이 없으면 이전 판을 내주지 않는다 (G5-AUDIT A05)
+      SELECT r.corp_key, r.period_end, r.scope, r.item_std, r.value_kind, r.currency, r.unit, r.available_at,
+             CASE WHEN lf.latest_filed > r.available_at THEN NULL ELSE r.value END AS value,
+             CASE WHEN lf.latest_filed > r.available_at THEN 'BLOCKED_AMENDMENT_NOT_RESTORED' ELSE r.status END AS status,
+             r.grades, r.rcepts, r.sources, lf.latest_filed
+      FROM r LEFT JOIN lf ON lf.corp_key = r.corp_key AND lf.period_end = r.period_end""")
+    con.execute("""CREATE MACRO entity_class_asof(t) AS TABLE
+      SELECT stock_code, corp_code,
+             CASE WHEN holding_known_from IS NOT NULL AND holding_known_from < t THEN 'HOLDING' ELSE 'GENERAL' END AS entity_class,
+             holding_from_period, holding_known_from
+      FROM entity""")
     con.execute("CREATE TABLE store_meta AS SELECT ? AS store_version, now() AS built_at", [STORE_VERSION])
     stats = {r[0]: r[1] for r in con.execute(
         "SELECT source, count(*) FROM fact_version GROUP BY 1 UNION ALL SELECT 'card_first_seen', count(*) FROM card_version "

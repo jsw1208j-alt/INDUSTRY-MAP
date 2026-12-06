@@ -27,12 +27,18 @@ class TestStore(unittest.TestCase):
         m1, g3, g4, l2 = (os.path.join(d, x) for x in ("m1", "g3", "g4", "l2"))
         w(os.path.join(m1, "company_info.json"), {
             "aco": {"corp_code": "00000001", "stock_code": "000001", "acc_mt": "12"},
-            "uco": {"corp_code": "00000002", "stock_code": "000002", "acc_mt": "12"}})
+            "uco": {"corp_code": "00000002", "stock_code": "000002", "acc_mt": "12"},
+            "hco": {"corp_code": "00000004", "stock_code": "000004", "acc_mt": "12"},
+            "xco": {"corp_code": "00000005", "stock_code": "000005", "acc_mt": "12"}})
         w(os.path.join(m1, "filings_periodic.json"), {
             "aco": [["20190401000001", "20190401", "사업보고서 (2018.12)"],
-                    ["20200416000002", "20200416", "[기재정정]사업보고서 (2018.12)"]],
+                    ["20200416000002", "20200416", "[기재정정]사업보고서 (2018.12)"],
+                    ["20210401000003", "20210401", "[기재정정]사업보고서 (2018.12)"]],  # 정정 공시는 나왔으나 복원된 값 없음 (A05)
             "uco": [["20190402000009", "20190402", "[첨부추가]사업보고서 (2018.12)"],
-                    ["20190402000010", "20190402", "사업보고서 (2019.12)"]]})
+                    ["20190402000010", "20190402", "사업보고서 (2019.12)"]],
+            "hco": [["20190401000100", "20190401", "사업보고서 (2018.12)"]],
+            "xco": [["20190403000200", "20190403", "사업보고서 (2018.12)"],
+                    ["20200403000201", "20200403", "사업보고서 (2019.12)"]]})
         os.makedirs(os.path.join(m1, "fshist"))
         with gzip.open(os.path.join(m1, "fshist", "aco.json.gz"), "wt") as f:
             json.dump({"2018_11011": {"rcept_no": "20200416000002", "fs": "CFS", "cur": "KRW",
@@ -41,15 +47,28 @@ class TestStore(unittest.TestCase):
         with gzip.open(os.path.join(m1, "fshist", "uco.json.gz"), "wt") as f:
             json.dump({"2018_11011": {"rcept_no": "20190402000009", "fs": "CFS", "cur": "USD",
                                       "std": {"BS|ifrs-full_Assets": [5, None, None]}}}, f)
-        w(os.path.join(m1, "xbrl_restored.json"), {"aco|201812": {"rcept_no": "20190401000001", "facts": {"CFS": {"op_q": 9}}}})
+        with gzip.open(os.path.join(m1, "fshist", "hco.json.gz"), "wt") as f:
+            json.dump({"2018_11011": {"rcept_no": "20190401000100", "fs": "CFS", "cur": "KRW",
+                                      "std": {"CIS|ifrs-full_Revenue": [500, None, None]}}}, f)
+        with gzip.open(os.path.join(m1, "fshist", "xco.json.gz"), "wt") as f:
+            json.dump({"2018_11011": {"rcept_no": "20190403000200", "fs": "CFS", "cur": "KRW", "std": {}},
+                       "2019_11011": {"rcept_no": "20200403000201", "fs": "CFS", "cur": "USD", "std": {}}}, f)
+        w(os.path.join(m1, "xbrl_restored.json"), {"aco|201812": {"rcept_no": "20190401000001", "facts": {"CFS": {"op_q": 9}}},
+                                                   "xco|201812": {"rcept_no": "20190403000200", "facts": {"CFS": {"rev_c": 7}}}})
         os.makedirs(g3)
-        pl.DataFrame({"stock_code": ["000001", "000002", "000003"], "corp_code": ["00000001", "00000002", "00000099"],
-                      "corp_name": ["가", "나", "다"], "bulk_latest_name": ["가", "나", "다"],
-                      "bulk_last_seen": ["2018-12-31"] * 3}).write_csv(os.path.join(g3, "corp_code_links.csv"))
+        pl.DataFrame({"stock_code": ["000001", "000002", "000003", "000004", "000005"],
+                      "corp_code": ["00000001", "00000002", "00000099", "00000004", "00000005"],
+                      "corp_name": ["가", "나", "다", "라", "마"], "bulk_latest_name": ["가", "나", "다", "라", "마"],
+                      "bulk_last_seen": ["2018-12-31"] * 5}).write_csv(os.path.join(g3, "corp_code_links.csv"))
         os.makedirs(g4)
-        pl.DataFrame({"stock_code": ["000001", "000002", "000003"], "corp_code": ["00000001", "00000002", "00000099"],
-                      "grade": ["VERIFIED_CURRENT_LINK", "VERIFIED_CURRENT_LINK", "CONFLICT"], "types": ["", "", "x"]}
+        pl.DataFrame({"stock_code": ["000001", "000002", "000003", "000004", "000005"],
+                      "corp_code": ["00000001", "00000002", "00000099", "00000004", "00000005"],
+                      "grade": ["VERIFIED_CURRENT_LINK", "VERIFIED_CURRENT_LINK", "CONFLICT", "VERIFIED_CURRENT_LINK",
+                                "VERIFIED_CURRENT_LINK"], "types": ["", "", "x", "", ""]}
                      ).write_csv(os.path.join(g4, "identity_grades.csv"))
+        cls.hold = os.path.join(d, "holding.csv")
+        pl.DataFrame({"stock_code": ["000004"], "holding_from_period": ["2018-12-31"],
+                      "holding_known_from": ["2019-04-30"]}).write_csv(cls.hold)
         w(os.path.join(d, "fv.json"), {"cos": {"aco": [{"key": "dart|연결|KRW", "p": "4Q18", "x": {"rev": 1.0},
                                                          "available_at": "2026-11-28", "revision_id": "r"}]}})
         os.makedirs(os.path.join(l2, "values"))
@@ -70,7 +89,7 @@ class TestStore(unittest.TestCase):
             pl.DataFrame({"x": [1]}).write_parquet(os.path.join(l2, n + ".parquet"))
         cls.store = os.path.join(d, "s.duckdb")
         subprocess.run([sys.executable, "-W", "ignore", os.path.join(HERE, "build_store.py"), cls.store, l2, m1, g3, g4,
-                        os.path.join(d, "fv.json")], check=True, capture_output=True)
+                        os.path.join(d, "fv.json"), cls.hold], check=True, capture_output=True)
         cls.con = duckdb.connect(cls.store, read_only=True)
 
     @classmethod
@@ -106,6 +125,33 @@ class TestStore(unittest.TestCase):
         after = self.q("select value, grades from value_asof('2020-05-01') where corp_key='00000001' and item_std='ifrs-full_ProfitLoss' and value_kind='cur_cum'")
         self.assertEqual(after, [(100, ["B"])])
 
+    def test_A05_unrestored_amendment_blocks_old_value(self):
+        # 2021-04-01 에 정정 공시가 나왔지만 그 판의 값은 없다 → 2020-04-16 판 값(B)을 2021-06-01 에 내주지 않는다
+        r = self.q("select status, value from value_asof('2021-06-01') where corp_key='00000001' and item_std='ifrs-full_ProfitLoss' and value_kind='cur_cum'")
+        self.assertEqual(r, [("BLOCKED_AMENDMENT_NOT_RESTORED", None)])
+        # 공시 전에는 그대로 나온다
+        r = self.q("select status, value from value_asof('2021-03-01') where corp_key='00000001' and item_std='ifrs-full_ProfitLoss' and value_kind='cur_cum'")
+        self.assertEqual(r, [("OK", 100)])
+
+    def test_A05_attachment_only_filing_does_not_block(self):
+        # uco 의 첨부추가 공시는 값을 바꾸지 않는다 (그 기간은 U 라서 값 자체는 없지만 filing 표 성격은 확인)
+        self.assertEqual(self.q("select value_bearing from filing where rcept_no='20190402000009'"), [(False,)])
+        self.assertEqual(self.q("select value_bearing from filing where rcept_no='20210401000003'"), [(True,)])
+
+    def test_A03_holding_revenue_not_eligible_on_api_path(self):
+        r = self.q("select pit_eligible, use_restriction from fact_version where corp_key='00000004'")
+        self.assertEqual(r, [(False, "REVENUE_DEFINITION_UNVERIFIED_HOLDING")])
+
+    def test_A03_xbrl_currency_not_inherited_for_multi_currency_firm(self):
+        r = self.q("select currency, pit_eligible, use_restriction from fact_version where source='xbrl_original' and corp_key='00000005'")
+        self.assertEqual(r, [(None, False, "CURRENCY_INHERITED_UNCONFIRMED")])
+
+    def test_A04_entity_class_known_only_after_known_from(self):
+        pre = self.q("select entity_class from entity_class_asof('2019-04-01') where stock_code='000004'")
+        post = self.q("select entity_class from entity_class_asof('2019-06-01') where stock_code='000004'")
+        other = self.q("select entity_class from entity_class_asof('2019-06-01') where stock_code='000001'")
+        self.assertEqual((pre, post, other), ([("GENERAL",)], [("HOLDING",)], [("GENERAL",)]))
+
     def test_revenue_quarantine_auditable(self):
         self.assertEqual(self.q("select stock_code, quarantine_reason from q_revenue_composite"),
                          [("000003", "REVENUE_EQUITY_METHOD_COMPOSITE")])
@@ -117,7 +163,7 @@ class TestStore(unittest.TestCase):
         os.rename(q, q + ".hold")
         try:
             target = os.path.join(self.d, "unsafe.duckdb")
-            r = subprocess.run([sys.executable, os.path.join(HERE, "build_store.py"), target, l2, "b", "c", "d", "e"],
+            r = subprocess.run([sys.executable, os.path.join(HERE, "build_store.py"), target, l2, "b", "c", "d", "e", "h"],
                                capture_output=True, text=True)
             self.assertNotEqual(r.returncode, 0)
             self.assertIn("Revenue quarantine partitions", r.stderr)
@@ -126,7 +172,7 @@ class TestStore(unittest.TestCase):
             os.rename(q + ".hold", q)
 
     def test_store_not_overwritten(self):
-        r = subprocess.run([sys.executable, "-W", "ignore", os.path.join(HERE, "build_store.py"), self.store, "a", "b", "c", "d", "e"],
+        r = subprocess.run([sys.executable, "-W", "ignore", os.path.join(HERE, "build_store.py"), self.store, "a", "b", "c", "d", "e", "h"],
                            capture_output=True)
         self.assertNotEqual(r.returncode, 0)
 

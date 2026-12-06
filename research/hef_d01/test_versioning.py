@@ -75,5 +75,30 @@ class TestCurrency(unittest.TestCase):
         self.assertEqual(currency_unit(None)[2], "CURRENCY_UNCONFIRMED")
 
 
+class TestG5AuditInputs(unittest.TestCase):
+    """G5-AUDIT-002 A01·A02 — 알 수 없는 입력은 고쳐 읽지 않고 격리한다."""
+
+    def test_A01_unknown_tag_not_amendment(self):
+        F = [["20200331000001", "20200331", "사업보고서 (2019.12)"],
+             ["20200401000002", "20200401", "[미확인태그]사업보고서 (2019.12)"]]
+        for rc in ("20200331000001", "20200401000002"):
+            g = grade_version(rc, F, "2019", "11011")
+            self.assertEqual((g["grade"], g["reason"]), ("U", "UNKNOWN_AMEND_TAG"))
+            self.assertIn("미확인태그", g["amend_tags"])
+
+    def test_A01_known_tags_unchanged(self):
+        F = [["20200331000001", "20200331", "사업보고서 (2019.12)"],
+             ["20200401000002", "20200401", "[기재정정]사업보고서 (2019.12)"],
+             ["20200402000003", "20200402", "[첨부추가]사업보고서 (2019.12)"]]
+        self.assertEqual(grade_version("20200331000001", F, "2019", "11011")["grade"], "A2R")
+        self.assertEqual(grade_version("20200401000002", F, "2019", "11011")["grade"], "B")
+
+    def test_A02_currency_validation(self):
+        for bad in (None, "", " ", "UNKNOWN", "krw", " KRW", "KRW ", "KR", "ABC", 410, "원"):
+            self.assertEqual(currency_unit(bad), (None, "UNCONFIRMED", "CURRENCY_UNCONFIRMED"), repr(bad))
+        for good in ("KRW", "USD", "JPY", "CNY", "GBP", "HKD"):
+            self.assertEqual(currency_unit(good), (good, f"{good}_base_unit", None))
+
+
 if __name__ == "__main__":
     unittest.main()

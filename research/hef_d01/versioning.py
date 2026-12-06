@@ -10,6 +10,7 @@ import re
 KIND_RE = re.compile(r"^(?P<prefix>(\[[^\]]+\])*)\s*(?P<kind>사업보고서|반기보고서|분기보고서)\s*\((?P<y>\d{4})\.(?P<m>\d{2})\)")
 CONTENT_AMEND = "기재정정"          # 본문(재무 수치 포함 가능) 정정
 ATTACH_AMEND = ("첨부정정", "첨부추가")  # 첨부서류 정정·추가 (재무제표 본문 수치 변경 아님으로 간주하되 기록)
+KNOWN_TAGS = frozenset((CONTENT_AMEND,) + ATTACH_AMEND)  # G5-AUDIT A01: 이 밖의 태그는 정정 여부를 알 수 없다 → 격리(U)
 REPORT_CODE = {"11013": ("분기보고서", "03"), "11012": ("반기보고서", "06"), "11014": ("분기보고서", "09"),
                "11011": ("사업보고서", "12")}
 
@@ -43,6 +44,10 @@ def grade_version(rcept_no: str, filings, year: str, reprt_code: str):
     originals = [f for f in pf if not f["tags"]]
     if not pf:
         return {"grade": "U", "available_at": None, "original_rcept_no": None, "amend_tags": "", "reason": "NO_FILING_FOR_PERIOD"}
+    unknown = sorted({t for f in pf for t in f["tags"] if t not in KNOWN_TAGS})
+    if unknown:  # 미확인 태그는 정정으로도, 무관으로도 보지 않는다. 그 기간 전체를 확인 불가로 격리하고 사유를 남긴다.
+        return {"grade": "U", "available_at": None, "original_rcept_no": None, "amend_tags": "|".join(unknown),
+                "reason": "UNKNOWN_AMEND_TAG"}
     if len(originals) != 1:
         return {"grade": "U", "available_at": None, "original_rcept_no": None,
                 "amend_tags": "|".join(sorted({t for f in pf for t in f["tags"]})),
@@ -97,8 +102,13 @@ def tolerance(currency: str | None, ref_value: int | None = None):
 
 
 # ---------- 통화·단위 (G4-A01) ----------
+ALLOWED_CURRENCIES = frozenset(  # 실데이터 관측 6종(KRW USD JPY CNY GBP HKD) + 상장사 보고에 쓰일 수 있는 ISO 4217 주요 통화
+    "KRW USD JPY CNY GBP HKD EUR AUD CAD SGD CHF TWD VND IDR THB MYR".split())
+
+
 def currency_unit(cur: str | None):
-    """DART 재무 API·일괄다운로드 금액은 해당 통화의 기본 단위 정수. 통화가 없으면 미확인 → 격리."""
-    if not cur:
+    """DART 재무 API·일괄다운로드 금액은 해당 통화의 기본 단위 정수.
+    통화가 비었거나 공백·소문자·형식 불량·허용목록 밖이면 미확인 → 격리 (G5-AUDIT A02: 입력을 고쳐 읽지 않는다)."""
+    if not isinstance(cur, str) or cur != cur.strip() or cur not in ALLOWED_CURRENCIES:
         return None, "UNCONFIRMED", "CURRENCY_UNCONFIRMED"
     return cur, f"{cur}_base_unit", None

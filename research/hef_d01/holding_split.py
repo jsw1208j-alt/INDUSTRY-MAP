@@ -10,12 +10,19 @@ import glob
 import json
 import os
 import sys
+from datetime import date, timedelta
 
 import polars as pl
 
 from build_l2 import EQUITY_METHOD_LABEL, REVENUE_TAGS, VALID_CODE
 
 HOLDING_IND_CODE = "715"
+KNOWN_LAG_DAYS = 120  # 근거가 처음 나온 회계기간의 공시 마감(사업보고서 90일)을 넘긴 보수적 여유. 이 날짜 전의 as-of 조회에는 지주사로 알려지지 않았다고 본다.
+
+
+def known_from(period_end: str) -> str:
+    y, m, d = (int(x) for x in period_end[:10].split("-"))
+    return (date(y, m, d) + timedelta(days=KNOWN_LAG_DAYS)).isoformat()
 
 
 def scan_file(path):
@@ -45,10 +52,14 @@ def build(l1_values_glob):
     out = E1.join(E2.drop("corp_name"), on="stock_code", how="full", coalesce=True)
     names = pl.concat([E1.select("stock_code", "corp_name"), E2.select("stock_code", "corp_name")]).unique("stock_code")
     out = out.drop("corp_name").join(names, on="stock_code", how="left")
-    return out.with_columns(
+    out = out.with_columns(
         pl.col("e1_from").is_not_null().alias("e1_ind715"),
         pl.col("e2_from").is_not_null().alias("e2_revenue_equity_method"),
-        pl.lit("HOLDING").alias("entity_class")).sort("stock_code")
+        pl.lit("HOLDING").alias("entity_class"),
+        pl.min_horizontal("e1_from", "e2_from").alias("holding_from_period"))
+    return out.with_columns(
+        pl.col("holding_from_period").map_elements(known_from, return_dtype=pl.String).alias("holding_known_from")
+    ).sort("stock_code")
 
 
 def main():

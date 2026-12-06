@@ -34,6 +34,11 @@ class TestHolding(unittest.TestCase):
                                "00000A": (True, False)})
         self.assertEqual(set(df["entity_class"]), {"HOLDING"})
 
+    def test_A04_known_from_is_after_first_evidence(self):
+        df = self.run_build([row("000001", "715", period="2022-12-31"), row("000001", "715", period="2016-12-31")])
+        self.assertEqual(df["holding_from_period"][0], "2016-12-31")
+        self.assertEqual(df["holding_known_from"][0], "2017-04-30")  # 2016-12-31 + 120일
+
     def test_period_range_kept_across_files(self):
         d = tempfile.mkdtemp()
         pl.DataFrame([row("000001", "715", period="2016-12-31")]).write_parquet(os.path.join(d, "a.parquet"))

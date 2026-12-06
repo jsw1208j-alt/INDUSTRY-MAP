@@ -10,18 +10,18 @@
  ],
  "total_keys": 4968709,
  "verdicts_all": {
+  "EXACT": 1933575,
   "ONLY_OLD": 261190,
   "NEAR": 101,
-  "EXACT": 1933575,
-  "ONLY_NEW": 2773781,
-  "DIFF": 62
+  "DIFF": 62,
+  "ONLY_NEW": 2773781
  },
  "verdicts_excl_SCE": {
   "EXACT": 1933575,
   "ONLY_OLD": 124713,
   "NEAR": 101,
-  "ONLY_NEW": 2773781,
-  "DIFF": 62
+  "DIFF": 62,
+  "ONLY_NEW": 2773781
  },
  "by_currency_excl_SCE": [
   {

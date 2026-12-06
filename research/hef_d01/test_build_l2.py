@@ -83,9 +83,21 @@ class TestL2(unittest.TestCase):
         self.assertEqual(pl.read_parquet(os.path.join(out, "core_long.parquet")).height, 0)
 
     def test_magnitude_excluded(self):
+        # 기준 초과 행이 있는 보고서는 나머지 행도 함께 격리된다 (같은 보고서 전체가 100만 배 부풀려져 있다)
         out = self.build([row(), row(item_code="ifrs_CostOfSales", value_int=3 * 10**15, flags="MAGNITUDE_SUSPECT")])
         v = pl.read_parquet(os.path.join(out, "values", "a.parquet"))
-        self.assertEqual(v.height, 1)
+        self.assertEqual(v.height, 0)
+        q = pl.read_parquet(os.path.join(out, "magnitude_report", "a.parquet"))
+        self.assertEqual((q.height, q["quarantine_reason"][0], q["item_code"][0]), (1, "MAGNITUDE_REPORT_UNIT_SUSPECT", "ifrs_Revenue"))
+
+    def test_magnitude_only_affects_same_report(self):
+        # 같은 회사라도 다른 기간·다른 보고서종류, 다른 회사는 그대로 둔다
+        out = self.build([row(), row(item_code="ifrs_CostOfSales", value_int=3 * 10**15, flags="MAGNITUDE_SUSPECT"),
+                          row(period_end="2016-12-31"), row(report_type="반기보고서"), row(stock_code="000002", corp_name="나")])
+        v = pl.read_parquet(os.path.join(out, "values", "a.parquet"))
+        self.assertEqual(sorted(zip(v["stock_code"].to_list(), v["period_end"].to_list(), v["report_type"].to_list())),
+                         [("000001", "2016-12-31", "사업보고서"), ("000001", "2017-12-31", "반기보고서"),
+                          ("000002", "2017-12-31", "사업보고서")])
 
 
 if __name__ == "__main__":

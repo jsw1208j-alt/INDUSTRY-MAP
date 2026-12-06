@@ -51,7 +51,9 @@ class TestEndToEnd(unittest.TestCase):
                     period_end="2020-12-31", report_type="사업보고서", statement="PL", item_code="ifrs-full_Revenue", role="cur_cum")
         pl.DataFrame([dict(base, line_no=2, flags="MAGNITUDE_SUSPECT"), dict(base, line_no=3, flags="")]).write_parquet(
             os.path.join(l1, "values", "a.parquet"))
-        pl.DataFrame({"l1_refs": ["aaaaaaaaaaaaaaaa|m.txt|3|9"]}).write_parquet(os.path.join(l2, "values", "a.parquet"))
+        # 같은 보고서의 나머지 행(line_no=3)이 L2 에 남아 있다 → 보고서 단위 누출로 잡혀야 한다
+        pl.DataFrame({"l1_refs": ["aaaaaaaaaaaaaaaa|m.txt|3|9"], "stock_code": ["000009"], "period_end": ["2020-12-31"],
+                      "report_type": ["사업보고서"]}).write_parquet(os.path.join(l2, "values", "a.parquet"))
         W = wide([("000002", "KRW", 10_000_000_000, 6_000_000_000, 3_000_000_000)])
         W.write_parquet(os.path.join(l2, "l2_core_wide.parquet"))
         sel = dict(scope="CFS", fy_end_month="12", report_type="사업보고서", currency="KRW", metric="assets", role="cur_balance", value_int=1)
@@ -65,6 +67,14 @@ class TestEndToEnd(unittest.TestCase):
         c = json.load(open(os.path.join(out, "leak_antijoin.json"), encoding="utf-8"))
         self.assertEqual((c["strict_rows"], c["strict_acct_antijoin_leak"], c["strict_scope_mixed_antijoin_leak"]), (0, 0, 0))
         self.assertEqual((c["magnitude_values_all_roles"], c["magnitude_values_present_in_l2"]), (1, 0))
+        self.assertEqual((c["magnitude_reports"], c["magnitude_report_rows_present_in_l2_values"]), (1, 1))
+        # L2 에서 그 보고서를 빼면 누출 0
+        pl.DataFrame({"l1_refs": ["bbbbbbbbbbbbbbbb|m.txt|3|9"], "stock_code": ["000010"], "period_end": ["2020-12-31"],
+                      "report_type": ["사업보고서"]}).write_parquet(os.path.join(l2, "values", "a.parquet"))
+        r = subprocess.run([sys.executable, os.path.join(HERE, "quarantine_guards.py"), l1, l2, out], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        c = json.load(open(os.path.join(out, "leak_antijoin.json"), encoding="utf-8"))
+        self.assertEqual((c["magnitude_report_rows_present_in_l2_values"], c["magnitude_report_keys_present_in_core_selected"]), (0, 0))
 
 
 if __name__ == "__main__":

@@ -92,6 +92,14 @@ def main():
     present = 0
     for f in sorted(glob.glob(os.path.join(l2, "values", "*.parquet"))):
         present += pl.scan_parquet(f).filter(pl.col("l1_refs").is_in(refs)).select(pl.len()).collect().item()
+    # 보고서 단위: 기준 초과 행이 있는 보고서(회사·기간·보고서종류)의 어떤 행도 L2 values·핵심표에 없어야 한다
+    rep = M.select(["stock_code", "corp_name", "period_end", "report_type"]).filter(pl.col("stock_code").is_not_null()).unique() if M.height else pl.DataFrame(schema={"stock_code": pl.String, "corp_name": pl.String, "period_end": pl.String, "report_type": pl.String})
+    rep.write_csv(os.path.join(out, "magnitude_report_quarantine.csv"))
+    rkey = ["stock_code", "period_end", "report_type"]
+    rep_l2 = 0
+    for f in sorted(glob.glob(os.path.join(l2, "values", "*.parquet"))):
+        rep_l2 += pl.scan_parquet(f).select(rkey).join(rep.select(rkey).lazy(), on=rkey, how="semi").select(pl.len()).collect().item()
+    rep_core = K.join(rep.select(rkey), on=rkey, how="semi").height
     CUR = ["cur_balance", "cur_cum", "cur_3m"]  # L2 가 읽는 역할. 나머지(전기 등)는 L2 에 들어오지 않는다.
     Mc = M.filter(pl.col("role").is_in(CUR)) if M.height else M
 
@@ -115,6 +123,9 @@ def main():
         "magnitude_values_cur_roles": Mc.height,
         "magnitude_firms_cur_roles": Mc["stock_code"].n_unique() if Mc.height else 0,
         "magnitude_values_present_in_l2": present,
+        "magnitude_reports": rep.height,
+        "magnitude_report_rows_present_in_l2_values": rep_l2,
+        "magnitude_report_keys_present_in_core_selected": rep_core,
     }
     json.dump(chk, open(os.path.join(out, "leak_antijoin.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(json.dumps(chk, ensure_ascii=False))

@@ -25,6 +25,30 @@ STORE_VERSION = "hfvs-proto-0.3.1"
 Q = {"11013": (1, "03"), "11012": (2, "06"), "11014": (3, "09"), "11011": (4, "12")}
 LAST_DAY = {"03": "31", "06": "30", "09": "30", "12": "31"}
 KEY = "corp_key, period_end, scope, item_std, value_kind, currency, unit"
+# 시점 조회. 같은 날 정정이 여럿이면 접수번호가 가장 큰 판(최종본)의 값만 쓴다. (접수번호 앞 8자리가 접수일이라 번호 순서가 곧 시간 순서)
+# 더 늦은 값 포함 공시(날짜가 늦거나, 같은 날이라도 접수번호가 더 큼)가 t 이전에 나왔는데 그 판의 값이 없으면 이전 판을 내주지 않는다 (G5-AUDIT A05).
+VALUE_ASOF_SQL = f"""CREATE MACRO value_asof(t) AS TABLE
+  WITH e AS (SELECT * FROM fact_version WHERE pit_eligible AND available_at IS NOT NULL AND available_at < t),
+       m AS (SELECT {KEY}, max(available_at) AS a FROM e GROUP BY ALL),
+       top AS (SELECT {KEY}, m.a, max(e.rcept_no) AS top_rcept
+               FROM e JOIN m USING ({KEY}) WHERE e.available_at = m.a GROUP BY ALL),
+       lf AS (SELECT corp_code AS corp_key, period_end, max(filed_date) AS latest_filed, max(rcept_no) AS latest_rcept
+              FROM filing WHERE value_bearing AND period_end IS NOT NULL AND filed_date < t GROUP BY ALL),
+       r AS (
+         SELECT e.corp_key, e.period_end, e.scope, e.item_std, e.value_kind, e.currency, e.unit, top.a AS available_at,
+                top.top_rcept,
+                CASE WHEN count(DISTINCT e.value)=1 THEN min(e.value) END AS value,
+                CASE WHEN count(DISTINCT e.value)=1 THEN 'OK' ELSE 'CONFLICT' END AS status,
+                list(DISTINCT e.grade) AS grades, list(DISTINCT e.rcept_no) AS rcepts, list(DISTINCT e.source) AS sources
+         FROM e JOIN top USING ({KEY})
+         WHERE e.available_at = top.a AND e.rcept_no = top.top_rcept GROUP BY ALL)
+  SELECT r.corp_key, r.period_end, r.scope, r.item_std, r.value_kind, r.currency, r.unit, r.available_at,
+         CASE WHEN lf.latest_filed > r.available_at OR lf.latest_rcept > r.top_rcept THEN NULL ELSE r.value END AS value,
+         CASE WHEN lf.latest_filed > r.available_at OR lf.latest_rcept > r.top_rcept
+              THEN 'BLOCKED_AMENDMENT_NOT_RESTORED' ELSE r.status END AS status,
+         r.grades, r.rcepts, r.sources, lf.latest_filed
+  FROM r LEFT JOIN lf ON lf.corp_key = r.corp_key AND lf.period_end = r.period_end"""
+
 FV_SCHEMA = {k: pl.String for k in [
     "source", "corp_key", "corp_code", "stock_code", "period_end", "scope", "statement_raw", "item_code", "item_std",
     "value_kind", "currency", "unit", "currency_basis", "rcept_no", "original_rcept_no", "amend_tags", "published_at",
@@ -230,24 +254,7 @@ def main():
              CASE WHEN count(DISTINCT value)=1 THEN 'OK' ELSE 'CONFLICT' END AS status,
              list(DISTINCT source ORDER BY source) AS sources, list(DISTINCT value) AS candidate_values
       FROM u GROUP BY ALL""")
-    con.execute(f"""CREATE MACRO value_asof(t) AS TABLE
-      WITH e AS (SELECT * FROM fact_version WHERE pit_eligible AND available_at IS NOT NULL AND available_at < t),
-           m AS (SELECT {KEY}, max(available_at) AS a FROM e GROUP BY ALL),
-           lf AS (SELECT corp_code AS corp_key, period_end, max(filed_date) AS latest_filed
-                  FROM filing WHERE value_bearing AND period_end IS NOT NULL AND filed_date < t GROUP BY ALL),
-           r AS (
-             SELECT e.corp_key, e.period_end, e.scope, e.item_std, e.value_kind, e.currency, e.unit, m.a AS available_at,
-                    CASE WHEN count(DISTINCT e.value)=1 THEN min(e.value) END AS value,
-                    CASE WHEN count(DISTINCT e.value)=1 THEN 'OK' ELSE 'CONFLICT' END AS status,
-                    list(DISTINCT e.grade) AS grades, list(DISTINCT e.rcept_no) AS rcepts, list(DISTINCT e.source) AS sources
-             FROM e JOIN m USING ({KEY})
-             WHERE e.available_at = m.a GROUP BY ALL)
-      -- 값을 바꿀 수 있는 더 늦은 공시가 t 이전에 나왔는데 그 판의 값이 없으면 이전 판을 내주지 않는다 (G5-AUDIT A05)
-      SELECT r.corp_key, r.period_end, r.scope, r.item_std, r.value_kind, r.currency, r.unit, r.available_at,
-             CASE WHEN lf.latest_filed > r.available_at THEN NULL ELSE r.value END AS value,
-             CASE WHEN lf.latest_filed > r.available_at THEN 'BLOCKED_AMENDMENT_NOT_RESTORED' ELSE r.status END AS status,
-             r.grades, r.rcepts, r.sources, lf.latest_filed
-      FROM r LEFT JOIN lf ON lf.corp_key = r.corp_key AND lf.period_end = r.period_end""")
+    con.execute(VALUE_ASOF_SQL)
     G = os.path.abspath(GUARDS)
     con.execute(f"""CREATE TABLE q_accounting AS
       SELECT stock_code::VARCHAR AS stock_code, scope, period_end, currency, kind

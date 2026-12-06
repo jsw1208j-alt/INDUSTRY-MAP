@@ -185,11 +185,11 @@
   "selected_reason": [
    {
     "scope_reason": "RULE_CFS_FIRST:CFS_AVAILABLE",
-    "len": 79516
+    "len": 79509
    },
    {
     "scope_reason": "RULE_CFS_FIRST:NO_CFS_USE_OFS",
-    "len": 19905
+    "len": 19900
    }
   ],
   "scope_switch_periods": 1177,
@@ -218,7 +218,7 @@
    "C_minus_A_fy_months": [
     {
      "fy_end_month": "03",
-     "len": 12
+     "len": 13
     },
     {
      "fy_end_month": "06",
@@ -226,7 +226,7 @@
     },
     {
      "fy_end_month": "12",
-     "len": 3
+     "len": 2
     }
    ],
    "A_minus_C_fy_months": [
@@ -274,12 +274,12 @@
    ],
    "A_by_market (시장구분 = 해당 시점 상장 상태의 근거)": [
     {
-     "market": "코스닥시장상장법인",
-     "stock_code": 1825
-    },
-    {
      "market": "기타법인",
      "stock_code": 123
+    },
+    {
+     "market": "코스닥시장상장법인",
+     "stock_code": 1825
     },
     {
      "market": "유가증권시장상장법인",
@@ -397,20 +397,20 @@
  "m1_samples_reused_before_G5_rules": true,
  "pit_U_reasons": [
   {
-   "grade_reason": "NO_FILING_FOR_PERIOD",
-   "len": 8
-  },
-  {
    "grade_reason": "NO_ORIGINAL_IN_HISTORY",
    "len": 112
   },
   {
-   "grade_reason": "SAME_DAY_AMENDMENT",
-   "len": 29
-  },
-  {
    "grade_reason": "RCEPT_NOT_IN_PERIOD_HISTORY",
    "len": 6
+  },
+  {
+   "grade_reason": "NO_FILING_FOR_PERIOD",
+   "len": 8
+  },
+  {
+   "grade_reason": "SAME_DAY_AMENDMENT",
+   "len": 29
   }
  ],
  "m1_samples": [
@@ -559,5 +559,5 @@
    "Dataset S 기업 수": "417"
   }
  ],
- "run_id": "g5b_20261206"
+ "run_id": "g5b_20261206r2"
 }

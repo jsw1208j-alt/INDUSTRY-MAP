@@ -1,7 +1,7 @@
 {
- "run_id": "g5b_20261206",
- "code_head": "8081d3e2ee3ae8a512292d50676b2879858f79a0",
- "elapsed_s": 56,
+ "run_id": "g5b_20261206r2",
+ "code_head": "73af19d78d444748888fea15d1dccb14df57627f",
+ "elapsed_s": 594,
  "logical_hash": {
   "l1_values": {
    "rows": 50737793,
@@ -16,39 +16,40 @@
    "sha256": "8526cfc5e2c514214f11a98ee7f35ca818a3a5348415bedaa67437b9fd605ce9"
   },
   "l2_values": {
-   "rows": 21326661,
-   "sha256": "a9936f16a88e78ad01ab41e7e41e0abe1e5bd5bde42f41abfb44d05a3340a499"
+   "rows": 21325394,
+   "sha256": "3d3aefb8d02129d714587316d16e92663759db1567ab40b114403cdd0d83095f"
   },
   "core_long": {
-   "rows": 4691083,
-   "sha256": "c1b7c56fabbe9a4ce7fcac4696ab18a030dd327004f24aaecc6a49fb9d8470f8"
+   "rows": 4690948,
+   "sha256": "00ee366da8dad5b8ec7dfe893fa17397fc4f2a4f47bbdfa9f2e860c2de2fae95"
   }
  },
  "output_sha256": {
-  "guards.log": "a208d8291499b8a95333d11a7e005aab9b080fb7324409c0062cc55abd2c4d7e",
-  "guards/accounting_quarantine.csv": "988836248b949901ef6b787390604e8ad5f9d5e9f20c6427ecc9d94d9494aca3",
-  "guards/core_strict_flags.parquet": "3e8550af7f0f15c529f746cf9abc51f45eb6d3ef1308c0fbff4bb51e4639bf6e",
-  "guards/leak_antijoin.json": "def3e1fec8d0ebedd39f6c77526efc32b38a7f2ba52c4e2797c0187695a42b8a",
+  "guards.log": "65117ef2653286861c7f0619ec0da9ee5146964dbdd84deffc6d55ba0fda5e92",
+  "guards/accounting_quarantine.csv": "532d2c09d11e72728d0e61c4093bbaefa08a7eade2a889f7345e5a677dcbe685",
+  "guards/core_strict_flags.parquet": "a19884f241d303934541b240c4df1a2eb36af09c9384fbc83e7547e09548705b",
+  "guards/leak_antijoin.json": "62c551bfb21efae9b69f8c7ce257cee3ed1fee16437d4f3447758183b4f4578e",
   "guards/magnitude_quarantine.csv": "94fc4c0610737aca24e47356052d8f8e68bf4bd5b85065720ac166bfe284c0a4",
+  "guards/magnitude_report_quarantine.csv": "6e291b67977d25a1fffea9c6e045ad62995ce77219c8fc256a3c1299011327c8",
   "guards/scope_transition_ledger.csv": "4f1217fac49f11e377be9239f3c752597872e650532b4ee6cb2027a5c23a38e4",
-  "hash_a.json": "4b5f1549ae3bbe05fa6114eafb46e43d9a3b7af08df5aa34d574123aa1b95c06",
-  "hash_b.json": "4b5f1549ae3bbe05fa6114eafb46e43d9a3b7af08df5aa34d574123aa1b95c06",
+  "hash_a.json": "6e2e28fdbc974a8d41c10a1555b16f3430bcfe9c5ecb5e44f0a44fcedf98d5b2",
+  "hash_b.json": "6e2e28fdbc974a8d41c10a1555b16f3430bcfe9c5ecb5e44f0a44fcedf98d5b2",
   "hash_compare.json": "e492afc8f6e203fd740d3d66e8a5f1bc5b870482334626339af51404b7f5714e",
   "holding.log": "d6ab49d2eae600e556f6d4e531ef4a22de373279fee84c0d6a15cfb5ba9d6318",
   "holding_firms.csv": "4e6afce2ed4f7d9ccb019fcbd817d99c75bfd7a3a69d6798f06f0d233278bfd3",
-  "l2_a.log": "402db65debd17e2fca5606e49cca1cf610085474b2386041700cedca55641911",
-  "l2_b.log": "70ce9cd54878bb83fd6956af2e8ff278c1a0aaf5f6bda36f42d81965cae66c74",
-  "metrics.log": "402014eaef8b1cc2f4afe051156bdc99473a250f5c6d6c097a87ec961e901038",
+  "l2_a.log": "7a5a05e301bd674d9ee791fc25326e990f1cbcebcba1ce1bc457256ce4ebed38",
+  "l2_b.log": "5c3cbe25ad76042827d7efaed926d5efcc5641e5bce4e48128af0aafa64b0af5",
+  "metrics.log": "d24f8260e19da30da5019abe6fbd8e2892c9bc380906242833fff2f9dc450cea",
   "metrics/accounting.csv": "ccd95a6bcf1e7dc5340e0687800317e2c6411d8f39dcc2b718c5ca348c09914f",
-  "metrics/core_coverage.csv": "86244185d1470a55c3e1412fb401bb6d4ce6c5fece41088ce601797acc872a5a",
+  "metrics/core_coverage.csv": "f66b8583471236670c07abf53ad39fd24c6da44a0c8a6df5f7588d9018baa40a",
   "metrics/count_basis.csv": "aacaf673ff629b70cfed8384896c5e03545cd332311004e7680b26509c819a60",
-  "metrics/gate5a_summary.json": "43b3db78d8b4edbee69daab2f27dd1d97e9acb0bb7665375fe42f958d930d92f",
+  "metrics/gate5a_summary.json": "0ecf4f17f1015100c8c1d38ce306f6eb839a6db58ce8f9cfcd4765c35310537b",
   "metrics/identity_grades.csv": "bfd569c0e316f133b83dd663a3be1793b1be6e2d4f0f9b06d5bb96739ce2f4d6",
   "metrics/identity_needs_krx.csv": "d97cb4ff2fdf9d84d027786a8ba7848d40c5458f89ecbaf8296f21138823a34d",
   "metrics/m1_sample_reuse.csv": "c6ab977c0ed6818e7a845a84d5af8472b22e97155daec08745bab8b4e36aa131",
   "metrics/pit_eligibility.csv": "bceca6b0aceb681ab45c2c2933fad1b7b0c3bb72e854f1982fe6e2607c449845",
   "metrics/pit_u_ledger.csv": "6b8ed73087eeb995a88a74395c4e62530d2c4e877e419c66d57cae4f65c8c996",
-  "store.duckdb": "de3c9ec2f87c9bcdbb4a96706912505b116e64b0e76e83d93952b1e5705ab603",
-  "store.log": "7ed29679a595a4ad58f0995c8337c2081076960d535117918886f30514fcb759"
+  "store.duckdb": "a4829a68265244eed2c3fd441d2a6cb6a1634496748e2e19884292dead304185",
+  "store.log": "b903f673717e85cb36ea7ebaa54450e15df6d1f3a8b70de9a915e39893a1d72d"
  }
 }

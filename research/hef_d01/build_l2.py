@@ -120,6 +120,20 @@ def scope_switches(selected: pl.DataFrame) -> pl.DataFrame:
     return p.filter(pl.col("prev_scope").is_not_null() & (pl.col("prev_scope") != pl.col("scope_selected")))
 
 
+def suspect_report_keys(l1: str) -> pl.DataFrame:
+    """MAGNITUDE_SUSPECT 행이 하나라도 있는 보고서 (회사·기간·보고서종류). 단위 오류는 보고서 전체에 걸리므로
+    기준(2,000조원)을 넘지 않은 같은 보고서의 나머지 행도 100만 배 부풀려져 있다 (G5A2 단위 이상 13개사 검토)."""
+    parts = []
+    for f in sorted(os.listdir(os.path.join(l1, "values"))):
+        if f.endswith(".parquet"):
+            parts.append(pl.scan_parquet(os.path.join(l1, "values", f))
+                         .filter(pl.col("flags").str.contains("MAGNITUDE"))
+                         .select(["stock_code", "period_end", "report_type"]).unique().collect())
+    if not parts:
+        return pl.DataFrame(schema={"stock_code": pl.String, "period_end": pl.String, "report_type": pl.String})
+    return pl.concat(parts).unique()
+
+
 def mem(tag):
     import resource
     print(tag, resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024, "MB", flush=True)
@@ -127,10 +141,11 @@ def mem(tag):
 
 def main():
     l1, l2 = sys.argv[1], sys.argv[2]
-    for sub in ("values", "conflicts", "identity_unresolved", "revenue_composite"):
+    for sub in ("values", "conflicts", "identity_unresolved", "revenue_composite", "magnitude_report"):
         os.makedirs(os.path.join(l2, sub), exist_ok=True)
     files = sorted(f for f in os.listdir(os.path.join(l1, "values")) if f.endswith(".parquet"))
-    n_ok = n_conf = excluded = n_unres = n_composite = 0
+    n_ok = n_conf = excluded = n_unres = n_composite = n_mag_report = 0
+    suspects = suspect_report_keys(l1).lazy()
     for f in files:  # 같은 키는 한 원천파일 안에서만 생긴다 → 파일 단위로 처리해 바로 저장
         V = (pl.scan_parquet(os.path.join(l1, "values", f))
              .filter(pl.col("role").is_in(["cur_balance", "cur_cum", "cur_3m"])))
@@ -140,6 +155,13 @@ def main():
             unres.write_parquet(os.path.join(l2, "identity_unresolved", f))
             n_unres += unres.height
         V = V.filter(pl.col("stock_code").str.contains(VALID_CODE) & ~pl.col("flags").str.contains("MAGNITUDE"))
+        # 기준 초과 행이 있는 보고서의 나머지 행도 격리 (증거는 magnitude_report 에 남긴다; 빈 파티션도 쓴다)
+        mag_rep = V.join(suspects, on=["stock_code", "period_end", "report_type"], how="semi").with_columns(
+            pl.lit("MAGNITUDE_REPORT_UNIT_SUSPECT").alias("quarantine_reason"), pl.lit(L2_VERSION).alias("quarantine_version")).collect()
+        mag_rep.write_parquet(os.path.join(l2, "magnitude_report", f))
+        n_mag_report += mag_rep.height
+        del mag_rep
+        V = V.join(suspects, on=["stock_code", "period_end", "report_type"], how="anti")
         V, composite = partition_composite_revenue(V)
         quarantined = composite.collect()
         # Write empty partitions too, so re-running a file cannot leave stale evidence.
@@ -215,7 +237,7 @@ def main():
     wide = wide.join(meta, on=idx)
     wide.write_parquet(os.path.join(l2, "l2_core_wide.parquet"))
     print({"l2_values": n_ok, "l2_conflicts": n_conf, "magnitude_excluded": excluded, "identity_unresolved": n_unres,
-           "revenue_composite_quarantined": n_composite,
+           "revenue_composite_quarantined": n_composite, "magnitude_report_quarantined": n_mag_report,
            "core_long": core.height, "core_conflicts": core_conf.height, "core_selected": selected.height,
            "scope_switches": sw.height, "core_wide_rows": wide.height})
 

@@ -8,19 +8,12 @@ CODE="$(cd "$(dirname "$0")" && pwd)"
 export HEF_RUN_ID="$(basename "$RUN")"
 mkdir -p "$RUN"
 t0=$(date +%s)
-if [ ! -f "$RUN/hash_compare.json" ]; then  # 재개: L2 두 벌이 이미 같다고 확인됐으면 건너뛴다 (L2 입력 코드 build_l2.py 가 바뀌지 않았을 때만 쓴다)
+if [ ! -f "$RUN/hash_compare.json" ]; then  # 재개: L2 두 벌이 이미 같다고 확인됐으면 건너뛴다 (build_l2.py 가 바뀌지 않았을 때만 쓴다)
   python3 -W ignore "$CODE/build_l2.py" "$L1" "$RUN/l2_a" > "$RUN/l2_a.log"
   python3 -W ignore "$CODE/logical_hash.py" "$L1" "$RUN/l2_a" > "$RUN/hash_a.json"
-  t1=$(date +%s)
   python3 -W ignore "$CODE/build_l2.py" "$L1" "$RUN/l2_b" > "$RUN/l2_b.log"
   python3 -W ignore "$CODE/logical_hash.py" "$L1" "$RUN/l2_b" > "$RUN/hash_b.json"
-  python3 - "$RUN" <<'PY'
-  import json, sys
-  a = json.load(open(sys.argv[1] + "/hash_a.json")); b = json.load(open(sys.argv[1] + "/hash_b.json"))
-  same = a == b
-  json.dump({"identical": same, "datasets": sorted(a)}, open(sys.argv[1] + "/hash_compare.json", "w"), indent=1)
-  sys.exit(0 if same else 3)
-  PY
+  python3 -c 'import json,sys; r=sys.argv[1]; a=json.load(open(r+"/hash_a.json")); b=json.load(open(r+"/hash_b.json")); json.dump({"identical": a==b, "datasets": sorted(a)}, open(r+"/hash_compare.json","w"), indent=1); sys.exit(0 if a==b else 3)' "$RUN"
 fi
 python3 -W ignore "$CODE/holding_split.py" "$L1" "$RUN/holding_firms.csv" > "$RUN/holding.log"
 python3 -W ignore "$CODE/quarantine_guards.py" "$L1" "$RUN/l2_a" "$RUN/guards" > "$RUN/guards.log"

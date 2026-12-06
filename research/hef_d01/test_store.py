@@ -91,10 +91,18 @@ class TestStore(unittest.TestCase):
         cls.store = cls.make_store("s.duckdb", acct=False, mixed=False)
         cls.store_acct = cls.make_store("acct.duckdb", acct=True, mixed=False)
         cls.store_mixed = cls.make_store("mixed.duckdb", acct=False, mixed=True)
+        cls.krx = os.path.join(d, "krx")
+        os.makedirs(cls.krx)
+        pl.DataFrame({"stock_code": ["000001"], "start": ["2015-01-01"], "end": ["2020-06-01"], "start_known": [False],
+                      "end_kind": ["FORCED_OR_DISTRESS"], "end_reason": ["x"], "name": ["가"]}).write_csv(os.path.join(cls.krx, "krx_listing_intervals.csv"))
+        pl.DataFrame({"stock_code": ["000001"], "krx_evidence_class": ["DELISTED_TERMINAL"], "n_intervals": [1],
+                      "krx_first_start": ["2015-01-01"], "krx_last_end": ["2020-06-01"], "obs_after_delist": [False],
+                      "obs_before_listing": [False], "name_mismatch_dart": [False]}).write_csv(os.path.join(cls.krx, "krx_identity_classes.csv"))
+        cls.store_krx = cls.make_store("krx.duckdb", acct=False, mixed=False, krx=True)
         cls.con = duckdb.connect(cls.store, read_only=True)
 
     @classmethod
-    def make_store(cls, name, acct, mixed):
+    def make_store(cls, name, acct, mixed, krx=False):
         g = os.path.join(cls.d, "guards_" + name)
         os.makedirs(g)
         pl.DataFrame({"stock_code": ["000001"] if acct else [], "scope": ["CFS"] if acct else [],
@@ -105,7 +113,7 @@ class TestStore(unittest.TestCase):
         pl.DataFrame({"stock_code": ["000001", "000001"], "period_end": ["2018-12-31", "2017-12-31"],
                       "scope_mixed": [bool(mixed), False]}).write_parquet(os.path.join(g, "core_strict_flags.parquet"))
         target = os.path.join(cls.d, name)
-        subprocess.run([sys.executable, "-W", "ignore", os.path.join(HERE, "build_store.py"), target, *cls.args, g],
+        subprocess.run([sys.executable, "-W", "ignore", os.path.join(HERE, "build_store.py"), target, *cls.args, g] + ([cls.krx] if krx else []),
                        check=True, capture_output=True)
         return target
 
@@ -194,6 +202,25 @@ class TestStore(unittest.TestCase):
     def test_strict_macro_blocks_unrestored_amendment(self):
         strict, plain = self.strict(self.store, "2021-06-01")  # 정정 공시는 나왔으나 값 없음
         self.assertEqual(strict, 0)
+
+    def test_A08_listed_asof_and_strict_listed(self):
+        c = duckdb.connect(self.store_krx, read_only=True)
+        q = lambda sql: c.execute(sql).fetchall()
+        self.assertEqual(q("select stock_code from listed_asof('2020-05-31')"), [("000001",)])
+        self.assertEqual(q("select stock_code from listed_asof('2020-06-01')"), [])        # 폐지일 당일은 상장 아님
+        plain = q("select count(*) from strict_value_asof('2020-05-01') v join entity e on e.corp_code=v.corp_key where e.stock_code='000001'")[0][0]
+        self.assertGreater(plain, 0)
+        self.assertEqual(q("select count(*) from strict_listed_value_asof('2020-05-01')")[0][0], plain)
+        # 폐지 뒤에는 강제 조회가 값을 갖고 있어도 상장 유니버스 조회는 비어 있다
+        self.assertGreater(q("select count(*) from strict_value_asof('2020-07-01')")[0][0], 0)
+        self.assertEqual(q("select count(*) from strict_listed_value_asof('2020-07-01')")[0][0], 0)
+        self.assertEqual(q("select krx_included from store_meta"), [(True,)])
+        c.close()
+
+    def test_krx_macros_absent_without_krx_dir(self):
+        with self.assertRaises(duckdb.Error):
+            self.con.execute("select * from listed_asof('2020-05-31')").fetchall()
+        self.assertEqual(self.con.execute("select krx_included from store_meta").fetchall(), [(False,)])
 
     def test_A04_entity_class_known_only_after_known_from(self):
         pre = self.q("select entity_class from entity_class_asof('2019-04-01') where stock_code='000004'")

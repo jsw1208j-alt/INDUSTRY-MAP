@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # HEF-D01 G5-A 단일 실행 재생성 (DART 호출 없음). 모든 산출물이 같은 RUN_ID·같은 L2 에서 나온다.
-# 사용: bash regen_g5a.sh RUN_DIR L1_DIR M1_DIR G3_DIR G4_DIR FIN_VERSIONS_JSON
+# 사용: bash regen_g5a.sh RUN_DIR L1_DIR M1_DIR G3_DIR G4_DIR FIN_VERSIONS_JSON [KRX_IN_DIR]
+# KRX_IN_DIR(선택): KIND 에서 받은 new_listing.xls·listed.xls·delisted.xls. 있으면 같은 실행에서 KRX 상장 구간을 만들어 저장소에 넣는다.
 # 순서: L2 두 번 생성 → 논리 해시 비교 → 지주사 목록 → 격리 원장 → 지표 → 저장소 → 실행 매니페스트
 set -euo pipefail
-RUN="$1"; L1="$2"; M1="$3"; G3="$4"; G4="$5"; FV="$6"
+RUN="$1"; L1="$2"; M1="$3"; G3="$4"; G4="$5"; FV="$6"; KRXIN="${7:-}"
 CODE="$(cd "$(dirname "$0")" && pwd)"
 export HEF_RUN_ID="$(basename "$RUN")"
 mkdir -p "$RUN"
@@ -19,7 +20,13 @@ python3 -W ignore "$CODE/holding_split.py" "$L1" "$RUN/holding_firms.csv" > "$RU
 python3 -W ignore "$CODE/quarantine_guards.py" "$L1" "$RUN/l2_a" "$RUN/guards" > "$RUN/guards.log"
 mkdir -p "$RUN/metrics"
 python3 -W ignore "$CODE/gate5a_metrics.py" "$L1" "$RUN/l2_a" "$M1" "$G3" "$RUN/metrics" > "$RUN/metrics.log"
-python3 -W ignore "$CODE/build_store.py" "$RUN/store.duckdb" "$RUN/l2_a" "$M1" "$G3" "$G4" "$FV" "$RUN/holding_firms.csv" "$RUN/guards" > "$RUN/store.log"
+KRXARG=""
+if [ -n "$KRXIN" ]; then
+  mkdir -p "$RUN/krx"
+  python3 -W ignore "$CODE/krx_evidence.py" "$KRXIN" "$L1" "$RUN/metrics" "$RUN/krx" > "$RUN/krx.log"
+  KRXARG="$RUN/krx"
+fi
+python3 -W ignore "$CODE/build_store.py" "$RUN/store.duckdb" "$RUN/l2_a" "$M1" "$G3" "$G4" "$FV" "$RUN/holding_firms.csv" "$RUN/guards" $KRXARG > "$RUN/store.log"
 t2=$(date +%s)
 python3 - "$RUN" "$CODE" "$t0" "$t2" <<'PY'
 import hashlib, json, os, subprocess, sys

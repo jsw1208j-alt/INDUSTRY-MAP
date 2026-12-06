@@ -1,0 +1,88 @@
+{
+ "sources": {
+  "new_listing": "449a8bbadfe62fa9",
+  "listed": "0097a0be65d15868",
+  "delisted": "a1000d370065240b"
+ },
+ "rows": {
+  "new_listing": 1549,
+  "listed": 2771,
+  "delisted": 736
+ },
+ "window": {
+  "new_listing": [
+   "2015-01-15",
+   "2026-12-03"
+  ],
+  "delisted": [
+   "2015-01-07",
+   "2026-12-01"
+  ]
+ },
+ "intervals": 3422,
+ "intervals_start_unknown": 377,
+ "validation_today_listed_equals_krx_list": [
+  2771,
+  2771,
+  true
+ ],
+ "delist_kinds": {
+  "FORCED_OR_DISTRESS": 338,
+  "MERGED_AWAY": 117,
+  "OTHER": 86,
+  "MARKET_TRANSFER": 85,
+  "DISSOLVED": 45,
+  "BECAME_WHOLLY_OWNED": 44,
+  "VOLUNTARY": 21
+ },
+ "l1_classes": {
+  "LISTED_CONTINUOUS": 2649,
+  "DELISTED_TERMINAL": 429,
+  "NOT_LISTED_IN_KRX_WINDOW": 33,
+  "LISTED_AFTER_FIRST_OBS": 3,
+  "RELISTED_WITH_GAP": 3,
+  "RELISTED_CONTIGUOUS": 2
+ },
+ "missing_delisted": {
+  "total": 187,
+  "ex_spac": 123,
+  "by_kind_ex_spac": {
+   "OTHER": 47,
+   "MERGED_AWAY": 34,
+   "FORCED_OR_DISTRESS": 30,
+   "DISSOLVED": 9,
+   "BECAME_WHOLLY_OWNED": 3
+  }
+ },
+ "candidates": {
+  "n": 378,
+  "proposed": {
+   "KRX_CONTINUITY_SUPPORTED": 153,
+   "KRX_DELISTED_CONSISTENT": 147,
+   "KRX_DELISTED_WITH_POST_OBS": 67,
+   "UNRESOLVED_NOT_LISTED": 7,
+   "REVIEW_PRE_LISTING_OBS": 3,
+   "REVIEW_RELISTED": 1
+  },
+  "prior_x_proposed": {
+   "CONFLICT|KRX_CONTINUITY_SUPPORTED": 44,
+   "CONFLICT|KRX_DELISTED_CONSISTENT": 9,
+   "CONFLICT|KRX_DELISTED_WITH_POST_OBS": 33,
+   "CONFLICT|REVIEW_RELISTED": 1,
+   "CONFLICT|UNRESOLVED_NOT_LISTED": 2,
+   "PROVISIONAL|KRX_CONTINUITY_SUPPORTED": 104,
+   "PROVISIONAL|KRX_DELISTED_CONSISTENT": 12,
+   "PROVISIONAL|KRX_DELISTED_WITH_POST_OBS": 31,
+   "PROVISIONAL|REVIEW_PRE_LISTING_OBS": 3,
+   "PROVISIONAL|UNRESOLVED_NOT_LISTED": 4,
+   "UNRESOLVED|KRX_CONTINUITY_SUPPORTED": 5,
+   "UNRESOLVED|KRX_DELISTED_CONSISTENT": 126,
+   "UNRESOLVED|KRX_DELISTED_WITH_POST_OBS": 3,
+   "UNRESOLVED|UNRESOLVED_NOT_LISTED": 1
+  }
+ },
+ "l1_obs_after_delist": 172,
+ "l1_obs_before_listing": 3,
+ "l1_name_mismatch_dart": 0,
+ "note": "거래정지·상장 전 비상장 공시 이력은 이 자료에 없다. 법인 동일성의 독립 입증이 아니라 상장 지속성 증거."
+}

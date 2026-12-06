@@ -274,12 +274,12 @@
    ],
    "A_by_market (시장구분 = 해당 시점 상장 상태의 근거)": [
     {
-     "market": "기타법인",
-     "stock_code": 123
-    },
-    {
      "market": "코스닥시장상장법인",
      "stock_code": 1825
+    },
+    {
+     "market": "기타법인",
+     "stock_code": 123
     },
     {
      "market": "유가증권시장상장법인",
@@ -397,12 +397,12 @@
  "m1_samples_reused_before_G5_rules": true,
  "pit_U_reasons": [
   {
-   "grade_reason": "NO_ORIGINAL_IN_HISTORY",
-   "len": 112
-  },
-  {
    "grade_reason": "RCEPT_NOT_IN_PERIOD_HISTORY",
    "len": 6
+  },
+  {
+   "grade_reason": "NO_ORIGINAL_IN_HISTORY",
+   "len": 112
   },
   {
    "grade_reason": "NO_FILING_FOR_PERIOD",
@@ -559,5 +559,5 @@
    "Dataset S 기업 수": "417"
   }
  ],
- "run_id": "g5b_20261206r2"
+ "run_id": "g5b_20261206r3"
 }

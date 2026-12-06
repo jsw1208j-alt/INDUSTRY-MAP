@@ -1,12 +1,22 @@
 {
  "as_of": "2026-12-07",
- "store_version": "hfvs-proto-0.3.1",
+ "store_version": "hfvs-proto-0.3.2",
+ "krx_included": true,
+ "listed_asof_2017-06-30": 2149,
+ "listed_asof_2020-12-31": 2411,
+ "listed_asof_2026-12-07": 2771,
  "value_asof_ok": 2173656,
- "value_asof_blocked_amendment": 4223,
+ "value_asof_blocked": 4223,
  "value_asof_conflict": 0,
  "strict_value_asof": 2127917,
+ "strict_listed_value_asof": 2127917,
  "strict_holding_revenue": 0,
  "strict_accounting_quarantine": 0,
  "strict_scope_mixed": 0,
- "strict_not_ok_status": 0
+ "strict_not_ok": 0,
+ "strict_listed_not_listed_leak": 0,
+ "strict_2020-12-31": 768420,
+ "strict_listed_2020-12-31": 767936,
+ "strict_2023-12-31": 1366202,
+ "strict_listed_2023-12-31": 1364172
 }

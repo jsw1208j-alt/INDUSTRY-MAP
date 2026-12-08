@@ -1,0 +1,78 @@
+{
+ "run_id": "g5b_20261208r8",
+ "code_head": "9981776a35d369c88a9ddfa4d92725e18a92ba22",
+ "git_clean": true,
+ "dirty_files": [],
+ "elapsed_s": 858,
+ "frozen_code_tree_sha256": "bc87702082ac1cac298a3b10d7de7935a669ec42390fd11d6be96a0e8cc7ec70",
+ "frozen_inputs_tree_sha256": {
+  "fv": "2280c2f5d3af802ae58d16e458b38b677203acb2111166e1b51e9d104481604e",
+  "g3": "13863f2272afe70c7f503a11d8426be1243e818cb916af1966c9013db4bafa88",
+  "g4": "71fd73349565e8da3de3495ce50b6865fde95af42e3a4c320912331a2412a6b2",
+  "krx_in": "6d5564f68807fa2ba29f81e52bbbf54fb32aedffeb1d5287fb6f3c64ddf76930",
+  "l1": "c2264e16c51d2175c80e663201c57486256f93992c3df861a0dc056ed7849148",
+  "m1": "71a4ac2f212c45cb4f76881e4c42174b66b47e54cc7c9a48edb9c12fcad546e0"
+ },
+ "logical_hash": {
+  "l1_values": {
+   "rows": 50737793,
+   "sha256": "b9395e8bb77acfadfa26c03a58f40e33bdecd15afed2b53e6819f4764f9df63c"
+  },
+  "l1_rows": {
+   "rows": 27987397,
+   "sha256": "148900f1f69f96a4daea216637c2b6040868cf639b70b8fce9f94e1609edd2f1"
+  },
+  "l1_quarantine": {
+   "rows": 1172,
+   "sha256": "8526cfc5e2c514214f11a98ee7f35ca818a3a5348415bedaa67437b9fd605ce9"
+  },
+  "l2_values": {
+   "rows": 21325394,
+   "sha256": "3d3aefb8d02129d714587316d16e92663759db1567ab40b114403cdd0d83095f"
+  },
+  "core_long": {
+   "rows": 4690948,
+   "sha256": "00ee366da8dad5b8ec7dfe893fa17397fc4f2a4f47bbdfa9f2e860c2de2fae95"
+  }
+ },
+ "output_sha256": {
+  "fingerprint.json": "69da8a623711a913c1479a026c2a3e9f34a3ab8d033d4b52e9dd85d8f6667b34",
+  "freeze_inputs.json": "ad5efbb6ffb84e0060b137bfac1ff55126bc8573a48e75d28ff53418c319278c",
+  "freeze_verify.log": "9160780d5c504b1c6e70039d6782e0de65a7dc60e0eaf55356ff930d2619bc6b",
+  "guards.log": "3756e432c8be3bbf0338fce661d378ae09aab0856d26c3e5fa8c2562686e9b3a",
+  "guards/accounting_quarantine.csv": "40a959cc3205a4bdcd693228eb7c425278211dba2a374fe9affcf789b0f4302c",
+  "guards/core_strict_flags.parquet": "32bd1e94dccff9b22fddc022f13bd051fe3e276ebdcd7004c7d7832c15da9ddc",
+  "guards/leak_antijoin.json": "69853aad975503a327d5d8b23c59ec04d8e9aa6e69888edad2a14f360536381f",
+  "guards/magnitude_quarantine.csv": "94fc4c0610737aca24e47356052d8f8e68bf4bd5b85065720ac166bfe284c0a4",
+  "guards/magnitude_report_quarantine.csv": "4ccac256c5ec06d8e1c4ef89b8c75b098ca6f4f9a49ac2ad70a448148d6df8f6",
+  "guards/scope_transition_ledger.csv": "4f1217fac49f11e377be9239f3c752597872e650532b4ee6cb2027a5c23a38e4",
+  "guards/unit_scan_quarantine.csv": "b74d6c9a4c9e6de4ee98671cf563ee23adb82bce3ef8a45cbe84341192d40a12",
+  "guards/unit_scan_review.csv": "c697c856967ea5ac9b7248ae4a2dee25a0be90fbaf35b766feccb0f78c7f898e",
+  "hash_a.json": "6e2e28fdbc974a8d41c10a1555b16f3430bcfe9c5ecb5e44f0a44fcedf98d5b2",
+  "hash_b.json": "6e2e28fdbc974a8d41c10a1555b16f3430bcfe9c5ecb5e44f0a44fcedf98d5b2",
+  "hash_compare.json": "e492afc8f6e203fd740d3d66e8a5f1bc5b870482334626339af51404b7f5714e",
+  "holding.log": "d6ab49d2eae600e556f6d4e531ef4a22de373279fee84c0d6a15cfb5ba9d6318",
+  "holding_firms.csv": "4e6afce2ed4f7d9ccb019fcbd817d99c75bfd7a3a69d6798f06f0d233278bfd3",
+  "krx.log": "009f98b52b9e11db7bbb1e7ad8e130968de4ae2ec632d897b888654328cb434d",
+  "krx/krx_identity_classes.csv": "c974349b035a75a9d81f54b228f1ccbf918e885cf9429beb85058ea8d5b0c8c7",
+  "krx/krx_identity_review.csv": "0167a2d4954d5aaebe26b2741b9d3950f18a64798ce9a9a7b8a079ede330ba78",
+  "krx/krx_listing_intervals.csv": "1abffd1eb63b185b2936439d4790c86ffa5e1e42a51d776c64d2907f958ec776",
+  "krx/krx_missing_delisted.csv": "c2f9c771c7e87eb7233dbc6a19ac71cba897b7b21e88ffcbfac0a8ee2fc31cf1",
+  "krx/krx_summary.json": "e5ac18ec2a720e4573582567b204c32ad105bb8c790d42cd1acb0c33101cc255",
+  "krx/krx_survivorship_by_quarter.csv": "88eb5760ebf279a77f0762c6f5e87d7b9512768b340f4630b72bb387ac2fa3b4",
+  "l2_a.log": "5e11fa932e7a1aef898f1bfe9a332c2754745468a79af000bb275eaa7c63fdd5",
+  "l2_b.log": "290003f9bd1540e932fc14dfa63e1555cb0f630851c3e0503703ff6889f69de0",
+  "metrics.log": "7a812384d610ed5fa9f4d41ac808834b22aa5f6d7d2686bf99125482a96538d7",
+  "metrics/accounting.csv": "ccd95a6bcf1e7dc5340e0687800317e2c6411d8f39dcc2b718c5ca348c09914f",
+  "metrics/core_coverage.csv": "f66b8583471236670c07abf53ad39fd24c6da44a0c8a6df5f7588d9018baa40a",
+  "metrics/count_basis.csv": "aacaf673ff629b70cfed8384896c5e03545cd332311004e7680b26509c819a60",
+  "metrics/gate5a_summary.json": "4858c930275d52105c9c8a5893f98678b05936e376d3942e6c1167d292ce2d40",
+  "metrics/identity_grades.csv": "bfd569c0e316f133b83dd663a3be1793b1be6e2d4f0f9b06d5bb96739ce2f4d6",
+  "metrics/identity_needs_krx.csv": "d97cb4ff2fdf9d84d027786a8ba7848d40c5458f89ecbaf8296f21138823a34d",
+  "metrics/m1_sample_reuse.csv": "c6ab977c0ed6818e7a845a84d5af8472b22e97155daec08745bab8b4e36aa131",
+  "metrics/pit_eligibility.csv": "bceca6b0aceb681ab45c2c2933fad1b7b0c3bb72e854f1982fe6e2607c449845",
+  "metrics/pit_u_ledger.csv": "6b8ed73087eeb995a88a74395c4e62530d2c4e877e419c66d57cae4f65c8c996",
+  "store.duckdb": "ada69da5a16d1685a1b7e4dd1562e54a9f30caf77d02cdbf9d24eb1266c5d8c1",
+  "store.log": "c33a58a4654b40e0986041b2ad4185104532147497d7ea5e6f79b55d5b0325d5"
+ }
+}

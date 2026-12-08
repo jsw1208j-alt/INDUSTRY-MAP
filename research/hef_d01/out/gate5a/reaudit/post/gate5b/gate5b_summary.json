@@ -1,0 +1,22 @@
+{
+ "base_verified_new": 2220,
+ "pilot_reused_firms": 100,
+ "delisted_nonspac_input": 123,
+ "delisted_duplicate_by_stock_code": 0,
+ "delisted_duplicate_by_corp_code": 0,
+ "delisted_mapped_ready": 103,
+ "delisted_mapping_confidence": {
+  "STOCK_CODE_NAME_EXACT": 103,
+  "STOCK_CODE_NAME_DIFFERS": 15,
+  "STOCK_CODE_NAME_VARIANT": 5
+ },
+ "delisted_unmapped_manual": 0,
+ "identity_confirmation_required": 20,
+ "targets_total": 2323,
+ "strict_pit_admission": "NOT_UNTIL_REAUDIT",
+ "collection_gate": "CEO_API_CALL_APPROVAL_REQUIRED",
+ "calls_5_1_list_est": 2223,
+ "calls_5_1_list_est_note": "회사당 1회 가정(100건 초과 회사는 추가 페이지). 폐지법인 미매핑 0개사는 제외",
+ "calls_if_manual_all_resolved": 2243,
+ "dart_calls_made": 0
+}

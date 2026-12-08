@@ -1,0 +1,12 @@
+﻿basis_id,table,filter,unit,count,note
+L2_COMPOSITE,L2 revenue_composite (합성 매출 격리 구역),전 행,원천 행,573,저장소 밖. 지주사 합성 매출 계산에 쓰이던 원천 줄 — 저장소의 값 행과 단위가 다름
+STORE_ALL,fact_version,"지주사 매출, 전 기간·전 사유",값 행,756,지주사 102사의 매출 값 전부
+STORE_POST_HOLDING,fact_version,"지주사 매출, period_end >= holding_from_period",값 행,739,지시서·보고서의 '739' 기준
+STORE_POST_HOLDING_WITH_REASON,fact_version,위 + use_restriction=REVENUE_DEFINITION_UNVERIFIED_HOLDING,값 행,667,보고서의 '사유 코드 731' 기준
+STORE_RESTRICTION_ALL_PERIODS,fact_version,"use_restriction=REVENUE_DEFINITION_UNVERIFIED_HOLDING, 전 기간",값 행,684,설명문의 '748' 기준
+STORE_RESTRICTION_BEFORE_HOLDING,fact_version,use_restriction=REVENUE_DEFINITION_UNVERIFIED_HOLDING 이면서 period_end < holding_from_period,값 행,17,748 − 731 = 보유 시작 이전 기간에도 같은 제한을 건 행
+LEDGER_REASON_COALESCE,fact_version (제외 원장 계산식),"비적격 값을 coalesce(grade_reason, use_restriction) 로 집계해 이 사유로 나온 행",값 행,679,제외 원장 요약의 '743' 기준. grade_reason 이 먼저 잡힌 행은 다른 사유 줄로 간다
+LEDGER_REASON_SHADOWED,fact_version,use_restriction=REVENUE_DEFINITION_UNVERIFIED_HOLDING 인데 grade_reason 이 있어 원장에서 다른 사유로 집계된 행,값 행,5,748 − 743
+STORE_DISTINCT_KEYS_POST_HOLDING,fact_version,"위 739 의 (corp, period_end, value_kind, scope) 고유 키",고유 키,712,같은 키에 api_latest·xbrl_original 두 판이 있어 행 수보다 적다
+POST_HOLDING_RESTRICTION:REVENUE_DEFINITION_UNVERIFIED_HOLDING:ineligible,fact_version,"739 행 중 use_restriction=REVENUE_DEFINITION_UNVERIFIED_HOLDING, pit_eligible=False",값 행,667,
+POST_HOLDING_RESTRICTION:CURRENCY_NOT_IN_SOURCE:ineligible,fact_version,"739 행 중 use_restriction=CURRENCY_NOT_IN_SOURCE, pit_eligible=False",값 행,72,다른 제한 사유(통화 미확인 등)가 먼저 걸린 행도 비적격이라 엄격 표본에 들어가지 않는다

@@ -1,0 +1,20 @@
+{
+ "input_sha256": "77b98680fb396eced5b9e69b5630d74424b94aee6e961e0c9df0dab00310541e",
+ "input_files": 132,
+ "code_sha256": "7480702291a81f107f7466db8fff6b91aac3f0bc3fef6881e9103adec79edf93",
+ "code_files": {
+  "build_l2.py": "550d645778e4a795cfb186d181856b02aef048d6aee31363bb66cd2f40409a65",
+  "logical_hash.py": "b54121f85c42346139c0710d8c8a2ec162e6d70f558578252f2bc874d91c34ac",
+  "parse_bulk.py": "6a3386015a512e7fcc5eea500f4fd355f22ce7619e367f8eeeca6b1cb1fa468c",
+  "requirements_pinned.txt": "385a37dc64329d372a684aecd1d0e355bc87d0b48b1d566952ec251ca3476008"
+ },
+ "outputs": {
+  "l2_a/core_long.parquet": "fa6b5a7e6b0f91f434ae90995cc9757f90263e063baad8f5ea8b9d931aea96fb",
+  "l2_a/core_selected.parquet": "6252ac4fc3e60e3bdb0e577958780411033f47019be245df5db97305f4739a8a",
+  "l2_a/l2_core_wide.parquet": "ca54d5eaf63ffc404b0b633aa84bfccd0bd7dea274110c2991b24c868c95cb46",
+  "l2_a/scope_switches.parquet": "ba7e724bc956735096e832cfb5e7196c2dea84082b747408d8156d13d0aaa27e",
+  "hash_a.json": "6e2e28fdbc974a8d41c10a1555b16f3430bcfe9c5ecb5e44f0a44fcedf98d5b2",
+  "hash_b.json": "6e2e28fdbc974a8d41c10a1555b16f3430bcfe9c5ecb5e44f0a44fcedf98d5b2",
+  "hash_compare.json": "e492afc8f6e203fd740d3d66e8a5f1bc5b870482334626339af51404b7f5714e"
+ }
+}

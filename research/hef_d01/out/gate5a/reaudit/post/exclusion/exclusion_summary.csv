@@ -1,0 +1,20 @@
+reason_code,layer,unit,count,description
+NOT_PIT_ELIGIBLE:NO_ORIGINAL_IN_HISTORY,store,values,13049,정정판만 있고 원본 접수가 공시 이력에 없음 — 판 근거 불확실(U)
+NOT_PIT_ELIGIBLE:NON_DEC_FY,store,values,8099,12월 결산 외 — 시험 범위 밖(비적격)
+NOT_PIT_ELIGIBLE:SAME_DAY_AMENDMENT,store,values,3393,원본과 같은 날 정정 — 일 단위 as-of 에서 원본 값 사용 구간 없음(U)
+NOT_PIT_ELIGIBLE:CURRENCY_NOT_IN_SOURCE,store,values,1850,XBRL 원본 값에는 통화·단위 정보가 없어 원천에서 확인되지 않음 — 상속·추정 없이 엄격 표본에서 제외(G5A-REAUDIT-FIX-001 의무 2)
+NOT_PIT_ELIGIBLE:REVENUE_DEFINITION_UNVERIFIED_HOLDING,store,values,679,지주사 합성 매출 — 순수 매출 확인 전까지 결측 처리
+NOT_PIT_ELIGIBLE:NO_FILING_FOR_PERIOD,store,values,516,그 기간 정기보고서 이력 없음(U)
+NOT_PIT_ELIGIBLE:RCEPT_NOT_IN_PERIOD_HISTORY,store,values,450,접수번호가 기간 이력에 없음(U)
+PIT_FLAG:ACCOUNTING_MISMATCH,store.pit_flag_history,intervals,5,"시점별 격리 구간 5개(미해제 5, 기업·기간 5) — strict_value_asof 가 사용. 사후 원장과 달리 t 이후 공시를 보지 않음"
+PIT_FLAG:SCOPE_MIXED,store.pit_flag_history,intervals,384,"시점별 격리 구간 384개(미해제 384, 기업·기간 384) — strict_value_asof 가 사용. 사후 원장과 달리 t 이후 공시를 보지 않음"
+BLOCKED_AMENDMENT_NOT_RESTORED,store@2026-12-08,values,3255,원본 이후 정정 공시가 값을 바꿨을 수 있는데 그 시점 값이 복원되지 않음 — 복원은 후속 승인(XBRL 원본 복원)
+HOLDING_REVENUE_MISSING,store,firms,102,"지주사 102개사 — 매출 결측 처리(저장소 값 684행 비적격, L2 합성 매출은 격리). 순수 매출 확인은 후속 승인"
+ACCOUNTING_MISMATCH,guards,report-scope keys,69,"[사후 QC] 자산≠부채+자본 중대 불일치(원화 >100만원·0.1%, 비원화 정확 일치 아님)"
+MAGNITUDE_REPORT,guards,reports,13,"[사후 QC] 2,000조원 이상 값이 있는 보고서 — 보고서 단위 격리(원천 ×1e6 오류, 미보정)"
+UNIT_SCAN_QUARANTINE,guards,reports,23,[사후 QC] 인접 기간 비교 단위 오류 의심(범위·통화별; 10^3·10^6 대역 또는 자산 100배↑ 급변·복귀) — 보고서 단위 격리
+UNIT_SCAN_REVIEW,guards,reports,130,급변이나 단위 오류로 확정 못 함 — 격리하지 않고 검토(원천 대조는 후속 승인)
+SCOPE_MIXED_PERIOD,store,firm-periods,4146,[사후 QC] 연결·별도 전환 후 1년 — TTM·전년동기 비교에 범위가 섞임
+IDENTITY_KRX_SUPPORTED,krx,firms,116,"기존 PROVISIONAL + KRX 상장 연속/폐지 정합 — 근거 보강(등급은 제안일 뿐, 승격 아님)"
+IDENTITY_OPEN,krx,firms,262,"[사후 QC] 법인 동일성 미확정(기존 UNRESOLVED·CONFLICT 또는 KRX 이상 신호) — 별도 관리, 엄격 표본 비포함"
+KRX_DELISTED_NOT_IN_L1,krx,firms,187,KRX 폐지 목록에 있으나 L1 관측 없음 187개사(비스팩 123) — 수집은 Gate 5-B(후속 승인)

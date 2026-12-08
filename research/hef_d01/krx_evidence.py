@@ -215,7 +215,7 @@ def main(d: str, l1: str, ident_dir: str, out: str):
     os.makedirs(out, exist_ok=True)
     iv2 = iv.copy(); iv2["name"] = iv2.stock_code.map(names)
     iv2.to_csv(f"{out}/krx_listing_intervals.csv", index=False, encoding="utf-8")
-    cl.to_csv(f"{out}/krx_identity_classes.csv", index=False, encoding="utf-8")
+    cl.sort_values("stock_code").to_csv(f"{out}/krx_identity_classes.csv", index=False, encoding="utf-8")
     md = missing_delisted(iv, names, set(sp.stock_code), de)
     md.to_csv(f"{out}/krx_missing_delisted.csv", index=False, encoding="utf-8")
     cand = pd.read_csv(os.path.join(os.path.dirname(dart_names_csv), "identity_needs_krx.csv"), dtype=str)

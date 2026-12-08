@@ -12,6 +12,7 @@ v0.2 변경 (감사 G4-A01~A03)
 사용: python build_store.py STORE_PATH L2_DIR M1_DIR G3_DIR G4_DIR HEF_T01_FIN_VERSIONS_JSON HOLDING_FIRMS_CSV GUARDS_DIR [KRX_DIR]
 KRX_DIR(선택): krx_evidence.py 산출물 (krx_listing_intervals.csv, krx_identity_classes.csv). 있으면 listed_asof(t)·strict_listed_value_asof(t) 를 만든다 (G5-AUDIT A08).
 """
+import csv
 import gzip
 import json
 import os
@@ -20,6 +21,7 @@ import sys
 import duckdb
 import polars as pl
 
+import identity_rules
 from versioning import KNOWN_TAGS, classify_title, currency_unit, grade_version
 
 STORE_VERSION = "hfvs-proto-0.3.2"
@@ -261,15 +263,25 @@ def main():
     con.execute(f"""CREATE TABLE q_accounting AS
       SELECT stock_code::VARCHAR AS stock_code, scope, period_end, currency, kind
       FROM read_csv('{G}/accounting_quarantine.csv', header=true, types={{'stock_code': 'VARCHAR'}})""")
+    con.execute(f"""CREATE TABLE q_unit_scan AS
+      SELECT DISTINCT stock_code::VARCHAR AS stock_code, period_end::VARCHAR AS period_end
+      FROM read_csv('{G}/unit_scan_quarantine.csv', header=true, types={{'stock_code': 'VARCHAR', 'period_end': 'VARCHAR'}})""")
     con.execute(f"""CREATE TABLE q_scope_mixed AS
       SELECT DISTINCT stock_code, period_end FROM read_parquet('{G}/core_strict_flags.parquet') WHERE scope_mixed""")
+    # 법인 동일성 미확정 종목(IDENTITY_OPEN): 엄격 조회에서 뺀다. KRX 검토 파일이 없으면 비어 있다(판정 근거 없음).
+    con.execute("CREATE TABLE q_identity_open(stock_code VARCHAR)")
+    if KRX:
+        with open(os.path.join(KRX, "krx_identity_review.csv"), encoding="utf-8-sig", newline="") as fh:
+            _, open_rows = identity_rules.split(list(csv.DictReader(fh)))
+        if open_rows:
+            con.executemany("INSERT INTO q_identity_open VALUES (?)", [(r["stock_code"],) for r in open_rows])
     con.execute("""CREATE MACRO entity_class_asof(t) AS TABLE
       SELECT stock_code, corp_code,
              CASE WHEN holding_known_from IS NOT NULL AND holding_known_from < t THEN 'HOLDING' ELSE 'GENERAL' END AS entity_class,
              holding_from_period, holding_known_from
       FROM entity""")
     # 분석 엔진용 강제 조회: 격리된 값은 이 매크로로는 나오지 않는다 (G5-AUDIT A12·A07·A04).
-    #  - 정정 미복원·충돌(status != OK)  - 회계 중대 불일치 키  - 연결·별도 전환 영향 기간  - 지주사의 매출
+    #  - 정정 미복원·충돌(status != OK)  - 회계 중대 불일치 키  - 연결·별도 전환 영향 기간  - 지주사의 매출  - 인접 기간 단위 오류 의심 보고서
     con.execute("""CREATE MACRO strict_value_asof(t) AS TABLE
       SELECT v.* FROM value_asof(t) v
       JOIN entity en ON en.corp_code = v.corp_key
@@ -278,7 +290,9 @@ def main():
         AND NOT (c.entity_class = 'HOLDING' AND v.item_std = 'ifrs-full_Revenue')
         AND NOT EXISTS (SELECT 1 FROM q_accounting a WHERE a.stock_code = en.stock_code AND a.scope = v.scope
                         AND a.period_end = v.period_end AND a.currency = v.currency)
-        AND NOT EXISTS (SELECT 1 FROM q_scope_mixed m WHERE m.stock_code = en.stock_code AND m.period_end = v.period_end)""")
+        AND NOT EXISTS (SELECT 1 FROM q_scope_mixed m WHERE m.stock_code = en.stock_code AND m.period_end = v.period_end)
+        AND NOT EXISTS (SELECT 1 FROM q_unit_scan u WHERE u.stock_code = en.stock_code AND u.period_end = v.period_end)
+        AND NOT EXISTS (SELECT 1 FROM q_identity_open o WHERE o.stock_code = en.stock_code)""")
     if KRX:
         # 시점 t 의 KRX 상장 종목. 이전상장은 상장 중단이 아니고, 폐지일 당일은 상장이 아니다. 거래정지는 반영하지 못한다.
         K = os.path.abspath(KRX)

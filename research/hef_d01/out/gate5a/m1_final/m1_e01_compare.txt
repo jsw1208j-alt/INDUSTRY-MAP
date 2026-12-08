@@ -1,0 +1,42 @@
+40 40
+['option', 'role', 'h', 'rows', 'firms', 'origins', 'first', 'last', 'K_runs', 'K_bins', 'min_firms_per_origin', 'w12_rows', 'note']
+{'option': 'A1 기존·보정 같은h 중첩제거(현행 진단)', 'role': '개발', 'h': '1'} {'rows': ('2395', '2343'), 'firms': ('357', '349'), 'min_firms_per_origin': ('111', '110'), 'w12_rows': ('982', '961')}
+{'option': 'A1 기존·보정 같은h 중첩제거(현행 진단)', 'role': '보정', 'h': '1'} {'rows': ('1876', '1817'), 'firms': ('393', '382'), 'min_firms_per_origin': ('350', '338'), 'w12_rows': ('1788', '1733'), 'note': ('per_hh1 1111; per_hh2 1099', 'per_hh1 1082; per_hh2 1068')}
+{'option': 'A1 기존·보정 같은h 중첩제거(현행 진단)', 'role': '개발', 'h': '2'} {'rows': ('2288', '2235'), 'firms': ('355', '346'), 'min_firms_per_origin': ('110', '109'), 'w12_rows': ('904', '881')}
+{'option': 'A1 기존·보정 같은h 중첩제거(현행 진단)', 'role': '보정', 'h': '2'} {'rows': ('341', '330'), 'firms': ('341', '330'), 'min_firms_per_origin': ('341', '330'), 'w12_rows': ('314', '305'), 'note': ('per_hh1 1111; per_hh2 1099', 'per_hh1 1082; per_hh2 1068')}
+{'option': 'A2 기존·보정 두h 합집합 제거(R17 계수공유)', 'role': '개발', 'h': '1'} {'rows': ('2395', '2343'), 'firms': ('357', '349'), 'min_firms_per_origin': ('111', '110'), 'w12_rows': ('982', '961')}
+{'option': 'A2 기존·보정 두h 합집합 제거(R17 계수공유)', 'role': '보정', 'h': '1'} {'rows': ('350', '338'), 'firms': ('350', '338'), 'min_firms_per_origin': ('350', '338'), 'w12_rows': ('341', '329'), 'note': ('cross_hh1 2637; cross_hh2 1099', 'cross_hh1 2561; cross_hh2 1068')}
+{'option': 'A2 기존·보정 두h 합집합 제거(R17 계수공유)', 'role': '개발', 'h': '2'} {'rows': ('2288', '2235'), 'firms': ('355', '346'), 'min_firms_per_origin': ('110', '109'), 'w12_rows': ('904', '881')}
+{'option': 'A2 기존·보정 두h 합집합 제거(R17 계수공유)', 'role': '보정', 'h': '2'} {'rows': ('341', '330'), 'firms': ('341', '330'), 'min_firms_per_origin': ('341', '330'), 'w12_rows': ('314', '305'), 'note': ('cross_hh1 2637; cross_hh2 1099', 'cross_hh1 2561; cross_hh2 1068')}
+{'option': 'A3 기존·두h 제거+90일 embargo(E01 규칙)', 'role': '개발', 'h': '1'} {'rows': ('2395', '2343'), 'firms': ('357', '349'), 'min_firms_per_origin': ('111', '110'), 'w12_rows': ('982', '961')}
+{'option': 'A3 기존·두h 제거+90일 embargo(E01 규칙)', 'role': '보정', 'h': '1'} {'note': ('embargoh1 2987; embargoh2 1440', 'embargoh1 2899; embargoh2 1398')}
+{'option': 'A3 기존·두h 제거+90일 embargo(E01 규칙)', 'role': '개발', 'h': '2'} {'rows': ('2288', '2235'), 'firms': ('355', '346'), 'min_firms_per_origin': ('110', '109'), 'w12_rows': ('904', '881')}
+{'option': 'A3 기존·두h 제거+90일 embargo(E01 규칙)', 'role': '보정', 'h': '2'} {'note': ('embargoh1 2987; embargoh2 1440', 'embargoh1 2899; embargoh2 1398')}
+{'option': 'B 엄격(E01 v1.0)', 'role': '개발', 'h': '1'} {'rows': ('592', '583'), 'firms': ('263', '259'), 'min_firms_per_origin': ('86', '85')}
+{'option': 'B 엄격(E01 v1.0)', 'role': '개발(보유판 공개일 기준)', 'h': '1'} {'rows': ('700', '686'), 'firms': ('300', '293'), 'min_firms_per_origin': ('110', '109')}
+{'option': 'B 엄격(E01 v1.0)', 'role': '보정', 'h': '1'} {'rows': ('2987', '2899'), 'firms': ('397', '387'), 'min_firms_per_origin': ('350', '338'), 'w12_rows': ('2802', '2722')}
+{'option': 'B 엄격(E01 v1.0)', 'role': '개발', 'h': '2'} same
+{'option': 'B 엄격(E01 v1.0)', 'role': '개발(보유판 공개일 기준)', 'h': '2'} same
+{'option': 'B 엄격(E01 v1.0)', 'role': '보정', 'h': '2'} {'rows': ('1440', '1398'), 'firms': ('376', '366'), 'min_firms_per_origin': ('341', '330'), 'w12_rows': ('1316', '1280')}
+{'option': 'C 경계 P=2020-06-30', 'role': '개발', 'h': '1'} {'rows': ('1323', '1295'), 'firms': ('318', '311'), 'min_firms_per_origin': ('111', '110'), 'w12_rows': ('64', '63')}
+{'option': 'C 경계 P=2020-06-30', 'role': '보정', 'h': '1'} {'rows': ('2252', '2182'), 'firms': ('397', '386'), 'min_firms_per_origin': ('350', '338'), 'w12_rows': ('2135', '2071'), 'note': ('embargoh1 735; embargoh2 727', 'embargoh1 717; embargoh2 707')}
+{'option': 'C 경계 P=2020-06-30', 'role': '개발', 'h': '2'} {'rows': ('106', '105'), 'firms': ('106', '105'), 'min_firms_per_origin': ('106', '105')}
+{'option': 'C 경계 P=2020-06-30', 'role': '보정', 'h': '2'} {'rows': ('713', '691'), 'firms': ('374', '364'), 'min_firms_per_origin': ('341', '330'), 'w12_rows': ('657', '639'), 'note': ('embargoh1 735; embargoh2 727', 'embargoh1 717; embargoh2 707')}
+{'option': 'C 경계 P=2020-12-31', 'role': '개발', 'h': '1'} {'rows': ('1989', '1945'), 'firms': ('347', '339'), 'min_firms_per_origin': ('111', '110'), 'w12_rows': ('649', '635')}
+{'option': 'C 경계 P=2020-12-31', 'role': '보정', 'h': '1'} {'rows': ('1501', '1454'), 'firms': ('391', '380'), 'min_firms_per_origin': ('350', '338'), 'w12_rows': ('1442', '1397'), 'note': ('embargoh1 1486; embargoh2 1440', 'embargoh1 1445; embargoh2 1398')}
+{'option': 'C 경계 P=2020-12-31', 'role': '개발', 'h': '2'} {'rows': ('698', '684'), 'firms': ('301', '294'), 'min_firms_per_origin': ('106', '105')}
+{'option': 'C 경계 P=2020-12-31', 'role': '보정', 'h': '2'} {'note': ('embargoh1 1486; embargoh2 1440', 'embargoh1 1445; embargoh2 1398')}
+{'option': 'C 경계 P=2021-03-31', 'role': '개발', 'h': '1'} {'rows': ('2334', '2284'), 'firms': ('352', '344'), 'min_firms_per_origin': ('111', '110'), 'w12_rows': ('939', '920')}
+{'option': 'C 경계 P=2021-03-31', 'role': '보정', 'h': '1'} {'rows': ('1120', '1084'), 'firms': ('389', '377'), 'min_firms_per_origin': ('350', '338'), 'w12_rows': ('1081', '1046'), 'note': ('embargoh1 1867; embargoh2 1440', 'embargoh1 1815; embargoh2 1398')}
+{'option': 'C 경계 P=2021-03-31', 'role': '개발', 'h': '2'} {'rows': ('990', '971'), 'firms': ('311', '304'), 'min_firms_per_origin': ('109', '108')}
+{'option': 'C 경계 P=2021-03-31', 'role': '보정', 'h': '2'} {'note': ('embargoh1 1867; embargoh2 1440', 'embargoh1 1815; embargoh2 1398')}
+{'option': 'C 경계 P=2021-06-30', 'role': '개발', 'h': '1'} {'rows': ('2365', '2313'), 'firms': ('353', '345'), 'min_firms_per_origin': ('111', '110'), 'w12_rows': ('964', '943')}
+{'option': 'C 경계 P=2021-06-30', 'role': '보정', 'h': '1'} {'rows': ('736', '712'), 'firms': ('388', '376'), 'min_firms_per_origin': ('350', '338'), 'w12_rows': ('713', '689'), 'note': ('embargoh1 2251; embargoh2 1440', 'embargoh1 2187; embargoh2 1398')}
+{'option': 'C 경계 P=2021-06-30', 'role': '개발', 'h': '2'} {'rows': ('1318', '1290'), 'firms': ('322', '315'), 'min_firms_per_origin': ('110', '109'), 'w12_rows': ('63', '62')}
+{'option': 'C 경계 P=2021-06-30', 'role': '보정', 'h': '2'} {'note': ('embargoh1 2251; embargoh2 1440', 'embargoh1 2187; embargoh2 1398')}
+{'option': 'C 경계 P=2021-12-31', 'role': '개발', 'h': '1'} {'rows': ('2384', '2332'), 'firms': ('355', '347'), 'min_firms_per_origin': ('111', '110'), 'w12_rows': ('978', '957')}
+{'option': 'C 경계 P=2021-12-31', 'role': '보정', 'h': '1'} {'note': ('embargoh1 2987; embargoh2 1440', 'embargoh1 2899; embargoh2 1398')}
+{'option': 'C 경계 P=2021-12-31', 'role': '개발', 'h': '2'} {'rows': ('2001', '1958'), 'firms': ('349', '341'), 'min_firms_per_origin': ('110', '109'), 'w12_rows': ('649', '636')}
+{'option': 'C 경계 P=2021-12-31', 'role': '보정', 'h': '2'} {'note': ('embargoh1 2987; embargoh2 1440', 'embargoh1 2899; embargoh2 1398')}
+{'option': 'D 통합 구조측정(보정 역할 흡수)', 'role': '통합', 'h': '1'} {'rows': ('5412', '5272'), 'firms': ('406', '395'), 'min_firms_per_origin': ('112', '111'), 'w12_rows': ('3795', '3694')}
+{'option': 'D 통합 구조측정(보정 역할 흡수)', 'role': '통합', 'h': '2'} {'rows': ('3831', '3734'), 'firms': ('387', '376'), 'min_firms_per_origin': ('111', '110'), 'w12_rows': ('2296', '2236')}

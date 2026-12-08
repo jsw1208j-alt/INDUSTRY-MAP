@@ -91,6 +91,7 @@ class TestStore(unittest.TestCase):
         cls.store = cls.make_store("s.duckdb", acct=False, mixed=False)
         cls.store_acct = cls.make_store("acct.duckdb", acct=True, mixed=False)
         cls.store_mixed = cls.make_store("mixed.duckdb", acct=False, mixed=True)
+        cls.store_unit = cls.make_store("unit.duckdb", acct=False, mixed=False, unit=True)
         cls.krx = os.path.join(d, "krx")
         os.makedirs(cls.krx)
         pl.DataFrame({"stock_code": ["000001"], "start": ["2015-01-01"], "end": ["2020-06-01"], "start_known": [False],
@@ -98,11 +99,17 @@ class TestStore(unittest.TestCase):
         pl.DataFrame({"stock_code": ["000001"], "krx_evidence_class": ["DELISTED_TERMINAL"], "n_intervals": [1],
                       "krx_first_start": ["2015-01-01"], "krx_last_end": ["2020-06-01"], "obs_after_delist": [False],
                       "obs_before_listing": [False], "name_mismatch_dart": [False]}).write_csv(os.path.join(cls.krx, "krx_identity_classes.csv"))
+        rev = {"stock_code": ["000001"], "grade": ["PROVISIONAL"], "krx_proposed_grade": ["KRX_DELISTED_CONSISTENT"]}
+        pl.DataFrame(rev).write_csv(os.path.join(cls.krx, "krx_identity_review.csv"))
         cls.store_krx = cls.make_store("krx.duckdb", acct=False, mixed=False, krx=True)
+        cls.krx_open = os.path.join(d, "krx_open")
+        shutil.copytree(cls.krx, cls.krx_open)
+        pl.DataFrame(dict(rev, grade=["UNRESOLVED"])).write_csv(os.path.join(cls.krx_open, "krx_identity_review.csv"))
+        cls.store_krx_open = cls.make_store("krx_open.duckdb", acct=False, mixed=False, krx=cls.krx_open)
         cls.con = duckdb.connect(cls.store, read_only=True)
 
     @classmethod
-    def make_store(cls, name, acct, mixed, krx=False):
+    def make_store(cls, name, acct, mixed, krx=False, unit=False):
         g = os.path.join(cls.d, "guards_" + name)
         os.makedirs(g)
         pl.DataFrame({"stock_code": ["000001"] if acct else [], "scope": ["CFS"] if acct else [],
@@ -110,10 +117,13 @@ class TestStore(unittest.TestCase):
                       "kind": ["KRW_MATERIAL"] if acct else []},
                      schema={"stock_code": pl.String, "scope": pl.String, "period_end": pl.String, "currency": pl.String,
                              "kind": pl.String}).write_csv(os.path.join(g, "accounting_quarantine.csv"))
+        pl.DataFrame({"stock_code": ["000001"] if unit else [], "period_end": ["2018-12-31"] if unit else [],
+                      "report_type": ["사업보고서"] if unit else [], "decision": ["QUARANTINE"] if unit else []},
+                     schema={"stock_code": pl.String, "period_end": pl.String, "report_type": pl.String, "decision": pl.String}).write_csv(os.path.join(g, "unit_scan_quarantine.csv"))
         pl.DataFrame({"stock_code": ["000001", "000001"], "period_end": ["2018-12-31", "2017-12-31"],
                       "scope_mixed": [bool(mixed), False]}).write_parquet(os.path.join(g, "core_strict_flags.parquet"))
         target = os.path.join(cls.d, name)
-        subprocess.run([sys.executable, "-W", "ignore", os.path.join(HERE, "build_store.py"), target, *cls.args, g] + ([cls.krx] if krx else []),
+        subprocess.run([sys.executable, "-W", "ignore", os.path.join(HERE, "build_store.py"), target, *cls.args, g] + ([krx if isinstance(krx, str) else cls.krx] if krx else []),
                        check=True, capture_output=True)
         return target
 
@@ -199,6 +209,11 @@ class TestStore(unittest.TestCase):
         self.assertGreater(plain, 0)
         self.assertEqual(strict, 0)
 
+    def test_unit_scan_report_blocked_in_strict_macro(self):
+        strict, plain = self.strict(self.store_unit)
+        self.assertGreater(plain, 0)
+        self.assertEqual(strict, 0)
+
     def test_strict_macro_blocks_unrestored_amendment(self):
         strict, plain = self.strict(self.store, "2021-06-01")  # 정정 공시는 나왔으나 값 없음
         self.assertEqual(strict, 0)
@@ -215,6 +230,19 @@ class TestStore(unittest.TestCase):
         self.assertGreater(q("select count(*) from strict_value_asof('2020-07-01')")[0][0], 0)
         self.assertEqual(q("select count(*) from strict_listed_value_asof('2020-07-01')")[0][0], 0)
         self.assertEqual(q("select krx_included from store_meta"), [(True,)])
+        c.close()
+
+    def test_identity_open_firm_blocked_in_strict_macro(self):
+        # 식별 미확정(IDENTITY_OPEN)이면 값이 있어도 강제 조회·상장 유니버스 조회에서 나오지 않는다. 근거 보강(SUPPORTED)이면 나온다.
+        c = duckdb.connect(self.store_krx_open, read_only=True)
+        q = lambda sql: c.execute(sql).fetchall()[0][0]
+        self.assertGreater(q("select count(*) from value_asof('2020-05-01')"), 0)
+        self.assertEqual(q("select count(*) from strict_value_asof('2020-05-01')"), 0)
+        self.assertEqual(q("select count(*) from strict_listed_value_asof('2020-05-01')"), 0)
+        self.assertEqual(q("select count(*) from q_identity_open"), 1)
+        c.close()
+        c = duckdb.connect(self.store_krx, read_only=True)
+        self.assertEqual(c.execute("select count(*) from q_identity_open").fetchone()[0], 0)
         c.close()
 
     def test_krx_macros_absent_without_krx_dir(self):

@@ -1,0 +1,18 @@
+reason_code,layer,unit,count,description
+NOT_PIT_ELIGIBLE:NO_ORIGINAL_IN_HISTORY,store,values,13049,정정판만 있고 원본 접수가 공시 이력에 없음 — 판 근거 불확실(U)
+NOT_PIT_ELIGIBLE:NON_DEC_FY,store,values,8099,12월 결산 외 — 시험 범위 밖(비적격)
+NOT_PIT_ELIGIBLE:SAME_DAY_AMENDMENT,store,values,3393,원본과 같은 날 정정 — 일 단위 as-of 에서 원본 값 사용 구간 없음(U)
+NOT_PIT_ELIGIBLE:REVENUE_DEFINITION_UNVERIFIED_HOLDING,store,values,743,지주사 합성 매출 — 순수 매출 확인 전까지 결측 처리
+NOT_PIT_ELIGIBLE:NO_FILING_FOR_PERIOD,store,values,516,그 기간 정기보고서 이력 없음(U)
+NOT_PIT_ELIGIBLE:RCEPT_NOT_IN_PERIOD_HISTORY,store,values,450,접수번호가 기간 이력에 없음(U)
+NOT_PIT_ELIGIBLE:CURRENCY_INHERITED_UNCONFIRMED,store,values,8,XBRL 통화가 같은 기간 보고서에서 이어받은 값으로 미확인 — 제외
+BLOCKED_AMENDMENT_NOT_RESTORED,store@2026-12-08,values,4223,원본 이후 정정 공시가 값을 바꿨을 수 있는데 그 시점 값이 복원되지 않음 — 복원은 후속 승인(XBRL 원본 복원)
+HOLDING_REVENUE_MISSING,store,firms,102,"지주사 102개사 — 매출 결측 처리(저장소 값 748행 비적격, L2 합성 매출은 격리). 순수 매출 확인은 후속 승인"
+ACCOUNTING_MISMATCH,guards,report-scope keys,69,"자산≠부채+자본 중대 불일치(원화 >100만원·0.1%, 비원화 정확 일치 아님)"
+MAGNITUDE_REPORT,guards,reports,13,"2,000조원 이상 값이 있는 보고서 — 보고서 단위 격리(원천 ×1e6 오류, 미보정)"
+UNIT_SCAN_QUARANTINE,guards,reports,14,인접 기간 비교 단위 오류 의심(10^3·10^6 대역 또는 자산 100배↑ 급변·복귀) — 보고서 단위 격리
+UNIT_SCAN_REVIEW,guards,reports,52,급변이나 단위 오류로 확정 못 함 — 격리하지 않고 검토(원천 대조는 후속 승인)
+SCOPE_MIXED_PERIOD,store,firm-periods,4146,연결·별도 전환 후 1년 — TTM·전년동기 비교에 범위가 섞임
+IDENTITY_KRX_SUPPORTED,krx,firms,116,"기존 PROVISIONAL + KRX 상장 연속/폐지 정합 — 근거 보강(등급은 제안일 뿐, 승격 아님)"
+IDENTITY_OPEN,krx,firms,262,"법인 동일성 미확정(기존 UNRESOLVED·CONFLICT 또는 KRX 이상 신호) — 별도 관리, 엄격 표본 비포함"
+KRX_DELISTED_NOT_IN_L1,krx,firms,187,KRX 폐지 목록에 있으나 L1 관측 없음 187개사(비스팩 123) — 수집은 Gate 5-B(후속 승인)

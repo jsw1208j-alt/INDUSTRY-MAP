@@ -1,0 +1,66 @@
+{
+ "run_id": "g5b_20261208r6",
+ "code_head": "d8f47314d62ef0f0dcf4ee9b3252ee41577e5981",
+ "elapsed_s": 715,
+ "logical_hash": {
+  "l1_values": {
+   "rows": 50737793,
+   "sha256": "b9395e8bb77acfadfa26c03a58f40e33bdecd15afed2b53e6819f4764f9df63c"
+  },
+  "l1_rows": {
+   "rows": 27987397,
+   "sha256": "148900f1f69f96a4daea216637c2b6040868cf639b70b8fce9f94e1609edd2f1"
+  },
+  "l1_quarantine": {
+   "rows": 1172,
+   "sha256": "8526cfc5e2c514214f11a98ee7f35ca818a3a5348415bedaa67437b9fd605ce9"
+  },
+  "l2_values": {
+   "rows": 21325394,
+   "sha256": "3d3aefb8d02129d714587316d16e92663759db1567ab40b114403cdd0d83095f"
+  },
+  "core_long": {
+   "rows": 4690948,
+   "sha256": "00ee366da8dad5b8ec7dfe893fa17397fc4f2a4f47bbdfa9f2e860c2de2fae95"
+  }
+ },
+ "output_sha256": {
+  "fingerprint.json": "cff6633dddb5c80d88c7747dfde83497042b23a9fd747748cbfd0ee022cd438a",
+  "guards.log": "aaf3ed32f6c146f2d6afde6cbd5d67296d2ecbf158df599e064321a106fa554b",
+  "guards/accounting_quarantine.csv": "40a959cc3205a4bdcd693228eb7c425278211dba2a374fe9affcf789b0f4302c",
+  "guards/core_strict_flags.parquet": "02ff5c3618fc43067e2540b58d903502defee12777c13d5136929afa81224a41",
+  "guards/leak_antijoin.json": "629bac2bfb5a6b2b8a6d125fe04a22936058c98482bdcd747e0b1ea9f635228d",
+  "guards/magnitude_quarantine.csv": "94fc4c0610737aca24e47356052d8f8e68bf4bd5b85065720ac166bfe284c0a4",
+  "guards/magnitude_report_quarantine.csv": "4ccac256c5ec06d8e1c4ef89b8c75b098ca6f4f9a49ac2ad70a448148d6df8f6",
+  "guards/scope_transition_ledger.csv": "4f1217fac49f11e377be9239f3c752597872e650532b4ee6cb2027a5c23a38e4",
+  "guards/unit_scan_quarantine.csv": "7a0002653932615c29d2d99be827382dafe93d9b8965520b793cabef44d2b30c",
+  "guards/unit_scan_review.csv": "c79a756ed14c2886d706cf52b7d1e9b46ce2343a10e8c5339bd87c40ff410f56",
+  "hash_a.json": "6e2e28fdbc974a8d41c10a1555b16f3430bcfe9c5ecb5e44f0a44fcedf98d5b2",
+  "hash_b.json": "6e2e28fdbc974a8d41c10a1555b16f3430bcfe9c5ecb5e44f0a44fcedf98d5b2",
+  "hash_compare.json": "e492afc8f6e203fd740d3d66e8a5f1bc5b870482334626339af51404b7f5714e",
+  "holding.log": "d6ab49d2eae600e556f6d4e531ef4a22de373279fee84c0d6a15cfb5ba9d6318",
+  "holding_firms.csv": "4e6afce2ed4f7d9ccb019fcbd817d99c75bfd7a3a69d6798f06f0d233278bfd3",
+  "krx.log": "009f98b52b9e11db7bbb1e7ad8e130968de4ae2ec632d897b888654328cb434d",
+  "krx/krx_identity_classes.csv": "c974349b035a75a9d81f54b228f1ccbf918e885cf9429beb85058ea8d5b0c8c7",
+  "krx/krx_identity_review.csv": "0167a2d4954d5aaebe26b2741b9d3950f18a64798ce9a9a7b8a079ede330ba78",
+  "krx/krx_listing_intervals.csv": "1abffd1eb63b185b2936439d4790c86ffa5e1e42a51d776c64d2907f958ec776",
+  "krx/krx_missing_delisted.csv": "c2f9c771c7e87eb7233dbc6a19ac71cba897b7b21e88ffcbfac0a8ee2fc31cf1",
+  "krx/krx_summary.json": "e5ac18ec2a720e4573582567b204c32ad105bb8c790d42cd1acb0c33101cc255",
+  "krx/krx_survivorship_by_quarter.csv": "88eb5760ebf279a77f0762c6f5e87d7b9512768b340f4630b72bb387ac2fa3b4",
+  "l2_a.log": "42b9747c81b209b339d1ecc6b22a038688ad9cc0e11727f2c84394919bdd3c7e",
+  "l2_b.log": "fb783ccd26b178d36ed17e05e497e7ff1f4a3b515113d461b104d44867852264",
+  "metrics.log": "1e739c5d632a111dc9c213a120bf2f141381b36175828c22daa2a30bc8c50519",
+  "metrics/accounting.csv": "ccd95a6bcf1e7dc5340e0687800317e2c6411d8f39dcc2b718c5ca348c09914f",
+  "metrics/core_coverage.csv": "f66b8583471236670c07abf53ad39fd24c6da44a0c8a6df5f7588d9018baa40a",
+  "metrics/count_basis.csv": "aacaf673ff629b70cfed8384896c5e03545cd332311004e7680b26509c819a60",
+  "metrics/gate5a_summary.json": "eb47f2594640ba014cc0d4da623e6d2e03dc0cf38a6228ecdc418b8ea84ba643",
+  "metrics/identity_grades.csv": "bfd569c0e316f133b83dd663a3be1793b1be6e2d4f0f9b06d5bb96739ce2f4d6",
+  "metrics/identity_needs_krx.csv": "d97cb4ff2fdf9d84d027786a8ba7848d40c5458f89ecbaf8296f21138823a34d",
+  "metrics/m1_sample_reuse.csv": "c6ab977c0ed6818e7a845a84d5af8472b22e97155daec08745bab8b4e36aa131",
+  "metrics/pit_eligibility.csv": "bceca6b0aceb681ab45c2c2933fad1b7b0c3bb72e854f1982fe6e2607c449845",
+  "metrics/pit_u_ledger.csv": "6b8ed73087eeb995a88a74395c4e62530d2c4e877e419c66d57cae4f65c8c996",
+  "regen.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "store.duckdb": "c3739a23451ced4c43d8d4c30b068c0b76ccf119db477bac3f9783d14f2fd8cc",
+  "store.log": "fe77353f95478835a4a966915d097104b0a7c97975e79d696c37179b4124012d"
+ }
+}

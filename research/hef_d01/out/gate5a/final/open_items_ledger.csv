@@ -1,0 +1,10 @@
+id,audit_ref,item,reason_code,treatment,needed,needs_followup_approval
+OI-01,A09,정정판만 있고 원본이 없는 값(원본 접수 누락),NO_ORIGINAL_IN_HISTORY·SAME_DAY,EXCLUDED,DART 공시 목록·원본 XBRL 복원(API) — 후속 승인,True
+OI-02,A09,정정 미복원 차단 값,BLOCKED_AMENDMENT_NOT_RESTORED,EXCLUDED,정정 전 원본 XBRL 복원 — 후속 승인,True
+OI-03,A03,지주사 순수 매출 미확인,HOLDING_REVENUE_MISSING,MISSING,지주사 별도 매출 정의 확인 — 후속 승인,True
+OI-04,A08,KRX 법인 동일성 미확정,IDENTITY_OPEN,SEPARATE_MANAGEMENT,상호변경·합병 공시(DART) 확인 — 후속 승인,True
+OI-05,A08,L1 관측 없는 KRX 폐지 기업,KRX_DELISTED_NOT_IN_L1,NOT_COLLECTED,Gate 5-B 수집(비스팩 123개사 추가),True
+OI-06,A07,단위 급변 검토 대상(격리하지 않음),UNIT_SCAN_REVIEW,REVIEW,원천 보고서 대조 — 후속 승인,True
+OI-07,A11,API 키 교체·폐기 증명,KEY_ROTATION,DEFERRED_BY_CEO,CEO 후속 결정,True
+OI-08,A08,KRX 이용약관 확인(자료 이용 범위),KRX_TERMS,UNCHECKED,"법무 확인 — KRX 자료는 검증용으로만 사용, 제품 반입 금지",True
+OI-09,G5A-FINAL,3개 이상 연속 보고서의 동일 단위 오류,UNIT_SCAN_LIMIT,RESIDUAL_RISK,원천 대조 — 후속 승인(이웃 중앙값이 오염돼 검출 불가),True

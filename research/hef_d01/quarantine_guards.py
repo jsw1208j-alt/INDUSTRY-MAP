@@ -5,7 +5,9 @@
   accounting_quarantine.csv   자산=부채+자본 중대 불일치 키 (원화: 차이 >100만원 이고 >0.1%, 비원화: 정확 일치 아님)
   magnitude_quarantine.csv    원천 금액 단위 이상(MAGNITUDE_SUSPECT) 값의 원천 위치 (금액 없음)
   scope_transition_ledger.csv 연결·별도 전환 기간 원장
-  core_strict_flags.parquet   core_selected 전 행 + acct_quarantined · scope_mixed 열. strict 표본은 둘 다 False 인 행만.
+  unit_scan_quarantine.csv    인접 기간 비교로 찾은 기준 미만 단위 오류 의심 보고서 (값은 고치지 않고 격리) — unit_scan.py
+  unit_scan_review.csv        단위 오류인지 확정할 수 없는 급변 보고서 (격리하지 않음, 검토 대상)
+  core_strict_flags.parquet   core_selected 전 행 + acct_quarantined · scope_mixed · unit_quarantined 열. strict 표본은 셋 다 False 인 행만.
   leak_antijoin.json          격리 키가 strict 표본에 하나도 없음을 anti-join 으로 센 결과
 규칙
   - 연결·별도 전환이 기간 s 에 있으면 s 이상 s+1년 미만의 기간은 전년동기·직전4분기(TTM) 특성에 범위가 섞이므로 scope_mixed.
@@ -17,6 +19,8 @@ import os
 import sys
 
 import polars as pl
+
+import unit_scan
 
 KRW_MATERIAL_ABS = 10**6
 FLAGGED = "MAGNITUDE"
@@ -59,7 +63,8 @@ def main():
 
     acct = accounting_keys(W)
     del W
-    acct.write_csv(os.path.join(out, "accounting_quarantine.csv"))
+    # 행 순서는 실행마다 달라질 수 있어(unique·group_by) 정렬해서 써야 같은 입력에서 같은 바이트가 나온다
+    acct.sort(["stock_code", "period_end", "report_type", "scope", "currency"]).write_csv(os.path.join(out, "accounting_quarantine.csv"))
     acct_sel = K.select(sel_idx).join(acct.select(sel_idx), on=sel_idx, how="semi")
 
     ledger = SW.sort("stock_code", "period_end")
@@ -67,15 +72,23 @@ def main():
     pkey = ["stock_code", "fy_end_month", "period_end", "report_type"]
     mixed = scope_windows(K, SW)
 
+    uq, ur = unit_scan.scan(os.path.join(l2, "core_selected.parquet"))
+    unit_scan.write(uq, os.path.join(out, "unit_scan_quarantine.csv"))
+    unit_scan.write(ur, os.path.join(out, "unit_scan_review.csv"))
+    UQ = pl.DataFrame({k: [r[k] for r in uq] for k in ("stock_code", "period_end", "report_type")},
+                      schema={"stock_code": pl.String, "period_end": pl.String, "report_type": pl.String}).with_columns(pl.lit(True).alias("unit_quarantined"))
+    ukey = ["stock_code", "period_end", "report_type"]
     flags = (K.join(acct.select(sel_idx).with_columns(pl.lit(True).alias("acct_quarantined")), on=sel_idx, how="left")
              .join(mixed, on=pkey, how="left")
-             .with_columns(pl.col("acct_quarantined").fill_null(False), pl.col("scope_mixed").fill_null(False)))
+             .join(UQ, on=ukey, how="left")
+             .with_columns(pl.col("acct_quarantined").fill_null(False), pl.col("scope_mixed").fill_null(False), pl.col("unit_quarantined").fill_null(False)))
     flags.write_parquet(os.path.join(out, "core_strict_flags.parquet"))
-    strict = flags.filter(~pl.col("acct_quarantined") & ~pl.col("scope_mixed"))
+    strict = flags.filter(~pl.col("acct_quarantined") & ~pl.col("scope_mixed") & ~pl.col("unit_quarantined"))
     S_rows = int(K["n_rows"].sum())
     strict_rows = int(strict["n_rows"].sum())
     removed_acct = int(flags.filter(pl.col("acct_quarantined"))["n_rows"].sum())
     removed_mixed = int(flags.filter(pl.col("scope_mixed"))["n_rows"].sum())
+    removed_unit = int(flags.filter(pl.col("unit_quarantined"))["n_rows"].sum())
 
     # 단위 이상: L1 의 MAGNITUDE 행 위치와 L2 values 의 l1_refs 를 대조
     mag_rows = []
@@ -94,7 +107,7 @@ def main():
         present += pl.scan_parquet(f).filter(pl.col("l1_refs").is_in(refs)).select(pl.len()).collect().item()
     # 보고서 단위: 기준 초과 행이 있는 보고서(회사·기간·보고서종류)의 어떤 행도 L2 values·핵심표에 없어야 한다
     rep = M.select(["stock_code", "corp_name", "period_end", "report_type"]).filter(pl.col("stock_code").is_not_null()).unique() if M.height else pl.DataFrame(schema={"stock_code": pl.String, "corp_name": pl.String, "period_end": pl.String, "report_type": pl.String})
-    rep.write_csv(os.path.join(out, "magnitude_report_quarantine.csv"))
+    rep.sort(["stock_code", "period_end", "report_type"]).write_csv(os.path.join(out, "magnitude_report_quarantine.csv"))
     rkey = ["stock_code", "period_end", "report_type"]
     rep_l2 = 0
     for f in sorted(glob.glob(os.path.join(l2, "values", "*.parquet"))):
@@ -116,6 +129,10 @@ def main():
         "strict_rows": strict_rows,
         "strict_rows_removed_acct": removed_acct,
         "strict_rows_removed_scope_mixed": removed_mixed,
+        "unit_scan_quarantine_reports": len(uq),
+        "unit_scan_review_reports": len(ur),
+        "strict_rows_removed_unit_scan": removed_unit,
+        "strict_unit_scan_antijoin_leak": strict.join(UQ, on=ukey, how="semi").height,
         "strict_acct_antijoin_leak": strict.join(acct.select(sel_idx), on=sel_idx, how="semi").height,
         "strict_scope_mixed_antijoin_leak": strict.join(mixed, on=pkey, how="semi").height,
         "magnitude_values_all_roles": M.height,

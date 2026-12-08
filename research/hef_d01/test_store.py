@@ -292,6 +292,8 @@ class TestStore(unittest.TestCase):
         self.assertGreater(ids["STORE_RESTRICTION_ALL_PERIODS"], 0)
         self.assertLessEqual(ids["STORE_POST_HOLDING"], ids["STORE_ALL"])
         self.assertLessEqual(ids["STORE_POST_HOLDING_WITH_REASON"], ids["STORE_POST_HOLDING"])
+        self.assertEqual(sum(v for k, v in ids.items() if k.startswith("POST_HOLDING_RESTRICTION:")), ids["STORE_POST_HOLDING"])
+        self.assertFalse([k for k in ids if k.startswith("POST_HOLDING_RESTRICTION:") and k.endswith(":eligible") and ids[k]])
 
     def test_krx_macros_absent_without_krx_dir(self):
         with self.assertRaises(duckdb.Error):

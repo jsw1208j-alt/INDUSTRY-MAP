@@ -5,6 +5,8 @@
   739  저장소 fact_version 의 지주사 매출 값 중 보유 시작 기간 이후(period_end >= holding_from_period)
   748  저장소 fact_version 에서 use_restriction=REVENUE_DEFINITION_UNVERIFIED_HOLDING 인 전 기간 값
   743  제외 원장 요약의 NOT_PIT_ELIGIBLE:REVENUE_DEFINITION_UNVERIFIED_HOLDING — 한 행에 사유가 둘이면 grade_reason 이 우선(coalesce)이라 748 에서 빠진 행
+통화 규칙(G5A-REAUDIT-FIX-001 의무 2) 적용 뒤에는 XBRL 지주사 매출 값 64개가 CURRENCY_NOT_IN_SOURCE 를 먼저 달아 제한 코드 기준 숫자가 731/748/743 → 667/684/679 로 줄지만,
+739 행 모두 비적격인 점은 같다(POST_HOLDING_RESTRICTION 행으로 사유별 분해).
 사용: python holding_reconcile.py STORE.duckdb L2_DIR OUT.csv
 """
 import csv
@@ -36,10 +38,19 @@ def reconcile(con, l2_dir):
         ("STORE_DISTINCT_KEYS_POST_HOLDING", "fact_version", "위 739 의 (corp, period_end, value_kind, scope) 고유 키", "고유 키",
          q(f"SELECT count(*) FROM (SELECT DISTINCT f.corp_key, f.period_end, f.value_kind, f.scope {BASE} AND f.period_end >= e.holding_from_period)"), "같은 키에 api_latest·xbrl_original 두 판이 있어 행 수보다 적다"),
     ]
+    # 보유 시작 이후 739 행이 모두 비적격인지, 각 행이 어떤 제한 사유를 달고 있는지(통화 제한이 지주사 제한을 덮은 행 포함)
+    by = con.execute(f"SELECT coalesce(f.use_restriction, 'NONE'), f.pit_eligible, count(*) {BASE} AND f.period_end >= e.holding_from_period GROUP BY 1, 2 ORDER BY 3 DESC").fetchall()
+    for code, elig, n in by:
+        rows.append((f"POST_HOLDING_RESTRICTION:{code}:{'eligible' if elig else 'ineligible'}", "fact_version", f"739 행 중 use_restriction={code}, pit_eligible={elig}", "값 행", n,
+                     "다른 제한 사유(통화 미확인 등)가 먼저 걸린 행도 비적격이라 엄격 표본에 들어가지 않는다" if not elig and code != HOLD else ""))
     cols = ["basis_id", "table", "filter", "unit", "count", "note"]
     ids = {r[0]: r[4] for r in rows}
-    checks = [("748 = 731 + 보유 시작 이전 제한 행", ids["STORE_RESTRICTION_ALL_PERIODS"] == ids["STORE_POST_HOLDING_WITH_REASON"] + ids["STORE_RESTRICTION_BEFORE_HOLDING"]),
-              ("748 = 743 + 그림자 행", ids["STORE_RESTRICTION_ALL_PERIODS"] == ids["LEDGER_REASON_COALESCE"] + ids["LEDGER_REASON_SHADOWED"])]
+    n_post = ids["STORE_POST_HOLDING"]
+    n_elig = sum(n for code, elig, n in by if elig)
+    checks = [("보유 시작 이후 지주사 매출 739 행 중 적격 값 0", n_elig == 0),
+              ("제한 사유별 합 = 보유 시작 이후 행 수", sum(n for _, _, n in by) == n_post),
+              ("제한 전 기간 = 보유 시작 이후 제한 + 보유 시작 이전 제한", ids["STORE_RESTRICTION_ALL_PERIODS"] == ids["STORE_POST_HOLDING_WITH_REASON"] + ids["STORE_RESTRICTION_BEFORE_HOLDING"]),
+              ("제한 전 기간 = 원장 coalesce 집계 + 그림자 행", ids["STORE_RESTRICTION_ALL_PERIODS"] == ids["LEDGER_REASON_COALESCE"] + ids["LEDGER_REASON_SHADOWED"])]
     return cols, rows, checks
 
 

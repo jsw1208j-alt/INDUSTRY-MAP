@@ -15,14 +15,14 @@ PER = [("2020-03-31", "1분기보고서"), ("2020-06-30", "반기보고서"), ("
        ("2021-03-31", "1분기보고서"), ("2021-06-30", "반기보고서"), ("2021-09-30", "3분기보고서"), ("2021-12-31", "사업보고서")]
 
 
-def sel(code, metric, role, vals, periods=PER):
-    return [dict(stock_code=code, scope_selected="CFS", period_end=pe, report_type=rt, metric=metric, role=role, value_int=v)
+def sel(code, metric, role, vals, periods=PER, scope="CFS", cur="KRW"):
+    return [dict(stock_code=code, scope=scope, currency=cur, scope_selected=scope, period_end=pe, report_type=rt, metric=metric, role=role, value_int=v)
             for (pe, rt), v in zip(periods, vals) if v is not None]
 
 
 def run(rows):
     d = tempfile.mkdtemp()
-    p = os.path.join(d, "core_selected.parquet")
+    p = os.path.join(d, "core_long.parquet")
     pl.DataFrame(rows).write_parquet(p)
     return unit_scan.scan(p), d, p
 
@@ -90,6 +90,29 @@ class TestScan(unittest.TestCase):
         self.assertEqual(back, [int(100e9)])
 
 
+class TestScopeCurrencySeries(unittest.TestCase):
+    def test_scope_switch_level_change_is_not_a_unit_error(self):
+        # 연결(CFS)과 별도(OFS) 값 수준이 1000배 달라도 범위별 시리즈로 나누면 단위 오류가 아니다.
+        cfs = [100e9] * 8
+        ofs = [100e6] * 8
+        rows = sel("000001", "assets", "cur_balance", cfs, scope="CFS") + sel("000001", "assets", "cur_balance", ofs, scope="OFS")
+        (q, r), _, _ = run(rows)
+        self.assertEqual((q, r), ([], []))
+
+    def test_error_in_one_scope_is_scoped_to_that_scope_and_currency(self):
+        a = [100e6] * 8; a[3] = 100e9
+        rows = (sel("000001", "assets", "cur_balance", a, scope="CFS") + sel("000001", "assets", "cur_balance", [100e6] * 8, scope="OFS")
+                + sel("000001", "assets", "cur_balance", [5e6] * 8, scope="CFS", cur="USD"))
+        (q, r), _, _ = run(rows)
+        self.assertEqual([(x["scope"], x["currency"], x["period_end"]) for x in q], [("CFS", "KRW", "2020-12-31")])
+
+    def test_mixed_currency_series_do_not_neighbor_each_other(self):
+        # 같은 범위에서 통화가 바뀌면(KRW→USD) 값 수준이 달라도 이웃으로 비교하지 않는다
+        rows = sel("000001", "assets", "cur_balance", [100e9] * 4 + [None] * 4, cur="KRW") + sel("000001", "assets", "cur_balance", [None] * 4 + [100e6] * 4, cur="USD")
+        (q, r), _, _ = run(rows)
+        self.assertEqual((q, r), ([], []))
+
+
 class TestGuardsIntegration(unittest.TestCase):
     def test_strict_excludes_unit_scan_report_and_antijoin_zero(self):
         d = tempfile.mkdtemp()
@@ -103,6 +126,7 @@ class TestGuardsIntegration(unittest.TestCase):
                       "currency": ["KRW"], "assets__cur_balance": [1], "liabilities__cur_balance": [1], "equity__cur_balance": [0]}).write_parquet(os.path.join(l2, "l2_core_wide.parquet"))
         a = [100e6] * 8; a[3] = 100e9
         rows = [dict(r, scope="CFS", fy_end_month="12", currency="KRW") for r in sel("000001", "assets", "cur_balance", a)]
+        pl.DataFrame(rows).write_parquet(os.path.join(l2, "core_long.parquet"))
         pl.DataFrame(rows).write_parquet(os.path.join(l2, "core_selected.parquet"))
         pl.DataFrame({"stock_code": [], "fy_end_month": [], "period_end": [], "report_type": [], "scope_selected": [], "prev_scope": []},
                      schema={k: pl.String for k in ("stock_code", "fy_end_month", "period_end", "report_type", "scope_selected", "prev_scope")}).write_parquet(os.path.join(l2, "scope_switches.parquet"))

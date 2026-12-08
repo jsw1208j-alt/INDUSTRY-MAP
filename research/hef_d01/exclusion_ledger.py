@@ -43,12 +43,20 @@ def main():
             "RCEPT_NOT_ORIGINAL": "값 출처가 원본 접수번호가 아님(U)", "UNKNOWN_AMEND_TAG": "알 수 없는 정정 태그(U)",
             "NON_DEC_FY": "12월 결산 외 — 시험 범위 밖(비적격)",
             "REVENUE_DEFINITION_UNVERIFIED_HOLDING": "지주사 합성 매출 — 순수 매출 확인 전까지 결측 처리",
-            "CURRENCY_INHERITED_UNCONFIRMED": "XBRL 통화가 같은 기간 보고서에서 이어받은 값으로 미확인 — 제외"}
+            "CURRENCY_NOT_IN_SOURCE": "XBRL 원본 값에는 통화·단위 정보가 없어 원천에서 확인되지 않음 — 상속·추정 없이 엄격 표본에서 제외(G5A-REAUDIT-FIX-001 의무 2)"}
     for r, n, k in inel:
         total("NOT_PIT_ELIGIBLE:" + r, "store", "values", n, desc.get(r, r))
     for r, stock, pe, n in q("""SELECT coalesce(grade_reason, use_restriction, 'UNSPECIFIED'), stock_code, period_end, count(*)
                                 FROM fact_version WHERE NOT pit_eligible GROUP BY ALL ORDER BY 1,2,3"""):
         add("NOT_PIT_ELIGIBLE:" + r, "store", stock, pe, "", "", n)
+    # --- 시점별 PIT 격리 이력 (그 시점에 알 수 있던 정보만으로 계산) — 원장(사후 QC)과 별도 층
+    for rule, nrow, nopen, nkeys in q("""SELECT rule, count(*), count(*) FILTER (WHERE flagged_until IS NULL), count(DISTINCT corp_key||period_end)
+                                        FROM pit_flag_history GROUP BY 1 ORDER BY 1"""):
+        total("PIT_FLAG:" + rule, "store.pit_flag_history", "intervals", nrow,
+              f"시점별 격리 구간 {nrow}개(미해제 {nopen}, 기업·기간 {nkeys}) — strict_value_asof 가 사용. 사후 원장과 달리 t 이후 공시를 보지 않음")
+    for rule, stock, pe, f, u in q("""SELECT h.rule, e.stock_code, h.period_end, h.flagged_from, coalesce(h.flagged_until,'') FROM pit_flag_history h
+                                      JOIN entity e ON e.corp_code=h.corp_key ORDER BY 1,2,3,4"""):
+        add("PIT_FLAG:" + rule, "store.pit_flag_history", stock, pe, "", "", 0, f"from={f} until={u}")
     # --- 정정 미복원 차단 (시점 ASOF)
     blk = q(f"""SELECT en.stock_code, v.period_end, v.scope, count(*) FROM value_asof('{asof}') v LEFT JOIN entity en ON en.corp_code=v.corp_key
                 WHERE v.status='BLOCKED_AMENDMENT_NOT_RESTORED' GROUP BY ALL ORDER BY 1,2""")
@@ -64,27 +72,27 @@ def main():
         add("HOLDING_REVENUE_MISSING", "firm", h["stock_code"], h.get("holding_from_period", ""), "", "", int(h.get("e2_rows") or 0), h.get("corp_name", ""))
     # --- 가드: 회계·범위·단위
     acct = rd(os.path.join(guards, "accounting_quarantine.csv"))
-    total("ACCOUNTING_MISMATCH", "guards", "report-scope keys", len(acct), "자산≠부채+자본 중대 불일치(원화 >100만원·0.1%, 비원화 정확 일치 아님)")
+    total("ACCOUNTING_MISMATCH", "guards", "report-scope keys", len(acct), "[사후 QC] 자산≠부채+자본 중대 불일치(원화 >100만원·0.1%, 비원화 정확 일치 아님)")
     for a in acct:
         add("ACCOUNTING_MISMATCH:" + a["kind"], "guards", a["stock_code"], a["period_end"], a["report_type"], a["scope"], 0, a["currency"])
     mag = rd(os.path.join(guards, "magnitude_report_quarantine.csv"))
-    total("MAGNITUDE_REPORT", "guards", "reports", len(mag), "2,000조원 이상 값이 있는 보고서 — 보고서 단위 격리(원천 ×1e6 오류, 미보정)")
+    total("MAGNITUDE_REPORT", "guards", "reports", len(mag), "[사후 QC] 2,000조원 이상 값이 있는 보고서 — 보고서 단위 격리(원천 ×1e6 오류, 미보정)")
     for m in mag:
         add("MAGNITUDE_REPORT", "guards", m["stock_code"], m["period_end"], m["report_type"], "", 0, m.get("corp_name", ""))
     uq, ur = rd(os.path.join(guards, "unit_scan_quarantine.csv")), rd(os.path.join(guards, "unit_scan_review.csv"))
-    total("UNIT_SCAN_QUARANTINE", "guards", "reports", len(uq), "인접 기간 비교 단위 오류 의심(10^3·10^6 대역 또는 자산 100배↑ 급변·복귀) — 보고서 단위 격리")
+    total("UNIT_SCAN_QUARANTINE", "guards", "reports", len(uq), "[사후 QC] 인접 기간 비교 단위 오류 의심(범위·통화별; 10^3·10^6 대역 또는 자산 100배↑ 급변·복귀) — 보고서 단위 격리")
     total("UNIT_SCAN_REVIEW", "guards", "reports", len(ur), "급변이나 단위 오류로 확정 못 함 — 격리하지 않고 검토(원천 대조는 후속 승인)")
     for u in uq:
         add("UNIT_SCAN_QUARANTINE", "guards", u["stock_code"], u["period_end"], u["report_type"], "", 0, u["kinds"])
     for u in ur:
         add("UNIT_SCAN_REVIEW", "guards", u["stock_code"], u["period_end"], u["report_type"], "", 0, u["kinds"])
     sm = c.execute("SELECT count(*) FROM q_scope_mixed").fetchone()[0]
-    total("SCOPE_MIXED_PERIOD", "store", "firm-periods", sm, "연결·별도 전환 후 1년 — TTM·전년동기 비교에 범위가 섞임")
+    total("SCOPE_MIXED_PERIOD", "store", "firm-periods", sm, "[사후 QC] 연결·별도 전환 후 1년 — TTM·전년동기 비교에 범위가 섞임")
     # --- KRX 법인 동일성
     rev = rd(os.path.join(krx, "krx_identity_review.csv"))
     sup, openid = identity_rules.split(rev)
     total("IDENTITY_KRX_SUPPORTED", "krx", "firms", len(sup), "기존 PROVISIONAL + KRX 상장 연속/폐지 정합 — 근거 보강(등급은 제안일 뿐, 승격 아님)")
-    total("IDENTITY_OPEN", "krx", "firms", len(openid), "법인 동일성 미확정(기존 UNRESOLVED·CONFLICT 또는 KRX 이상 신호) — 별도 관리, 엄격 표본 비포함")
+    total("IDENTITY_OPEN", "krx", "firms", len(openid), "[사후 QC] 법인 동일성 미확정(기존 UNRESOLVED·CONFLICT 또는 KRX 이상 신호) — 별도 관리, 엄격 표본 비포함")
     for r in rev:
         add("IDENTITY_KRX_SUPPORTED" if r in sup else "IDENTITY_OPEN", "krx", r["stock_code"], "", "", "", 0,
             f"{r['grade']}→{r['krx_proposed_grade']}|{r['krx_evidence_class']}")

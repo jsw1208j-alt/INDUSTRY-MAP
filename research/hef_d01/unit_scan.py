@@ -3,9 +3,9 @@
 2e15 절대 기준(parse_bulk MAGNITUDE_SUSPECT)에 걸리지 않는 '기준 미만' 단위 오류를 찾는다.
 값은 고치지 않는다. 의심 보고서(회사·기간·보고서종류)를 통째로 격리 목록에 올릴 뿐이다.
 
-대상 시계열(core_selected, 선택 범위 기준, |값|>0)
+대상 시계열(core_long, |값|>0) — 시리즈 키는 (회사, 연결·별도 범위, 통화, 지표). 범위·통화가 다른 값끼리는 이웃이 아니다 (G5A-REAUDIT-FIX-001 의무 4).
   assets(cur_balance) · liabilities(cur_balance) · revenue(cur_3m)
-이웃 정의: 같은 회사에서 분기 번호 차이 1..3 안에 있는 앞·뒤 보고서 각 최대 3개. 한쪽 이웃이 2개 미만이면 그쪽은 '없음'.
+이웃 정의: 같은 시리즈에서 분기 번호 차이 1..3 안에 있는 앞·뒤 보고서 각 최대 3개. 한쪽 이웃이 2개 미만이면 그쪽은 '없음'.
 각 쪽 기준값 = 이웃 중앙값. 한쪽의 이웃들 사이 최대/최소 > 10 이면 그쪽은 안정적이지 않으므로 '없음' 으로 본다.
 단위 이탈 판정(지표별)
   (자산 한정) 양쪽 모두 100배 이상 같은 방향으로 이탈 후 복귀(SPIKE_STRONG)도 단위 이탈과 같이 본다
@@ -87,29 +87,29 @@ def scan_series(rows):
     return out
 
 
+def decide(ms):
+    """한 보고서의 지표별 판정 {metric: info} → QUARANTINE | REVIEW. 자산이 단위 이탈이거나 세 지표 중 둘 이상이 단위 이탈이면 격리, 아니면 검토."""
+    band = {m: i for m, i in ms.items() if i["kind"] in ("BOTH", "EDGE") or (m == "assets" and i["kind"] == "SPIKE_STRONG")}
+    return "QUARANTINE" if ("assets" in band or len(band) >= 2) else "REVIEW"
+
+
 def scan(selected_path: str):
-    """core_selected.parquet → (quarantine rows, review rows)."""
+    """core_long.parquet(범위·통화 열 필요) → (quarantine rows, review rows)."""
     lf = (pl.scan_parquet(selected_path)
           .filter(pl.col("value_int").is_not_null() & (pl.col("value_int") != 0))
           .filter(pl.any_horizontal([(pl.col("metric") == m) & (pl.col("role") == r) for m, r in METRICS]))
-          .select("stock_code", "period_end", "report_type", "metric", pl.col("value_int").abs().cast(pl.Float64).alias("v")))
-    D = lf.group_by(["stock_code", "period_end", "report_type", "metric"]).agg(pl.col("v").max()).sort("stock_code", "period_end").collect()
+          .select("stock_code", "scope", "currency", "period_end", "report_type", "metric", pl.col("value_int").abs().cast(pl.Float64).alias("v")))
+    D = (lf.group_by(["stock_code", "scope", "currency", "period_end", "report_type", "metric"]).agg(pl.col("v").max())
+         .sort("stock_code", "scope", "currency", "period_end", "report_type", "metric").collect())
     hits = {}   # (stock, pe, rt) -> {metric: info}
-    for (stock, metric), g in D.group_by(["stock_code", "metric"], maintain_order=True):
+    for (stock, scope, cur, metric), g in D.group_by(["stock_code", "scope", "currency", "metric"], maintain_order=True):
         rows = sorted(((qidx(pe), pe, rt, v) for pe, rt, v in zip(g["period_end"], g["report_type"], g["v"])), key=lambda r: (r[0], r[2]))
         for (pe, rt), info in scan_series(rows).items():
-            hits.setdefault((stock, pe, rt), {})[metric] = info
+            hits.setdefault((stock, scope, cur, pe, rt), {})[metric] = info
     quarantine, review = [], []
-    for (stock, pe, rt), ms in sorted(hits.items()):
-        band = {m: i for m, i in ms.items() if i["kind"] in ("BOTH", "EDGE") or (m == "assets" and i["kind"] == "SPIKE_STRONG")}
-        assets_hit = "assets" in band
-        # 매출만 EDGE 이거나 매출만 단위 이탈이면 검토
-        n_band = len(band)
-        if assets_hit or n_band >= 2:
-            cls = "QUARANTINE"
-        else:
-            cls = "REVIEW"
-        row = {"stock_code": stock, "period_end": pe, "report_type": rt, "decision": cls,
+    for (stock, scope, cur, pe, rt), ms in sorted(hits.items()):
+        cls = decide(ms)
+        row = {"stock_code": stock, "scope": scope, "currency": cur, "period_end": pe, "report_type": rt, "decision": cls,
                "metrics": ";".join(sorted(ms)), "kinds": ";".join(f"{m}:{ms[m]['kind']}" for m in sorted(ms)),
                "ratio_prev": _fmt(next((ms[m]["ratio_prev"] for m in ("assets", "liabilities", "revenue") if m in ms and ms[m]["ratio_prev"]), None)),
                "ratio_next": _fmt(next((ms[m]["ratio_next"] for m in ("assets", "liabilities", "revenue") if m in ms and ms[m]["ratio_next"]), None))}
@@ -121,7 +121,7 @@ def _fmt(x):
     return "" if x is None else f"{x:.6g}"
 
 
-FIELDS = ["stock_code", "period_end", "report_type", "decision", "metrics", "kinds", "ratio_prev", "ratio_next"]
+FIELDS = ["stock_code", "scope", "currency", "period_end", "report_type", "decision", "metrics", "kinds", "ratio_prev", "ratio_next"]
 
 
 def write(rows, path):

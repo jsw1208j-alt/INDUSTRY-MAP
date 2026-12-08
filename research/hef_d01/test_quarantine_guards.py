@@ -57,8 +57,10 @@ class TestEndToEnd(unittest.TestCase):
         W = wide([("000002", "KRW", 10_000_000_000, 6_000_000_000, 3_000_000_000)])
         W.write_parquet(os.path.join(l2, "l2_core_wide.parquet"))
         sel = dict(scope="CFS", fy_end_month="12", report_type="사업보고서", currency="KRW", metric="assets", role="cur_balance", value_int=1)
-        pl.DataFrame([dict(sel, stock_code="000002", period_end="2020-12-31"),
-                      dict(sel, stock_code="000003", period_end="2020-12-31")]).write_parquet(os.path.join(l2, "core_selected.parquet"))
+        SEL = pl.DataFrame([dict(sel, stock_code="000002", period_end="2020-12-31"),
+                            dict(sel, stock_code="000003", period_end="2020-12-31")])
+        SEL.write_parquet(os.path.join(l2, "core_selected.parquet"))
+        SEL.write_parquet(os.path.join(l2, "core_long.parquet"))     # 단위 오류 탐색은 core_long(범위·통화별)을 읽는다
         pl.DataFrame({"stock_code": ["000003"], "fy_end_month": ["12"], "period_end": ["2020-12-31"], "report_type": ["사업보고서"],
                       "scope_selected": ["CFS"], "prev_scope": ["OFS"]}).write_parquet(os.path.join(l2, "scope_switches.parquet"))
         r = subprocess.run([sys.executable, os.path.join(HERE, "quarantine_guards.py"), l1, l2, out], capture_output=True, text=True)

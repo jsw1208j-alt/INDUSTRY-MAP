@@ -2,7 +2,8 @@
 
 v0.2 변경 (감사 G4-A01~A03)
 - 통화·단위: fshist 기간별 통화(cur)를 그대로 저장. 통화 미확인 값은 pit_eligible=false·CURRENCY_UNCONFIRMED 로 격리.
-  XBRL 원본 복원값은 통화 필드가 없어 같은 기업·기간 fshist 통화를 문맥으로 쓰고 근거(currency_basis)를 남긴다.
+  XBRL 원본 복원값은 통화 필드가 없다. 같은 기업·기간 fshist 통화를 상속하지 않는다(전면 금지) — 통화는 NULL, pit_eligible=false,
+  use_restriction=CURRENCY_NOT_IN_SOURCE. 같은 기간 통화는 currency_hint 에 감사용으로만 남긴다. pit_eligible 값은 currency_basis='fshist.cur'(API 응답의 통화 필드)뿐이다.
 - 법인 키(corp_key): api_latest·xbrl_original = 기존 561 corp_code. bulk_latest = 식별 등급 VERIFIED_CURRENT_LINK 인
   종목코드의 corp_code, 그 외는 'UNRESOLVED:<종목코드>' → 종목코드만으로 서로 다른 법인의 판이 합쳐지지 않는다.
   기존 561 corp_code 와 고유번호 연결표 corp_code 가 다르면 entity.corp_code_conflict=true.
@@ -22,9 +23,10 @@ import duckdb
 import polars as pl
 
 import identity_rules
+import pit_flags
 from versioning import KNOWN_TAGS, classify_title, currency_unit, grade_version
 
-STORE_VERSION = "hfvs-proto-0.3.3"
+STORE_VERSION = "hfvs-proto-0.4.0"
 Q = {"11013": (1, "03"), "11012": (2, "06"), "11014": (3, "09"), "11011": (4, "12")}
 LAST_DAY = {"03": "31", "06": "30", "09": "30", "12": "31"}
 KEY = "corp_key, period_end, scope, item_std, value_kind, currency, unit"
@@ -56,6 +58,7 @@ FV_SCHEMA = {k: pl.String for k in [
     "source", "corp_key", "corp_code", "stock_code", "period_end", "scope", "statement_raw", "item_code", "item_std",
     "value_kind", "currency", "unit", "currency_basis", "rcept_no", "original_rcept_no", "amend_tags", "published_at",
     "available_at", "grade", "grade_reason", "use_restriction", "source_ref", "ingested_at", "transform_version"]}
+FV_SCHEMA["currency_hint"] = pl.String
 FV_SCHEMA.update({"fiscal_year": pl.Int32, "fiscal_q": pl.Int8, "value": pl.Int64, "pit_eligible": pl.Boolean})
 
 
@@ -73,6 +76,23 @@ def flush(con, rows, table):
         con.execute(f"CREATE TABLE {table} AS SELECT * FROM batch_df")
     con.unregister("batch_df")
     rows.clear()
+
+
+# 격리 원장 → 조회 연결표 (G5A-REAUDIT-FIX-001 의무 4). 파일마다 어디에 연결되는지(또는 왜 조회와 무관한지)를 명시한다.
+#   QC       : q_ 테이블로 읽혀 qc_strict_value_asof 에 쓰인다(사후 판정)
+#   PIT      : 같은 규칙을 시점별로 다시 계산한 pit_flag_history 가 strict_value_asof 에 쓰인다(원장 파일은 비교·감사용)
+#   NONE     : 조회에 쓰지 않는 문서·검토용 파일(사유 명시)
+LEDGER_WIRING = (
+    # (파일, 적재 테이블, 연결 매크로, 구분, 사유)
+    ("accounting_quarantine.csv", "q_accounting", "qc_strict_value_asof", "QC", "사후 회계 불일치 원장; 시점별 판정은 pit_flag_history ACCOUNTING_MISMATCH"),
+    ("core_strict_flags.parquet", "q_scope_mixed", "qc_strict_value_asof", "QC", "scope_mixed 열만 적재; 시점별 판정은 pit_flag_history SCOPE_MIXED"),
+    ("unit_scan_quarantine.csv", "q_unit_scan", "qc_strict_value_asof", "QC", "범위·통화 키; 시점별 판정은 pit_flag_history UNIT_SCAN"),
+    ("magnitude_report_quarantine.csv", "q_magnitude_report", "qc_strict_value_asof", "QC", "크기 이상 보고서 13건; 시점별 판정은 pit_flag_history MAGNITUDE"),
+    ("magnitude_quarantine.csv", None, None, "NONE", "값 단위 원천 위치 원장. 해당 값은 build_l2 가 L2 에 넣지 않는다(leak_antijoin.json 이 증명) — 조회 대상 값이 없음"),
+    ("scope_transition_ledger.csv", None, None, "NONE", "연결·별도 전환 기간 기록(문서). 격리 판정은 SCOPE_MIXED 가 한다"),
+    ("unit_scan_review.csv", None, None, "NONE", "단위 오류 확정 불가 급변 보고서. 격리하지 않고 검토 대상으로만 남긴다(설계)"),
+    ("leak_antijoin.json", None, None, "NONE", "격리 키가 표본에 없음을 센 검증 결과 파일"),
+)
 
 
 def main():
@@ -165,7 +185,7 @@ def main():
                              "scope": v["fs"], "statement_raw": sj, "item_code": item,
                              "item_std": item.replace("ifrs_", "ifrs-full_", 1) if item.startswith("ifrs_") else item,
                              "value_kind": role, "value": arr[0], "currency": cur, "unit": unit,
-                             "currency_basis": "fshist.cur" if cur else "MISSING", "rcept_no": v["rcept_no"],
+                             "currency_basis": "fshist.cur" if cur else "MISSING", "currency_hint": None, "rcept_no": v["rcept_no"],
                              "original_rcept_no": g["original_rcept_no"], "amend_tags": g["amend_tags"],
                              "published_at": iso(g["available_at"]), "available_at": iso(g["available_at"]),
                              "grade": g["grade"], "grade_reason": g["reason"], "pit_eligible": eligible,
@@ -174,7 +194,6 @@ def main():
                              "ingested_at": v.get("fetched"), "transform_version": STORE_VERSION})
             if len(rows) > 200_000:
                 flush(con, rows, "fact_version")
-    nonkrw_slugs = {k[0] for k, v in cur_ctx.items() if v != "KRW"}
     xr = json.load(open(os.path.join(M1, "xbrl_restored.json"), encoding="utf-8"))
     for key, v in xr.items():
         slug, per = key.split("|")
@@ -186,10 +205,10 @@ def main():
         if rc is None:
             continue
         g = grade_version(v["rcept_no"], fp.get(slug, []), y, rc)
-        cur, unit, cur_flag = currency_unit(cur_ctx.get((slug, y, rc)))
-        if cur_flag is None and slug in nonkrw_slugs:
-            # 원본 XBRL 의 통화는 당시 원문 단위가 아니라 같은 기간 최신 fshist 통화에서 온다. KRW 만 쓴 회사에만 그 상속을 허용한다.
-            cur, unit, cur_flag = None, "UNCONFIRMED", "CURRENCY_INHERITED_UNCONFIRMED"
+        # 원본 XBRL 복원값에는 통화·단위 필드가 없다. 같은 기간 fshist 통화를 가져다 쓰는 상속은 전면 금지한다 (G5A-REAUDIT-FIX-001 의무 2).
+        # 같은 기간 통화는 감사용 힌트(currency_hint)로만 남기고 키·조회·적격 판정에는 쓰지 않는다.
+        hint, _, _ = currency_unit(cur_ctx.get((slug, y, rc)))
+        cur, unit, cur_flag = None, "UNCONFIRMED", "CURRENCY_NOT_IN_SOURCE"
         is_orig = g["grade"] in ("A2", "A2R")
         revenue_holding = c["stock_code"] in holding_codes
         for scope, facts in (v.get("facts") or {}).items():
@@ -202,7 +221,7 @@ def main():
                              "stock_code": c["stock_code"], "fiscal_year": int(y), "fiscal_q": Q[rc][0],
                              "period_end": f"{y}-{mm}-{LAST_DAY[mm]}", "scope": scope, "statement_raw": "IS",
                              "item_code": item, "item_std": item, "value_kind": kind, "value": val, "currency": cur,
-                             "unit": unit, "currency_basis": "context:fshist.cur(same period)" if cur else "MISSING",
+                             "unit": unit, "currency_basis": "NOT_IN_SOURCE", "currency_hint": hint,
                              "rcept_no": v["rcept_no"], "original_rcept_no": g["original_rcept_no"],
                              "amend_tags": g["amend_tags"], "published_at": iso(g["available_at"]),
                              "available_at": iso(g["available_at"]), "grade": "A1" if is_orig else "U",
@@ -259,16 +278,27 @@ def main():
              list(DISTINCT source ORDER BY source) AS sources, list(DISTINCT value) AS candidate_values
       FROM u GROUP BY ALL""")
     con.execute(VALUE_ASOF_SQL)
+    # ------------------------------------------------------------------------------------------------------------------
+    # 격리는 두 층으로 나눈다 (G5A-REAUDIT-FIX-001 의무 1).
+    #  (가) 시점별 PIT 판정 pit_flag_history — 그 시점에 공시되어 있던 값만으로 규칙을 계산한 구간 이력. strict_value_asof(t) 가 쓴다.
+    #  (나) 사후 QC 원장 q_* — 전체 기간 데이터를 보고 만든 판정(이웃 값이 t 이후일 수 있음). qc_strict_value_asof(t) 만 쓴다.
+    #       연구 표본을 사후에 정리할 때만 쓰고 시점 t 의 정보로 취급하지 않는다.
+    # ------------------------------------------------------------------------------------------------------------------
+    n_flags = pit_flags.build(con)
     G = os.path.abspath(GUARDS)
     con.execute(f"""CREATE TABLE q_accounting AS
       SELECT stock_code::VARCHAR AS stock_code, scope, period_end, currency, kind
       FROM read_csv('{G}/accounting_quarantine.csv', header=true, types={{'stock_code': 'VARCHAR'}})""")
     con.execute(f"""CREATE TABLE q_unit_scan AS
+      SELECT DISTINCT stock_code::VARCHAR AS stock_code, scope::VARCHAR AS scope, currency::VARCHAR AS currency, period_end::VARCHAR AS period_end
+      FROM read_csv('{G}/unit_scan_quarantine.csv', header=true, types={{'stock_code': 'VARCHAR', 'scope': 'VARCHAR', 'currency': 'VARCHAR', 'period_end': 'VARCHAR'}})""")
+    con.execute(f"""CREATE TABLE q_magnitude_report AS
       SELECT DISTINCT stock_code::VARCHAR AS stock_code, period_end::VARCHAR AS period_end
-      FROM read_csv('{G}/unit_scan_quarantine.csv', header=true, types={{'stock_code': 'VARCHAR', 'period_end': 'VARCHAR'}})""")
+      FROM read_csv('{G}/magnitude_report_quarantine.csv', header=true, types={{'stock_code': 'VARCHAR', 'period_end': 'VARCHAR'}})
+      WHERE stock_code IS NOT NULL AND stock_code <> ''""")
     con.execute(f"""CREATE TABLE q_scope_mixed AS
       SELECT DISTINCT stock_code, period_end FROM read_parquet('{G}/core_strict_flags.parquet') WHERE scope_mixed""")
-    # 법인 동일성 미확정 종목(IDENTITY_OPEN): 엄격 조회에서 뺀다. KRX 검토 파일이 없으면 비어 있다(판정 근거 없음).
+    # 법인 동일성 미확정 종목(IDENTITY_OPEN): 사후 QC. KRX 검토 파일이 없으면 비어 있다(판정 근거 없음).
     con.execute("CREATE TABLE q_identity_open(stock_code VARCHAR)")
     if KRX:
         with open(os.path.join(KRX, "krx_identity_review.csv"), encoding="utf-8-sig", newline="") as fh:
@@ -280,18 +310,28 @@ def main():
              CASE WHEN holding_known_from IS NOT NULL AND holding_known_from < t THEN 'HOLDING' ELSE 'GENERAL' END AS entity_class,
              holding_from_period, holding_known_from
       FROM entity""")
-    # 분석 엔진용 강제 조회: 격리된 값은 이 매크로로는 나오지 않는다 (G5-AUDIT A12·A07·A04).
-    #  - 정정 미복원·충돌(status != OK)  - 회계 중대 불일치 키  - 연결·별도 전환 영향 기간  - 지주사의 매출  - 인접 기간 단위 오류 의심 보고서
+    # (가) 시점별 PIT 강제 조회 — t 이전에 알 수 있던 격리만 적용한다. 미래 공시가 더해져도 t 시점 결과는 변하지 않는다.
+    #  - 정정 미복원·충돌(status != OK)  - 지주사 매출(holding_known_from 이후)  - pit_flag_history 의 회계 불일치·단위 오류·크기 이상·범위 혼합
     con.execute("""CREATE MACRO strict_value_asof(t) AS TABLE
       SELECT v.* FROM value_asof(t) v
       JOIN entity en ON en.corp_code = v.corp_key
       JOIN entity_class_asof(t) c ON c.stock_code = en.stock_code
       WHERE v.status = 'OK'
         AND NOT (c.entity_class = 'HOLDING' AND v.item_std = 'ifrs-full_Revenue')
-        AND NOT EXISTS (SELECT 1 FROM q_accounting a WHERE a.stock_code = en.stock_code AND a.scope = v.scope
+        AND NOT EXISTS (SELECT 1 FROM pit_flag_history f
+                        WHERE f.corp_key = v.corp_key AND f.period_end = v.period_end
+                          AND (f.scope = '*' OR f.scope = v.scope) AND (f.currency = '*' OR f.currency = v.currency)
+                          AND f.flagged_from < t AND (f.flagged_until IS NULL OR f.flagged_until >= t))""")
+    # (나) 사후 QC 조회 — (가)에 전체 기간 원장(회계·단위 오류·크기·범위 혼합·식별 미확정)을 더한다. 시점 t 의 정보가 아니다.
+    con.execute("""CREATE MACRO qc_strict_value_asof(t) AS TABLE
+      SELECT v.* FROM strict_value_asof(t) v
+      JOIN entity en ON en.corp_code = v.corp_key
+      WHERE NOT EXISTS (SELECT 1 FROM q_accounting a WHERE a.stock_code = en.stock_code AND a.scope = v.scope
                         AND a.period_end = v.period_end AND a.currency = v.currency)
         AND NOT EXISTS (SELECT 1 FROM q_scope_mixed m WHERE m.stock_code = en.stock_code AND m.period_end = v.period_end)
-        AND NOT EXISTS (SELECT 1 FROM q_unit_scan u WHERE u.stock_code = en.stock_code AND u.period_end = v.period_end)
+        AND NOT EXISTS (SELECT 1 FROM q_unit_scan u WHERE u.stock_code = en.stock_code AND u.period_end = v.period_end
+                        AND u.scope = v.scope AND u.currency = v.currency)
+        AND NOT EXISTS (SELECT 1 FROM q_magnitude_report g WHERE g.stock_code = en.stock_code AND g.period_end = v.period_end)
         AND NOT EXISTS (SELECT 1 FROM q_identity_open o WHERE o.stock_code = en.stock_code)""")
     if KRX:
         # 시점 t 의 KRX 상장 종목. 이전상장은 상장 중단이 아니고, 폐지일 당일은 상장이 아니다. 거래정지는 반영하지 못한다.
@@ -308,6 +348,17 @@ def main():
           SELECT v.* FROM strict_value_asof(t) v
           JOIN entity en ON en.corp_code = v.corp_key
           WHERE en.stock_code IN (SELECT stock_code FROM listed_asof(t))""")
+        con.execute("""CREATE MACRO qc_strict_listed_value_asof(t) AS TABLE
+          SELECT v.* FROM qc_strict_value_asof(t) v
+          JOIN entity en ON en.corp_code = v.corp_key
+          WHERE en.stock_code IN (SELECT stock_code FROM listed_asof(t))""")
+    bad = con.execute("SELECT count(*) FROM fact_version WHERE pit_eligible AND (currency IS NULL OR currency_basis <> 'fshist.cur')").fetchone()[0]
+    if bad:
+        raise SystemExit(f"통화 근거가 원천(fshist.cur)이 아닌 pit_eligible 값 {bad}행 — 통화 상속 금지 위반")
+    con.execute("CREATE TABLE ledger_wiring(ledger_file VARCHAR, table_name VARCHAR, macro_name VARCHAR, kind VARCHAR, reason VARCHAR, rows BIGINT)")
+    for f, t, m, k, why in LEDGER_WIRING:
+        n = con.execute(f"SELECT count(*) FROM {t}").fetchone()[0] if t else None
+        con.execute("INSERT INTO ledger_wiring VALUES (?,?,?,?,?,?)", [f, t, m, k, why, n])
     con.execute("CREATE TABLE store_meta AS SELECT ? AS store_version, now() AS built_at, ? AS krx_included", [STORE_VERSION, bool(KRX)])
     stats = {r[0]: r[1] for r in con.execute(
         "SELECT source, count(*) FROM fact_version GROUP BY 1 UNION ALL SELECT 'card_first_seen', count(*) FROM card_version "

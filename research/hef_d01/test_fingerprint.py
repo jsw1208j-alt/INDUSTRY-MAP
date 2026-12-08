@@ -56,5 +56,75 @@ class TestFingerprint(unittest.TestCase):
         self.assertEqual(F.input_hash(self.l1), h1)
 
 
+class TestResume(unittest.TestCase):
+    """재개 조건: 지문 + 비교 성공 + 필수 산출물 존재 + 산출물 해시 (G5A-REAUDIT-FIX-001 의무 3)."""
+
+    def setUp(self):
+        self.d = tempfile.mkdtemp()
+        self.l1 = os.path.join(self.d, "l1")
+        os.makedirs(os.path.join(self.l1, "values"))
+        open(os.path.join(self.l1, "values", "a.parquet"), "wb").write(b"AAAA")
+        self.code = os.path.join(self.d, "code")
+        os.makedirs(self.code)
+        for f in F.CODE_FILES:
+            open(os.path.join(self.code, f), "w").write("v1 " + f)
+        self.run = os.path.join(self.d, "run")
+        os.makedirs(os.path.join(self.run, "l2_a"))
+        for f in F.REQUIRED_L2:
+            open(os.path.join(self.run, "l2_a", f), "wb").write(b"L2 " + f.encode())
+        h = {"core_long": {"rows": 1, "sha256": "x"}}
+        for f in ("hash_a.json", "hash_b.json"):
+            json.dump(h, open(os.path.join(self.run, f), "w"))
+        json.dump({"identical": True, "datasets": ["core_long"]}, open(os.path.join(self.run, "hash_compare.json"), "w"))
+        json.dump(F.compute(self.l1, self.code), open(os.path.join(self.run, "fingerprint.json"), "w"))
+        F.record(self.run)
+
+    def tearDown(self):
+        shutil.rmtree(self.d)
+
+    def resume(self):
+        return F.resume_check(self.l1, self.run, self.code)
+
+    def test_all_good_resumes(self):
+        self.assertEqual(self.resume(), (True, []))
+
+    def test_comparison_failure_never_resumes_even_if_file_exists(self):
+        json.dump({"identical": False, "datasets": []}, open(os.path.join(self.run, "hash_compare.json"), "w"))
+        ok, why = self.resume()
+        self.assertFalse(ok)
+        self.assertTrue(any("비교 실패" in w for w in why))
+
+    def test_hash_a_b_difference_blocks_resume(self):
+        json.dump({"core_long": {"rows": 2, "sha256": "y"}}, open(os.path.join(self.run, "hash_b.json"), "w"))
+        self.assertFalse(self.resume()[0])
+
+    def test_missing_required_output_blocks_resume(self):
+        os.remove(os.path.join(self.run, "l2_a", "scope_switches.parquet"))
+        ok, why = self.resume()
+        self.assertFalse(ok)
+        self.assertTrue(any("scope_switches" in w for w in why))
+
+    def test_tampered_output_blocks_resume(self):
+        open(os.path.join(self.run, "l2_a", "core_long.parquet"), "wb").write(b"tampered")
+        ok, why = self.resume()
+        self.assertFalse(ok)
+        self.assertTrue(any("산출물 해시 불일치" in w and "core_long" in w for w in why))
+
+    def test_outputs_never_recorded_blocks_resume(self):
+        fp = json.load(open(os.path.join(self.run, "fingerprint.json")))
+        fp.pop("outputs")
+        json.dump(fp, open(os.path.join(self.run, "fingerprint.json"), "w"))
+        self.assertIn("산출물 해시 기록 없음", self.resume()[1])
+
+    def test_record_refuses_when_comparison_failed(self):
+        json.dump({"identical": False}, open(os.path.join(self.run, "hash_compare.json"), "w"))
+        with self.assertRaises(SystemExit):
+            F.record(self.run)
+
+    def test_input_change_blocks_resume(self):
+        open(os.path.join(self.l1, "values", "a.parquet"), "wb").write(b"AAAB")
+        self.assertFalse(self.resume()[0])
+
+
 if __name__ == "__main__":
     unittest.main()

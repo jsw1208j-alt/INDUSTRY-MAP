@@ -23,6 +23,9 @@ import polars as pl
 import unit_scan
 
 KRW_MATERIAL_ABS = 10**6
+# 이 모듈이 만드는 원장 파일 전체. build_store.LEDGER_WIRING 이 이 목록을 빠짐없이 다뤄야 한다(test_ledger_wiring).
+LEDGER_FILES = ("accounting_quarantine.csv", "core_strict_flags.parquet", "leak_antijoin.json", "magnitude_quarantine.csv",
+                "magnitude_report_quarantine.csv", "scope_transition_ledger.csv", "unit_scan_quarantine.csv", "unit_scan_review.csv")
 FLAGGED = "MAGNITUDE"
 
 
@@ -72,12 +75,12 @@ def main():
     pkey = ["stock_code", "fy_end_month", "period_end", "report_type"]
     mixed = scope_windows(K, SW)
 
-    uq, ur = unit_scan.scan(os.path.join(l2, "core_selected.parquet"))
+    uq, ur = unit_scan.scan(os.path.join(l2, "core_long.parquet"))
     unit_scan.write(uq, os.path.join(out, "unit_scan_quarantine.csv"))
     unit_scan.write(ur, os.path.join(out, "unit_scan_review.csv"))
-    UQ = pl.DataFrame({k: [r[k] for r in uq] for k in ("stock_code", "period_end", "report_type")},
-                      schema={"stock_code": pl.String, "period_end": pl.String, "report_type": pl.String}).with_columns(pl.lit(True).alias("unit_quarantined"))
-    ukey = ["stock_code", "period_end", "report_type"]
+    ukey = ["stock_code", "scope", "currency", "period_end", "report_type"]
+    UQ = pl.DataFrame({k: [r[k] for r in uq] for k in ukey},
+                      schema={k: pl.String for k in ukey}).with_columns(pl.lit(True).alias("unit_quarantined"))
     flags = (K.join(acct.select(sel_idx).with_columns(pl.lit(True).alias("acct_quarantined")), on=sel_idx, how="left")
              .join(mixed, on=pkey, how="left")
              .join(UQ, on=ukey, how="left")

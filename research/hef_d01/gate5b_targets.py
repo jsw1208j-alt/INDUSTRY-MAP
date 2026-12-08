@@ -54,11 +54,23 @@ def main():
     dup_corp = set(x for x in d.corp_code if x) & set(base.corp_code)
     d_new = d[~d.stock_code.isin(dup_code) & ~d.corp_code.isin(dup_corp - {""})]
     d.to_csv(os.path.join(out, "gate5b_delisted_added.csv"), index=False, encoding="utf-8")
-    ready = d_new[d_new.mapping_confidence.isin(["STOCK_CODE_NAME_EXACT", "STOCK_CODE_NAME_VARIANT", "STOCK_CODE_NAME_DIFFERS", "NAME_EXACT_UNIQUE"]) & (d_new.corp_code != "")]
-    manual = d_new[~d_new.index.isin(ready.index)]
+    # G5A-REAUDIT-FIX-001: 종목코드는 같은데 법인명이 다르거나(DIFFERS 15) 표기만 비슷한(VARIANT 5) 폐지 기업 20개사는 같은 법인이라는 근거가 없다.
+    # 수집 대상에 넣지 않고 동일성 확인 절차(공시·상호변경 근거 확인) 대기 목록으로 둔다.
+    NEEDS_CONFIRM = ["STOCK_CODE_NAME_DIFFERS", "STOCK_CODE_NAME_VARIANT"]
+    confirm = d_new[d_new.mapping_confidence.isin(NEEDS_CONFIRM)].copy()
+    ready = d_new[d_new.mapping_confidence.isin(["STOCK_CODE_NAME_EXACT", "NAME_EXACT_UNIQUE"]) & (d_new.corp_code != "")]
+    manual = d_new[~d_new.index.isin(ready.index) & ~d_new.index.isin(confirm.index)]
+    confirm["identity_confirmation_required"] = True
+    confirm["required_evidence"] = "상호변경·합병 공시 또는 고유번호 이력으로 KRX 종목명과 DART 법인이 같은 법인임을 확인 (확인 전 수집·표본 편입 금지)"
+    confirm["status"] = "PENDING_IDENTITY_CONFIRMATION"
+    confirm.to_csv(os.path.join(out, "gate5b_identity_confirmation_required.csv"), index=False, encoding="utf-8")
     tgt = pd.concat([base.assign(end="", end_kind="", name="")[["stock_code", "corp_code", "name", "source", "mapping_confidence", "pilot_done"]],
                      ready.assign(pilot_done=False)[["stock_code", "corp_code", "name", "source", "mapping_confidence", "pilot_done"]]])
     assert tgt.stock_code.is_unique, "대상 종목코드 중복"
+    assert not set(tgt.stock_code) & set(confirm.stock_code), "동일성 확인 대기 기업이 수집 대상에 들어갔다"
+    # 신규 수집 데이터는 재감사 승인 전까지 엄격 PIT 연구 표본에 편입하지 않는다. 수집 자체도 CEO 의 API 호출 승인 뒤에만 한다.
+    tgt["strict_pit_admission"] = "NOT_UNTIL_REAUDIT"
+    tgt["collection_gate"] = "CEO_API_CALL_APPROVAL_REQUIRED"
     tgt.to_csv(os.path.join(out, "gate5b_targets.csv"), index=False, encoding="utf-8")
     manual.to_csv(os.path.join(out, "gate5b_delisted_unmapped.csv"), index=False, encoding="utf-8")
     n_base, n_pilot = len(base), int(base.pilot_done.sum())
@@ -67,10 +79,11 @@ def main():
          "delisted_nonspac_input": len(m), "delisted_duplicate_by_stock_code": len(dup_code),
          "delisted_duplicate_by_corp_code": len(dup_corp), "delisted_mapped_ready": len(ready),
          "delisted_mapping_confidence": d.mapping_confidence.value_counts().to_dict(),
-         "delisted_unmapped_manual": len(manual), "targets_total": len(tgt),
+         "delisted_unmapped_manual": len(manual), "identity_confirmation_required": len(confirm), "targets_total": len(tgt),
+         "strict_pit_admission": "NOT_UNTIL_REAUDIT", "collection_gate": "CEO_API_CALL_APPROVAL_REQUIRED",
          "calls_5_1_list_est": calls_list,
          "calls_5_1_list_est_note": "회사당 1회 가정(100건 초과 회사는 추가 페이지). 폐지법인 미매핑 %d개사는 제외" % len(manual),
-         "calls_if_manual_all_resolved": calls_list + len(manual) * CALLS_PER_FIRM_LIST,
+         "calls_if_manual_all_resolved": calls_list + (len(manual) + len(confirm)) * CALLS_PER_FIRM_LIST,
          "dart_calls_made": 0}
     json.dump(s, open(os.path.join(out, "gate5b_summary.json"), "w"), indent=1, ensure_ascii=False)
     print(json.dumps(s, indent=1, ensure_ascii=False))

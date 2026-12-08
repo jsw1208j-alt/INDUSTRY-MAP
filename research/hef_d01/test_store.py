@@ -109,7 +109,7 @@ class TestStore(unittest.TestCase):
         cls.con = duckdb.connect(cls.store, read_only=True)
 
     @classmethod
-    def make_store(cls, name, acct, mixed, krx=False, unit=False):
+    def make_store(cls, name, acct, mixed, krx=False, unit=False, mag=False):
         g = os.path.join(cls.d, "guards_" + name)
         os.makedirs(g)
         pl.DataFrame({"stock_code": ["000001"] if acct else [], "scope": ["CFS"] if acct else [],
@@ -117,9 +117,13 @@ class TestStore(unittest.TestCase):
                       "kind": ["KRW_MATERIAL"] if acct else []},
                      schema={"stock_code": pl.String, "scope": pl.String, "period_end": pl.String, "currency": pl.String,
                              "kind": pl.String}).write_csv(os.path.join(g, "accounting_quarantine.csv"))
-        pl.DataFrame({"stock_code": ["000001"] if unit else [], "period_end": ["2018-12-31"] if unit else [],
+        pl.DataFrame({"stock_code": ["000001"] if unit else [], "scope": ["CFS"] if unit else [], "currency": ["KRW"] if unit else [],
+                      "period_end": ["2018-12-31"] if unit else [],
                       "report_type": ["사업보고서"] if unit else [], "decision": ["QUARANTINE"] if unit else []},
-                     schema={"stock_code": pl.String, "period_end": pl.String, "report_type": pl.String, "decision": pl.String}).write_csv(os.path.join(g, "unit_scan_quarantine.csv"))
+                     schema={"stock_code": pl.String, "scope": pl.String, "currency": pl.String, "period_end": pl.String,
+                             "report_type": pl.String, "decision": pl.String}).write_csv(os.path.join(g, "unit_scan_quarantine.csv"))
+        pl.DataFrame({"stock_code": ["000001"] if mag else [], "period_end": ["2018-12-31"] if mag else [], "report_type": ["사업보고서"] if mag else []},
+                     schema={"stock_code": pl.String, "period_end": pl.String, "report_type": pl.String}).write_csv(os.path.join(g, "magnitude_report_quarantine.csv"))
         pl.DataFrame({"stock_code": ["000001", "000001"], "period_end": ["2018-12-31", "2017-12-31"],
                       "scope_mixed": [bool(mixed), False]}).write_parquet(os.path.join(g, "core_strict_flags.parquet"))
         target = os.path.join(cls.d, name)
@@ -155,8 +159,11 @@ class TestStore(unittest.TestCase):
         self.assertEqual(r, [("00000001", "KRW", "KRW_base_unit", "OK", ["api_latest", "bulk_latest"])])
 
     def test_asof_original_then_amendment(self):
+        # XBRL 원본 값은 통화·단위가 원천에서 확인되지 않아 조회에서 제외된다(값은 저장소에 남되 pit_eligible=false).
         before = self.q("select value, grades from value_asof('2019-05-01') where corp_key='00000001' and item_std='dart_OperatingIncomeLoss'")
-        self.assertEqual(before, [(9, ["A1"])])
+        self.assertEqual(before, [])
+        kept = self.q("select value, pit_eligible, use_restriction from fact_version where corp_key='00000001' and item_std='dart_OperatingIncomeLoss' and source='xbrl_original'")
+        self.assertEqual(kept, [(9, False, "CURRENCY_NOT_IN_SOURCE")])
         after = self.q("select value, grades from value_asof('2020-05-01') where corp_key='00000001' and item_std='ifrs-full_ProfitLoss' and value_kind='cur_cum'")
         self.assertEqual(after, [(100, ["B"])])
 
@@ -179,17 +186,17 @@ class TestStore(unittest.TestCase):
 
     def test_A03_xbrl_currency_not_inherited_for_multi_currency_firm(self):
         r = self.q("select currency, pit_eligible, use_restriction from fact_version where source='xbrl_original' and corp_key='00000005'")
-        self.assertEqual(r, [(None, False, "CURRENCY_INHERITED_UNCONFIRMED")])
+        self.assertEqual(r, [(None, False, "CURRENCY_NOT_IN_SOURCE")])
 
     def test_A08_historical_identity_status_explicit(self):
         r = dict(self.q("select stock_code, historical_identity_status from entity where stock_code in ('000001','000003')"))
         self.assertEqual(r, {"000001": "FSHIST_CORP_CODE", "000003": "CURRENT_LINK_ONLY"})
 
-    def strict(self, store, t="2020-05-01"):
+    def strict(self, store, t="2020-05-01", macro="strict_value_asof"):
         con = duckdb.connect(store, read_only=True)
         try:
             # 일반 조회는 status OK 인 값만 비교 대상으로 센다 (정정 미복원 차단은 별도 시험)
-            return con.execute(f"select count(*) from strict_value_asof('{t}') where corp_key='00000001'").fetchone()[0], \
+            return con.execute(f"select count(*) from {macro}('{t}') where corp_key='00000001'").fetchone()[0], \
                    con.execute(f"select count(*) from value_asof('{t}') where corp_key='00000001' and status='OK'").fetchone()[0]
         finally:
             con.close()
@@ -200,17 +207,19 @@ class TestStore(unittest.TestCase):
         self.assertEqual(strict, plain)
 
     def test_A12_strict_macro_blocks_accounting_quarantine(self):
-        strict, plain = self.strict(self.store_acct)
+        # 사후 원장은 사후 QC 조회에만 연결된다. 시점 조회(PIT)는 이 원장을 쓰지 않는다.
+        strict, plain = self.strict(self.store_acct, macro="qc_strict_value_asof")
         self.assertGreater(plain, 0)   # 일반 조회에는 값이 있지만
-        self.assertEqual(strict, 0)    # 강제 조회에는 나오지 않는다
+        self.assertEqual(strict, 0)    # QC 조회에는 나오지 않는다
+        self.assertEqual(self.strict(self.store_acct)[0], plain)
 
     def test_A07_strict_macro_blocks_scope_mixed_period(self):
-        strict, plain = self.strict(self.store_mixed)
+        strict, plain = self.strict(self.store_mixed, macro="qc_strict_value_asof")
         self.assertGreater(plain, 0)
         self.assertEqual(strict, 0)
 
     def test_unit_scan_report_blocked_in_strict_macro(self):
-        strict, plain = self.strict(self.store_unit)
+        strict, plain = self.strict(self.store_unit, macro="qc_strict_value_asof")
         self.assertGreater(plain, 0)
         self.assertEqual(strict, 0)
 
@@ -237,13 +246,52 @@ class TestStore(unittest.TestCase):
         c = duckdb.connect(self.store_krx_open, read_only=True)
         q = lambda sql: c.execute(sql).fetchall()[0][0]
         self.assertGreater(q("select count(*) from value_asof('2020-05-01')"), 0)
-        self.assertEqual(q("select count(*) from strict_value_asof('2020-05-01')"), 0)
-        self.assertEqual(q("select count(*) from strict_listed_value_asof('2020-05-01')"), 0)
+        self.assertEqual(q("select count(*) from qc_strict_value_asof('2020-05-01')"), 0)
+        self.assertEqual(q("select count(*) from qc_strict_listed_value_asof('2020-05-01')"), 0)
         self.assertEqual(q("select count(*) from q_identity_open"), 1)
         c.close()
         c = duckdb.connect(self.store_krx, read_only=True)
         self.assertEqual(c.execute("select count(*) from q_identity_open").fetchone()[0], 0)
         c.close()
+
+    def test_ledger_wiring_covers_every_guard_file_and_macro_uses_table(self):
+        """모든 격리 원장 파일이 연결표에 있고, QC 로 선언된 테이블은 실제 qc_strict_value_asof 정의에 쓰인다."""
+        import build_store, quarantine_guards
+        self.assertEqual({w[0] for w in build_store.LEDGER_WIRING}, set(quarantine_guards.LEDGER_FILES))
+        macro = self.con.execute("select macro_definition from duckdb_functions() where function_name='qc_strict_value_asof'").fetchone()[0]
+        strict = self.con.execute("select macro_definition from duckdb_functions() where function_name='strict_value_asof'").fetchone()[0]
+        self.assertIn("pit_flag_history", strict)
+        for f, t, m, kind, why in build_store.LEDGER_WIRING:
+            self.assertTrue(why, f)
+            if kind == "QC":
+                self.assertIn(t, macro, f"{f} → {t} 가 qc_strict_value_asof 에 연결되지 않음")
+                self.assertEqual(m, "qc_strict_value_asof")
+            else:
+                self.assertIsNone(t)
+        self.assertIn("q_identity_open", macro)
+        rows = dict(self.con.execute("select ledger_file, rows from ledger_wiring where kind='QC'").fetchall())
+        self.assertEqual(set(rows), {"accounting_quarantine.csv", "core_strict_flags.parquet", "unit_scan_quarantine.csv", "magnitude_report_quarantine.csv"})
+
+    def test_magnitude_report_ledger_blocks_in_qc_macro(self):
+        """크기 이상 보고서 원장 격리가 실제로 QC 조회에서 값을 빼는지(이전에는 원장이 어디에도 연결되지 않았다)."""
+        tmp = self.make_store("mag.duckdb", acct=False, mixed=False, mag=True)
+        c = duckdb.connect(tmp, read_only=True)
+        try:
+            plain = c.execute("select count(*) from strict_value_asof('2020-05-01') where corp_key='00000001'").fetchone()[0]
+            qc = c.execute("select count(*) from qc_strict_value_asof('2020-05-01') where corp_key='00000001'").fetchone()[0]
+            self.assertGreater(plain, 0)
+            self.assertEqual(qc, 0)
+        finally:
+            c.close()
+
+    def test_holding_reconcile_identities(self):
+        import holding_reconcile
+        cols, rows, checks = holding_reconcile.reconcile(self.con, self.args[0])
+        self.assertTrue(all(ok for _, ok in checks), checks)
+        ids = {r[0]: r[4] for r in rows}
+        self.assertGreater(ids["STORE_RESTRICTION_ALL_PERIODS"], 0)
+        self.assertLessEqual(ids["STORE_POST_HOLDING"], ids["STORE_ALL"])
+        self.assertLessEqual(ids["STORE_POST_HOLDING_WITH_REASON"], ids["STORE_POST_HOLDING"])
 
     def test_krx_macros_absent_without_krx_dir(self):
         with self.assertRaises(duckdb.Error):

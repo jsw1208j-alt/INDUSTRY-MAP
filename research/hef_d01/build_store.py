@@ -24,7 +24,7 @@ import polars as pl
 import identity_rules
 from versioning import KNOWN_TAGS, classify_title, currency_unit, grade_version
 
-STORE_VERSION = "hfvs-proto-0.3.2"
+STORE_VERSION = "hfvs-proto-0.3.3"
 Q = {"11013": (1, "03"), "11012": (2, "06"), "11014": (3, "09"), "11011": (4, "12")}
 LAST_DAY = {"03": "31", "06": "30", "09": "30", "12": "31"}
 KEY = "corp_key, period_end, scope, item_std, value_kind, currency, unit"

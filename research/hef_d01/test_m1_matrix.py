@@ -55,6 +55,12 @@ class TestClassify(unittest.TestCase):
         self.assertEqual((r["dropped_pit_known"], r["dropped_target_side"]), (1, 1))
         self.assertEqual(r["rows_pit_estimate"], 2)
 
+    def test_identity_open_firm_drop_counted_separately(self):
+        base = {("A", "개발", 1): {("s", OI, OI, OI + 4), ("t", OI, OI, OI + 4)}}
+        r = X.summarize(base, {}, [], lambda s, p, w: None, {"s"})[0]
+        self.assertEqual((r["dropped"], r["dropped_identity_open_firm"], r["dropped_no_cause_found"]), (2, 1, 1))
+        self.assertEqual(r["rows_pit_estimate"], 2)
+
 
 if __name__ == "__main__":
     unittest.main()

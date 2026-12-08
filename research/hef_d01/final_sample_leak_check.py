@@ -133,8 +133,8 @@ def positive_controls(con, t):
     run("leak_future_rcept_date", sqls["leak_future_rcept_date"], {**base, "rcepts": [t.replace("-", "") + "000001"]})
     run("leak_status_not_ok", sqls["leak_status_not_ok"], {**base, "status": "BLOCKED_AMENDMENT_NOT_RESTORED", "value": None})
     run("leak_u_grade", sqls["leak_u_grade"], {**base, "grades": ["U"]})
-    run("leak_not_pit_eligible", sqls["leak_not_pit_eligible"], _from_fv(con, "NOT f.pit_eligible"))
-    run("leak_source_currency_inherited", sqls["leak_source_currency_inherited"], _from_fv(con, "f.currency_basis IS DISTINCT FROM 'fshist.cur'"))
+    run("leak_not_pit_eligible", sqls["leak_not_pit_eligible"], _from_fv(con, "NOT f.pit_eligible AND f.available_at IS NOT NULL AND f.rcept_no IS NOT NULL AND f.value IS NOT NULL"))
+    run("leak_source_currency_inherited", sqls["leak_source_currency_inherited"], _from_fv(con, "f.currency_basis IS DISTINCT FROM 'fshist.cur' AND f.available_at IS NOT NULL AND f.rcept_no IS NOT NULL"))
     fl = con.execute("SELECT corp_key, period_end, scope, currency, flagged_from FROM pit_flag_history LIMIT 1").fetchone()
     if fl:
         tt = nxt(fl[4])

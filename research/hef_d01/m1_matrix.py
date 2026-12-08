@@ -4,6 +4,7 @@
 (규칙 A·B × 개발·보정·독립시험 × h=1,2) 행 기록을 얻는다. 기본에는 있고 최종에서 빠진 행마다 원인 원장 항목을 찾아 분류한다.
   PIT_KNOWN         입력 쪽 보고서에 대한 격리 판정이 시점별 판정(pit_flag_history·지주사 알려진 날)으로 기점 이전에 이미 나와 있었다 → 그 시점 표본에서도 빠진다
   INPUT_QC_ONLY     입력 쪽 보고서가 사후 원장에는 있으나 기점 시점에는 알 수 없었다(시점별 판정이 없거나 기점 이후) → 미래 정보로 표본을 정리한 것
+  IDENTITY_OPEN_FIRM 법인 동일성 미확정으로 회사 전체가 빠짐 — KRX 등 사후 증거로 정한 제외(기점 시점에 알 수 없음)
   TARGET_SIDE       정답(목표) 쪽 보고서가 원인 → 결과 값 품질로 행을 거르는 결과 의존 선택. 기점 시점에 알 수 없다.
 rows_pit_estimate = 기본 행 − PIT_KNOWN 행. 시점 표본에 가장 가까운 추정치이며 연구소 장부 코드가 시간 인식이 없어 직접 산출은 아니다.
 usage: python m1_matrix.py M1_OUT M1_CODE_DIR GUARDS HOLDING_CSV OPEN_CSV STORE WORK_DIR OUT_DIR
@@ -42,7 +43,7 @@ def classify_drop(entries, rec, pit_from):
     in_q = set(range(rec["q"] - 7, rec["q"] + 1))
     tg_q = set(range(rec["tq"] - 3, rec["tq"] + 1))
     found = set()
-    for slug, stock, pe, rt, why in entries:
+    for slug, stock, pe, rt, why, *_ in entries:
         qi = qidx_of_period(pe)
         if qi in in_q:
             pf = pit_from(stock, pe, why)
@@ -80,7 +81,7 @@ def read_records(path):
     return out
 
 
-def summarize(base, final, ledger, pit_from):
+def summarize(base, final, ledger, pit_from, dropped_slugs=frozenset()):
     by_slug = defaultdict(list)
     for e in ledger:
         by_slug[e[0]].append(e)
@@ -89,12 +90,16 @@ def summarize(base, final, ledger, pit_from):
         b, f = base[key], final.get(key, set())
         cnt = Counter()
         for slug, oi, q, tq in b - f:
+            if slug in dropped_slugs:
+                cnt["IDENTITY_OPEN_FIRM"] += 1      # 회사 통째 제외(법인 동일성 미확정) — 사후 증거 기반
+                continue
             c = classify_drop(by_slug.get(slug, []), {"oi": oi, "q": q, "tq": tq}, pit_from)
             cnt[c or "NO_CAUSE_FOUND"] += 1
         firms = lambda s: len({x[0] for x in s})
         rows.append(dict(option=key[0], role=key[1], h=key[2], rows_base=len(b), rows_qc=len(f), firms_base=firms(b), firms_qc=firms(f),
                          dropped=len(b - f), dropped_pit_known=cnt["PIT_KNOWN"], dropped_input_qc_only=cnt["INPUT_QC_ONLY"],
-                         dropped_target_side=cnt["TARGET_SIDE"], dropped_no_cause_found=cnt["NO_CAUSE_FOUND"],
+                         dropped_target_side=cnt["TARGET_SIDE"], dropped_identity_open_firm=cnt["IDENTITY_OPEN_FIRM"],
+                         dropped_no_cause_found=cnt["NO_CAUSE_FOUND"],
                          rows_pit_estimate=len(b) - cnt["PIT_KNOWN"], added_by_rules=len(f - b)))
     return rows
 
@@ -118,7 +123,7 @@ def main():
             ledger, dropped = led, drp
     dropped_slugs = {s for s, _ in dropped}
     # 동일성 미확정으로 장부에서 통째로 빠진 회사: 최종 기록에 없으므로 원인은 IDENTITY_OPEN(사후 QC)
-    summary = summarize(recs["base"], recs["final"], ledger, load_pit(store))
+    summary = summarize(recs["base"], recs["final"], ledger, load_pit(store), dropped_slugs)
     cols = list(summary[0])
     with open(os.path.join(out, "m1_matrix_pit_vs_qc.csv"), "w", newline="", encoding="utf-8-sig") as fh:
         w = csv.DictWriter(fh, fieldnames=cols)
@@ -126,6 +131,7 @@ def main():
         w.writerows(summary)
     for tag in ("base", "final"):
         shutil.copy(os.path.join(ims[tag], "e01_out", "matrix_options.csv"), os.path.join(out, f"m1_matrix_{tag}.csv"))
+        shutil.copy(os.path.join(ims[tag], "research", "m1", "out", "M1_HISTORY_COVERAGE.csv"), os.path.join(out, f"m1_coverage_{tag}.csv"))
     shutil.copy(os.path.join(ims["final"], "e01_out", "matrix_meta.json"), os.path.join(out, "m1_matrix_meta.json"))
     with open(os.path.join(out, "m1_matrix_ledger.csv"), "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)

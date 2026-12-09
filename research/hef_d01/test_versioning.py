@@ -1,7 +1,7 @@
 """versioning 회귀 시험 — 감사 G4-A01, A03, A04, A06."""
 import unittest
 
-from versioning import classify_title, compare_verdict, currency_unit, grade_version, tolerance
+from versioning import classify_title, compare_verdict, currency_unit, grade_version, grade_version_expost, tolerance
 
 F = [["20190401000001", "20190401", "사업보고서 (2018.12)"],
      ["20190415000002", "20190415", "[기재정정]사업보고서 (2018.12)"],
@@ -17,8 +17,11 @@ class TestTitles(unittest.TestCase):
 
 class TestGrade(unittest.TestCase):
     def test_original_with_later_amendments(self):
+        # 시점 판정: 원본 접수일까지는 정정이 없었다 → A2. 뒤 정정은 사후 등급(A2R)에만 남는다 (CLOSEOUT-002 의무 2)
         g = grade_version("20190401000001", F, "2018", "11011")
-        self.assertEqual((g["grade"], g["available_at"], g["amend_tags"]), ("A2R", "20190401", "기재정정|첨부추가"))
+        self.assertEqual((g["grade"], g["available_at"], g["amend_tags"]), ("A2", "20190401", ""))
+        x = grade_version_expost("20190401000001", F, "2018", "11011")
+        self.assertEqual((x["grade"], x["available_at"], x["amend_tags"]), ("A2R", "20190401", "기재정정|첨부추가"))
 
     def test_amendment_value(self):
         g = grade_version("20190415000002", F, "2018", "11011")
@@ -42,15 +45,38 @@ class TestGrade(unittest.TestCase):
     def test_next_day_amendment_still_A2R(self):
         F = [["20190814001267", "20190814", "반기보고서 (2019.06)"],
              ["20190815000001", "20190815", "[기재정정]반기보고서 (2019.06)"]]
-        self.assertEqual(grade_version("20190814001267", F, "2019", "11012")["grade"], "A2R")
+        self.assertEqual(grade_version("20190814001267", F, "2019", "11012")["grade"], "A2")
+        self.assertEqual(grade_version_expost("20190814001267", F, "2019", "11012")["grade"], "A2R")
 
     def test_multiple_originals_ambiguous(self):
         two = F[:1] + [["20190402000005", "20190402", "사업보고서 (2018.12)"]]
-        self.assertEqual(grade_version("20190401000001", two, "2018", "11011")["reason"], "MULTIPLE_ORIGINALS")
+        # 두 번째 원공시가 나오기 전 첫 원공시 값은 그 시점에 모호하지 않았다 (뒤 공시는 value_asof 가 시점별로 막는다)
+        self.assertEqual(grade_version("20190401000001", two, "2018", "11011")["grade"], "A2")
+        self.assertEqual(grade_version_expost("20190401000001", two, "2018", "11011")["reason"], "MULTIPLE_ORIGINALS")
+        # 두 번째 원공시 값은 그 시점에 이미 원공시가 둘 → U
+        self.assertEqual(grade_version("20190402000005", two, "2018", "11011")["reason"], "MULTIPLE_ORIGINALS")
+        same_day = F[:1] + [["20190401000005", "20190401", "사업보고서 (2018.12)"]]
+        self.assertEqual(grade_version("20190401000001", same_day, "2018", "11011")["reason"], "MULTIPLE_ORIGINALS")
 
     def test_extension_notice_not_counted(self):
         g = grade_version("20190401000001", [F[0], F[3]], "2018", "11011")
         self.assertEqual(g["grade"], "A2")
+
+
+class TestPrefixInvariance(unittest.TestCase):
+    """CLOSEOUT-002 의무 2: 어떤 값의 시점 등급도 그 값 공시 이후의 공시 추가로 바뀌지 않는다."""
+
+    def test_future_filings_never_change_grade(self):
+        base = [["20190401000001", "20190401", "사업보고서 (2018.12)"],
+                ["20190415000002", "20190415", "[기재정정]사업보고서 (2018.12)"]]
+        futures = [["20200101000009", "20200101", "[미확인태그]사업보고서 (2018.12)"],
+                   ["20200102000009", "20200102", "사업보고서 (2018.12)"],
+                   ["20200103000009", "20200103", "[기재정정]사업보고서 (2018.12)"],
+                   ["20200104000009", "20200104", "[첨부정정]사업보고서 (2018.12)"]]
+        for rc in ("20190401000001", "20190415000002"):
+            ref = grade_version(rc, base, "2018", "11011")
+            for fut in futures:
+                self.assertEqual(grade_version(rc, base + [fut], "2018", "11011"), ref, (rc, fut))
 
 
 class TestCompare(unittest.TestCase):
@@ -82,15 +108,22 @@ class TestG5AuditInputs(unittest.TestCase):
         F = [["20200331000001", "20200331", "사업보고서 (2019.12)"],
              ["20200401000002", "20200401", "[미확인태그]사업보고서 (2019.12)"]]
         for rc in ("20200331000001", "20200401000002"):
-            g = grade_version(rc, F, "2019", "11011")
+            g = grade_version_expost(rc, F, "2019", "11011")
             self.assertEqual((g["grade"], g["reason"]), ("U", "UNKNOWN_AMEND_TAG"))
             self.assertIn("미확인태그", g["amend_tags"])
+        # 시점 판정: 미확인 태그 공시 이전의 원본 값은 그 시점에 적격(A2). 미확인 태그 공시 자체의 값은 U.
+        self.assertEqual(grade_version("20200331000001", F, "2019", "11011")["grade"], "A2")
+        self.assertEqual(grade_version("20200401000002", F, "2019", "11011")["reason"], "UNKNOWN_AMEND_TAG")
+        # 미확인 태그가 원본보다 먼저 나왔다면 원본 시점에도 이미 알 수 있었다 → U
+        G = [["20200330000001", "20200330", "[미확인태그]사업보고서 (2019.12)"], F[0]]
+        self.assertEqual(grade_version("20200331000001", G, "2019", "11011")["reason"], "UNKNOWN_AMEND_TAG")
 
     def test_A01_known_tags_unchanged(self):
         F = [["20200331000001", "20200331", "사업보고서 (2019.12)"],
              ["20200401000002", "20200401", "[기재정정]사업보고서 (2019.12)"],
              ["20200402000003", "20200402", "[첨부추가]사업보고서 (2019.12)"]]
-        self.assertEqual(grade_version("20200331000001", F, "2019", "11011")["grade"], "A2R")
+        self.assertEqual(grade_version("20200331000001", F, "2019", "11011")["grade"], "A2")
+        self.assertEqual(grade_version_expost("20200331000001", F, "2019", "11011")["grade"], "A2R")
         self.assertEqual(grade_version("20200401000002", F, "2019", "11011")["grade"], "B")
 
     def test_A02_currency_validation(self):

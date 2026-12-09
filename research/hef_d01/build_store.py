@@ -7,7 +7,12 @@ v0.2 변경 (감사 G4-A01~A03)
 - 법인 키(corp_key): api_latest·xbrl_original = 기존 561 corp_code. bulk_latest = 식별 등급 VERIFIED_CURRENT_LINK 인
   종목코드의 corp_code, 그 외는 'UNRESOLVED:<종목코드>' → 종목코드만으로 서로 다른 법인의 판이 합쳐지지 않는다.
   기존 561 corp_code 와 고유번호 연결표 corp_code 가 다르면 entity.corp_code_conflict=true.
-- 원본 판정: versioning.grade_version (정정 태그 없는 제목이 정확히 하나일 때만 원본, 아니면 U).
+- 원본 판정: versioning.grade_version — 값을 낸 공시의 접수일까지 나온 공시만 보는 시점 판정 (CLOSEOUT-002 의무 2).
+  전체 이력 판정은 grade_expost·grade_reason_expost 에 감사용으로만 남기고 q_version_expost(사후 QC)로만 쓴다.
+- 지주사 매출 (CLOSEOUT-002 의무 1): 전체 기간 지주사 목록으로 매출을 일괄 비적격 처리하지 않는다. 두 가지를 나눈다.
+  · 매출 정의 불확실성 — 기간 속성. 지주사 근거가 처음 나온 기간(holding_from_period) 이후 기간의 매출만 해당.
+  · 시점별 분류 — 그 근거가 실제로 공시된 날(holding_known_from = 근거 기간 정기보고서의 최초 접수일, filing 표) 이후에만 알려진 것으로 본다.
+  PIT 조회는 둘 다 만족(근거 기간 이후 매출 AND 근거 공시가 t 이전)할 때만 뺀다. 사후 QC 조회는 공시 시점과 무관하게 근거 기간 이후 매출을 뺀다.
 - 조회 키: (corp_key, period_end, scope, item_std, value_kind, currency, unit).
 
 사용: python build_store.py STORE_PATH L2_DIR M1_DIR G3_DIR G4_DIR HEF_T01_FIN_VERSIONS_JSON HOLDING_FIRMS_CSV GUARDS_DIR [KRX_DIR]
@@ -24,9 +29,9 @@ import polars as pl
 
 import identity_rules
 import pit_flags
-from versioning import KNOWN_TAGS, classify_title, currency_unit, grade_version
+from versioning import KNOWN_TAGS, classify_title, currency_unit, grade_version, grade_version_expost
 
-STORE_VERSION = "hfvs-proto-0.4.0"
+STORE_VERSION = "hfvs-proto-0.5.0"
 Q = {"11013": (1, "03"), "11012": (2, "06"), "11014": (3, "09"), "11011": (4, "12")}
 LAST_DAY = {"03": "31", "06": "30", "09": "30", "12": "31"}
 KEY = "corp_key, period_end, scope, item_std, value_kind, currency, unit"
@@ -57,9 +62,15 @@ VALUE_ASOF_SQL = f"""CREATE MACRO value_asof(t) AS TABLE
 FV_SCHEMA = {k: pl.String for k in [
     "source", "corp_key", "corp_code", "stock_code", "period_end", "scope", "statement_raw", "item_code", "item_std",
     "value_kind", "currency", "unit", "currency_basis", "rcept_no", "original_rcept_no", "amend_tags", "published_at",
-    "available_at", "grade", "grade_reason", "use_restriction", "source_ref", "ingested_at", "transform_version"]}
+    "available_at", "grade", "grade_reason", "use_restriction", "source_ref", "ingested_at", "transform_version",
+    "grade_expost", "grade_reason_expost"]}
 FV_SCHEMA["currency_hint"] = pl.String
 FV_SCHEMA.update({"fiscal_year": pl.Int32, "fiscal_q": pl.Int8, "value": pl.Int64, "pit_eligible": pl.Boolean})
+
+
+# 통화 근거 검사 (CLOSEOUT-002 의무 4). '<>' 는 currency_basis 가 NULL 이면 NULL(=거짓)이 되어 위반을 놓친다 → IS DISTINCT FROM.
+CURRENCY_GUARD_SQL = ("SELECT count(*) FROM fact_version WHERE pit_eligible "
+                      "AND (currency IS NULL OR currency_basis IS DISTINCT FROM 'fshist.cur')")
 
 
 def iso(d):
@@ -128,8 +139,10 @@ def main():
     # G5-AUDIT A08: VERIFIED_CURRENT_LINK 는 '현재' 연결이다. 과거 시점 법인 식별은 기존 561(fshist 가 corp_code 단위 이력)만 근거가 있다.
     entity = entity.with_columns(pl.when(pl.col("corp_code_561").is_not_null()).then(pl.lit("FSHIST_CORP_CODE"))
                                  .otherwise(pl.lit("CURRENT_LINK_ONLY")).alias("historical_identity_status"))
+    # 지주사 근거(holding_split.py): 근거 기간만 받는다. 그 CSV 의 holding_known_from(기간 말 + 120일 규칙)은 감사용 비교값으로만 남기고,
+    # 실제로 알려진 날은 아래 filing 표에서 근거 기간 정기보고서의 최초 접수일로 정한다 (CLOSEOUT-002 의무 1).
     hold = pl.read_csv(HOLD, schema_overrides={"stock_code": pl.String}).select(
-        ["stock_code", "holding_from_period", "holding_known_from"])
+        ["stock_code", "holding_from_period", pl.col("holding_known_from").alias("holding_known_from_rule")])
     entity = entity.join(hold, on="stock_code", how="left")
     con.register("entity_df", entity.to_arrow())
     con.execute("CREATE TABLE entity AS SELECT * FROM entity_df")
@@ -148,8 +161,17 @@ def main():
                           "period_end": pe, "value_bearing": bearing})
     con.register("filing_df", pl.DataFrame(frows).to_arrow())
     con.execute("CREATE TABLE filing AS SELECT * FROM filing_df")
+    # 지주사로 알려진 날 = 근거 기간(holding_from_period) 정기보고서의 최초 접수일(값 포함 공시 중 가장 이른 것).
+    # 그 보고서가 공시 목록에 없으면 언제 알려졌는지 근거가 없으므로 NULL → 시점 조회에서는 지주사로 보지 않는다(사후 QC 에서만 제외).
+    # 최초 접수일만 쓴다(뒤 정정의 존재를 보면 미래 정보가 된다). 근거가 정정본에서 처음 생겼을 가능성은 잔여 위험으로 보고서에 적는다.
+    con.execute("""ALTER TABLE entity ADD COLUMN holding_known_from VARCHAR""")
+    con.execute("""ALTER TABLE entity ADD COLUMN holding_known_basis VARCHAR""")
+    con.execute("""UPDATE entity SET holding_known_from = k.first_filed, holding_known_basis = 'FIRST_FILING_OF_EVIDENCE_PERIOD'
+      FROM (SELECT stock_code, period_end, min(filed_date) AS first_filed FROM filing WHERE value_bearing GROUP BY ALL) k
+      WHERE k.stock_code = entity.stock_code AND k.period_end = entity.holding_from_period""")
+    con.execute("""UPDATE entity SET holding_known_basis = 'NO_FILING_FOR_EVIDENCE_PERIOD'
+      WHERE holding_from_period IS NOT NULL AND holding_known_from IS NULL""")
 
-    holding_codes = set(hold["stock_code"].to_list())
     rows, cur_ctx = [], {}
     for slug, c in ci.items():
         p = os.path.join(M1, "fshist", f"{slug}.json.gz")
@@ -167,6 +189,7 @@ def main():
             cur_ctx[(slug, y, rc)] = cur
             g = grade_version(v["rcept_no"], fil, y, rc) if dec else {
                 "grade": "U", "available_at": None, "original_rcept_no": None, "amend_tags": "", "reason": "NON_DEC_FY"}
+            gx = grade_version_expost(v["rcept_no"], fil, y, rc) if dec else g
             eligible0 = g["grade"] in ("A2", "A2R", "B") and cur_flag is None
             restriction0 = cur_flag or g["reason"]
             pe = f"{y}-{mm}-{LAST_DAY[mm]}" if dec else None
@@ -174,9 +197,8 @@ def main():
                 sj, item = key.split("|", 1)
                 if arr[0] is None:
                     continue
+                # 지주사 매출은 여기서(전체 기간 목록으로) 막지 않는다. 시점별 판정은 strict_value_asof, 사후 판정은 qc_strict_value_asof (CLOSEOUT-002 의무 1)
                 eligible, restriction = eligible0, restriction0
-                if c["stock_code"] in holding_codes and item.replace("ifrs_", "ifrs-full_", 1) == "ifrs-full_Revenue":
-                    eligible, restriction = False, "REVENUE_DEFINITION_UNVERIFIED_HOLDING"  # API 응답에는 계정명이 없어 지분법 합산 여부를 알 수 없다
                 # 자본변동표 값은 자본 구성요소별 변동액이라 손익 계정과 같은 문맥으로 묶지 않는다 (sce_cur)
                 role = ("cur_balance" if sj == "BS" else "cur_cum" if sj == "CF" else "sce_cur" if sj == "SCE"
                         else ("cur_3m" if q < 4 else "cur_cum"))
@@ -191,7 +213,8 @@ def main():
                              "grade": g["grade"], "grade_reason": g["reason"], "pit_eligible": eligible,
                              "use_restriction": restriction,
                              "source_ref": f"research/m1-data:research/m1/out/fshist/{slug}.json.gz#{k}/{key}",
-                             "ingested_at": v.get("fetched"), "transform_version": STORE_VERSION})
+                             "ingested_at": v.get("fetched"), "transform_version": STORE_VERSION,
+                             "grade_expost": gx["grade"], "grade_reason_expost": gx["reason"]})
             if len(rows) > 200_000:
                 flush(con, rows, "fact_version")
     xr = json.load(open(os.path.join(M1, "xbrl_restored.json"), encoding="utf-8"))
@@ -205,12 +228,12 @@ def main():
         if rc is None:
             continue
         g = grade_version(v["rcept_no"], fp.get(slug, []), y, rc)
+        gx = grade_version_expost(v["rcept_no"], fp.get(slug, []), y, rc)
         # 원본 XBRL 복원값에는 통화·단위 필드가 없다. 같은 기간 fshist 통화를 가져다 쓰는 상속은 전면 금지한다 (G5A-REAUDIT-FIX-001 의무 2).
         # 같은 기간 통화는 감사용 힌트(currency_hint)로만 남기고 키·조회·적격 판정에는 쓰지 않는다.
         hint, _, _ = currency_unit(cur_ctx.get((slug, y, rc)))
         cur, unit, cur_flag = None, "UNCONFIRMED", "CURRENCY_NOT_IN_SOURCE"
         is_orig = g["grade"] in ("A2", "A2R")
-        revenue_holding = c["stock_code"] in holding_codes
         for scope, facts in (v.get("facts") or {}).items():
             for f, val in (facts or {}).items():
                 if val is None:
@@ -226,11 +249,11 @@ def main():
                              "amend_tags": g["amend_tags"], "published_at": iso(g["available_at"]),
                              "available_at": iso(g["available_at"]), "grade": "A1" if is_orig else "U",
                              "grade_reason": None if is_orig else (g["reason"] or "RCEPT_NOT_ORIGINAL"),
-                             "pit_eligible": is_orig and cur_flag is None and not (revenue_holding and item == "ifrs-full_Revenue"),
-                             "use_restriction": cur_flag or (None if is_orig else "RCEPT_NOT_ORIGINAL")
-                             or ("REVENUE_DEFINITION_UNVERIFIED_HOLDING" if revenue_holding and item == "ifrs-full_Revenue" else None),
+                             "pit_eligible": is_orig and cur_flag is None,
+                             "use_restriction": cur_flag or (None if is_orig else "RCEPT_NOT_ORIGINAL"),
                              "source_ref": f"research/m1-data:research/m1/out/xbrl_restored.json#{key}/{scope}/{f}; Release m1-raw",
-                             "ingested_at": None, "transform_version": STORE_VERSION})
+                             "ingested_at": None, "transform_version": STORE_VERSION,
+                             "grade_expost": "A1" if gx["grade"] in ("A2", "A2R") else "U", "grade_reason_expost": gx["reason"]})
     flush(con, rows, "fact_version")
 
     t = json.load(open(FV, encoding="utf-8"))
@@ -311,22 +334,30 @@ def main():
              holding_from_period, holding_known_from
       FROM entity""")
     # (가) 시점별 PIT 강제 조회 — t 이전에 알 수 있던 격리만 적용한다. 미래 공시가 더해져도 t 시점 결과는 변하지 않는다.
-    #  - 정정 미복원·충돌(status != OK)  - 지주사 매출(holding_known_from 이후)  - pit_flag_history 의 회계 불일치·단위 오류·크기 이상·범위 혼합
+    #  - 정정 미복원·충돌(status != OK)
+    #  - 지주사 매출: 근거 기간 이후 기간의 매출이면서 근거 공시가 t 이전(holding_known_from < t)인 것만. 근거 기간 이전 매출은 일반 기업 매출이다.
+    #  - pit_flag_history 의 회계 불일치·단위 오류·크기 이상·범위 혼합
     con.execute("""CREATE MACRO strict_value_asof(t) AS TABLE
       SELECT v.* FROM value_asof(t) v
       JOIN entity en ON en.corp_code = v.corp_key
-      JOIN entity_class_asof(t) c ON c.stock_code = en.stock_code
       WHERE v.status = 'OK'
-        AND NOT (c.entity_class = 'HOLDING' AND v.item_std = 'ifrs-full_Revenue')
+        AND NOT (v.item_std = 'ifrs-full_Revenue' AND en.holding_known_from IS NOT NULL AND en.holding_known_from < t
+                 AND v.period_end >= en.holding_from_period)
         AND NOT EXISTS (SELECT 1 FROM pit_flag_history f
                         WHERE f.corp_key = v.corp_key AND f.period_end = v.period_end
                           AND (f.scope = '*' OR f.scope = v.scope) AND (f.currency = '*' OR f.currency = v.currency)
                           AND f.flagged_from < t AND (f.flagged_until IS NULL OR f.flagged_until >= t))""")
-    # (나) 사후 QC 조회 — (가)에 전체 기간 원장(회계·단위 오류·크기·범위 혼합·식별 미확정)을 더한다. 시점 t 의 정보가 아니다.
+    # 사후 판본 모호 원장: 전체 이력으로 보면 미확인 태그·복수 원공시 때문에 U 인 기간(시점 판정으로는 적격이었던 값 포함).
+    con.execute("""CREATE TABLE q_version_expost AS
+      SELECT DISTINCT corp_key, period_end, grade_reason_expost AS reason FROM fact_version
+      WHERE period_end IS NOT NULL AND grade_expost = 'U' AND grade_reason_expost IN ('UNKNOWN_AMEND_TAG', 'MULTIPLE_ORIGINALS')""")
+    # (나) 사후 QC 조회 — (가)에 전체 기간 원장(회계·단위 오류·크기·범위 혼합·식별 미확정·판본 모호·지주사 매출 정의)을 더한다. 시점 t 의 정보가 아니다.
     con.execute("""CREATE MACRO qc_strict_value_asof(t) AS TABLE
       SELECT v.* FROM strict_value_asof(t) v
       JOIN entity en ON en.corp_code = v.corp_key
-      WHERE NOT EXISTS (SELECT 1 FROM q_accounting a WHERE a.stock_code = en.stock_code AND a.scope = v.scope
+      WHERE NOT (v.item_std = 'ifrs-full_Revenue' AND en.holding_from_period IS NOT NULL AND v.period_end >= en.holding_from_period)
+        AND NOT EXISTS (SELECT 1 FROM q_version_expost x WHERE x.corp_key = v.corp_key AND x.period_end = v.period_end)
+        AND NOT EXISTS (SELECT 1 FROM q_accounting a WHERE a.stock_code = en.stock_code AND a.scope = v.scope
                         AND a.period_end = v.period_end AND a.currency = v.currency)
         AND NOT EXISTS (SELECT 1 FROM q_scope_mixed m WHERE m.stock_code = en.stock_code AND m.period_end = v.period_end)
         AND NOT EXISTS (SELECT 1 FROM q_unit_scan u WHERE u.stock_code = en.stock_code AND u.period_end = v.period_end
@@ -352,9 +383,14 @@ def main():
           SELECT v.* FROM qc_strict_value_asof(t) v
           JOIN entity en ON en.corp_code = v.corp_key
           WHERE en.stock_code IN (SELECT stock_code FROM listed_asof(t))""")
-    bad = con.execute("SELECT count(*) FROM fact_version WHERE pit_eligible AND (currency IS NULL OR currency_basis <> 'fshist.cur')").fetchone()[0]
+    # NULL 우회 차단 (CLOSEOUT-002 의무 4): currency_basis 가 NULL 이면 '<>' 비교가 NULL 이 되어 걸리지 않으므로 IS DISTINCT FROM 을 쓴다.
+    # pit_eligible 자체가 NULL 인 값도 허용하지 않는다(적격 여부가 정해지지 않은 값).
+    bad = con.execute(CURRENCY_GUARD_SQL).fetchone()[0]
     if bad:
         raise SystemExit(f"통화 근거가 원천(fshist.cur)이 아닌 pit_eligible 값 {bad}행 — 통화 상속 금지 위반")
+    nul = con.execute("SELECT count(*) FROM fact_version WHERE pit_eligible IS NULL").fetchone()[0]
+    if nul:
+        raise SystemExit(f"pit_eligible 이 NULL 인 값 {nul}행 — 적격 판정 누락")
     con.execute("CREATE TABLE ledger_wiring(ledger_file VARCHAR, table_name VARCHAR, macro_name VARCHAR, kind VARCHAR, reason VARCHAR, rows BIGINT)")
     for f, t, m, k, why in LEDGER_WIRING:
         n = con.execute(f"SELECT count(*) FROM {t}").fetchone()[0] if t else None
@@ -366,6 +402,8 @@ def main():
     stats["api_latest_by_grade"] = dict(con.execute("SELECT grade, count(*) FROM fact_version WHERE source='api_latest' GROUP BY 1").fetchall())
     stats["grade_reasons_U"] = dict(con.execute("SELECT coalesce(grade_reason,'-'), count(*) FROM fact_version WHERE grade='U' GROUP BY 1").fetchall())
     stats["currency"] = dict(con.execute("SELECT coalesce(currency,'NULL'), count(*) FROM fact_version GROUP BY 1").fetchall())
+    stats["holding_known_basis"] = dict(con.execute("SELECT coalesce(holding_known_basis,'-'), count(*) FROM entity WHERE holding_from_period IS NOT NULL GROUP BY 1").fetchall())
+    stats["grade_expost_differs"] = dict(con.execute("SELECT grade || '->' || grade_expost, count(*) FROM fact_version WHERE grade IS DISTINCT FROM grade_expost GROUP BY 1").fetchall())
     stats["entity_corp_code_conflicts"] = con.execute("SELECT count(*) FROM entity WHERE corp_code_conflict").fetchone()[0]
     con.close()
     print(json.dumps(stats, ensure_ascii=False, default=str))

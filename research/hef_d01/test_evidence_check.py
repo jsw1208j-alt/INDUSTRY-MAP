@@ -31,6 +31,9 @@ class TestEvidence(unittest.TestCase):
         self.run_dir = os.path.join(self.d, "run")
         os.makedirs(self.run_dir)
         open(os.path.join(self.run_dir, "o.txt"), "w").write("abc")
+        for f in E.RUN_REQUIRED:
+            if f != "run_manifest.json":
+                open(os.path.join(self.run_dir, f), "w").write("MATCH\n" if f.endswith(".log") else '{"identical": true}')
         self.head0 = E.git("rev-parse", "HEAD", cwd=self.repo).strip()
         self.manifest(self.head0, True)
 
@@ -83,6 +86,68 @@ class TestEvidence(unittest.TestCase):
         open(os.path.join(self.repo, "tool.py"), "w").write("y=7\n")
         self.commit("c2")
         self.assertFalse(self.res(post=pm)["5"])
+
+    # ---- CLOSEOUT-002 의무 6
+    def pub(self, *names):
+        p = os.path.join(self.d, "pub")
+        shutil.rmtree(p, ignore_errors=True)
+        os.makedirs(p)
+        for n in names:
+            shutil.copy(os.path.join(self.run_dir, n), p)
+        return p
+
+    def r4(self, spec, **k):
+        return [x for x in E.check(self.run_dir, published=[spec], code_dir=self.repo, **k) if x[0].startswith("4")][0]
+
+    def test_orphan_published_file_fails(self):
+        p = self.pub("o.txt")
+        self.assertTrue(self.r4(f"{p}:.")[1])
+        open(os.path.join(p, "extra.csv"), "w").write("x")     # 실행 원본에 없는 파일
+        ok, note = self.r4(f"{p}:.")[1:]
+        self.assertFalse(ok)
+        self.assertIn("extra.csv", note)
+
+    def test_missing_required_published_file_fails(self):
+        p = self.pub("o.txt")
+        self.assertFalse(self.r4(f"{p}:.:run")[1])            # RUN_REQUIRED 를 공개하지 않음
+        p = self.pub("o.txt", *E.RUN_REQUIRED)
+        self.assertTrue(self.r4(f"{p}:.:run")[1])
+        os.remove(os.path.join(p, "fingerprint.json"))
+        ok, note = self.r4(f"{p}:.:run")[1:]
+        self.assertFalse(ok)
+        self.assertIn("fingerprint.json", note)
+        p = self.pub("o.txt")
+        self.assertFalse(self.r4(f"{p}:.:*.json")[1])           # 글롭 필수 집합
+
+    def test_missing_or_failed_required_evidence_fails(self):
+        self.assertTrue(self.res()["6"])
+        open(os.path.join(self.run_dir, "freeze_verify.log"), "w").write("MISMATCH\n")
+        self.assertFalse(self.res()["6"])
+        open(os.path.join(self.run_dir, "freeze_verify.log"), "w").write("MATCH\n")
+        os.remove(os.path.join(self.run_dir, "output_verify.log"))
+        self.assertFalse(self.res()["6"])
+
+    def test_post_outputs_tampered_or_missing_fail(self):
+        post = os.path.join(self.run_dir, "post")
+        os.makedirs(post)
+        for f in E.POST_REQUIRED:
+            if f != "post_manifest.json":
+                open(os.path.join(post, f), "w").write("MATCH\n")
+        h = lambda f: hashlib.sha256(open(os.path.join(post, f), "rb").read()).hexdigest()
+        pm = os.path.join(post, "post_manifest.json")
+        json.dump({"code_head": self.head0, "git_clean": True, "leak_check_exit_code": 0,
+                   "output_sha256": {f: h(f) for f in E.POST_REQUIRED if f != "post_manifest.json"}}, open(pm, "w"))
+        r = self.res(post=pm)
+        self.assertTrue(r["6"] and r["7"], r)
+        open(os.path.join(post, "holding_revenue_reconciliation.csv"), "w").write("tampered")
+        self.assertFalse(self.res(post=pm)["7"])
+        os.remove(os.path.join(post, "holding_revenue_reconciliation.csv"))
+        r = self.res(post=pm)
+        self.assertFalse(r["6"] or r["7"])
+        p = self.pub()
+        shutil.rmtree(p)
+        shutil.copytree(post, p)
+        self.assertFalse(self.r4(f"{p}:post:post", post=pm)[1])   # 원본에 없는 파일·필수 누락
 
     def test_published_copy_must_match_run_output(self):
         pub = os.path.join(self.d, "pub")

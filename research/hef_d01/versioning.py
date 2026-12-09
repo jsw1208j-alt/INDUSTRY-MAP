@@ -35,12 +35,8 @@ def period_filings(filings, year: str, reprt_code: str):
     return sorted(out, key=lambda f: (f["date"], f["rcept_no"]))
 
 
-def grade_version(rcept_no: str, filings, year: str, reprt_code: str):
-    """값이 온 접수번호의 판 등급.
-    원본 = 정정 태그 없는 제목. 원본이 정확히 하나가 아니면 이력 불완전/모호 → U.
-    A2: 값=원본, 이후 정정 없음 · A2R: 값=원본, 이후 정정(태그 기록) · B: 값=정정본 · U: 확인 불가.
-    반환 dict(grade, available_at, original_rcept_no, amend_tags, reason)."""
-    pf = period_filings(filings, year, reprt_code)
+def _grade(rcept_no: str, pf):
+    """공시 목록 pf(이미 해당 기간·정렬) 만 보고 판 등급을 정한다."""
     originals = [f for f in pf if not f["tags"]]
     if not pf:
         return {"grade": "U", "available_at": None, "original_rcept_no": None, "amend_tags": "", "reason": "NO_FILING_FOR_PERIOD"}
@@ -71,6 +67,24 @@ def grade_version(rcept_no: str, filings, year: str, reprt_code: str):
                     "reason": None}
     return {"grade": "U", "available_at": None, "original_rcept_no": orig["rcept_no"], "amend_tags": tags,
             "reason": "RCEPT_NOT_IN_PERIOD_HISTORY"}
+
+
+def grade_version(rcept_no: str, filings, year: str, reprt_code: str):
+    """값이 온 접수번호의 판 등급 — 시점(PIT) 판정 (HEF-D01-G5A-CLOSEOUT-002 의무 2).
+    그 값을 낸 공시의 접수일까지(같은 날 포함) 나온 공시만 본다. 그 뒤에 나온 정정·미확인 태그·두 번째 원공시는
+    이 값의 등급을 소급해 바꾸지 않는다. 뒤 공시가 값을 바꿨을 수 있는 구간은 value_asof 가 filing 표(filed_date < t)로 시점별로 막는다.
+    원본 = 정정 태그 없는 제목. 원본이 정확히 하나가 아니면 이력 불완전/모호 → U.
+    A2: 값=원본(그 시점까지 정정 없음) · A2R: 값=원본, 같은 시점까지 정정 있음 · B: 값=정정본 · U: 확인 불가.
+    반환 dict(grade, available_at, original_rcept_no, amend_tags, reason)."""
+    pf = period_filings(filings, year, reprt_code)
+    own = [f for f in pf if f["rcept_no"] == rcept_no]
+    cut = own[0]["date"] if own else rcept_no[:8]  # 기간 이력에 없는 접수번호는 접수번호 앞 8자리(접수일)로 자른다 → 어차피 U
+    return _grade(rcept_no, [f for f in pf if f["date"] <= cut])
+
+
+def grade_version_expost(rcept_no: str, filings, year: str, reprt_code: str):
+    """사후(전체 이력) 판 등급 — 감사·QC 기록용. 시점 적격 판정에는 쓰지 않는다."""
+    return _grade(rcept_no, period_filings(filings, year, reprt_code))
 
 
 # ---------- 대조 판정 (G4-A04) ----------

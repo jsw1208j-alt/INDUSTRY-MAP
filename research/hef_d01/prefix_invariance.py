@@ -1,0 +1,215 @@
+"""원천 절단 end-to-end 접두 불변 시험 (HEF-D01-G5A-CLOSEOUT-002 의무 3).
+
+이미 판정이 끝난 fact_version 을 자르는 검사(final_sample_leak_check.truncated_keys)와 달리, 여기서는 원천 자료를 시점 t 로 자른 뒤
+build_store.py 를 처음부터 다시 실행한다. 판본 판정(versioning)·지주사 알려진 날·시점별 격리(pit_flags)가 모두 잘린 원천에서 다시 계산된다.
+그 저장소의 t 시점 조회가 전체 원천으로 만든 저장소의 t 시점 조회와 행 단위로 같아야 한다(미래 원천이 과거 시점 결과를 바꾸지 않음).
+
+원천 절단 규칙 (t 는 YYYY-MM-DD, 접수일 < t 인 것만 남긴다 — 조회 경계 available_at < t 와 같다)
+  filings_periodic.json   공시 목록: 접수일 < t
+  fshist/*.json.gz        API 최신판 값: 그 값을 낸 접수번호의 접수일(공시 목록의 날짜, 없으면 접수번호 앞 8자리) < t
+  xbrl_restored.json      XBRL 원본 복원값: 같은 기준
+  company_info.json       회사 기본정보(고유번호·종목코드·결산월) — 시점 정보가 아니라 그대로 둔다
+  지주사 근거 CSV         근거 기간(holding_from_period) < t 인 행만. 근거가 공시된 날은 build_store 가 잘린 공시 목록에서 다시 정한다.
+                          (L1 일괄 자료는 파일 생성일이 모두 2023 년 이후라 접수일 단위로 자를 수 없다 → 기간 단위로 자른다)
+  L2·G3·G4·카드·가드·KRX   그대로. 엄격 PIT 조회(value_asof·strict_value_asof·strict_listed_value_asof·entity_class_asof)가 읽지 않거나
+                          (L2·카드·가드는 bulk_latest 보기·사후 QC 전용) 시점 경계로 이미 걸러지는(KRX 상장 구간) 자료다.
+비교 대상 조회: value_asof, strict_value_asof, strict_listed_value_asof(KRX 있을 때), entity_class_asof(종목·분류만).
+목록 열(grades·rcepts·sources)은 정렬해 비교한다. 결과 = 조회별 (전체에만, 절단에만) 행 수. 모두 0 이어야 통과.
+사용: python prefix_invariance.py --code CODE_DIR --full FULL_STORE --work WORK_DIR --out OUT_JSON
+          --l2 L2 --m1 M1 --g3 G3 --g4 G4 --fv FV --hold HOLD_CSV --guards GUARDS [--krx KRX] T [T ...]
+"""
+import argparse
+import csv
+import gzip
+import json
+import os
+import shutil
+import subprocess
+import sys
+import time
+
+import duckdb
+
+M1_FILES = ("company_info.json", "filings_periodic.json", "xbrl_restored.json")
+VALUE_COLS = ("corp_key, period_end, scope, item_std, value_kind, currency, unit, available_at, value, status, "
+              "list_sort(grades) AS grades, list_sort(rcepts) AS rcepts, list_sort(sources) AS sources, latest_filed")
+QUERIES = {
+    "value_asof": VALUE_COLS,
+    "strict_value_asof": VALUE_COLS,
+    "strict_listed_value_asof": VALUE_COLS,
+    "entity_class_asof": "stock_code, corp_code, entity_class",
+}
+
+
+def _rdate(rc, dates):
+    return dates.get(rc) or (rc or "")[:8]
+
+
+def truncate_sources(m1, hold, t, out):
+    """원천을 t 로 잘라 out/m1, out/holding.csv 에 쓴다. 남긴·뺀 건수를 돌려준다."""
+    tc = t.replace("-", "")
+    om1 = os.path.join(out, "m1")
+    os.makedirs(os.path.join(om1, "fshist"), exist_ok=True)
+    stats = {}
+    shutil.copy2(os.path.join(m1, "company_info.json"), os.path.join(om1, "company_info.json"))
+    with open(os.path.join(m1, "filings_periodic.json"), encoding="utf-8") as fh:
+        fp = json.load(fh)
+    dates = {r[0]: r[1] for lst in fp.values() for r in lst}
+    fpt = {slug: [r for r in lst if r[1] < tc] for slug, lst in fp.items()}
+    stats["filings"] = [sum(map(len, fp.values())), sum(map(len, fpt.values()))]
+    with open(os.path.join(om1, "filings_periodic.json"), "w", encoding="utf-8") as fh:
+        json.dump(fpt, fh, ensure_ascii=False)
+    kept = total = 0
+    for f in sorted(os.listdir(os.path.join(m1, "fshist"))):
+        if not f.endswith(".json.gz"):
+            continue
+        with gzip.open(os.path.join(m1, "fshist", f)) as fh:
+            d = json.load(fh)
+        o = {}
+        for k, v in d.items():
+            if isinstance(v, dict) and "rcept_no" in v:
+                total += 1
+                if _rdate(v["rcept_no"], dates) < tc:
+                    o[k] = v
+                    kept += 1
+            else:
+                o[k] = v
+        with gzip.open(os.path.join(om1, "fshist", f), "wt", encoding="utf-8") as fh:
+            json.dump(o, fh, ensure_ascii=False)
+    stats["fshist_reports"] = [total, kept]
+    with open(os.path.join(m1, "xbrl_restored.json"), encoding="utf-8") as fh:
+        xr = json.load(fh)
+    xt = {k: v for k, v in xr.items() if not v.get("rcept_no") or _rdate(v["rcept_no"], dates) < tc}
+    stats["xbrl"] = [len(xr), len(xt)]
+    with open(os.path.join(om1, "xbrl_restored.json"), "w", encoding="utf-8") as fh:
+        json.dump(xt, fh, ensure_ascii=False)
+    with open(hold, encoding="utf-8") as fh:
+        rows = list(csv.DictReader(fh))
+        cols = rows[0].keys() if rows else ["stock_code", "holding_from_period", "holding_known_from"]
+    keep = [r for r in rows if (r.get("holding_from_period") or "9999") < t]
+    with open(os.path.join(out, "holding.csv"), "w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(cols))
+        w.writeheader()
+        w.writerows(keep)
+    stats["holding"] = [len(rows), len(keep)]
+    return stats
+
+
+def build_truncated(code, a, t, work):
+    out = os.path.join(work, f"cut_{t}")
+    if os.path.exists(out):
+        shutil.rmtree(out)
+    os.makedirs(out)
+    stats = truncate_sources(a.m1, a.hold, t, out)
+    store = os.path.join(out, "store.duckdb")
+    cmd = [sys.executable, "-W", "ignore", os.path.join(code, "build_store.py"), store, a.l2, os.path.join(out, "m1"), a.g3, a.g4, a.fv,
+           os.path.join(out, "holding.csv"), a.guards] + ([a.krx] if a.krx else [])
+    t0 = time.time()
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    if r.returncode:
+        raise SystemExit(f"절단 저장소 생성 실패 ({t}): {r.stderr[-1500:]}")
+    stats["build_seconds"] = round(time.time() - t0)
+    return store, stats, out
+
+
+def _has(con, name):
+    return con.execute("SELECT count(*) FROM duckdb_functions() WHERE function_name=? AND function_type='table_macro'", [name]).fetchone()[0] > 0
+
+
+def dump(store, t, out_dir, tag):
+    con = duckdb.connect(store, read_only=True)
+    con.execute("SET memory_limit='2GB'")
+    con.execute("SET threads=2")
+    paths = {}
+    for q, cols in QUERIES.items():
+        if not _has(con, q):
+            continue
+        p = os.path.join(out_dir, f"{tag}_{q}.parquet")
+        con.execute(f"COPY (SELECT {cols} FROM {q}('{t}')) TO '{p}' (FORMAT parquet)")
+        paths[q] = p
+    con.close()
+    return paths
+
+
+def compare(pa, pb, examples=5):
+    """두 덤프(조회별 parquet)의 행 다중집합 차이. {조회: {only_a, only_b, rows_a, rows_b, examples}}"""
+    con = duckdb.connect()
+    con.execute("SET memory_limit='2GB'")
+    con.execute("SET threads=2")
+    res = {}
+    for q in sorted(set(pa) | set(pb)):
+        if q not in pa or q not in pb:
+            res[q] = {"missing_in": "a" if q not in pa else "b"}
+            continue
+        A, B = f"read_parquet('{pa[q]}')", f"read_parquet('{pb[q]}')"
+        oa = con.execute(f"SELECT count(*) FROM (SELECT * FROM {A} EXCEPT ALL SELECT * FROM {B})").fetchone()[0]
+        ob = con.execute(f"SELECT count(*) FROM (SELECT * FROM {B} EXCEPT ALL SELECT * FROM {A})").fetchone()[0]
+        ex = []
+        if oa or ob:
+            for side, (X, Y) in (("only_full", (A, B)), ("only_truncated", (B, A))):
+                for r in con.execute(f"SELECT * FROM (SELECT * FROM {X} EXCEPT ALL SELECT * FROM {Y}) LIMIT {examples}").fetchall():
+                    ex.append([side] + [str(x) for x in r])
+        res[q] = {"only_full": oa, "only_truncated": ob, "rows_full": con.execute(f"SELECT count(*) FROM {A}").fetchone()[0],
+                  "rows_truncated": con.execute(f"SELECT count(*) FROM {B}").fetchone()[0], "examples": ex}
+    con.close()
+    return res
+
+
+def diff_total(res):
+    return sum(v.get("only_full", 0) + v.get("only_truncated", 0) + (1 if "missing_in" in v else 0) for v in res.values())
+
+
+def control(pa):
+    """양성 대조: 전체 저장소 덤프에서 strict_value_asof 한 행을 뺀 사본과 비교하면 차이 1 이 나와야 한다."""
+    q = "strict_value_asof"
+    if q not in pa:
+        return "SKIPPED:조회 없음"
+    p = pa[q].replace(".parquet", "_ctl.parquet")
+    con = duckdb.connect()
+    n = con.execute(f"SELECT count(*) FROM read_parquet('{pa[q]}')").fetchone()[0]
+    if n == 0:
+        con.close()
+        return "SKIPPED:표본 비어 있음"
+    con.execute(f"COPY (SELECT * FROM read_parquet('{pa[q]}') LIMIT {n - 1} OFFSET 0) TO '{p}' (FORMAT parquet)")
+    con.close()
+    return diff_total(compare({q: pa[q]}, {q: p}))
+
+
+def run(code, full, work, asofs, a, keep=False):
+    os.makedirs(work, exist_ok=True)
+    out = {"code_dir": os.path.abspath(code), "full_store": os.path.abspath(full), "asof": {}}
+    for t in asofs:
+        store, stats, cut = build_truncated(code, a, t, work)
+        pa = dump(full, t, cut, "full")
+        pb = dump(store, t, cut, "trunc")
+        res = compare(pa, pb)
+        out["asof"][t] = {"source_truncation": stats, "queries": res, "diff_rows": diff_total(res), "positive_control_diff": control(pa)}
+        if not keep:
+            shutil.rmtree(cut)
+    out["total_diff_rows"] = sum(v["diff_rows"] for v in out["asof"].values())
+    out["controls_undetected"] = [t for t, v in out["asof"].items() if v["positive_control_diff"] == 0]
+    return out
+
+
+def parser():
+    p = argparse.ArgumentParser()
+    for k in ("code", "full", "work", "out", "l2", "m1", "g3", "g4", "fv", "hold", "guards"):
+        p.add_argument("--" + k, required=True)
+    p.add_argument("--krx")
+    p.add_argument("--keep", action="store_true")
+    p.add_argument("asof", nargs="+")
+    return p
+
+
+def main():
+    a = parser().parse_args()
+    res = run(a.code, a.full, a.work, a.asof, a, a.keep)
+    with open(a.out, "w", encoding="utf-8") as fh:
+        json.dump(res, fh, indent=1, ensure_ascii=False)
+    print(json.dumps({t: {"diff_rows": v["diff_rows"], "control": v["positive_control_diff"],
+                          "rows": {q: r.get("rows_full") for q, r in v["queries"].items()}} for t, v in res["asof"].items()}, ensure_ascii=False))
+    return 0 if res["total_diff_rows"] == 0 and not res["controls_undetected"] else 3
+
+
+if __name__ == "__main__":
+    sys.exit(main())

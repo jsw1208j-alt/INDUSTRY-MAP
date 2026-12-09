@@ -42,7 +42,6 @@ def main():
             "NO_FILING_FOR_PERIOD": "그 기간 정기보고서 이력 없음(U)", "RCEPT_NOT_IN_PERIOD_HISTORY": "접수번호가 기간 이력에 없음(U)",
             "RCEPT_NOT_ORIGINAL": "값 출처가 원본 접수번호가 아님(U)", "UNKNOWN_AMEND_TAG": "알 수 없는 정정 태그(U)",
             "NON_DEC_FY": "12월 결산 외 — 시험 범위 밖(비적격)",
-            "REVENUE_DEFINITION_UNVERIFIED_HOLDING": "지주사 합성 매출 — 순수 매출 확인 전까지 결측 처리",
             "CURRENCY_NOT_IN_SOURCE": "XBRL 원본 값에는 통화·단위 정보가 없어 원천에서 확인되지 않음 — 상속·추정 없이 엄격 표본에서 제외(G5A-REAUDIT-FIX-001 의무 2)"}
     for r, n, k in inel:
         total("NOT_PIT_ELIGIBLE:" + r, "store", "values", n, desc.get(r, r))
@@ -66,8 +65,15 @@ def main():
         add("BLOCKED_AMENDMENT_NOT_RESTORED", "store@" + asof, stock, pe, "", sc, n)
     # --- 지주사 매출
     hold = rd(holding)
-    hrows = q("SELECT count(*) FROM fact_version WHERE use_restriction='REVENUE_DEFINITION_UNVERIFIED_HOLDING'")[0][0]
-    total("HOLDING_REVENUE_MISSING", "store", "firms", len(hold), f"지주사 {len(hold)}개사 — 매출 결측 처리(저장소 값 {hrows}행 비적격, L2 합성 매출은 격리). 순수 매출 확인은 후속 승인")
+    post = "FROM fact_version f JOIN entity e ON e.corp_code=f.corp_key WHERE f.item_std='ifrs-full_Revenue' AND e.holding_from_period IS NOT NULL AND f.period_end >= e.holding_from_period"
+    hrows = q(f"SELECT count(*) {post}")[0][0]
+    hknown = q(f"SELECT count(*) {post} AND f.available_at < '{asof}' AND e.holding_known_from < '{asof}'")[0][0]
+    total("HOLDING_REVENUE_MISSING", "store", "firms", len(hold),
+          f"지주사 {len(hold)}개사 — 근거 기간 이후 매출 {hrows}행은 매출 정의 불확실(사후 QC 조회에서 제외). 시점 조회에서는 근거 공시일 이후에만 제외"
+          f"({asof} 기준 {hknown}행). 근거 기간 이전 매출은 일반 기업 매출로 남긴다. L2 합성 매출은 격리. 순수 매출 확인은 후속 승인 (CLOSEOUT-002 의무 1)")
+    vx = q("SELECT count(*) FROM q_version_expost")[0][0]
+    total("VERSION_AMBIGUOUS_EXPOST", "store.q_version_expost", "firm-periods", vx,
+          "[사후 QC] 전체 공시 이력으로 보면 미확인 정정 태그·복수 원공시로 판본이 모호한 기간 — 시점 조회는 그 공시가 나온 뒤부터만 막는다(CLOSEOUT-002 의무 2)")
     for h in hold:
         add("HOLDING_REVENUE_MISSING", "firm", h["stock_code"], h.get("holding_from_period", ""), "", "", int(h.get("e2_rows") or 0), h.get("corp_name", ""))
     # --- 가드: 회계·범위·단위

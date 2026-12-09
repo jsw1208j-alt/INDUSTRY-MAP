@@ -72,6 +72,9 @@ class TestResume(unittest.TestCase):
         os.makedirs(os.path.join(self.run, "l2_a"))
         for f in F.REQUIRED_L2:
             open(os.path.join(self.run, "l2_a", f), "wb").write(b"L2 " + f.encode())
+        for d in F.REQUIRED_L2_DIRS:
+            os.makedirs(os.path.join(self.run, "l2_a", d))
+            open(os.path.join(self.run, "l2_a", d, "p0.parquet"), "wb").write(b"P " + d.encode())
         h = {"core_long": {"rows": 1, "sha256": "x"}}
         for f in ("hash_a.json", "hash_b.json"):
             json.dump(h, open(os.path.join(self.run, f), "w"))
@@ -124,6 +127,58 @@ class TestResume(unittest.TestCase):
     def test_input_change_blocks_resume(self):
         open(os.path.join(self.l1, "values", "a.parquet"), "wb").write(b"AAAB")
         self.assertFalse(self.resume()[0])
+
+    # ---- CLOSEOUT-002 의무 5: 실제 사용하는 전체 입력·L2 산출물
+    def test_l1_rows_or_quarantine_change_blocks_resume(self):
+        for sub in ("rows", "quarantine"):
+            os.makedirs(os.path.join(self.l1, sub), exist_ok=True)
+            open(os.path.join(self.l1, sub, "r.parquet"), "wb").write(b"R")
+            ok, why = self.resume()
+            self.assertFalse(ok, sub)
+            self.assertIn("입력 데이터 해시 불일치", why)
+            os.remove(os.path.join(self.l1, sub, "r.parquet"))
+
+    def test_tampered_partition_file_blocks_resume(self):
+        open(os.path.join(self.run, "l2_a", "values", "p0.parquet"), "wb").write(b"tampered")
+        ok, why = self.resume()
+        self.assertFalse(ok)
+        self.assertTrue(any("해시 불일치" in w and "values" in w for w in why), why)
+
+    def test_extra_or_missing_l2_file_blocks_resume(self):
+        open(os.path.join(self.run, "l2_a", "values", "p1.parquet"), "wb").write(b"new")
+        ok, why = self.resume()
+        self.assertFalse(ok)
+        self.assertTrue(any("기록에 없는 산출물" in w for w in why), why)
+        os.remove(os.path.join(self.run, "l2_a", "values", "p1.parquet"))
+        os.remove(os.path.join(self.run, "l2_a", "l2_core_wide.parquet"))
+        ok, why = self.resume()
+        self.assertFalse(ok)
+        self.assertTrue(any("l2_core_wide" in w for w in why), why)
+
+    def test_required_partition_dir_must_exist(self):
+        shutil.rmtree(os.path.join(self.run, "l2_a", "revenue_composite"))
+        ok, why = self.resume()
+        self.assertFalse(ok)
+        self.assertTrue(any("revenue_composite" in w for w in why), why)
+
+    def test_old_narrow_record_does_not_resume(self):
+        fp = json.load(open(os.path.join(self.run, "fingerprint.json")))
+        fp["outputs"] = {k: v for k, v in fp["outputs"].items() if os.sep + "values" not in k}
+        json.dump(fp, open(os.path.join(self.run, "fingerprint.json"), "w"))
+        self.assertFalse(self.resume()[0])
+
+    def test_imported_module_change_blocks_resume(self):
+        # build_l2.py 가 import 하는 로컬 모듈도 코드 지문에 들어간다
+        open(os.path.join(self.code, "build_l2.py"), "w").write("import helper_mod\n")
+        open(os.path.join(self.code, "helper_mod.py"), "w").write("X = 1\n")
+        json.dump(F.compute(self.l1, self.code), open(os.path.join(self.run, "fingerprint.json"), "w"))
+        F.record(self.run)
+        self.assertTrue(self.resume()[0])
+        self.assertIn("helper_mod.py", F.code_files(self.code))
+        open(os.path.join(self.code, "helper_mod.py"), "w").write("X = 2\n")
+        ok, why = self.resume()
+        self.assertFalse(ok)
+        self.assertTrue(any("helper_mod.py" in w for w in why), why)
 
 
 if __name__ == "__main__":

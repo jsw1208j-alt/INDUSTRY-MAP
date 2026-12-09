@@ -36,7 +36,8 @@ class TestStore(unittest.TestCase):
                     ["20210401000003", "20210401", "[기재정정]사업보고서 (2018.12)"]],  # 정정 공시는 나왔으나 복원된 값 없음 (A05)
             "uco": [["20190402000009", "20190402", "[첨부추가]사업보고서 (2018.12)"],
                     ["20190402000010", "20190402", "사업보고서 (2019.12)"]],
-            "hco": [["20190401000100", "20190401", "사업보고서 (2018.12)"]],
+            "hco": [["20180402000099", "20180402", "사업보고서 (2017.12)"],
+                    ["20190401000100", "20190401", "사업보고서 (2018.12)"]],
             "xco": [["20190403000200", "20190403", "사업보고서 (2018.12)"],
                     ["20200403000201", "20200403", "사업보고서 (2019.12)"]]})
         os.makedirs(os.path.join(m1, "fshist"))
@@ -48,7 +49,9 @@ class TestStore(unittest.TestCase):
             json.dump({"2018_11011": {"rcept_no": "20190402000009", "fs": "CFS", "cur": "USD",
                                       "std": {"BS|ifrs-full_Assets": [5, None, None]}}}, f)
         with gzip.open(os.path.join(m1, "fshist", "hco.json.gz"), "wt") as f:
-            json.dump({"2018_11011": {"rcept_no": "20190401000100", "fs": "CFS", "cur": "KRW",
+            json.dump({"2017_11011": {"rcept_no": "20180402000099", "fs": "CFS", "cur": "KRW",
+                                      "std": {"CIS|ifrs-full_Revenue": [400, None, None]}},
+                       "2018_11011": {"rcept_no": "20190401000100", "fs": "CFS", "cur": "KRW",
                                       "std": {"CIS|ifrs-full_Revenue": [500, None, None]}}}, f)
         with gzip.open(os.path.join(m1, "fshist", "xco.json.gz"), "wt") as f:
             json.dump({"2018_11011": {"rcept_no": "20190403000200", "fs": "CFS", "cur": "KRW", "std": {}},
@@ -180,9 +183,34 @@ class TestStore(unittest.TestCase):
         self.assertEqual(self.q("select value_bearing from filing where rcept_no='20190402000009'"), [(False,)])
         self.assertEqual(self.q("select value_bearing from filing where rcept_no='20210401000003'"), [(True,)])
 
-    def test_A03_holding_revenue_not_eligible_on_api_path(self):
-        r = self.q("select pit_eligible, use_restriction from fact_version where corp_key='00000004'")
-        self.assertEqual(r, [(False, "REVENUE_DEFINITION_UNVERIFIED_HOLDING")])
+    def test_holding_revenue_not_blanket_ineligible(self):
+        # CLOSEOUT-002 의무 1: 전체 기간 지주사 목록으로 저장 단계에서 매출을 일괄 비적격 처리하지 않는다
+        r = self.q("select period_end, pit_eligible, use_restriction from fact_version where corp_key='00000004' order by 1")
+        self.assertEqual(r, [("2017-12-31", True, None), ("2018-12-31", True, None)])
+        self.assertEqual(self.q("select count(*) from fact_version where use_restriction='REVENUE_DEFINITION_UNVERIFIED_HOLDING'"), [(0,)])
+
+    def test_holding_known_from_is_actual_filing_date(self):
+        r = self.q("select holding_from_period, holding_known_from, holding_known_basis, holding_known_from_rule from entity where stock_code='000004'")
+        self.assertEqual(r, [("2018-12-31", "2019-04-01", "FIRST_FILING_OF_EVIDENCE_PERIOD", "2019-04-30")])
+
+    def test_holding_revenue_pit_by_period_and_known_from(self):
+        rev = lambda m, t: sorted(x[0] for x in self.q(f"select period_end from {m}('{t}') where corp_key='00000004' and item_std='ifrs-full_Revenue'"))
+        # 근거 공시(2019-04-01) 이전: 근거 기간(2018) 매출 값 자체가 아직 공시 전이라 2017 만 있다
+        self.assertEqual(rev("strict_value_asof", "2019-04-01"), ["2017-12-31"])
+        # 근거 공시 이후: 근거 기간 이후 매출만 빠지고 근거 기간 이전(일반 기업 기간) 매출은 남는다
+        self.assertEqual(rev("value_asof", "2019-06-01"), ["2017-12-31", "2018-12-31"])
+        self.assertEqual(rev("strict_value_asof", "2019-06-01"), ["2017-12-31"])
+        self.assertEqual(rev("qc_strict_value_asof", "2019-06-01"), ["2017-12-31"])
+
+    def test_currency_guard_catches_null_basis(self):
+        import build_store
+        c = duckdb.connect()
+        c.execute("create table fact_version(pit_eligible boolean, currency varchar, currency_basis varchar)")
+        c.execute("insert into fact_version values (true, 'KRW', NULL), (true, 'KRW', 'fshist.cur'), (false, NULL, NULL)")
+        self.assertEqual(c.execute(build_store.CURRENCY_GUARD_SQL).fetchone()[0], 1)
+        old = "SELECT count(*) FROM fact_version WHERE pit_eligible AND (currency IS NULL OR currency_basis <> 'fshist.cur')"
+        self.assertEqual(c.execute(old).fetchone()[0], 0)   # 이전 검사는 NULL 근거를 놓쳤다
+        c.close()
 
     def test_A03_xbrl_currency_not_inherited_for_multi_currency_firm(self):
         r = self.q("select currency, pit_eligible, use_restriction from fact_version where source='xbrl_original' and corp_key='00000005'")
@@ -245,8 +273,8 @@ class TestStore(unittest.TestCase):
         # 식별 미확정(IDENTITY_OPEN)이면 값이 있어도 강제 조회·상장 유니버스 조회에서 나오지 않는다. 근거 보강(SUPPORTED)이면 나온다.
         c = duckdb.connect(self.store_krx_open, read_only=True)
         q = lambda sql: c.execute(sql).fetchall()[0][0]
-        self.assertGreater(q("select count(*) from value_asof('2020-05-01')"), 0)
-        self.assertEqual(q("select count(*) from qc_strict_value_asof('2020-05-01')"), 0)
+        self.assertGreater(q("select count(*) from value_asof('2020-05-01') where corp_key='00000001'"), 0)
+        self.assertEqual(q("select count(*) from qc_strict_value_asof('2020-05-01') where corp_key='00000001'"), 0)
         self.assertEqual(q("select count(*) from qc_strict_listed_value_asof('2020-05-01')"), 0)
         self.assertEqual(q("select count(*) from q_identity_open"), 1)
         c.close()
@@ -286,14 +314,12 @@ class TestStore(unittest.TestCase):
 
     def test_holding_reconcile_identities(self):
         import holding_reconcile
-        cols, rows, checks = holding_reconcile.reconcile(self.con, self.args[0])
+        cols, rows, checks = holding_reconcile.reconcile(self.con, self.args[0], ("2019-04-01", "2019-06-01"))
         self.assertTrue(all(ok for _, ok in checks), checks)
         ids = {r[0]: r[4] for r in rows}
-        self.assertGreater(ids["STORE_RESTRICTION_ALL_PERIODS"], 0)
-        self.assertLessEqual(ids["STORE_POST_HOLDING"], ids["STORE_ALL"])
-        self.assertLessEqual(ids["STORE_POST_HOLDING_WITH_REASON"], ids["STORE_POST_HOLDING"])
-        self.assertEqual(sum(v for k, v in ids.items() if k.startswith("POST_HOLDING_RESTRICTION:")), ids["STORE_POST_HOLDING"])
-        self.assertFalse([k for k in ids if k.startswith("POST_HOLDING_RESTRICTION:") and k.endswith(":eligible") and ids[k]])
+        self.assertEqual((ids["STORE_ALL"], ids["STORE_POST_HOLDING"], ids["STORE_PRE_HOLDING"], ids["STORE_OLD_BLANKET_CODE"]), (2, 1, 1, 0))
+        self.assertEqual((ids["PIT_KNOWN@2019-06-01"], ids["PIT_NOT_YET_KNOWN@2019-06-01"]), (1, 0))
+        self.assertEqual(ids["ENTITY_KNOWN_FROM_FILING"], 1)
 
     def test_krx_macros_absent_without_krx_dir(self):
         with self.assertRaises(duckdb.Error):

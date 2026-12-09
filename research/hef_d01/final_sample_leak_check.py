@@ -7,9 +7,16 @@
 추가 항목(REAUDIT-FIX-001)
   leak_sample_selection_diff   t 이후 공시를 모두 뺀 저장소(격리 이력도 다시 계산)에서 만든 t 시점 표본과 전체 저장소의 t 시점 표본의 차이(대칭차 행 수). 표본 선택이 미래에 의존하면 0이 아니다.
   leak_source_currency_inherited  표본의 값이 원천(fshist.cur)에서 확인되지 않은 통화(이어받은·추정·미확인)에 의존하는 행 수, 그리고 저장소 전체 pit_eligible 값 중 같은 조건 행 수.
+추가 항목(CLOSEOUT-002)
+  leak_e2e_prefix_diff  원천(공시 목록·API 값·XBRL·지주사 근거)을 t 로 자르고 build_store 부터 다시 만든 저장소의 t 시점 조회와 전체 저장소의
+                        t 시점 조회의 행 차이(prefix_invariance.py). 판본 판정·지주사 알려진 날·시점 격리까지 다시 계산하므로
+                        이미 판정된 fact_version 만 자르는 leak_sample_selection_diff 와 별개다. --sources 를 줄 때만 실행한다.
+  leak_holding_revenue_known_asof  (재정의) 근거 기간 이후 매출이면서 근거 공시가 t 이전인 행. 근거 기간 이전 매출은 일반 기업 매출이라 대상이 아니다.
+  leak_qc_holding_revenue / leak_qc_version_expost  사후 QC 표본에 지주사 근거 기간 이후 매출 / 사후 판본 모호 기간이 남은 행.
 양성 대조(positive controls): 항목마다 위반을 일부러 넣은 표본에 같은 검사 SQL 을 돌려 건수가 0보다 크게 나오는지 확인한다. 못 잡는 항목이 있으면 '0 건'이 증거가 못 되므로 실패(종료 코드 3).
-사용: final_sample_leak_check.py STORE OUT_JSON [ASOF ...]
+사용: final_sample_leak_check.py STORE OUT_JSON [ASOF ...] [--sources CODE WORK L2 M1 G3 G4 FV HOLD GUARDS KRX]
 """
+import argparse
 import json
 import os
 import sys
@@ -17,6 +24,7 @@ import sys
 import duckdb
 
 import pit_flags
+import prefix_invariance
 
 DEFAULT_ASOF = ["2017-06-30", "2020-12-31", "2023-12-31", "2026-12-07"]
 MACROS = ("value_asof", "entity_class_asof", "strict_value_asof", "listed_asof", "strict_listed_value_asof")
@@ -35,7 +43,8 @@ PIT_ITEMS = [
      f"SELECT count(*) FROM {{S}} s JOIN fact_version f ON {SAME_KEY} WHERE f.currency IS NULL OR f.currency_basis IS DISTINCT FROM 'fshist.cur' OR f.use_restriction LIKE 'CURRENCY%'"),
     ("leak_pit_flag_active", "t 시점에 이미 알 수 있던 시점별 격리(pit_flag_history: 회계 불일치·단위 오류·크기 이상·범위 혼합)가 걸려 있는 키가 남은 행",
      "SELECT count(*) FROM {S} s JOIN pit_flag_history f ON f.corp_key=s.corp_key AND f.period_end=s.period_end AND (f.scope='*' OR f.scope=s.scope) AND (f.currency='*' OR f.currency=s.currency) AND " + ACTIVE),
-    ("leak_holding_revenue_known_asof", "t 에 이미 지주사로 알려진(holding_known_from < t) 기업의 매출 행", "SELECT count(*) FROM {S} s JOIN entity e ON e.corp_code=s.corp_key WHERE s.item_std='ifrs-full_Revenue' AND e.holding_known_from IS NOT NULL AND e.holding_known_from < '{t}'"),
+    ("leak_holding_revenue_known_asof", "지주사 근거 기간 이후(period_end >= holding_from_period) 매출이면서 근거 공시가 t 이전(holding_known_from < t)인 행",
+     "SELECT count(*) FROM {S} s JOIN entity e ON e.corp_code=s.corp_key WHERE s.item_std='ifrs-full_Revenue' AND e.holding_known_from IS NOT NULL AND e.holding_known_from < '{t}' AND s.period_end >= e.holding_from_period"),
     ("leak_not_listed_asof", "t 시점 KRX 상장 목록에 없는 종목의 행", "SELECT count(*) FROM {S} s WHERE s.stock_code NOT IN (SELECT stock_code FROM listed_asof('{t}'))"),
 ]
 QC_ITEMS = [
@@ -44,9 +53,14 @@ QC_ITEMS = [
     ("leak_qc_unit_scan", "사후 단위 오류 원장(범위·통화 일치) 대상이 QC 표본에 남은 행", "SELECT count(*) FROM {S} s JOIN q_unit_scan u ON u.stock_code=s.stock_code AND u.period_end=s.period_end AND u.scope=s.scope AND u.currency=s.currency"),
     ("leak_qc_magnitude_report", "크기 이상 보고서 원장 대상이 QC 표본에 남은 행", "SELECT count(*) FROM {S} s JOIN q_magnitude_report g ON g.stock_code=s.stock_code AND g.period_end=s.period_end"),
     ("leak_qc_identity_open", "법인 동일성 미확정(IDENTITY_OPEN) 종목이 QC 표본에 남은 행", "SELECT count(*) FROM {S} s WHERE s.stock_code IN (SELECT stock_code FROM q_identity_open)"),
+    ("leak_qc_holding_revenue", "지주사 근거 기간 이후 매출(공시 시점 무관, 사후 판정)이 QC 표본에 남은 행",
+     "SELECT count(*) FROM {S} s JOIN entity e ON e.corp_code=s.corp_key WHERE s.item_std='ifrs-full_Revenue' AND e.holding_from_period IS NOT NULL AND s.period_end >= e.holding_from_period"),
+    ("leak_qc_version_expost", "전체 이력으로 보면 판본이 모호한(미확인 태그·복수 원공시) 기간이 QC 표본에 남은 행",
+     "SELECT count(*) FROM {S} s JOIN q_version_expost x ON x.corp_key=s.corp_key AND x.period_end=s.period_end"),
 ]
 DEFINITIONS = {k: d for k, d, _ in PIT_ITEMS + QC_ITEMS}
 DEFINITIONS["leak_sample_selection_diff"] = "t 이후 공시를 뺀 저장소(격리 이력 재계산)에서 만든 t 시점 표본과 전체 저장소 표본의 대칭차 행 수"
+DEFINITIONS["leak_e2e_prefix_diff"] = "원천을 t 로 잘라 build_store 부터 다시 만든 저장소와 전체 저장소의 t 시점 조회(value_asof·strict·strict_listed·entity_class) 행 차이"
 DEFINITIONS["leak_currency_basis_global"] = "저장소 전체에서 pit_eligible 인데 통화 근거가 원천(fshist.cur)이 아니거나 통화가 비어 있는 값 행 수"
 COLS = ("corp_key, period_end, scope, item_std, value_kind, currency, unit, available_at, value, status, grades, rcepts, sources, latest_filed, stock_code")
 
@@ -142,11 +156,22 @@ def positive_controls(con, t):
             {**base, "corp_key": fl[0], "period_end": fl[1], "scope": base["scope"] if fl[2] == "*" else fl[2], "currency": base["currency"] if fl[3] == "*" else fl[3]}, tt)
     else:
         out["leak_pit_flag_active"] = "SKIPPED:pit_flag_history 비어 있음"
-    hd = con.execute("SELECT corp_code, stock_code, holding_known_from FROM entity WHERE holding_known_from IS NOT NULL LIMIT 1").fetchone()
+    hd = con.execute("SELECT corp_code, stock_code, holding_known_from, holding_from_period FROM entity WHERE holding_known_from IS NOT NULL ORDER BY stock_code LIMIT 1").fetchone()
     if hd:
-        run("leak_holding_revenue_known_asof", sqls["leak_holding_revenue_known_asof"], {**base, "corp_key": hd[0], "stock_code": hd[1], "item_std": "ifrs-full_Revenue"}, nxt(hd[2]))
+        ctl = {**base, "corp_key": hd[0], "stock_code": hd[1], "item_std": "ifrs-full_Revenue", "period_end": hd[3]}
+        run("leak_holding_revenue_known_asof", sqls["leak_holding_revenue_known_asof"], ctl, nxt(hd[2]))
+        run("leak_qc_holding_revenue", sqls["leak_qc_holding_revenue"], ctl)
     else:
-        out["leak_holding_revenue_known_asof"] = "SKIPPED:지주사 없음"
+        out["leak_holding_revenue_known_asof"] = out["leak_qc_holding_revenue"] = "SKIPPED:지주사 없음"
+    vx = con.execute("SELECT corp_key, period_end FROM q_version_expost LIMIT 1").fetchone()
+    if vx:
+        run("leak_qc_version_expost", sqls["leak_qc_version_expost"], {**base, "corp_key": vx[0], "period_end": vx[1]})
+    else:
+        # 실데이터에 사후 판본 모호 기간이 없을 수 있다 → 원장에 임시 행을 넣은 대조 (임시 테이블, 저장소는 읽기 전용)
+        con.execute("CREATE OR REPLACE TEMP TABLE q_version_expost AS SELECT ?::VARCHAR AS corp_key, ?::VARCHAR AS period_end, 'CONTROL' AS reason",
+                    [base["corp_key"], base["period_end"]])
+        run("leak_qc_version_expost", sqls["leak_qc_version_expost"], base)
+        con.execute("DROP TABLE temp.q_version_expost")
     run("leak_not_listed_asof", sqls["leak_not_listed_asof"], {**base, "stock_code": "999999"})
     for key, tb, cols in (("leak_qc_accounting", "q_accounting", "stock_code, scope, period_end, currency"), ("leak_qc_scope_mixed", "q_scope_mixed", "stock_code, period_end"),
                           ("leak_qc_unit_scan", "q_unit_scan", "stock_code, scope, currency, period_end"), ("leak_qc_magnitude_report", "q_magnitude_report", "stock_code, period_end"),
@@ -159,7 +184,12 @@ def positive_controls(con, t):
     return out
 
 
-def run_check(store, asofs, ctl_t=None):
+def run_check(store, asofs, ctl_t=None, sources=None):
+    e2e = None
+    if sources:
+        # 원천 절단 재생성은 저장소를 새로 만들므로 메모리를 위해 본 검사 연결을 열기 전에 끝낸다
+        ns = argparse.Namespace(**sources)
+        e2e = prefix_invariance.run(sources["code"], store, sources["work"], asofs, ns)
     con = duckdb.connect(store, read_only=True)
     con.execute("SET memory_limit='3GB'")
     con.execute("SET threads=2")
@@ -178,6 +208,8 @@ def run_check(store, asofs, ctl_t=None):
         for k, _, sql in QC_ITEMS:
             r[k] = count(con, sql, "sq", t)
         r["leak_sample_selection_diff"] = selection_diff(sample_keys(con, "strict_listed_value_asof", t), truncated_keys(store, t))
+        if e2e:
+            r["leak_e2e_prefix_diff"] = e2e["asof"][t]["diff_rows"]
         bad += sum(v for k, v in r.items() if k.startswith("leak_"))
         res["asof"][t] = r
     ctl_t = ctl_t or (asofs[-2] if len(asofs) > 1 else asofs[-1])
@@ -185,6 +217,10 @@ def run_check(store, asofs, ctl_t=None):
     res["positive_controls_asof"] = ctl_t
     full_keys = sample_keys(con, "strict_listed_value_asof", ctl_t)
     res["positive_controls"]["leak_sample_selection_diff"] = selection_diff(full_keys, full_keys + [("X",) * 10])
+    if e2e:
+        res["e2e_prefix_invariance"] = e2e
+        res["positive_controls"]["leak_e2e_prefix_diff"] = min(v["positive_control_diff"] for v in e2e["asof"].values()) \
+            if all(isinstance(v["positive_control_diff"], int) for v in e2e["asof"].values()) else "SKIPPED:" + str(e2e["controls_undetected"])
     res["controls_undetected"] = sorted(k for k, v in res["positive_controls"].items() if v == 0)
     res["controls_skipped"] = sorted(k for k, v in res["positive_controls"].items() if isinstance(v, str))
     res["total_leaks"] = bad
@@ -192,9 +228,20 @@ def run_check(store, asofs, ctl_t=None):
     return res
 
 
+SOURCE_KEYS = ("code", "work", "l2", "m1", "g3", "g4", "fv", "hold", "guards", "krx")
+
+
 def main():
-    store, out = sys.argv[1:3]
-    res = run_check(store, sys.argv[3:] or DEFAULT_ASOF)
+    args = sys.argv[1:]
+    sources = None
+    if "--sources" in args:
+        i = args.index("--sources")
+        vals, args = args[i + 1:], args[:i]
+        if len(vals) != len(SOURCE_KEYS):
+            raise SystemExit("--sources " + " ".join(k.upper() for k in SOURCE_KEYS))
+        sources = dict(zip(SOURCE_KEYS, vals))
+    store, out = args[:2]
+    res = run_check(store, args[2:] or DEFAULT_ASOF, sources=sources)
     json.dump(res, open(out, "w"), indent=1, ensure_ascii=False)
     print(json.dumps({k: v for k, v in res.items() if k != "definitions"}, indent=1, ensure_ascii=False))
     sys.exit(0 if res["total_leaks"] == 0 and not res["controls_undetected"] else 3)

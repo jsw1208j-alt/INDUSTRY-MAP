@@ -1,0 +1,11 @@
+# 음성 대조 (HEAD=68850e2): 공개 사본을 임시 디렉터리에 복사한 뒤 (a) post/delta/delta_samples.csv 한 바이트 변조 (b) guards/ 에 원본 없는 파일 추가 (c) run/fingerprint.json 삭제
+OK   1 작업 트리 깨끗함 — clean
+OK   2 재생성 실행 코드가 실행 커밋 이후 바뀌지 않음 — 실행 커밋 a34574f61 (clean=True), regen 실행 파일 15개 중 변경 없음
+OK   3 실행 산출물 해시 일치 — 38개 중 불일치 없음
+FAIL 4 공개 사본 = 실행 원본 (run) — 비교 11개, 불일치 없음, 원본 없는 공개 파일 없음, 필수 누락 ['fingerprint.json']
+FAIL 4 공개 사본 = 실행 원본 (guards) — 비교 6개, 불일치 없음, 원본 없는 공개 파일 ['injected.csv'], 필수 누락 없음
+FAIL 4 공개 사본 = 실행 원본 (post) — 비교 31개, 불일치 ['delta/delta_samples.csv'], 원본 없는 공개 파일 없음, 필수 누락 없음
+OK   6 필수 증거 존재·통과 — 누락 없음, 실패 없음
+OK   5 후처리 실행 커밋 이후 out/ 밖 변경 없음 — 후처리 커밋 700d5e69f (clean=True), 이후 변경 53개 중 out/ 밖 없음
+OK   7 후처리 산출물 해시 일치 — 30개 중 불일치·누락 없음
+# exit=3 (3 = 실패 검출)

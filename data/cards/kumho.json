@@ -328,6 +328,18 @@
  "filings": {
   "items": [
    {
+    "date": "2026.12.08",
+    "title": "현금ㆍ현물배당을위한주주명부폐쇄(기준일)결정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261208800618",
+    "key": true
+   },
+   {
+    "date": "2026.12.03",
+    "title": "중대재해발생(종속회사의주요경영사항)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800162",
+    "key": false
+   },
+   {
     "date": "2026.11.30",
     "title": "최대주주등소유주식변동신고서",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130800445",
@@ -373,18 +385,6 @@
     "date": "2026.11.02",
     "title": "최대주주등소유주식변동신고서",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261102800428",
-    "key": true
-   },
-   {
-    "date": "2026.10.22",
-    "title": "최대주주등소유주식변동신고서",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261022800255",
-    "key": true
-   },
-   {
-    "date": "2026.10.15",
-    "title": "결산실적공시예고(안내공시)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261015800370",
     "key": true
    }
   ],
@@ -476,7 +476,7 @@
   "manual": true,
   "reviewed": false,
   "ai_assisted": true,
-  "built_at": "2026-12-01T19:31:25+09:00"
+  "built_at": "2026-12-09T15:12:37+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -522,6 +522,38 @@
    }
   ],
   "qhist": [
+   {
+    "p": "1Q16",
+    "f": "2016-05-16",
+    "rev": 8715.1,
+    "op": 463.1,
+    "ni": 383.8,
+    "margin": 5.3
+   },
+   {
+    "p": "2Q16",
+    "f": "2016-08-16",
+    "rev": 10115.4,
+    "op": 654.0,
+    "ni": 479.2,
+    "margin": 6.5
+   },
+   {
+    "p": "3Q16",
+    "f": "2016-11-14",
+    "rev": 9943.9,
+    "op": 234.6,
+    "ni": 184.5,
+    "margin": 2.4
+   },
+   {
+    "p": "4Q16",
+    "f": "2017-03-31",
+    "rev": 10930.0,
+    "op": 219.0,
+    "ni": -239.8,
+    "margin": 2.0
+   },
    {
     "p": "1Q17",
     "f": "2017-05-15",
@@ -892,6 +924,18 @@
   },
   "filings": [
    {
+    "date": "2026.12.08",
+    "title": "현금ㆍ현물배당을위한주주명부폐쇄(기준일)결정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261208800618",
+    "key": true
+   },
+   {
+    "date": "2026.12.03",
+    "title": "중대재해발생(종속회사의주요경영사항)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800162",
+    "key": false
+   },
+   {
     "date": "2026.11.30",
     "title": "최대주주등소유주식변동신고서",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130800445",
@@ -950,18 +994,6 @@
     "title": "결산실적공시예고(안내공시)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261015800370",
     "key": true
-   },
-   {
-    "date": "2026.09.29",
-    "title": "[첨부정정]주요사항보고서(자기주식취득신탁계약해지결정)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260929000219",
-    "key": true
-   },
-   {
-    "date": "2026.09.15",
-    "title": "신탁계약해지결과보고서",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260915000414",
-    "key": false
    }
   ],
   "calendar": [

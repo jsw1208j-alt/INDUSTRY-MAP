@@ -547,6 +547,18 @@
  "filings": {
   "items": [
    {
+    "date": "2026.12.08",
+    "title": "기타경영사항(자율공시) (배당기준일 변경 안내)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261208800595",
+    "key": true
+   },
+   {
+    "date": "2026.12.07",
+    "title": "임시주주총회결과",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261207800468",
+    "key": false
+   },
+   {
     "date": "2026.11.27",
     "title": "[기재정정]주주총회소집공고",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127000745",
@@ -593,18 +605,6 @@
     "title": "결산실적공시예고(안내공시)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261109800305",
     "key": true
-   },
-   {
-    "date": "2026.11.02",
-    "title": "기타경영사항(자율공시)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261102800697",
-    "key": false
-   },
-   {
-    "date": "2026.10.30",
-    "title": "주주명부폐쇄기간또는기준일설정",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261030800389",
-    "key": false
    }
   ],
   "note": "최근 90일 공시(임원 지분 신고처럼 매일 반복되는 공시는 뺌). '주요'는 실적·계약·배당·자사주·증자 같은 공시. 눌러서 원문을 본다."
@@ -1045,7 +1045,7 @@
   "manual": true,
   "reviewed": false,
   "ai_assisted": true,
-  "built_at": "2026-12-01T16:42:33+09:00"
+  "built_at": "2026-12-09T15:12:37+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -1091,6 +1091,38 @@
    }
   ],
   "qhist": [
+   {
+    "p": "1Q16",
+    "f": "2016-05-13",
+    "rev": 156853.3,
+    "op": 36053.5,
+    "ni": 21628.3,
+    "margin": 23.0
+   },
+   {
+    "p": "2Q16",
+    "f": "2016-09-01",
+    "rev": 132754.2,
+    "op": 27044.9,
+    "ni": 17677.9,
+    "margin": 20.4
+   },
+   {
+    "p": "3Q16",
+    "f": "2016-11-14",
+    "rev": 159435.0,
+    "op": 44241.7,
+    "ni": 29382.1,
+    "margin": 27.7
+   },
+   {
+    "p": "4Q16",
+    "f": "2017-03-31",
+    "rev": 152861.3,
+    "op": 12675.9,
+    "ni": 2795.0,
+    "margin": 8.3
+   },
    {
     "p": "1Q17",
     "f": "2017-05-15",
@@ -1461,6 +1493,18 @@
   },
   "filings": [
    {
+    "date": "2026.12.08",
+    "title": "기타경영사항(자율공시) (배당기준일 변경 안내)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261208800595",
+    "key": true
+   },
+   {
+    "date": "2026.12.07",
+    "title": "임시주주총회결과",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261207800468",
+    "key": false
+   },
+   {
     "date": "2026.11.27",
     "title": "[기재정정]주주총회소집공고",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127000745",
@@ -1518,18 +1562,6 @@
     "date": "2026.10.30",
     "title": "주주명부폐쇄기간또는기준일설정",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261030800389",
-    "key": false
-   },
-   {
-    "date": "2026.10.02",
-    "title": "풍문또는보도에대한해명(미확정)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261002800243",
-    "key": false
-   },
-   {
-    "date": "2026.09.03",
-    "title": "풍문또는보도에대한해명(미확정)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260903800582",
     "key": false
    }
   ],

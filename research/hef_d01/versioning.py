@@ -79,7 +79,11 @@ def grade_version(rcept_no: str, filings, year: str, reprt_code: str):
     pf = period_filings(filings, year, reprt_code)
     own = [f for f in pf if f["rcept_no"] == rcept_no]
     cut = own[0]["date"] if own else rcept_no[:8]  # 기간 이력에 없는 접수번호는 접수번호 앞 8자리(접수일)로 자른다 → 어차피 U
-    return _grade(rcept_no, [f for f in pf if f["date"] <= cut])
+    g = _grade(rcept_no, [f for f in pf if f["date"] <= cut])
+    if not own and pf and g["reason"] == "NO_FILING_FOR_PERIOD":
+        # 기간 이력은 있는데 그 접수번호가 없다 — 사유를 '이력 없음'이 아니라 '접수번호가 이력에 없음'으로 남긴다
+        g = dict(g, reason="RCEPT_NOT_IN_PERIOD_HISTORY")
+    return g
 
 
 def grade_version_expost(rcept_no: str, filings, year: str, reprt_code: str):

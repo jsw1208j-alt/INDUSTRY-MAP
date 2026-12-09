@@ -58,6 +58,11 @@ class TestGrade(unittest.TestCase):
         same_day = F[:1] + [["20190401000005", "20190401", "사업보고서 (2018.12)"]]
         self.assertEqual(grade_version("20190401000001", same_day, "2018", "11011")["reason"], "MULTIPLE_ORIGINALS")
 
+    def test_rcept_not_in_history_reason_kept(self):
+        g = grade_version("20180101000001", F, "2018", "11011")       # 기간 이력보다 앞선, 이력에 없는 접수번호
+        self.assertEqual((g["grade"], g["reason"]), ("U", "RCEPT_NOT_IN_PERIOD_HISTORY"))
+        self.assertEqual(grade_version("20180101000001", [], "2018", "11011")["reason"], "NO_FILING_FOR_PERIOD")
+
     def test_extension_notice_not_counted(self):
         g = grade_version("20190401000001", [F[0], F[3]], "2018", "11011")
         self.assertEqual(g["grade"], "A2")

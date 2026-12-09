@@ -44,17 +44,20 @@ def run(old, new, out, asofs=DEFAULT_ASOF):
     con.execute(f"ATTACH '{old}' AS o (READ_ONLY)")
     con.execute(f"ATTACH '{new}' AS n (READ_ONLY)")
     q = lambda sql: con.execute(sql).fetchall()
-    fk = "source, corp_key, period_end, scope, statement_raw, item_code, value_kind, rcept_no"
+    # 값 행 대응 키. 비12월 결산 값은 period_end 가 NULL 이라 NULL 안전 비교로 잇는다.
+    fk = ("source", "corp_key", "period_end", "scope", "statement_raw", "item_code", "value_kind", "rcept_no")
+    on = " AND ".join(f"o.{k} IS NOT DISTINCT FROM n.{k}" for k in fk)
     fv = q(f"""SELECT o.pit_eligible, n.pit_eligible, coalesce(o.grade_reason, o.use_restriction, '-'), coalesce(n.grade_reason, n.use_restriction, '-'), count(*)
-               FROM o.fact_version o JOIN n.fact_version n USING ({fk}) GROUP BY ALL ORDER BY 5 DESC""")
+               FROM o.fact_version o JOIN n.fact_version n ON {on} GROUP BY ALL ORDER BY 5 DESC""")
+    n_join = q(f"SELECT count(*) FROM o.fact_version o JOIN n.fact_version n ON {on}")[0][0]
     n_old, n_new = q("SELECT count(*) FROM o.fact_version")[0][0], q("SELECT count(*) FROM n.fact_version")[0][0]
     _w(os.path.join(out, "delta_fact_version.csv"), ["old_eligible", "new_eligible", "old_reason", "new_reason", "rows"],
-       fv + [("ROWS_TOTAL", "", "", "", f"old={n_old} new={n_new}")])
-    gr = q(f"""SELECT o.grade, n.grade, n.grade_expost, count(*) FROM o.fact_version o JOIN n.fact_version n USING ({fk})
+       fv + [("ROWS_TOTAL", "", "", "", f"old={n_old} new={n_new} matched={n_join}")])
+    gr = q(f"""SELECT o.grade, n.grade, n.grade_expost, count(*) FROM o.fact_version o JOIN n.fact_version n ON {on}
                GROUP BY ALL ORDER BY 4 DESC""")
     _w(os.path.join(out, "delta_grade.csv"), ["old_grade", "new_grade", "new_grade_expost", "rows"], gr)
     con.execute("CREATE TEMP TABLE ent AS SELECT corp_code, holding_from_period, holding_known_from, holding_known_from_rule FROM n.entity")
-    con.execute(f"""CREATE TEMP TABLE gchg AS SELECT DISTINCT o.corp_key, o.period_end FROM o.fact_version o JOIN n.fact_version n USING ({fk})
+    con.execute(f"""CREATE TEMP TABLE gchg AS SELECT DISTINCT o.corp_key, o.period_end FROM o.fact_version o JOIN n.fact_version n ON {on}
                     WHERE o.grade IS DISTINCT FROM n.grade OR o.pit_eligible IS DISTINCT FROM n.pit_eligible""")
     con.execute("CREATE TEMP TABLE pfo AS SELECT * FROM o.pit_flag_history")
     con.execute("CREATE TEMP TABLE pfn AS SELECT * FROM n.pit_flag_history")
@@ -87,8 +90,9 @@ def run(old, new, out, asofs=DEFAULT_ASOF):
                              FROM (SELECT {key} FROM {X} EXCEPT SELECT {key} FROM {Y}) x LEFT JOIN ent e ON e.corp_code=x.corp_key""")
                 res[side] = rows
                 krows += [(t, m, side) + tuple(r) for r in rows]
+            kon = " AND ".join(f"d.{k} IS NOT DISTINCT FROM k.{k}" for k in KEY)
             same_key_diff = q(f"""SELECT count(*) FROM (SELECT * FROM a EXCEPT SELECT * FROM b) d
-                                  WHERE ({key}) IN (SELECT {key} FROM b)""")[0][0]
+                                  SEMI JOIN (SELECT DISTINCT {key} FROM b) k ON {kon}""")[0][0]
             na, nb = q("SELECT count(*) FROM a")[0][0], q("SELECT count(*) FROM b")[0][0]
             by = {}
             for side in ("added", "removed"):

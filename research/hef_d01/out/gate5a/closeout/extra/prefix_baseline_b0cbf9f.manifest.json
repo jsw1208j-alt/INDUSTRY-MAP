@@ -1,0 +1,15 @@
+{
+ "purpose": "수정 전 코드(b0cbf9f)의 원천 절단 재생성 반례 기준선 (CLOSEOUT-002 의무 3·종료 시험)",
+ "harness_commit": "700d5e69f27f5200178482bc183e6d061a274cd2",
+ "old_code_commit": "b0cbf9f415714f866de75b7b20225952820263aa",
+ "full_store": "run g5b_20261208r8 store.duckdb (실행 커밋 9981776, build_store.py·versioning.py 는 b0cbf9f 와 동일)",
+ "full_store_sha256": "ada69da5a16d1685a1b7e4dd1562e54a9f30caf77d02cdbf9d24eb1266c5d8c1",
+ "result_sha256": "c6431f266ba7dea45d270b94eb0bd9c26e6c58580c057f3d02b4b723c67c8e67",
+ "exit_code": 3,
+ "diff_rows": {
+  "2017-06-30": 4454,
+  "2020-12-31": 12002,
+  "2023-12-31": 0,
+  "2026-12-07": 0
+ }
+}

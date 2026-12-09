@@ -1,0 +1,343 @@
+{
+ "asof": {
+  "2017-06-30": {
+   "pit_rows": 170949,
+   "qc_rows": 168229,
+   "info_future_informed_exclusions": 2720,
+   "leak_future_available_at": 0,
+   "leak_future_rcept_date": 0,
+   "leak_status_not_ok": 0,
+   "leak_u_grade": 0,
+   "leak_not_pit_eligible": 0,
+   "leak_source_currency_inherited": 0,
+   "leak_pit_flag_active": 0,
+   "leak_holding_revenue_known_asof": 0,
+   "leak_not_listed_asof": 0,
+   "leak_qc_accounting": 0,
+   "leak_qc_scope_mixed": 0,
+   "leak_qc_unit_scan": 0,
+   "leak_qc_magnitude_report": 0,
+   "leak_qc_identity_open": 0,
+   "leak_qc_holding_revenue": 0,
+   "leak_qc_version_expost": 0,
+   "leak_sample_selection_diff": 0,
+   "leak_e2e_prefix_diff": 0
+  },
+  "2020-12-31": {
+   "pit_rows": 770699,
+   "qc_rows": 756295,
+   "info_future_informed_exclusions": 14404,
+   "leak_future_available_at": 0,
+   "leak_future_rcept_date": 0,
+   "leak_status_not_ok": 0,
+   "leak_u_grade": 0,
+   "leak_not_pit_eligible": 0,
+   "leak_source_currency_inherited": 0,
+   "leak_pit_flag_active": 0,
+   "leak_holding_revenue_known_asof": 0,
+   "leak_not_listed_asof": 0,
+   "leak_qc_accounting": 0,
+   "leak_qc_scope_mixed": 0,
+   "leak_qc_unit_scan": 0,
+   "leak_qc_magnitude_report": 0,
+   "leak_qc_identity_open": 0,
+   "leak_qc_holding_revenue": 0,
+   "leak_qc_version_expost": 0,
+   "leak_sample_selection_diff": 0,
+   "leak_e2e_prefix_diff": 0
+  },
+  "2023-12-31": {
+   "pit_rows": 1370064,
+   "qc_rows": 1341922,
+   "info_future_informed_exclusions": 28142,
+   "leak_future_available_at": 0,
+   "leak_future_rcept_date": 0,
+   "leak_status_not_ok": 0,
+   "leak_u_grade": 0,
+   "leak_not_pit_eligible": 0,
+   "leak_source_currency_inherited": 0,
+   "leak_pit_flag_active": 0,
+   "leak_holding_revenue_known_asof": 0,
+   "leak_not_listed_asof": 0,
+   "leak_qc_accounting": 0,
+   "leak_qc_scope_mixed": 0,
+   "leak_qc_unit_scan": 0,
+   "leak_qc_magnitude_report": 0,
+   "leak_qc_identity_open": 0,
+   "leak_qc_holding_revenue": 0,
+   "leak_qc_version_expost": 0,
+   "leak_sample_selection_diff": 0,
+   "leak_e2e_prefix_diff": 0
+  },
+  "2026-12-07": {
+   "pit_rows": 2136327,
+   "qc_rows": 2091734,
+   "info_future_informed_exclusions": 44593,
+   "leak_future_available_at": 0,
+   "leak_future_rcept_date": 0,
+   "leak_status_not_ok": 0,
+   "leak_u_grade": 0,
+   "leak_not_pit_eligible": 0,
+   "leak_source_currency_inherited": 0,
+   "leak_pit_flag_active": 0,
+   "leak_holding_revenue_known_asof": 0,
+   "leak_not_listed_asof": 0,
+   "leak_qc_accounting": 0,
+   "leak_qc_scope_mixed": 0,
+   "leak_qc_unit_scan": 0,
+   "leak_qc_magnitude_report": 0,
+   "leak_qc_identity_open": 0,
+   "leak_qc_holding_revenue": 0,
+   "leak_qc_version_expost": 0,
+   "leak_sample_selection_diff": 0,
+   "leak_e2e_prefix_diff": 0
+  }
+ },
+ "global": {
+  "leak_currency_basis_global": 0
+ },
+ "positive_controls": {
+  "leak_future_available_at": 1,
+  "leak_future_rcept_date": 1,
+  "leak_status_not_ok": 1,
+  "leak_u_grade": 1,
+  "leak_not_pit_eligible": 1,
+  "leak_source_currency_inherited": 1,
+  "leak_pit_flag_active": 1,
+  "leak_holding_revenue_known_asof": 1,
+  "leak_qc_holding_revenue": 1,
+  "leak_qc_version_expost": 1,
+  "leak_not_listed_asof": 1,
+  "leak_qc_accounting": 1,
+  "leak_qc_scope_mixed": 1,
+  "leak_qc_unit_scan": 1,
+  "leak_qc_magnitude_report": 1,
+  "leak_qc_identity_open": 1,
+  "leak_sample_selection_diff": 1,
+  "leak_e2e_prefix_diff": 1
+ },
+ "positive_controls_asof": "2023-12-31",
+ "e2e_prefix_invariance": {
+  "code_dir": "/home/claude/g5a_guard_wt/research/hef_d01",
+  "full_store": "/home/claude/d01/run_g5b/g5b_20261209r9/store.duckdb",
+  "asof": {
+   "2017-06-30": {
+    "source_truncation": {
+     "filings": [
+      26658,
+      4533
+     ],
+     "fshist_reports": [
+      20753,
+      2157
+     ],
+     "xbrl": [
+      431,
+      37
+     ],
+     "holding": [
+      102,
+      93
+     ],
+     "build_seconds": 3
+    },
+    "queries": {
+     "entity_class_asof": {
+      "only_full": 0,
+      "only_truncated": 0,
+      "rows_full": 3120,
+      "rows_truncated": 3120,
+      "examples": []
+     },
+     "strict_listed_value_asof": {
+      "only_full": 0,
+      "only_truncated": 0,
+      "rows_full": 170949,
+      "rows_truncated": 170949,
+      "examples": []
+     },
+     "strict_value_asof": {
+      "only_full": 0,
+      "only_truncated": 0,
+      "rows_full": 170949,
+      "rows_truncated": 170949,
+      "examples": []
+     },
+     "value_asof": {
+      "only_full": 0,
+      "only_truncated": 0,
+      "rows_full": 176354,
+      "rows_truncated": 176354,
+      "examples": []
+     }
+    },
+    "diff_rows": 0,
+    "positive_control_diff": 1
+   },
+   "2020-12-31": {
+    "source_truncation": {
+     "filings": [
+      26658,
+      11821
+     ],
+     "fshist_reports": [
+      20753,
+      8105
+     ],
+     "xbrl": [
+      431,
+      236
+     ],
+     "holding": [
+      102,
+      97
+     ],
+     "build_seconds": 13
+    },
+    "queries": {
+     "entity_class_asof": {
+      "only_full": 0,
+      "only_truncated": 0,
+      "rows_full": 3120,
+      "rows_truncated": 3120,
+      "examples": []
+     },
+     "strict_listed_value_asof": {
+      "only_full": 0,
+      "only_truncated": 0,
+      "rows_full": 770699,
+      "rows_truncated": 770699,
+      "examples": []
+     },
+     "strict_value_asof": {
+      "only_full": 0,
+      "only_truncated": 0,
+      "rows_full": 771183,
+      "rows_truncated": 771183,
+      "examples": []
+     },
+     "value_asof": {
+      "only_full": 0,
+      "only_truncated": 0,
+      "rows_full": 793160,
+      "rows_truncated": 793160,
+      "examples": []
+     }
+    },
+    "diff_rows": 0,
+    "positive_control_diff": 1
+   },
+   "2023-12-31": {
+    "source_truncation": {
+     "filings": [
+      26658,
+      19012
+     ],
+     "fshist_reports": [
+      20753,
+      14072
+     ],
+     "xbrl": [
+      431,
+      414
+     ],
+     "holding": [
+      102,
+      99
+     ],
+     "build_seconds": 27
+    },
+    "queries": {
+     "entity_class_asof": {
+      "only_full": 0,
+      "only_truncated": 0,
+      "rows_full": 3120,
+      "rows_truncated": 3120,
+      "examples": []
+     },
+     "strict_listed_value_asof": {
+      "only_full": 0,
+      "only_truncated": 0,
+      "rows_full": 1370064,
+      "rows_truncated": 1370064,
+      "examples": []
+     },
+     "strict_value_asof": {
+      "only_full": 0,
+      "only_truncated": 0,
+      "rows_full": 1372094,
+      "rows_truncated": 1372094,
+      "examples": []
+     },
+     "value_asof": {
+      "only_full": 0,
+      "only_truncated": 0,
+      "rows_full": 1405447,
+      "rows_truncated": 1405447,
+      "examples": []
+     }
+    },
+    "diff_rows": 0,
+    "positive_control_diff": 1
+   },
+   "2026-12-07": {
+    "source_truncation": {
+     "filings": [
+      26658,
+      26658
+     ],
+     "fshist_reports": [
+      20753,
+      20753
+     ],
+     "xbrl": [
+      431,
+      431
+     ],
+     "holding": [
+      102,
+      102
+     ],
+     "build_seconds": 46
+    },
+    "queries": {
+     "entity_class_asof": {
+      "only_full": 0,
+      "only_truncated": 0,
+      "rows_full": 3120,
+      "rows_truncated": 3120,
+      "examples": []
+     },
+     "strict_listed_value_asof": {
+      "only_full": 0,
+      "only_truncated": 0,
+      "rows_full": 2136327,
+      "rows_truncated": 2136327,
+      "examples": []
+     },
+     "strict_value_asof": {
+      "only_full": 0,
+      "only_truncated": 0,
+      "rows_full": 2136327,
+      "rows_truncated": 2136327,
+      "examples": []
+     },
+     "value_asof": {
+      "only_full": 0,
+      "only_truncated": 0,
+      "rows_full": 2177588,
+      "rows_truncated": 2177588,
+      "examples": []
+     }
+    },
+    "diff_rows": 0,
+    "positive_control_diff": 1
+   }
+  },
+  "total_diff_rows": 0,
+  "controls_undetected": []
+ },
+ "controls_undetected": [],
+ "controls_skipped": [],
+ "total_leaks": 0
+}

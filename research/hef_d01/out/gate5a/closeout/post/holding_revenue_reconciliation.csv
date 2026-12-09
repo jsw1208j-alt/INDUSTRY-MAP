@@ -1,0 +1,22 @@
+﻿basis_id,table,filter,unit,count,note
+L2_COMPOSITE,L2 revenue_composite,전 행,원천 줄,573,저장소 밖. 합성 매출 계산에 쓰이던 원천 줄 — 저장소 값 행과 단위가 다름
+STORE_ALL,fact_version,"지주사 매출, 전 기간",값 행,756,
+STORE_POST_HOLDING,fact_version,"지주사 매출, period_end >= holding_from_period",값 행,739,이전 보고의 '739' 기준
+STORE_PRE_HOLDING,fact_version,"지주사 매출, period_end < holding_from_period",값 행,17,일반 기업 기간의 매출 — 지주사 사유로 제외하지 않는다
+STORE_OLD_BLANKET_CODE,fact_version,use_restriction=REVENUE_DEFINITION_UNVERIFIED_HOLDING,값 행,0,이전 일괄 비적격 사유 코드 — 0 이어야 한다
+ENTITY_HOLDING_FIRMS,entity,holding_from_period 있음,기업,102,
+ENTITY_KNOWN_FROM_FILING,entity,holding_known_basis=FIRST_FILING_OF_EVIDENCE_PERIOD,기업,16,근거 기간 정기보고서의 최초 접수일을 알려진 날로 쓴 기업
+ENTITY_NO_FILING_EVIDENCE,entity,holding_known_basis=NO_FILING_FOR_EVIDENCE_PERIOD,기업,86,공시 목록에 근거 기간 보고서가 없어 시점상 알려진 날이 없음 — 사후 QC 에서만 제외
+POST_HOLDING:api_latest:NONE:eligible,fact_version,"POST 기간, source=api_latest, use_restriction=NONE, pit_eligible=True",값 행,662,
+POST_HOLDING:api_latest:NO_ORIGINAL_IN_HISTORY:ineligible,fact_version,"POST 기간, source=api_latest, use_restriction=NO_ORIGINAL_IN_HISTORY, pit_eligible=False",값 행,1,지주사 사유가 아닌 다른 원천 제한(통화 미확인·판 근거 등)
+POST_HOLDING:api_latest:SAME_DAY_AMENDMENT:ineligible,fact_version,"POST 기간, source=api_latest, use_restriction=SAME_DAY_AMENDMENT, pit_eligible=False",값 행,4,지주사 사유가 아닌 다른 원천 제한(통화 미확인·판 근거 등)
+POST_HOLDING:xbrl_original:CURRENCY_NOT_IN_SOURCE:ineligible,fact_version,"POST 기간, source=xbrl_original, use_restriction=CURRENCY_NOT_IN_SOURCE, pit_eligible=False",값 행,72,지주사 사유가 아닌 다른 원천 제한(통화 미확인·판 근거 등)
+PRE_HOLDING:api_latest:NONE:eligible,fact_version,"PRE 기간, source=api_latest, use_restriction=NONE, pit_eligible=True",값 행,17,
+PIT_KNOWN@2017-06-30,fact_version,"근거 기간 이후, available_at < t, holding_known_from < t",값 행,74,시점 조회에서 제외
+PIT_NOT_YET_KNOWN@2017-06-30,fact_version,"근거 기간 이후, available_at < t, 근거 공시가 t 이후",값 행,0,시점 조회에는 남고 사후 QC 조회에서만 제외
+PIT_KNOWN@2020-12-31,fact_version,"근거 기간 이후, available_at < t, holding_known_from < t",값 행,315,시점 조회에서 제외
+PIT_NOT_YET_KNOWN@2020-12-31,fact_version,"근거 기간 이후, available_at < t, 근거 공시가 t 이후",값 행,0,시점 조회에는 남고 사후 QC 조회에서만 제외
+PIT_KNOWN@2023-12-31,fact_version,"근거 기간 이후, available_at < t, holding_known_from < t",값 행,535,시점 조회에서 제외
+PIT_NOT_YET_KNOWN@2023-12-31,fact_version,"근거 기간 이후, available_at < t, 근거 공시가 t 이후",값 행,0,시점 조회에는 남고 사후 QC 조회에서만 제외
+PIT_KNOWN@2026-12-07,fact_version,"근거 기간 이후, available_at < t, holding_known_from < t",값 행,730,시점 조회에서 제외
+PIT_NOT_YET_KNOWN@2026-12-07,fact_version,"근거 기간 이후, available_at < t, 근거 공시가 t 이후",값 행,0,시점 조회에는 남고 사후 QC 조회에서만 제외

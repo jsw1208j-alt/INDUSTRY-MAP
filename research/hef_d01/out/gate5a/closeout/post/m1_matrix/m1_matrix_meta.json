@@ -1,0 +1,10 @@
+{
+ "general_firms": 495,
+ "ledger_rows": 14842,
+ "devA_last_answer_pub": "2022-03-31",
+ "devB_last_answer_pub": "2019-11-14",
+ "test_origins": "2023Q2..2024Q4",
+ "test_deadline": "2026-12-01",
+ "value_cutoff": "2022Q4",
+ "pit_estimate_note": "rows_pit_estimate_unconfirmed 는 확정 표본이 아니다(ESTIMATE_NOT_CONFIRMED). 연구소 장부 코드가 시점 인식이 없어 기본 행에서 기점 시점에 활성이던 시점별 격리(구간·범위·통화 일치) 제외만 뺀 근사다. 확정 표본은 rows_base(규칙 없음)와 rows_qc(사후 QC)뿐이다."
+}

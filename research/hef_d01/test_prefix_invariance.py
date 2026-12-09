@@ -128,7 +128,9 @@ class TestPrefixInvariance(unittest.TestCase):
         shutil.copytree(HERE, bad, ignore=shutil.ignore_patterns("__pycache__", "out", "*.duckdb"))
         p = os.path.join(bad, "versioning.py")
         s = open(p, encoding="utf-8").read()
-        s = s.replace('return _grade(rcept_no, [f for f in pf if f["date"] <= cut])', "return _grade(rcept_no, pf)")
+        old = 'g = _grade(rcept_no, [f for f in pf if f["date"] <= cut])'
+        self.assertIn(old, s)
+        s = s.replace(old, "g = _grade(rcept_no, pf)")
         open(p, "w", encoding="utf-8").write(s)
         fut = [("hco", ["20200101000009", "20200101", "[미확인태그]사업보고서 (2017.12)"])]
         store, m1, hold = self.variant(extra_filings=fut, code=bad)

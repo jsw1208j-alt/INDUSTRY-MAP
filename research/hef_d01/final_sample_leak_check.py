@@ -219,8 +219,7 @@ def run_check(store, asofs, ctl_t=None, sources=None):
     res["positive_controls"]["leak_sample_selection_diff"] = selection_diff(full_keys, full_keys + [("X",) * 10])
     if e2e:
         res["e2e_prefix_invariance"] = e2e
-        res["positive_controls"]["leak_e2e_prefix_diff"] = min(v["positive_control_diff"] for v in e2e["asof"].values()) \
-            if all(isinstance(v["positive_control_diff"], int) for v in e2e["asof"].values()) else "SKIPPED:" + str(e2e["controls_undetected"])
+        res["positive_controls"]["leak_e2e_prefix_diff"] = int(not e2e["controls_undetected"])
     res["controls_undetected"] = sorted(k for k, v in res["positive_controls"].items() if v == 0)
     res["controls_skipped"] = sorted(k for k, v in res["positive_controls"].items() if isinstance(v, str))
     res["total_leaks"] = bad

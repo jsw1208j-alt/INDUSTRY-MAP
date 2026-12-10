@@ -332,6 +332,19 @@ class TestStore(unittest.TestCase):
         other = self.q("select entity_class from entity_class_asof('2019-06-01') where stock_code='000001'")
         self.assertEqual((pre, post, other), ([("GENERAL",)], [("HOLDING",)], [("GENERAL",)]))
 
+    def test_holding_dates_hidden_until_day_after_filing(self):
+        for date, expected in [
+            ("2018-01-01", (None, None)),
+            ("2019-04-01", (None, None)),
+            ("2019-04-02", ("2018-12-31", "2019-04-01")),
+        ]:
+            with self.subTest(date=date):
+                rows = self.con.execute(
+                    "SELECT holding_from_period, holding_known_from "
+                    "FROM entity_class_asof(?) WHERE stock_code='000004'", [date]
+                ).fetchall()
+                self.assertEqual(rows, [expected])
+
     def test_revenue_quarantine_auditable(self):
         self.assertEqual(self.q("select stock_code, quarantine_reason from q_revenue_composite"),
                          [("000003", "REVENUE_EQUITY_METHOD_COMPOSITE")])

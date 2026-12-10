@@ -331,7 +331,8 @@ def main():
     con.execute("""CREATE MACRO entity_class_asof(t) AS TABLE
       SELECT stock_code, corp_code,
              CASE WHEN holding_known_from IS NOT NULL AND holding_known_from < t THEN 'HOLDING' ELSE 'GENERAL' END AS entity_class,
-             holding_from_period, holding_known_from
+             CASE WHEN holding_known_from < t THEN holding_from_period END AS holding_from_period,
+             CASE WHEN holding_known_from < t THEN holding_known_from END AS holding_known_from
       FROM entity""")
     # (가) 시점별 PIT 강제 조회 — t 이전에 알 수 있던 격리만 적용한다. 미래 공시가 더해져도 t 시점 결과는 변하지 않는다.
     #  - 정정 미복원·충돌(status != OK)

@@ -7,6 +7,7 @@
 """
 import argparse
 import csv
+from datetime import date
 import json
 import os
 import shutil
@@ -38,6 +39,15 @@ class TestPrefixInvariance(unittest.TestCase):
     def tearDownClass(cls):
         test_store.TestStore.tearDownClass()
         shutil.rmtree(cls.d)
+
+    def test_truncation_requires_a_dated_receipt_before_cutoff(self):
+        cutoff = date(2020, 1, 2)
+        for receipt in (None, "", "201901", "20191301000001", "20200102000001"):
+            with self.subTest(receipt=receipt):
+                self.assertFalse(P._visible_receipt(receipt, {}, cutoff))
+        receipt = "20200101000001"
+        self.assertFalse(P._visible_receipt(receipt, {receipt: "20190101"}, cutoff))
+        self.assertTrue(P._visible_receipt(receipt, {}, cutoff))
 
     # ---- 변형 원천으로 저장소를 만든다
     @classmethod

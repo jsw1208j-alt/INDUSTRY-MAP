@@ -13,13 +13,14 @@ build_store.py 를 처음부터 다시 실행한다. 판본 판정(versioning)·
                           (L1 일괄 자료는 파일 생성일이 모두 2023 년 이후라 접수일 단위로 자를 수 없다 → 기간 단위로 자른다)
   L2·G3·G4·카드·가드·KRX   그대로. 엄격 PIT 조회(value_asof·strict_value_asof·strict_listed_value_asof·entity_class_asof)가 읽지 않거나
                           (L2·카드·가드는 bulk_latest 보기·사후 QC 전용) 시점 경계로 이미 걸러지는(KRX 상장 구간) 자료다.
-비교 대상 조회: value_asof, strict_value_asof, strict_listed_value_asof(KRX 있을 때), entity_class_asof(종목·분류만).
+비교 대상 조회: value_asof, strict_value_asof, strict_listed_value_asof(KRX 있을 때), entity_class_asof(반환하는 모든 열).
 목록 열(grades·rcepts·sources)은 정렬해 비교한다. 결과 = 조회별 (전체에만, 절단에만) 행 수. 모두 0 이어야 통과.
 사용: python prefix_invariance.py --code CODE_DIR --full FULL_STORE --work WORK_DIR --out OUT_JSON
           --l2 L2 --m1 M1 --g3 G3 --g4 G4 --fv FV --hold HOLD_CSV --guards GUARDS [--krx KRX] T [T ...]
 """
 import argparse
 import csv
+from datetime import date
 import gzip
 import json
 import os
@@ -37,17 +38,25 @@ QUERIES = {
     "value_asof": VALUE_COLS,
     "strict_value_asof": VALUE_COLS,
     "strict_listed_value_asof": VALUE_COLS,
-    "entity_class_asof": "stock_code, corp_code, entity_class",
+    "entity_class_asof": "*",
 }
 
 
-def _rdate(rc, dates):
-    return dates.get(rc) or (rc or "")[:8]
+def _visible_receipt(receipt, dates, cutoff):
+    if not isinstance(receipt, str) or len(receipt) != 14 or not receipt.isascii() or not receipt.isdigit():
+        return False
+    filed = dates.get(receipt, receipt[:8])
+    if filed != receipt[:8]:
+        return False
+    try:
+        return date.fromisoformat(filed) < cutoff
+    except ValueError:
+        return False
 
 
 def truncate_sources(m1, hold, t, out):
     """원천을 t 로 잘라 out/m1, out/holding.csv 에 쓴다. 남긴·뺀 건수를 돌려준다."""
-    tc = t.replace("-", "")
+    cutoff = date.fromisoformat(t)
     om1 = os.path.join(out, "m1")
     os.makedirs(os.path.join(om1, "fshist"), exist_ok=True)
     stats = {}
@@ -55,7 +64,7 @@ def truncate_sources(m1, hold, t, out):
     with open(os.path.join(m1, "filings_periodic.json"), encoding="utf-8") as fh:
         fp = json.load(fh)
     dates = {r[0]: r[1] for lst in fp.values() for r in lst}
-    fpt = {slug: [r for r in lst if r[1] < tc] for slug, lst in fp.items()}
+    fpt = {slug: [r for r in lst if _visible_receipt(r[0], dates, cutoff) and r[1] == r[0][:8]] for slug, lst in fp.items()}
     stats["filings"] = [sum(map(len, fp.values())), sum(map(len, fpt.values()))]
     with open(os.path.join(om1, "filings_periodic.json"), "w", encoding="utf-8") as fh:
         json.dump(fpt, fh, ensure_ascii=False)
@@ -67,9 +76,9 @@ def truncate_sources(m1, hold, t, out):
             d = json.load(fh)
         o = {}
         for k, v in d.items():
-            if isinstance(v, dict) and "rcept_no" in v:
+            if isinstance(v, dict) and ("rcept_no" in v or "std" in v):
                 total += 1
-                if _rdate(v["rcept_no"], dates) < tc:
+                if _visible_receipt(v.get("rcept_no"), dates, cutoff):
                     o[k] = v
                     kept += 1
             else:
@@ -79,7 +88,7 @@ def truncate_sources(m1, hold, t, out):
     stats["fshist_reports"] = [total, kept]
     with open(os.path.join(m1, "xbrl_restored.json"), encoding="utf-8") as fh:
         xr = json.load(fh)
-    xt = {k: v for k, v in xr.items() if not v.get("rcept_no") or _rdate(v["rcept_no"], dates) < tc}
+    xt = {k: v for k, v in xr.items() if _visible_receipt(v.get("rcept_no"), dates, cutoff)}
     stats["xbrl"] = [len(xr), len(xt)]
     with open(os.path.join(om1, "xbrl_restored.json"), "w", encoding="utf-8") as fh:
         json.dump(xt, fh, ensure_ascii=False)
@@ -116,14 +125,17 @@ def _has(con, name):
     return con.execute("SELECT count(*) FROM duckdb_functions() WHERE function_name=? AND function_type='table_macro'", [name]).fetchone()[0] > 0
 
 
-def dump(store, t, out_dir, tag):
+def dump(store, t, out_dir, tag, *, require_listed=False):
     con = duckdb.connect(store, read_only=True)
     con.execute("SET memory_limit='2GB'")
     con.execute("SET threads=2")
     paths = {}
     for q, cols in QUERIES.items():
         if not _has(con, q):
-            continue
+            if q == "strict_listed_value_asof" and not require_listed:
+                continue
+            con.close()
+            raise ValueError(f"required PIT query missing: {q}")
         p = os.path.join(out_dir, f"{tag}_{q}.parquet")
         con.execute(f"COPY (SELECT {cols} FROM {q}('{t}')) TO '{p}' (FORMAT parquet)")
         paths[q] = p
@@ -167,10 +179,13 @@ def control(pa):
     p = pa[q].replace(".parquet", "_ctl.parquet")
     con = duckdb.connect()
     n = con.execute(f"SELECT count(*) FROM read_parquet('{pa[q]}')").fetchone()[0]
-    if n == 0:
-        con.close()
-        return "SKIPPED:표본 비어 있음"
-    con.execute(f"COPY (SELECT * FROM read_parquet('{pa[q]}') LIMIT {n - 1} OFFSET 0) TO '{p}' (FORMAT parquet)")
+    if n:
+        con.execute(f"COPY (SELECT * FROM read_parquet('{pa[q]}') LIMIT {n - 1}) TO '{p}' (FORMAT parquet)")
+    else:
+        # An empty PIT sample is legitimate. Add a typed sentinel to exercise the comparator.
+        con.execute(f"CREATE TEMP TABLE control_rows AS SELECT * FROM read_parquet('{pa[q]}')")
+        con.execute("INSERT INTO control_rows DEFAULT VALUES")
+        con.execute(f"COPY control_rows TO '{p}' (FORMAT parquet)")
     con.close()
     return diff_total(compare({q: pa[q]}, {q: p}))
 
@@ -180,14 +195,14 @@ def run(code, full, work, asofs, a, keep=False):
     out = {"code_dir": os.path.abspath(code), "full_store": os.path.abspath(full), "asof": {}}
     for t in asofs:
         store, stats, cut = build_truncated(code, a, t, work)
-        pa = dump(full, t, cut, "full")
-        pb = dump(store, t, cut, "trunc")
+        pa = dump(full, t, cut, "full", require_listed=bool(a.krx))
+        pb = dump(store, t, cut, "trunc", require_listed=bool(a.krx))
         res = compare(pa, pb)
         out["asof"][t] = {"source_truncation": stats, "queries": res, "diff_rows": diff_total(res), "positive_control_diff": control(pa)}
         if not keep:
             shutil.rmtree(cut)
     out["total_diff_rows"] = sum(v["diff_rows"] for v in out["asof"].values())
-    out["controls_undetected"] = [t for t, v in out["asof"].items() if v["positive_control_diff"] == 0]
+    out["controls_undetected"] = [t for t, v in out["asof"].items() if v["positive_control_diff"] != 1]
     return out
 
 

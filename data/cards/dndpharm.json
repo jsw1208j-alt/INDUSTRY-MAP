@@ -201,19 +201,14 @@
    ]
   }
  },
- "stock": {
-  "rows": [
-   [
-    "발행주식 수 (2026.06.30)",
-    "보통 45,837,609"
-   ]
-  ],
-  "src": [
-   "dart"
-  ]
- },
  "filings": {
   "items": [
+   {
+    "date": "2026.12.09",
+    "title": "투자판단관련주요경영사항 (경구용 비만치료제 기술이전 계약 해지청구권 행사 통지)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261209900388",
+    "key": true
+   },
    {
     "date": "2026.11.13",
     "title": "분기보고서 (2026.09)",
@@ -270,13 +265,13 @@
  "calendar_src": [
   "dart"
  ],
- "as_of": "2026-12-09",
+ "as_of": "2026-12-10",
  "generated": {
   "auto": true,
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-12-09T15:06:37+09:00"
+  "built_at": "2026-12-10T19:19:04+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -420,6 +415,12 @@
   },
   "filings": [
    {
+    "date": "2026.12.09",
+    "title": "투자판단관련주요경영사항 (경구용 비만치료제 기술이전 계약 해지청구권 행사 통지)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261209900388",
+    "key": true
+   },
+   {
     "date": "2026.11.13",
     "title": "분기보고서 (2026.09)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113001099",
@@ -481,11 +482,6 @@
    "tax": "id",
    "pretax": "id"
   },
-  "shares": {
-   "date": "20260630",
-   "common": 45837609,
-   "common_float": 45837609
-  },
   "div": {
    "years": [
     2025,
@@ -495,11 +491,10 @@
    "unit": "원",
    "rows": {}
   },
-  "stock_rows": [
-   [
-    "발행주식 수 (2026.06.30)",
-    "보통 45,837,609"
-   ]
-  ]
+  "shares": {
+   "date": "20260630",
+   "common": 45837609,
+   "common_float": 45837609
+  }
  }
 }

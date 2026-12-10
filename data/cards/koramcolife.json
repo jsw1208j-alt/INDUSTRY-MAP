@@ -171,6 +171,12 @@
  "filings": {
   "items": [
    {
+    "date": "2026.12.09",
+    "title": "최대주주변경",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261209800401",
+    "key": true
+   },
+   {
     "date": "2026.11.30",
     "title": "수시공시의무관련사항(공정공시)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130801214",
@@ -223,12 +229,6 @@
     "title": "부동산투자회사부동산처분",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261026800275",
     "key": false
-   },
-   {
-    "date": "2026.10.20",
-    "title": "풍문또는보도에대한해명(미확정)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261020800340",
-    "key": false
    }
   ],
   "note": "최근 90일 공시(임원 지분 신고처럼 매일 반복되는 공시는 뺌). '주요'는 실적·계약·배당·자사주·증자 같은 공시. 눌러서 원문을 본다."
@@ -262,13 +262,13 @@
  "calendar_src": [
   "dart"
  ],
- "as_of": "2026-12-09",
+ "as_of": "2026-12-10",
  "generated": {
   "auto": true,
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-12-09T15:06:37+09:00"
+  "built_at": "2026-12-10T19:19:04+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -331,6 +331,12 @@
    "label": "2026년 사업보고서 (연초부터 누적)"
   },
   "filings": [
+   {
+    "date": "2026.12.09",
+    "title": "최대주주변경",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261209800401",
+    "key": true
+   },
    {
     "date": "2026.11.30",
     "title": "수시공시의무관련사항(공정공시)",
@@ -395,12 +401,6 @@
     "date": "2026.10.16",
     "title": "부동산투자회사자금차입",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261016800382",
-    "key": false
-   },
-   {
-    "date": "2026.10.15",
-    "title": "반기보고서 (2026.08)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261015000186",
     "key": false
    }
   ],

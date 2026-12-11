@@ -176,37 +176,6 @@
    "dart"
   ]
  },
- "annual_margin": {
-  "rows": [
-   {
-    "y": "2020",
-    "m": 7.33
-   },
-   {
-    "y": "2021",
-    "m": 9.39
-   },
-   {
-    "y": "2022",
-    "m": 6.21
-   },
-   {
-    "y": "2023",
-    "m": 2.09
-   },
-   {
-    "y": "2024",
-    "m": -3.82
-   },
-   {
-    "y": "2025",
-    "m": -3.5
-   }
-  ],
-  "src": [
-   "dart"
-  ]
- },
  "finance": {
   "tiles": [
    {
@@ -296,6 +265,18 @@
  "filings": {
   "items": [
    {
+    "date": "2026.12.10",
+    "title": "현금ㆍ현물배당을위한주주명부폐쇄(기준일)결정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210900810",
+    "key": true
+   },
+   {
+    "date": "2026.12.10",
+    "title": "주주명부폐쇄기간또는기준일설정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210900628",
+    "key": false
+   },
+   {
     "date": "2026.11.18",
     "title": "[기재정정]단일판매ㆍ공급계약체결(자율공시)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261118900483",
@@ -312,28 +293,11 @@
     "title": "임시주주총회결과",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260928900225",
     "key": false
-   },
-   {
-    "date": "2026.09.09",
-    "title": "의결권대리행사권유참고서류",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260909000155",
-    "key": false
-   },
-   {
-    "date": "2026.09.09",
-    "title": "주주총회소집공고",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260909000152",
-    "key": false
    }
   ],
   "note": "최근 90일 공시(임원 지분 신고처럼 매일 반복되는 공시는 뺌). '주요'는 실적·계약·배당·자사주·증자 같은 공시. 눌러서 원문을 본다."
  },
  "risks": [
-  {
-   "text": "연간 영업이익률은 2020~2025년 사이 가장 낮은 해 -3.8%(2024), 가장 높은 해 9.4%(2021)였다.",
-   "ev": "계산",
-   "src": "dart"
-  },
   {
    "text": "최근 5개 분기 중 4개 분기(4Q25, 1Q26, 2Q26, 3Q26)에 영업손실을 냈다.",
    "ev": "계산",
@@ -362,13 +326,13 @@
  "calendar_src": [
   "dart"
  ],
- "as_of": "2026-12-10",
+ "as_of": "2026-12-11",
  "generated": {
   "auto": true,
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-12-10T18:57:05+09:00"
+  "built_at": "2026-12-11T20:29:42+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -605,22 +569,6 @@
     "m": 7.33
    },
    {
-    "y": "2021",
-    "m": 9.39
-   },
-   {
-    "y": "2022",
-    "m": 6.21
-   },
-   {
-    "y": "2023",
-    "m": 2.09
-   },
-   {
-    "y": "2024",
-    "m": -3.82
-   },
-   {
     "y": "2025",
     "m": -3.5
    }
@@ -640,6 +588,18 @@
   },
   "filings": [
    {
+    "date": "2026.12.10",
+    "title": "현금ㆍ현물배당을위한주주명부폐쇄(기준일)결정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210900810",
+    "key": true
+   },
+   {
+    "date": "2026.12.10",
+    "title": "주주명부폐쇄기간또는기준일설정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210900628",
+    "key": false
+   },
+   {
     "date": "2026.11.18",
     "title": "[기재정정]단일판매ㆍ공급계약체결(자율공시)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261118900483",
@@ -655,18 +615,6 @@
     "date": "2026.09.28",
     "title": "임시주주총회결과",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260928900225",
-    "key": false
-   },
-   {
-    "date": "2026.09.09",
-    "title": "의결권대리행사권유참고서류",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260909000155",
-    "key": false
-   },
-   {
-    "date": "2026.09.09",
-    "title": "주주총회소집공고",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260909000152",
     "key": false
    }
   ],

@@ -190,25 +190,6 @@
    "dart"
   ]
  },
- "annual_margin": {
-  "rows": [
-   {
-    "y": "2023",
-    "m": 17.16
-   },
-   {
-    "y": "2024",
-    "m": 14.59
-   },
-   {
-    "y": "2025",
-    "m": 12.21
-   }
-  ],
-  "src": [
-   "dart"
-  ]
- },
  "finance": {
   "tiles": [
    {
@@ -302,6 +283,18 @@
  "filings": {
   "items": [
    {
+    "date": "2026.12.11",
+    "title": "현금ㆍ현물배당을위한주주명부폐쇄(기준일)결정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211900247",
+    "key": true
+   },
+   {
+    "date": "2026.12.11",
+    "title": "주주명부폐쇄기간또는기준일설정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211900244",
+    "key": false
+   },
+   {
     "date": "2026.11.13",
     "title": "분기보고서 (2026.09)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113000982",
@@ -332,13 +325,13 @@
  "calendar_src": [
   "dart"
  ],
- "as_of": "2026-12-10",
+ "as_of": "2026-12-11",
  "generated": {
   "auto": true,
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-12-10T18:57:05+09:00"
+  "built_at": "2026-12-11T20:29:42+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -483,14 +476,6 @@
   ],
   "annual": [
    {
-    "y": "2023",
-    "m": 17.16
-   },
-   {
-    "y": "2024",
-    "m": 14.59
-   },
-   {
     "y": "2025",
     "m": 12.21
    }
@@ -509,6 +494,18 @@
    "label": "2026년 3분기보고서 (연초부터 누적)"
   },
   "filings": [
+   {
+    "date": "2026.12.11",
+    "title": "현금ㆍ현물배당을위한주주명부폐쇄(기준일)결정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211900247",
+    "key": true
+   },
+   {
+    "date": "2026.12.11",
+    "title": "주주명부폐쇄기간또는기준일설정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211900244",
+    "key": false
+   },
    {
     "date": "2026.11.13",
     "title": "분기보고서 (2026.09)",

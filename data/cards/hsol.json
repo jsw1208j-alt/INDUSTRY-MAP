@@ -208,6 +208,10 @@
  "annual_margin": {
   "rows": [
    {
+    "y": "2015",
+    "m": 4.19
+   },
+   {
     "y": "2016",
     "m": 8.42
    },
@@ -226,22 +230,6 @@
    {
     "y": "2020",
     "m": 6.46
-   },
-   {
-    "y": "2021",
-    "m": 6.88
-   },
-   {
-    "y": "2022",
-    "m": 7.08
-   },
-   {
-    "y": "2023",
-    "m": 4.55
-   },
-   {
-    "y": "2024",
-    "m": -2.42
    },
    {
     "y": "2025",
@@ -330,63 +318,63 @@
  "filings": {
   "items": [
    {
-    "date": "2026.11.30",
-    "title": "대규모기업집단현황공시[분기별공시(개별회사용)]",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130000868",
+    "date": "2026.12.11",
+    "title": "[기재정정]타인에대한담보제공결정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211801296",
     "key": false
    },
    {
-    "date": "2026.11.30",
-    "title": "풍문또는보도에대한해명(미확정)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130800336",
-    "key": false
-   },
-   {
-    "date": "2026.11.23",
-    "title": "[첨부추가]주요사항보고서(회사합병결정)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261123000211",
+    "date": "2026.12.11",
+    "title": "타법인주식및출자증권처분결정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211800965",
     "key": true
    },
    {
-    "date": "2026.11.23",
-    "title": "주주명부폐쇄기간또는기준일설정",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261123800405",
+    "date": "2026.12.11",
+    "title": "[기재정정]타인에대한채무보증결정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211800944",
     "key": false
    },
    {
-    "date": "2026.11.20",
-    "title": "풍문또는보도에대한해명(미확정)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261120800618",
+    "date": "2026.12.11",
+    "title": "영업양수결정(자율공시)(종속회사의주요경영사항)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211800784",
     "key": false
    },
    {
-    "date": "2026.11.12",
-    "title": "분기보고서 (2026.09)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112000489",
+    "date": "2026.12.11",
+    "title": "영업양도결정(자율공시)(종속회사의주요경영사항)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211800780",
     "key": false
    },
    {
-    "date": "2026.11.12",
-    "title": "[기재정정]사업보고서 (2025.12)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112000461",
+    "date": "2026.12.11",
+    "title": "영업양수결정(종속회사의주요경영사항)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211800701",
     "key": false
    },
    {
-    "date": "2026.11.11",
-    "title": "기업설명회(IR)개최(안내공시)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261111800428",
+    "date": "2026.12.11",
+    "title": "영업양도결정(종속회사의주요경영사항)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211800698",
     "key": false
    },
    {
-    "date": "2026.10.30",
-    "title": "약관에의한금융거래시계열금융회사의거래상대방의공시",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261030000118",
-    "key": false
+    "date": "2026.12.10",
+    "title": "타법인주식및출자증권취득결정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210800980",
+    "key": true
    },
    {
-    "date": "2026.10.29",
-    "title": "동일인등출자계열회사와의상품ㆍ용역거래변경",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029000371",
+    "date": "2026.12.10",
+    "title": "투자판단관련주요경영사항",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210800950",
+    "key": true
+   },
+   {
+    "date": "2026.11.30",
+    "title": "대규모기업집단현황공시[분기별공시(개별회사용)]",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130000868",
     "key": false
    }
   ],
@@ -394,7 +382,7 @@
  },
  "risks": [
   {
-   "text": "연간 영업이익률은 2016~2025년 사이 가장 낮은 해 -2.7%(2025), 가장 높은 해 8.4%(2016)였다.",
+   "text": "연간 영업이익률은 2015~2025년 사이 가장 낮은 해 -2.7%(2025), 가장 높은 해 8.4%(2016)였다.",
    "ev": "계산",
    "src": "dart"
   },
@@ -421,13 +409,13 @@
  "calendar_src": [
   "dart"
  ],
- "as_of": "2026-12-10",
+ "as_of": "2026-12-11",
  "generated": {
   "auto": true,
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-12-10T18:57:02+09:00"
+  "built_at": "2026-12-11T20:29:42+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -788,6 +776,10 @@
   ],
   "annual": [
    {
+    "y": "2015",
+    "m": 4.19
+   },
+   {
     "y": "2016",
     "m": 8.42
    },
@@ -806,22 +798,6 @@
    {
     "y": "2020",
     "m": 6.46
-   },
-   {
-    "y": "2021",
-    "m": 6.88
-   },
-   {
-    "y": "2022",
-    "m": 7.08
-   },
-   {
-    "y": "2023",
-    "m": 4.55
-   },
-   {
-    "y": "2024",
-    "m": -2.42
    },
    {
     "y": "2025",
@@ -843,6 +819,60 @@
   },
   "filings": [
    {
+    "date": "2026.12.11",
+    "title": "[기재정정]타인에대한담보제공결정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211801296",
+    "key": false
+   },
+   {
+    "date": "2026.12.11",
+    "title": "타법인주식및출자증권처분결정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211800965",
+    "key": true
+   },
+   {
+    "date": "2026.12.11",
+    "title": "[기재정정]타인에대한채무보증결정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211800944",
+    "key": false
+   },
+   {
+    "date": "2026.12.11",
+    "title": "영업양수결정(자율공시)(종속회사의주요경영사항)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211800784",
+    "key": false
+   },
+   {
+    "date": "2026.12.11",
+    "title": "영업양도결정(자율공시)(종속회사의주요경영사항)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211800780",
+    "key": false
+   },
+   {
+    "date": "2026.12.11",
+    "title": "영업양수결정(종속회사의주요경영사항)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211800701",
+    "key": false
+   },
+   {
+    "date": "2026.12.11",
+    "title": "영업양도결정(종속회사의주요경영사항)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211800698",
+    "key": false
+   },
+   {
+    "date": "2026.12.10",
+    "title": "타법인주식및출자증권취득결정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210800980",
+    "key": true
+   },
+   {
+    "date": "2026.12.10",
+    "title": "투자판단관련주요경영사항",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210800950",
+    "key": true
+   },
+   {
     "date": "2026.11.30",
     "title": "대규모기업집단현황공시[분기별공시(개별회사용)]",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130000868",
@@ -859,60 +889,6 @@
     "title": "[첨부추가]주요사항보고서(회사합병결정)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261123000211",
     "key": true
-   },
-   {
-    "date": "2026.11.23",
-    "title": "주주명부폐쇄기간또는기준일설정",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261123800405",
-    "key": false
-   },
-   {
-    "date": "2026.11.20",
-    "title": "풍문또는보도에대한해명(미확정)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261120800618",
-    "key": false
-   },
-   {
-    "date": "2026.11.12",
-    "title": "분기보고서 (2026.09)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112000489",
-    "key": false
-   },
-   {
-    "date": "2026.11.12",
-    "title": "[기재정정]사업보고서 (2025.12)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112000461",
-    "key": false
-   },
-   {
-    "date": "2026.11.11",
-    "title": "기업설명회(IR)개최(안내공시)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261111800428",
-    "key": false
-   },
-   {
-    "date": "2026.10.30",
-    "title": "약관에의한금융거래시계열금융회사의거래상대방의공시",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261030000118",
-    "key": false
-   },
-   {
-    "date": "2026.10.29",
-    "title": "동일인등출자계열회사와의상품ㆍ용역거래변경",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029000371",
-    "key": false
-   },
-   {
-    "date": "2026.10.29",
-    "title": "동일인등출자계열회사와의상품ㆍ용역거래변경",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029000365",
-    "key": false
-   },
-   {
-    "date": "2026.10.29",
-    "title": "기업설명회(IR)개최(안내공시)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029800334",
-    "key": false
    }
   ],
   "calendar": [

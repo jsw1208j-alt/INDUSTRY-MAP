@@ -37,6 +37,9 @@ def period_filings(filings, year: str, reprt_code: str):
 
 def _grade(rcept_no: str, pf):
     """공시 목록 pf(이미 해당 기간·정렬) 만 보고 판 등급을 정한다."""
+    if any(f["rcept_no"] == rcept_no and rcept_no[:8] != f["date"] for f in pf):
+        return {"grade": "U", "available_at": None, "original_rcept_no": None, "amend_tags": "",
+                "reason": "RECEIPT_DATE_CONFLICT"}
     originals = [f for f in pf if not f["tags"]]
     if not pf:
         return {"grade": "U", "available_at": None, "original_rcept_no": None, "amend_tags": "", "reason": "NO_FILING_FOR_PERIOD"}

@@ -16,6 +16,14 @@ class TestTitles(unittest.TestCase):
 
 
 class TestGrade(unittest.TestCase):
+    def test_receipt_date_conflict_requires_source_review(self):
+        later = ["20190414000002", "20190415", "[기재정정]사업보고서 (2018.12)"]
+        for grader in (grade_version, grade_version_expost):
+            result = grader(later[0], [F[0], later], "2018", "11011")
+            self.assertEqual((result["grade"], result["available_at"], result["reason"]),
+                             ("U", None, "RECEIPT_DATE_CONFLICT"))
+        self.assertEqual(grade_version(F[0][0], [F[0], later], "2018", "11011")["grade"], "A2")
+
     def test_original_with_later_amendments(self):
         # 시점 판정: 원본 접수일까지는 정정이 없었다 → A2. 뒤 정정은 사후 등급(A2R)에만 남는다 (CLOSEOUT-002 의무 2)
         g = grade_version("20190401000001", F, "2018", "11011")

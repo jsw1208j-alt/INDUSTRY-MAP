@@ -333,7 +333,14 @@ def main():
              CASE WHEN holding_known_from IS NOT NULL AND holding_known_from < t THEN 'HOLDING' ELSE 'GENERAL' END AS entity_class,
              CASE WHEN holding_known_from < t THEN holding_from_period END AS holding_from_period,
              CASE WHEN holding_known_from < t THEN holding_known_from END AS holding_known_from
-      FROM entity""")
+      FROM entity e
+      WHERE NOT coalesce(e.corp_code_conflict, false)
+        AND EXISTS (SELECT 1 FROM filing f
+                    WHERE f.stock_code = e.stock_code AND f.corp_code = e.corp_code
+                      AND f.value_bearing AND f.filed_date < t
+                      AND regexp_full_match(f.rcept_no, '[0-9]{14}')
+                      AND try_strptime(left(f.rcept_no, 8), '%Y%m%d')::DATE =
+                          try_cast(f.filed_date AS DATE))""")
     # (가) 시점별 PIT 강제 조회 — t 이전에 알 수 있던 격리만 적용한다. 미래 공시가 더해져도 t 시점 결과는 변하지 않는다.
     #  - 정정 미복원·충돌(status != OK)
     #  - 지주사 매출: 근거 기간 이후 기간의 매출이면서 근거 공시가 t 이전(holding_known_from < t)인 것만. 근거 기간 이전 매출은 일반 기업 매출이다.

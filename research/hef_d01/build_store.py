@@ -29,7 +29,7 @@ import polars as pl
 
 import identity_rules
 import pit_flags
-from versioning import KNOWN_TAGS, classify_title, currency_unit, grade_version, grade_version_expost
+from versioning import REPORT_CODE, KNOWN_TAGS, classify_title, currency_unit, grade_version, grade_version_expost
 
 STORE_VERSION = "hfvs-proto-0.5.0"
 Q = {"11013": (1, "03"), "11012": (2, "06"), "11014": (3, "09"), "11011": (4, "12")}
@@ -172,6 +172,21 @@ def main():
     con.execute("""UPDATE entity SET holding_known_basis = 'NO_FILING_FOR_EVIDENCE_PERIOD'
       WHERE holding_from_period IS NOT NULL AND holding_known_from IS NULL""")
 
+    # Resolve the reporting period from the actual receipt. Current fiscal metadata
+    # can change years after the filing and must not decide eligibility.
+    receipt_periods = {}
+    for slug, filings in fp.items():
+        for receipt, _, title in filings:
+            label = classify_title(title)
+            if label:
+                receipt_periods.setdefault((slug, receipt), set()).add(label[:2])
+
+    def source_period(slug, receipt, year, report):
+        kind, month = REPORT_CODE[report]
+        if receipt_periods.get((slug, receipt)) == {(kind, f"{year}.{month}")}:
+            return f"{year}-{month}-{LAST_DAY[month]}"
+        return None
+
     rows, cur_ctx = [], {}
     for slug, c in ci.items():
         p = os.path.join(M1, "fshist", f"{slug}.json.gz")
@@ -179,7 +194,6 @@ def main():
             continue
         d = json.load(gzip.open(p))
         fil = fp.get(slug, [])
-        dec = c.get("acc_mt") == "12"
         for k, v in d.items():
             if not isinstance(v, dict) or "std" not in v:
                 continue
@@ -187,12 +201,12 @@ def main():
             q, mm = Q[rc]
             cur, unit, cur_flag = currency_unit(v.get("cur"))
             cur_ctx[(slug, y, rc)] = cur
-            g = grade_version(v["rcept_no"], fil, y, rc) if dec else {
-                "grade": "U", "available_at": None, "original_rcept_no": None, "amend_tags": "", "reason": "NON_DEC_FY"}
-            gx = grade_version_expost(v["rcept_no"], fil, y, rc) if dec else g
+            pe = source_period(slug, v["rcept_no"], y, rc)
+            g = grade_version(v["rcept_no"], fil, y, rc) if pe else {
+                "grade": "U", "available_at": None, "original_rcept_no": None, "amend_tags": "", "reason": "UNCONFIRMED_FILING_PERIOD"}
+            gx = grade_version_expost(v["rcept_no"], fil, y, rc) if pe else g
             eligible0 = g["grade"] in ("A2", "A2R", "B") and cur_flag is None
             restriction0 = cur_flag or g["reason"]
-            pe = f"{y}-{mm}-{LAST_DAY[mm]}" if dec else None
             for key, arr in v["std"].items():
                 sj, item = key.split("|", 1)
                 if arr[0] is None:
@@ -221,11 +235,11 @@ def main():
     for key, v in xr.items():
         slug, per = key.split("|")
         c = ci.get(slug)
-        if not c or not v.get("rcept_no") or c.get("acc_mt") != "12":
+        if not c or not v.get("rcept_no"):
             continue
         y, mm = per[:4], per[4:]
         rc = {"03": "11013", "06": "11012", "09": "11014", "12": "11011"}.get(mm)
-        if rc is None:
+        if rc is None or source_period(slug, v["rcept_no"], y, rc) is None:
             continue
         g = grade_version(v["rcept_no"], fp.get(slug, []), y, rc)
         gx = grade_version_expost(v["rcept_no"], fp.get(slug, []), y, rc)

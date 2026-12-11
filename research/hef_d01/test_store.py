@@ -334,7 +334,7 @@ class TestStore(unittest.TestCase):
 
     def test_holding_dates_hidden_until_day_after_filing(self):
         for date, expected in [
-            ("2018-01-01", (None, None)),
+            ("2018-04-03", (None, None)),
             ("2019-04-01", (None, None)),
             ("2019-04-02", ("2018-12-31", "2019-04-01")),
         ]:
@@ -344,6 +344,12 @@ class TestStore(unittest.TestCase):
                     "FROM entity_class_asof(?) WHERE stock_code='000004'", [date]
                 ).fetchall()
                 self.assertEqual(rows, [expected])
+
+    def test_entity_membership_requires_a_prior_filing(self):
+        for cutoff in ("2018-01-01", "2018-04-02"):
+            self.assertEqual(self.q(f"select stock_code from entity_class_asof('{cutoff}')"), [])
+        self.assertEqual(self.q("select stock_code from entity_class_asof('2018-04-03')"), [("000004",)])
+        self.assertEqual(self.q("select stock_code from entity_class_asof('2022-01-01') where stock_code='000003'"), [])
 
     def test_revenue_quarantine_auditable(self):
         self.assertEqual(self.q("select stock_code, quarantine_reason from q_revenue_composite"),

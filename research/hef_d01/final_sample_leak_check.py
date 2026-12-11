@@ -44,7 +44,7 @@ PIT_ITEMS = [
     ("leak_pit_flag_active", "t 시점에 이미 알 수 있던 시점별 격리(pit_flag_history: 회계 불일치·단위 오류·크기 이상·범위 혼합)가 걸려 있는 키가 남은 행",
      "SELECT count(*) FROM {S} s JOIN pit_flag_history f ON f.corp_key=s.corp_key AND f.period_end=s.period_end AND (f.scope='*' OR f.scope=s.scope) AND (f.currency='*' OR f.currency=s.currency) AND " + ACTIVE),
     ("leak_holding_revenue_known_asof", "지주사 근거 기간 이후(period_end >= holding_from_period) 매출이면서 근거 공시가 t 이전(holding_known_from < t)인 행",
-     "SELECT count(*) FROM {S} s JOIN entity e ON e.corp_code=s.corp_key WHERE s.item_std='ifrs-full_Revenue' AND e.holding_known_from IS NOT NULL AND e.holding_known_from < '{t}' AND s.period_end >= e.holding_from_period"),
+     "SELECT count(*) FROM {S} s JOIN entity e ON coalesce(e.corp_code_561, e.corp_code)=s.corp_key WHERE s.item_std='ifrs-full_Revenue' AND e.holding_known_from IS NOT NULL AND e.holding_known_from < '{t}' AND s.period_end >= e.holding_from_period"),
     ("leak_not_listed_asof", "t 시점 KRX 상장 목록에 없는 종목의 행", "SELECT count(*) FROM {S} s WHERE s.stock_code NOT IN (SELECT stock_code FROM listed_asof('{t}'))"),
 ]
 QC_ITEMS = [
@@ -54,7 +54,7 @@ QC_ITEMS = [
     ("leak_qc_magnitude_report", "크기 이상 보고서 원장 대상이 QC 표본에 남은 행", "SELECT count(*) FROM {S} s JOIN q_magnitude_report g ON g.stock_code=s.stock_code AND g.period_end=s.period_end"),
     ("leak_qc_identity_open", "법인 동일성 미확정(IDENTITY_OPEN) 종목이 QC 표본에 남은 행", "SELECT count(*) FROM {S} s WHERE s.stock_code IN (SELECT stock_code FROM q_identity_open)"),
     ("leak_qc_holding_revenue", "지주사 근거 기간 이후 매출(공시 시점 무관, 사후 판정)이 QC 표본에 남은 행",
-     "SELECT count(*) FROM {S} s JOIN entity e ON e.corp_code=s.corp_key WHERE s.item_std='ifrs-full_Revenue' AND e.holding_from_period IS NOT NULL AND s.period_end >= e.holding_from_period"),
+     "SELECT count(*) FROM {S} s JOIN entity e ON coalesce(e.corp_code_561, e.corp_code)=s.corp_key WHERE s.item_std='ifrs-full_Revenue' AND e.holding_from_period IS NOT NULL AND s.period_end >= e.holding_from_period"),
     ("leak_qc_version_expost", "전체 이력으로 보면 판본이 모호한(미확인 태그·복수 원공시) 기간이 QC 표본에 남은 행",
      "SELECT count(*) FROM {S} s JOIN q_version_expost x ON x.corp_key=s.corp_key AND x.period_end=s.period_end"),
 ]
@@ -70,7 +70,7 @@ def count(con, sql, S, t):
 
 
 def make_sample(con, name, macro, t):
-    con.execute(f"CREATE OR REPLACE TEMP TABLE {name} AS SELECT v.*, en.stock_code FROM {macro}('{t}') v JOIN entity en ON en.corp_code=v.corp_key")
+    con.execute(f"CREATE OR REPLACE TEMP TABLE {name} AS SELECT v.*, en.stock_code FROM {macro}('{t}') v JOIN entity en ON coalesce(en.corp_code_561, en.corp_code)=v.corp_key")
 
 
 def sample_keys(con, macro, t):
@@ -122,7 +122,7 @@ def _insert_ctrl(con, row):
 def _from_fv(con, where):
     r = con.execute(f"""SELECT f.corp_key, f.period_end, f.scope, f.item_std, f.value_kind, f.currency, f.unit, f.available_at, f.value, 'OK',
                                [f.grade], [f.rcept_no], [f.source], NULL, e.stock_code
-                        FROM fact_version f JOIN entity e ON e.corp_code=f.corp_key WHERE {where} LIMIT 1""").fetchone()
+                        FROM fact_version f JOIN entity e ON coalesce(e.corp_code_561, e.corp_code)=f.corp_key WHERE {where} LIMIT 1""").fetchone()
     return dict(zip([c.strip() for c in COLS.split(",")], r)) if r else None
 
 
@@ -156,7 +156,7 @@ def positive_controls(con, t):
             {**base, "corp_key": fl[0], "period_end": fl[1], "scope": base["scope"] if fl[2] == "*" else fl[2], "currency": base["currency"] if fl[3] == "*" else fl[3]}, tt)
     else:
         out["leak_pit_flag_active"] = "SKIPPED:pit_flag_history 비어 있음"
-    hd = con.execute("SELECT corp_code, stock_code, holding_known_from, holding_from_period FROM entity WHERE holding_known_from IS NOT NULL ORDER BY stock_code LIMIT 1").fetchone()
+    hd = con.execute("SELECT coalesce(corp_code_561, corp_code), stock_code, holding_known_from, holding_from_period FROM entity WHERE holding_known_from IS NOT NULL ORDER BY stock_code LIMIT 1").fetchone()
     if hd:
         ctl = {**base, "corp_key": hd[0], "stock_code": hd[1], "item_std": "ifrs-full_Revenue", "period_end": hd[3]}
         run("leak_holding_revenue_known_asof", sqls["leak_holding_revenue_known_asof"], ctl, nxt(hd[2]))

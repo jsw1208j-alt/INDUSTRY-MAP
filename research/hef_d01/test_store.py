@@ -410,6 +410,79 @@ class TestStore(unittest.TestCase):
                            capture_output=True)
         self.assertNotEqual(r.returncode, 0)
 
+    def test_short_fiscal_period_and_non_dec_interim_quarantined(self):
+        """CLOSEOUT-004-D1: FY-end change transitional annual (<12m) and non-Dec interim reports are causally quarantined."""
+        m1 = os.path.join(self.d, "m1_short_fy")
+        shutil.copytree(self.args[1], m1)
+        fp_path = os.path.join(m1, "filings_periodic.json")
+        with open(fp_path, encoding="utf-8") as fh:
+            fp = json.load(fh)
+        # hco files a 2018.06 annual report before its 2018.12 annual report (6-month short FY)
+        # and a 2019.06 interim after a 2019.03 annual report (non-Dec interim)
+        fp["hco"] = [
+            ["20180402000099", "20180402", "사업보고서 (2017.12)"],
+            ["20180928000100", "20180928", "사업보고서 (2018.06)"],
+            ["20190401000101", "20190401", "사업보고서 (2018.12)"],
+            ["20200330000102", "20200330", "사업보고서 (2019.12)"],
+            ["20200628000103", "20200628", "사업보고서 (2020.03)"],
+            ["20200814000104", "20200814", "반기보고서 (2020.06)"],
+        ]
+        w(fp_path, fp)
+        with gzip.open(os.path.join(m1, "fshist", "hco.json.gz"), "wt") as fh:
+            json.dump({
+                "2017_11011": {"rcept_no": "20180402000099", "fs": "CFS", "cur": "KRW", "std": {"CIS|ifrs-full_Revenue": [400, None, None]}},
+                "2018_11011": {"rcept_no": "20190401000101", "fs": "CFS", "cur": "KRW", "std": {"CIS|ifrs-full_Revenue": [250, None, None]}},
+                "2019_11011": {"rcept_no": "20200330000102", "fs": "CFS", "cur": "KRW", "std": {"CIS|ifrs-full_Revenue": [600, None, None]}},
+                "2020_11012": {"rcept_no": "20200814000104", "fs": "CFS", "cur": "KRW", "std": {"CIS|ifrs-full_Revenue": [150, None, None]}},
+            }, fh)
+        target = os.path.join(self.d, "short_fy.duckdb")
+        subprocess.run([sys.executable, "-W", "ignore", os.path.join(HERE, "build_store.py"), target,
+                        self.args[0], m1, self.args[2], self.args[3], self.args[4], self.args[5],
+                        os.path.join(self.d, "guards_s.duckdb")], check=True, capture_output=True)
+        with duckdb.connect(target, read_only=True) as con:
+            rows = dict((r[0], (r[1], r[2], r[3])) for r in con.execute(
+                "SELECT rcept_no, grade, grade_reason, pit_eligible FROM fact_version WHERE corp_key='00000004'").fetchall())
+            self.assertEqual(rows["20180402000099"], ("A2", None, True))
+            self.assertEqual(rows["20190401000101"], ("U", "SHORT_FISCAL_PERIOD", False))
+            self.assertEqual(rows["20200330000102"], ("A2", None, True))
+            self.assertEqual(rows["20200814000104"], ("U", "NON_DEC_FISCAL_YEAR_INTERIM", False))
+
+    def test_unverified_receipt_date_conflict_does_not_poison_value_asof_or_holding(self):
+        """CLOSEOUT-004-D2: Unverified receipt-date conflict must not block valid versions in value_asof or alter holding_known_from."""
+        m1 = os.path.join(self.d, "m1_unverified_conflict")
+        shutil.copytree(self.args[1], m1)
+        fp_path = os.path.join(m1, "filings_periodic.json")
+        with open(fp_path, encoding="utf-8") as fh:
+            fp = json.load(fh)
+        # Unverified receipt-date conflict filed before valid 2019-04-01 original and another after 2020-04-16 amendment
+        fp["hco"].append(["20190320000999", "20190321", "사업보고서 (2018.12)"])
+        fp["aco"].append(["20200501000999", "20200502", "[기재정정]사업보고서 (2018.12)"])
+        w(fp_path, fp)
+        target = os.path.join(self.d, "unverified_conflict.duckdb")
+        subprocess.run([sys.executable, "-W", "ignore", os.path.join(HERE, "build_store.py"), target,
+                        self.args[0], m1, self.args[2], self.args[3], self.args[4], self.args[5],
+                        os.path.join(self.d, "guards_s.duckdb")], check=True, capture_output=True)
+        with duckdb.connect(target, read_only=True) as con:
+            # holding_known_from must still be the verified 2019-04-01 filing, not unverified 2019-03-21
+            self.assertEqual(con.execute("SELECT holding_known_from FROM entity WHERE stock_code='000004'").fetchone()[0], "2019-04-01")
+            # aco 2018.12 value at 2020-06-01 must still be OK (not blocked by unverified 2020-05-02 conflict)
+            st = con.execute("SELECT status, value FROM value_asof('2020-06-01') WHERE corp_key='00000001' AND item_std='ifrs-full_ProfitLoss' AND value_kind='cur_cum'").fetchall()
+            self.assertEqual(st, [("OK", 100)])
+
+    def test_qc_strict_preserves_m1_firm_missing_from_g3_links(self):
+        """CLOSEOUT-004-D3: M1-561 firm absent from G3 corp_code_links (entity.corp_code IS NULL) is preserved in qc_strict_value_asof."""
+        g3 = os.path.join(self.d, "g3_missing_aco")
+        shutil.copytree(self.args[2], g3)
+        df = pl.read_csv(os.path.join(g3, "corp_code_links.csv"), schema_overrides={"stock_code": pl.String, "corp_code": pl.String})
+        df.filter(pl.col("stock_code") != "000001").write_csv(os.path.join(g3, "corp_code_links.csv"))
+        target = os.path.join(self.d, "missing_g3_link.duckdb")
+        subprocess.run([sys.executable, "-W", "ignore", os.path.join(HERE, "build_store.py"), target,
+                        self.args[0], self.args[1], g3, self.args[3], self.args[4], self.args[5],
+                        os.path.join(self.d, "guards_s.duckdb")], check=True, capture_output=True)
+        with duckdb.connect(target, read_only=True) as con:
+            self.assertEqual(con.execute("SELECT corp_code, corp_code_561 FROM entity WHERE stock_code='000001'").fetchall(), [(None, "00000001")])
+            self.assertGreater(con.execute("SELECT count(*) FROM qc_strict_value_asof('2020-05-01') WHERE corp_key='00000001'").fetchone()[0], 0)
+
 
 if __name__ == "__main__":
     unittest.main()

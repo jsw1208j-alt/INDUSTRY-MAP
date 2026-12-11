@@ -162,6 +162,15 @@ class TestPrefixInvariance(unittest.TestCase):
         r = self._e2e(store, m1, hold, bad, ["2018-12-31"])   # 근거 기간(2018-12-31) 이 끝나기 전 시점: 잘린 원천에는 지주사 근거가 없다
         self.assertGreater(r["total_diff_rows"], 0)
 
+    def test_e2e_unverified_receipt_conflict_prefix_invariant(self):
+        """CLOSEOUT-004-D2: Unverified receipt-date conflict must not cause full vs truncated store divergence."""
+        extra = [("aco", ["20200501000999", "20200502", "[기재정정]사업보고서 (2018.12)"]),
+                 ("hco", ["20190320000999", "20190321", "사업보고서 (2018.12)"])]
+        store, m1, hold = self.variant(extra_filings=extra)
+        r = self._e2e(store, m1, hold, HERE, ["2019-04-01", "2019-06-01", "2020-06-01"])
+        self.assertEqual(r["total_diff_rows"], 0, json.dumps({t: v["queries"] for t, v in r["asof"].items()}, ensure_ascii=False)[:2000])
+        self.assertEqual(r["controls_undetected"], [])
+
 
 if __name__ == "__main__":
     unittest.main()

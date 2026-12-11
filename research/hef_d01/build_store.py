@@ -44,7 +44,7 @@ VALUE_ASOF_SQL = f"""CREATE MACRO value_asof(t) AS TABLE
        top AS (SELECT {KEY}, m.a, max(e.rcept_no) AS top_rcept
                FROM e JOIN m USING ({KEY}) WHERE e.available_at = m.a GROUP BY ALL),
        lf AS (SELECT corp_code AS corp_key, period_end, max(filed_date) AS latest_filed, max(rcept_no) AS latest_rcept
-              FROM filing WHERE value_bearing AND period_end IS NOT NULL AND filed_date < t GROUP BY ALL),
+              FROM filing WHERE value_bearing AND publication_verified AND period_end IS NOT NULL AND filed_date < t GROUP BY ALL),
        r AS (
          SELECT e.corp_key, e.period_end, e.scope, e.item_std, e.value_kind, e.currency, e.unit, top.a AS available_at,
                 top.top_rcept,
@@ -168,25 +168,46 @@ def main():
     con.execute("""ALTER TABLE entity ADD COLUMN holding_known_from VARCHAR""")
     con.execute("""ALTER TABLE entity ADD COLUMN holding_known_basis VARCHAR""")
     con.execute("""UPDATE entity SET holding_known_from = k.first_filed, holding_known_basis = 'FIRST_FILING_OF_EVIDENCE_PERIOD'
-      FROM (SELECT stock_code, period_end, min(filed_date) AS first_filed FROM filing WHERE value_bearing GROUP BY ALL) k
+      FROM (SELECT stock_code, period_end, min(filed_date) AS first_filed FROM filing WHERE value_bearing AND publication_verified GROUP BY ALL) k
       WHERE k.stock_code = entity.stock_code AND k.period_end = entity.holding_from_period""")
     con.execute("""UPDATE entity SET holding_known_basis = 'NO_FILING_FOR_EVIDENCE_PERIOD'
       WHERE holding_from_period IS NOT NULL AND holding_known_from IS NULL""")
 
     # Resolve the reporting period from the actual receipt. Current fiscal metadata
     # can change years after the filing and must not decide eligibility.
+    # Causally quarantine short transitional fiscal years (e.g. FY-end change or semiannual/quarterly REITs)
+    # and non-December interim reports using only prior verified annual filings filed <= own filing date.
     receipt_periods = {}
+    receipt_dates = {}
+    annual_filings = {}
     for slug, filings in fp.items():
-        for receipt, _, title in filings:
+        for receipt, filed, title in filings:
             label = classify_title(title)
             if label:
                 receipt_periods.setdefault((slug, receipt), set()).add(label[:2])
+                receipt_dates.setdefault((slug, receipt), filed)
+                if label[0] == "사업보고서" and date_supported(receipt, filed):
+                    annual_filings.setdefault(slug, []).append((filed, label[1]))
+    for slug in annual_filings:
+        annual_filings[slug].sort()
 
     def source_period(slug, receipt, year, report):
         kind, month = REPORT_CODE[report]
-        if receipt_periods.get((slug, receipt)) == {(kind, f"{year}.{month}")}:
-            return f"{year}-{month}-{LAST_DAY[month]}"
-        return None
+        target_ym = f"{year}.{month}"
+        if receipt_periods.get((slug, receipt)) != {(kind, target_ym)}:
+            return None, "UNCONFIRMED_FILING_PERIOD"
+        own_filed = receipt_dates.get((slug, receipt))
+        prior_anns = [ym for fd, ym in annual_filings.get(slug, []) if own_filed and fd <= own_filed and ym < target_ym]
+        if prior_anns:
+            prev_ym = max(prior_anns)
+            py, pm = int(prev_ym[:4]), int(prev_ym[5:7])
+            ty, tm = int(year), int(month)
+            if report == "11011":
+                if (ty - py) * 12 + (tm - pm) < 12:
+                    return None, "SHORT_FISCAL_PERIOD"
+            elif pm != 12:
+                return None, "NON_DEC_FISCAL_YEAR_INTERIM"
+        return f"{year}-{month}-{LAST_DAY[month]}", None
 
     rows, cur_ctx = [], {}
     for slug, c in ci.items():
@@ -202,9 +223,9 @@ def main():
             q, mm = Q[rc]
             cur, unit, cur_flag = currency_unit(v.get("cur"))
             cur_ctx[(slug, y, rc)] = cur
-            pe = source_period(slug, v["rcept_no"], y, rc)
+            pe, pe_reason = source_period(slug, v["rcept_no"], y, rc)
             g = grade_version(v["rcept_no"], fil, y, rc) if pe else {
-                "grade": "U", "available_at": None, "original_rcept_no": None, "amend_tags": "", "reason": "UNCONFIRMED_FILING_PERIOD"}
+                "grade": "U", "available_at": None, "original_rcept_no": None, "amend_tags": "", "reason": pe_reason}
             gx = grade_version_expost(v["rcept_no"], fil, y, rc) if pe else g
             eligible0 = g["grade"] in ("A2", "A2R", "B") and cur_flag is None
             restriction0 = cur_flag or g["reason"]
@@ -240,7 +261,7 @@ def main():
             continue
         y, mm = per[:4], per[4:]
         rc = {"03": "11013", "06": "11012", "09": "11014", "12": "11011"}.get(mm)
-        if rc is None or source_period(slug, v["rcept_no"], y, rc) is None:
+        if rc is None or source_period(slug, v["rcept_no"], y, rc)[0] is None:
             continue
         g = grade_version(v["rcept_no"], fp.get(slug, []), y, rc)
         gx = grade_version_expost(v["rcept_no"], fp.get(slug, []), y, rc)
@@ -397,7 +418,7 @@ def main():
     # (나) 사후 QC 조회 — (가)에 전체 기간 원장(회계·단위 오류·크기·범위 혼합·식별 미확정·판본 모호·지주사 매출 정의)을 더한다. 시점 t 의 정보가 아니다.
     con.execute("""CREATE MACRO qc_strict_value_asof(t) AS TABLE
       SELECT v.* FROM strict_value_asof(t) v
-      JOIN entity en ON en.corp_code = v.corp_key
+      JOIN entity en ON coalesce(en.corp_code_561, en.corp_code) = v.corp_key
       WHERE NOT (v.item_std = 'ifrs-full_Revenue' AND en.holding_from_period IS NOT NULL AND v.period_end >= en.holding_from_period)
         AND NOT EXISTS (SELECT 1 FROM q_version_expost x WHERE x.corp_key = v.corp_key AND x.period_end = v.period_end)
         AND NOT EXISTS (SELECT 1 FROM q_accounting a WHERE a.stock_code = en.stock_code AND a.scope = v.scope
@@ -424,7 +445,7 @@ def main():
           WHERE en.stock_code IN (SELECT stock_code FROM listed_asof(t))""")
         con.execute("""CREATE MACRO qc_strict_listed_value_asof(t) AS TABLE
           SELECT v.* FROM qc_strict_value_asof(t) v
-          JOIN entity en ON en.corp_code = v.corp_key
+          JOIN entity en ON coalesce(en.corp_code_561, en.corp_code) = v.corp_key
           WHERE en.stock_code IN (SELECT stock_code FROM listed_asof(t))""")
     # NULL 우회 차단 (CLOSEOUT-002 의무 4): currency_basis 가 NULL 이면 '<>' 비교가 NULL 이 되어 걸리지 않으므로 IS DISTINCT FROM 을 쓴다.
     # pit_eligible 자체가 NULL 인 값도 허용하지 않는다(적격 여부가 정해지지 않은 값).

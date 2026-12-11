@@ -47,6 +47,7 @@ def _grade(rcept_no: str, pf):
     if any(f["rcept_no"] == rcept_no and not date_supported(rcept_no, f["date"]) for f in pf):
         return {"grade": "U", "available_at": None, "original_rcept_no": None, "amend_tags": "",
                 "reason": "RECEIPT_DATE_CONFLICT"}
+    pf = [f for f in pf if date_supported(f["rcept_no"], f["date"])]
     originals = [f for f in pf if not f["tags"]]
     if not pf:
         return {"grade": "U", "available_at": None, "original_rcept_no": None, "amend_tags": "", "reason": "NO_FILING_FOR_PERIOD"}

@@ -19,9 +19,11 @@ def make(fv_rows, filings):
         con.execute("INSERT INTO fact_version VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
                     [d[k] for k in ["corp_key", "period_end", "scope", "item_std", "value_kind", "currency", "unit",
                                     "value", "grade", "rcept_no", "source", "pit_eligible", "available_at"]])
-    con.execute("CREATE TABLE filing(corp_code VARCHAR, period_end VARCHAR, filed_date VARCHAR, rcept_no VARCHAR, value_bearing BOOLEAN)")
-    for rc, d, vb in filings:
-        con.execute("INSERT INTO filing VALUES ('C1','2018-12-31',?,?,?)", [d, rc, vb])
+    con.execute("CREATE TABLE filing(corp_code VARCHAR, period_end VARCHAR, filed_date VARCHAR, rcept_no VARCHAR, value_bearing BOOLEAN, publication_verified BOOLEAN)")
+    for row in filings:
+        rc, d, vb = row[:3]
+        pv = row[3] if len(row) > 3 else True
+        con.execute("INSERT INTO filing VALUES ('C1','2018-12-31',?,?,?,?)", [d, rc, vb, pv])
     con.execute(VALUE_ASOF_SQL)
     return con
 
@@ -63,6 +65,14 @@ class TestValueAsof(unittest.TestCase):
                    [("20190401000000", "2019-04-01", True), ("20190502000002", "2019-05-02", True)])
         self.assertEqual(con.execute("select value, status from value_asof('2019-04-15')").fetchall(), [(10, "OK")])
         self.assertEqual(con.execute("select value, status from value_asof('2019-06-01')").fetchall(), [(20, "OK")])
+
+    def test_unverified_publication_date_filing_does_not_block(self):
+        # CLOSEOUT-004-D2: 접수일 불일치 미검증 공시(publication_verified=False)는 기존 검증본을 차단하지 않는다
+        con = make([dict(value=10, rcept_no="20190502000001", available_at="2019-05-02")],
+                   [("20190401000000", "2019-04-01", True, True),
+                    ("20190502000001", "2019-05-02", True, True),
+                    ("20190503000002", "2019-05-04", True, False)])
+        self.assertEqual(con.execute("select value, status from value_asof('2019-06-01')").fetchall(), [(10, "OK")])
 
 
 if __name__ == "__main__":

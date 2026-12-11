@@ -186,6 +186,32 @@
   ],
   "ai-chip": [
    {
+    "id": "8238d5be0389",
+    "first_seen": "2026-12-11T05:53:50Z",
+    "companies": [
+     "hmc"
+    ],
+    "count": 1,
+    "kind": "보도자료",
+    "license": "공공누리 제1유형",
+    "articles": [
+     {
+      "title": "산업부·중기부, 현대차그룹과 함께 8.5조원 규모 미래차 전환·협력사 상생협력 추진",
+      "link": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172529/view?mno=&pageIndex=1",
+      "source": "산업통상부",
+      "site": "https://www.motir.go.kr",
+      "tier": 5,
+      "published": "2026-12-11T05:53:50Z"
+     }
+    ],
+    "title": "산업부·중기부, 현대차그룹과 함께 8.5조원 규모 미래차 전환·협력사 상생협력 추진",
+    "link": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172529/view?mno=&pageIndex=1",
+    "source": "산업통상부",
+    "tier": 5,
+    "published": "2026-12-11T05:53:50Z",
+    "also": []
+   },
+   {
     "id": "83a1e25b0f79",
     "first_seen": "2026-12-10T10:27:13Z",
     "companies": [
@@ -470,35 +496,35 @@
     "tier": 5,
     "published": "2026-12-08T05:03:58Z",
     "also": []
-   },
+   }
+  ],
+  "hbm": [
    {
-    "id": "5c4a5d0ac8a4",
-    "first_seen": "2026-12-03T11:00:54Z",
+    "id": "c62f5ba2c651",
+    "first_seen": "2026-12-11T05:53:50Z",
     "companies": [
-     "adtech"
+     "hanmi"
     ],
     "count": 1,
     "kind": "공시",
     "license": "공시 · 금융감독원 DART",
     "articles": [
      {
-      "title": "에이디테크놀로지 · 기업설명회(IR)개최",
-      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203900369",
+      "title": "한미반도체 · 주요사항보고서(자기주식취득신탁계약체결결정)",
+      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211000130",
       "source": "DART 전자공시",
       "site": "https://dart.fss.or.kr",
       "tier": 5,
-      "published": "2026-12-03T11:00:54Z"
+      "published": "2026-12-11T05:53:50Z"
      }
     ],
-    "title": "에이디테크놀로지 · 기업설명회(IR)개최",
-    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203900369",
+    "title": "한미반도체 · 주요사항보고서(자기주식취득신탁계약체결결정)",
+    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211000130",
     "source": "DART 전자공시",
     "tier": 5,
-    "published": "2026-12-03T11:00:54Z",
+    "published": "2026-12-11T05:53:50Z",
     "also": []
-   }
-  ],
-  "hbm": [
+   },
    {
     "id": "83a1e25b0f79",
     "first_seen": "2026-12-10T10:27:13Z",
@@ -706,10 +732,12 @@
     "tier": 5,
     "published": "2026-12-08T09:00:00Z",
     "also": []
-   },
+   }
+  ],
+  "semi": [
    {
-    "id": "7ce6eeec34ef",
-    "first_seen": "2026-12-03T11:00:54Z",
+    "id": "c62f5ba2c651",
+    "first_seen": "2026-12-11T05:53:50Z",
     "companies": [
      "hanmi"
     ],
@@ -718,23 +746,21 @@
     "license": "공시 · 금융감독원 DART",
     "articles": [
      {
-      "title": "한미반도체 · 기업설명회(IR)개최(안내공시)",
-      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800123",
+      "title": "한미반도체 · 주요사항보고서(자기주식취득신탁계약체결결정)",
+      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211000130",
       "source": "DART 전자공시",
       "site": "https://dart.fss.or.kr",
       "tier": 5,
-      "published": "2026-12-03T11:00:54Z"
+      "published": "2026-12-11T05:53:50Z"
      }
     ],
-    "title": "한미반도체 · 기업설명회(IR)개최(안내공시)",
-    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800123",
+    "title": "한미반도체 · 주요사항보고서(자기주식취득신탁계약체결결정)",
+    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211000130",
     "source": "DART 전자공시",
     "tier": 5,
-    "published": "2026-12-03T11:00:54Z",
+    "published": "2026-12-11T05:53:50Z",
     "also": []
-   }
-  ],
-  "semi": [
+   },
    {
     "id": "83a1e25b0f79",
     "first_seen": "2026-12-10T10:27:13Z",
@@ -990,61 +1016,35 @@
     "tier": 5,
     "published": "2026-12-08T09:00:00Z",
     "also": []
-   },
-   {
-    "id": "cf8f84ffaefe",
-    "first_seen": "2026-12-03T11:00:54Z",
-    "companies": [
-     "kctech"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 금융감독원 DART",
-    "articles": [
-     {
-      "title": "케이씨텍 · 단일판매ㆍ공급계약체결",
-      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800461",
-      "source": "DART 전자공시",
-      "site": "https://dart.fss.or.kr",
-      "tier": 5,
-      "published": "2026-12-03T11:00:54Z"
-     }
-    ],
-    "title": "케이씨텍 · 단일판매ㆍ공급계약체결",
-    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800461",
-    "source": "DART 전자공시",
-    "tier": 5,
-    "published": "2026-12-03T11:00:54Z",
-    "also": []
-   },
-   {
-    "id": "7ce6eeec34ef",
-    "first_seen": "2026-12-03T11:00:54Z",
-    "companies": [
-     "hanmi"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 금융감독원 DART",
-    "articles": [
-     {
-      "title": "한미반도체 · 기업설명회(IR)개최(안내공시)",
-      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800123",
-      "source": "DART 전자공시",
-      "site": "https://dart.fss.or.kr",
-      "tier": 5,
-      "published": "2026-12-03T11:00:54Z"
-     }
-    ],
-    "title": "한미반도체 · 기업설명회(IR)개최(안내공시)",
-    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800123",
-    "source": "DART 전자공시",
-    "tier": 5,
-    "published": "2026-12-03T11:00:54Z",
-    "also": []
    }
   ],
   "network": [
+   {
+    "id": "bc9a80e3983b",
+    "first_seen": "2026-12-11T05:53:50Z",
+    "companies": [
+     "ubiquoss"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 금융감독원 DART",
+    "articles": [
+     {
+      "title": "유비쿼스 · 기타경영사항(자율공시) (배당기준일 관련 안내)",
+      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211900212",
+      "source": "DART 전자공시",
+      "site": "https://dart.fss.or.kr",
+      "tier": 5,
+      "published": "2026-12-11T05:53:50Z"
+     }
+    ],
+    "title": "유비쿼스 · 기타경영사항(자율공시) (배당기준일 관련 안내)",
+    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211900212",
+    "source": "DART 전자공시",
+    "tier": 5,
+    "published": "2026-12-11T05:53:50Z",
+    "also": []
+   },
    {
     "id": "cf8c67708d1a",
     "first_seen": "2026-12-09T21:06:14Z",
@@ -1226,35 +1226,61 @@
     "tier": 5,
     "published": "2026-12-08T09:00:00Z",
     "also": []
-   },
+   }
+  ],
+  "power": [
    {
-    "id": "7d7e40ec1590",
-    "first_seen": "2026-12-03T11:00:54Z",
+    "id": "56d29bb2d953",
+    "first_seen": "2026-12-11T05:53:50Z",
     "companies": [
-     "ubiquoss"
+     "posco"
     ],
     "count": 1,
     "kind": "공시",
     "license": "공시 · 금융감독원 DART",
     "articles": [
      {
-      "title": "유비쿼스 · 주요사항보고서(자기주식취득신탁계약체결결정)",
-      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203000304",
+      "title": "POSCO홀딩스 · [기재정정]타법인주식및출자증권취득결정(자율공시)",
+      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211800322",
       "source": "DART 전자공시",
       "site": "https://dart.fss.or.kr",
       "tier": 5,
-      "published": "2026-12-03T11:00:54Z"
+      "published": "2026-12-11T05:53:50Z"
      }
     ],
-    "title": "유비쿼스 · 주요사항보고서(자기주식취득신탁계약체결결정)",
-    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203000304",
+    "title": "POSCO홀딩스 · [기재정정]타법인주식및출자증권취득결정(자율공시)",
+    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211800322",
     "source": "DART 전자공시",
     "tier": 5,
-    "published": "2026-12-03T11:00:54Z",
+    "published": "2026-12-11T05:53:50Z",
     "also": []
-   }
-  ],
-  "power": [
+   },
+   {
+    "id": "63da52161818",
+    "first_seen": "2026-12-11T05:53:50Z",
+    "companies": [
+     "vitzrotech"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 금융감독원 DART",
+    "articles": [
+     {
+      "title": "비츠로테크 · 현금ㆍ현물배당을위한주주명부폐쇄(기준일)결정(자회사의 주요경영사항)",
+      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211900220",
+      "source": "DART 전자공시",
+      "site": "https://dart.fss.or.kr",
+      "tier": 5,
+      "published": "2026-12-11T05:53:50Z"
+     }
+    ],
+    "title": "비츠로테크 · 현금ㆍ현물배당을위한주주명부폐쇄(기준일)결정(자회사의 주요경영사항)",
+    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211900220",
+    "source": "DART 전자공시",
+    "tier": 5,
+    "published": "2026-12-11T05:53:50Z",
+    "also": []
+   },
    {
     "id": "691467f394c0",
     "first_seen": "2026-12-10T10:27:13Z",
@@ -1487,108 +1513,6 @@
     "source": "DART 전자공시",
     "tier": 5,
     "published": "2026-12-08T05:03:58Z",
-    "also": []
-   },
-   {
-    "id": "205fe8d75c89",
-    "first_seen": "2026-12-08T05:03:58Z",
-    "companies": [],
-    "count": 1,
-    "kind": "보도자료",
-    "license": "공공누리 제1유형",
-    "articles": [
-     {
-      "title": "수출 호조 잇는 K-전력기기, 세계시장서 더 큰 도약 준비한다",
-      "link": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172498/view?mno=&pageIndex=1",
-      "source": "산업통상부",
-      "site": "https://www.motir.go.kr",
-      "tier": 5,
-      "published": "2026-12-04T03:00:00Z"
-     }
-    ],
-    "title": "수출 호조 잇는 K-전력기기, 세계시장서 더 큰 도약 준비한다",
-    "link": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172498/view?mno=&pageIndex=1",
-    "source": "산업통상부",
-    "tier": 5,
-    "published": "2026-12-04T03:00:00Z",
-    "also": []
-   },
-   {
-    "id": "95984869280e",
-    "first_seen": "2026-12-03T11:00:54Z",
-    "companies": [
-     "vitzrotech"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 금융감독원 DART",
-    "articles": [
-     {
-      "title": "비츠로테크 · 단일판매ㆍ공급계약체결(자회사의 주요경영사항)",
-      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203900667",
-      "source": "DART 전자공시",
-      "site": "https://dart.fss.or.kr",
-      "tier": 5,
-      "published": "2026-12-03T11:00:54Z"
-     }
-    ],
-    "title": "비츠로테크 · 단일판매ㆍ공급계약체결(자회사의 주요경영사항)",
-    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203900667",
-    "source": "DART 전자공시",
-    "tier": 5,
-    "published": "2026-12-03T11:00:54Z",
-    "also": []
-   },
-   {
-    "id": "0859eaf62173",
-    "first_seen": "2026-12-03T11:00:54Z",
-    "companies": [
-     "bosung"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 금융감독원 DART",
-    "articles": [
-     {
-      "title": "보성파워텍 · [기재정정]단일판매ㆍ공급계약체결",
-      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203900550",
-      "source": "DART 전자공시",
-      "site": "https://dart.fss.or.kr",
-      "tier": 5,
-      "published": "2026-12-03T11:00:54Z"
-     }
-    ],
-    "title": "보성파워텍 · [기재정정]단일판매ㆍ공급계약체결",
-    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203900550",
-    "source": "DART 전자공시",
-    "tier": 5,
-    "published": "2026-12-03T11:00:54Z",
-    "also": []
-   },
-   {
-    "id": "8f95640defe7",
-    "first_seen": "2026-12-03T11:00:54Z",
-    "companies": [
-     "sanil"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 금융감독원 DART",
-    "articles": [
-     {
-      "title": "산일전기 · 단일판매ㆍ공급계약체결",
-      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800226",
-      "source": "DART 전자공시",
-      "site": "https://dart.fss.or.kr",
-      "tier": 5,
-      "published": "2026-12-03T11:00:54Z"
-     }
-    ],
-    "title": "산일전기 · 단일판매ㆍ공급계약체결",
-    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800226",
-    "source": "DART 전자공시",
-    "tier": 5,
-    "published": "2026-12-03T11:00:54Z",
     "also": []
    }
   ],
@@ -1824,114 +1748,36 @@
     "tier": 5,
     "published": "2026-12-08T09:00:00Z",
     "also": []
-   },
-   {
-    "id": "2a138114d052",
-    "first_seen": "2026-12-03T11:00:54Z",
-    "companies": [
-     "daewoo"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 금융감독원 DART",
-    "articles": [
-     {
-      "title": "대우건설 · [기재정정]단일판매ㆍ공급계약체결",
-      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800803",
-      "source": "DART 전자공시",
-      "site": "https://dart.fss.or.kr",
-      "tier": 5,
-      "published": "2026-12-03T11:00:54Z"
-     }
-    ],
-    "title": "대우건설 · [기재정정]단일판매ㆍ공급계약체결",
-    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800803",
-    "source": "DART 전자공시",
-    "tier": 5,
-    "published": "2026-12-03T11:00:54Z",
-    "also": []
-   },
-   {
-    "id": "aa2726a043d0",
-    "first_seen": "2026-12-03T11:00:54Z",
-    "companies": [
-     "soosan"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 금융감독원 DART",
-    "articles": [
-     {
-      "title": "수산인더스트리 · [기재정정]단일판매ㆍ공급계약체결",
-      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800650",
-      "source": "DART 전자공시",
-      "site": "https://dart.fss.or.kr",
-      "tier": 5,
-      "published": "2026-12-03T11:00:54Z"
-     }
-    ],
-    "title": "수산인더스트리 · [기재정정]단일판매ㆍ공급계약체결",
-    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800650",
-    "source": "DART 전자공시",
-    "tier": 5,
-    "published": "2026-12-03T11:00:54Z",
-    "also": []
-   },
-   {
-    "id": "0859eaf62173",
-    "first_seen": "2026-12-03T11:00:54Z",
-    "companies": [
-     "bosung"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 금융감독원 DART",
-    "articles": [
-     {
-      "title": "보성파워텍 · [기재정정]단일판매ㆍ공급계약체결",
-      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203900550",
-      "source": "DART 전자공시",
-      "site": "https://dart.fss.or.kr",
-      "tier": 5,
-      "published": "2026-12-03T11:00:54Z"
-     }
-    ],
-    "title": "보성파워텍 · [기재정정]단일판매ㆍ공급계약체결",
-    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203900550",
-    "source": "DART 전자공시",
-    "tier": 5,
-    "published": "2026-12-03T11:00:54Z",
-    "also": []
-   },
-   {
-    "id": "0da86f1a1429",
-    "first_seen": "2026-12-03T11:00:54Z",
-    "companies": [
-     "ksoe"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 금융감독원 DART",
-    "articles": [
-     {
-      "title": "HD한국조선해양 · 단일판매ㆍ공급계약체결(자회사의 주요경영사항)",
-      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800468",
-      "source": "DART 전자공시",
-      "site": "https://dart.fss.or.kr",
-      "tier": 5,
-      "published": "2026-12-03T11:00:54Z"
-     }
-    ],
-    "title": "HD한국조선해양 · 단일판매ㆍ공급계약체결(자회사의 주요경영사항)",
-    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800468",
-    "source": "DART 전자공시",
-    "tier": 5,
-    "published": "2026-12-03T11:00:54Z",
-    "also": []
    }
   ],
   "software": [],
   "refining": [
+   {
+    "id": "8f84908c598f",
+    "first_seen": "2026-12-11T05:53:50Z",
+    "companies": [
+     "soil"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 금융감독원 DART",
+    "articles": [
+     {
+      "title": "S-Oil · 단일판매ㆍ공급계약체결",
+      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211800354",
+      "source": "DART 전자공시",
+      "site": "https://dart.fss.or.kr",
+      "tier": 5,
+      "published": "2026-12-11T05:53:50Z"
+     }
+    ],
+    "title": "S-Oil · 단일판매ㆍ공급계약체결",
+    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211800354",
+    "source": "DART 전자공시",
+    "tier": 5,
+    "published": "2026-12-11T05:53:50Z",
+    "also": []
+   },
    {
     "id": "691467f394c0",
     "first_seen": "2026-12-10T10:27:13Z",
@@ -2321,61 +2167,35 @@
     "tier": 5,
     "published": "2026-12-08T05:03:58Z",
     "also": []
-   },
-   {
-    "id": "73a6defa41d9",
-    "first_seen": "2026-12-03T11:00:54Z",
-    "companies": [
-     "hdhd"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 금융감독원 DART",
-    "articles": [
-     {
-      "title": "HD현대 · 단일판매ㆍ공급계약체결(자회사의 주요경영사항)",
-      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800487",
-      "source": "DART 전자공시",
-      "site": "https://dart.fss.or.kr",
-      "tier": 5,
-      "published": "2026-12-03T11:00:54Z"
-     }
-    ],
-    "title": "HD현대 · 단일판매ㆍ공급계약체결(자회사의 주요경영사항)",
-    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800487",
-    "source": "DART 전자공시",
-    "tier": 5,
-    "published": "2026-12-03T11:00:54Z",
-    "also": []
-   },
-   {
-    "id": "4b6dc1885691",
-    "first_seen": "2026-12-03T11:00:54Z",
-    "companies": [
-     "samsungea"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 금융감독원 DART",
-    "articles": [
-     {
-      "title": "삼성E&A · 단일판매ㆍ공급계약체결",
-      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800117",
-      "source": "DART 전자공시",
-      "site": "https://dart.fss.or.kr",
-      "tier": 5,
-      "published": "2026-12-03T11:00:54Z"
-     }
-    ],
-    "title": "삼성E&A · 단일판매ㆍ공급계약체결",
-    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800117",
-    "source": "DART 전자공시",
-    "tier": 5,
-    "published": "2026-12-03T11:00:54Z",
-    "also": []
    }
   ],
   "renew": [
+   {
+    "id": "7179c49be12d",
+    "first_seen": "2026-12-11T05:53:50Z",
+    "companies": [
+     "hdes"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 금융감독원 DART",
+    "articles": [
+     {
+      "title": "HD현대에너지솔루션 · 기타경영사항(자율공시) (배당기준일 변경 안내)",
+      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211800381",
+      "source": "DART 전자공시",
+      "site": "https://dart.fss.or.kr",
+      "tier": 5,
+      "published": "2026-12-11T05:53:50Z"
+     }
+    ],
+    "title": "HD현대에너지솔루션 · 기타경영사항(자율공시) (배당기준일 변경 안내)",
+    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211800381",
+    "source": "DART 전자공시",
+    "tier": 5,
+    "published": "2026-12-11T05:53:50Z",
+    "also": []
+   },
    {
     "id": "a91382e66f20",
     "first_seen": "2026-12-10T10:27:13Z",
@@ -2609,61 +2429,113 @@
     "tier": 5,
     "published": "2026-12-08T09:00:00Z",
     "also": []
-   },
-   {
-    "id": "97b47ae22022",
-    "first_seen": "2026-12-03T11:00:54Z",
-    "companies": [
-     "kolonglobal"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 금융감독원 DART",
-    "articles": [
-     {
-      "title": "코오롱글로벌 · [기재정정]단일판매ㆍ공급계약체결",
-      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800490",
-      "source": "DART 전자공시",
-      "site": "https://dart.fss.or.kr",
-      "tier": 5,
-      "published": "2026-12-03T11:00:54Z"
-     }
-    ],
-    "title": "코오롱글로벌 · [기재정정]단일판매ㆍ공급계약체결",
-    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800490",
-    "source": "DART 전자공시",
-    "tier": 5,
-    "published": "2026-12-03T11:00:54Z",
-    "also": []
-   },
-   {
-    "id": "bb545596d2dd",
-    "first_seen": "2026-12-03T11:00:54Z",
-    "companies": [
-     "doosanfc"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 금융감독원 DART",
-    "articles": [
-     {
-      "title": "두산퓨얼셀 · 단일판매ㆍ공급계약체결",
-      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800095",
-      "source": "DART 전자공시",
-      "site": "https://dart.fss.or.kr",
-      "tier": 5,
-      "published": "2026-12-03T11:00:54Z"
-     }
-    ],
-    "title": "두산퓨얼셀 · 단일판매ㆍ공급계약체결",
-    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800095",
-    "source": "DART 전자공시",
-    "tier": 5,
-    "published": "2026-12-03T11:00:54Z",
-    "also": []
    }
   ],
   "ship": [
+   {
+    "id": "56d29bb2d953",
+    "first_seen": "2026-12-11T05:53:50Z",
+    "companies": [
+     "posco"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 금융감독원 DART",
+    "articles": [
+     {
+      "title": "POSCO홀딩스 · [기재정정]타법인주식및출자증권취득결정(자율공시)",
+      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211800322",
+      "source": "DART 전자공시",
+      "site": "https://dart.fss.or.kr",
+      "tier": 5,
+      "published": "2026-12-11T05:53:50Z"
+     }
+    ],
+    "title": "POSCO홀딩스 · [기재정정]타법인주식및출자증권취득결정(자율공시)",
+    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211800322",
+    "source": "DART 전자공시",
+    "tier": 5,
+    "published": "2026-12-11T05:53:50Z",
+    "also": []
+   },
+   {
+    "id": "6ac405a871c9",
+    "first_seen": "2026-12-11T05:53:50Z",
+    "companies": [
+     "taekwang"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 금융감독원 DART",
+    "articles": [
+     {
+      "title": "태광 · 현금ㆍ현물배당을위한주주명부폐쇄(기준일)결정",
+      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211900250",
+      "source": "DART 전자공시",
+      "site": "https://dart.fss.or.kr",
+      "tier": 5,
+      "published": "2026-12-11T05:53:50Z"
+     }
+    ],
+    "title": "태광 · 현금ㆍ현물배당을위한주주명부폐쇄(기준일)결정",
+    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211900250",
+    "source": "DART 전자공시",
+    "tier": 5,
+    "published": "2026-12-11T05:53:50Z",
+    "also": []
+   },
+   {
+    "id": "93abc295754b",
+    "first_seen": "2026-12-11T05:53:50Z",
+    "companies": [
+     "hj"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 금융감독원 DART",
+    "articles": [
+     {
+      "title": "HJ중공업 · [기재정정]단일판매ㆍ공급계약체결",
+      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211800208",
+      "source": "DART 전자공시",
+      "site": "https://dart.fss.or.kr",
+      "tier": 5,
+      "published": "2026-12-11T05:53:50Z"
+     }
+    ],
+    "title": "HJ중공업 · [기재정정]단일판매ㆍ공급계약체결",
+    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211800208",
+    "source": "DART 전자공시",
+    "tier": 5,
+    "published": "2026-12-11T05:53:50Z",
+    "also": []
+   },
+   {
+    "id": "8238d5be0389",
+    "first_seen": "2026-12-11T05:53:50Z",
+    "companies": [
+     "hmc"
+    ],
+    "count": 1,
+    "kind": "보도자료",
+    "license": "공공누리 제1유형",
+    "articles": [
+     {
+      "title": "산업부·중기부, 현대차그룹과 함께 8.5조원 규모 미래차 전환·협력사 상생협력 추진",
+      "link": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172529/view?mno=&pageIndex=1",
+      "source": "산업통상부",
+      "site": "https://www.motir.go.kr",
+      "tier": 5,
+      "published": "2026-12-11T05:53:50Z"
+     }
+    ],
+    "title": "산업부·중기부, 현대차그룹과 함께 8.5조원 규모 미래차 전환·협력사 상생협력 추진",
+    "link": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172529/view?mno=&pageIndex=1",
+    "source": "산업통상부",
+    "tier": 5,
+    "published": "2026-12-11T05:53:50Z",
+    "also": []
+   },
    {
     "id": "e23b0e197624",
     "first_seen": "2026-12-10T10:27:13Z",
@@ -2871,61 +2743,61 @@
     "tier": 5,
     "published": "2026-12-08T05:03:58Z",
     "also": []
-   },
-   {
-    "id": "73a6defa41d9",
-    "first_seen": "2026-12-03T11:00:54Z",
-    "companies": [
-     "hdhd"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 금융감독원 DART",
-    "articles": [
-     {
-      "title": "HD현대 · 단일판매ㆍ공급계약체결(자회사의 주요경영사항)",
-      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800487",
-      "source": "DART 전자공시",
-      "site": "https://dart.fss.or.kr",
-      "tier": 5,
-      "published": "2026-12-03T11:00:54Z"
-     }
-    ],
-    "title": "HD현대 · 단일판매ㆍ공급계약체결(자회사의 주요경영사항)",
-    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800487",
-    "source": "DART 전자공시",
-    "tier": 5,
-    "published": "2026-12-03T11:00:54Z",
-    "also": []
-   },
-   {
-    "id": "0da86f1a1429",
-    "first_seen": "2026-12-03T11:00:54Z",
-    "companies": [
-     "ksoe"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 금융감독원 DART",
-    "articles": [
-     {
-      "title": "HD한국조선해양 · 단일판매ㆍ공급계약체결(자회사의 주요경영사항)",
-      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800468",
-      "source": "DART 전자공시",
-      "site": "https://dart.fss.or.kr",
-      "tier": 5,
-      "published": "2026-12-03T11:00:54Z"
-     }
-    ],
-    "title": "HD한국조선해양 · 단일판매ㆍ공급계약체결(자회사의 주요경영사항)",
-    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800468",
-    "source": "DART 전자공시",
-    "tier": 5,
-    "published": "2026-12-03T11:00:54Z",
-    "also": []
    }
   ],
   "steel": [
+   {
+    "id": "56d29bb2d953",
+    "first_seen": "2026-12-11T05:53:50Z",
+    "companies": [
+     "posco"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 금융감독원 DART",
+    "articles": [
+     {
+      "title": "POSCO홀딩스 · [기재정정]타법인주식및출자증권취득결정(자율공시)",
+      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211800322",
+      "source": "DART 전자공시",
+      "site": "https://dart.fss.or.kr",
+      "tier": 5,
+      "published": "2026-12-11T05:53:50Z"
+     }
+    ],
+    "title": "POSCO홀딩스 · [기재정정]타법인주식및출자증권취득결정(자율공시)",
+    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211800322",
+    "source": "DART 전자공시",
+    "tier": 5,
+    "published": "2026-12-11T05:53:50Z",
+    "also": []
+   },
+   {
+    "id": "8238d5be0389",
+    "first_seen": "2026-12-11T05:53:50Z",
+    "companies": [
+     "hmc"
+    ],
+    "count": 1,
+    "kind": "보도자료",
+    "license": "공공누리 제1유형",
+    "articles": [
+     {
+      "title": "산업부·중기부, 현대차그룹과 함께 8.5조원 규모 미래차 전환·협력사 상생협력 추진",
+      "link": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172529/view?mno=&pageIndex=1",
+      "source": "산업통상부",
+      "site": "https://www.motir.go.kr",
+      "tier": 5,
+      "published": "2026-12-11T05:53:50Z"
+     }
+    ],
+    "title": "산업부·중기부, 현대차그룹과 함께 8.5조원 규모 미래차 전환·협력사 상생협력 추진",
+    "link": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172529/view?mno=&pageIndex=1",
+    "source": "산업통상부",
+    "tier": 5,
+    "published": "2026-12-11T05:53:50Z",
+    "also": []
+   },
    {
     "id": "b4d7361f905c",
     "first_seen": "2026-12-10T10:27:13Z",
@@ -3055,113 +2927,87 @@
     "tier": 5,
     "published": "2026-12-08T09:00:00Z",
     "also": []
-   },
-   {
-    "id": "58eecea9715f",
-    "first_seen": "2026-12-03T18:13:22Z",
-    "companies": [
-     "mt"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 미국 SEC EDGAR",
-    "articles": [
-     {
-      "title": "아르셀로미탈 · 6-K 해외 발행사 보고",
-      "link": "https://www.sec.gov/Archives/edgar/data/1243429/000124342926000114/0001243429-26-000114-index.htm",
-      "source": "SEC EDGAR",
-      "site": "https://www.sec.gov",
-      "tier": 5,
-      "published": "2026-12-03T12:43:40Z"
-     }
-    ],
-    "title": "아르셀로미탈 · 6-K 해외 발행사 보고",
-    "link": "https://www.sec.gov/Archives/edgar/data/1243429/000124342926000114/0001243429-26-000114-index.htm",
-    "source": "SEC EDGAR",
-    "tier": 5,
-    "published": "2026-12-03T12:43:40Z",
-    "also": []
-   },
-   {
-    "id": "1b1f68d139ad",
-    "first_seen": "2026-12-03T11:00:54Z",
-    "companies": [
-     "daechang"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 금융감독원 DART",
-    "articles": [
-     {
-      "title": "대창 · 주요사항보고서(자기주식취득결정)",
-      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203000165",
-      "source": "DART 전자공시",
-      "site": "https://dart.fss.or.kr",
-      "tier": 5,
-      "published": "2026-12-03T11:00:54Z"
-     }
-    ],
-    "title": "대창 · 주요사항보고서(자기주식취득결정)",
-    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203000165",
-    "source": "DART 전자공시",
-    "tier": 5,
-    "published": "2026-12-03T11:00:54Z",
-    "also": []
-   },
-   {
-    "id": "4509bc77b701",
-    "first_seen": "2026-12-03T11:00:54Z",
-    "companies": [
-     "bobcat"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 금융감독원 DART",
-    "articles": [
-     {
-      "title": "두산밥캣 · 타법인주식및출자증권취득결정(자회사의 주요경영사항)",
-      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800549",
-      "source": "DART 전자공시",
-      "site": "https://dart.fss.or.kr",
-      "tier": 5,
-      "published": "2026-12-03T11:00:54Z"
-     }
-    ],
-    "title": "두산밥캣 · 타법인주식및출자증권취득결정(자회사의 주요경영사항)",
-    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800549",
-    "source": "DART 전자공시",
-    "tier": 5,
-    "published": "2026-12-03T11:00:54Z",
-    "also": []
-   },
-   {
-    "id": "adaf404b32fa",
-    "first_seen": "2026-12-03T11:00:54Z",
-    "companies": [
-     "dkcm"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 금융감독원 DART",
-    "articles": [
-     {
-      "title": "동국씨엠 · 타인에대한채무보증결정",
-      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800424",
-      "source": "DART 전자공시",
-      "site": "https://dart.fss.or.kr",
-      "tier": 5,
-      "published": "2026-12-03T11:00:54Z"
-     }
-    ],
-    "title": "동국씨엠 · 타인에대한채무보증결정",
-    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800424",
-    "source": "DART 전자공시",
-    "tier": 5,
-    "published": "2026-12-03T11:00:54Z",
-    "also": []
    }
   ],
   "defense": [
+   {
+    "id": "85c499674ad8",
+    "first_seen": "2026-12-11T05:53:50Z",
+    "companies": [
+     "kotz"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 금융감독원 DART",
+    "articles": [
+     {
+      "title": "코츠테크놀로지 · 현금ㆍ현물배당을위한주주명부폐쇄(기준일)결정",
+      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211900247",
+      "source": "DART 전자공시",
+      "site": "https://dart.fss.or.kr",
+      "tier": 5,
+      "published": "2026-12-11T05:53:50Z"
+     }
+    ],
+    "title": "코츠테크놀로지 · 현금ㆍ현물배당을위한주주명부폐쇄(기준일)결정",
+    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211900247",
+    "source": "DART 전자공시",
+    "tier": 5,
+    "published": "2026-12-11T05:53:50Z",
+    "also": []
+   },
+   {
+    "id": "93abc295754b",
+    "first_seen": "2026-12-11T05:53:50Z",
+    "companies": [
+     "hj"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 금융감독원 DART",
+    "articles": [
+     {
+      "title": "HJ중공업 · [기재정정]단일판매ㆍ공급계약체결",
+      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211800208",
+      "source": "DART 전자공시",
+      "site": "https://dart.fss.or.kr",
+      "tier": 5,
+      "published": "2026-12-11T05:53:50Z"
+     }
+    ],
+    "title": "HJ중공업 · [기재정정]단일판매ㆍ공급계약체결",
+    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211800208",
+    "source": "DART 전자공시",
+    "tier": 5,
+    "published": "2026-12-11T05:53:50Z",
+    "also": []
+   },
+   {
+    "id": "24211764649a",
+    "first_seen": "2026-12-11T05:53:50Z",
+    "companies": [
+     "vitzrocell"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 금융감독원 DART",
+    "articles": [
+     {
+      "title": "비츠로셀 · 현금ㆍ현물배당을위한주주명부폐쇄(기준일)결정",
+      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211900219",
+      "source": "DART 전자공시",
+      "site": "https://dart.fss.or.kr",
+      "tier": 5,
+      "published": "2026-12-11T05:53:50Z"
+     }
+    ],
+    "title": "비츠로셀 · 현금ㆍ현물배당을위한주주명부폐쇄(기준일)결정",
+    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211900219",
+    "source": "DART 전자공시",
+    "tier": 5,
+    "published": "2026-12-11T05:53:50Z",
+    "also": []
+   },
    {
     "id": "9b60ee3946bb",
     "first_seen": "2026-12-10T10:27:13Z",
@@ -3525,58 +3371,6 @@
     "tier": 5,
     "published": "2026-12-08T05:03:58Z",
     "also": []
-   },
-   {
-    "id": "612dc485611c",
-    "first_seen": "2026-12-03T11:00:54Z",
-    "companies": [
-     "hanwhasys"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 금융감독원 DART",
-    "articles": [
-     {
-      "title": "한화시스템 · [기재정정]단일판매ㆍ공급계약체결",
-      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800147",
-      "source": "DART 전자공시",
-      "site": "https://dart.fss.or.kr",
-      "tier": 5,
-      "published": "2026-12-03T11:00:54Z"
-     }
-    ],
-    "title": "한화시스템 · [기재정정]단일판매ㆍ공급계약체결",
-    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800147",
-    "source": "DART 전자공시",
-    "tier": 5,
-    "published": "2026-12-03T11:00:54Z",
-    "also": []
-   },
-   {
-    "id": "c9ca121fecc5",
-    "first_seen": "2026-12-03T11:00:54Z",
-    "companies": [
-     "hanwhasys"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 금융감독원 DART",
-    "articles": [
-     {
-      "title": "한화시스템 · 단일판매ㆍ공급계약체결",
-      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800125",
-      "source": "DART 전자공시",
-      "site": "https://dart.fss.or.kr",
-      "tier": 5,
-      "published": "2026-12-03T11:00:54Z"
-     }
-    ],
-    "title": "한화시스템 · 단일판매ㆍ공급계약체결",
-    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800125",
-    "source": "DART 전자공시",
-    "tier": 5,
-    "published": "2026-12-03T11:00:54Z",
-    "also": []
    }
   ],
   "aero": [
@@ -3709,61 +3503,61 @@
     "tier": 5,
     "published": "2026-12-08T09:00:00Z",
     "also": []
-   },
-   {
-    "id": "612dc485611c",
-    "first_seen": "2026-12-03T11:00:54Z",
-    "companies": [
-     "hanwhasys"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 금융감독원 DART",
-    "articles": [
-     {
-      "title": "한화시스템 · [기재정정]단일판매ㆍ공급계약체결",
-      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800147",
-      "source": "DART 전자공시",
-      "site": "https://dart.fss.or.kr",
-      "tier": 5,
-      "published": "2026-12-03T11:00:54Z"
-     }
-    ],
-    "title": "한화시스템 · [기재정정]단일판매ㆍ공급계약체결",
-    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800147",
-    "source": "DART 전자공시",
-    "tier": 5,
-    "published": "2026-12-03T11:00:54Z",
-    "also": []
-   },
-   {
-    "id": "c9ca121fecc5",
-    "first_seen": "2026-12-03T11:00:54Z",
-    "companies": [
-     "hanwhasys"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 금융감독원 DART",
-    "articles": [
-     {
-      "title": "한화시스템 · 단일판매ㆍ공급계약체결",
-      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800125",
-      "source": "DART 전자공시",
-      "site": "https://dart.fss.or.kr",
-      "tier": 5,
-      "published": "2026-12-03T11:00:54Z"
-     }
-    ],
-    "title": "한화시스템 · 단일판매ㆍ공급계약체결",
-    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800125",
-    "source": "DART 전자공시",
-    "tier": 5,
-    "published": "2026-12-03T11:00:54Z",
-    "also": []
    }
   ],
   "minerals": [
+   {
+    "id": "56d29bb2d953",
+    "first_seen": "2026-12-11T05:53:50Z",
+    "companies": [
+     "posco"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 금융감독원 DART",
+    "articles": [
+     {
+      "title": "POSCO홀딩스 · [기재정정]타법인주식및출자증권취득결정(자율공시)",
+      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211800322",
+      "source": "DART 전자공시",
+      "site": "https://dart.fss.or.kr",
+      "tier": 5,
+      "published": "2026-12-11T05:53:50Z"
+     }
+    ],
+    "title": "POSCO홀딩스 · [기재정정]타법인주식및출자증권취득결정(자율공시)",
+    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211800322",
+    "source": "DART 전자공시",
+    "tier": 5,
+    "published": "2026-12-11T05:53:50Z",
+    "also": []
+   },
+   {
+    "id": "8238d5be0389",
+    "first_seen": "2026-12-11T05:53:50Z",
+    "companies": [
+     "hmc"
+    ],
+    "count": 1,
+    "kind": "보도자료",
+    "license": "공공누리 제1유형",
+    "articles": [
+     {
+      "title": "산업부·중기부, 현대차그룹과 함께 8.5조원 규모 미래차 전환·협력사 상생협력 추진",
+      "link": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172529/view?mno=&pageIndex=1",
+      "source": "산업통상부",
+      "site": "https://www.motir.go.kr",
+      "tier": 5,
+      "published": "2026-12-11T05:53:50Z"
+     }
+    ],
+    "title": "산업부·중기부, 현대차그룹과 함께 8.5조원 규모 미래차 전환·협력사 상생협력 추진",
+    "link": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172529/view?mno=&pageIndex=1",
+    "source": "산업통상부",
+    "tier": 5,
+    "published": "2026-12-11T05:53:50Z",
+    "also": []
+   },
    {
     "id": "26468545f69c",
     "first_seen": "2026-12-09T21:06:14Z",
@@ -3866,6 +3660,58 @@
    }
   ],
   "chem": [
+   {
+    "id": "9d7cd5982258",
+    "first_seen": "2026-12-11T05:53:50Z",
+    "companies": [
+     "dlholding"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 금융감독원 DART",
+    "articles": [
+     {
+      "title": "DL · 타인에대한채무보증결정(자회사의 주요경영사항)",
+      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211800489",
+      "source": "DART 전자공시",
+      "site": "https://dart.fss.or.kr",
+      "tier": 5,
+      "published": "2026-12-11T05:53:50Z"
+     }
+    ],
+    "title": "DL · 타인에대한채무보증결정(자회사의 주요경영사항)",
+    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211800489",
+    "source": "DART 전자공시",
+    "tier": 5,
+    "published": "2026-12-11T05:53:50Z",
+    "also": []
+   },
+   {
+    "id": "cb6f345acdd9",
+    "first_seen": "2026-12-11T05:53:50Z",
+    "companies": [
+     "dlholding"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 금융감독원 DART",
+    "articles": [
+     {
+      "title": "DL · 타법인주식및출자증권처분결정(자회사의 주요경영사항)",
+      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211800479",
+      "source": "DART 전자공시",
+      "site": "https://dart.fss.or.kr",
+      "tier": 5,
+      "published": "2026-12-11T05:53:50Z"
+     }
+    ],
+    "title": "DL · 타법인주식및출자증권처분결정(자회사의 주요경영사항)",
+    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211800479",
+    "source": "DART 전자공시",
+    "tier": 5,
+    "published": "2026-12-11T05:53:50Z",
+    "also": []
+   },
    {
     "id": "83a1e25b0f79",
     "first_seen": "2026-12-10T10:27:13Z",
@@ -4232,6 +4078,58 @@
    }
   ],
   "build": [
+   {
+    "id": "9d7cd5982258",
+    "first_seen": "2026-12-11T05:53:50Z",
+    "companies": [
+     "dlholding"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 금융감독원 DART",
+    "articles": [
+     {
+      "title": "DL · 타인에대한채무보증결정(자회사의 주요경영사항)",
+      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211800489",
+      "source": "DART 전자공시",
+      "site": "https://dart.fss.or.kr",
+      "tier": 5,
+      "published": "2026-12-11T05:53:50Z"
+     }
+    ],
+    "title": "DL · 타인에대한채무보증결정(자회사의 주요경영사항)",
+    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211800489",
+    "source": "DART 전자공시",
+    "tier": 5,
+    "published": "2026-12-11T05:53:50Z",
+    "also": []
+   },
+   {
+    "id": "cb6f345acdd9",
+    "first_seen": "2026-12-11T05:53:50Z",
+    "companies": [
+     "dlholding"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 금융감독원 DART",
+    "articles": [
+     {
+      "title": "DL · 타법인주식및출자증권처분결정(자회사의 주요경영사항)",
+      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211800479",
+      "source": "DART 전자공시",
+      "site": "https://dart.fss.or.kr",
+      "tier": 5,
+      "published": "2026-12-11T05:53:50Z"
+     }
+    ],
+    "title": "DL · 타법인주식및출자증권처분결정(자회사의 주요경영사항)",
+    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211800479",
+    "source": "DART 전자공시",
+    "tier": 5,
+    "published": "2026-12-11T05:53:50Z",
+    "also": []
+   },
    {
     "id": "2d24a1fc04db",
     "first_seen": "2026-12-10T10:27:13Z",
@@ -4855,110 +4753,6 @@
     "tier": 5,
     "published": "2026-12-08T09:00:00Z",
     "also": []
-   },
-   {
-    "id": "2a138114d052",
-    "first_seen": "2026-12-03T11:00:54Z",
-    "companies": [
-     "daewoo"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 금융감독원 DART",
-    "articles": [
-     {
-      "title": "대우건설 · [기재정정]단일판매ㆍ공급계약체결",
-      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800803",
-      "source": "DART 전자공시",
-      "site": "https://dart.fss.or.kr",
-      "tier": 5,
-      "published": "2026-12-03T11:00:54Z"
-     }
-    ],
-    "title": "대우건설 · [기재정정]단일판매ㆍ공급계약체결",
-    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800803",
-    "source": "DART 전자공시",
-    "tier": 5,
-    "published": "2026-12-03T11:00:54Z",
-    "also": []
-   },
-   {
-    "id": "2fd5e1c2c5df",
-    "first_seen": "2026-12-03T11:00:54Z",
-    "companies": [
-     "taeyoung"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 금융감독원 DART",
-    "articles": [
-     {
-      "title": "태영건설 · 투자판단관련주요경영사항",
-      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800763",
-      "source": "DART 전자공시",
-      "site": "https://dart.fss.or.kr",
-      "tier": 5,
-      "published": "2026-12-03T11:00:54Z"
-     }
-    ],
-    "title": "태영건설 · 투자판단관련주요경영사항",
-    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800763",
-    "source": "DART 전자공시",
-    "tier": 5,
-    "published": "2026-12-03T11:00:54Z",
-    "also": []
-   },
-   {
-    "id": "97b47ae22022",
-    "first_seen": "2026-12-03T11:00:54Z",
-    "companies": [
-     "kolonglobal"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 금융감독원 DART",
-    "articles": [
-     {
-      "title": "코오롱글로벌 · [기재정정]단일판매ㆍ공급계약체결",
-      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800490",
-      "source": "DART 전자공시",
-      "site": "https://dart.fss.or.kr",
-      "tier": 5,
-      "published": "2026-12-03T11:00:54Z"
-     }
-    ],
-    "title": "코오롱글로벌 · [기재정정]단일판매ㆍ공급계약체결",
-    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800490",
-    "source": "DART 전자공시",
-    "tier": 5,
-    "published": "2026-12-03T11:00:54Z",
-    "also": []
-   },
-   {
-    "id": "4b6dc1885691",
-    "first_seen": "2026-12-03T11:00:54Z",
-    "companies": [
-     "samsungea"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 금융감독원 DART",
-    "articles": [
-     {
-      "title": "삼성E&A · 단일판매ㆍ공급계약체결",
-      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800117",
-      "source": "DART 전자공시",
-      "site": "https://dart.fss.or.kr",
-      "tier": 5,
-      "published": "2026-12-03T11:00:54Z"
-     }
-    ],
-    "title": "삼성E&A · 단일판매ㆍ공급계약체결",
-    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800117",
-    "source": "DART 전자공시",
-    "tier": 5,
-    "published": "2026-12-03T11:00:54Z",
-    "also": []
    }
   ],
   "machine": [
@@ -5065,58 +4859,6 @@
     "tier": 5,
     "published": "2026-12-08T05:03:58Z",
     "also": []
-   },
-   {
-    "id": "4509bc77b701",
-    "first_seen": "2026-12-03T11:00:54Z",
-    "companies": [
-     "bobcat"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 금융감독원 DART",
-    "articles": [
-     {
-      "title": "두산밥캣 · 타법인주식및출자증권취득결정(자회사의 주요경영사항)",
-      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800549",
-      "source": "DART 전자공시",
-      "site": "https://dart.fss.or.kr",
-      "tier": 5,
-      "published": "2026-12-03T11:00:54Z"
-     }
-    ],
-    "title": "두산밥캣 · 타법인주식및출자증권취득결정(자회사의 주요경영사항)",
-    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800549",
-    "source": "DART 전자공시",
-    "tier": 5,
-    "published": "2026-12-03T11:00:54Z",
-    "also": []
-   },
-   {
-    "id": "73a6defa41d9",
-    "first_seen": "2026-12-03T11:00:54Z",
-    "companies": [
-     "hdhd"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 금융감독원 DART",
-    "articles": [
-     {
-      "title": "HD현대 · 단일판매ㆍ공급계약체결(자회사의 주요경영사항)",
-      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800487",
-      "source": "DART 전자공시",
-      "site": "https://dart.fss.or.kr",
-      "tier": 5,
-      "published": "2026-12-03T11:00:54Z"
-     }
-    ],
-    "title": "HD현대 · 단일판매ㆍ공급계약체결(자회사의 주요경영사항)",
-    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800487",
-    "source": "DART 전자공시",
-    "tier": 5,
-    "published": "2026-12-03T11:00:54Z",
-    "also": []
    }
   ],
   "recycle": [
@@ -5148,6 +4890,58 @@
    }
   ],
   "auto": [
+   {
+    "id": "56d29bb2d953",
+    "first_seen": "2026-12-11T05:53:50Z",
+    "companies": [
+     "posco"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 금융감독원 DART",
+    "articles": [
+     {
+      "title": "POSCO홀딩스 · [기재정정]타법인주식및출자증권취득결정(자율공시)",
+      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211800322",
+      "source": "DART 전자공시",
+      "site": "https://dart.fss.or.kr",
+      "tier": 5,
+      "published": "2026-12-11T05:53:50Z"
+     }
+    ],
+    "title": "POSCO홀딩스 · [기재정정]타법인주식및출자증권취득결정(자율공시)",
+    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211800322",
+    "source": "DART 전자공시",
+    "tier": 5,
+    "published": "2026-12-11T05:53:50Z",
+    "also": []
+   },
+   {
+    "id": "8238d5be0389",
+    "first_seen": "2026-12-11T05:53:50Z",
+    "companies": [
+     "hmc"
+    ],
+    "count": 1,
+    "kind": "보도자료",
+    "license": "공공누리 제1유형",
+    "articles": [
+     {
+      "title": "산업부·중기부, 현대차그룹과 함께 8.5조원 규모 미래차 전환·협력사 상생협력 추진",
+      "link": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172529/view?mno=&pageIndex=1",
+      "source": "산업통상부",
+      "site": "https://www.motir.go.kr",
+      "tier": 5,
+      "published": "2026-12-11T05:53:50Z"
+     }
+    ],
+    "title": "산업부·중기부, 현대차그룹과 함께 8.5조원 규모 미래차 전환·협력사 상생협력 추진",
+    "link": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172529/view?mno=&pageIndex=1",
+    "source": "산업통상부",
+    "tier": 5,
+    "published": "2026-12-11T05:53:50Z",
+    "also": []
+   },
    {
     "id": "d6afff40e5a5",
     "first_seen": "2026-12-10T10:27:13Z",
@@ -5487,6 +5281,110 @@
   ],
   "battery": [
    {
+    "id": "f8f31a987659",
+    "first_seen": "2026-12-11T05:53:50Z",
+    "companies": [
+     "cis"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 금융감독원 DART",
+    "articles": [
+     {
+      "title": "SFA넥셀 · [기재정정]단일판매ㆍ공급계약체결",
+      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211900445",
+      "source": "DART 전자공시",
+      "site": "https://dart.fss.or.kr",
+      "tier": 5,
+      "published": "2026-12-11T05:53:50Z"
+     }
+    ],
+    "title": "SFA넥셀 · [기재정정]단일판매ㆍ공급계약체결",
+    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211900445",
+    "source": "DART 전자공시",
+    "tier": 5,
+    "published": "2026-12-11T05:53:50Z",
+    "also": []
+   },
+   {
+    "id": "56d29bb2d953",
+    "first_seen": "2026-12-11T05:53:50Z",
+    "companies": [
+     "posco"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 금융감독원 DART",
+    "articles": [
+     {
+      "title": "POSCO홀딩스 · [기재정정]타법인주식및출자증권취득결정(자율공시)",
+      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211800322",
+      "source": "DART 전자공시",
+      "site": "https://dart.fss.or.kr",
+      "tier": 5,
+      "published": "2026-12-11T05:53:50Z"
+     }
+    ],
+    "title": "POSCO홀딩스 · [기재정정]타법인주식및출자증권취득결정(자율공시)",
+    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211800322",
+    "source": "DART 전자공시",
+    "tier": 5,
+    "published": "2026-12-11T05:53:50Z",
+    "also": []
+   },
+   {
+    "id": "24211764649a",
+    "first_seen": "2026-12-11T05:53:50Z",
+    "companies": [
+     "vitzrocell"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 금융감독원 DART",
+    "articles": [
+     {
+      "title": "비츠로셀 · 현금ㆍ현물배당을위한주주명부폐쇄(기준일)결정",
+      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211900219",
+      "source": "DART 전자공시",
+      "site": "https://dart.fss.or.kr",
+      "tier": 5,
+      "published": "2026-12-11T05:53:50Z"
+     }
+    ],
+    "title": "비츠로셀 · 현금ㆍ현물배당을위한주주명부폐쇄(기준일)결정",
+    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211900219",
+    "source": "DART 전자공시",
+    "tier": 5,
+    "published": "2026-12-11T05:53:50Z",
+    "also": []
+   },
+   {
+    "id": "8238d5be0389",
+    "first_seen": "2026-12-11T05:53:50Z",
+    "companies": [
+     "hmc"
+    ],
+    "count": 1,
+    "kind": "보도자료",
+    "license": "공공누리 제1유형",
+    "articles": [
+     {
+      "title": "산업부·중기부, 현대차그룹과 함께 8.5조원 규모 미래차 전환·협력사 상생협력 추진",
+      "link": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172529/view?mno=&pageIndex=1",
+      "source": "산업통상부",
+      "site": "https://www.motir.go.kr",
+      "tier": 5,
+      "published": "2026-12-11T05:53:50Z"
+     }
+    ],
+    "title": "산업부·중기부, 현대차그룹과 함께 8.5조원 규모 미래차 전환·협력사 상생협력 추진",
+    "link": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172529/view?mno=&pageIndex=1",
+    "source": "산업통상부",
+    "tier": 5,
+    "published": "2026-12-11T05:53:50Z",
+    "also": []
+   },
+   {
     "id": "85da0139c225",
     "first_seen": "2026-12-10T10:27:13Z",
     "companies": [
@@ -5641,35 +5539,59 @@
     "tier": 5,
     "published": "2026-12-08T05:03:58Z",
     "also": []
-   },
-   {
-    "id": "15f1d3d4d4a1",
-    "first_seen": "2026-12-03T11:00:54Z",
-    "companies": [
-     "lnf"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 금융감독원 DART",
-    "articles": [
-     {
-      "title": "엘앤에프 · [기재정정]주요사항보고서(전환사채권발행결정)",
-      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261202000450",
-      "source": "DART 전자공시",
-      "site": "https://dart.fss.or.kr",
-      "tier": 5,
-      "published": "2026-12-03T11:00:54Z"
-     }
-    ],
-    "title": "엘앤에프 · [기재정정]주요사항보고서(전환사채권발행결정)",
-    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261202000450",
-    "source": "DART 전자공시",
-    "tier": 5,
-    "published": "2026-12-03T11:00:54Z",
-    "also": []
    }
   ],
   "robot": [
+   {
+    "id": "8238d5be0389",
+    "first_seen": "2026-12-11T05:53:50Z",
+    "companies": [
+     "hmc"
+    ],
+    "count": 1,
+    "kind": "보도자료",
+    "license": "공공누리 제1유형",
+    "articles": [
+     {
+      "title": "산업부·중기부, 현대차그룹과 함께 8.5조원 규모 미래차 전환·협력사 상생협력 추진",
+      "link": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172529/view?mno=&pageIndex=1",
+      "source": "산업통상부",
+      "site": "https://www.motir.go.kr",
+      "tier": 5,
+      "published": "2026-12-11T05:53:50Z"
+     }
+    ],
+    "title": "산업부·중기부, 현대차그룹과 함께 8.5조원 규모 미래차 전환·협력사 상생협력 추진",
+    "link": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172529/view?mno=&pageIndex=1",
+    "source": "산업통상부",
+    "tier": 5,
+    "published": "2026-12-11T05:53:50Z",
+    "also": []
+   },
+   {
+    "id": "51dc11bcc01f",
+    "first_seen": "2026-12-11T05:53:50Z",
+    "companies": [],
+    "count": 1,
+    "kind": "보도자료",
+    "license": "공공누리 제1유형",
+    "articles": [
+     {
+      "title": "휴머노이드부터 AI·데이터까지 산업현장 바꾼 올해 최고의 규제혁신은?",
+      "link": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172528/view?mno=&pageIndex=1",
+      "source": "산업통상부",
+      "site": "https://www.motir.go.kr",
+      "tier": 5,
+      "published": "2026-12-11T05:53:50Z"
+     }
+    ],
+    "title": "휴머노이드부터 AI·데이터까지 산업현장 바꾼 올해 최고의 규제혁신은?",
+    "link": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172528/view?mno=&pageIndex=1",
+    "source": "산업통상부",
+    "tier": 5,
+    "published": "2026-12-11T05:53:50Z",
+    "also": []
+   },
    {
     "id": "989bf984ca0a",
     "first_seen": "2026-12-10T10:27:13Z",
@@ -5824,56 +5746,6 @@
     "source": "DART 전자공시",
     "tier": 5,
     "published": "2026-12-09T04:49:08Z",
-    "also": []
-   },
-   {
-    "id": "8b9fcd33800b",
-    "first_seen": "2026-12-03T11:00:54Z",
-    "companies": [
-     "neuromeka"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 금융감독원 DART",
-    "articles": [
-     {
-      "title": "뉴로메카 · 전환사채(해외전환사채포함)발행후만기전사채취득",
-      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203900446",
-      "source": "DART 전자공시",
-      "site": "https://dart.fss.or.kr",
-      "tier": 5,
-      "published": "2026-12-03T11:00:54Z"
-     }
-    ],
-    "title": "뉴로메카 · 전환사채(해외전환사채포함)발행후만기전사채취득",
-    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203900446",
-    "source": "DART 전자공시",
-    "tier": 5,
-    "published": "2026-12-03T11:00:54Z",
-    "also": []
-   },
-   {
-    "id": "d49ae4b8b91c",
-    "first_seen": "2026-12-03T11:00:54Z",
-    "companies": [],
-    "count": 1,
-    "kind": "보도자료",
-    "license": "공공누리 제1유형",
-    "articles": [
-     {
-      "title": "AI 로봇 ‘데이터 병목’ 뚫는다...상생형 데이터 팩토리 개소· 全주기 로봇데이터 전략 시동",
-      "link": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172489/view?mno=&pageIndex=1",
-      "source": "산업통상부",
-      "site": "https://www.motir.go.kr",
-      "tier": 5,
-      "published": "2026-12-03T11:00:54Z"
-     }
-    ],
-    "title": "AI 로봇 ‘데이터 병목’ 뚫는다...상생형 데이터 팩토리 개소· 全주기 로봇데이터 전략 시동",
-    "link": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172489/view?mno=&pageIndex=1",
-    "source": "산업통상부",
-    "tier": 5,
-    "published": "2026-12-03T11:00:54Z",
     "also": []
    }
   ],
@@ -6217,84 +6089,6 @@
     "tier": 5,
     "published": "2026-12-08T09:00:00Z",
     "also": []
-   },
-   {
-    "id": "8b691fb4da3f",
-    "first_seen": "2026-12-03T18:13:22Z",
-    "companies": [
-     "sony"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 미국 SEC EDGAR",
-    "articles": [
-     {
-      "title": "소니 · 6-K 해외 발행사 보고",
-      "link": "https://www.sec.gov/Archives/edgar/data/313838/000110465926134157/0001104659-26-134157-index.htm",
-      "source": "SEC EDGAR",
-      "site": "https://www.sec.gov",
-      "tier": 5,
-      "published": "2026-12-03T15:23:30Z"
-     }
-    ],
-    "title": "소니 · 6-K 해외 발행사 보고",
-    "link": "https://www.sec.gov/Archives/edgar/data/313838/000110465926134157/0001104659-26-134157-index.htm",
-    "source": "SEC EDGAR",
-    "tier": 5,
-    "published": "2026-12-03T15:23:30Z",
-    "also": []
-   },
-   {
-    "id": "38591c32ed51",
-    "first_seen": "2026-12-03T11:00:54Z",
-    "companies": [
-     "coway"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 금융감독원 DART",
-    "articles": [
-     {
-      "title": "코웨이 · 최대주주등소유주식변동신고서",
-      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800478",
-      "source": "DART 전자공시",
-      "site": "https://dart.fss.or.kr",
-      "tier": 5,
-      "published": "2026-12-03T11:00:54Z"
-     }
-    ],
-    "title": "코웨이 · 최대주주등소유주식변동신고서",
-    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800478",
-    "source": "DART 전자공시",
-    "tier": 5,
-    "published": "2026-12-03T11:00:54Z",
-    "also": []
-   },
-   {
-    "id": "93f7e487d586",
-    "first_seen": "2026-12-03T11:00:54Z",
-    "companies": [
-     "dwanatech"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 금융감독원 DART",
-    "articles": [
-     {
-      "title": "동운아나텍 · 주식배당결정",
-      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203900280",
-      "source": "DART 전자공시",
-      "site": "https://dart.fss.or.kr",
-      "tier": 5,
-      "published": "2026-12-03T11:00:54Z"
-     }
-    ],
-    "title": "동운아나텍 · 주식배당결정",
-    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203900280",
-    "source": "DART 전자공시",
-    "tier": 5,
-    "published": "2026-12-03T11:00:54Z",
-    "also": []
    }
   ],
   "internet": [
@@ -6426,32 +6220,6 @@
     "source": "DART 전자공시",
     "tier": 5,
     "published": "2026-12-08T05:03:58Z",
-    "also": []
-   },
-   {
-    "id": "8b691fb4da3f",
-    "first_seen": "2026-12-03T18:13:22Z",
-    "companies": [
-     "sony"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 미국 SEC EDGAR",
-    "articles": [
-     {
-      "title": "소니 · 6-K 해외 발행사 보고",
-      "link": "https://www.sec.gov/Archives/edgar/data/313838/000110465926134157/0001104659-26-134157-index.htm",
-      "source": "SEC EDGAR",
-      "site": "https://www.sec.gov",
-      "tier": 5,
-      "published": "2026-12-03T15:23:30Z"
-     }
-    ],
-    "title": "소니 · 6-K 해외 발행사 보고",
-    "link": "https://www.sec.gov/Archives/edgar/data/313838/000110465926134157/0001104659-26-134157-index.htm",
-    "source": "SEC EDGAR",
-    "tier": 5,
-    "published": "2026-12-03T15:23:30Z",
     "also": []
    }
   ],
@@ -6667,6 +6435,32 @@
   ],
   "consumer": [
    {
+    "id": "eae87edf9a8a",
+    "first_seen": "2026-12-11T05:53:50Z",
+    "companies": [
+     "lghh"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 금융감독원 DART",
+    "articles": [
+     {
+      "title": "LG생활건강 · 풍문또는보도에대한해명(미확정)",
+      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211800091",
+      "source": "DART 전자공시",
+      "site": "https://dart.fss.or.kr",
+      "tier": 5,
+      "published": "2026-12-11T05:53:50Z"
+     }
+    ],
+    "title": "LG생활건강 · 풍문또는보도에대한해명(미확정)",
+    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211800091",
+    "source": "DART 전자공시",
+    "tier": 5,
+    "published": "2026-12-11T05:53:50Z",
+    "also": []
+   },
+   {
     "id": "eba997caa638",
     "first_seen": "2026-12-10T10:27:13Z",
     "companies": [
@@ -6795,108 +6589,6 @@
     "tier": 5,
     "published": "2026-12-09T04:49:08Z",
     "also": []
-   },
-   {
-    "id": "b6d93d893c7d",
-    "first_seen": "2026-12-03T11:00:54Z",
-    "companies": [
-     "nongshim"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 금융감독원 DART",
-    "articles": [
-     {
-      "title": "농심 · [기재정정]주요사항보고서(자기주식처분결정)",
-      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203000030",
-      "source": "DART 전자공시",
-      "site": "https://dart.fss.or.kr",
-      "tier": 5,
-      "published": "2026-12-03T11:00:54Z"
-     }
-    ],
-    "title": "농심 · [기재정정]주요사항보고서(자기주식처분결정)",
-    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203000030",
-    "source": "DART 전자공시",
-    "tier": 5,
-    "published": "2026-12-03T11:00:54Z",
-    "also": []
-   },
-   {
-    "id": "752ca2384a34",
-    "first_seen": "2026-12-03T11:00:54Z",
-    "companies": [
-     "englewood"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 금융감독원 DART",
-    "articles": [
-     {
-      "title": "잉글우드랩 · 기업설명회(IR)개최",
-      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203900512",
-      "source": "DART 전자공시",
-      "site": "https://dart.fss.or.kr",
-      "tier": 5,
-      "published": "2026-12-03T11:00:54Z"
-     }
-    ],
-    "title": "잉글우드랩 · 기업설명회(IR)개최",
-    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203900512",
-    "source": "DART 전자공시",
-    "tier": 5,
-    "published": "2026-12-03T11:00:54Z",
-    "also": []
-   },
-   {
-    "id": "3db7eee071cf",
-    "first_seen": "2026-12-03T11:00:54Z",
-    "companies": [
-     "cosmecca"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 금융감독원 DART",
-    "articles": [
-     {
-      "title": "코스메카코리아 · 기업설명회(IR)개최",
-      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203900519",
-      "source": "DART 전자공시",
-      "site": "https://dart.fss.or.kr",
-      "tier": 5,
-      "published": "2026-12-03T11:00:54Z"
-     }
-    ],
-    "title": "코스메카코리아 · 기업설명회(IR)개최",
-    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203900519",
-    "source": "DART 전자공시",
-    "tier": 5,
-    "published": "2026-12-03T11:00:54Z",
-    "also": []
-   },
-   {
-    "id": "4211fb4af286",
-    "first_seen": "2026-12-03T11:00:54Z",
-    "companies": [],
-    "count": 1,
-    "kind": "보도자료",
-    "license": "공공누리 제1유형",
-    "articles": [
-     {
-      "title": "한-몽골 유통물류 정책협력 첫발, K-유통·소비재 몽골 진출 길 넓힌다",
-      "link": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172491/view?mno=&pageIndex=1",
-      "source": "산업통상부",
-      "site": "https://www.motir.go.kr",
-      "tier": 5,
-      "published": "2026-12-03T11:00:54Z"
-     }
-    ],
-    "title": "한-몽골 유통물류 정책협력 첫발, K-유통·소비재 몽골 진출 길 넓힌다",
-    "link": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172491/view?mno=&pageIndex=1",
-    "source": "산업통상부",
-    "tier": 5,
-    "published": "2026-12-03T11:00:54Z",
-    "also": []
    }
   ],
   "fashion": [
@@ -6976,56 +6668,6 @@
     "source": "DART 전자공시",
     "tier": 5,
     "published": "2026-12-08T09:00:00Z",
-    "also": []
-   },
-   {
-    "id": "fd1d9daf02db",
-    "first_seen": "2026-12-03T11:00:54Z",
-    "companies": [
-     "lf"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 금융감독원 DART",
-    "articles": [
-     {
-      "title": "LF · 최대주주등소유주식변동신고서",
-      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800630",
-      "source": "DART 전자공시",
-      "site": "https://dart.fss.or.kr",
-      "tier": 5,
-      "published": "2026-12-03T11:00:54Z"
-     }
-    ],
-    "title": "LF · 최대주주등소유주식변동신고서",
-    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800630",
-    "source": "DART 전자공시",
-    "tier": 5,
-    "published": "2026-12-03T11:00:54Z",
-    "also": []
-   },
-   {
-    "id": "5ae04b27ddfb",
-    "first_seen": "2026-12-03T11:00:54Z",
-    "companies": [],
-    "count": 1,
-    "kind": "보도자료",
-    "license": "공공누리 제1유형",
-    "articles": [
-     {
-      "title": "겨울철 유·아동용 섬유제품, 전기매트 등 26개 제품 리콜명령",
-      "link": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172492/view?mno=&pageIndex=1",
-      "source": "산업통상부",
-      "site": "https://www.motir.go.kr",
-      "tier": 5,
-      "published": "2026-12-03T11:00:54Z"
-     }
-    ],
-    "title": "겨울철 유·아동용 섬유제품, 전기매트 등 26개 제품 리콜명령",
-    "link": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172492/view?mno=&pageIndex=1",
-    "source": "산업통상부",
-    "tier": 5,
-    "published": "2026-12-03T11:00:54Z",
     "also": []
    }
   ],
@@ -7185,137 +6827,61 @@
     "tier": 5,
     "published": "2026-12-08T09:00:00Z",
     "also": []
-   },
-   {
-    "id": "5254b80b454a",
-    "first_seen": "2026-12-03T11:00:54Z",
-    "companies": [
-     "cjlog"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 금융감독원 DART",
-    "articles": [
-     {
-      "title": "CJ대한통운 · 주요사항보고서(자기주식처분결정)",
-      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203000358",
-      "source": "DART 전자공시",
-      "site": "https://dart.fss.or.kr",
-      "tier": 5,
-      "published": "2026-12-03T11:00:54Z"
-     }
-    ],
-    "title": "CJ대한통운 · 주요사항보고서(자기주식처분결정)",
-    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203000358",
-    "source": "DART 전자공시",
-    "tier": 5,
-    "published": "2026-12-03T11:00:54Z",
-    "also": []
-   },
-   {
-    "id": "3088d5aad4eb",
-    "first_seen": "2026-12-03T11:00:54Z",
-    "companies": [
-     "cjlog"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 금융감독원 DART",
-    "articles": [
-     {
-      "title": "CJ대한통운 · 현금ㆍ현물배당을위한주주명부폐쇄(기준일)결정",
-      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800664",
-      "source": "DART 전자공시",
-      "site": "https://dart.fss.or.kr",
-      "tier": 5,
-      "published": "2026-12-03T11:00:54Z"
-     }
-    ],
-    "title": "CJ대한통운 · 현금ㆍ현물배당을위한주주명부폐쇄(기준일)결정",
-    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800664",
-    "source": "DART 전자공시",
-    "tier": 5,
-    "published": "2026-12-03T11:00:54Z",
-    "also": []
-   },
-   {
-    "id": "9ee78fa665e1",
-    "first_seen": "2026-12-03T11:00:54Z",
-    "companies": [
-     "cjlog"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 금융감독원 DART",
-    "articles": [
-     {
-      "title": "CJ대한통운 · 현금ㆍ현물배당결정",
-      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800636",
-      "source": "DART 전자공시",
-      "site": "https://dart.fss.or.kr",
-      "tier": 5,
-      "published": "2026-12-03T11:00:54Z"
-     }
-    ],
-    "title": "CJ대한통운 · 현금ㆍ현물배당결정",
-    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800636",
-    "source": "DART 전자공시",
-    "tier": 5,
-    "published": "2026-12-03T11:00:54Z",
-    "also": []
-   },
-   {
-    "id": "f8dbce83eae4",
-    "first_seen": "2026-12-03T11:00:54Z",
-    "companies": [
-     "lottehold"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 금융감독원 DART",
-    "articles": [
-     {
-      "title": "롯데지주 · 최대주주등소유주식변동신고서",
-      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800592",
-      "source": "DART 전자공시",
-      "site": "https://dart.fss.or.kr",
-      "tier": 5,
-      "published": "2026-12-03T11:00:54Z"
-     }
-    ],
-    "title": "롯데지주 · 최대주주등소유주식변동신고서",
-    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800592",
-    "source": "DART 전자공시",
-    "tier": 5,
-    "published": "2026-12-03T11:00:54Z",
-    "also": []
-   },
-   {
-    "id": "4211fb4af286",
-    "first_seen": "2026-12-03T11:00:54Z",
-    "companies": [],
-    "count": 1,
-    "kind": "보도자료",
-    "license": "공공누리 제1유형",
-    "articles": [
-     {
-      "title": "한-몽골 유통물류 정책협력 첫발, K-유통·소비재 몽골 진출 길 넓힌다",
-      "link": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172491/view?mno=&pageIndex=1",
-      "source": "산업통상부",
-      "site": "https://www.motir.go.kr",
-      "tier": 5,
-      "published": "2026-12-03T11:00:54Z"
-     }
-    ],
-    "title": "한-몽골 유통물류 정책협력 첫발, K-유통·소비재 몽골 진출 길 넓힌다",
-    "link": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172491/view?mno=&pageIndex=1",
-    "source": "산업통상부",
-    "tier": 5,
-    "published": "2026-12-03T11:00:54Z",
-    "also": []
    }
   ],
   "travel": [
+   {
+    "id": "407a5a6a0f83",
+    "first_seen": "2026-12-11T05:53:50Z",
+    "companies": [
+     "modetour"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 금융감독원 DART",
+    "articles": [
+     {
+      "title": "모두투어 · 현금ㆍ현물배당결정",
+      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211900475",
+      "source": "DART 전자공시",
+      "site": "https://dart.fss.or.kr",
+      "tier": 5,
+      "published": "2026-12-11T05:53:50Z"
+     }
+    ],
+    "title": "모두투어 · 현금ㆍ현물배당결정",
+    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211900475",
+    "source": "DART 전자공시",
+    "tier": 5,
+    "published": "2026-12-11T05:53:50Z",
+    "also": []
+   },
+   {
+    "id": "25862751cddd",
+    "first_seen": "2026-12-11T05:53:50Z",
+    "companies": [
+     "modetour"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 금융감독원 DART",
+    "articles": [
+     {
+      "title": "모두투어 · 현금ㆍ현물배당을위한주주명부폐쇄(기준일)결정",
+      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211900466",
+      "source": "DART 전자공시",
+      "site": "https://dart.fss.or.kr",
+      "tier": 5,
+      "published": "2026-12-11T05:53:50Z"
+     }
+    ],
+    "title": "모두투어 · 현금ㆍ현물배당을위한주주명부폐쇄(기준일)결정",
+    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211900466",
+    "source": "DART 전자공시",
+    "tier": 5,
+    "published": "2026-12-11T05:53:50Z",
+    "also": []
+   },
    {
     "id": "9de7cd52dee6",
     "first_seen": "2026-12-09T21:06:14Z",
@@ -7421,35 +6987,87 @@
     "tier": 5,
     "published": "2026-12-09T04:49:08Z",
     "also": []
-   },
+   }
+  ],
+  "finance": [
    {
-    "id": "b6d93d893c7d",
-    "first_seen": "2026-12-03T11:00:54Z",
+    "id": "de5ecb71d6c8",
+    "first_seen": "2026-12-11T05:53:50Z",
     "companies": [
-     "nongshim"
+     "sk"
     ],
     "count": 1,
     "kind": "공시",
     "license": "공시 · 금융감독원 DART",
     "articles": [
      {
-      "title": "농심 · [기재정정]주요사항보고서(자기주식처분결정)",
-      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203000030",
+      "title": "SK · 주요사항보고서(자기주식처분결정)",
+      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211000200",
       "source": "DART 전자공시",
       "site": "https://dart.fss.or.kr",
       "tier": 5,
-      "published": "2026-12-03T11:00:54Z"
+      "published": "2026-12-11T05:53:50Z"
      }
     ],
-    "title": "농심 · [기재정정]주요사항보고서(자기주식처분결정)",
-    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203000030",
+    "title": "SK · 주요사항보고서(자기주식처분결정)",
+    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211000200",
     "source": "DART 전자공시",
     "tier": 5,
-    "published": "2026-12-03T11:00:54Z",
+    "published": "2026-12-11T05:53:50Z",
     "also": []
-   }
-  ],
-  "finance": [
+   },
+   {
+    "id": "0914d3c3934f",
+    "first_seen": "2026-12-11T05:53:50Z",
+    "companies": [
+     "im"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 금융감독원 DART",
+    "articles": [
+     {
+      "title": "iM금융지주 · 기타경영사항(자율공시) (배당기준일 안내)",
+      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211800192",
+      "source": "DART 전자공시",
+      "site": "https://dart.fss.or.kr",
+      "tier": 5,
+      "published": "2026-12-11T05:53:50Z"
+     }
+    ],
+    "title": "iM금융지주 · 기타경영사항(자율공시) (배당기준일 안내)",
+    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211800192",
+    "source": "DART 전자공시",
+    "tier": 5,
+    "published": "2026-12-11T05:53:50Z",
+    "also": []
+   },
+   {
+    "id": "8238d5be0389",
+    "first_seen": "2026-12-11T05:53:50Z",
+    "companies": [
+     "hmc"
+    ],
+    "count": 1,
+    "kind": "보도자료",
+    "license": "공공누리 제1유형",
+    "articles": [
+     {
+      "title": "산업부·중기부, 현대차그룹과 함께 8.5조원 규모 미래차 전환·협력사 상생협력 추진",
+      "link": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172529/view?mno=&pageIndex=1",
+      "source": "산업통상부",
+      "site": "https://www.motir.go.kr",
+      "tier": 5,
+      "published": "2026-12-11T05:53:50Z"
+     }
+    ],
+    "title": "산업부·중기부, 현대차그룹과 함께 8.5조원 규모 미래차 전환·협력사 상생협력 추진",
+    "link": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172529/view?mno=&pageIndex=1",
+    "source": "산업통상부",
+    "tier": 5,
+    "published": "2026-12-11T05:53:50Z",
+    "also": []
+   },
    {
     "id": "83a1e25b0f79",
     "first_seen": "2026-12-10T10:27:13Z",
@@ -7995,10 +7613,12 @@
     "tier": 5,
     "published": "2026-12-08T05:03:58Z",
     "also": []
-   },
+   }
+  ],
+  "reit": [
    {
-    "id": "7119a726a08d",
-    "first_seen": "2026-12-03T11:00:54Z",
+    "id": "de5ecb71d6c8",
+    "first_seen": "2026-12-11T05:53:50Z",
     "companies": [
      "sk"
     ],
@@ -8007,75 +7627,21 @@
     "license": "공시 · 금융감독원 DART",
     "articles": [
      {
-      "title": "SK · [첨부정정]주요사항보고서(주식교환ㆍ이전결정)",
-      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203000081",
+      "title": "SK · 주요사항보고서(자기주식처분결정)",
+      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211000200",
       "source": "DART 전자공시",
       "site": "https://dart.fss.or.kr",
       "tier": 5,
-      "published": "2026-12-03T11:00:54Z"
+      "published": "2026-12-11T05:53:50Z"
      }
     ],
-    "title": "SK · [첨부정정]주요사항보고서(주식교환ㆍ이전결정)",
-    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203000081",
+    "title": "SK · 주요사항보고서(자기주식처분결정)",
+    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211000200",
     "source": "DART 전자공시",
     "tier": 5,
-    "published": "2026-12-03T11:00:54Z",
+    "published": "2026-12-11T05:53:50Z",
     "also": []
    },
-   {
-    "id": "4509bc77b701",
-    "first_seen": "2026-12-03T11:00:54Z",
-    "companies": [
-     "bobcat"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 금융감독원 DART",
-    "articles": [
-     {
-      "title": "두산밥캣 · 타법인주식및출자증권취득결정(자회사의 주요경영사항)",
-      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800549",
-      "source": "DART 전자공시",
-      "site": "https://dart.fss.or.kr",
-      "tier": 5,
-      "published": "2026-12-03T11:00:54Z"
-     }
-    ],
-    "title": "두산밥캣 · 타법인주식및출자증권취득결정(자회사의 주요경영사항)",
-    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800549",
-    "source": "DART 전자공시",
-    "tier": 5,
-    "published": "2026-12-03T11:00:54Z",
-    "also": []
-   },
-   {
-    "id": "f8dbce83eae4",
-    "first_seen": "2026-12-03T11:00:54Z",
-    "companies": [
-     "lottehold"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 금융감독원 DART",
-    "articles": [
-     {
-      "title": "롯데지주 · 최대주주등소유주식변동신고서",
-      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800592",
-      "source": "DART 전자공시",
-      "site": "https://dart.fss.or.kr",
-      "tier": 5,
-      "published": "2026-12-03T11:00:54Z"
-     }
-    ],
-    "title": "롯데지주 · 최대주주등소유주식변동신고서",
-    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800592",
-    "source": "DART 전자공시",
-    "tier": 5,
-    "published": "2026-12-03T11:00:54Z",
-    "also": []
-   }
-  ],
-  "reit": [
    {
     "id": "0a2b0a16bfa0",
     "first_seen": "2026-12-10T10:27:13Z",
@@ -8153,61 +7719,35 @@
     "tier": 5,
     "published": "2026-12-08T05:03:58Z",
     "also": []
-   },
-   {
-    "id": "7119a726a08d",
-    "first_seen": "2026-12-03T11:00:54Z",
-    "companies": [
-     "sk"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 금융감독원 DART",
-    "articles": [
-     {
-      "title": "SK · [첨부정정]주요사항보고서(주식교환ㆍ이전결정)",
-      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203000081",
-      "source": "DART 전자공시",
-      "site": "https://dart.fss.or.kr",
-      "tier": 5,
-      "published": "2026-12-03T11:00:54Z"
-     }
-    ],
-    "title": "SK · [첨부정정]주요사항보고서(주식교환ㆍ이전결정)",
-    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203000081",
-    "source": "DART 전자공시",
-    "tier": 5,
-    "published": "2026-12-03T11:00:54Z",
-    "also": []
-   },
-   {
-    "id": "8214021c74b7",
-    "first_seen": "2026-12-03T11:00:54Z",
-    "companies": [
-     "esrks"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 금융감독원 DART",
-    "articles": [
-     {
-      "title": "ESR켄달스퀘어리츠 · 유상증자결정(종속회사의주요경영사항)",
-      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800459",
-      "source": "DART 전자공시",
-      "site": "https://dart.fss.or.kr",
-      "tier": 5,
-      "published": "2026-12-03T11:00:54Z"
-     }
-    ],
-    "title": "ESR켄달스퀘어리츠 · 유상증자결정(종속회사의주요경영사항)",
-    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800459",
-    "source": "DART 전자공시",
-    "tier": 5,
-    "published": "2026-12-03T11:00:54Z",
-    "also": []
    }
   ],
   "pharma": [
+   {
+    "id": "b6170881c201",
+    "first_seen": "2026-12-11T05:53:50Z",
+    "companies": [
+     "ildong"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 금융감독원 DART",
+    "articles": [
+     {
+      "title": "일동제약 · 풍문또는보도에대한해명(미확정)",
+      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211800517",
+      "source": "DART 전자공시",
+      "site": "https://dart.fss.or.kr",
+      "tier": 5,
+      "published": "2026-12-11T05:53:50Z"
+     }
+    ],
+    "title": "일동제약 · 풍문또는보도에대한해명(미확정)",
+    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211800517",
+    "source": "DART 전자공시",
+    "tier": 5,
+    "published": "2026-12-11T05:53:50Z",
+    "also": []
+   },
    {
     "id": "a598360d394f",
     "first_seen": "2026-12-10T10:27:13Z",
@@ -8415,58 +7955,6 @@
     "tier": 5,
     "published": "2026-12-09T04:49:08Z",
     "also": []
-   },
-   {
-    "id": "73d22593e090",
-    "first_seen": "2026-12-03T11:00:54Z",
-    "companies": [
-     "voronoi"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 금융감독원 DART",
-    "articles": [
-     {
-      "title": "보로노이 · [기재정정]투자판단관련주요경영사항(임상시험계획변경승인) (VRN110755의 제 1/2상 임상시험)",
-      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203900821",
-      "source": "DART 전자공시",
-      "site": "https://dart.fss.or.kr",
-      "tier": 5,
-      "published": "2026-12-03T11:00:54Z"
-     }
-    ],
-    "title": "보로노이 · [기재정정]투자판단관련주요경영사항(임상시험계획변경승인) (VRN110755의 제 1/2상 임상시험)",
-    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203900821",
-    "source": "DART 전자공시",
-    "tier": 5,
-    "published": "2026-12-03T11:00:54Z",
-    "also": []
-   },
-   {
-    "id": "039b4a75e9e7",
-    "first_seen": "2026-12-03T11:00:54Z",
-    "companies": [
-     "classys"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 금융감독원 DART",
-    "articles": [
-     {
-      "title": "클래시스 · 기업설명회(IR)개최",
-      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203900251",
-      "source": "DART 전자공시",
-      "site": "https://dart.fss.or.kr",
-      "tier": 5,
-      "published": "2026-12-03T11:00:54Z"
-     }
-    ],
-    "title": "클래시스 · 기업설명회(IR)개최",
-    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203900251",
-    "source": "DART 전자공시",
-    "tier": 5,
-    "published": "2026-12-03T11:00:54Z",
-    "also": []
    }
   ],
   "medtech": [
@@ -8521,36 +8009,10 @@
     "tier": 5,
     "published": "2026-12-10T10:27:13Z",
     "also": []
-   },
-   {
-    "id": "039b4a75e9e7",
-    "first_seen": "2026-12-03T11:00:54Z",
-    "companies": [
-     "classys"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 금융감독원 DART",
-    "articles": [
-     {
-      "title": "클래시스 · 기업설명회(IR)개최",
-      "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203900251",
-      "source": "DART 전자공시",
-      "site": "https://dart.fss.or.kr",
-      "tier": 5,
-      "published": "2026-12-03T11:00:54Z"
-     }
-    ],
-    "title": "클래시스 · 기업설명회(IR)개최",
-    "link": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203900251",
-    "source": "DART 전자공시",
-    "tier": 5,
-    "published": "2026-12-03T11:00:54Z",
-    "also": []
    }
   ]
  },
- "updated": "2026-12-10T10:27:13Z",
+ "updated": "2026-12-11T05:53:50Z",
  "chain_titles": {
   "money": "AI 돈의 순환",
   "ai-chip": "AI 가속기·서버",

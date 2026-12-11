@@ -6,6 +6,8 @@ from __future__ import annotations
 
 import re
 
+from filing_evidence import PUBLICATION_EVIDENCE
+
 # ---------- 공시 제목 분류 (G4-A03) ----------
 KIND_RE = re.compile(r"^(?P<prefix>(\[[^\]]+\])*)\s*(?P<kind>사업보고서|반기보고서|분기보고서)\s*\((?P<y>\d{4})\.(?P<m>\d{2})\)")
 CONTENT_AMEND = "기재정정"          # 본문(재무 수치 포함 가능) 정정
@@ -35,9 +37,14 @@ def period_filings(filings, year: str, reprt_code: str):
     return sorted(out, key=lambda f: (f["date"], f["rcept_no"]))
 
 
+def date_supported(receipt, filed_date):
+    return (receipt[:8] == filed_date or
+            (receipt in PUBLICATION_EVIDENCE and PUBLICATION_EVIDENCE[receipt][0] == filed_date))
+
+
 def _grade(rcept_no: str, pf):
     """공시 목록 pf(이미 해당 기간·정렬) 만 보고 판 등급을 정한다."""
-    if any(f["rcept_no"] == rcept_no and rcept_no[:8] != f["date"] for f in pf):
+    if any(f["rcept_no"] == rcept_no and not date_supported(rcept_no, f["date"]) for f in pf):
         return {"grade": "U", "available_at": None, "original_rcept_no": None, "amend_tags": "",
                 "reason": "RECEIPT_DATE_CONFLICT"}
     originals = [f for f in pf if not f["tags"]]
@@ -57,7 +64,7 @@ def _grade(rcept_no: str, pf):
         return {"grade": "U", "available_at": None, "original_rcept_no": orig["rcept_no"], "amend_tags": "",
                 "reason": "AMENDMENT_BEFORE_ORIGINAL"}
     tags = "|".join(sorted({t for f in amends for t in f["tags"]}))
-    if rcept_no == orig["rcept_no"] and any(f["date"] == orig["date"] for f in amends):
+    if rcept_no == orig["rcept_no"] and any(f["date"] == orig["date"] and CONTENT_AMEND in f["tags"] for f in amends):
         # 같은 날 정정: 일 단위 as-of(available_at < t) 에서는 원본 값이 쓰일 구간이 없다. 원본 등급을 주지 않는다 (G5 증거: 058630·084870).
         return {"grade": "U", "available_at": None, "original_rcept_no": orig["rcept_no"], "amend_tags": tags,
                 "reason": "SAME_DAY_AMENDMENT"}

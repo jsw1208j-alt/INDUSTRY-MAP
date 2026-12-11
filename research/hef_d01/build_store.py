@@ -27,9 +27,10 @@ import sys
 import duckdb
 import polars as pl
 
+from filing_evidence import LEGAL_OBSERVATIONS
 import identity_rules
 import pit_flags
-from versioning import REPORT_CODE, KNOWN_TAGS, classify_title, currency_unit, grade_version, grade_version_expost
+from versioning import REPORT_CODE, KNOWN_TAGS, date_supported, classify_title, currency_unit, grade_version, grade_version_expost
 
 STORE_VERSION = "hfvs-proto-0.5.0"
 Q = {"11013": (1, "03"), "11012": (2, "06"), "11014": (3, "09"), "11011": (4, "12")}
@@ -157,7 +158,7 @@ def main():
             # 값을 바꿀 수 있는 공시: 원본(태그 없음), 기재정정, 알 수 없는 태그. 첨부정정·첨부추가는 재무제표 값 변경이 아니다.
             bearing = bool(c) and (not tags or "기재정정" in tags or any(t not in KNOWN_TAGS for t in tags))
             frows.append({"slug": slug, "corp_code": ci.get(slug, {}).get("corp_code"), "stock_code": ci.get(slug, {}).get("stock_code"),
-                          "rcept_no": r[0], "filed_date": iso(r[1]), "title": r[2], "has_amend_tag": r[2].startswith("["),
+                          "rcept_no": r[0], "filed_date": iso(r[1]), "title": r[2], "has_amend_tag": r[2].startswith("["), "publication_verified": date_supported(r[0], r[1]),
                           "period_end": pe, "value_bearing": bearing})
     con.register("filing_df", pl.DataFrame(frows).to_arrow())
     con.execute("CREATE TABLE filing AS SELECT * FROM filing_df")
@@ -342,26 +343,46 @@ def main():
             _, open_rows = identity_rules.split(list(csv.DictReader(fh)))
         if open_rows:
             con.executemany("INSERT INTO q_identity_open VALUES (?)", [(r["stock_code"],) for r in open_rows])
+    # The bulk identity snapshot has no historical release date. Derive the
+    # PIT population from the dated DART filing series. Keep the current
+    # snapshot and its conflict flags for retrospective QC.
+    con.execute("""CREATE TABLE legal_observation(corp_code VARCHAR, receipt VARCHAR, public_date VARCHAR,
+                   effective_date VARCHAR, legal_class VARCHAR, source_sha256 VARCHAR)""")
+    con.executemany("INSERT INTO legal_observation VALUES (?, ?, ?, ?, ?, ?)", LEGAL_OBSERVATIONS)
+    con.execute("""CREATE MACRO filing_entities_asof(t) AS TABLE
+      WITH observed AS (
+        SELECT DISTINCT stock_code, corp_code FROM filing
+        WHERE stock_code IS NOT NULL AND corp_code IS NOT NULL
+          AND value_bearing AND filed_date < t
+          AND regexp_full_match(rcept_no, '[0-9]{14}')
+          AND publication_verified AND try_cast(filed_date AS DATE) IS NOT NULL
+      )
+      SELECT * FROM observed
+      QUALIFY count(*) OVER (PARTITION BY stock_code) = 1
+          AND count(*) OVER (PARTITION BY corp_code) = 1""")
     con.execute("""CREATE MACRO entity_class_asof(t) AS TABLE
-      SELECT stock_code, corp_code,
-             CASE WHEN holding_known_from IS NOT NULL AND holding_known_from < t THEN 'HOLDING' ELSE 'GENERAL' END AS entity_class,
-             CASE WHEN holding_known_from < t THEN holding_from_period END AS holding_from_period,
-             CASE WHEN holding_known_from < t THEN holding_known_from END AS holding_known_from
-      FROM entity e
-      WHERE NOT coalesce(e.corp_code_conflict, false)
-        AND EXISTS (SELECT 1 FROM filing f
-                    WHERE f.stock_code = e.stock_code AND f.corp_code = e.corp_code
-                      AND f.value_bearing AND f.filed_date < t
-                      AND regexp_full_match(f.rcept_no, '[0-9]{14}')
-                      AND try_strptime(left(f.rcept_no, 8), '%Y%m%d')::DATE =
-                          try_cast(f.filed_date AS DATE))""")
+      WITH known AS (
+        SELECT o.* FROM legal_observation o
+        WHERE o.public_date < t AND o.effective_date <= t
+          AND EXISTS (SELECT 1 FROM filing p WHERE p.corp_code=o.corp_code AND p.rcept_no=o.receipt
+                      AND p.filed_date=o.public_date AND p.publication_verified)
+        QUALIFY row_number() OVER (PARTITION BY o.corp_code ORDER BY o.public_date DESC, o.receipt DESC) = 1
+      )
+      SELECT f.stock_code, f.corp_code, coalesce(k.legal_class, 'UNCONFIRMED') AS entity_class,
+             k.public_date AS class_disclosed_on, k.effective_date AS class_effective_from,
+             k.receipt AS class_receipt, k.source_sha256 AS class_source_sha256,
+             CASE WHEN e.holding_known_from < t THEN 'HOLDING' ELSE 'GENERAL' END AS screening_class,
+             CASE WHEN e.holding_known_from < t THEN e.holding_from_period END AS holding_from_period,
+             CASE WHEN e.holding_known_from < t THEN e.holding_known_from END AS holding_known_from
+      FROM filing_entities_asof(t) f LEFT JOIN known k ON f.corp_code=k.corp_code
+      LEFT JOIN entity e ON e.stock_code = f.stock_code AND e.corp_code_561 = f.corp_code""")
     # (가) 시점별 PIT 강제 조회 — t 이전에 알 수 있던 격리만 적용한다. 미래 공시가 더해져도 t 시점 결과는 변하지 않는다.
     #  - 정정 미복원·충돌(status != OK)
     #  - 지주사 매출: 근거 기간 이후 기간의 매출이면서 근거 공시가 t 이전(holding_known_from < t)인 것만. 근거 기간 이전 매출은 일반 기업 매출이다.
     #  - pit_flag_history 의 회계 불일치·단위 오류·크기 이상·범위 혼합
     con.execute("""CREATE MACRO strict_value_asof(t) AS TABLE
       SELECT v.* FROM value_asof(t) v
-      JOIN entity en ON en.corp_code = v.corp_key
+      JOIN entity_class_asof(t) en ON en.corp_code = v.corp_key
       WHERE v.status = 'OK'
         AND NOT (v.item_std = 'ifrs-full_Revenue' AND en.holding_known_from IS NOT NULL AND en.holding_known_from < t
                  AND v.period_end >= en.holding_from_period)
@@ -399,7 +420,7 @@ def main():
         # 분석 유니버스: 강제 조회에서 그 시점에 KRX 상장 중이 아니던 종목(폐지 후 비상장 공시, 상장 전 공시)을 더 뺀다.
         con.execute("""CREATE MACRO strict_listed_value_asof(t) AS TABLE
           SELECT v.* FROM strict_value_asof(t) v
-          JOIN entity en ON en.corp_code = v.corp_key
+          JOIN filing_entities_asof(t) en ON en.corp_code = v.corp_key
           WHERE en.stock_code IN (SELECT stock_code FROM listed_asof(t))""")
         con.execute("""CREATE MACRO qc_strict_listed_value_asof(t) AS TABLE
           SELECT v.* FROM qc_strict_value_asof(t) v

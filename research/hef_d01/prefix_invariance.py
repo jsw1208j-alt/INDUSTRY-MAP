@@ -31,6 +31,8 @@ import time
 
 import duckdb
 
+from versioning import date_supported
+
 M1_FILES = ("company_info.json", "filings_periodic.json", "xbrl_restored.json")
 VALUE_COLS = ("corp_key, period_end, scope, item_std, value_kind, currency, unit, available_at, value, status, "
               "list_sort(grades) AS grades, list_sort(rcepts) AS rcepts, list_sort(sources) AS sources, latest_filed")
@@ -46,7 +48,7 @@ def _visible_receipt(receipt, dates, cutoff):
     if not isinstance(receipt, str) or len(receipt) != 14 or not receipt.isascii() or not receipt.isdigit():
         return False
     filed = dates.get(receipt, receipt[:8])
-    if filed != receipt[:8]:
+    if not date_supported(receipt, filed):
         return False
     try:
         return date.fromisoformat(filed) < cutoff
@@ -64,7 +66,7 @@ def truncate_sources(m1, hold, t, out):
     with open(os.path.join(m1, "filings_periodic.json"), encoding="utf-8") as fh:
         fp = json.load(fh)
     dates = {r[0]: r[1] for lst in fp.values() for r in lst}
-    fpt = {slug: [r for r in lst if _visible_receipt(r[0], dates, cutoff) and r[1] == r[0][:8]] for slug, lst in fp.items()}
+    fpt = {slug: [r for r in lst if _visible_receipt(r[0], dates, cutoff) and date_supported(r[0], r[1])] for slug, lst in fp.items()}
     stats["filings"] = [sum(map(len, fp.values())), sum(map(len, fpt.values()))]
     with open(os.path.join(om1, "filings_periodic.json"), "w", encoding="utf-8") as fh:
         json.dump(fpt, fh, ensure_ascii=False)

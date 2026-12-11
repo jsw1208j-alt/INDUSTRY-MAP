@@ -16,6 +16,20 @@ class TestTitles(unittest.TestCase):
 
 
 class TestGrade(unittest.TestCase):
+    def test_only_source_confirmed_publication_date_is_used(self):
+        rc = "20210316001222"
+        title = "사업보고서 (2020.12)"
+        for day, grade in (("20210317", "A2"), ("20210318", "U")):
+            result = grade_version(rc, [[rc, day, title]], "2020", "11011")
+            self.assertEqual(result["grade"], grade)
+            self.assertEqual(result["available_at"], day if grade == "A2" else None)
+
+    def test_attachment_only_amendment_preserves_original_financial_body(self):
+        original = F[0]
+        attachment = ["20190401000002", original[1], "[첨부정정]사업보고서 (2018.12)"]
+        result = grade_version(original[0], [original, attachment], "2018", "11011")
+        self.assertIn(result["grade"], ("A2", "A2R"))
+
     def test_receipt_date_conflict_requires_source_review(self):
         later = ["20190414000002", "20190415", "[기재정정]사업보고서 (2018.12)"]
         for grader in (grade_version, grade_version_expost):

@@ -327,9 +327,9 @@ class TestStore(unittest.TestCase):
         self.assertEqual(self.con.execute("select krx_included from store_meta").fetchall(), [(False,)])
 
     def test_A04_entity_class_known_only_after_known_from(self):
-        pre = self.q("select entity_class from entity_class_asof('2019-04-01') where stock_code='000004'")
-        post = self.q("select entity_class from entity_class_asof('2019-06-01') where stock_code='000004'")
-        other = self.q("select entity_class from entity_class_asof('2019-06-01') where stock_code='000001'")
+        pre = self.q("select screening_class from entity_class_asof('2019-04-01') where stock_code='000004'")
+        post = self.q("select screening_class from entity_class_asof('2019-06-01') where stock_code='000004'")
+        other = self.q("select screening_class from entity_class_asof('2019-06-01') where stock_code='000001'")
         self.assertEqual((pre, post, other), ([("GENERAL",)], [("HOLDING",)], [("GENERAL",)]))
 
     def test_holding_dates_hidden_until_day_after_filing(self):
@@ -345,6 +345,23 @@ class TestStore(unittest.TestCase):
                 ).fetchall()
                 self.assertEqual(rows, [expected])
 
+    def test_strict_values_survive_withholding_current_bulk_links(self):
+        path = os.path.join(self.args[2], "corp_code_links.csv")
+        with open(path, "rb") as f:
+            original = f.read()
+        try:
+            with open(path, "wb") as f:
+                f.write(original.splitlines(keepends=True)[0])
+            alt = self.make_store("without_current_links.duckdb", acct=False, mixed=False)
+            with duckdb.connect(alt, read_only=True) as con:
+                for view in ("strict_value_asof", "entity_class_asof"):
+                    sql = f"select * from {view}('2019-06-01') order by all"
+                    self.assertTrue(self.q(sql))
+                    self.assertEqual(con.execute(sql).fetchall(), self.q(sql))
+        finally:
+            with open(path, "wb") as f:
+                f.write(original)
+
     def test_later_fiscal_month_cannot_remove_prior_receipt(self):
         source = os.path.join(self.args[1], "company_info.json")
         with open(source, encoding="utf-8") as fh:
@@ -359,6 +376,9 @@ class TestStore(unittest.TestCase):
                 self.assertEqual(con.execute(sql).fetchall(), self.q(sql))
         finally:
             w(source, before)
+
+    def test_accounting_indicator_does_not_certify_legal_status(self):
+        self.assertEqual(self.q("select entity_class, screening_class, class_receipt from entity_class_asof('2019-06-01') where stock_code='000004'"), [("UNCONFIRMED", "HOLDING", None)])
 
     def test_entity_membership_requires_a_prior_filing(self):
         for cutoff in ("2018-01-01", "2018-04-02"):

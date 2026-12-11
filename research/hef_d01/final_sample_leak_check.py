@@ -27,7 +27,7 @@ import pit_flags
 import prefix_invariance
 
 DEFAULT_ASOF = ["2017-06-30", "2020-12-31", "2023-12-31", "2026-12-07"]
-MACROS = ("value_asof", "entity_class_asof", "strict_value_asof", "listed_asof", "strict_listed_value_asof")
+MACROS = ("value_asof", "filing_entities_asof", "entity_class_asof", "strict_value_asof", "listed_asof", "strict_listed_value_asof")
 SAME_KEY = """f.corp_key=s.corp_key AND f.period_end=s.period_end AND f.scope=s.scope AND f.item_std=s.item_std AND f.value_kind=s.value_kind
   AND f.currency IS NOT DISTINCT FROM s.currency AND f.unit IS NOT DISTINCT FROM s.unit AND f.available_at=s.available_at AND list_contains(s.rcepts, f.rcept_no)"""
 ACTIVE = "f.flagged_from < '{t}' AND (f.flagged_until IS NULL OR f.flagged_until >= '{t}')"
@@ -93,7 +93,7 @@ def truncated_keys(store, t, tmp_dir=None):
     tc.execute("SET memory_limit='3GB'")
     tc.execute("SET threads=2")
     tc.execute(f"ATTACH '{store}' AS src_store (READ_ONLY)")
-    for tb in ("entity", "krx_listing", "krx_identity"):
+    for tb in ("entity", "krx_listing", "krx_identity", "legal_observation"):
         tc.execute(f"CREATE TABLE {tb} AS SELECT * FROM src_store.{tb}")
     tc.execute(f"CREATE TABLE fact_version AS SELECT * FROM src_store.fact_version WHERE available_at IS NULL OR available_at < '{t}'")
     tc.execute(f"CREATE TABLE filing AS SELECT * FROM src_store.filing WHERE filed_date < '{t}'")

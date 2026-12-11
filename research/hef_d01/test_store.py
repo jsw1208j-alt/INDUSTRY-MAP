@@ -345,6 +345,21 @@ class TestStore(unittest.TestCase):
                 ).fetchall()
                 self.assertEqual(rows, [expected])
 
+    def test_later_fiscal_month_cannot_remove_prior_receipt(self):
+        source = os.path.join(self.args[1], "company_info.json")
+        with open(source, encoding="utf-8") as fh:
+            before = json.load(fh)
+        changed = {**before, "hco": {**before["hco"], "acc_mt": "03"}}
+        try:
+            w(source, changed)
+            alt = self.make_store("changed_fiscal_month.duckdb", acct=False, mixed=False)
+            with duckdb.connect(alt, read_only=True) as con:
+                sql = "select * from strict_value_asof('2019-06-01') where corp_key='00000004' order by period_end"
+                self.assertTrue(self.q(sql))
+                self.assertEqual(con.execute(sql).fetchall(), self.q(sql))
+        finally:
+            w(source, before)
+
     def test_entity_membership_requires_a_prior_filing(self):
         for cutoff in ("2018-01-01", "2018-04-02"):
             self.assertEqual(self.q(f"select stock_code from entity_class_asof('{cutoff}')"), [])

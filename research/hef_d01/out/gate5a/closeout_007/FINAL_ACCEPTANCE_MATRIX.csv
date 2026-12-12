@@ -1,0 +1,11 @@
+criterion_id,criterion,threshold,observed_result,status,evidence_file
+CRIT-01,Existing 210 + new regression tests,100% pass (0 fail/error),214/214 PASS (120.2s),PASS,regression_214.txt
+CRIT-02,Before-fix defect reproduction & after-fix rejection/correction,All 4 items reproduced & verified fixed,P0-01/P0-02/P1-02 before-fix proven; after-fix 0 recurrence,PASS,before_fix_counterexamples.json;regression_214.txt
+CRIT-03,Exact reproducibility comparison of 16 base tables + views/macros,0 diff rows; 0 schema/null/dup/macro mismatches,16 tables 0 diff rows; views(L2-norm) & macros 100% match,PASS,store_reproducibility_exact.json
+CRIT-04,4-date E2E Prefix Invariance (incl. research_eligible_*),0 diff rows on all 4 dates,2016-06-01/2017-06-30/2020-12-31/2023-12-31 all 0 diff rows,PASS,e2e_prefix_2016-06-01.json;e2e_prefix_2017-06-30.json;e2e_prefix_2020-12-31.json;e2e_prefix_2023-12-31.json
+CRIT-05,Future information leak check (2026-12-07),0 leaks,total_leaks=0 (PIT 2127664 rows; QC 2081558 rows),PASS,leak_check_2026-12-07.json
+CRIT-06,Positive control detection rate (existing + new),100% detected (0 undetected; 0 skipped),17/17 leak-check + 4/4 E2E + 3/3 mutation + 4/4 P1-01 verifier,PASS,leak_check_2026-12-07.json;regression_214.txt
+CRIT-07,Unverified primary source promoted to VERIFIED,0 rows,0 verified (102/102 bulk holding firms UNVERSIONED_BULK),PASS,store_a.log;regression_214.txt
+CRIT-08,Ex-post information used in PIT research eligibility,0 rows,0 ex-post references; 19295 unconfirmed revenue rows separated cleanly,PASS,QUARANTINE_IMPACT.csv;e2e_prefix_2023-12-31.json
+CRIT-09,Manifest & independent audit reproducibility guide,100% SHA-256 verified,All code and evidence files verified via sha256sum -c,PASS,MANIFEST.sha256;CHECKPOINT.json;INDEPENDENT_AUDIT_REPRODUCE.md
+CRIT-10,External blockers (B1/B2/A11) status & impact 확정,Documented with exact receipt list & API call count,B1/B2/A11 documented; B2 exact 98 unique receipts (98 calls if approved),PASS_WITH_EXTERNAL_BLOCKERS_SEPARATED,OPEN_EXTERNAL_BLOCKERS.csv;b2_required_dart_receipts.csv

@@ -20,8 +20,10 @@ KRX_DIR(선택): krx_evidence.py 산출물 (krx_listing_intervals.csv, krx_ident
 """
 import csv
 import gzip
+import hashlib
 import json
 import os
+import re
 import sys
 
 import duckdb
@@ -32,7 +34,7 @@ import identity_rules
 import pit_flags
 from versioning import REPORT_CODE, KNOWN_TAGS, date_supported, classify_title, currency_unit, grade_version, grade_version_expost
 
-STORE_VERSION = "hfvs-proto-0.5.0"
+STORE_VERSION = "hfvs-proto-0.6.0"
 Q = {"11013": (1, "03"), "11012": (2, "06"), "11014": (3, "09"), "11011": (4, "12")}
 LAST_DAY = {"03": "31", "06": "30", "09": "30", "12": "31"}
 KEY = "corp_key, period_end, scope, item_std, value_kind, currency, unit"
@@ -65,7 +67,7 @@ FV_SCHEMA = {k: pl.String for k in [
     "source", "corp_key", "corp_code", "stock_code", "period_end", "scope", "statement_raw", "item_code", "item_std",
     "value_kind", "currency", "unit", "currency_basis", "rcept_no", "original_rcept_no", "amend_tags", "published_at",
     "available_at", "grade", "grade_reason", "use_restriction", "source_ref", "ingested_at", "transform_version",
-    "grade_expost", "grade_reason_expost"]}
+    "grade_expost", "grade_reason_expost", "period_length_basis"]}
 FV_SCHEMA["currency_hint"] = pl.String
 FV_SCHEMA.update({"fiscal_year": pl.Int32, "fiscal_q": pl.Int8, "value": pl.Int64, "pit_eligible": pl.Boolean})
 
@@ -73,6 +75,79 @@ FV_SCHEMA.update({"fiscal_year": pl.Int32, "fiscal_q": pl.Int8, "value": pl.Int6
 # 통화 근거 검사 (CLOSEOUT-002 의무 4). '<>' 는 currency_basis 가 NULL 이면 NULL(=거짓)이 되어 위반을 놓친다 → IS DISTINCT FROM.
 CURRENCY_GUARD_SQL = ("SELECT count(*) FROM fact_version WHERE pit_eligible "
                       "AND (currency IS NULL OR currency_basis IS DISTINCT FROM 'fshist.cur')")
+
+# P0-01: 지주사 원천 공시 근거 문구 의미 검증 토큰 (긍정 근거 + 부정 문맥 거부)
+HOLDING_POSITIVE_TOKENS = ("지주회사", "지주사업", "지주부문", "배당금수익", "상표권사용수익", "상표권", "지분법", "holding company")
+HOLDING_NEGATION_TOKENS = ("지주회사가 아니", "지주회사에 해당하지", "지주회사가 아님", "비지주", "not a holding company", "지주회사 해당 없음")
+
+
+def _decode_primary_text(raw_bytes):
+    for enc in ("utf-8", "cp949", "euc-kr"):
+        try:
+            text = raw_bytes.decode(enc)
+            break
+        except UnicodeDecodeError:
+            continue
+    else:
+        text = raw_bytes.decode("utf-8", errors="ignore")
+    stripped = re.sub(r"<[^>]+>", " ", text)
+    return re.sub(r"\s+", " ", stripped).strip()
+
+
+def verify_holding_primary_evidence(row, hold_dir, filing_index):
+    """P0-01: 원천 공시 파일 바이트 해시·원문 문구 실재·의미·공시 메타 일치를 모두 검증한다.
+    Returns (holding_known_from, holding_known_basis, verification_status).
+    """
+    period = row.get("holding_from_period")
+    if not period:
+        return None, None, None
+    rcept = (row.get("holding_evidence_rcept_no") or "").strip()
+    src_rel = (row.get("holding_evidence_source_path") or "").strip()
+    if not rcept and not src_rel:
+        return None, "UNVERSIONED_BULK_UNCONFIRMED", "UNVERSIONED_BULK"
+    if not rcept:
+        return None, "UNVERIFIED_EVIDENCE_RECEIPT", "MISSING_RCEPT_NO"
+
+    stock = row.get("stock_code")
+    expected_corp = (row.get("holding_evidence_corp_code") or row.get("corp_code_561") or row.get("corp_code") or "").strip()
+    expected_filed = (row.get("holding_evidence_filed_date") or "").strip()
+    fmeta = filing_index.get((stock, rcept))
+    if not fmeta:
+        return None, "UNVERIFIED_EVIDENCE_RECEIPT", "FILING_METADATA_MISMATCH"
+    f_corp, f_period, f_filed, f_verified = fmeta
+    if (not f_verified) or (f_corp != expected_corp) or (f_period != period) or (expected_filed and f_filed != expected_filed):
+        return None, "UNVERIFIED_EVIDENCE_RECEIPT", "FILING_METADATA_MISMATCH"
+
+    if not src_rel:
+        return None, "UNVERIFIED_EVIDENCE_RECEIPT", "MISSING_SOURCE_FILE"
+    src_path = src_rel if os.path.isabs(src_rel) else os.path.join(hold_dir, src_rel)
+    if not os.path.isfile(src_path):
+        return None, "UNVERIFIED_EVIDENCE_RECEIPT", "MISSING_SOURCE_FILE"
+
+    declared_sha = (row.get("holding_evidence_sha256") or "").strip().lower()
+    if not re.fullmatch(r"[0-9a-f]{64}", declared_sha):
+        return None, "UNVERIFIED_EVIDENCE_RECEIPT", "SHA256_MISMATCH"
+    raw_bytes = open(src_path, "rb").read()
+    actual_sha = hashlib.sha256(raw_bytes).hexdigest().lower()
+    if actual_sha != declared_sha:
+        return None, "UNVERIFIED_EVIDENCE_RECEIPT", "SHA256_MISMATCH"
+
+    quote = re.sub(r"\s+", " ", (row.get("holding_evidence_quote") or "")).strip()
+    if len(quote) < 4:
+        return None, "UNVERIFIED_EVIDENCE_RECEIPT", "QUOTE_NOT_FOUND"
+    doc_text = _decode_primary_text(raw_bytes)
+    idx = doc_text.find(quote)
+    if idx < 0:
+        return None, "UNVERIFIED_EVIDENCE_RECEIPT", "QUOTE_NOT_FOUND"
+
+    low_q = quote.lower()
+    ctx = doc_text[max(0, idx - 30): idx + len(quote) + 30].lower()
+    if not any(tok in low_q for tok in HOLDING_POSITIVE_TOKENS):
+        return None, "UNVERIFIED_EVIDENCE_RECEIPT", "QUOTE_SEMANTIC_REJECTED"
+    if any(neg in ctx for neg in HOLDING_NEGATION_TOKENS):
+        return None, "UNVERIFIED_EVIDENCE_RECEIPT", "QUOTE_SEMANTIC_REJECTED"
+
+    return f_filed, "VERIFIED_EVIDENCE_RECEIPT", "VERIFIED"
 
 
 def iso(d):
@@ -142,14 +217,15 @@ def main():
     entity = entity.with_columns(pl.when(pl.col("corp_code_561").is_not_null()).then(pl.lit("FSHIST_CORP_CODE"))
                                  .otherwise(pl.lit("CURRENT_LINK_ONLY")).alias("historical_identity_status"))
     # 지주사 근거(holding_split.py): 일괄 근거 CSV 에는 공시 판본·원문 해시가 없다.
-    # CLOSEOUT-006 1항: 근거 공시 판본(evidence_rcept_no), 법인 동일성, 대상 회계기간, 근거 문구(evidence_quote), 원천 해시(evidence_sha256)가
-    # 모두 검증된 경우에만 holding_known_from 을 확정한다. 미래 정정공시 존재 여부로 과거 분류가 바뀌지 않는다.
+    # P0-01: 실제 원천 공시 파일 바이트 SHA-256 재계산·원문 문구 실재 및 의미·공시 메타 일치가 모두 검증된 경우에만 VERIFIED_EVIDENCE_RECEIPT 승격.
     hold_raw = pl.read_csv(HOLD, schema_overrides={
         "stock_code": pl.String,
         "evidence_rcept_no": pl.String,
         "evidence_corp_code": pl.String,
         "evidence_quote": pl.String,
         "evidence_sha256": pl.String,
+        "evidence_source_path": pl.String,
+        "evidence_filed_date": pl.String,
     })
     hold_cols = ["stock_code", "holding_from_period", pl.col("holding_known_from").alias("holding_known_from_rule")]
     for src_col, dst_col in (
@@ -157,6 +233,8 @@ def main():
         ("evidence_corp_code", "holding_evidence_corp_code"),
         ("evidence_quote", "holding_evidence_quote"),
         ("evidence_sha256", "holding_evidence_sha256"),
+        ("evidence_source_path", "holding_evidence_source_path"),
+        ("evidence_filed_date", "holding_evidence_filed_date"),
     ):
         if src_col in hold_raw.columns:
             hold_cols.append(pl.col(src_col).cast(pl.String).alias(dst_col))
@@ -164,10 +242,9 @@ def main():
             hold_cols.append(pl.lit(None, dtype=pl.String).alias(dst_col))
     hold = hold_raw.select(hold_cols)
     entity = entity.join(hold, on="stock_code", how="left")
-    con.register("entity_df", entity.to_arrow())
-    con.execute("CREATE TABLE entity AS SELECT * FROM entity_df")
 
     frows = []
+    filing_index = {}
     for slug, lst in fp.items():
         for r in lst:
             c = classify_title(r[2])
@@ -176,34 +253,36 @@ def main():
             pe = f"{ym[:4]}-{ym[5:7]}-{LAST_DAY[ym[5:7]]}" if ym and ym[5:7] in LAST_DAY else None
             # 값을 바꿀 수 있는 공시: 원본(태그 없음), 기재정정, 알 수 없는 태그. 첨부정정·첨부추가는 재무제표 값 변경이 아니다.
             bearing = bool(c) and (not tags or "기재정정" in tags or any(t not in KNOWN_TAGS for t in tags))
-            frows.append({"slug": slug, "corp_code": ci.get(slug, {}).get("corp_code"), "stock_code": ci.get(slug, {}).get("stock_code"),
-                          "rcept_no": r[0], "filed_date": iso(r[1]), "title": r[2], "has_amend_tag": r[2].startswith("["), "publication_verified": date_supported(r[0], r[1]),
+            cc = ci.get(slug, {}).get("corp_code")
+            sc = ci.get(slug, {}).get("stock_code")
+            fdate = iso(r[1])
+            pub_ver = date_supported(r[0], r[1])
+            frows.append({"slug": slug, "corp_code": cc, "stock_code": sc,
+                          "rcept_no": r[0], "filed_date": fdate, "title": r[2], "has_amend_tag": r[2].startswith("["), "publication_verified": pub_ver,
                           "period_end": pe, "value_bearing": bearing})
+            if sc:
+                filing_index[(sc, r[0])] = (cc, pe, fdate, pub_ver)
     con.register("filing_df", pl.DataFrame(frows).to_arrow())
     con.execute("CREATE TABLE filing AS SELECT * FROM filing_df")
-    # CLOSEOUT-006 1항: 판본·법인·기간·근거 문구·원천 SHA-256 이 모두 검증된 1차 공시만 holding_known_from 을 확정한다.
-    # 판본 미지정 일괄 근거는 미래 정정 여부에 의존하지 않고 항상 NULL(UNVERSIONED_BULK_UNCONFIRMED)로 유지해 접두 불변성을 보장한다.
-    con.execute("""ALTER TABLE entity ADD COLUMN holding_known_from VARCHAR""")
-    con.execute("""ALTER TABLE entity ADD COLUMN holding_known_basis VARCHAR""")
-    con.execute("""UPDATE entity SET holding_known_from = f.filed_date, holding_known_basis = 'VERIFIED_EVIDENCE_RECEIPT'
-      FROM filing f
-      WHERE entity.holding_evidence_rcept_no IS NOT NULL
-        AND entity.holding_evidence_quote IS NOT NULL AND length(trim(entity.holding_evidence_quote)) > 0
-        AND entity.holding_evidence_sha256 IS NOT NULL AND regexp_full_match(lower(entity.holding_evidence_sha256), '[0-9a-f]{64}')
-        AND f.stock_code = entity.stock_code
-        AND f.corp_code = coalesce(entity.holding_evidence_corp_code, entity.corp_code_561, entity.corp_code)
-        AND f.period_end = entity.holding_from_period
-        AND f.rcept_no = entity.holding_evidence_rcept_no
-        AND f.publication_verified""")
-    con.execute("""UPDATE entity SET holding_known_basis = 'UNVERIFIED_EVIDENCE_RECEIPT'
-      WHERE holding_from_period IS NOT NULL AND holding_known_from IS NULL AND holding_evidence_rcept_no IS NOT NULL""")
-    con.execute("""UPDATE entity SET holding_known_basis = 'UNVERSIONED_BULK_UNCONFIRMED'
-      WHERE holding_from_period IS NOT NULL AND holding_known_from IS NULL AND holding_known_basis IS NULL""")
+
+    hold_dir = os.path.dirname(os.path.abspath(HOLD))
+    hk_from, hk_basis, hk_status = [], [], []
+    for erow in entity.iter_rows(named=True):
+        kf, kb, ks = verify_holding_primary_evidence(erow, hold_dir, filing_index)
+        hk_from.append(kf)
+        hk_basis.append(kb)
+        hk_status.append(ks)
+    entity = entity.with_columns([
+        pl.Series("holding_known_from", hk_from, dtype=pl.String),
+        pl.Series("holding_known_basis", hk_basis, dtype=pl.String),
+        pl.Series("holding_verification_status", hk_status, dtype=pl.String),
+    ])
+    con.register("entity_df", entity.to_arrow())
+    con.execute("CREATE TABLE entity AS SELECT * FROM entity_df")
 
     # Resolve the reporting period from the actual receipt. Current fiscal metadata
-    # can change years after the filing and must not decide eligibility.
-    # CLOSEOUT-006 2항: 동년 1분기 공시 존재만으로 최초 사업보고서의 12개월 길이를 추정하지 않는다.
-    # 원천 period_start 또는 직전 검증 사업보고서(정확히 12개월 간격)로 확인되지 않거나 설립/분할/합병으로 단축된 기간은 격리한다.
+    # (including company_info.acc_mt and company_info.est_dt) can change years after the filing and must NEVER decide past PIT eligibility.
+    # P1-02: 직접 원천 기간(DIRECT_SOURCE_PERIOD)과 직전 사업보고서 12개월 간격 추정(PRIOR_ANNUAL_12M_INTERVAL)을 명시적으로 구분한다.
     receipt_periods = {}
     receipt_dates = {}
     annual_filings = {}
@@ -218,35 +297,42 @@ def main():
     for slug in annual_filings:
         annual_filings[slug].sort()
 
-    def source_period(slug, receipt, year, report, period_start=None, est_dt=None):
+    def source_period(slug, receipt, year, report, period_start=None):
         kind, month = REPORT_CODE[report]
         target_ym = f"{year}.{month}"
         if receipt_periods.get((slug, receipt)) != {(kind, target_ym)}:
-            return None, "UNCONFIRMED_FILING_PERIOD"
+            return None, "UNCONFIRMED_FILING_PERIOD", "UNCONFIRMED"
         own_filed = receipt_dates.get((slug, receipt))
-        est_after_jan1 = isinstance(est_dt, str) and len(est_dt) >= 8 and est_dt[:8].isdigit() and est_dt[:8] > f"{year}0101"
+        prior_anns = [ym for fd, ym in annual_filings.get(slug, []) if own_filed and fd <= own_filed and ym < target_ym]
         if period_start is not None:
             if report == "11011":
-                if period_start != f"{year}-01-01" or est_after_jan1:
-                    return None, "SHORT_FISCAL_PERIOD"
-        prior_anns = [ym for fd, ym in annual_filings.get(slug, []) if own_filed and fd <= own_filed and ym < target_ym]
+                if period_start != f"{year}-01-01":
+                    return None, "SHORT_FISCAL_PERIOD", "SHORT_DIRECT_PERIOD"
+                return f"{year}-{month}-{LAST_DAY[month]}", None, "DIRECT_SOURCE_PERIOD"
+            if prior_anns:
+                prev_ym = max(prior_anns)
+                if int(prev_ym[5:7]) != 12:
+                    return None, "NON_DEC_FISCAL_YEAR_INTERIM", "NON_DEC_INTERIM"
+            if period_start != f"{year}-01-01":
+                return None, "SHORT_FISCAL_PERIOD", "SHORT_DIRECT_PERIOD"
+            return f"{year}-{month}-{LAST_DAY[month]}", None, "DIRECT_SOURCE_PERIOD"
         if prior_anns:
             prev_ym = max(prior_anns)
             py, pm = int(prev_ym[:4]), int(prev_ym[5:7])
             ty, tm = int(year), int(month)
             if report == "11011":
                 span = (ty - py) * 12 + (tm - pm)
-                if span < 12 or est_after_jan1:
-                    return None, "SHORT_FISCAL_PERIOD"
-                if span > 12 and period_start is None:
-                    return None, "ABNORMAL_FISCAL_PERIOD_GAP"
+                if span < 12:
+                    return None, "SHORT_FISCAL_PERIOD", "SHORT_INTERVAL"
+                if span > 12:
+                    return None, "ABNORMAL_FISCAL_PERIOD_GAP", "ABNORMAL_GAP"
+                return f"{year}-{month}-{LAST_DAY[month]}", None, "PRIOR_ANNUAL_12M_INTERVAL"
             elif pm != 12:
-                return None, "NON_DEC_FISCAL_YEAR_INTERIM"
-        elif report == "11011" and period_start is None:
-            if est_after_jan1:
-                return None, "SHORT_INITIAL_FISCAL_PERIOD"
-            return None, "UNCONFIRMED_INITIAL_FISCAL_LENGTH"
-        return f"{year}-{month}-{LAST_DAY[month]}", None
+                return None, "NON_DEC_FISCAL_YEAR_INTERIM", "NON_DEC_INTERIM"
+            return f"{year}-{month}-{LAST_DAY[month]}", None, "INTERIM_AFTER_DEC_ANNUAL"
+        if report == "11011":
+            return None, "UNCONFIRMED_INITIAL_FISCAL_LENGTH", "UNCONFIRMED_INITIAL"
+        return f"{year}-{month}-{LAST_DAY[month]}", None, "INTERIM_NO_PRIOR_ANNUAL"
 
     rows, cur_ctx = [], {}
     for slug, c in ci.items():
@@ -262,7 +348,7 @@ def main():
             q, mm = Q[rc]
             cur, unit, cur_flag = currency_unit(v.get("cur"))
             cur_ctx[(slug, y, rc)] = cur
-            pe, pe_reason = source_period(slug, v["rcept_no"], y, rc, period_start=v.get("period_start"), est_dt=c.get("est_dt"))
+            pe, pe_reason, pe_basis = source_period(slug, v["rcept_no"], y, rc, period_start=v.get("period_start"))
             g = grade_version(v["rcept_no"], fil, y, rc) if pe else {
                 "grade": "U", "available_at": None, "original_rcept_no": None, "amend_tags": "", "reason": pe_reason}
             gx = grade_version_expost(v["rcept_no"], fil, y, rc) if pe else g
@@ -289,7 +375,8 @@ def main():
                              "use_restriction": restriction,
                              "source_ref": f"research/m1-data:research/m1/out/fshist/{slug}.json.gz#{k}/{key}",
                              "ingested_at": v.get("fetched"), "transform_version": STORE_VERSION,
-                             "grade_expost": gx["grade"], "grade_reason_expost": gx["reason"]})
+                             "grade_expost": gx["grade"], "grade_reason_expost": gx["reason"],
+                             "period_length_basis": pe_basis})
             if len(rows) > 200_000:
                 flush(con, rows, "fact_version")
     xr = json.load(open(os.path.join(M1, "xbrl_restored.json"), encoding="utf-8"))
@@ -300,7 +387,10 @@ def main():
             continue
         y, mm = per[:4], per[4:]
         rc = {"03": "11013", "06": "11012", "09": "11014", "12": "11011"}.get(mm)
-        if rc is None or source_period(slug, v["rcept_no"], y, rc, period_start=v.get("period_start"), est_dt=c.get("est_dt"))[0] is None:
+        if rc is None:
+            continue
+        xpe, _, xpe_basis = source_period(slug, v["rcept_no"], y, rc, period_start=v.get("period_start"))
+        if xpe is None:
             continue
         g = grade_version(v["rcept_no"], fp.get(slug, []), y, rc)
         gx = grade_version_expost(v["rcept_no"], fp.get(slug, []), y, rc)
@@ -328,7 +418,8 @@ def main():
                              "use_restriction": cur_flag or (None if is_orig else "RCEPT_NOT_ORIGINAL"),
                              "source_ref": f"research/m1-data:research/m1/out/xbrl_restored.json#{key}/{scope}/{f}; Release m1-raw",
                              "ingested_at": None, "transform_version": STORE_VERSION,
-                             "grade_expost": "A1" if gx["grade"] in ("A2", "A2R") else "U", "grade_reason_expost": gx["reason"]})
+                             "grade_expost": "A1" if gx["grade"] in ("A2", "A2R") else "U", "grade_reason_expost": gx["reason"],
+                             "period_length_basis": xpe_basis})
     flush(con, rows, "fact_version")
 
     t = json.load(open(FV, encoding="utf-8"))
@@ -435,7 +526,12 @@ def main():
              CASE WHEN e.holding_known_from IS NOT NULL AND e.holding_known_from < t THEN e.holding_from_period END AS holding_from_period,
              CASE WHEN e.holding_known_from IS NOT NULL AND e.holding_known_from < t THEN e.holding_known_from END AS holding_known_from,
              CASE WHEN e.holding_known_from IS NOT NULL AND e.holding_known_from < t THEN e.holding_evidence_rcept_no END AS screening_receipt,
-             CASE WHEN e.holding_known_from IS NOT NULL AND e.holding_known_from < t THEN e.holding_evidence_sha256 END AS screening_source_sha256
+             CASE WHEN e.holding_known_from IS NOT NULL AND e.holding_known_from < t THEN e.holding_evidence_sha256 END AS screening_source_sha256,
+             CASE
+               WHEN e.holding_known_from IS NOT NULL AND e.holding_known_from < t THEN 'HOLDING_EXCLUDED'
+               WHEN coalesce(k.legal_class, 'UNCONFIRMED') = 'GENERAL' THEN 'CONFIRMED_OPERATING'
+               ELSE 'UNCONFIRMED'
+             END AS revenue_comparability_status
       FROM filing_entities_asof(t) f LEFT JOIN known k ON f.corp_code=k.corp_code
       LEFT JOIN entity e ON e.stock_code = f.stock_code AND e.corp_code_561 = f.corp_code""")
     # (가) 시점별 PIT 강제 조회 — t 이전에 알 수 있던 격리만 적용한다. 미래 공시가 더해져도 t 시점 결과는 변하지 않는다.
@@ -452,6 +548,15 @@ def main():
                         WHERE f.corp_key = v.corp_key AND f.period_end = v.period_end
                           AND (f.scope = '*' OR f.scope = v.scope) AND (f.currency = '*' OR f.currency = v.currency)
                           AND f.flagged_from < t AND (f.flagged_until IS NULL OR f.flagged_until >= t))""")
+    # (가-2) P0-02: M1 성장률·수익성 연구 적격 PIT 조회 — 일반 PIT(strict_value_asof)와 사후 QC(qc_strict_value_asof)에서 명시적으로 분리한다.
+    #  - 원본 재무 데이터는 삭제하지 않으며, 현재 지주사 목록이나 사후 QC 원장(q_*)을 절대 사용하지 않는다.
+    #  - 매출(ifrs-full_Revenue)은 당시(t 이전) 검증된 1차 공시 자료로 매출 정의 비교 가능성(CONFIRMED_OPERATING)이 확인된 경우에만 연구 적격 승인한다.
+    con.execute("""CREATE MACRO research_eligible_value_asof(t) AS TABLE
+      SELECT v.*, en.revenue_comparability_status
+      FROM strict_value_asof(t) v
+      JOIN entity_class_asof(t) en ON en.corp_code = v.corp_key
+      WHERE v.item_std <> 'ifrs-full_Revenue'
+         OR en.revenue_comparability_status = 'CONFIRMED_OPERATING'""")
     # 사후 판본 모호 원장: 전체 이력으로 보면 미확인 태그·복수 원공시 때문에 U 인 기간(시점 판정으로는 적격이었던 값 포함).
     con.execute("""CREATE TABLE q_version_expost AS
       SELECT DISTINCT corp_key, period_end, grade_reason_expost AS reason FROM fact_version
@@ -484,6 +589,10 @@ def main():
           SELECT v.* FROM strict_value_asof(t) v
           JOIN filing_entities_asof(t) en ON en.corp_code = v.corp_key
           WHERE en.stock_code IN (SELECT stock_code FROM listed_asof(t))""")
+        con.execute("""CREATE MACRO research_eligible_listed_value_asof(t) AS TABLE
+          SELECT v.* FROM research_eligible_value_asof(t) v
+          JOIN filing_entities_asof(t) en ON en.corp_code = v.corp_key
+          WHERE en.stock_code IN (SELECT stock_code FROM listed_asof(t))""")
         con.execute("""CREATE MACRO qc_strict_listed_value_asof(t) AS TABLE
           SELECT v.* FROM qc_strict_value_asof(t) v
           JOIN entity en ON coalesce(en.corp_code_561, en.corp_code) = v.corp_key
@@ -506,8 +615,10 @@ def main():
         "UNION ALL SELECT 'entity', count(*) FROM entity UNION ALL SELECT 'filing', count(*) FROM filing").fetchall()}
     stats["api_latest_by_grade"] = dict(con.execute("SELECT grade, count(*) FROM fact_version WHERE source='api_latest' GROUP BY 1").fetchall())
     stats["grade_reasons_U"] = dict(con.execute("SELECT coalesce(grade_reason,'-'), count(*) FROM fact_version WHERE grade='U' GROUP BY 1").fetchall())
+    stats["period_length_basis"] = dict(con.execute("SELECT coalesce(period_length_basis,'-'), count(*) FROM fact_version GROUP BY 1").fetchall())
     stats["currency"] = dict(con.execute("SELECT coalesce(currency,'NULL'), count(*) FROM fact_version GROUP BY 1").fetchall())
     stats["holding_known_basis"] = dict(con.execute("SELECT coalesce(holding_known_basis,'-'), count(*) FROM entity WHERE holding_from_period IS NOT NULL GROUP BY 1").fetchall())
+    stats["holding_verification_status"] = dict(con.execute("SELECT coalesce(holding_verification_status,'-'), count(*) FROM entity WHERE holding_from_period IS NOT NULL GROUP BY 1").fetchall())
     stats["grade_expost_differs"] = dict(con.execute("SELECT grade || '->' || grade_expost, count(*) FROM fact_version WHERE grade IS DISTINCT FROM grade_expost GROUP BY 1").fetchall())
     stats["entity_corp_code_conflicts"] = con.execute("SELECT count(*) FROM entity WHERE corp_code_conflict").fetchone()[0]
     con.close()

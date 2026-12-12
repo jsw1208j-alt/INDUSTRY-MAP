@@ -1,0 +1,240 @@
+test_alias_and_flags (test_build_l2.TestL2.test_alias_and_flags) ... ok
+test_alias_conflict_quarantined_not_first (test_build_l2.TestL2.test_alias_conflict_quarantined_not_first) ... ok
+test_conflict_quarantined (test_build_l2.TestL2.test_conflict_quarantined) ... ok
+test_identity_null_code_quarantined (test_build_l2.TestL2.test_identity_null_code_quarantined) ... ok
+test_magnitude_excluded (test_build_l2.TestL2.test_magnitude_excluded) ... ok
+test_magnitude_only_affects_same_report (test_build_l2.TestL2.test_magnitude_only_affects_same_report) ... ok
+test_scopes_not_summed (test_build_l2.TestL2.test_scopes_not_summed) ... ok
+test_traceability_and_selection (test_build_l2.TestL2.test_traceability_and_selection) ... ok
+test_changed_executed_import_is_caught (test_evidence_check.TestEvidence.test_changed_executed_import_is_caught) ... ok
+test_dirty_run_is_caught (test_evidence_check.TestEvidence.test_dirty_run_is_caught) ... ok
+test_dirty_tree_is_caught (test_evidence_check.TestEvidence.test_dirty_tree_is_caught) ... ok
+test_missing_or_failed_required_evidence_fails (test_evidence_check.TestEvidence.test_missing_or_failed_required_evidence_fails) ... ok
+test_missing_required_published_file_fails (test_evidence_check.TestEvidence.test_missing_required_published_file_fails) ... ok
+test_orphan_published_file_fails (test_evidence_check.TestEvidence.test_orphan_published_file_fails) ... ok
+test_post_manifest_requires_only_out_changes_after (test_evidence_check.TestEvidence.test_post_manifest_requires_only_out_changes_after) ... ok
+test_post_outputs_tampered_or_missing_fail (test_evidence_check.TestEvidence.test_post_outputs_tampered_or_missing_fail) ... ok
+test_published_copy_must_match_run_output (test_evidence_check.TestEvidence.test_published_copy_must_match_run_output) ... ok
+test_regen_closure_includes_imports (test_evidence_check.TestEvidence.test_regen_closure_includes_imports) ... ok
+test_tampered_output_is_caught (test_evidence_check.TestEvidence.test_tampered_output_is_caught) ... ok
+test_tool_and_out_changes_allowed (test_evidence_check.TestEvidence.test_tool_and_out_changes_allowed) ... ok
+test_added_or_removed_input_file_detected (test_fingerprint.TestFingerprint.test_added_or_removed_input_file_detected) ... ok
+test_code_change_detected_with_file_name (test_fingerprint.TestFingerprint.test_code_change_detected_with_file_name) ... ok
+test_file_order_and_mtime_do_not_matter (test_fingerprint.TestFingerprint.test_file_order_and_mtime_do_not_matter) ... ok
+test_missing_fingerprint_never_resumes (test_fingerprint.TestFingerprint.test_missing_fingerprint_never_resumes) ... ok
+test_same_inputs_match (test_fingerprint.TestFingerprint.test_same_inputs_match) ... ok
+test_same_size_different_content_detected (test_fingerprint.TestFingerprint.test_same_size_different_content_detected) ... ok
+test_all_good_resumes (test_fingerprint.TestResume.test_all_good_resumes) ... ok
+test_comparison_failure_never_resumes_even_if_file_exists (test_fingerprint.TestResume.test_comparison_failure_never_resumes_even_if_file_exists) ... ok
+test_extra_or_missing_l2_file_blocks_resume (test_fingerprint.TestResume.test_extra_or_missing_l2_file_blocks_resume) ... ok
+test_hash_a_b_difference_blocks_resume (test_fingerprint.TestResume.test_hash_a_b_difference_blocks_resume) ... ok
+test_imported_module_change_blocks_resume (test_fingerprint.TestResume.test_imported_module_change_blocks_resume) ... ok
+test_input_change_blocks_resume (test_fingerprint.TestResume.test_input_change_blocks_resume) ... ok
+test_l1_rows_or_quarantine_change_blocks_resume (test_fingerprint.TestResume.test_l1_rows_or_quarantine_change_blocks_resume) ... ok
+test_missing_required_output_blocks_resume (test_fingerprint.TestResume.test_missing_required_output_blocks_resume) ... ok
+test_old_narrow_record_does_not_resume (test_fingerprint.TestResume.test_old_narrow_record_does_not_resume) ... ok
+test_outputs_never_recorded_blocks_resume (test_fingerprint.TestResume.test_outputs_never_recorded_blocks_resume) ... ok
+test_record_refuses_when_comparison_failed (test_fingerprint.TestResume.test_record_refuses_when_comparison_failed) ... ok
+test_required_partition_dir_must_exist (test_fingerprint.TestResume.test_required_partition_dir_must_exist) ... ok
+test_tampered_output_blocks_resume (test_fingerprint.TestResume.test_tampered_output_blocks_resume) ... ok
+test_tampered_partition_file_blocks_resume (test_fingerprint.TestResume.test_tampered_partition_file_blocks_resume) ... ok
+test_code_change_detected (test_freeze.TestFreeze.test_code_change_detected) ... ok
+test_code_scope (test_freeze.TestFreeze.test_code_scope) ... ok
+test_git_state_clean_and_dirty (test_freeze.TestFreeze.test_git_state_clean_and_dirty) ... ok
+test_input_change_add_delete_detected (test_freeze.TestFreeze.test_input_change_add_delete_detected) ... ok
+test_missing_input_name_detected (test_freeze.TestFreeze.test_missing_input_name_detected) ... ok
+test_new_code_file_detected (test_freeze.TestFreeze.test_new_code_file_detected) ... ok
+test_single_file_input_change_detected (test_freeze.TestFreeze.test_single_file_input_change_detected) ... ok
+test_symlink_is_hashed_not_followed (test_freeze.TestFreeze.test_symlink_is_hashed_not_followed) ... ok
+test_unchanged_matches (test_freeze.TestFreeze.test_unchanged_matches) ... ok
+test_verify_outputs (test_freeze.TestFreeze.test_verify_outputs) ... ok
+test_confirmation_and_admission_hold (test_gate5b_targets.TestGate5b.test_confirmation_and_admission_hold) ... ok
+test_A04_known_from_is_after_first_evidence (test_holding_split.TestHolding.test_A04_known_from_is_after_first_evidence) ... ok
+test_evidence_split (test_holding_split.TestHolding.test_evidence_split) ... ok
+test_period_range_kept_across_files (test_holding_split.TestHolding.test_period_range_kept_across_files) ... ok
+test_classify (test_krx_evidence.TestKrx.test_classify) ... ok
+test_code_restore (test_krx_evidence.TestKrx.test_code_restore) ... ok
+test_coverage_counts_later_delisted (test_krx_evidence.TestKrx.test_coverage_counts_later_delisted) ... ok
+test_delist_boundary_and_pre_window_start (test_krx_evidence.TestKrx.test_delist_boundary_and_pre_window_start) ... ok
+test_delist_kind (test_krx_evidence.TestKrx.test_delist_kind) ... ok
+test_missing_delisted_excludes_transfer_and_still_listed (test_krx_evidence.TestKrx.test_missing_delisted_excludes_transfer_and_still_listed) ... ok
+test_post_delist_observation_flagged (test_krx_evidence.TestKrx.test_post_delist_observation_flagged) ... ok
+test_relist_after_gap (test_krx_evidence.TestKrx.test_relist_after_gap) ... ok
+test_review_candidates_proposals (test_krx_evidence.TestKrx.test_review_candidates_proposals) ... ok
+test_same_day_end_and_start_is_continuous (test_krx_evidence.TestKrx.test_same_day_end_and_start_is_continuous) ... ok
+test_transfer_does_not_end_listing (test_krx_evidence.TestKrx.test_transfer_does_not_end_listing) ... ok
+test_IA_004_04_selection_diff_detects_duplicate_rows (test_leak_check.TestLeakCheck.test_IA_004_04_selection_diff_detects_duplicate_rows) ... ok
+test_IA_004_05_skipped_controls_fail_passed_check (test_leak_check.TestLeakCheck.test_IA_004_05_skipped_controls_fail_passed_check) ... ok
+test_clean_store_has_no_leaks (test_leak_check.TestLeakCheck.test_clean_store_has_no_leaks) ... ok
+test_every_definition_and_item_present (test_leak_check.TestLeakCheck.test_every_definition_and_item_present) ... ok
+test_pit_sample_ignores_ex_post_ledger_but_qc_sample_applies_it (test_leak_check.TestLeakCheck.test_pit_sample_ignores_ex_post_ledger_but_qc_sample_applies_it) ... ok
+test_positive_control_for_qc_ledger_items_when_ledger_present (test_leak_check.TestLeakCheck.test_positive_control_for_qc_ledger_items_when_ledger_present) ... ok
+test_positive_controls_detect_each_pit_item (test_leak_check.TestLeakCheck.test_positive_controls_detect_each_pit_item) ... ok
+test_sabotaged_macro_is_caught (test_leak_check.TestLeakCheck.test_sabotaged_macro_is_caught) ... ok
+test_selection_diff (test_leak_check.TestLeakCheck.test_selection_diff) ... ok
+test_flag_after_origin_is_qc_only (test_m1_matrix.TestClassify.test_flag_after_origin_is_qc_only) ... ok
+test_flag_on_origin_day_is_not_known (test_m1_matrix.TestClassify.test_flag_on_origin_day_is_not_known) ... ok
+test_identity_open_firm_drop_counted_separately (test_m1_matrix.TestClassify.test_identity_open_firm_drop_counted_separately) ... ok
+test_known_before_origin_is_pit_known (test_m1_matrix.TestClassify.test_known_before_origin_is_pit_known) ... ok
+test_no_pit_flag_is_qc_only (test_m1_matrix.TestClassify.test_no_pit_flag_is_qc_only) ... ok
+test_origin_date (test_m1_matrix.TestClassify.test_origin_date) ... ok
+test_period_index (test_m1_matrix.TestClassify.test_period_index) ... ok
+test_priority_pit_known_over_others (test_m1_matrix.TestClassify.test_priority_pit_known_over_others) ... ok
+test_summarize_counts (test_m1_matrix.TestClassify.test_summarize_counts) ... ok
+test_target_side_only (test_m1_matrix.TestClassify.test_target_side_only) ... ok
+test_unrelated_period_gives_none (test_m1_matrix.TestClassify.test_unrelated_period_gives_none) ... ok
+test_holding_needs_period_after_evidence_and_known (test_m1_matrix.TestPitActive.test_holding_needs_period_after_evidence_and_known) ... ok
+test_released_interval_not_active (test_m1_matrix.TestPitActive.test_released_interval_not_active) ... ok
+test_scope_and_currency_must_match (test_m1_matrix.TestPitActive.test_scope_and_currency_must_match) ... ok
+test_unknown_report_context_matches_only_wildcard (test_m1_matrix.TestPitActive.test_unknown_report_context_matches_only_wildcard) ... ok
+test_until_boundary_inclusive (test_m1_matrix.TestPitActive.test_until_boundary_inclusive) ... ok
+test_F04_ce_is_raw_only (test_parse_bulk.TestCE.test_F04_ce_is_raw_only) ... ok
+test_F01_key_is_hash_not_name (test_parse_bulk.TestCheckpoint.test_F01_key_is_hash_not_name) ... ok
+test_F02_missing_or_corrupt_output_reprocessed (test_parse_bulk.TestCheckpoint.test_F02_missing_or_corrupt_output_reprocessed) ... ok
+test_atomic_no_tmp_left (test_parse_bulk.TestCheckpoint.test_atomic_no_tmp_left) ... ok
+test_F03_integer_precision (test_parse_bulk.TestNumbers.test_F03_integer_precision) ... ok
+test_basic (test_parse_bulk.TestNumbers.test_basic) ... ok
+test_decimal_not_silently_rounded (test_parse_bulk.TestNumbers.test_decimal_not_silently_rounded) ... ok
+test_missing_is_not_zero (test_parse_bulk.TestNumbers.test_missing_is_not_zero) ... ok
+test_F06_pl_mislabel_explicit (test_parse_bulk.TestSchema.test_F06_pl_mislabel_explicit) ... ok
+test_F06_unknown_header_is_quarantined (test_parse_bulk.TestSchema.test_F06_unknown_header_is_quarantined) ... ok
+test_F06_value_in_unnamed_column (test_parse_bulk.TestSchema.test_F06_value_in_unnamed_column) ... ok
+test_cf_no_space_variant (test_parse_bulk.TestSchema.test_cf_no_space_variant) ... ok
+test_known_headers (test_parse_bulk.TestSchema.test_known_headers) ... ok
+test_member_name (test_parse_bulk.TestSchema.test_member_name) ... ok
+test_scope_conflict (test_parse_bulk.TestSchema.test_scope_conflict) ... ok
+test_F05_full_raw_line_kept (test_parse_bulk.TestTraceability.test_F05_full_raw_line_kept) ... ok
+test_value_has_position (test_parse_bulk.TestTraceability.test_value_has_position) ... ok
+test_accounting_mismatch_flag_starts_at_filing_and_ends_at_amendment (test_pit_flags.TestPitFlags.test_accounting_mismatch_flag_starts_at_filing_and_ends_at_amendment) ... ok
+test_future_filings_do_not_change_past_flags (test_pit_flags.TestPitFlags.test_future_filings_do_not_change_past_flags)
+전체 데이터와 t 이전 공시만의 데이터가 t 시점 격리 집합에서 같아야 한다 — 모든 시점에서. ... ok
+test_magnitude_flag_uses_latest_version (test_pit_flags.TestPitFlags.test_magnitude_flag_uses_latest_version) ... ok
+test_non_krw_requires_exact_match (test_pit_flags.TestPitFlags.test_non_krw_requires_exact_match) ... ok
+test_positive_control_batch_ledger_would_leak (test_pit_flags.TestPitFlags.test_positive_control_batch_ledger_would_leak)
+최종 상태만 보고 만든 사후 원장을 과거 시점에 소급 적용하면 표본이 바뀐다 — 시험이 누수를 잡을 힘이 있는지 보는 양성 대조. ... ok
+test_scope_and_currency_are_separate_series (test_pit_flags.TestPitFlags.test_scope_and_currency_are_separate_series) ... ok
+test_scope_mixed_is_causal (test_pit_flags.TestPitFlags.test_scope_mixed_is_causal) ... ok
+test_CLOSEOUT_006_unpinned_holding_plus_future_amendment_is_prefix_invariant (test_prefix_invariance.TestPrefixInvariance.test_CLOSEOUT_006_unpinned_holding_plus_future_amendment_is_prefix_invariant)
+CLOSEOUT-006 1항 반례(수정 전 diff_rows=3 → 수정 후 0): 근거 접수번호 없는 일괄 지주사에 미래 정정 추가 시 과거 불변. ... ok
+test_IA_004_06_future_mutations_across_all_sources_preserve_past_pit (test_prefix_invariance.TestPrefixInvariance.test_IA_004_06_future_mutations_across_all_sources_preserve_past_pit)
+IA-004-06 + CLOSEOUT-006 3항: 원천별 독립 변이, 복합 변이, 및 양성 대조군으로 비절단 원천의 PIT 독립성 증명. ... ok
+test_e2e_catches_blanket_holding_rule (test_prefix_invariance.TestPrefixInvariance.test_e2e_catches_blanket_holding_rule)
+양성 대조: 지주사 목록 전체 기간 일괄 제외(수정 전 결함)를 흉내 낸 코드는 원천 절단 시험에서 차이가 난다. ... ok
+test_e2e_catches_full_history_grading (test_prefix_invariance.TestPrefixInvariance.test_e2e_catches_full_history_grading)
+양성 대조: 판본 판정을 전체 이력으로 되돌린 코드(수정 전 결함)는 원천 절단 시험에서 차이가 난다. ... ok
+test_e2e_truncated_rebuild_equals_full_store (test_prefix_invariance.TestPrefixInvariance.test_e2e_truncated_rebuild_equals_full_store) ... ok
+test_e2e_unverified_receipt_conflict_prefix_invariant (test_prefix_invariance.TestPrefixInvariance.test_e2e_unverified_receipt_conflict_prefix_invariant)
+CLOSEOUT-004-D2: Unverified receipt-date conflict must not cause full vs truncated store divergence. ... ok
+test_future_holding_classification_does_not_change_past (test_prefix_invariance.TestPrefixInvariance.test_future_holding_classification_does_not_change_past) ... ok
+test_future_second_original_does_not_change_past (test_prefix_invariance.TestPrefixInvariance.test_future_second_original_does_not_change_past) ... ok
+test_future_unknown_tag_amendment_does_not_change_past (test_prefix_invariance.TestPrefixInvariance.test_future_unknown_tag_amendment_does_not_change_past) ... ok
+test_truncation_requires_a_dated_receipt_before_cutoff (test_prefix_invariance.TestPrefixInvariance.test_truncation_requires_a_dated_receipt_before_cutoff) ... ok
+test_material_gap_rule (test_quarantine_guards.TestAccounting.test_material_gap_rule) ... ok
+test_cli_and_antijoin (test_quarantine_guards.TestEndToEnd.test_cli_and_antijoin) ... ok
+test_window_is_switch_through_one_year (test_quarantine_guards.TestScopeWindow.test_window_is_switch_through_one_year) ... ok
+test_full_l2_output (test_revenue_guard.RevenueGuardTest.test_full_l2_output) ... ok
+test_partition_conserves_and_keeps_source_coordinates (test_revenue_guard.RevenueGuardTest.test_partition_conserves_and_keeps_source_coordinates) ... ok
+test_A01_currency_from_source (test_store.TestStore.test_A01_currency_from_source) ... ok
+test_A02_latest_view_key_and_agreement (test_store.TestStore.test_A02_latest_view_key_and_agreement) ... ok
+test_A03_no_original_in_history_is_U (test_store.TestStore.test_A03_no_original_in_history_is_U) ... ok
+test_A03_xbrl_currency_not_inherited_for_multi_currency_firm (test_store.TestStore.test_A03_xbrl_currency_not_inherited_for_multi_currency_firm) ... ok
+test_A04_entity_class_known_only_after_known_from (test_store.TestStore.test_A04_entity_class_known_only_after_known_from) ... ok
+test_A05_attachment_only_filing_does_not_block (test_store.TestStore.test_A05_attachment_only_filing_does_not_block) ... ok
+test_A05_unrestored_amendment_blocks_old_value (test_store.TestStore.test_A05_unrestored_amendment_blocks_old_value) ... ok
+test_A07_strict_macro_blocks_scope_mixed_period (test_store.TestStore.test_A07_strict_macro_blocks_scope_mixed_period) ... ok
+test_A08_historical_identity_status_explicit (test_store.TestStore.test_A08_historical_identity_status_explicit) ... ok
+test_A08_listed_asof_and_strict_listed (test_store.TestStore.test_A08_listed_asof_and_strict_listed) ... ok
+test_A12_strict_macro_blocks_accounting_quarantine (test_store.TestStore.test_A12_strict_macro_blocks_accounting_quarantine) ... ok
+test_CLOSEOUT_006_same_year_q1_and_abnormal_fiscal_periods_quarantined (test_store.TestStore.test_CLOSEOUT_006_same_year_q1_and_abnormal_fiscal_periods_quarantined)
+CLOSEOUT-006 2항 반례(CE2 수정 전 A2 → 수정 후 U): 동년 1분기 존재만으로 12개월 확정 금지 + 분할/합병/장기공백 격리. ... ok
+test_CLOSEOUT_006_verified_holding_requires_all_evidence_fields (test_store.TestStore.test_CLOSEOUT_006_verified_holding_requires_all_evidence_fields)
+CLOSEOUT-006 1항 + P0-01: Missing file, bad SHA-256, missing quote, wrong corp_code, or wrong period_end is rejected. ... ok
+test_IA_004_01_amended_holding_evidence_period_not_assigned_first_filing (test_store.TestStore.test_IA_004_01_amended_holding_evidence_period_not_assigned_first_filing)
+IA-004-01 + CLOSEOUT-006 1항: Unpinned bulk holding stays UNVERSIONED_BULK_UNCONFIRMED/UNCONFIRMED; only full primary evidence pins known_from. ... ok
+test_IA_004_02_initial_annual_without_prior_quarantined (test_store.TestStore.test_IA_004_02_initial_annual_without_prior_quarantined)
+IA-004-02 + P1-02: Initial annual report without prior annual report is quarantined if short (source period_start) or unconfirmed length. ... ok
+test_P0_01_fake_hash_fake_quote_and_negation_rejected (test_store.TestStore.test_P0_01_fake_hash_fake_quote_and_negation_rejected)
+CLOSEOUT-007 P0-01: Well-formed fake SHA-256, absent file, hash mismatch, absent quote, and negated quote are all rejected. ... ok
+test_P0_02_pit_vs_research_eligible_revenue_separation (test_store.TestStore.test_P0_02_pit_vs_research_eligible_revenue_separation)
+CLOSEOUT-007 P0-02: Raw PIT preserves unconfirmed revenue, while research_eligible_value_asof excludes unconfirmed revenue without using ex-post holding list. ... ok
+test_P1_01_exact_store_reproducibility_verifier_and_positive_controls (test_store.TestStore.test_P1_01_exact_store_reproducibility_verifier_and_positive_controls)
+CLOSEOUT-007 P1-01: Exact typed EXCEPT ALL verifier passes on identical builds, resumes from checkpoints, and detects value/NULL/dup/macro diffs. ... ok
+test_P1_02_company_info_est_dt_mutation_and_period_length_basis (test_store.TestStore.test_P1_02_company_info_est_dt_mutation_and_period_length_basis)
+CLOSEOUT-007 P1-02: Mutating latest company_info.est_dt does NOT affect past PIT; DIRECT_SOURCE_PERIOD is separated from PRIOR_ANNUAL_12M_INTERVAL. ... ok
+test_accounting_indicator_does_not_certify_legal_status (test_store.TestStore.test_accounting_indicator_does_not_certify_legal_status) ... ok
+test_asof_original_then_amendment (test_store.TestStore.test_asof_original_then_amendment) ... ok
+test_currency_guard_catches_null_basis (test_store.TestStore.test_currency_guard_catches_null_basis) ... ok
+test_entity_membership_requires_a_prior_filing (test_store.TestStore.test_entity_membership_requires_a_prior_filing) ... ok
+test_holding_dates_hidden_until_day_after_filing (test_store.TestStore.test_holding_dates_hidden_until_day_after_filing) ... ok
+test_holding_known_from_is_actual_filing_date (test_store.TestStore.test_holding_known_from_is_actual_filing_date) ... ok
+test_holding_reconcile_identities (test_store.TestStore.test_holding_reconcile_identities) ... ok
+test_holding_revenue_not_blanket_ineligible (test_store.TestStore.test_holding_revenue_not_blanket_ineligible) ... ok
+test_holding_revenue_pit_by_period_and_known_from (test_store.TestStore.test_holding_revenue_pit_by_period_and_known_from) ... ok
+test_identity_open_firm_blocked_in_strict_macro (test_store.TestStore.test_identity_open_firm_blocked_in_strict_macro) ... ok
+test_krx_macros_absent_without_krx_dir (test_store.TestStore.test_krx_macros_absent_without_krx_dir) ... ok
+test_later_fiscal_month_cannot_remove_prior_receipt (test_store.TestStore.test_later_fiscal_month_cannot_remove_prior_receipt) ... ok
+test_ledger_wiring_covers_every_guard_file_and_macro_uses_table (test_store.TestStore.test_ledger_wiring_covers_every_guard_file_and_macro_uses_table)
+모든 격리 원장 파일이 연결표에 있고, QC 로 선언된 테이블은 실제 qc_strict_value_asof 정의에 쓰인다. ... ok
+test_magnitude_report_ledger_blocks_in_qc_macro (test_store.TestStore.test_magnitude_report_ledger_blocks_in_qc_macro)
+크기 이상 보고서 원장 격리가 실제로 QC 조회에서 값을 빼는지(이전에는 원장이 어디에도 연결되지 않았다). ... ok
+test_qc_strict_preserves_m1_firm_missing_from_g3_links (test_store.TestStore.test_qc_strict_preserves_m1_firm_missing_from_g3_links)
+CLOSEOUT-004-D3: M1-561 firm absent from G3 corp_code_links (entity.corp_code IS NULL) is preserved in qc_strict_value_asof. ... ok
+test_revenue_quarantine_auditable (test_store.TestStore.test_revenue_quarantine_auditable) ... ok
+test_sce_separate_context (test_store.TestStore.test_sce_separate_context) ... ok
+test_short_fiscal_period_and_non_dec_interim_quarantined (test_store.TestStore.test_short_fiscal_period_and_non_dec_interim_quarantined)
+CLOSEOUT-004-D1: FY-end change transitional annual (<12m) and non-Dec interim reports are causally quarantined. ... ok
+test_store_not_overwritten (test_store.TestStore.test_store_not_overwritten) ... ok
+test_store_rejects_missing_quarantine (test_store.TestStore.test_store_rejects_missing_quarantine) ... ok
+test_strict_macro_blocks_unrestored_amendment (test_store.TestStore.test_strict_macro_blocks_unrestored_amendment) ... ok
+test_strict_macro_passes_clean_values (test_store.TestStore.test_strict_macro_passes_clean_values) ... ok
+test_strict_values_survive_withholding_current_bulk_links (test_store.TestStore.test_strict_values_survive_withholding_current_bulk_links) ... ok
+test_unit_scan_report_blocked_in_strict_macro (test_store.TestStore.test_unit_scan_report_blocked_in_strict_macro) ... ok
+test_unverified_code_not_merged (test_store.TestStore.test_unverified_code_not_merged) ... ok
+test_unverified_receipt_date_conflict_does_not_poison_value_asof_or_holding (test_store.TestStore.test_unverified_receipt_date_conflict_does_not_poison_value_asof_or_holding)
+CLOSEOUT-004-D2: Unverified receipt-date conflict must not block valid versions in value_asof or alter holding_known_from. ... ok
+test_strict_excludes_unit_scan_report_and_antijoin_zero (test_unit_scan.TestGuardsIntegration.test_strict_excludes_unit_scan_report_and_antijoin_zero) ... ok
+test_nonband_strong_asset_spike_isolated_weak_is_review (test_unit_scan.TestScan.test_nonband_strong_asset_spike_isolated_weak_is_review) ... ok
+test_organic_growth_and_seasonality_not_flagged (test_unit_scan.TestScan.test_organic_growth_and_seasonality_not_flagged) ... ok
+test_revenue_only_band_goes_to_review_not_quarantine (test_unit_scan.TestScan.test_revenue_only_band_goes_to_review_not_quarantine) ... ok
+test_series_end_edge_assets_isolated (test_unit_scan.TestScan.test_series_end_edge_assets_isolated) ... ok
+test_two_consecutive_bad_reports_both_caught (test_unit_scan.TestScan.test_two_consecutive_bad_reports_both_caught) ... ok
+test_unstable_or_sparse_neighbors_do_not_decide (test_unit_scan.TestScan.test_unstable_or_sparse_neighbors_do_not_decide) ... ok
+test_values_are_never_modified (test_unit_scan.TestScan.test_values_are_never_modified) ... ok
+test_x1000_up_isolated_all_metrics (test_unit_scan.TestScan.test_x1000_up_isolated_all_metrics) ... ok
+test_x1e6_down_isolated (test_unit_scan.TestScan.test_x1e6_down_isolated) ... ok
+test_error_in_one_scope_is_scoped_to_that_scope_and_currency (test_unit_scan.TestScopeCurrencySeries.test_error_in_one_scope_is_scoped_to_that_scope_and_currency) ... ok
+test_mixed_currency_series_do_not_neighbor_each_other (test_unit_scan.TestScopeCurrencySeries.test_mixed_currency_series_do_not_neighbor_each_other) ... ok
+test_scope_switch_level_change_is_not_a_unit_error (test_unit_scan.TestScopeCurrencySeries.test_scope_switch_level_change_is_not_a_unit_error) ... ok
+test_IA_004_03_publication_date_vs_rcept_no_reversal_not_falsely_blocked (test_value_asof.TestValueAsof.test_IA_004_03_publication_date_vs_rcept_no_reversal_not_falsely_blocked) ... ok
+test_before_final_amendment_date_uses_earlier_version (test_value_asof.TestValueAsof.test_before_final_amendment_date_uses_earlier_version) ... ok
+test_same_day_attachment_only_later_filing_does_not_block (test_value_asof.TestValueAsof.test_same_day_attachment_only_later_filing_does_not_block) ... ok
+test_same_day_later_amendment_without_value_blocks (test_value_asof.TestValueAsof.test_same_day_later_amendment_without_value_blocks) ... ok
+test_same_day_two_amendments_uses_final_rcept (test_value_asof.TestValueAsof.test_same_day_two_amendments_uses_final_rcept) ... ok
+test_same_rcept_two_sources_disagree_is_conflict (test_value_asof.TestValueAsof.test_same_rcept_two_sources_disagree_is_conflict) ... ok
+test_unverified_publication_date_filing_does_not_block (test_value_asof.TestValueAsof.test_unverified_publication_date_filing_does_not_block) ... ok
+test_A04_multi_candidate_not_exact (test_versioning.TestCompare.test_A04_multi_candidate_not_exact) ... ok
+test_A06_non_krw_no_won_tolerance (test_versioning.TestCompare.test_A06_non_krw_no_won_tolerance) ... ok
+test_only_sides (test_versioning.TestCompare.test_only_sides) ... ok
+test_A01_currency_kept (test_versioning.TestCurrency.test_A01_currency_kept) ... ok
+test_A01_known_tags_unchanged (test_versioning.TestG5AuditInputs.test_A01_known_tags_unchanged) ... ok
+test_A01_unknown_tag_not_amendment (test_versioning.TestG5AuditInputs.test_A01_unknown_tag_not_amendment) ... ok
+test_A02_currency_validation (test_versioning.TestG5AuditInputs.test_A02_currency_validation) ... ok
+test_A03_earliest_is_not_assumed_original (test_versioning.TestGrade.test_A03_earliest_is_not_assumed_original) ... ok
+test_amendment_value (test_versioning.TestGrade.test_amendment_value) ... ok
+test_attachment_only_amendment_preserves_original_financial_body (test_versioning.TestGrade.test_attachment_only_amendment_preserves_original_financial_body) ... ok
+test_extension_notice_not_counted (test_versioning.TestGrade.test_extension_notice_not_counted) ... ok
+test_multiple_originals_ambiguous (test_versioning.TestGrade.test_multiple_originals_ambiguous) ... ok
+test_next_day_amendment_still_A2R (test_versioning.TestGrade.test_next_day_amendment_still_A2R) ... ok
+test_only_source_confirmed_publication_date_is_used (test_versioning.TestGrade.test_only_source_confirmed_publication_date_is_used) ... ok
+test_original_with_later_amendments (test_versioning.TestGrade.test_original_with_later_amendments) ... ok
+test_rcept_not_in_history_reason_kept (test_versioning.TestGrade.test_rcept_not_in_history_reason_kept) ... ok
+test_receipt_date_conflict_requires_source_review (test_versioning.TestGrade.test_receipt_date_conflict_requires_source_review) ... ok
+test_same_day_amendment_original_not_graded (test_versioning.TestGrade.test_same_day_amendment_original_not_graded)
+G5 증거 058630·084870: 최초와 기재정정이 같은 접수일 → 원본 등급(A2/A2R) 금지, 정정본은 B. ... ok
+test_future_filings_never_change_grade (test_versioning.TestPrefixInvariance.test_future_filings_never_change_grade) ... ok
+test_classify (test_versioning.TestTitles.test_classify) ... ok
+
+----------------------------------------------------------------------
+Ran 214 tests in 120.215s
+
+OK

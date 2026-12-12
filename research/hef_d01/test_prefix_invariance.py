@@ -90,11 +90,12 @@ class TestPrefixInvariance(unittest.TestCase):
     # ---- 1. 미래 지주사 분류
     def test_future_holding_classification_does_not_change_past(self):
         base, _, _ = self.variant(holding_rows=[])
-        # 근거 기간 2018-12 (검증된 1차 보고서 접수 2019-04-01) 인 지주사 분류를 더한다 → 2019-04-01 까지의 시점 표본은 같아야 한다
+        # 근거 기간 2018-12 (검증된 1차 보고서 원문 파일·해시·문구 일치, 접수 2019-04-01) 인 지주사 분류를 더한다 → 2019-04-01 까지의 시점 표본은 같아야 한다
         plus, _, _ = self.variant(holding_rows=[{
             "stock_code": "000004", "holding_from_period": "2018-12-31", "holding_known_from": "2019-04-30",
             "evidence_rcept_no": "20190401000100", "evidence_corp_code": "00000004",
-            "evidence_quote": "지주회사 전환", "evidence_sha256": "a" * 64,
+            "evidence_quote": "지주회사 전환 및 지분법이익 매출 포함", "evidence_sha256": self.ts.hold_sha,
+            "evidence_source_path": self.ts.hold_doc, "evidence_filed_date": "2019-04-01",
         }])
         self.assert_same_past(base, plus, ("2018-06-01", "2019-03-01", "2019-04-01"))
         # 알려진 뒤에는 근거 기간 이후 매출만 빠지고 그 이전(2017) 매출은 남는다
@@ -212,13 +213,14 @@ class TestPrefixInvariance(unittest.TestCase):
             l2_m = os.path.join(root, "l2"); shutil.copytree(self.l2, l2_m)
             guards_m = os.path.join(root, "guards"); shutil.copytree(self.guards, guards_m)
             hold_m = os.path.join(root, "holding.csv"); shutil.copy2(self.hold, hold_m)
+            shutil.copy2(self.ts.hold_doc, os.path.join(root, os.path.basename(self.ts.hold_doc)))
             return dict(m1=m1_m, g3=g3_m, g4=g4_m, krx=krx_m, l2=l2_m, guards=guards_m, hold=hold_m)
 
         def apply_mutation(kind, s):
             if kind == "company_info":
                 p = os.path.join(s["m1"], "company_info.json")
                 ci = json.load(open(p, encoding="utf-8"))
-                ci["hco"].update({"acc_mt": "03", "induty_code": "649", "corp_cls": "K", "corp_name": "미래변경사명"})
+                ci["hco"].update({"acc_mt": "03", "est_dt": "20180601", "induty_code": "649", "corp_cls": "K", "corp_name": "미래변경사명"})
                 ci["futco"] = {"corp_code": "00000999", "stock_code": "000999", "acc_mt": "12"}
                 json.dump(ci, open(p, "w", encoding="utf-8"), ensure_ascii=False)
             elif kind == "filings":
@@ -249,7 +251,8 @@ class TestPrefixInvariance(unittest.TestCase):
             elif kind == "holding":
                 rows = list(csv.DictReader(open(s["hold"], encoding="utf-8")))
                 rows.append({"stock_code": "000001", "holding_from_period": "2020-12-31", "holding_known_from": "2021-04-30",
-                             "evidence_rcept_no": "", "evidence_corp_code": "", "evidence_quote": "", "evidence_sha256": ""})
+                             "evidence_rcept_no": "", "evidence_corp_code": "", "evidence_quote": "", "evidence_sha256": "",
+                             "evidence_source_path": "", "evidence_filed_date": ""})
                 with open(s["hold"], "w", newline="", encoding="utf-8") as fh:
                     w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))
                     w.writeheader(); w.writerows(rows)

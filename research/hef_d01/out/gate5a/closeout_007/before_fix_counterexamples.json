@@ -1,0 +1,38 @@
+{
+  "P0_01_fake_hash_and_quote_before_fix": {
+    "row": [
+      [
+        "2019-04-01",
+        "VERIFIED_EVIDENCE_RECEIPT",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "지주회사 전환 및 지분법이익 매출 포함"
+      ]
+    ],
+    "bug_proven": true,
+    "note": "Well-formed fake SHA-256 (a*64) + fake quote with no primary source file was promoted to VERIFIED_EVIDENCE_RECEIPT"
+  },
+  "P0_02_pit_vs_research_eligible_before_fix": {
+    "has_research_eligible_macro": false,
+    "unconfirmed_revenue_rows_in_strict_value_asof": 0,
+    "bug_proven": true
+  },
+  "P1_02_company_info_est_dt_mutation_before_fix": {
+    "asof": "2019-06-01",
+    "diff_rows": 3,
+    "bug_proven": true,
+    "queries": {
+      "entity_class_asof": {
+        "only_full": 0,
+        "only_truncated": 0
+      },
+      "strict_value_asof": {
+        "only_full": 1,
+        "only_truncated": 0
+      },
+      "value_asof": {
+        "only_full": 2,
+        "only_truncated": 0
+      }
+    }
+  }
+}

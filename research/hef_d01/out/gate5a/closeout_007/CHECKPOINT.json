@@ -1,0 +1,92 @@
+{
+  "directive": "HEF-D01-G5A-CLOSEOUT-007",
+  "status": "FIXED_PENDING_FINAL_AUDIT",
+  "timestamp_utc": "2026-12-12T04:53:47Z",
+  "base_commit": "cf405034e90f0cb69aafc0c78db185935463bfa6",
+  "base_branch": "research/g5a-closeout-006-20261212",
+  "branch": "research/g5a-closeout-007-final-20261212",
+  "store_version": "hfvs-proto-0.6.0",
+  "external_blockers": {
+    "B1": "PARTIALLY_RECOVERED_BLOCKED_EXTERNAL",
+    "B2": {
+      "status": "BLOCKED_EXTERNAL",
+      "exact_unique_receipts": 98,
+      "estimated_dart_api_calls": 98,
+      "receipt_list": "research/hef_d01/out/gate5a/closeout_007/b2_required_dart_receipts.csv"
+    },
+    "A11": "BLOCKED_EXTERNAL"
+  },
+  "verification": {
+    "regression_tests": {
+      "total": 214,
+      "passed": 214,
+      "failed": 0
+    },
+    "exact_reproducibility_P1_01": {
+      "passed": true,
+      "base_tables": 16,
+      "schema_mismatches": 0,
+      "null_count_mismatches": 0,
+      "duplicate_count_mismatches": 0,
+      "total_diff_rows": 0,
+      "views_match": true,
+      "macros_match": true
+    },
+    "leak_check_2026_12_07": {
+      "total_leaks": 0,
+      "positive_controls_detected": 17,
+      "positive_controls_total": 17,
+      "controls_undetected": [],
+      "controls_skipped": [],
+      "pit_rows": 2127664,
+      "qc_rows": 2081558
+    },
+    "e2e_prefix_invariance": {
+      "2016-06-01": {
+        "diff_rows": 0,
+        "control": 1,
+        "strict_listed": 54151,
+        "research_eligible_listed": 53525
+      },
+      "2017-06-30": {
+        "diff_rows": 0,
+        "control": 1,
+        "strict_listed": 169156,
+        "research_eligible_listed": 167191
+      },
+      "2020-12-31": {
+        "diff_rows": 0,
+        "control": 1,
+        "strict_listed": 765038,
+        "research_eligible_listed": 757494
+      },
+      "2023-12-31": {
+        "diff_rows": 0,
+        "control": 1,
+        "strict_listed": 1361978,
+        "research_eligible_listed": 1348855
+      }
+    },
+    "p0_02_sample_separation_2026_12_07": {
+      "strict_pit_rows": 2127664,
+      "research_eligible_pit_rows": 2108369,
+      "excluded_unconfirmed_revenue_rows": 19295,
+      "distinct_firms": 551,
+      "distinct_industries": 223,
+      "distinct_years": 12
+    }
+  },
+  "local_stores_sha256": {
+    "/home/antigravity/hef_d01_runs/closeout_007/store_a.duckdb": "9839c4bec4ed9b8bb0860f33181c294a8d6e6756b9e9bfb42d51c5dc186bca43",
+    "/home/antigravity/hef_d01_runs/closeout_007/store_b.duckdb": "483923ccb298db6a36662411c9604e67a3acc1bc6fbecf9fab31038bd54b96d8"
+  },
+  "code_sha256": {
+    "research/hef_d01/build_store.py": "3ba6d533e101ed6b8a6448b78590859c79acb516ea2930c915bf924dd3aef861",
+    "research/hef_d01/prefix_invariance.py": "427cfb39fb9c82146b63cb858d13d9ef7539d833f30e872c8abbf48c24ea33fa",
+    "research/hef_d01/verify_store_reproducibility.py": "9c8cdfd0b63460d8b74b53e5487ae905d5ac64d9fe6285eeebc23f561cc721b1",
+    "research/hef_d01/final_sample_leak_check.py": "5f382dfe2c602ae3192b9d901625fe14949d62f900cac2c6187cf3342accc696",
+    "research/hef_d01/holding_reconcile.py": "eeadc44ef77e0821b7cc2c339e2d883e615ebe4d059f95ba47ab6b734a273a93",
+    "research/hef_d01/test_store.py": "13eeb66539298824a285e29036a6ac9f7094bc2b3b94f8b82534f0896532b3dc",
+    "research/hef_d01/test_prefix_invariance.py": "a842d99df62dd4ba9dede91b4563472be7d65048f507412c31bf02b772eab7d3"
+  }
+}

@@ -40,6 +40,8 @@ QUERIES = {
     "value_asof": VALUE_COLS,
     "strict_value_asof": VALUE_COLS,
     "strict_listed_value_asof": VALUE_COLS,
+    "research_eligible_value_asof": VALUE_COLS + ", revenue_comparability_status",
+    "research_eligible_listed_value_asof": VALUE_COLS + ", revenue_comparability_status",
     "entity_class_asof": "*",
 }
 
@@ -136,7 +138,7 @@ def dump(store, t, out_dir, tag, *, require_listed=False):
     paths = {}
     for q, cols in QUERIES.items():
         if not _has(con, q):
-            if q == "strict_listed_value_asof" and not require_listed:
+            if q in ("strict_listed_value_asof", "research_eligible_listed_value_asof") and not require_listed:
                 continue
             con.close()
             raise ValueError(f"required PIT query missing: {q}")

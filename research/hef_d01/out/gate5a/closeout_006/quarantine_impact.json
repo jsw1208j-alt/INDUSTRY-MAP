@@ -1,0 +1,1081 @@
+{
+  "before_closeout_005": {
+    "fact_version_total": 2209078,
+    "pit_eligible_true": 2171737,
+    "pit_eligible_false": 37341,
+    "by_grade": {
+      "A1": 1850,
+      "A2": 1933574,
+      "A2R": 3357,
+      "B": 234806,
+      "U": 35491
+    },
+    "by_grade_reason_U": {
+      "NON_DEC_FISCAL_YEAR_INTERIM": 96,
+      "NO_ORIGINAL_IN_HISTORY": 13049,
+      "SAME_DAY_AMENDMENT": 28,
+      "SHORT_FISCAL_PERIOD": 1793,
+      "SHORT_INITIAL_FISCAL_PERIOD": 3530,
+      "UNCONFIRMED_FILING_PERIOD": 7565,
+      "UNCONFIRMED_INITIAL_FISCAL_LENGTH": 9430
+    },
+    "holding_known_basis": {
+      "AMENDED_EVIDENCE_PERIOD_UNCONFIRMED": 6,
+      "FIRST_FILING_OF_EVIDENCE_PERIOD": 10,
+      "NO_FILING_FOR_EVIDENCE_PERIOD": 86
+    },
+    "holding_known_from_nonnull": 10
+  },
+  "after_closeout_006": {
+    "fact_version_total": 2209078,
+    "pit_eligible_true": 2171549,
+    "pit_eligible_false": 37529,
+    "by_grade": {
+      "A1": 1850,
+      "A2": 1933494,
+      "A2R": 3357,
+      "B": 234698,
+      "U": 35679
+    },
+    "by_grade_reason_U": {
+      "NON_DEC_FISCAL_YEAR_INTERIM": 96,
+      "NO_ORIGINAL_IN_HISTORY": 13049,
+      "SAME_DAY_AMENDMENT": 28,
+      "SHORT_FISCAL_PERIOD": 1793,
+      "SHORT_INITIAL_FISCAL_PERIOD": 3530,
+      "UNCONFIRMED_FILING_PERIOD": 7565,
+      "UNCONFIRMED_INITIAL_FISCAL_LENGTH": 9618
+    },
+    "holding_known_basis": {
+      "UNVERSIONED_BULK_UNCONFIRMED": 102
+    },
+    "holding_known_from_nonnull": 0
+  },
+  "delta_pit_eligible_true": -188,
+  "newly_quarantined_firm_periods": 2,
+  "newly_quarantined_distinct_firms": 2,
+  "newly_quarantined_total_facts": 188,
+  "holding_basis_changed_firms": [
+    {
+      "stock_code": "000070",
+      "corp_key": "00126937",
+      "corp_name": "삼양홀딩스",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "000140",
+      "corp_key": "00148993",
+      "corp_name": "하이트진로홀딩스",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "000150",
+      "corp_key": "00117212",
+      "corp_name": "두산",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": "2016-03-30",
+      "old_basis": "FIRST_FILING_OF_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "000180",
+      "corp_key": "00133335",
+      "corp_name": "성창기업지주",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "000240",
+      "corp_key": "00160047",
+      "corp_name": "한국앤컴퍼니",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": "2016-03-30",
+      "old_basis": "FIRST_FILING_OF_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "000320",
+      "corp_key": "00113508",
+      "corp_name": "노루홀딩스",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "000590",
+      "corp_key": "00149026",
+      "corp_name": "CS홀딩스",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "000640",
+      "corp_key": "00116824",
+      "corp_name": "동아제약",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "000700",
+      "corp_key": "00163691",
+      "corp_name": "유수홀딩스",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "001040",
+      "corp_key": "00148540",
+      "corp_name": "CJ",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": "2016-03-30",
+      "old_basis": "FIRST_FILING_OF_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "001630",
+      "corp_key": "00149354",
+      "corp_name": "종근당홀딩스",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "001940",
+      "corp_key": "00159740",
+      "corp_name": "KISCO홀딩스",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "002020",
+      "corp_key": "00152862",
+      "corp_name": "코오롱",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "002030",
+      "corp_key": "00138701",
+      "corp_name": "아세아",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "002620",
+      "corp_key": "00148443",
+      "corp_name": "제일파마홀딩스",
+      "holding_from_period": "2017-06-30",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "002790",
+      "corp_key": "00154462",
+      "corp_name": "아모레퍼시픽홀딩스",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "AMENDED_EVIDENCE_PERIOD_UNCONFIRMED",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "003090",
+      "corp_key": "00111810",
+      "corp_name": "대웅",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "003300",
+      "corp_key": "00162993",
+      "corp_name": "한일홀딩스",
+      "holding_from_period": "2018-09-30",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "003480",
+      "corp_key": "00163673",
+      "corp_name": "한진중공업홀딩스",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "003550",
+      "corp_key": "00120021",
+      "corp_name": "LG",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "AMENDED_EVIDENCE_PERIOD_UNCONFIRMED",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "004150",
+      "corp_key": "00171636",
+      "corp_name": "한솔홀딩스",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "004800",
+      "corp_key": "00117188",
+      "corp_name": "효성",
+      "holding_from_period": "2020-03-31",
+      "old_known_from": "2020-05-15",
+      "old_basis": "FIRST_FILING_OF_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "004840",
+      "corp_key": "00118266",
+      "corp_name": "DRB동일",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "005250",
+      "corp_key": "00108135",
+      "corp_name": "녹십자홀딩스",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "005620",
+      "corp_key": "00110495",
+      "corp_name": "대성합동지주",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "005720",
+      "corp_key": "00167192",
+      "corp_name": "넥센",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "005740",
+      "corp_key": "00153126",
+      "corp_name": "크라운해태홀딩스",
+      "holding_from_period": "2017-03-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "005810",
+      "corp_key": "00155531",
+      "corp_name": "풍산홀딩스",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "006200",
+      "corp_key": "00159254",
+      "corp_name": "한국전자홀딩스",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "006260",
+      "corp_key": "00105952",
+      "corp_name": "LS",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": "2016-03-30",
+      "old_basis": "FIRST_FILING_OF_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "006840",
+      "corp_key": "00125080",
+      "corp_name": "AK홀딩스",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "006880",
+      "corp_key": "00136402",
+      "corp_name": "신송홀딩스",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "007540",
+      "corp_key": "00130091",
+      "corp_name": "샘표",
+      "holding_from_period": "2017-03-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "007860",
+      "corp_key": "00163114",
+      "corp_name": "서연",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "008930",
+      "corp_key": "00161426",
+      "corp_name": "한미사이언스",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "009440",
+      "corp_key": "00159971",
+      "corp_name": "KC그린홀딩스",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "009970",
+      "corp_key": "00140964",
+      "corp_name": "영원무역홀딩스",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": "2016-03-30",
+      "old_basis": "FIRST_FILING_OF_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "010770",
+      "corp_key": "00155124",
+      "corp_name": "평화홀딩스",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "013570",
+      "corp_key": "00117179",
+      "corp_name": "디와이",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "014470",
+      "corp_key": "00243067",
+      "corp_name": "부방",
+      "holding_from_period": "2017-03-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "015360",
+      "corp_key": "00105101",
+      "corp_name": "INVENI",
+      "holding_from_period": "2022-03-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "015860",
+      "corp_key": "00146649",
+      "corp_name": "일진홀딩스",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "016450",
+      "corp_key": "00161976",
+      "corp_name": "한세예스24홀딩스",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "016710",
+      "corp_key": "00108940",
+      "corp_name": "대성홀딩스",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "016880",
+      "corp_key": "00143651",
+      "corp_name": "웅진",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "017810",
+      "corp_key": "00155355",
+      "corp_name": "풀무원",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "AMENDED_EVIDENCE_PERIOD_UNCONFIRMED",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "024660",
+      "corp_key": "00156044",
+      "corp_name": "하림홀딩스",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "024720",
+      "corp_key": "00203290",
+      "corp_name": "콜마홀딩스",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "025530",
+      "corp_key": "00181943",
+      "corp_name": "에스제이엠홀딩스",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "028080",
+      "corp_key": "00219440",
+      "corp_name": "휴맥스홀딩스",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "034310",
+      "corp_key": "00158316",
+      "corp_name": "NICE",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "034730",
+      "corp_key": "00181712",
+      "corp_name": "SK",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "AMENDED_EVIDENCE_PERIOD_UNCONFIRMED",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "035000",
+      "corp_key": "00140168",
+      "corp_name": "HS애드",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "035080",
+      "corp_key": "00244561",
+      "corp_name": "그래디언트",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "035610",
+      "corp_key": "00249982",
+      "corp_name": "솔본",
+      "holding_from_period": "2017-03-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "036530",
+      "corp_key": "00225159",
+      "corp_name": "SNT홀딩스",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "036710",
+      "corp_key": "00152127",
+      "corp_name": "심텍홀딩스",
+      "holding_from_period": "2017-03-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "036830",
+      "corp_key": "00247975",
+      "corp_name": "솔브레인홀딩스",
+      "holding_from_period": "2021-03-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "042420",
+      "corp_key": "00266952",
+      "corp_name": "네오위즈홀딩스",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "044820",
+      "corp_key": "00219574",
+      "corp_name": "코스맥스비티아이",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "045970",
+      "corp_key": "00271501",
+      "corp_name": "코아시아",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "054800",
+      "corp_key": "00359580",
+      "corp_name": "아이디스홀딩스",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "058650",
+      "corp_key": "00377610",
+      "corp_name": "세아홀딩스",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "060980",
+      "corp_key": "00299002",
+      "corp_name": "HL홀딩스",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "072710",
+      "corp_key": "00459871",
+      "corp_name": "농심홀딩스",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "078930",
+      "corp_key": "00500254",
+      "corp_name": "GS",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": "2016-03-30",
+      "old_basis": "FIRST_FILING_OF_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "084110",
+      "corp_key": "00228059",
+      "corp_name": "휴온스글로벌",
+      "holding_from_period": "2017-03-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "084690",
+      "corp_key": "00539274",
+      "corp_name": "대상홀딩스",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "092230",
+      "corp_key": "00587466",
+      "corp_name": "KPX홀딩스",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "096760",
+      "corp_key": "00632304",
+      "corp_name": "JW홀딩스",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "096770",
+      "corp_key": "00631518",
+      "corp_name": "SK이노베이션",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "AMENDED_EVIDENCE_PERIOD_UNCONFIRMED",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "100250",
+      "corp_key": "00646732",
+      "corp_name": "진양홀딩스",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "101060",
+      "corp_key": "00650629",
+      "corp_name": "SBS미디어홀딩스",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "102260",
+      "corp_key": "00679314",
+      "corp_name": "동성케미컬",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "121440",
+      "corp_key": "00674498",
+      "corp_name": "골프존홀딩스",
+      "holding_from_period": "2017-03-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "126560",
+      "corp_key": "00403632",
+      "corp_name": "현대퓨처넷",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "180640",
+      "corp_key": "00983040",
+      "corp_name": "한진칼",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "214310",
+      "corp_key": "00957568",
+      "corp_name": "로아앤코",
+      "holding_from_period": "2025-06-30",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "229640",
+      "corp_key": "01093007",
+      "corp_name": "LS에코에너지",
+      "holding_from_period": "2016-09-30",
+      "old_known_from": "2016-11-14",
+      "old_basis": "FIRST_FILING_OF_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "241560",
+      "corp_key": "01032486",
+      "corp_name": "두산밥캣",
+      "holding_from_period": "2016-12-31",
+      "old_known_from": null,
+      "old_basis": "AMENDED_EVIDENCE_PERIOD_UNCONFIRMED",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "241590",
+      "corp_key": "01128613",
+      "corp_name": "화승엔터프라이즈",
+      "holding_from_period": "2016-09-30",
+      "old_known_from": "2016-11-14",
+      "old_basis": "FIRST_FILING_OF_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "487570",
+      "corp_key": "01854763",
+      "corp_name": "HS효성",
+      "holding_from_period": "2024-09-30",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "499790",
+      "corp_key": "01882845",
+      "corp_name": "GS피앤엘",
+      "holding_from_period": "2024-12-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "900040",
+      "corp_key": "00695464",
+      "corp_name": "차이나그레이트스타인터내셔널리미티드",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "900050",
+      "corp_key": "00722500",
+      "corp_name": "중국원양자원유한공사",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "900070",
+      "corp_key": "00783246",
+      "corp_name": "글로벌에스엠",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "900080",
+      "corp_key": "00786331",
+      "corp_name": "에스앤씨엔진그룹리미티드",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "900090",
+      "corp_key": "00790121",
+      "corp_name": "차이나하오란리사이클링유한공사",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "900110",
+      "corp_key": "00799070",
+      "corp_name": "딥커머스",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "900120",
+      "corp_key": "00800084",
+      "corp_name": "씨엑스아이",
+      "holding_from_period": "2015-06-30",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "900130",
+      "corp_key": "00823687",
+      "corp_name": "웨이포트유한공사",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "900140",
+      "corp_key": "00838500",
+      "corp_name": "엘브이엠씨",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "900180",
+      "corp_key": "00842327",
+      "corp_name": "완리인터내셔널홀딩스",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "900250",
+      "corp_key": "01107665",
+      "corp_name": "크리스탈신소재",
+      "holding_from_period": "2015-12-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "900260",
+      "corp_key": "01139266",
+      "corp_name": "로스웰",
+      "holding_from_period": "2016-06-30",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "900270",
+      "corp_key": "01160512",
+      "corp_name": "헝셩그룹",
+      "holding_from_period": "2016-09-30",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "900280",
+      "corp_key": "01168143",
+      "corp_name": "케이만금세기차륜집단유한공사",
+      "holding_from_period": "2016-12-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "900290",
+      "corp_key": "01170962",
+      "corp_name": "GRT",
+      "holding_from_period": "2016-09-30",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "900300",
+      "corp_key": "01169434",
+      "corp_name": "오가닉티코스메틱",
+      "holding_from_period": "2016-09-30",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "900310",
+      "corp_key": "01236286",
+      "corp_name": "컬러레이",
+      "holding_from_period": "2017-06-30",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "950010",
+      "corp_key": "00599230",
+      "corp_name": "평산차업집단유한공사",
+      "holding_from_period": "2016-12-31",
+      "old_known_from": null,
+      "old_basis": "NO_FILING_FOR_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    },
+    {
+      "stock_code": "950140",
+      "corp_key": "01165739",
+      "corp_name": "잉글우드랩",
+      "holding_from_period": "2016-12-31",
+      "old_known_from": "2017-04-28",
+      "old_basis": "FIRST_FILING_OF_EVIDENCE_PERIOD",
+      "new_known_from": null,
+      "new_basis": "UNVERSIONED_BULK_UNCONFIRMED"
+    }
+  ],
+  "holding_basis_changed_count": 102
+}

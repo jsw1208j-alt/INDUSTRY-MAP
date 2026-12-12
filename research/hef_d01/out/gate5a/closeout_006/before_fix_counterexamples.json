@@ -1,0 +1,85 @@
+{
+  "counterexample_1_unpinned_holding_future_amendment_before_fix": {
+    "asof": "2019-06-01",
+    "diff_rows": 3,
+    "expected_before_fix": "> 0 (PROVES BUG)",
+    "queries": {
+      "entity_class_asof": {
+        "only_full": 1,
+        "only_truncated": 1,
+        "rows_full": 4,
+        "rows_truncated": 4,
+        "examples": [
+          [
+            "only_full",
+            "000004",
+            "00000004",
+            "UNCONFIRMED",
+            "None",
+            "None",
+            "None",
+            "None",
+            "GENERAL",
+            "None",
+            "None"
+          ],
+          [
+            "only_truncated",
+            "000004",
+            "00000004",
+            "UNCONFIRMED",
+            "None",
+            "None",
+            "None",
+            "None",
+            "HOLDING",
+            "2018-12-31",
+            "2019-04-01"
+          ]
+        ]
+      },
+      "strict_value_asof": {
+        "only_full": 1,
+        "only_truncated": 0,
+        "rows_full": 2,
+        "rows_truncated": 1,
+        "examples": [
+          [
+            "only_full",
+            "00000004",
+            "2018-12-31",
+            "CFS",
+            "ifrs-full_Revenue",
+            "cur_cum",
+            "KRW",
+            "KRW_base_unit",
+            "2019-04-01",
+            "500",
+            "OK",
+            "['A2']",
+            "['20190401000100']",
+            "['api_latest']",
+            "2019-04-01"
+          ]
+        ]
+      },
+      "value_asof": {
+        "only_full": 0,
+        "only_truncated": 0,
+        "rows_full": 2,
+        "rows_truncated": 2,
+        "examples": []
+      }
+    }
+  },
+  "counterexample_2_same_year_q1_unconfirmed_initial_fy_before_fix": {
+    "row": [
+      [
+        "A2",
+        null,
+        true
+      ]
+    ],
+    "expected_before_fix": "[('A2', None, True)] (PROVES BUG: accepted 12m FY solely from Q1 existence)"
+  }
+}

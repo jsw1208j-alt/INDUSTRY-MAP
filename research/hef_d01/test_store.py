@@ -70,8 +70,16 @@ class TestStore(unittest.TestCase):
                                 "VERIFIED_CURRENT_LINK"], "types": ["", "", "x", "", ""]}
                      ).write_csv(os.path.join(g4, "identity_grades.csv"))
         cls.hold = os.path.join(d, "holding.csv")
-        pl.DataFrame({"stock_code": ["000004"], "holding_from_period": ["2018-12-31"],
-                      "holding_known_from": ["2019-04-30"]}).write_csv(cls.hold)
+        cls.hold_sha = "a" * 64
+        pl.DataFrame({
+            "stock_code": ["000004"],
+            "holding_from_period": ["2018-12-31"],
+            "holding_known_from": ["2019-04-30"],
+            "evidence_rcept_no": ["20190401000100"],
+            "evidence_corp_code": ["00000004"],
+            "evidence_quote": ["지주회사 전환 및 지분법이익 매출 포함"],
+            "evidence_sha256": [cls.hold_sha],
+        }).write_csv(cls.hold)
         w(os.path.join(d, "fv.json"), {"cos": {"aco": [{"key": "dart|연결|KRW", "p": "4Q18", "x": {"rev": 1.0},
                                                          "available_at": "2026-11-28", "revision_id": "r"}]}})
         os.makedirs(os.path.join(l2, "values"))
@@ -191,7 +199,7 @@ class TestStore(unittest.TestCase):
 
     def test_holding_known_from_is_actual_filing_date(self):
         r = self.q("select holding_from_period, holding_known_from, holding_known_basis, holding_known_from_rule from entity where stock_code='000004'")
-        self.assertEqual(r, [("2018-12-31", "2019-04-01", "FIRST_FILING_OF_EVIDENCE_PERIOD", "2019-04-30")])
+        self.assertEqual(r, [("2018-12-31", "2019-04-01", "VERIFIED_EVIDENCE_RECEIPT", "2019-04-30")])
 
     def test_holding_revenue_pit_by_period_and_known_from(self):
         rev = lambda m, t: sorted(x[0] for x in self.q(f"select period_end from {m}('{t}') where corp_key='00000004' and item_std='ifrs-full_Revenue'"))
@@ -330,7 +338,7 @@ class TestStore(unittest.TestCase):
         pre = self.q("select screening_class from entity_class_asof('2019-04-01') where stock_code='000004'")
         post = self.q("select screening_class from entity_class_asof('2019-06-01') where stock_code='000004'")
         other = self.q("select screening_class from entity_class_asof('2019-06-01') where stock_code='000001'")
-        self.assertEqual((pre, post, other), ([("GENERAL",)], [("HOLDING",)], [("GENERAL",)]))
+        self.assertEqual((pre, post, other), ([("UNCONFIRMED",)], [("HOLDING",)], [("UNCONFIRMED",)]))
 
     def test_holding_dates_hidden_until_day_after_filing(self):
         for date, expected in [
@@ -484,29 +492,34 @@ class TestStore(unittest.TestCase):
             self.assertGreater(con.execute("SELECT count(*) FROM qc_strict_value_asof('2020-05-01') WHERE corp_key='00000001'").fetchone()[0], 0)
 
     def test_IA_004_01_amended_holding_evidence_period_not_assigned_first_filing(self):
-        """IA-004-01: When holding_from_period has an amendment and no verified evidence_rcept_no, do NOT assign min(filed_date)."""
+        """IA-004-01 + CLOSEOUT-006 1항: Unpinned bulk holding stays UNVERSIONED_BULK_UNCONFIRMED/UNCONFIRMED; only full primary evidence pins known_from."""
         m1 = os.path.join(self.d, "m1_ia004_01")
         shutil.copytree(self.args[1], m1)
         fp_path = os.path.join(m1, "filings_periodic.json")
         with open(fp_path, encoding="utf-8") as fh:
             fp = json.load(fh)
-        # Original 2019-04-01 + amendment 2019-06-15 on holding_from_period 2018-12-31
         fp["hco"].append(["20190615000200", "20190615", "[기재정정]사업보고서 (2018.12)"])
         w(fp_path, fp)
-        # Case 1: unversioned holding.csv -> holding_known_from must stay NULL (AMENDED_EVIDENCE_PERIOD_UNCONFIRMED)
+        # Case 1: unversioned bulk holding.csv -> holding_known_from NULL, screening_class UNCONFIRMED
+        hold_unpinned = os.path.join(self.d, "hold_unpinned.csv")
+        pl.DataFrame({"stock_code": ["000004"], "holding_from_period": ["2018-12-31"],
+                      "holding_known_from": ["2019-04-30"]}).write_csv(hold_unpinned)
         target1 = os.path.join(self.d, "ia004_01_unpinned.duckdb")
         subprocess.run([sys.executable, "-W", "ignore", os.path.join(HERE, "build_store.py"), target1,
-                        self.args[0], m1, self.args[2], self.args[3], self.args[4], self.args[5],
+                        self.args[0], m1, self.args[2], self.args[3], self.args[4], hold_unpinned,
                         os.path.join(self.d, "guards_s.duckdb")], check=True, capture_output=True)
         with duckdb.connect(target1, read_only=True) as con:
             self.assertEqual(con.execute("SELECT holding_known_from, holding_known_basis FROM entity WHERE stock_code='000004'").fetchall(),
-                             [(None, "AMENDED_EVIDENCE_PERIOD_UNCONFIRMED")])
+                             [(None, "UNVERSIONED_BULK_UNCONFIRMED")])
             self.assertEqual(con.execute("SELECT screening_class FROM entity_class_asof('2019-05-01') WHERE stock_code='000004'").fetchall(),
-                             [("GENERAL",)])
-        # Case 2: evidence_rcept_no pinned to the 2019-06-15 amendment -> known only after 2019-06-15, NOT 2019-04-01
+                             [("UNCONFIRMED",)])
+        # Case 2: verified primary evidence pinned to 2019-06-15 amendment -> known only after 2019-06-15
         hold_pinned = os.path.join(self.d, "hold_pinned.csv")
-        pl.DataFrame({"stock_code": ["000004"], "holding_from_period": ["2018-12-31"],
-                      "holding_known_from": ["2019-04-30"], "evidence_rcept_no": ["20190615000200"]}).write_csv(hold_pinned)
+        pl.DataFrame({
+            "stock_code": ["000004"], "holding_from_period": ["2018-12-31"], "holding_known_from": ["2019-04-30"],
+            "evidence_rcept_no": ["20190615000200"], "evidence_corp_code": ["00000004"],
+            "evidence_quote": ["정정공시 지주회사 근거"], "evidence_sha256": ["b" * 64],
+        }).write_csv(hold_pinned)
         target2 = os.path.join(self.d, "ia004_01_pinned.duckdb")
         subprocess.run([sys.executable, "-W", "ignore", os.path.join(HERE, "build_store.py"), target2,
                         self.args[0], m1, self.args[2], self.args[3], self.args[4], hold_pinned,
@@ -515,9 +528,9 @@ class TestStore(unittest.TestCase):
             self.assertEqual(con.execute("SELECT holding_known_from, holding_known_basis FROM entity WHERE stock_code='000004'").fetchall(),
                              [("2019-06-15", "VERIFIED_EVIDENCE_RECEIPT")])
             self.assertEqual(con.execute("SELECT screening_class FROM entity_class_asof('2019-05-01') WHERE stock_code='000004'").fetchall(),
-                             [("GENERAL",)])
-            self.assertEqual(con.execute("SELECT screening_class FROM entity_class_asof('2019-06-16') WHERE stock_code='000004'").fetchall(),
-                             [("HOLDING",)])
+                             [("UNCONFIRMED",)])
+            self.assertEqual(con.execute("SELECT screening_class, screening_receipt, screening_source_sha256 FROM entity_class_asof('2019-06-16') WHERE stock_code='000004'").fetchall(),
+                             [("HOLDING", "20190615000200", "b" * 64)])
 
     def test_IA_004_02_initial_annual_without_prior_quarantined(self):
         """IA-004-02: Initial annual report without prior annual report is quarantined if short (est_dt) or unconfirmed length."""
@@ -525,7 +538,7 @@ class TestStore(unittest.TestCase):
         shutil.copytree(self.args[1], m1)
         ci_path = os.path.join(m1, "company_info.json")
         ci = json.load(open(ci_path, encoding="utf-8"))
-        # newco1: established 2020-10-01 (3-month initial FY), newco2: no est_dt and no prior annual/Q1/period_start
+        # newco1: established 2020-10-01 (3-month initial FY), newco2: no est_dt and no prior annual/period_start
         ci["newco1"] = {"corp_code": "00000011", "stock_code": "000011", "acc_mt": "12", "est_dt": "20201001"}
         ci["newco2"] = {"corp_code": "00000012", "stock_code": "000012", "acc_mt": "12"}
         w(ci_path, ci)
@@ -547,6 +560,68 @@ class TestStore(unittest.TestCase):
             r2 = con.execute("SELECT grade, grade_reason, pit_eligible FROM fact_version WHERE corp_key='00000012'").fetchall()
             self.assertEqual(r1, [("U", "SHORT_INITIAL_FISCAL_PERIOD", False)])
             self.assertEqual(r2, [("U", "UNCONFIRMED_INITIAL_FISCAL_LENGTH", False)])
+
+    def test_CLOSEOUT_006_verified_holding_requires_all_evidence_fields(self):
+        """CLOSEOUT-006 1항: Missing quote, bad SHA-256, wrong corp_code, or wrong period_end is rejected (UNVERIFIED_EVIDENCE_RECEIPT)."""
+        base_row = {
+            "stock_code": "000004", "holding_from_period": "2018-12-31", "holding_known_from": "2019-04-30",
+            "evidence_rcept_no": "20190401000100", "evidence_corp_code": "00000004",
+            "evidence_quote": "지주회사", "evidence_sha256": "c" * 64,
+        }
+        bad_cases = [
+            ("empty_quote", {**base_row, "evidence_quote": ""}),
+            ("bad_sha", {**base_row, "evidence_sha256": "not-a-sha"}),
+            ("wrong_corp", {**base_row, "evidence_corp_code": "99999999"}),
+            ("wrong_period", {**base_row, "holding_from_period": "2017-12-31"}),
+        ]
+        for label, row in bad_cases:
+            with self.subTest(case=label):
+                hp = os.path.join(self.d, f"hold_bad_{label}.csv")
+                pl.DataFrame([row]).write_csv(hp)
+                tg = os.path.join(self.d, f"bad_hold_{label}.duckdb")
+                subprocess.run([sys.executable, "-W", "ignore", os.path.join(HERE, "build_store.py"), tg,
+                                self.args[0], self.args[1], self.args[2], self.args[3], self.args[4], hp,
+                                os.path.join(self.d, "guards_s.duckdb")], check=True, capture_output=True)
+                with duckdb.connect(tg, read_only=True) as con:
+                    self.assertEqual(con.execute("SELECT holding_known_from, holding_known_basis FROM entity WHERE stock_code='000004'").fetchall(),
+                                     [(None, "UNVERIFIED_EVIDENCE_RECEIPT")])
+
+    def test_CLOSEOUT_006_same_year_q1_and_abnormal_fiscal_periods_quarantined(self):
+        """CLOSEOUT-006 2항 반례(CE2 수정 전 A2 → 수정 후 U): 동년 1분기 존재만으로 12개월 확정 금지 + 분할/합병/장기공백 격리."""
+        m1 = os.path.join(self.d, "m1_c006_fy")
+        shutil.copytree(self.args[1], m1)
+        ci_p = os.path.join(m1, "company_info.json")
+        ci = json.load(open(ci_p, encoding="utf-8"))
+        ci["q1only"] = {"corp_code": "00000021", "stock_code": "000021", "acc_mt": "12"}
+        ci["spinoff"] = {"corp_code": "00000022", "stock_code": "000022", "acc_mt": "12", "est_dt": "20200701"}
+        ci["gapco"] = {"corp_code": "00000023", "stock_code": "000023", "acc_mt": "12"}
+        w(ci_p, ci)
+        fp_p = os.path.join(m1, "filings_periodic.json")
+        fp = json.load(open(fp_p, encoding="utf-8"))
+        # q1only: has 2020.03 Q1 + 2020.12 annual, NO prior annual and NO period_start -> must be quarantined!
+        fp["q1only"] = [["20200515000001", "20200515", "분기보고서 (2020.03)"], ["20210330000002", "20210330", "사업보고서 (2020.12)"]]
+        # spinoff: established 2020-07-01 even with fake period_start -> SHORT_FISCAL_PERIOD
+        fp["spinoff"] = [["20210330000003", "20210330", "사업보고서 (2020.12)"]]
+        # gapco: 2017.12 -> 2019.12 (24m gap, missing 2018.12, no period_start) -> ABNORMAL_FISCAL_PERIOD_GAP
+        fp["gapco"] = [["20180330000004", "20180330", "사업보고서 (2017.12)"], ["20200330000005", "20200330", "사업보고서 (2019.12)"]]
+        w(fp_p, fp)
+        with gzip.open(os.path.join(m1, "fshist", "q1only.json.gz"), "wt") as fh:
+            json.dump({"2020_11011": {"rcept_no": "20210330000002", "fs": "CFS", "cur": "KRW", "std": {"CIS|ifrs-full_Revenue": [100, None, None]}}}, fh)
+        with gzip.open(os.path.join(m1, "fshist", "spinoff.json.gz"), "wt") as fh:
+            json.dump({"2020_11011": {"rcept_no": "20210330000003", "fs": "CFS", "cur": "KRW", "period_start": "2020-01-01", "std": {"CIS|ifrs-full_Revenue": [100, None, None]}}}, fh)
+        with gzip.open(os.path.join(m1, "fshist", "gapco.json.gz"), "wt") as fh:
+            json.dump({"2019_11011": {"rcept_no": "20200330000005", "fs": "CFS", "cur": "KRW", "std": {"CIS|ifrs-full_Revenue": [100, None, None]}}}, fh)
+        target = os.path.join(self.d, "c006_fy.duckdb")
+        subprocess.run([sys.executable, "-W", "ignore", os.path.join(HERE, "build_store.py"), target,
+                        self.args[0], m1, self.args[2], self.args[3], self.args[4], self.args[5],
+                        os.path.join(self.d, "guards_s.duckdb")], check=True, capture_output=True)
+        with duckdb.connect(target, read_only=True) as con:
+            self.assertEqual(con.execute("SELECT grade, grade_reason, pit_eligible FROM fact_version WHERE corp_key='00000021'").fetchall(),
+                             [("U", "UNCONFIRMED_INITIAL_FISCAL_LENGTH", False)])
+            self.assertEqual(con.execute("SELECT grade, grade_reason, pit_eligible FROM fact_version WHERE corp_key='00000022'").fetchall(),
+                             [("U", "SHORT_FISCAL_PERIOD", False)])
+            self.assertEqual(con.execute("SELECT grade, grade_reason, pit_eligible FROM fact_version WHERE corp_key='00000023'").fetchall(),
+                             [("U", "ABNORMAL_FISCAL_PERIOD_GAP", False)])
 
 
 if __name__ == "__main__":

@@ -1,0 +1,87 @@
+{
+  "tables_compared": 16,
+  "total_diff_rows": 0,
+  "method": "row_sha256_multiset_diff_base_tables",
+  "per_table": {
+    "card_version": {
+      "rows_a": 110584,
+      "rows_b": 110584,
+      "diff_rows": 0
+    },
+    "entity": {
+      "rows_a": 3120,
+      "rows_b": 3120,
+      "diff_rows": 0
+    },
+    "fact_version": {
+      "rows_a": 2209078,
+      "rows_b": 2209078,
+      "diff_rows": 0
+    },
+    "filing": {
+      "rows_a": 26658,
+      "rows_b": 26658,
+      "diff_rows": 0
+    },
+    "krx_identity": {
+      "rows_a": 3119,
+      "rows_b": 3119,
+      "diff_rows": 0
+    },
+    "krx_listing": {
+      "rows_a": 3422,
+      "rows_b": 3422,
+      "diff_rows": 0
+    },
+    "ledger_wiring": {
+      "rows_a": 8,
+      "rows_b": 8,
+      "diff_rows": 0
+    },
+    "legal_observation": {
+      "rows_a": 1,
+      "rows_b": 1,
+      "diff_rows": 0
+    },
+    "pit_flag_history": {
+      "rows_a": 379,
+      "rows_b": 379,
+      "diff_rows": 0
+    },
+    "q_accounting": {
+      "rows_a": 69,
+      "rows_b": 69,
+      "diff_rows": 0
+    },
+    "q_identity_open": {
+      "rows_a": 262,
+      "rows_b": 262,
+      "diff_rows": 0
+    },
+    "q_magnitude_report": {
+      "rows_a": 13,
+      "rows_b": 13,
+      "diff_rows": 0
+    },
+    "q_scope_mixed": {
+      "rows_a": 4146,
+      "rows_b": 4146,
+      "diff_rows": 0
+    },
+    "q_unit_scan": {
+      "rows_a": 23,
+      "rows_b": 23,
+      "diff_rows": 0
+    },
+    "q_version_expost": {
+      "rows_a": 0,
+      "rows_b": 0,
+      "diff_rows": 0
+    },
+    "store_meta": {
+      "rows_a": 1,
+      "rows_b": 1,
+      "diff_rows": 0
+    }
+  }
+}

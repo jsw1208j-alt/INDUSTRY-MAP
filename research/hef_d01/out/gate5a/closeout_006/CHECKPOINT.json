@@ -1,0 +1,73 @@
+{
+  "directive": "HEF-D01-G5A-CLOSEOUT-006",
+  "status": "FIXED_PENDING_INDEPENDENT_AUDIT",
+  "timestamp_utc": "2026-12-12T04:12:02Z",
+  "base_commit": "33270392b47f1e39a720264fab2f84376bd6992a",
+  "base_branch": "research/g5a-closeout-005-20261212",
+  "branch": "research/g5a-closeout-006-20261212",
+  "external_blockers": [
+    "CLOSEOUT-004-B1",
+    "CLOSEOUT-004-B2",
+    "CLOSEOUT-004-A11"
+  ],
+  "verification": {
+    "regression_tests": {
+      "total": 210,
+      "passed": 210,
+      "failed": 0
+    },
+    "double_build_compare": {
+      "tables": 16,
+      "total_diff_rows": 0
+    },
+    "leak_check_2026_12_07": {
+      "total_leaks": 0,
+      "positive_controls_detected": 17,
+      "positive_controls_total": 17,
+      "controls_undetected": [],
+      "controls_skipped": [],
+      "pit_rows": 2127664,
+      "qc_rows": 2081558
+    },
+    "e2e_prefix_invariance": {
+      "2016-06-01": {
+        "diff_rows": 0,
+        "control": 1,
+        "strict_listed_rows": 54151
+      },
+      "2017-06-30": {
+        "diff_rows": 0,
+        "control": 1,
+        "strict_listed_rows": 169156
+      },
+      "2020-12-31": {
+        "diff_rows": 0,
+        "control": 1,
+        "strict_listed_rows": 765038
+      },
+      "2023-12-31": {
+        "diff_rows": 0,
+        "control": 1,
+        "strict_listed_rows": 1361978
+      }
+    },
+    "quarantine_impact_vs_closeout_005": {
+      "delta_pit_eligible_true": -188,
+      "newly_quarantined_firms": 2,
+      "newly_quarantined_firm_periods": 2,
+      "holding_basis_unversioned_bulk_unconfirmed": 102
+    }
+  },
+  "local_stores_sha256": {
+    "/home/antigravity/hef_d01_runs/closeout_006/store_a.duckdb": "405b4fbb72839b206026f378b839473e06a4d6c066b371d0b077cb1ed20b0385",
+    "/home/antigravity/hef_d01_runs/closeout_006/store_b.duckdb": "ee0e5b41dca9b4a3b5868709c1b9f4f4efe1d82006ae72595f4a9721e0cecbf8"
+  },
+  "code_sha256": {
+    "research/hef_d01/build_store.py": "2d25fc369e5cce0388b4f22535ceb41a9cc8fed8f705043023b1b0b878dcda51",
+    "research/hef_d01/final_sample_leak_check.py": "5f382dfe2c602ae3192b9d901625fe14949d62f900cac2c6187cf3342accc696",
+    "research/hef_d01/holding_reconcile.py": "eeadc44ef77e0821b7cc2c339e2d883e615ebe4d059f95ba47ab6b734a273a93",
+    "research/hef_d01/prefix_invariance.py": "3d6e64db3303c77b9b12f72e1211bf5aba1888373541710854db11ad3ad79654",
+    "research/hef_d01/test_store.py": "e621a21ded1ed40eda9e280a8c4283fc76299fa3e84a104c278552ac28c1c08d",
+    "research/hef_d01/test_prefix_invariance.py": "094e888a90b53da0fdedc2b406fb45b2233014caac3d59fe02e5268d4f0b9a59"
+  }
+}

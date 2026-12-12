@@ -184,7 +184,14 @@ def positive_controls(con, t):
         run("leak_holding_revenue_known_asof", sqls["leak_holding_revenue_known_asof"], ctl, nxt(hd[2]))
         run("leak_qc_holding_revenue", sqls["leak_qc_holding_revenue"], ctl)
     else:
-        out["leak_holding_revenue_known_asof"] = out["leak_qc_holding_revenue"] = "SKIPPED:지주사 없음"
+        # CLOSEOUT-006 1항: 실데이터에 1차 공시 해시로 확정된 holding_known_from 이 없으면 임시 entity 복사본으로 동일 SQL 대조 수행
+        con.execute("CREATE OR REPLACE TEMP TABLE entity AS SELECT * FROM main.entity")
+        con.execute("UPDATE temp.entity SET holding_from_period = ?, holding_known_from = ? WHERE coalesce(corp_code_561, corp_code) = ?",
+                    [base["period_end"], "2016-01-01", base["corp_key"]])
+        ctl = {**base, "item_std": "ifrs-full_Revenue"}
+        run("leak_holding_revenue_known_asof", sqls["leak_holding_revenue_known_asof"], ctl, "2016-01-02")
+        run("leak_qc_holding_revenue", sqls["leak_qc_holding_revenue"], ctl)
+        con.execute("DROP TABLE temp.entity")
     vx = con.execute("SELECT corp_key, period_end FROM q_version_expost LIMIT 1").fetchone()
     if vx:
         run("leak_qc_version_expost", sqls["leak_qc_version_expost"], {**base, "corp_key": vx[0], "period_end": vx[1]})

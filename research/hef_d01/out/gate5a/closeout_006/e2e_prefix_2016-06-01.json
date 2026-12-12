@@ -1,0 +1,61 @@
+{
+ "code_dir": "/home/antigravity/jsw1208j-alt/INDUSTRY-MAP/research/hef_d01",
+ "full_store": "/home/antigravity/hef_d01_runs/closeout_006/store_a.duckdb",
+ "asof": {
+  "2016-06-01": {
+   "source_truncation": {
+    "filings": [
+     26658,
+     2712
+    ],
+    "fshist_reports": [
+     20753,
+     678
+    ],
+    "xbrl": [
+     431,
+     2
+    ],
+    "holding": [
+     102,
+     76
+    ],
+    "build_seconds": 7
+   },
+   "queries": {
+    "entity_class_asof": {
+     "only_full": 0,
+     "only_truncated": 0,
+     "rows_full": 397,
+     "rows_truncated": 397,
+     "examples": []
+    },
+    "strict_listed_value_asof": {
+     "only_full": 0,
+     "only_truncated": 0,
+     "rows_full": 54151,
+     "rows_truncated": 54151,
+     "examples": []
+    },
+    "strict_value_asof": {
+     "only_full": 0,
+     "only_truncated": 0,
+     "rows_full": 54151,
+     "rows_truncated": 54151,
+     "examples": []
+    },
+    "value_asof": {
+     "only_full": 0,
+     "only_truncated": 0,
+     "rows_full": 54314,
+     "rows_truncated": 54314,
+     "examples": []
+    }
+   },
+   "diff_rows": 0,
+   "positive_control_diff": 1
+  }
+ },
+ "total_diff_rows": 0,
+ "controls_undetected": []
+}

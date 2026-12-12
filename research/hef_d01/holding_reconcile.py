@@ -37,10 +37,10 @@ def reconcile(con, l2_dir, asofs=DEFAULT_ASOF):
         ("STORE_OLD_BLANKET_CODE", "fact_version", f"use_restriction={OLD_CODE}", "값 행",
          q(f"SELECT count(*) FROM fact_version WHERE use_restriction='{OLD_CODE}'"), "이전 일괄 비적격 사유 코드 — 0 이어야 한다"),
         ("ENTITY_HOLDING_FIRMS", "entity", "holding_from_period 있음", "기업", q("SELECT count(*) FROM entity WHERE holding_from_period IS NOT NULL"), ""),
-        ("ENTITY_KNOWN_FROM_FILING", "entity", "holding_known_basis=FIRST_FILING_OF_EVIDENCE_PERIOD", "기업",
-         q("SELECT count(*) FROM entity WHERE holding_known_basis='FIRST_FILING_OF_EVIDENCE_PERIOD'"), "근거 기간 정기보고서의 최초 접수일을 알려진 날로 쓴 기업"),
-        ("ENTITY_NO_FILING_EVIDENCE", "entity", "holding_known_basis=NO_FILING_FOR_EVIDENCE_PERIOD", "기업",
-         q("SELECT count(*) FROM entity WHERE holding_known_basis='NO_FILING_FOR_EVIDENCE_PERIOD'"), "공시 목록에 근거 기간 보고서가 없어 시점상 알려진 날이 없음 — 사후 QC 에서만 제외"),
+        ("ENTITY_KNOWN_FROM_FILING", "entity", "holding_known_basis=VERIFIED_EVIDENCE_RECEIPT", "기업",
+         q("SELECT count(*) FROM entity WHERE holding_known_basis='VERIFIED_EVIDENCE_RECEIPT'"), "판본·법인·기간·근거 문구·원천 해시가 모두 검증된 1차 공시일을 알려진 날로 쓴 기업"),
+        ("ENTITY_NO_FILING_EVIDENCE", "entity", "holding_known_from IS NULL (미확정)", "기업",
+         q("SELECT count(*) FROM entity WHERE holding_from_period IS NOT NULL AND holding_known_from IS NULL"), "1차 공시 판본 근거가 검증되지 않아 시점상 알려진 날이 없음 — 사후 QC 에서만 제외"),
     ]
     by = con.execute(f"""SELECT CASE WHEN f.period_end >= e.holding_from_period THEN 'POST' ELSE 'PRE' END, f.source,
                                 coalesce(f.use_restriction, 'NONE'), f.pit_eligible, count(*) {BASE} GROUP BY ALL ORDER BY ALL""").fetchall()

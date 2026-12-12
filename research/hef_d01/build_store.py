@@ -141,14 +141,27 @@ def main():
     # G5-AUDIT A08: VERIFIED_CURRENT_LINK 는 '현재' 연결이다. 과거 시점 법인 식별은 기존 561(fshist 가 corp_code 단위 이력)만 근거가 있다.
     entity = entity.with_columns(pl.when(pl.col("corp_code_561").is_not_null()).then(pl.lit("FSHIST_CORP_CODE"))
                                  .otherwise(pl.lit("CURRENT_LINK_ONLY")).alias("historical_identity_status"))
-    # 지주사 근거(holding_split.py): 근거 기간만 받는다. 그 CSV 의 holding_known_from(기간 말 + 120일 규칙)은 감사용 비교값으로만 남기고,
-    # 실제로 알려진 날은 근거 공시 판본이 특정되거나(evidence_rcept_no) 해당 기간에 정정 없는 단일 원공시만 존재할 때 확정한다 (IA-004-01).
-    hold_raw = pl.read_csv(HOLD, schema_overrides={"stock_code": pl.String})
+    # 지주사 근거(holding_split.py): 일괄 근거 CSV 에는 공시 판본·원문 해시가 없다.
+    # CLOSEOUT-006 1항: 근거 공시 판본(evidence_rcept_no), 법인 동일성, 대상 회계기간, 근거 문구(evidence_quote), 원천 해시(evidence_sha256)가
+    # 모두 검증된 경우에만 holding_known_from 을 확정한다. 미래 정정공시 존재 여부로 과거 분류가 바뀌지 않는다.
+    hold_raw = pl.read_csv(HOLD, schema_overrides={
+        "stock_code": pl.String,
+        "evidence_rcept_no": pl.String,
+        "evidence_corp_code": pl.String,
+        "evidence_quote": pl.String,
+        "evidence_sha256": pl.String,
+    })
     hold_cols = ["stock_code", "holding_from_period", pl.col("holding_known_from").alias("holding_known_from_rule")]
-    if "evidence_rcept_no" in hold_raw.columns:
-        hold_cols.append(pl.col("evidence_rcept_no").cast(pl.String).alias("holding_evidence_rcept_no"))
-    else:
-        hold_cols.append(pl.lit(None, dtype=pl.String).alias("holding_evidence_rcept_no"))
+    for src_col, dst_col in (
+        ("evidence_rcept_no", "holding_evidence_rcept_no"),
+        ("evidence_corp_code", "holding_evidence_corp_code"),
+        ("evidence_quote", "holding_evidence_quote"),
+        ("evidence_sha256", "holding_evidence_sha256"),
+    ):
+        if src_col in hold_raw.columns:
+            hold_cols.append(pl.col(src_col).cast(pl.String).alias(dst_col))
+        else:
+            hold_cols.append(pl.lit(None, dtype=pl.String).alias(dst_col))
     hold = hold_raw.select(hold_cols)
     entity = entity.join(hold, on="stock_code", how="left")
     con.register("entity_df", entity.to_arrow())
@@ -168,49 +181,40 @@ def main():
                           "period_end": pe, "value_bearing": bearing})
     con.register("filing_df", pl.DataFrame(frows).to_arrow())
     con.execute("CREATE TABLE filing AS SELECT * FROM filing_df")
-    # IA-004-01: 지주사 근거가 최초로 등장한 공시 판본·공표일이 확인되지 않으면 임의의 최초 공시일을 부여하지 않는다.
-    #  1) holding_evidence_rcept_no 가 검증 공시(publication_verified)와 일치하면 그 공시의 filed_date (VERIFIED_EVIDENCE_RECEIPT)
-    #  2) 판본 미지정 일괄 근거는 해당 기간에 정정 없는 단일 원공시(count=1, NOT has_amend_tag)일 때만 확정 (FIRST_FILING_OF_EVIDENCE_PERIOD)
-    #  3) 정정 공시가 존재하는 기간은 원문 확인 전까지 NULL (AMENDED_EVIDENCE_PERIOD_UNCONFIRMED) — 사후 QC 에서만 제외
+    # CLOSEOUT-006 1항: 판본·법인·기간·근거 문구·원천 SHA-256 이 모두 검증된 1차 공시만 holding_known_from 을 확정한다.
+    # 판본 미지정 일괄 근거는 미래 정정 여부에 의존하지 않고 항상 NULL(UNVERSIONED_BULK_UNCONFIRMED)로 유지해 접두 불변성을 보장한다.
     con.execute("""ALTER TABLE entity ADD COLUMN holding_known_from VARCHAR""")
     con.execute("""ALTER TABLE entity ADD COLUMN holding_known_basis VARCHAR""")
     con.execute("""UPDATE entity SET holding_known_from = f.filed_date, holding_known_basis = 'VERIFIED_EVIDENCE_RECEIPT'
       FROM filing f
       WHERE entity.holding_evidence_rcept_no IS NOT NULL
-        AND f.stock_code = entity.stock_code AND f.rcept_no = entity.holding_evidence_rcept_no
+        AND entity.holding_evidence_quote IS NOT NULL AND length(trim(entity.holding_evidence_quote)) > 0
+        AND entity.holding_evidence_sha256 IS NOT NULL AND regexp_full_match(lower(entity.holding_evidence_sha256), '[0-9a-f]{64}')
+        AND f.stock_code = entity.stock_code
+        AND f.corp_code = coalesce(entity.holding_evidence_corp_code, entity.corp_code_561, entity.corp_code)
+        AND f.period_end = entity.holding_from_period
+        AND f.rcept_no = entity.holding_evidence_rcept_no
         AND f.publication_verified""")
-    con.execute("""UPDATE entity SET holding_known_from = k.sole_filed, holding_known_basis = 'FIRST_FILING_OF_EVIDENCE_PERIOD'
-      FROM (SELECT stock_code, period_end, min(filed_date) AS sole_filed, count(*) AS n_vb, bool_and(NOT has_amend_tag) AS unamended
-            FROM filing WHERE value_bearing AND publication_verified GROUP BY ALL) k
-      WHERE entity.holding_known_from IS NULL AND entity.holding_evidence_rcept_no IS NULL
-        AND k.stock_code = entity.stock_code AND k.period_end = entity.holding_from_period
-        AND k.n_vb = 1 AND k.unamended""")
-    con.execute("""UPDATE entity SET holding_known_basis = 'AMENDED_EVIDENCE_PERIOD_UNCONFIRMED'
-      WHERE holding_from_period IS NOT NULL AND holding_known_from IS NULL
-        AND EXISTS (SELECT 1 FROM filing f WHERE f.stock_code = entity.stock_code AND f.period_end = entity.holding_from_period
-                    AND f.value_bearing AND f.publication_verified)""")
-    con.execute("""UPDATE entity SET holding_known_basis = 'NO_FILING_FOR_EVIDENCE_PERIOD'
+    con.execute("""UPDATE entity SET holding_known_basis = 'UNVERIFIED_EVIDENCE_RECEIPT'
+      WHERE holding_from_period IS NOT NULL AND holding_known_from IS NULL AND holding_evidence_rcept_no IS NOT NULL""")
+    con.execute("""UPDATE entity SET holding_known_basis = 'UNVERSIONED_BULK_UNCONFIRMED'
       WHERE holding_from_period IS NOT NULL AND holding_known_from IS NULL AND holding_known_basis IS NULL""")
 
     # Resolve the reporting period from the actual receipt. Current fiscal metadata
     # can change years after the filing and must not decide eligibility.
-    # Causally quarantine short transitional fiscal years (e.g. FY-end change or semiannual/quarterly REITs),
-    # non-December interim reports, and initial annual reports whose 12-month length cannot be confirmed (IA-004-02).
+    # CLOSEOUT-006 2항: 동년 1분기 공시 존재만으로 최초 사업보고서의 12개월 길이를 추정하지 않는다.
+    # 원천 period_start 또는 직전 검증 사업보고서(정확히 12개월 간격)로 확인되지 않거나 설립/분할/합병으로 단축된 기간은 격리한다.
     receipt_periods = {}
     receipt_dates = {}
     annual_filings = {}
-    q1_filings = {}
     for slug, filings in fp.items():
         for receipt, filed, title in filings:
             label = classify_title(title)
             if label:
                 receipt_periods.setdefault((slug, receipt), set()).add(label[:2])
                 receipt_dates.setdefault((slug, receipt), filed)
-                if date_supported(receipt, filed):
-                    if label[0] == "사업보고서":
-                        annual_filings.setdefault(slug, []).append((filed, label[1]))
-                    elif label[0] == "분기보고서" and label[1].endswith(".03"):
-                        q1_filings.setdefault(slug, []).append((filed, label[1]))
+                if date_supported(receipt, filed) and label[0] == "사업보고서":
+                    annual_filings.setdefault(slug, []).append((filed, label[1]))
     for slug in annual_filings:
         annual_filings[slug].sort()
 
@@ -220,26 +224,28 @@ def main():
         if receipt_periods.get((slug, receipt)) != {(kind, target_ym)}:
             return None, "UNCONFIRMED_FILING_PERIOD"
         own_filed = receipt_dates.get((slug, receipt))
+        est_after_jan1 = isinstance(est_dt, str) and len(est_dt) >= 8 and est_dt[:8].isdigit() and est_dt[:8] > f"{year}0101"
         if period_start is not None:
-            if report == "11011" and period_start != f"{year}-01-01":
-                return None, "SHORT_FISCAL_PERIOD"
+            if report == "11011":
+                if period_start != f"{year}-01-01" or est_after_jan1:
+                    return None, "SHORT_FISCAL_PERIOD"
         prior_anns = [ym for fd, ym in annual_filings.get(slug, []) if own_filed and fd <= own_filed and ym < target_ym]
         if prior_anns:
             prev_ym = max(prior_anns)
             py, pm = int(prev_ym[:4]), int(prev_ym[5:7])
             ty, tm = int(year), int(month)
             if report == "11011":
-                if (ty - py) * 12 + (tm - pm) < 12:
+                span = (ty - py) * 12 + (tm - pm)
+                if span < 12 or est_after_jan1:
                     return None, "SHORT_FISCAL_PERIOD"
+                if span > 12 and period_start is None:
+                    return None, "ABNORMAL_FISCAL_PERIOD_GAP"
             elif pm != 12:
                 return None, "NON_DEC_FISCAL_YEAR_INTERIM"
         elif report == "11011" and period_start is None:
-            # IA-004-02: 직전 사업보고서가 없는 최초 사업보고서는 12개월 길이가 별도로 입증되지 않으면 통과시키지 않는다.
-            if isinstance(est_dt, str) and len(est_dt) >= 8 and est_dt[:8].isdigit() and est_dt[:8] > f"{year}0101":
+            if est_after_jan1:
                 return None, "SHORT_INITIAL_FISCAL_PERIOD"
-            has_same_year_q1 = any(own_filed and fd <= own_filed and ym == f"{year}.03" for fd, ym in q1_filings.get(slug, []))
-            if not has_same_year_q1:
-                return None, "UNCONFIRMED_INITIAL_FISCAL_LENGTH"
+            return None, "UNCONFIRMED_INITIAL_FISCAL_LENGTH"
         return f"{year}-{month}-{LAST_DAY[month]}", None
 
     rows, cur_ctx = [], {}
@@ -425,9 +431,11 @@ def main():
       SELECT f.stock_code, f.corp_code, coalesce(k.legal_class, 'UNCONFIRMED') AS entity_class,
              k.public_date AS class_disclosed_on, k.effective_date AS class_effective_from,
              k.receipt AS class_receipt, k.source_sha256 AS class_source_sha256,
-             CASE WHEN e.holding_known_from < t THEN 'HOLDING' ELSE 'GENERAL' END AS screening_class,
-             CASE WHEN e.holding_known_from < t THEN e.holding_from_period END AS holding_from_period,
-             CASE WHEN e.holding_known_from < t THEN e.holding_known_from END AS holding_known_from
+             CASE WHEN e.holding_known_from IS NOT NULL AND e.holding_known_from < t THEN 'HOLDING' ELSE 'UNCONFIRMED' END AS screening_class,
+             CASE WHEN e.holding_known_from IS NOT NULL AND e.holding_known_from < t THEN e.holding_from_period END AS holding_from_period,
+             CASE WHEN e.holding_known_from IS NOT NULL AND e.holding_known_from < t THEN e.holding_known_from END AS holding_known_from,
+             CASE WHEN e.holding_known_from IS NOT NULL AND e.holding_known_from < t THEN e.holding_evidence_rcept_no END AS screening_receipt,
+             CASE WHEN e.holding_known_from IS NOT NULL AND e.holding_known_from < t THEN e.holding_evidence_sha256 END AS screening_source_sha256
       FROM filing_entities_asof(t) f LEFT JOIN known k ON f.corp_code=k.corp_code
       LEFT JOIN entity e ON e.stock_code = f.stock_code AND e.corp_code_561 = f.corp_code""")
     # (가) 시점별 PIT 강제 조회 — t 이전에 알 수 있던 격리만 적용한다. 미래 공시가 더해져도 t 시점 결과는 변하지 않는다.

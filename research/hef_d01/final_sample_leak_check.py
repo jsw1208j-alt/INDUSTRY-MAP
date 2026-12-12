@@ -17,9 +17,11 @@
 사용: final_sample_leak_check.py STORE OUT_JSON [ASOF ...] [--sources CODE WORK L2 M1 G3 G4 FV HOLD GUARDS KRX]
 """
 import argparse
+from collections import Counter
 import json
 import os
 import sys
+import tempfile
 
 import duckdb
 
@@ -59,10 +61,11 @@ QC_ITEMS = [
      "SELECT count(*) FROM {S} s JOIN q_version_expost x ON x.corp_key=s.corp_key AND x.period_end=s.period_end"),
 ]
 DEFINITIONS = {k: d for k, d, _ in PIT_ITEMS + QC_ITEMS}
-DEFINITIONS["leak_sample_selection_diff"] = "t 이후 공시를 뺀 저장소(격리 이력 재계산)에서 만든 t 시점 표본과 전체 저장소 표본의 대칭차 행 수"
+DEFINITIONS["leak_sample_selection_diff"] = "t 이후 공시를 뺀 저장소(격리 이력 재계산)에서 만든 t 시점 표본과 전체 저장소 표본의 다중집합 대칭차 행 수"
 DEFINITIONS["leak_e2e_prefix_diff"] = "원천을 t 로 잘라 build_store 부터 다시 만든 저장소와 전체 저장소의 t 시점 조회(value_asof·strict·strict_listed·entity_class) 행 차이"
 DEFINITIONS["leak_currency_basis_global"] = "저장소 전체에서 pit_eligible 인데 통화 근거가 원천(fshist.cur)이 아니거나 통화가 비어 있는 값 행 수"
 COLS = ("corp_key, period_end, scope, item_std, value_kind, currency, unit, available_at, value, status, grades, rcepts, sources, latest_filed, stock_code")
+KEY_COLS = "corp_key, period_end, scope, item_std, value_kind, currency, unit, available_at, value, status"
 
 
 def count(con, sql, S, t):
@@ -74,24 +77,24 @@ def make_sample(con, name, macro, t):
 
 
 def sample_keys(con, macro, t):
-    return sorted(tuple(r) for r in con.execute(
-        f"SELECT corp_key, period_end, scope, item_std, value_kind, currency, unit, available_at, value, status FROM {macro}('{t}')").fetchall())
+    return sorted(tuple(r) for r in con.execute(f"SELECT {KEY_COLS} FROM {macro}('{t}')").fetchall())
 
 
 def selection_diff(a, b):
-    """두 표본(키 목록)의 대칭차 행 수."""
-    sa, sb = set(a), set(b)
-    return len(sa ^ sb)
+    """두 표본(키 목록)의 행 다중집합 대칭차 행 수 (중복 행 차이 포함, IA-004-04)."""
+    ca, cb = Counter(a), Counter(b)
+    return sum((ca - cb).values()) + sum((cb - ca).values())
 
 
-def truncated_keys(store, t, tmp_dir=None):
-    """t 이후 공시를 모두 뺀 저장소를 메모리에 다시 만들어 t 시점 PIT 표본 키를 돌려준다. 격리 이력도 잘린 데이터로 다시 계산한다."""
+def _build_truncated_con(store, t):
     full = duckdb.connect(store, read_only=True)
     defs = {n: full.execute("SELECT macro_definition FROM duckdb_functions() WHERE function_name=? AND function_type='table_macro'", [n]).fetchone()[0] for n in MACROS}
     full.close()
     tc = duckdb.connect()
-    tc.execute("SET memory_limit='3GB'")
+    tc.execute("SET memory_limit='4GB'")
     tc.execute("SET threads=2")
+    tc.execute("SET preserve_insertion_order=false")
+    tc.execute("SET temp_directory='/tmp/hef_leak_trunc'")
     tc.execute(f"ATTACH '{store}' AS src_store (READ_ONLY)")
     for tb in ("entity", "krx_listing", "krx_identity", "legal_observation"):
         tc.execute(f"CREATE TABLE {tb} AS SELECT * FROM src_store.{tb}")
@@ -100,11 +103,30 @@ def truncated_keys(store, t, tmp_dir=None):
     tc.execute("DETACH src_store")
     pit_flags.build(tc)
     for n in MACROS:
-        params = "t"
-        tc.execute(f"CREATE MACRO {n}({params}) AS TABLE {defs[n]}")
+        tc.execute(f"CREATE MACRO {n}(t) AS TABLE {defs[n]}")
+    return tc
+
+
+def truncated_keys(store, t, tmp_dir=None):
+    """t 이후 공시를 모두 뺀 저장소를 메모리에 다시 만들어 t 시점 PIT 표본 키를 돌려준다. 격리 이력도 잘린 데이터로 다시 계산한다."""
+    tc = _build_truncated_con(store, t)
     keys = sample_keys(tc, "strict_listed_value_asof", t)
     tc.close()
     return keys
+
+
+def selection_diff_vs_truncated(con, store, t):
+    """DuckDB EXCEPT ALL 다중집합 대칭차로 전체 저장소 vs t 절단 저장소 PIT 표본 차이를 계산한다 (IA-004-04, IA-004-07)."""
+    with tempfile.TemporaryDirectory(prefix="hef_sel_") as td:
+        pf = os.path.join(td, "full.parquet")
+        pt = os.path.join(td, "trunc.parquet")
+        con.execute(f"COPY (SELECT {KEY_COLS} FROM strict_listed_value_asof('{t}')) TO '{pf}' (FORMAT parquet)")
+        tc = _build_truncated_con(store, t)
+        tc.execute(f"COPY (SELECT {KEY_COLS} FROM strict_listed_value_asof('{t}')) TO '{pt}' (FORMAT parquet)")
+        oa = tc.execute(f"SELECT count(*) FROM (SELECT * FROM read_parquet('{pf}') EXCEPT ALL SELECT * FROM read_parquet('{pt}'))").fetchone()[0]
+        ob = tc.execute(f"SELECT count(*) FROM (SELECT * FROM read_parquet('{pt}') EXCEPT ALL SELECT * FROM read_parquet('{pf}'))").fetchone()[0]
+        tc.close()
+        return oa + ob
 
 
 # ---- 양성 대조: 위반을 일부러 넣은 표본에서 같은 검사가 0 이상을 내는지 ----
@@ -191,9 +213,10 @@ def run_check(store, asofs, ctl_t=None, sources=None):
         ns = argparse.Namespace(**sources)
         e2e = prefix_invariance.run(sources["code"], store, sources["work"], asofs, ns)
     con = duckdb.connect(store, read_only=True)
-    con.execute("SET memory_limit='3GB'")
+    con.execute("SET memory_limit='4GB'")
     con.execute("SET threads=2")
     con.execute("SET preserve_insertion_order=false")
+    con.execute("SET temp_directory='/tmp/hef_leak_main'")
     res = {"definitions": DEFINITIONS, "asof": {}, "global": {}, "positive_controls": {}}
     res["global"]["leak_currency_basis_global"] = con.execute(
         "SELECT count(*) FROM fact_version WHERE pit_eligible AND (currency IS NULL OR currency_basis IS DISTINCT FROM 'fshist.cur')").fetchone()[0]
@@ -207,7 +230,7 @@ def run_check(store, asofs, ctl_t=None, sources=None):
             r[k] = count(con, sql, "s", t)
         for k, _, sql in QC_ITEMS:
             r[k] = count(con, sql, "sq", t)
-        r["leak_sample_selection_diff"] = selection_diff(sample_keys(con, "strict_listed_value_asof", t), truncated_keys(store, t))
+        r["leak_sample_selection_diff"] = selection_diff_vs_truncated(con, store, t)
         if e2e:
             r["leak_e2e_prefix_diff"] = e2e["asof"][t]["diff_rows"]
         bad += sum(v for k, v in r.items() if k.startswith("leak_"))
@@ -215,8 +238,10 @@ def run_check(store, asofs, ctl_t=None, sources=None):
     ctl_t = ctl_t or (asofs[-2] if len(asofs) > 1 else asofs[-1])
     res["positive_controls"] = positive_controls(con, ctl_t)
     res["positive_controls_asof"] = ctl_t
-    full_keys = sample_keys(con, "strict_listed_value_asof", ctl_t)
-    res["positive_controls"]["leak_sample_selection_diff"] = selection_diff(full_keys, full_keys + [("X",) * 10])
+    # IA-004-04: 양성 대조는 행 추가뿐 아니라 중복 행 차이도 탐지함을 검증한다
+    sample_row = con.execute(f"SELECT {KEY_COLS} FROM strict_listed_value_asof('{ctl_t}') LIMIT 1").fetchall()
+    probe = [tuple(sample_row[0])] if sample_row else [("X",) * 10]
+    res["positive_controls"]["leak_sample_selection_diff"] = selection_diff(probe, probe + probe)
     if e2e:
         res["e2e_prefix_invariance"] = e2e
         res["positive_controls"]["leak_e2e_prefix_diff"] = int(not e2e["controls_undetected"])
@@ -225,6 +250,11 @@ def run_check(store, asofs, ctl_t=None, sources=None):
     res["total_leaks"] = bad
     con.close()
     return res
+
+
+def passed(res) -> bool:
+    """IA-004-05: 누수 0건, 미탐지 대조군 0건, 생략 대조군 0건일 때만 통과."""
+    return res["total_leaks"] == 0 and not res["controls_undetected"] and not res["controls_skipped"]
 
 
 SOURCE_KEYS = ("code", "work", "l2", "m1", "g3", "g4", "fv", "hold", "guards", "krx")
@@ -243,7 +273,7 @@ def main():
     res = run_check(store, args[2:] or DEFAULT_ASOF, sources=sources)
     json.dump(res, open(out, "w"), indent=1, ensure_ascii=False)
     print(json.dumps({k: v for k, v in res.items() if k != "definitions"}, indent=1, ensure_ascii=False))
-    sys.exit(0 if res["total_leaks"] == 0 and not res["controls_undetected"] else 3)
+    sys.exit(0 if passed(res) else 3)
 
 
 if __name__ == "__main__":

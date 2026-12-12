@@ -42,22 +42,22 @@ class TestStore(unittest.TestCase):
                     ["20200403000201", "20200403", "사업보고서 (2019.12)"]]})
         os.makedirs(os.path.join(m1, "fshist"))
         with gzip.open(os.path.join(m1, "fshist", "aco.json.gz"), "wt") as f:
-            json.dump({"2018_11011": {"rcept_no": "20200416000002", "fs": "CFS", "cur": "KRW",
+            json.dump({"2018_11011": {"rcept_no": "20200416000002", "fs": "CFS", "cur": "KRW", "period_start": "2018-01-01",
                                       "std": {"CIS|ifrs-full_ProfitLoss": [100, None, None],
                                               "SCE|ifrs-full_ProfitLoss": [70, None, None]}}}, f)
         with gzip.open(os.path.join(m1, "fshist", "uco.json.gz"), "wt") as f:
-            json.dump({"2018_11011": {"rcept_no": "20190402000009", "fs": "CFS", "cur": "USD",
+            json.dump({"2018_11011": {"rcept_no": "20190402000009", "fs": "CFS", "cur": "USD", "period_start": "2018-01-01",
                                       "std": {"BS|ifrs-full_Assets": [5, None, None]}}}, f)
         with gzip.open(os.path.join(m1, "fshist", "hco.json.gz"), "wt") as f:
-            json.dump({"2017_11011": {"rcept_no": "20180402000099", "fs": "CFS", "cur": "KRW",
+            json.dump({"2017_11011": {"rcept_no": "20180402000099", "fs": "CFS", "cur": "KRW", "period_start": "2017-01-01",
                                       "std": {"CIS|ifrs-full_Revenue": [400, None, None]}},
                        "2018_11011": {"rcept_no": "20190401000100", "fs": "CFS", "cur": "KRW",
                                       "std": {"CIS|ifrs-full_Revenue": [500, None, None]}}}, f)
         with gzip.open(os.path.join(m1, "fshist", "xco.json.gz"), "wt") as f:
-            json.dump({"2018_11011": {"rcept_no": "20190403000200", "fs": "CFS", "cur": "KRW", "std": {}},
+            json.dump({"2018_11011": {"rcept_no": "20190403000200", "fs": "CFS", "cur": "KRW", "period_start": "2018-01-01", "std": {}},
                        "2019_11011": {"rcept_no": "20200403000201", "fs": "CFS", "cur": "USD", "std": {}}}, f)
-        w(os.path.join(m1, "xbrl_restored.json"), {"aco|201812": {"rcept_no": "20190401000001", "facts": {"CFS": {"op_q": 9}}},
-                                                   "xco|201812": {"rcept_no": "20190403000200", "facts": {"CFS": {"rev_c": 7}}}})
+        w(os.path.join(m1, "xbrl_restored.json"), {"aco|201812": {"rcept_no": "20190401000001", "period_start": "2018-01-01", "facts": {"CFS": {"op_q": 9}}},
+                                                   "xco|201812": {"rcept_no": "20190403000200", "period_start": "2018-01-01", "facts": {"CFS": {"rev_c": 7}}}})
         os.makedirs(g3)
         pl.DataFrame({"stock_code": ["000001", "000002", "000003", "000004", "000005"],
                       "corp_code": ["00000001", "00000002", "00000099", "00000004", "00000005"],
@@ -430,7 +430,7 @@ class TestStore(unittest.TestCase):
         w(fp_path, fp)
         with gzip.open(os.path.join(m1, "fshist", "hco.json.gz"), "wt") as fh:
             json.dump({
-                "2017_11011": {"rcept_no": "20180402000099", "fs": "CFS", "cur": "KRW", "std": {"CIS|ifrs-full_Revenue": [400, None, None]}},
+                "2017_11011": {"rcept_no": "20180402000099", "fs": "CFS", "cur": "KRW", "period_start": "2017-01-01", "std": {"CIS|ifrs-full_Revenue": [400, None, None]}},
                 "2018_11011": {"rcept_no": "20190401000101", "fs": "CFS", "cur": "KRW", "std": {"CIS|ifrs-full_Revenue": [250, None, None]}},
                 "2019_11011": {"rcept_no": "20200330000102", "fs": "CFS", "cur": "KRW", "std": {"CIS|ifrs-full_Revenue": [600, None, None]}},
                 "2020_11012": {"rcept_no": "20200814000104", "fs": "CFS", "cur": "KRW", "std": {"CIS|ifrs-full_Revenue": [150, None, None]}},
@@ -482,6 +482,71 @@ class TestStore(unittest.TestCase):
         with duckdb.connect(target, read_only=True) as con:
             self.assertEqual(con.execute("SELECT corp_code, corp_code_561 FROM entity WHERE stock_code='000001'").fetchall(), [(None, "00000001")])
             self.assertGreater(con.execute("SELECT count(*) FROM qc_strict_value_asof('2020-05-01') WHERE corp_key='00000001'").fetchone()[0], 0)
+
+    def test_IA_004_01_amended_holding_evidence_period_not_assigned_first_filing(self):
+        """IA-004-01: When holding_from_period has an amendment and no verified evidence_rcept_no, do NOT assign min(filed_date)."""
+        m1 = os.path.join(self.d, "m1_ia004_01")
+        shutil.copytree(self.args[1], m1)
+        fp_path = os.path.join(m1, "filings_periodic.json")
+        with open(fp_path, encoding="utf-8") as fh:
+            fp = json.load(fh)
+        # Original 2019-04-01 + amendment 2019-06-15 on holding_from_period 2018-12-31
+        fp["hco"].append(["20190615000200", "20190615", "[기재정정]사업보고서 (2018.12)"])
+        w(fp_path, fp)
+        # Case 1: unversioned holding.csv -> holding_known_from must stay NULL (AMENDED_EVIDENCE_PERIOD_UNCONFIRMED)
+        target1 = os.path.join(self.d, "ia004_01_unpinned.duckdb")
+        subprocess.run([sys.executable, "-W", "ignore", os.path.join(HERE, "build_store.py"), target1,
+                        self.args[0], m1, self.args[2], self.args[3], self.args[4], self.args[5],
+                        os.path.join(self.d, "guards_s.duckdb")], check=True, capture_output=True)
+        with duckdb.connect(target1, read_only=True) as con:
+            self.assertEqual(con.execute("SELECT holding_known_from, holding_known_basis FROM entity WHERE stock_code='000004'").fetchall(),
+                             [(None, "AMENDED_EVIDENCE_PERIOD_UNCONFIRMED")])
+            self.assertEqual(con.execute("SELECT screening_class FROM entity_class_asof('2019-05-01') WHERE stock_code='000004'").fetchall(),
+                             [("GENERAL",)])
+        # Case 2: evidence_rcept_no pinned to the 2019-06-15 amendment -> known only after 2019-06-15, NOT 2019-04-01
+        hold_pinned = os.path.join(self.d, "hold_pinned.csv")
+        pl.DataFrame({"stock_code": ["000004"], "holding_from_period": ["2018-12-31"],
+                      "holding_known_from": ["2019-04-30"], "evidence_rcept_no": ["20190615000200"]}).write_csv(hold_pinned)
+        target2 = os.path.join(self.d, "ia004_01_pinned.duckdb")
+        subprocess.run([sys.executable, "-W", "ignore", os.path.join(HERE, "build_store.py"), target2,
+                        self.args[0], m1, self.args[2], self.args[3], self.args[4], hold_pinned,
+                        os.path.join(self.d, "guards_s.duckdb")], check=True, capture_output=True)
+        with duckdb.connect(target2, read_only=True) as con:
+            self.assertEqual(con.execute("SELECT holding_known_from, holding_known_basis FROM entity WHERE stock_code='000004'").fetchall(),
+                             [("2019-06-15", "VERIFIED_EVIDENCE_RECEIPT")])
+            self.assertEqual(con.execute("SELECT screening_class FROM entity_class_asof('2019-05-01') WHERE stock_code='000004'").fetchall(),
+                             [("GENERAL",)])
+            self.assertEqual(con.execute("SELECT screening_class FROM entity_class_asof('2019-06-16') WHERE stock_code='000004'").fetchall(),
+                             [("HOLDING",)])
+
+    def test_IA_004_02_initial_annual_without_prior_quarantined(self):
+        """IA-004-02: Initial annual report without prior annual report is quarantined if short (est_dt) or unconfirmed length."""
+        m1 = os.path.join(self.d, "m1_ia004_02")
+        shutil.copytree(self.args[1], m1)
+        ci_path = os.path.join(m1, "company_info.json")
+        ci = json.load(open(ci_path, encoding="utf-8"))
+        # newco1: established 2020-10-01 (3-month initial FY), newco2: no est_dt and no prior annual/Q1/period_start
+        ci["newco1"] = {"corp_code": "00000011", "stock_code": "000011", "acc_mt": "12", "est_dt": "20201001"}
+        ci["newco2"] = {"corp_code": "00000012", "stock_code": "000012", "acc_mt": "12"}
+        w(ci_path, ci)
+        fp_path = os.path.join(m1, "filings_periodic.json")
+        fp = json.load(open(fp_path, encoding="utf-8"))
+        fp["newco1"] = [["20210330000001", "20210330", "사업보고서 (2020.12)"]]
+        fp["newco2"] = [["20210330000002", "20210330", "사업보고서 (2020.12)"]]
+        w(fp_path, fp)
+        with gzip.open(os.path.join(m1, "fshist", "newco1.json.gz"), "wt") as fh:
+            json.dump({"2020_11011": {"rcept_no": "20210330000001", "fs": "CFS", "cur": "KRW", "std": {"CIS|ifrs-full_Revenue": [100, None, None]}}}, fh)
+        with gzip.open(os.path.join(m1, "fshist", "newco2.json.gz"), "wt") as fh:
+            json.dump({"2020_11011": {"rcept_no": "20210330000002", "fs": "CFS", "cur": "KRW", "std": {"CIS|ifrs-full_Revenue": [200, None, None]}}}, fh)
+        target = os.path.join(self.d, "ia004_02.duckdb")
+        subprocess.run([sys.executable, "-W", "ignore", os.path.join(HERE, "build_store.py"), target,
+                        self.args[0], m1, self.args[2], self.args[3], self.args[4], self.args[5],
+                        os.path.join(self.d, "guards_s.duckdb")], check=True, capture_output=True)
+        with duckdb.connect(target, read_only=True) as con:
+            r1 = con.execute("SELECT grade, grade_reason, pit_eligible FROM fact_version WHERE corp_key='00000011'").fetchall()
+            r2 = con.execute("SELECT grade, grade_reason, pit_eligible FROM fact_version WHERE corp_key='00000012'").fetchall()
+            self.assertEqual(r1, [("U", "SHORT_INITIAL_FISCAL_PERIOD", False)])
+            self.assertEqual(r2, [("U", "UNCONFIRMED_INITIAL_FISCAL_LENGTH", False)])
 
 
 if __name__ == "__main__":

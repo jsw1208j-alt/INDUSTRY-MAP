@@ -74,6 +74,16 @@ class TestValueAsof(unittest.TestCase):
                     ("20190503000002", "2019-05-04", True, False)])
         self.assertEqual(con.execute("select value, status from value_asof('2019-06-01')").fetchall(), [(10, "OK")])
 
+    def test_IA_004_03_publication_date_vs_rcept_no_reversal_not_falsely_blocked(self):
+        # IA-004-03 독립감사 반례: 판본 A(공표일 4/3, 접수번호 20200401000001)가 판본 B(공표일 4/2, 접수번호 20200402000001)보다 늦게 공표됨.
+        # 공표일·접수번호를 동일 행에서 선택하므로 최신 공표본 A가 잘못 차단되지 않아야 한다.
+        con = make([dict(value=100, rcept_no="20200401000001", available_at="2020-04-03"),
+                    dict(value=90, rcept_no="20200402000001", available_at="2020-04-02")],
+                   [("20200402000001", "2020-04-02", True, True),
+                    ("20200401000001", "2020-04-03", True, True)])
+        self.assertEqual(con.execute("select value, status, rcepts, latest_filed from value_asof('2020-04-10')").fetchall(),
+                         [(100, "OK", ["20200401000001"], "2020-04-03")])
+
 
 if __name__ == "__main__":
     unittest.main()

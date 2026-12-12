@@ -1,0 +1,49 @@
+{
+  "directive": "HEF-D01-G5A-CLOSEOUT-005",
+  "submission_status": "FIXED_PENDING_INDEPENDENT_AUDIT",
+  "base_commit_preserved": "cc35b51de61b03845d9b8abb9cd66d3f017ad005",
+  "branch": "research/g5a-closeout-005-20261212",
+  "code_files_count": 54,
+  "code_tree_sha256": "f5eb96b8f9f39a831dd3fb6c60c6333f594014361794c6931a99202906b7b6da",
+  "audit_items_fixed": [
+    "IA-004-01",
+    "IA-004-02",
+    "IA-004-03",
+    "IA-004-04",
+    "IA-004-05",
+    "IA-004-06",
+    "IA-004-07"
+  ],
+  "external_blockers_remaining_ceo": [
+    "CLOSEOUT-004-B1",
+    "CLOSEOUT-004-B2",
+    "G5A2-A11"
+  ],
+  "rebuilt_stores_vm": {
+    "store_a": {
+      "path": "/home/antigravity/hef_d01_runs/closeout_005/store_a.duckdb",
+      "bytes": 141832192,
+      "sha256": "a23c475b4115e46a73253dfcb928cfa0a21672b74216f4f9ce21b6142839f9a8"
+    },
+    "store_b": {
+      "path": "/home/antigravity/hef_d01_runs/closeout_005/store_b.duckdb",
+      "bytes": 141832192,
+      "sha256": "0c8606b7b7209238053a5a1a1769c458d86602826783cfb0cfe3e51db2fb9599"
+    }
+  },
+  "verification": {
+    "regression_tests": "207/207 PASS (78.97s)",
+    "duckdb_double_build_tables": 16,
+    "duckdb_double_build_diff_rows": 0,
+    "e2e_prefix_invariance_rerun_dates": [
+      "2017-06-30",
+      "2020-12-31",
+      "2023-12-31"
+    ],
+    "e2e_prefix_invariance_total_diff_rows": 0,
+    "leak_check_2026_12_07_total_leaks": 0,
+    "leak_check_2026_12_07_controls_undetected": [],
+    "leak_check_2026_12_07_controls_skipped": [],
+    "leak_check_2026_12_07_positive_controls": "17/17 DETECTED"
+  }
+}

@@ -43,8 +43,9 @@ VALUE_ASOF_SQL = f"""CREATE MACRO value_asof(t) AS TABLE
        m AS (SELECT {KEY}, max(available_at) AS a FROM e GROUP BY ALL),
        top AS (SELECT {KEY}, m.a, max(e.rcept_no) AS top_rcept
                FROM e JOIN m USING ({KEY}) WHERE e.available_at = m.a GROUP BY ALL),
-       lf AS (SELECT corp_code AS corp_key, period_end, max(filed_date) AS latest_filed, max(rcept_no) AS latest_rcept
-              FROM filing WHERE value_bearing AND publication_verified AND period_end IS NOT NULL AND filed_date < t GROUP BY ALL),
+       lf AS (SELECT corp_code AS corp_key, period_end, filed_date AS latest_filed, rcept_no AS latest_rcept
+              FROM filing WHERE value_bearing AND publication_verified AND period_end IS NOT NULL AND filed_date < t
+              QUALIFY row_number() OVER (PARTITION BY corp_code, period_end ORDER BY filed_date DESC, rcept_no DESC) = 1),
        r AS (
          SELECT e.corp_key, e.period_end, e.scope, e.item_std, e.value_kind, e.currency, e.unit, top.a AS available_at,
                 top.top_rcept,
@@ -54,8 +55,8 @@ VALUE_ASOF_SQL = f"""CREATE MACRO value_asof(t) AS TABLE
          FROM e JOIN top USING ({KEY})
          WHERE e.available_at = top.a AND e.rcept_no = top.top_rcept GROUP BY ALL)
   SELECT r.corp_key, r.period_end, r.scope, r.item_std, r.value_kind, r.currency, r.unit, r.available_at,
-         CASE WHEN lf.latest_filed > r.available_at OR lf.latest_rcept > r.top_rcept THEN NULL ELSE r.value END AS value,
-         CASE WHEN lf.latest_filed > r.available_at OR lf.latest_rcept > r.top_rcept
+         CASE WHEN (lf.latest_filed, lf.latest_rcept) > (r.available_at, r.top_rcept) THEN NULL ELSE r.value END AS value,
+         CASE WHEN (lf.latest_filed, lf.latest_rcept) > (r.available_at, r.top_rcept)
               THEN 'BLOCKED_AMENDMENT_NOT_RESTORED' ELSE r.status END AS status,
          r.grades, r.rcepts, r.sources, lf.latest_filed
   FROM r LEFT JOIN lf ON lf.corp_key = r.corp_key AND lf.period_end = r.period_end"""
@@ -141,9 +142,14 @@ def main():
     entity = entity.with_columns(pl.when(pl.col("corp_code_561").is_not_null()).then(pl.lit("FSHIST_CORP_CODE"))
                                  .otherwise(pl.lit("CURRENT_LINK_ONLY")).alias("historical_identity_status"))
     # 지주사 근거(holding_split.py): 근거 기간만 받는다. 그 CSV 의 holding_known_from(기간 말 + 120일 규칙)은 감사용 비교값으로만 남기고,
-    # 실제로 알려진 날은 아래 filing 표에서 근거 기간 정기보고서의 최초 접수일로 정한다 (CLOSEOUT-002 의무 1).
-    hold = pl.read_csv(HOLD, schema_overrides={"stock_code": pl.String}).select(
-        ["stock_code", "holding_from_period", pl.col("holding_known_from").alias("holding_known_from_rule")])
+    # 실제로 알려진 날은 근거 공시 판본이 특정되거나(evidence_rcept_no) 해당 기간에 정정 없는 단일 원공시만 존재할 때 확정한다 (IA-004-01).
+    hold_raw = pl.read_csv(HOLD, schema_overrides={"stock_code": pl.String})
+    hold_cols = ["stock_code", "holding_from_period", pl.col("holding_known_from").alias("holding_known_from_rule")]
+    if "evidence_rcept_no" in hold_raw.columns:
+        hold_cols.append(pl.col("evidence_rcept_no").cast(pl.String).alias("holding_evidence_rcept_no"))
+    else:
+        hold_cols.append(pl.lit(None, dtype=pl.String).alias("holding_evidence_rcept_no"))
+    hold = hold_raw.select(hold_cols)
     entity = entity.join(hold, on="stock_code", how="left")
     con.register("entity_df", entity.to_arrow())
     con.execute("CREATE TABLE entity AS SELECT * FROM entity_df")
@@ -162,41 +168,61 @@ def main():
                           "period_end": pe, "value_bearing": bearing})
     con.register("filing_df", pl.DataFrame(frows).to_arrow())
     con.execute("CREATE TABLE filing AS SELECT * FROM filing_df")
-    # 지주사로 알려진 날 = 근거 기간(holding_from_period) 정기보고서의 최초 접수일(값 포함 공시 중 가장 이른 것).
-    # 그 보고서가 공시 목록에 없으면 언제 알려졌는지 근거가 없으므로 NULL → 시점 조회에서는 지주사로 보지 않는다(사후 QC 에서만 제외).
-    # 최초 접수일만 쓴다(뒤 정정의 존재를 보면 미래 정보가 된다). 근거가 정정본에서 처음 생겼을 가능성은 잔여 위험으로 보고서에 적는다.
+    # IA-004-01: 지주사 근거가 최초로 등장한 공시 판본·공표일이 확인되지 않으면 임의의 최초 공시일을 부여하지 않는다.
+    #  1) holding_evidence_rcept_no 가 검증 공시(publication_verified)와 일치하면 그 공시의 filed_date (VERIFIED_EVIDENCE_RECEIPT)
+    #  2) 판본 미지정 일괄 근거는 해당 기간에 정정 없는 단일 원공시(count=1, NOT has_amend_tag)일 때만 확정 (FIRST_FILING_OF_EVIDENCE_PERIOD)
+    #  3) 정정 공시가 존재하는 기간은 원문 확인 전까지 NULL (AMENDED_EVIDENCE_PERIOD_UNCONFIRMED) — 사후 QC 에서만 제외
     con.execute("""ALTER TABLE entity ADD COLUMN holding_known_from VARCHAR""")
     con.execute("""ALTER TABLE entity ADD COLUMN holding_known_basis VARCHAR""")
-    con.execute("""UPDATE entity SET holding_known_from = k.first_filed, holding_known_basis = 'FIRST_FILING_OF_EVIDENCE_PERIOD'
-      FROM (SELECT stock_code, period_end, min(filed_date) AS first_filed FROM filing WHERE value_bearing AND publication_verified GROUP BY ALL) k
-      WHERE k.stock_code = entity.stock_code AND k.period_end = entity.holding_from_period""")
+    con.execute("""UPDATE entity SET holding_known_from = f.filed_date, holding_known_basis = 'VERIFIED_EVIDENCE_RECEIPT'
+      FROM filing f
+      WHERE entity.holding_evidence_rcept_no IS NOT NULL
+        AND f.stock_code = entity.stock_code AND f.rcept_no = entity.holding_evidence_rcept_no
+        AND f.publication_verified""")
+    con.execute("""UPDATE entity SET holding_known_from = k.sole_filed, holding_known_basis = 'FIRST_FILING_OF_EVIDENCE_PERIOD'
+      FROM (SELECT stock_code, period_end, min(filed_date) AS sole_filed, count(*) AS n_vb, bool_and(NOT has_amend_tag) AS unamended
+            FROM filing WHERE value_bearing AND publication_verified GROUP BY ALL) k
+      WHERE entity.holding_known_from IS NULL AND entity.holding_evidence_rcept_no IS NULL
+        AND k.stock_code = entity.stock_code AND k.period_end = entity.holding_from_period
+        AND k.n_vb = 1 AND k.unamended""")
+    con.execute("""UPDATE entity SET holding_known_basis = 'AMENDED_EVIDENCE_PERIOD_UNCONFIRMED'
+      WHERE holding_from_period IS NOT NULL AND holding_known_from IS NULL
+        AND EXISTS (SELECT 1 FROM filing f WHERE f.stock_code = entity.stock_code AND f.period_end = entity.holding_from_period
+                    AND f.value_bearing AND f.publication_verified)""")
     con.execute("""UPDATE entity SET holding_known_basis = 'NO_FILING_FOR_EVIDENCE_PERIOD'
-      WHERE holding_from_period IS NOT NULL AND holding_known_from IS NULL""")
+      WHERE holding_from_period IS NOT NULL AND holding_known_from IS NULL AND holding_known_basis IS NULL""")
 
     # Resolve the reporting period from the actual receipt. Current fiscal metadata
     # can change years after the filing and must not decide eligibility.
-    # Causally quarantine short transitional fiscal years (e.g. FY-end change or semiannual/quarterly REITs)
-    # and non-December interim reports using only prior verified annual filings filed <= own filing date.
+    # Causally quarantine short transitional fiscal years (e.g. FY-end change or semiannual/quarterly REITs),
+    # non-December interim reports, and initial annual reports whose 12-month length cannot be confirmed (IA-004-02).
     receipt_periods = {}
     receipt_dates = {}
     annual_filings = {}
+    q1_filings = {}
     for slug, filings in fp.items():
         for receipt, filed, title in filings:
             label = classify_title(title)
             if label:
                 receipt_periods.setdefault((slug, receipt), set()).add(label[:2])
                 receipt_dates.setdefault((slug, receipt), filed)
-                if label[0] == "사업보고서" and date_supported(receipt, filed):
-                    annual_filings.setdefault(slug, []).append((filed, label[1]))
+                if date_supported(receipt, filed):
+                    if label[0] == "사업보고서":
+                        annual_filings.setdefault(slug, []).append((filed, label[1]))
+                    elif label[0] == "분기보고서" and label[1].endswith(".03"):
+                        q1_filings.setdefault(slug, []).append((filed, label[1]))
     for slug in annual_filings:
         annual_filings[slug].sort()
 
-    def source_period(slug, receipt, year, report):
+    def source_period(slug, receipt, year, report, period_start=None, est_dt=None):
         kind, month = REPORT_CODE[report]
         target_ym = f"{year}.{month}"
         if receipt_periods.get((slug, receipt)) != {(kind, target_ym)}:
             return None, "UNCONFIRMED_FILING_PERIOD"
         own_filed = receipt_dates.get((slug, receipt))
+        if period_start is not None:
+            if report == "11011" and period_start != f"{year}-01-01":
+                return None, "SHORT_FISCAL_PERIOD"
         prior_anns = [ym for fd, ym in annual_filings.get(slug, []) if own_filed and fd <= own_filed and ym < target_ym]
         if prior_anns:
             prev_ym = max(prior_anns)
@@ -207,6 +233,13 @@ def main():
                     return None, "SHORT_FISCAL_PERIOD"
             elif pm != 12:
                 return None, "NON_DEC_FISCAL_YEAR_INTERIM"
+        elif report == "11011" and period_start is None:
+            # IA-004-02: 직전 사업보고서가 없는 최초 사업보고서는 12개월 길이가 별도로 입증되지 않으면 통과시키지 않는다.
+            if isinstance(est_dt, str) and len(est_dt) >= 8 and est_dt[:8].isdigit() and est_dt[:8] > f"{year}0101":
+                return None, "SHORT_INITIAL_FISCAL_PERIOD"
+            has_same_year_q1 = any(own_filed and fd <= own_filed and ym == f"{year}.03" for fd, ym in q1_filings.get(slug, []))
+            if not has_same_year_q1:
+                return None, "UNCONFIRMED_INITIAL_FISCAL_LENGTH"
         return f"{year}-{month}-{LAST_DAY[month]}", None
 
     rows, cur_ctx = [], {}
@@ -223,7 +256,7 @@ def main():
             q, mm = Q[rc]
             cur, unit, cur_flag = currency_unit(v.get("cur"))
             cur_ctx[(slug, y, rc)] = cur
-            pe, pe_reason = source_period(slug, v["rcept_no"], y, rc)
+            pe, pe_reason = source_period(slug, v["rcept_no"], y, rc, period_start=v.get("period_start"), est_dt=c.get("est_dt"))
             g = grade_version(v["rcept_no"], fil, y, rc) if pe else {
                 "grade": "U", "available_at": None, "original_rcept_no": None, "amend_tags": "", "reason": pe_reason}
             gx = grade_version_expost(v["rcept_no"], fil, y, rc) if pe else g
@@ -261,7 +294,7 @@ def main():
             continue
         y, mm = per[:4], per[4:]
         rc = {"03": "11013", "06": "11012", "09": "11014", "12": "11011"}.get(mm)
-        if rc is None or source_period(slug, v["rcept_no"], y, rc)[0] is None:
+        if rc is None or source_period(slug, v["rcept_no"], y, rc, period_start=v.get("period_start"), est_dt=c.get("est_dt"))[0] is None:
             continue
         g = grade_version(v["rcept_no"], fp.get(slug, []), y, rc)
         gx = grade_version_expost(v["rcept_no"], fp.get(slug, []), y, rc)

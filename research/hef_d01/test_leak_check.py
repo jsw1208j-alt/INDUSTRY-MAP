@@ -76,6 +76,18 @@ class TestLeakCheck(unittest.TestCase):
         self.assertEqual(L.selection_diff(a, a + [(3,)]), 1)
         self.assertEqual(L.selection_diff(a, [(2,), (9,)]), 2)
 
+    def test_IA_004_04_selection_diff_detects_duplicate_rows(self):
+        # IA-004-04 독립감사 반례: 중복 행이 생겨도 set 비교는 0을 반환했으나 다중집합 비교는 1을 반환해야 한다.
+        self.assertEqual(L.selection_diff([("기업A",)], [("기업A",), ("기업A",)]), 1)
+        self.assertEqual(L.selection_diff([("기업A",), ("기업A",)], [("기업A",), ("기업A",)]), 0)
+
+    def test_IA_004_05_skipped_controls_fail_passed_check(self):
+        # IA-004-05 독립감사 반례: controls_skipped가 1건 이상이면 누수 0건이어도 통과(False)할 수 없다.
+        self.assertTrue(L.passed({"total_leaks": 0, "controls_undetected": [], "controls_skipped": []}))
+        self.assertFalse(L.passed({"total_leaks": 0, "controls_undetected": [], "controls_skipped": ["leak_pit_flag_active"]}))
+        self.assertFalse(L.passed({"total_leaks": 0, "controls_undetected": ["leak_u_grade"], "controls_skipped": []}))
+        self.assertFalse(L.passed({"total_leaks": 1, "controls_undetected": [], "controls_skipped": []}))
+
 
 if __name__ == "__main__":
     unittest.main()

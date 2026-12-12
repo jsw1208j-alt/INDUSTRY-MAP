@@ -64,8 +64,9 @@ class TestPrefixInvariance(unittest.TestCase):
             json.dump(fp, fh, ensure_ascii=False)
         hold = os.path.join(v, "holding.csv")
         rows = holding_rows if holding_rows is not None else list(csv.DictReader(open(cls.hold, encoding="utf-8")))
+        fieldnames = list(rows[0].keys()) if rows else ["stock_code", "holding_from_period", "holding_known_from"]
         with open(hold, "w", newline="", encoding="utf-8") as fh:
-            w = csv.DictWriter(fh, fieldnames=["stock_code", "holding_from_period", "holding_known_from"])
+            w = csv.DictWriter(fh, fieldnames=fieldnames)
             w.writeheader()
             w.writerows(rows)
         store = os.path.join(v, "store.duckdb")
@@ -126,7 +127,10 @@ class TestPrefixInvariance(unittest.TestCase):
     def test_e2e_truncated_rebuild_equals_full_store(self):
         fut = [("hco", ["20200101000009", "20200101", "[미확인태그]사업보고서 (2017.12)"]),
                ("hco", ["20200301000009", "20200301", "[기재정정]사업보고서 (2018.12)"])]
-        store, m1, hold = self.variant(extra_filings=fut)
+        # IA-004-01: 근거 기간(2018-12-31)에 정정이 추가되므로 근거 공시 판본(20190401000100)을 명시 고정해 시점 불변성 검증
+        pinned = [{"stock_code": "000004", "holding_from_period": "2018-12-31", "holding_known_from": "2019-04-30",
+                   "evidence_rcept_no": "20190401000100"}]
+        store, m1, hold = self.variant(extra_filings=fut, holding_rows=pinned)
         r = self._e2e(store, m1, hold, HERE, ["2018-06-01", "2019-04-01", "2019-06-01", "2020-01-02", "2021-06-01"])
         self.assertEqual(r["total_diff_rows"], 0, json.dumps({t: v["queries"] for t, v in r["asof"].items()}, ensure_ascii=False)[:2000])
         self.assertEqual(r["controls_undetected"], [])
@@ -170,6 +174,90 @@ class TestPrefixInvariance(unittest.TestCase):
         r = self._e2e(store, m1, hold, HERE, ["2019-04-01", "2019-06-01", "2020-06-01"])
         self.assertEqual(r["total_diff_rows"], 0, json.dumps({t: v["queries"] for t, v in r["asof"].items()}, ensure_ascii=False)[:2000])
         self.assertEqual(r["controls_undetected"], [])
+
+    def test_IA_004_06_future_mutations_across_all_sources_preserve_past_pit(self):
+        """IA-004-06: Mutating company_info, G3, G4, KRX, L2, guards, holding, and future filings must NOT alter past PIT queries."""
+        import polars as pl
+        t_past = "2019-06-01"
+        base_dir = os.path.join(self.d, "ia004_06_base")
+        mut_dir = os.path.join(self.d, "ia004_06_mut")
+        os.makedirs(base_dir)
+        os.makedirs(mut_dir)
+
+        # Build baseline store with KRX
+        base_store = os.path.join(base_dir, "store.duckdb")
+        subprocess.run([sys.executable, "-W", "ignore", os.path.join(HERE, "build_store.py"), base_store,
+                        self.l2, self.m1, self.g3, self.g4, self.fv, self.hold, self.guards, self.ts.krx],
+                       check=True, capture_output=True)
+
+        # Create mutated copies of ALL non-truncated sources + future filings/holding
+        m1_m = os.path.join(mut_dir, "m1")
+        g3_m = os.path.join(mut_dir, "g3")
+        g4_m = os.path.join(mut_dir, "g4")
+        krx_m = os.path.join(mut_dir, "krx")
+        l2_m = os.path.join(mut_dir, "l2")
+        guards_m = os.path.join(mut_dir, "guards")
+        shutil.copytree(self.m1, m1_m)
+        shutil.copytree(self.g3, g3_m)
+        shutil.copytree(self.g4, g4_m)
+        shutil.copytree(self.ts.krx, krx_m)
+        shutil.copytree(self.l2, l2_m)
+        shutil.copytree(self.guards, guards_m)
+
+        # 1) company_info.json: mutate current acc_mt, induty_code, corp_cls, corp_name + add future firm
+        ci_p = os.path.join(m1_m, "company_info.json")
+        ci = json.load(open(ci_p, encoding="utf-8"))
+        ci["hco"].update({"acc_mt": "03", "induty_code": "649", "corp_cls": "K", "corp_name": "미래변경사명"})
+        ci["futco"] = {"corp_code": "00000999", "stock_code": "000999", "acc_mt": "12"}
+        json.dump(ci, open(ci_p, "w", encoding="utf-8"), ensure_ascii=False)
+
+        # 2) filings_periodic.json: add future amendment (2020-03-01) and future firm filing (2021-03-30)
+        fp_p = os.path.join(m1_m, "filings_periodic.json")
+        fp = json.load(open(fp_p, encoding="utf-8"))
+        fp["hco"].append(["20200301000009", "20200301", "[기재정정]사업보고서 (2017.12)"])
+        fp["futco"] = [["20210330000001", "20210330", "사업보고서 (2020.12)"]]
+        json.dump(fp, open(fp_p, "w", encoding="utf-8"), ensure_ascii=False)
+
+        # 3) G3 corp_code_links.csv & G4 identity_grades.csv: mutate current names/grades + add future firm
+        g3_df = pl.read_csv(os.path.join(g3_m, "corp_code_links.csv"), schema_overrides={"stock_code": pl.String, "corp_code": pl.String})
+        g3_df = g3_df.with_columns(pl.lit("2026-09-30").alias("bulk_last_seen"), pl.lit("변경된현재명").alias("corp_name"))
+        g3_df.write_csv(os.path.join(g3_m, "corp_code_links.csv"))
+        g4_df = pl.read_csv(os.path.join(g4_m, "identity_grades.csv"), schema_overrides={"stock_code": pl.String, "corp_code": pl.String})
+        g4_df = g4_df.with_columns(pl.lit("CONFLICT").alias("grade"))
+        g4_df.write_csv(os.path.join(g4_m, "identity_grades.csv"))
+
+        # 4) KRX: add future IPO (2020-01-01) and future delisting date change (2021-01-01, still > t_past)
+        iv_df = pl.read_csv(os.path.join(krx_m, "krx_listing_intervals.csv"), schema_overrides={"stock_code": pl.String, "start": pl.String, "end": pl.String})
+        iv_extra = pl.DataFrame({"stock_code": ["000999"], "start": ["2020-01-01"], "end": [None], "start_known": [True],
+                                 "end_kind": [None], "end_reason": [None], "name": ["미래상장"]})
+        pl.concat([iv_df, iv_extra], how="diagonal_relaxed").write_csv(os.path.join(krx_m, "krx_listing_intervals.csv"))
+
+        # 5) L2 values: mutate bulk values (must not affect PIT queries)
+        l2_p = os.path.join(l2_m, "values", "a.parquet")
+        pl.read_parquet(l2_p).with_columns((pl.col("value_int") * 999).alias("value_int")).write_parquet(l2_p)
+
+        # 6) Ex-post guards: inject future quarantine into accounting_quarantine.csv (QC only, must not affect PIT)
+        pl.DataFrame({"stock_code": ["000004"], "scope": ["CFS"], "period_end": ["2017-12-31"], "currency": ["KRW"],
+                      "kind": ["KRW_MATERIAL"]}).write_csv(os.path.join(guards_m, "accounting_quarantine.csv"))
+
+        # 7) Holding CSV: add future holding conversion for aco (2020-12-31)
+        hold_m = os.path.join(mut_dir, "holding.csv")
+        rows = list(csv.DictReader(open(self.hold, encoding="utf-8")))
+        rows.append({"stock_code": "000001", "holding_from_period": "2020-12-31", "holding_known_from": "2021-04-30"})
+        with open(hold_m, "w", newline="", encoding="utf-8") as fh:
+            w = csv.DictWriter(fh, fieldnames=["stock_code", "holding_from_period", "holding_known_from"])
+            w.writeheader()
+            w.writerows(rows)
+
+        mut_store = os.path.join(mut_dir, "store.duckdb")
+        subprocess.run([sys.executable, "-W", "ignore", os.path.join(HERE, "build_store.py"), mut_store,
+                        l2_m, m1_m, g3_m, g4_m, self.fv, hold_m, guards_m, krx_m],
+                       check=True, capture_output=True)
+
+        pa = P.dump(base_store, t_past, base_dir, "base", require_listed=True)
+        pb = P.dump(mut_store, t_past, mut_dir, "mut", require_listed=True)
+        res = P.compare(pa, pb)
+        self.assertEqual(P.diff_total(res), 0, json.dumps(res, ensure_ascii=False)[:2000])
 
 
 if __name__ == "__main__":

@@ -1,0 +1,4 @@
+blocker_id,category,status,evidence,remaining_action
+CLOSEOUT-004-B1,FROZEN_RAW_ARCHIVE,RESOLVED_PENDING_FINAL_AUDIT,frozen_938_verification.json;krx_repro_compare.json;fresh_store_repro_a_vs_b.json;fresh_store_repro_vs_prev.json;regression_214_fresh.txt;leak_check_2026-12-07_fresh.json,Independent audit confirmation only (938/938 SHA-256 + KRX 3/3 raw + 6/6 byte-identical KRX outputs + 16/16 tables 0 diff fresh double build)
+CLOSEOUT-004-B2,PRIMARY_DART_HTML,BLOCKED_EXTERNAL,../closeout_007/b2_required_dart_receipts.csv;frozen_938_verification.json,Not included in 5 frozen ZIPs; requires CEO approval for 98 targeted DART document.xml calls or raw HTML archive provision
+CLOSEOUT-004-A11,SECURITY_GOVERNANCE,BLOCKED_EXTERNAL,../closeout_007/OPEN_EXTERNAL_BLOCKERS.csv,CEO / Security owner proof of revocation and rotation for previously exposed DART API key

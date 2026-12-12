@@ -1,0 +1,114 @@
+{
+  "zips": {
+    "HANDARI_G5A_Frozen_Inputs_01_of_05.zip": {
+      "bytes": 383083784,
+      "sha256": "ce725aa16b9c089947046e51ee4455c20e72eb168b0add68410ebc0ca57de08c"
+    },
+    "HANDARI_G5A_Frozen_Inputs_02_of_05.zip": {
+      "bytes": 396774872,
+      "sha256": "5677193c7b3be89c55fb2fee1ea9b1c60ef174f5147612b340b29fccf415e61e"
+    },
+    "HANDARI_G5A_Frozen_Inputs_03_of_05.zip": {
+      "bytes": 389142656,
+      "sha256": "c44e1241b585f5c47c019b9d36904d61b6ab22cc9674d032f7a0b975f56154b7"
+    },
+    "HANDARI_G5A_Frozen_Inputs_04_of_05.zip": {
+      "bytes": 383687569,
+      "sha256": "6ef9e901b7f10b1aa031b3794305c87ee101eec1b2fc7ad85fee2b9d3cdd3b2b"
+    },
+    "HANDARI_G5A_Frozen_Inputs_05_of_05.zip": {
+      "bytes": 36123224,
+      "sha256": "e4d81f026f8720c9b6bba67791ff7f592b08ed30ca47751aa2f30c2575ed6a5a"
+    }
+  },
+  "freeze_inputs_json_inputs_map_identical_to_repo": true,
+  "frozen_938_verification": {
+    "total_expected": 938,
+    "matched": 938,
+    "mismatched_count": 0,
+    "missing_count": 0,
+    "extra_files_count": 0,
+    "by_group": {
+      "fv": {
+        "expected": 1,
+        "matched": 1
+      },
+      "g3": {
+        "expected": 10,
+        "matched": 10
+      },
+      "g4": {
+        "expected": 15,
+        "matched": 15
+      },
+      "krx_in": {
+        "expected": 3,
+        "matched": 3
+      },
+      "l1": {
+        "expected": 324,
+        "matched": 324
+      },
+      "m1": {
+        "expected": 585,
+        "matched": 585
+      }
+    }
+  },
+  "krx_raw_files_present": [
+    "krx_in/delisted.xls",
+    "krx_in/listed.xls",
+    "krx_in/new_listing.xls"
+  ],
+  "dart_primary_html_xml_files_present": [],
+  "diff_vs_previously_restored": {
+    "fv": {
+      "frozen_total": 1,
+      "byte_identical_to_restored": 1,
+      "byte_diff_vs_restored": 0,
+      "only_in_frozen_not_in_restored": 0,
+      "diff_examples": [],
+      "only_in_frozen_examples": []
+    },
+    "l1": {
+      "frozen_total": 324,
+      "byte_identical_to_restored": 322,
+      "byte_diff_vs_restored": 1,
+      "only_in_frozen_not_in_restored": 1,
+      "diff_examples": [
+        "checkpoint_ledger.jsonl"
+      ],
+      "only_in_frozen_examples": [
+        "run.log"
+      ]
+    },
+    "m1": {
+      "frozen_total": 585,
+      "byte_identical_to_restored": 585,
+      "byte_diff_vs_restored": 0,
+      "only_in_frozen_not_in_restored": 0,
+      "diff_examples": [],
+      "only_in_frozen_examples": []
+    },
+    "g3": {
+      "frozen_total": 10,
+      "byte_identical_to_restored": 9,
+      "byte_diff_vs_restored": 0,
+      "only_in_frozen_not_in_restored": 1,
+      "diff_examples": [],
+      "only_in_frozen_examples": [
+        "run.out"
+      ]
+    },
+    "g4": {
+      "frozen_total": 15,
+      "byte_identical_to_restored": 14,
+      "byte_diff_vs_restored": 0,
+      "only_in_frozen_not_in_restored": 1,
+      "diff_examples": [],
+      "only_in_frozen_examples": [
+        "metrics.out"
+      ]
+    }
+  }
+}

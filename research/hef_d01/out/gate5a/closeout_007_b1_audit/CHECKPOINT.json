@@ -1,0 +1,36 @@
+{
+  "directive": "HEF-D01-G5A-CLOSEOUT-007-B1-ARCHIVE-AUDIT",
+  "status": "B1_RESOLVED_PENDING_FINAL_AUDIT",
+  "timestamp_utc": "2026-12-12T06:32:43Z",
+  "frozen_code_commit": "c18775878eb05c797f991bebb8ff0c9ed197315a",
+  "code_changes_count": 0,
+  "branch": "research/g5a-closeout-007-final-20261212",
+  "drive_folder_id": "1XahHOuEOxOs0FcvoSsS9K2PwNAo1LxRy",
+  "frozen_938_matched": 938,
+  "frozen_938_total": 938,
+  "krx_raw_recovered": [
+    "krx_in/delisted.xls",
+    "krx_in/listed.xls",
+    "krx_in/new_listing.xls"
+  ],
+  "krx_derived_byte_identical": "6/6",
+  "fresh_double_build_diff_rows": 0,
+  "fresh_vs_prev_restored_diff_rows": 0,
+  "regression_tests": {
+    "passed": 214,
+    "total": 214
+  },
+  "leak_check_2026_12_07": {
+    "total_leaks": 0,
+    "positive_controls": "17/17"
+  },
+  "blockers": {
+    "CLOSEOUT-004-B1": "RESOLVED_PENDING_FINAL_AUDIT",
+    "CLOSEOUT-004-B2": "BLOCKED_EXTERNAL",
+    "CLOSEOUT-004-A11": "BLOCKED_EXTERNAL"
+  },
+  "fresh_stores_sha256": {
+    "/home/antigravity/hef_d01_runs/closeout_007_b1_fresh/fresh_a/store_a.duckdb": "787398d58a8f02be4e013960c398148256298fb46bb1746f75d14123fa9d3b62",
+    "/home/antigravity/hef_d01_runs/closeout_007_b1_fresh/fresh_b/store_b.duckdb": "f518b4ed6de5dcd8f74c8e9eedfd27e514dbd3434e8856800fd90edb09afd73f"
+  }
+}

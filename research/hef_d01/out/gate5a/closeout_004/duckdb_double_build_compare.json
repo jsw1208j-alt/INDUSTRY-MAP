@@ -1,0 +1,86 @@
+{
+ "tables_compared": 16,
+ "total_diff_rows": 0,
+ "tables": {
+  "card_version": {
+   "rows": 110584,
+   "only_a": 0,
+   "only_b": 0
+  },
+  "entity": {
+   "rows": 3120,
+   "only_a": 0,
+   "only_b": 0
+  },
+  "fact_version": {
+   "rows": 2209086,
+   "only_a": 0,
+   "only_b": 0
+  },
+  "filing": {
+   "rows": 26658,
+   "only_a": 0,
+   "only_b": 0
+  },
+  "krx_identity": {
+   "rows": 3119,
+   "only_a": 0,
+   "only_b": 0
+  },
+  "krx_listing": {
+   "rows": 3422,
+   "only_a": 0,
+   "only_b": 0
+  },
+  "ledger_wiring": {
+   "rows": 8,
+   "only_a": 0,
+   "only_b": 0
+  },
+  "legal_observation": {
+   "rows": 1,
+   "only_a": 0,
+   "only_b": 0
+  },
+  "pit_flag_history": {
+   "rows": 389,
+   "only_a": 0,
+   "only_b": 0
+  },
+  "q_accounting": {
+   "rows": 69,
+   "only_a": 0,
+   "only_b": 0
+  },
+  "q_identity_open": {
+   "rows": 262,
+   "only_a": 0,
+   "only_b": 0
+  },
+  "q_magnitude_report": {
+   "rows": 13,
+   "only_a": 0,
+   "only_b": 0
+  },
+  "q_scope_mixed": {
+   "rows": 4146,
+   "only_a": 0,
+   "only_b": 0
+  },
+  "q_unit_scan": {
+   "rows": 23,
+   "only_a": 0,
+   "only_b": 0
+  },
+  "q_version_expost": {
+   "rows": 0,
+   "only_a": 0,
+   "only_b": 0
+  },
+  "store_meta": {
+   "rows": 1,
+   "only_a": 0,
+   "only_b": 0
+  }
+ }
+}

@@ -1,0 +1,83 @@
+{
+  "directive": "HEF-D01-G5A-CLOSEOUT-004",
+  "verdict": "HOLD",
+  "reason_for_hold": [
+    "CLOSEOUT-004-B1: 5 frozen ZIPs (~1.64GB), candidate DuckDB, pilot100 public_cache, and 3 raw KRX .xls files not present in GitHub/VM",
+    "CLOSEOUT-004-B2: Primary DART HTML cache for Samsung 10 / Hyosung 27 filings not available (new unapproved DART collection prohibited)",
+    "G5A2-A11: CEO proof of previously exposed DART API key rotation/revocation pending"
+  ],
+  "branch": "research/g5a-closeout-004-20261211",
+  "base_branch_preserved": "research/g5a-receipt-date-audit-20261211",
+  "base_commit": "b21fdf3fb5139708ccb2bda0c1e41c1c2bbccaf7",
+  "code_files_count": 54,
+  "code_tree_sha256": "fce7c4e83c1e997b709e5537356faf0c51e19913f77d828cec4183abec7432eb",
+  "frozen_inputs": {
+    "fv": {
+      "files": 1,
+      "matched": 1,
+      "tree_sha256": "2280c2f5d3af802ae58d16e458b38b677203acb2111166e1b51e9d104481604e",
+      "source": "origin/hef-t01/reopen-pit:data/pit/fin_versions.json"
+    },
+    "m1": {
+      "files": 585,
+      "matched": 585,
+      "tree_sha256": "71a4ac2f212c45cb4f76881e4c42174b66b47e54cc7c9a48edb9c12fcad546e0",
+      "source": "origin/research/m1-data:research/m1/out"
+    },
+    "g3": {
+      "data_files": 9,
+      "matched": 9,
+      "source": "research/hef_d01/out/gate3"
+    },
+    "g4": {
+      "data_files": 14,
+      "matched": 14,
+      "source": "research/hef_d01/out/gate4"
+    },
+    "l1_parquet": {
+      "files": 322,
+      "byte_sha256_matched": 322,
+      "source": "GitHub Release dart-bulk-raw-v1.0 (176 ZIPs -> run_parse.py)"
+    },
+    "krx_in_raw": {
+      "files": 3,
+      "matched": 0,
+      "status": "BLOCKED_NOT_IN_REPO_OR_VM",
+      "derived_used": "research/hef_d01/out/gate5a/krx"
+    }
+  },
+  "rebuilt_stores_vm": {
+    "run_a": {
+      "path": "/home/antigravity/hef_d01_runs/run_a/store.duckdb",
+      "bytes": 141307904,
+      "sha256": "91d0906705314c3d9c80ab0af47563aed1c12f0707126b7784feee90e54326bb"
+    },
+    "run_b": {
+      "path": "/home/antigravity/hef_d01_runs/run_b/store.duckdb",
+      "bytes": 141307904,
+      "sha256": "30c6ecffdbbacc5a8c2a39d1dc4754d925bbb6ae6262068b38a219c2ce4fe518"
+    }
+  },
+  "verification": {
+    "regression_tests": "201/201 PASS",
+    "l1_l2_logical_hash_run_a_eq_run_b": true,
+    "l1_l2_logical_hash_eq_frozen_closeout": true,
+    "duckdb_double_build_tables": 16,
+    "duckdb_double_build_diff_rows": 0,
+    "e2e_prefix_invariance_dates_passed": [
+      "2017-06-30",
+      "2020-12-31",
+      "2023-12-31",
+      "2026-12-07"
+    ],
+    "e2e_prefix_invariance_total_diff_rows": 0,
+    "pit_qc_leak_check_part1_total_leaks": 0,
+    "pit_qc_positive_controls": "17/17 DETECTED"
+  },
+  "resume_next_steps": [
+    "1. Obtain/verify 3 raw KRX .xls files (or CEO waiver on derived out/gate5a/krx/) and confirm archive location of 1.64GB frozen ZIPs",
+    "2. Obtain CEO approval or frozen HTML cache for Samsung 10 / Hyosung 27 primary filing verification",
+    "3. Record CEO proof of DART API key rotation/revocation (G5A2-A11)",
+    "4. Re-evaluate for PASS_PENDING_INDEPENDENT_AUDIT submission; do NOT start Gate 5-B before CEO approval"
+  ]
+}

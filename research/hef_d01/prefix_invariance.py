@@ -129,8 +129,10 @@ def _has(con, name):
 
 def dump(store, t, out_dir, tag, *, require_listed=False):
     con = duckdb.connect(store, read_only=True)
-    con.execute("SET memory_limit='2GB'")
+    con.execute("SET memory_limit='4GB'")
     con.execute("SET threads=2")
+    con.execute("SET preserve_insertion_order=false")
+    con.execute(f"SET temp_directory='{os.path.join(out_dir, f'tmp_{tag}')}'")
     paths = {}
     for q, cols in QUERIES.items():
         if not _has(con, q):
@@ -148,8 +150,10 @@ def dump(store, t, out_dir, tag, *, require_listed=False):
 def compare(pa, pb, examples=5):
     """두 덤프(조회별 parquet)의 행 다중집합 차이. {조회: {only_a, only_b, rows_a, rows_b, examples}}"""
     con = duckdb.connect()
-    con.execute("SET memory_limit='2GB'")
+    con.execute("SET memory_limit='4GB'")
     con.execute("SET threads=2")
+    con.execute("SET preserve_insertion_order=false")
+    con.execute("SET temp_directory='/tmp/hef_duck_cmp'")
     res = {}
     for q in sorted(set(pa) | set(pb)):
         if q not in pa or q not in pb:

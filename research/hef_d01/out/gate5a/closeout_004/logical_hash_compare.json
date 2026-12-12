@@ -1,0 +1,55 @@
+{
+ "identical_a_b": true,
+ "identical_vs_frozen_closeout": true,
+ "datasets": [
+  "core_long",
+  "l1_quarantine",
+  "l1_rows",
+  "l1_values",
+  "l2_values"
+ ],
+ "run_a": {
+  "l1_values": {
+   "rows": 50737793,
+   "sha256": "b9395e8bb77acfadfa26c03a58f40e33bdecd15afed2b53e6819f4764f9df63c"
+  },
+  "l1_rows": {
+   "rows": 27987397,
+   "sha256": "148900f1f69f96a4daea216637c2b6040868cf639b70b8fce9f94e1609edd2f1"
+  },
+  "l1_quarantine": {
+   "rows": 1172,
+   "sha256": "8526cfc5e2c514214f11a98ee7f35ca818a3a5348415bedaa67437b9fd605ce9"
+  },
+  "l2_values": {
+   "rows": 21325394,
+   "sha256": "3d3aefb8d02129d714587316d16e92663759db1567ab40b114403cdd0d83095f"
+  },
+  "core_long": {
+   "rows": 4690948,
+   "sha256": "00ee366da8dad5b8ec7dfe893fa17397fc4f2a4f47bbdfa9f2e860c2de2fae95"
+  }
+ },
+ "run_b": {
+  "l1_values": {
+   "rows": 50737793,
+   "sha256": "b9395e8bb77acfadfa26c03a58f40e33bdecd15afed2b53e6819f4764f9df63c"
+  },
+  "l1_rows": {
+   "rows": 27987397,
+   "sha256": "148900f1f69f96a4daea216637c2b6040868cf639b70b8fce9f94e1609edd2f1"
+  },
+  "l1_quarantine": {
+   "rows": 1172,
+   "sha256": "8526cfc5e2c514214f11a98ee7f35ca818a3a5348415bedaa67437b9fd605ce9"
+  },
+  "l2_values": {
+   "rows": 21325394,
+   "sha256": "3d3aefb8d02129d714587316d16e92663759db1567ab40b114403cdd0d83095f"
+  },
+  "core_long": {
+   "rows": 4690948,
+   "sha256": "00ee366da8dad5b8ec7dfe893fa17397fc4f2a4f47bbdfa9f2e860c2de2fae95"
+  }
+ }
+}

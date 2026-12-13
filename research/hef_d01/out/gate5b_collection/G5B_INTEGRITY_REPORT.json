@@ -1,5 +1,5 @@
 {
- "ledger_rows": 4202,
+ "ledger_rows": 4203,
  "duplicate_done_keys": 0,
  "ok_raw_files": 3616,
  "ok_raw_not_persisted": 0,
@@ -14,5 +14,19 @@
  "list_no_data": 512,
  "list_incomplete": 0,
  "list_success_rate_vs_universe": 0.8728,
+ "file_tasks": {
+  "doc": {
+   "requested": 98,
+   "OK": 97,
+   "NO_DATA": 1,
+   "NOT_DONE": 0
+  },
+  "xbrl": {
+   "requested": 16,
+   "OK": 7,
+   "NO_DATA": 9,
+   "NOT_DONE": 0
+  }
+ },
  "full_restore_check": "not run in this step (release-side check done per batch by persist.py)"
 }

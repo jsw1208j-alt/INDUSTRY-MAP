@@ -94,6 +94,33 @@ def _decode_primary_text(raw_bytes):
     return re.sub(r"\s+", " ", stripped).strip()
 
 
+def holding_statement_supported(doc_text, quote):
+    """Conservative issuer-specific completed-status statement check.
+    This is a screening check, not proof of legal classification or source authenticity.
+    Ambiguous sentences must be reviewed, never promoted by keywords alone.
+    """
+    if not quote or not any(tok in quote.lower() for tok in HOLDING_POSITIVE_TOKENS):
+        return False
+    for match in re.finditer(re.escape(quote), doc_text):
+        left = max(doc_text.rfind(".", 0, match.start()), doc_text.rfind("!", 0, match.start()),
+                   doc_text.rfind("?", 0, match.start()))
+        ends = [doc_text.find(ch, match.end()) for ch in (".", "!", "?")]
+        right = min((x for x in ends if x >= 0), default=len(doc_text))
+        sentence = doc_text[left + 1:right].strip().lower()
+        if len(sentence) > 300:
+            continue
+        if any(tok in sentence for tok in HOLDING_NEGATION_TOKENS):
+            continue
+        if re.search(r"최대주주|모회사|자회사|계열회사|타사|제3자|검토|예정|계획|추진|가능성|가정|목표|아니|않[았는]|해당하지|전환\s*전", sentence):
+            continue
+        if re.search(r"(?:당사|당해\s*회사|우리\s*회사)(?:는|가|은)\s*.{0,100}?"
+                     r"지주회사(?:로\s*전환\s*(?:함|하였|했|완료)|"
+                     r"(?:입니다|이다|임|에\s*해당(?:함|합니다|한다))|"
+                     r"\s*전환.{0,60}?(?:완료하였|완료했|완료함))", sentence):
+            return True
+    return False
+
+
 def verify_holding_primary_evidence(row, hold_dir, filing_index):
     """P0-01: 원천 공시 파일 바이트 해시·원문 문구 실재·의미·공시 메타 일치를 모두 검증한다.
     Returns (holding_known_from, holding_known_basis, verification_status).
@@ -140,11 +167,7 @@ def verify_holding_primary_evidence(row, hold_dir, filing_index):
     if idx < 0:
         return None, "UNVERIFIED_EVIDENCE_RECEIPT", "QUOTE_NOT_FOUND"
 
-    low_q = quote.lower()
-    ctx = doc_text[max(0, idx - 30): idx + len(quote) + 30].lower()
-    if not any(tok in low_q for tok in HOLDING_POSITIVE_TOKENS):
-        return None, "UNVERIFIED_EVIDENCE_RECEIPT", "QUOTE_SEMANTIC_REJECTED"
-    if any(neg in ctx for neg in HOLDING_NEGATION_TOKENS):
+    if not holding_statement_supported(doc_text, quote):
         return None, "UNVERIFIED_EVIDENCE_RECEIPT", "QUOTE_SEMANTIC_REJECTED"
 
     return f_filed, "VERIFIED_EVIDENCE_RECEIPT", "VERIFIED"

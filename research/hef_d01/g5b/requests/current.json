@@ -1,11 +1,12 @@
 {
- "request_id": "G5B-2-LIST-ALL",
- "stage": "G5B-2 전체 수집 1단계: 모집단 4,024개 법인의 2015년 이후 정기공시 전체 판본 목록(최초·기재정정·첨부정정·첨부추가)",
- "mode": "list",
- "label": "listall",
- "max_calls": 6000,
- "batch_tasks": 100,
- "resume_test": true,
- "note": "시험 20개사는 원장에 있어 건너뜀. 처음 7회에서 일부러 끊고 저장한 뒤 이어서 진행(중단 후 재개 시험)",
- "approved_by": "CEO 장성원 지시서 HEF-D01-G5B-EXECUTION-001 v1.1 + 2026-12-13 기존 키 사용 지시"
+ "request_id": "G5B-B2-DOC-98",
+ "stage": "CLOSEOUT 연계 B2: 미확보 DART 원문 98건(document.xml 원본 ZIP)",
+ "mode": "doc",
+ "label": "b2doc98",
+ "receipts": "research/hef_d01/out/gate5a/closeout_007/b2_required_dart_receipts.csv",
+ "max_calls": 150,
+ "batch_tasks": 50,
+ "resume_test": false,
+ "note": "Gate 5-A 결함 수정 브랜치는 바꾸지 않는다. 원문 확보·해시 기록까지만. 5-A 판정은 HOLD 유지",
+ "approved_by": "CEO 장성원 지시서 HEF-D01-G5B-EXECUTION-001 v1.1 6절(B2) + 2026-12-13 기존 키 사용 지시"
 }

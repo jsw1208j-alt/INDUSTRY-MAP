@@ -90,7 +90,11 @@ def count_basis():
     b = set(B.filter(pl.col("period_end") == "2026-09-30")["stock_code"])
     led = pl.read_csv(os.path.join(G3, "corp_code_links.csv"), schema_overrides={"stock_code": pl.String})
     c = set(led.filter(pl.col("bulk_last_seen") == led["bulk_last_seen"].max())["stock_code"])
-    fy = B.group_by("stock_code").agg(pl.col("fy_end_month").first())
+    # Select the most recent observed period, with an explicit deterministic
+    # tie-break on source file quarter and fiscal month (diagnostic only).
+    fy = (B.sort(["stock_code", "period_end", "file_year", "file_q", "fy_end_month"],
+                 descending=[False, True, True, True, False], nulls_last=True)
+          .group_by("stock_code", maintain_order=True).agg(pl.col("fy_end_month").first()))
     def fymix(codes):
         return fy.filter(pl.col("stock_code").is_in(list(codes))).group_by("fy_end_month").len().sort("fy_end_month").to_dicts()
     rows = [

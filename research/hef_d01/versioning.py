@@ -5,6 +5,7 @@ build_store.py · compare_old_new.py · gate4_metrics.py 가 모두 이 모듈�
 from __future__ import annotations
 
 import re
+from datetime import datetime
 
 from filing_evidence import PUBLICATION_EVIDENCE
 
@@ -23,6 +24,14 @@ def classify_title(title: str):
     if not m:
         return None
     tags = re.findall(r"\[([^\]]+)\]", m.group("prefix") or "")
+    # Do not silently discard trailing annotations. Unknown annotations
+    # are deliberately classified as unknown, never as original filings.
+    suffix = title.strip()[m.end():].strip()
+    if suffix:
+        trailing = re.findall(r"\[([^\]]+)\]", suffix)
+        tags.extend(trailing)
+        if re.sub(r"\[[^\]]+\]", "", suffix).strip():
+            tags.append("UNCLASSIFIED_TITLE_SUFFIX")
     return m.group("kind"), f"{m.group('y')}.{m.group('m')}", tags
 
 
@@ -37,7 +46,21 @@ def period_filings(filings, year: str, reprt_code: str):
     return sorted(out, key=lambda f: (f["date"], f["rcept_no"]))
 
 
+def valid_yyyymmdd(value):
+    if not isinstance(value, str) or re.fullmatch(r"[0-9]{8}", value) is None:
+        return False
+    try:
+        datetime.strptime(value, "%Y%m%d")
+    except ValueError:
+        return False
+    return True
+
+
 def date_supported(receipt, filed_date):
+    if not isinstance(receipt, str) or re.fullmatch(r"[0-9]{14}", receipt) is None:
+        return False
+    if not valid_yyyymmdd(receipt[:8]) or not valid_yyyymmdd(filed_date):
+        return False
     return (receipt[:8] == filed_date or
             (receipt in PUBLICATION_EVIDENCE and PUBLICATION_EVIDENCE[receipt][0] == filed_date))
 

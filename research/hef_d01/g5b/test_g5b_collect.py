@@ -123,3 +123,23 @@ def test_persist_restore_dry_run(tmp_path):
     assert P.main(["--raw", os.path.join(str(tmp_path), "raw"), "--ledger-dir", L, "--label", "t3", "--dry-run"]) == 1
     cp = json.load(open(os.path.join(L, "G5B_CHECKPOINT.json"), encoding="utf-8"))
     assert cp["raw_files_persisted_verified"] == 3
+
+
+def test_file_missing_is_terminal_and_failures_capped(tmp_path):
+    """014(파일 없음)는 한 번 기록하고 끝. 그 밖의 반복 실패는 한 실행에서 3번까지만 부른다."""
+    def opener(url):
+        if "rcept_no=R014" in url:
+            return b'{"status":"014","message":"file missing"}'
+        return b'{"status":"999","message":"odd"}'
+    led = C.Ledger(str(tmp_path / "L"), "run1")
+    cl = C.Client(KEY, 100, sleep=0, opener=opener, retries=1)
+    raw = str(tmp_path / "raw")
+    for _ in range(5):
+        C.do_file(cl, led, raw, "doc", "R014")
+        C.do_file(cl, led, raw, "doc", "R999")
+    st = [(r["task_key"], r["status"]) for r in led.rows]
+    assert st.count(("R014", "NO_DATA")) == 1
+    assert st.count(("R999", "TRANSIENT")) == 3 and cl.calls == 4
+    led2 = C.Ledger(str(tmp_path / "L"), "run2")  # 다음 실행에서는 다시 시도
+    C.do_file(cl, led2, raw, "doc", "R999")
+    assert cl.calls == 5

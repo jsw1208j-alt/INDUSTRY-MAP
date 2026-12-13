@@ -39,7 +39,8 @@ def sha(b):
 def classify(code):
     if code == "000":
         return "OK"
-    if code == "013":
+    if code in ("013", "014"):
+        # 013 조회된 데이터 없음, 014 파일이 존재하지 않음: 다시 불러도 같은 답이므로 종결 상태로 기록(사유는 dart_status·메시지에 남음)
         return "NO_DATA"
     if code == "020":
         return "RATE_LIMIT"
@@ -107,6 +108,12 @@ class Ledger:
             k = (r["task_type"], r["task_key"], r["page"])
             self.attempts[k] = max(self.attempts.get(k, 0), int(r["attempt"] or 0))
 
+    def exhausted(self, k, cap=3):
+        """이번 실행(run_id)에서 같은 작업이 cap 번 이상 종결 없이 실패했으면 True. 묶음마다 같은 실패 작업을 되풀이 호출하지 않게 한다."""
+        n = sum(1 for r in self.rows if (r["task_type"], r["task_key"], str(r["page"])) == k
+                and r["run_id"] == self.run_id and r["status"] not in DONE)
+        return n >= cap
+
     def _append(self, path, fields, row):
         new = not os.path.exists(path)
         with open(path, "a", newline="", encoding="utf-8") as f:
@@ -164,6 +171,8 @@ def do_list(cl, led, raw, corp, end_de):
             total_page = int(tp[-1] or 1) if tp else total_page
             page += 1
             continue
+        if led.exhausted(key):
+            return called
         params = {"corp_code": corp, "bgn_de": "20150101", "end_de": end_de, "pblntf_ty": "A",
                   "last_reprt_at": "N", "page_no": page, "page_count": 100}
         called = True
@@ -199,7 +208,7 @@ def do_list(cl, led, raw, corp, end_de):
 def do_file(cl, led, raw, kind, rcept_no, reprt_code=""):
     """원문(document.xml) 또는 원본 XBRL(fnlttXbrl.xml) ZIP. 오류 시 DART 는 JSON/XML 오류문을 돌려준다."""
     key = (kind, rcept_no, "1")
-    if key in led.done:
+    if key in led.done or led.exhausted(key):
         return False
     ep, params = ("document.xml", {"rcept_no": rcept_no}) if kind == "doc" else \
         ("fnlttXbrl.xml", {"rcept_no": rcept_no, "reprt_code": reprt_code})

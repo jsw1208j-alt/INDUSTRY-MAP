@@ -6,7 +6,7 @@ G=research/hef_d01/g5b
 L=research/hef_d01/out/gate5b_collection
 RAW="${RUNNER_TEMP:-/tmp}/g5b_raw"
 mkdir -p "$RAW"
-j() { python3 -I -c "import json,sys;d=json.load(open('$REQ'));v=d.get('$1','$2');print(','.join(v) if isinstance(v,list) else v)"; }
+j() { python3 -I -c "import json,sys;d=json.load(open('$REQ'));v=d.get('$1','$2');print(','.join(v) if isinstance(v,list) else (str(v).lower() if isinstance(v,bool) else v))"; }
 MODE=$(j mode list); CLASSES=$(j classes ""); CORPS=$(j corp_codes ""); LIMIT=$(j limit 0)
 MAXC=$(j max_calls 200); BATCH=$(j batch_tasks 100); RECEIPTS=$(j receipts ""); RESUME_TEST=$(j resume_test false)
 LABEL=$(j label "$MODE")
@@ -44,4 +44,7 @@ while [ "$remaining" -gt 0 ]; do
   [ "$called" = 0 ] && break
   [ "$stop" != x ] && break
 done
-python3 -I $G/verify.py --ledger-dir "$L" >> "$GITHUB_STEP_SUMMARY" || true
+# 마지막 점검 결과도 커밋(실패해도 기록은 남긴다)
+python3 -I $G/verify.py --ledger-dir "$L" >> "$GITHUB_STEP_SUMMARY" || echo "무결성 점검 불일치 있음(보고서 참조)"
+git add "$L"; git commit -q -m "G5B ${LABEL}: 무결성 점검 결과 (run $GITHUB_RUN_ID) [skip ci]" || true
+for i in 1 2 3; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin HEAD:"$GITHUB_REF_NAME" && break; sleep 5; done

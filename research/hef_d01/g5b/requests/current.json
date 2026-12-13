@@ -1,12 +1,12 @@
 {
- "request_id": "G5B-XBRL-PILOT-16",
- "stage": "G5B-2 원본 XBRL 시범: 사업보고서 원본 8건 + 정정본 8건(fnlttXbrl.xml 원본 ZIP)",
- "mode": "xbrl",
- "label": "xbrlpilot16",
- "receipts": "research/hef_d01/g5b/requests/xbrl_pilot_receipts.csv",
- "max_calls": 40,
- "batch_tasks": 8,
+ "request_id": "G5B-B2-DOC-98-RECHECK",
+ "stage": "G5B-3 실패 복구: B2 원문 98건 재요청(이미 받은 97건은 원장으로 건너뜀, 효성 1건만 다시 확인)",
+ "mode": "doc",
+ "label": "b2doc98recheck",
+ "receipts": "research/hef_d01/out/gate5a/closeout_007/b2_required_dart_receipts.csv",
+ "max_calls": 5,
+ "batch_tasks": 50,
  "resume_test": false,
- "note": "원본과 정정본 XBRL 을 따로 저장해 판본별 재무값 원천을 확보할 수 있는지 확인. 분기보고서는 1Q/3Q 구분을 추정하지 않으려고 제외 / 수집기 수정(014 종결 처리, 실행당 반복 실패 3회 제한) 반영본으로 다시 요청",
+ "note": "DART 014 종결 처리 반영본으로 남은 1건의 상태를 확정. Gate 5-A 는 HOLD 유지",
  "approved_by": "CEO 장성원 지시서 HEF-D01-G5B-EXECUTION-001 v1.1 + 2026-12-13 기존 키 사용 지시"
 }

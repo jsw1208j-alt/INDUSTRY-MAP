@@ -70,6 +70,16 @@ def main(argv=None):
                         if m.name in smap and hashlib.sha256(b).hexdigest() != smap[m.name]["sha256"]:
                             bad.append(("file_hash", m.name))
         full = {"assets": len(am), "files_checked": checked, "problems": bad[:50], "n_problems": len(bad)}
+    # 원문(doc)·원본 XBRL(xbrl) 작업: 접수번호별 마지막 상태
+    last = {}
+    for r in led:
+        if r["task_type"] in ("doc", "xbrl"):
+            last[(r["task_type"], r["task_key"])] = r
+    file_stats = {}
+    for (t, k), r in last.items():
+        d = file_stats.setdefault(t, {"requested": 0, "OK": 0, "NO_DATA": 0, "NOT_DONE": 0})
+        d["requested"] += 1
+        d[r["status"] if r["status"] in ("OK", "NO_DATA") else "NOT_DONE"] += 1
     rep = {
         "ledger_rows": len(led), "duplicate_done_keys": len(dup), "ok_raw_files": len(ok_raw),
         "ok_raw_not_persisted": len(not_persisted), "ledger_vs_manifest_hash_mismatch": len(hash_mismatch),
@@ -80,11 +90,13 @@ def main(argv=None):
         "list_complete": succ, "list_no_data": sum(1 for v in firm_state.values() if v == "NO_DATA"),
         "list_incomplete": sum(1 for v in firm_state.values() if v.startswith("INCOMPLETE")),
         "list_success_rate_vs_universe": round(succ / U, 4) if U else 0,
+        "file_tasks": file_stats,
         "full_restore_check": full or "not run in this step (release-side check done per batch by persist.py)",
     }
     json.dump(rep, open(os.path.join(L, "G5B_INTEGRITY_REPORT.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     with open(os.path.join(L, "G5B_MISSING_SOURCE_LEDGER.csv"), "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=["corp_code", "task_type", "state", "universe_class"])
+        w = csv.DictWriter(f, fieldnames=["corp_code", "task_type", "state", "universe_class", "rcept_no",
+                                          "dart_status", "dart_message"])
         w.writeheader()
         cls = {u["corp_code"]: u["universe_class"] for u in uni}
         for k, v in sorted(firm_state.items()):
@@ -94,6 +106,10 @@ def main(argv=None):
             if u["corp_code"] not in firm_state:
                 w.writerow({"corp_code": u["corp_code"], "task_type": "list", "state": "NOT_YET_REQUESTED",
                             "universe_class": u["universe_class"]})
+        for (t, k), r in sorted(last.items()):
+            if r["status"] != "OK":
+                w.writerow({"task_type": t, "rcept_no": k, "state": r["status"], "dart_status": r["dart_status"],
+                            "dart_message": r["dart_message"]})
     print("### G5B 무결성 점검\n\n```json\n" + json.dumps(rep, indent=1, ensure_ascii=False) + "\n```")
     return 0 if not (dup or hash_mismatch or unverified) else 1
 

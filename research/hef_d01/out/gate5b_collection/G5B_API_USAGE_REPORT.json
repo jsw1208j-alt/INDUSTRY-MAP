@@ -1,0 +1,18 @@
+{
+ "note": "호출 수는 실행별 실제 HTTP 요청(재시도 포함). 키당 일일 한도는 OpenDART 기준 확인 필요(통상 20,000).",
+ "calls_total": 10,
+ "calls_by_utc_day": {
+  "2026-12-13": 10
+ },
+ "runs": [
+  {
+   "mode": "list",
+   "run_id": "49105623210",
+   "calls": 10,
+   "tasks_seen": 10,
+   "tasks_called": 10,
+   "stop_reason": "",
+   "finished_at_utc": "2026-12-13T11:47:08Z"
+  }
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "code_dir": "/home/claude/industry-map/research/hef_d01",
+ "full_store": "/home/claude/g5a_runs/store_a.duckdb",
+ "asof": {
+  "2025-08-15": {
+   "source_truncation": {
+    "filings": [
+     26658,
+     23494
+    ],
+    "fshist_reports": [
+     20753,
+     17896
+    ],
+    "xbrl": [
+     431,
+     431
+    ],
+    "holding": [
+     102,
+     102
+    ],
+    "build_seconds": 41
+   },
+   "queries": {
+    "entity_class_asof": {
+     "only_full": 0,
+     "only_truncated": 0,
+     "rows_full": 559,
+     "rows_truncated": 559,
+     "examples": []
+    },
+    "research_eligible_listed_value_asof": {
+     "only_full": 0,
+     "only_truncated": 0,
+     "rows_full": 1778543,
+     "rows_truncated": 1778543,
+     "examples": []
+    },
+    "research_eligible_value_asof": {
+     "only_full": 0,
+     "only_truncated": 0,
+     "rows_full": 1778543,
+     "rows_truncated": 1778543,
+     "examples": []
+    },
+    "strict_listed_value_asof": {
+     "only_full": 0,
+     "only_truncated": 0,
+     "rows_full": 1795243,
+     "rows_truncated": 1795243,
+     "examples": []
+    },
+    "strict_value_asof": {
+     "only_full": 0,
+     "only_truncated": 0,
+     "rows_full": 1795243,
+     "rows_truncated": 1795243,
+     "examples": []
+    },
+    "value_asof": {
+     "only_full": 0,
+     "only_truncated": 0,
+     "rows_full": 1830811,
+     "rows_truncated": 1830811,
+     "examples": []
+    }
+   },
+   "diff_rows": 0,
+   "positive_control_diff": 1
+  }
+ },
+ "total_diff_rows": 0,
+ "controls_undetected": []
+}

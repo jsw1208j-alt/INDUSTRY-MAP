@@ -1,0 +1,10 @@
+{
+ "corp_codes_with_multiple_stock_codes_in_corp_code_links": 0,
+ "m1_firms": 561,
+ "m1_firms_with_krx_class_row": 560,
+ "m1_krx_class_counts": {
+  "LISTED_CONTINUOUS": 560
+ },
+ "m1_krx_class_column": "krx_evidence_class",
+ "conclusion": "No observed stock-code change among current inputs; C008-01 is latent/structural, not observed in frozen data."
+}

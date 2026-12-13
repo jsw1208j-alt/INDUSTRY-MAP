@@ -1,0 +1,53 @@
+{
+ "run_a_code_head": "90362b325cbbb43c6cbaaf392d2234d24eafd90d",
+ "run_b_code_head": "90362b325cbbb43c6cbaaf392d2234d24eafd90d",
+ "l2_logical_hash_equal": true,
+ "l2_internal_double_build_identical": {
+  "a": true,
+  "b": true
+ },
+ "l2_logical_hash_equal_to_007_closeout_run": true,
+ "output_files": 31,
+ "byte_different_outputs": [
+  "fingerprint.json",
+  "guards/core_strict_flags.parquet",
+  "l2_a.log",
+  "l2_b.log",
+  "metrics.log",
+  "metrics/gate5a_summary.json",
+  "store.duckdb",
+  "store.log"
+ ],
+ "core_strict_flags_sorted_equal": true,
+ "gate5a_summary_C_minus_A_fy_months": {
+  "a": [
+   {
+    "fy_end_month": "03",
+    "len": 13
+   },
+   {
+    "fy_end_month": "06",
+    "len": 4
+   },
+   {
+    "fy_end_month": "12",
+    "len": 2
+   }
+  ],
+  "b": [
+   {
+    "fy_end_month": "03",
+    "len": 12
+   },
+   {
+    "fy_end_month": "06",
+    "len": 4
+   },
+   {
+    "fy_end_month": "12",
+    "len": 3
+   }
+  ]
+ },
+ "note": "store.duckdb/logs differ by bytes (timing, key order). C_minus_A_fy_months differs: gate5a_metrics.count_basis takes pl.col('fy_end_month').first() after unique() -> nondeterministic for firms with a fiscal-month change (29 firms in L2). See OPEN_ISSUES C008-03."
+}

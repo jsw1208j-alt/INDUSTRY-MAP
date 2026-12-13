@@ -1,0 +1,11 @@
+C008-02 probe: krx_evidence.build_intervals under a FUTURE market transfer / delisting of a pre-2015 listed firm
+[base snapshot] listed since 1990, no events
+  stock_code       start   end  start_known end_kind end_reason
+0     000001  1990-03-01  None         True     None       None
+[future snapshot] market transfer on 2030-01-02
+  stock_code       start   end  start_known end_kind end_reason
+0     000001  2015-01-01  None        False     None       None
+[future snapshot] delisted on 2030-01-02
+  stock_code       start         end  start_known   end_kind   end_reason
+0     000001  2015-01-01  2030-01-02        False  VOLUNTARY  신청에 의한 상장폐지
+Effect: start moves 1990-03-01(known) -> 2015-01-01(unknown). listed_asof(t) unchanged for t >= 2015-01-01; changes only for t < 2015-01-01.

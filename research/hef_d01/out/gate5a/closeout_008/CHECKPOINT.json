@@ -1,0 +1,59 @@
+{
+ "directive": "HEF-D01-G5A-CLOSEOUT-004 (continued as CLOSEOUT-008 re-verification)",
+ "status": "HOLD",
+ "timestamp_utc": "2026-12-13T09:15:00Z",
+ "branch": "research/g5a-closeout-008-reverify-20261213",
+ "base_commit": "90362b325cbbb43c6cbaaf392d2234d24eafd90d",
+ "code_changes_to_pipeline": 0,
+ "added_files": [
+  "test_closeout_008.py",
+  "verify_frozen_inputs_008.py"
+ ],
+ "dart_api_calls": 0,
+ "paid_api_calls": 0,
+ "gate_5b_started": false,
+ "frozen_inputs_verified_here": {
+  "matched": 931,
+  "total": 938,
+  "unverified": 7
+ },
+ "raw_dart_bulk_vs_manifest": "176/176",
+ "l1_fresh_parquet": "322/322",
+ "regression": {
+  "existing": "214/214",
+  "with_new_counterexample": "214/215"
+ },
+ "double_regeneration": {
+  "l2_logical_hash_equal": true,
+  "store_tables": 16,
+  "store_diff_rows": 0,
+  "report_nondeterminism": "C008-03"
+ },
+ "leak_check": {
+  "dates": [
+   "2026-12-07",
+   "2018-04-02",
+   "2019-05-16",
+   "2021-03-31",
+   "2022-11-15",
+   "2025-08-15"
+  ],
+  "total_leaks": 0,
+  "positive_controls": "17/17"
+ },
+ "prefix_invariance": {
+  "dates": 8,
+  "diff_rows": 0,
+  "positive_controls_detected": 8
+ },
+ "open_blocking": [
+  "CLOSEOUT-004-B2",
+  "CLOSEOUT-004-A11",
+  "C008-01"
+ ],
+ "open_nonblocking": [
+  "C008-02",
+  "C008-03",
+  "C008-04"
+ ]
+}

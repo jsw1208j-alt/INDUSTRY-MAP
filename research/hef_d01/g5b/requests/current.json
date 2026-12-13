@@ -1,12 +1,12 @@
 {
- "request_id": "G5B-B2-DOC-98",
- "stage": "CLOSEOUT 연계 B2: 미확보 DART 원문 98건(document.xml 원본 ZIP)",
- "mode": "doc",
- "label": "b2doc98",
- "receipts": "research/hef_d01/out/gate5a/closeout_007/b2_required_dart_receipts.csv",
- "max_calls": 150,
- "batch_tasks": 50,
+ "request_id": "G5B-XBRL-PILOT-16",
+ "stage": "G5B-2 원본 XBRL 시범: 사업보고서 원본 8건 + 정정본 8건(fnlttXbrl.xml 원본 ZIP)",
+ "mode": "xbrl",
+ "label": "xbrlpilot16",
+ "receipts": "research/hef_d01/g5b/requests/xbrl_pilot_receipts.csv",
+ "max_calls": 40,
+ "batch_tasks": 8,
  "resume_test": false,
- "note": "Gate 5-A 결함 수정 브랜치는 바꾸지 않는다. 원문 확보·해시 기록까지만. 5-A 판정은 HOLD 유지",
- "approved_by": "CEO 장성원 지시서 HEF-D01-G5B-EXECUTION-001 v1.1 6절(B2) + 2026-12-13 기존 키 사용 지시"
+ "note": "원본과 정정본 XBRL 을 따로 저장해 판본별 재무값 원천을 확보할 수 있는지 확인. 분기보고서는 1Q/3Q 구분을 추정하지 않으려고 제외",
+ "approved_by": "CEO 장성원 지시서 HEF-D01-G5B-EXECUTION-001 v1.1 + 2026-12-13 기존 키 사용 지시"
 }

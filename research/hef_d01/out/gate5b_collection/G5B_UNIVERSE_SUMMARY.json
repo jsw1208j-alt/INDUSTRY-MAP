@@ -1,0 +1,27 @@
+{
+ "dart_calls": 0,
+ "stock_codes_observed": 3450,
+ "stock_code_link_status": {
+  "CURRENT_LINK_UNGRADED": 331,
+  "CURRENT_LINK_VERIFIED_CURRENT_LINK": 2741,
+  "CURRENT_LINK_PROVISIONAL": 154,
+  "CURRENT_LINK_UNRESOLVED": 135,
+  "CURRENT_LINK_CONFLICT": 89
+ },
+ "corp_codes_in_universe": 4024,
+ "universe_class": {
+  "ADD_TARGET_LINK_UNCONFIRMED": 669,
+  "ADD_TARGET_VERIFIED_LINK": 2220,
+  "EXISTING_COLLECTED_561": 561,
+  "ADD_TARGET_CORPCODE_STOCK_ONLY": 574
+ },
+ "corp_codes_with_multiple_stock_codes": 0,
+ "existing_561_found": 561,
+ "existing_561_total": 561,
+ "stock_codes_unresolved_not_collected": 0,
+ "sources": [
+  "CORPCODE_CURRENT_STOCK",
+  "DART_BULK_OBS_2015+",
+  "KRX_INTERVAL_2015+"
+ ]
+}

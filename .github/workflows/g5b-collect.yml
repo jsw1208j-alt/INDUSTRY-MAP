@@ -1,0 +1,31 @@
+# HEF-D01 Gate 5-B 원천 수집. research/hef-d01-g5b-collection 브랜치의 요청 파일이 바뀔 때만 돈다.
+# 키는 저장소 비밀값 DART_API_KEY 에서만 읽고 로그에 찍지 않는다. main 에는 없다(자동 병합 금지).
+name: G5B 원천 수집
+on:
+  push:
+    branches: [research/hef-d01-g5b-collection]
+    paths: ['research/hef_d01/g5b/requests/current.json']
+concurrency:
+  group: g5b-collect
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 오프라인 시험
+        run: pip install -q pytest && python -m pytest -q -p no:cacheprovider research/hef_d01/g5b/test_g5b_collect.py
+      - name: 수집
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: bash research/hef_d01/g5b/run_request.sh

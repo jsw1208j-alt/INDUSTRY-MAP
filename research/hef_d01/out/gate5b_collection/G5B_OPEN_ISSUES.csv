@@ -1,0 +1,11 @@
+issue_id,severity,area,status,summary,next_action
+G5B-OI-01,P1,SECURITY,OPEN,"CEO가 2026-12-13 기존(노출 이력) DART 키를 그대로 쓰라고 지시해 저장소 비밀값 DART_API_KEY로 호출함. 키 값은 이 세션·파일·로그에 없음. 5-A A11(폐기·교체 증명)은 그대로 열려 있음",수집 종료 뒤 키 교체 여부 CEO 결정
+G5B-OI-02,P2,SOURCE_SCOPE,OPEN,"철회공시는 OpenDART list.json 응답에 나오지 않음. 이번 목록에는 최초·기재정정·첨부정정·첨부추가 판본만 있음",철회 이력 확보 경로(DART 웹 공시 검색 등) 조사 후 별도 승인
+G5B-OI-03,P1,IDENTITY_HISTORY,OPEN,"종목코드 시점별 변경 이력(C008-01)·KRX 과거 상장 구간 원본(C008-02)·법인-증권 연결 이력(IA009-03)은 DART API에 없음. 현재 KRX 파생 구간(krx_listing_intervals.csv)만 있음",KRX 상장·폐지·종목코드 변경 원자료 수집 경로 확정(호출 승인 별도)
+G5B-OI-04,P2,IDENTITY,OPEN,"연결 미확정 법인 669곳(CONFLICT·PROVISIONAL·UNRESOLVED·KRX 폐지 미등급)은 원천만 수집하고 연구 연결 금지",수집한 공시 목록의 관측 분기와 일괄자료 관측 분기 대조로 동일성 판정
+G5B-OI-05,P2,VOLUME,OPEN,"전 판본 원문(document.xml)·원본 XBRL 전수는 수십만 건 규모로 일일 호출 한도와 저장 용량 때문에 단계 분할이 필요함",목록 수집 완료 뒤 실제 건수로 호출량·용량 산정해 우선순위(정정 판본·B2·지주사 근거)부터 진행
+G5B-OI-06,INFO,FINANCIALS,OPEN,"재무제표 수치는 기존 Release dart-bulk-raw-v1.0 의 일괄다운로드 ZIP 176개(176/176 해시 확인, CLOSEOUT-008)를 재사용. 판본별 수치는 원본 XBRL로만 확보 가능",정정 기간 원본 XBRL 수집
+G5B-OI-07,P3,AUXILIARY,OPEN,"발행주식·자기주식·증자감자·배당 등 보조자료 API(정기보고서 주요정보)는 아직 수집 전",핵심 원천 수집 뒤 연간 보고서 기준으로 예산 산정
+G5B-OI-08,INFO,COST,OPEN,"비공개 저장소 Actions 월 무료 2,000분을 기존 뉴스·카드 작업과 나눠 씀. 목록 전수 1회 약 2시간",실행 시간 기록 유지
+G5B-OI-09,P2,LINKED_DEFECT,OPEN,"IA009-06 접수일 불일치 정정공시 목록이 저장소 파일로 정리돼 있지 않음",전체 목록 수집 뒤 일괄자료 접수번호와 목록 판본을 대조해 대상 접수번호를 뽑고 원문 수집
+G5B-OI-10,INFO,LINKED_DEFECT,OPEN,"C008-04 동결 입력 미확인 7개(KRX 원본 xls 3, 실행 로그 2, L1 실행 기록 2)는 DART 원천이 아니라 구글 드라이브 동결 ZIP 안에 있음",드라이브 ZIP을 받을 수 있는 환경에서 대조

@@ -28,5 +28,10 @@
    "NOT_DONE": 0
   }
  },
- "full_restore_check": "not run in this step (release-side check done per batch by persist.py)"
+ "full_restore_check": {
+  "assets": 49,
+  "files_checked": 3616,
+  "problems": [],
+  "n_problems": 0
+ }
 }

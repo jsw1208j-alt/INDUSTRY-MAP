@@ -14,7 +14,8 @@
   python -I collect.py doc   --receipts R.csv --raw RAW --ledger-dir LDIR [--max-calls N]
   python -I collect.py xbrl  --receipts R.csv --raw RAW --ledger-dir LDIR [--max-calls N]
 """
-import argparse, csv, datetime as dt, hashlib, json, os, sys, time, urllib.parse, urllib.request, urllib.error
+import argparse, csv, datetime as dt, hashlib, json, os, sys, threading, time, urllib.parse, urllib.request, urllib.error
+from concurrent.futures import ThreadPoolExecutor
 
 API = "https://opendart.fss.or.kr/api/"
 LEDGER_FIELDS = ["task_type", "task_key", "page", "status", "dart_status", "dart_message", "rcpt_count", "total_count",
@@ -65,6 +66,7 @@ class Client:
         self.sleep = sleep
         self.retries = retries
         self.open = opener or (lambda url: urllib.request.urlopen(url, timeout=90).read())
+        self._lock = threading.Lock()
 
     def scrub(self, s):
         return str(s).replace(self._k, "***")
@@ -75,9 +77,10 @@ class Client:
         url = API + endpoint + "?" + urllib.parse.urlencode(q)
         last = ""
         for i in range(self.retries):
-            if self.calls >= self.max_calls:
-                raise Stop("BUDGET: 이번 실행 호출 상한 %d 도달" % self.max_calls)
-            self.calls += 1
+            with self._lock:  # 동시 받기에서도 호출 수를 정확히 센다
+                if self.calls >= self.max_calls:
+                    raise Stop("BUDGET: 이번 실행 호출 상한 %d 도달" % self.max_calls)
+                self.calls += 1
             try:
                 b = self.open(url)
                 time.sleep(self.sleep)
@@ -205,23 +208,31 @@ def do_list(cl, led, raw, corp, end_de):
     return called
 
 
-def do_file(cl, led, raw, kind, rcept_no, reprt_code=""):
-    """원문(document.xml) 또는 원본 XBRL(fnlttXbrl.xml) ZIP. 오류 시 DART 는 JSON/XML 오류문을 돌려준다."""
-    key = (kind, rcept_no, "1")
-    if key in led.done or led.exhausted(key):
-        return False
-    ep, params = ("document.xml", {"rcept_no": rcept_no}) if kind == "doc" else \
+def file_params(kind, rcept_no, reprt_code=""):
+    return ("document.xml", {"rcept_no": rcept_no}) if kind == "doc" else \
         ("fnlttXbrl.xml", {"rcept_no": rcept_no, "reprt_code": reprt_code})
-    b, err = cl.get(ep, params)
+
+
+def fetch_file(cl, kind, rcept_no, reprt_code=""):
+    """네트워크만 한다(여러 건 동시 실행용). (바이트, 오류, Stop 예외) 반환."""
+    try:
+        b, err = cl.get(*file_params(kind, rcept_no, reprt_code))
+        return b, err, None
+    except Stop as e:
+        return None, "", e
+
+
+def record_file(led, raw, kind, rcept_no, b, err):
+    """받은 결과를 원장에 적는다(한 스레드에서만 부른다). 멈춤 상태면 Stop 을 올린다."""
     if b is None:
         led.add({"task_type": kind, "task_key": rcept_no, "page": 1, "status": "TRANSIENT", "dart_message": err, "fetched_at_utc": now()})
         led.fail(kind, rcept_no, 1, "TRANSIENT", "", err)
-        return True
+        return
     if b[:2] == b"PK":
         rel, h = write_raw(raw, "%s/%s/%s.zip" % (kind, rcept_no[:6], rcept_no), b)
         led.add({"task_type": kind, "task_key": rcept_no, "page": 1, "status": "OK", "dart_status": "000",
                  "raw_path": rel, "sha256": h, "bytes": len(b), "fetched_at_utc": now()})
-        return True
+        return
     txt = b[:2000].decode("utf-8", "replace")
     import re
     m = re.search(r"<status>(\d+)</status>", txt) or re.search(r'"status"\s*:\s*"(\d+)"', txt)
@@ -234,7 +245,62 @@ def do_file(cl, led, raw, kind, rcept_no, reprt_code=""):
     led.fail(kind, rcept_no, 1, st, code, msg[:200])
     if st in STOP:
         raise Stop("%s: %s" % (st, msg))
+
+
+def do_file(cl, led, raw, kind, rcept_no, reprt_code=""):
+    """원문(document.xml) 또는 원본 XBRL(fnlttXbrl.xml) ZIP 한 건. 오류 시 DART 는 JSON/XML 오류문을 돌려준다."""
+    key = (kind, rcept_no, "1")
+    if key in led.done or led.exhausted(key):
+        return False
+    b, err, stop = fetch_file(cl, kind, rcept_no, reprt_code)
+    if stop:
+        raise stop
+    record_file(led, raw, kind, rcept_no, b, err)
     return True
+
+
+def do_files_parallel(cl, led, raw, kind, todo, workers, batch_tasks, deadline):
+    """todo 의 접수번호를 workers 개씩 동시에 받는다. 원장 기록은 이 스레드에서 순서대로 한다.
+    (seen, called, stop_reason) 반환."""
+    seen = called = 0
+    stop_reason = ""
+    i = 0
+    t0 = time.monotonic(); counts = {}; last_print = 0
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        while i < len(todo):
+            if deadline and dt.datetime.now(dt.timezone.utc) >= deadline:
+                return seen, called, "DEADLINE: 실행 시간 한도 전에 멈춤"
+            room = (batch_tasks - called) if batch_tasks else workers * 4
+            if room <= 0:
+                break
+            chunk = []
+            while i < len(todo) and len(chunk) < min(room, workers * 4):
+                r = todo[i]; i += 1; seen += 1
+                key = (kind, r["rcept_no"], "1")
+                if key in led.done or led.exhausted(key):
+                    continue
+                chunk.append(r)
+            if not chunk:
+                continue
+            futs = [ex.submit(fetch_file, cl, kind, r["rcept_no"], r.get("reprt_code", "")) for r in chunk]
+            stop = None
+            for r, f in zip(chunk, futs):
+                b, err, st = f.result()
+                if st:  # 호출 상한에 걸려 부르지 못한 건은 원장에 적지 않는다(다음 실행에서 다시)
+                    stop = stop or st
+                    continue
+                called += 1
+                try:
+                    record_file(led, raw, kind, r["rcept_no"], b, err)
+                except Stop as e:
+                    stop = stop or e
+                stt = led.rows[-1]["status"]; counts[stt] = counts.get(stt, 0) + 1
+            if called - last_print >= 50:  # 진행 상황(키·URL 없음)
+                last_print = called
+                print("진행: %d건 호출 %s, %.0f초" % (called, json.dumps(counts, ensure_ascii=False), time.monotonic() - t0), flush=True)
+            if stop:
+                return seen, called, cl.scrub(stop)
+    return seen, called, stop_reason
 
 
 def main(argv=None):
@@ -247,6 +313,8 @@ def main(argv=None):
     ap.add_argument("--batch-tasks", type=int, default=0, help="실제 호출한 작업이 이 수에 이르면 멈춤(배치)")
     ap.add_argument("--end-de", default=dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).strftime("%Y%m%d"))
     ap.add_argument("--run-id", default=os.environ.get("GITHUB_RUN_ID", "local"))
+    ap.add_argument("--workers", type=int, default=1, help="원문·XBRL 을 동시에 받을 수(1이면 한 건씩)")
+    ap.add_argument("--deadline-utc", default="", help="이 시각(UTC, ISO)이 지나면 새 작업을 시작하지 않음")
     a = ap.parse_args(argv)
     led = Ledger(a.ledger_dir, a.run_id)
     cl = Client(os.environ.get("DART_API_KEY", ""), a.max_calls)
@@ -272,11 +340,17 @@ def main(argv=None):
                 rc = list(csv.DictReader(f))
             if a.limit:
                 rc = rc[:a.limit]
-            for r in rc:
-                if a.batch_tasks and n_called >= a.batch_tasks:
-                    break
-                n_tasks += 1
-                n_called += bool(do_file(cl, led, a.raw, a.mode, r["rcept_no"], r.get("reprt_code", "")))
+            deadline = dt.datetime.fromisoformat(a.deadline_utc.replace("Z", "+00:00")) if a.deadline_utc else None
+            if a.workers > 1:
+                n_tasks, n_called, stop_reason = do_files_parallel(cl, led, a.raw, a.mode, rc, a.workers, a.batch_tasks, deadline)
+            else:
+                for r in rc:
+                    if a.batch_tasks and n_called >= a.batch_tasks:
+                        break
+                    if deadline and dt.datetime.now(dt.timezone.utc) >= deadline:
+                        raise Stop("DEADLINE: 실행 시간 한도 전에 멈춤")
+                    n_tasks += 1
+                    n_called += bool(do_file(cl, led, a.raw, a.mode, r["rcept_no"], r.get("reprt_code", "")))
     except Stop as e:
         stop_reason = cl.scrub(e)
     res = {"mode": a.mode, "run_id": a.run_id, "calls": cl.calls, "tasks_seen": n_tasks, "tasks_called": n_called,

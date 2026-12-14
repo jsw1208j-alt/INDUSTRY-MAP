@@ -153,3 +153,55 @@ def test_daily_usage_counts_kst_day(tmp_path):
                  '{"finished_at_utc":"2026-12-14T14:00:00Z","calls":3}\n', encoding="utf-8")
     assert D.used_on(str(p), D.dt.date(2026, 12, 13)) == 5   # 12/13 23:59 KST
     assert D.used_on(str(p), D.dt.date(2026, 12, 14)) == 10  # 12/14 00:01, 23:00 KST
+
+
+def _xbrl_opener(missing=()):
+    import io, threading, zipfile
+    lock = threading.Lock(); seen = []
+
+    def opener(url):
+        q = dict(x.split("=", 1) for x in url.split("?", 1)[1].split("&"))
+        with lock:
+            seen.append(q["rcept_no"])
+        if q["rcept_no"] in missing:
+            return b'{"status":"014","message":"file missing"}'
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w") as z:
+            z.writestr("a.xbrl", "<x>%s</x>" % q["rcept_no"])
+        return buf.getvalue()
+    return opener, seen
+
+
+def test_parallel_files_budget_and_resume(tmp_path):
+    """동시 받기: 호출 상한을 넘지 않고, 원장에 한 번씩만 적히며, 다음 실행은 끝난 건을 건너뛴다."""
+    C.time.sleep = lambda s: None
+    todo = [{"rcept_no": "R%03d" % i, "reprt_code": "11011"} for i in range(30)]
+    opener, seen = _xbrl_opener(missing={"R003", "R017"})
+    raw, L = str(tmp_path / "raw"), str(tmp_path / "L")
+    led = C.Ledger(L, "r1"); cl = C.Client(KEY, 13, sleep=0, opener=opener)
+    s, called, stop = C.do_files_parallel(cl, led, raw, "xbrl", todo, 4, 0, None)
+    assert cl.calls == 13 and called == 13 and stop.startswith("BUDGET")
+    assert len(led.rows) == 13 and len({r["task_key"] for r in led.rows}) == 13
+    assert all(KEY not in r["dart_message"] for r in led.rows)
+    led2 = C.Ledger(L, "r2"); cl2 = C.Client(KEY, 100, sleep=0, opener=opener)
+    s, called, stop = C.do_files_parallel(cl2, led2, raw, "xbrl", todo, 4, 0, None)
+    assert called == 17 and stop == ""
+    st = {}
+    for r in led2.rows:
+        st[r["task_key"]] = r["status"]
+    assert len(st) == 30 and st["R003"] == "NO_DATA" and st["R017"] == "NO_DATA"
+    assert sum(1 for v in st.values() if v == "OK") == 28
+    assert len(seen) == 30  # 같은 건을 두 번 부르지 않음
+
+
+def test_parallel_batch_and_deadline(tmp_path):
+    import datetime as dt
+    C.time.sleep = lambda s: None
+    todo = [{"rcept_no": "R%03d" % i, "reprt_code": "11011"} for i in range(30)]
+    opener, _ = _xbrl_opener()
+    led = C.Ledger(str(tmp_path / "L"), "r1"); cl = C.Client(KEY, 100, sleep=0, opener=opener)
+    s, called, stop = C.do_files_parallel(cl, led, str(tmp_path / "raw"), "xbrl", todo, 4, 10, None)
+    assert called == 10 and stop == ""
+    past = dt.datetime.now(dt.timezone.utc) - dt.timedelta(seconds=1)
+    s, called, stop = C.do_files_parallel(cl, led, str(tmp_path / "raw"), "xbrl", todo, 4, 10, past)
+    assert called == 0 and stop.startswith("DEADLINE")

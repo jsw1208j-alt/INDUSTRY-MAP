@@ -10,6 +10,9 @@ j() { python3 -I -c "import json,sys;d=json.load(open('$REQ'));v=d.get('$1','$2'
 MODE=$(j mode list); CLASSES=$(j classes ""); CORPS=$(j corp_codes ""); LIMIT=$(j limit 0)
 MAXC=$(j max_calls 200); BATCH=$(j batch_tasks 100); RECEIPTS=$(j receipts ""); RESUME_TEST=$(j resume_test false)
 LABEL=$(j label "$MODE")
+WORKERS=$(j workers 1); TBUDGET=$(j time_budget_min 0)
+# 시간 한도: 작업 최대 330분 안에 마지막 묶음 저장·점검까지 끝내도록, 새 호출은 이 시각 전까지만 시작
+DEADLINE=""; [ "$TBUDGET" != 0 ] && DEADLINE=$(date -u -d "+${TBUDGET} min" +%Y-%m-%dT%H:%M:%SZ)
 git config user.name "g5b-bot"; git config user.email "g5b-bot@users.noreply.github.com"
 
 save() {  # 영구 저장 확인 후에만 원장·체크포인트를 커밋
@@ -24,7 +27,7 @@ save() {  # 영구 저장 확인 후에만 원장·체크포인트를 커밋
 }
 
 args=("$MODE" --raw "$RAW" --ledger-dir "$L")
-if [ "$MODE" = list ]; then args+=(--universe "$L/G5B_TARGET_UNIVERSE.csv"); else args+=(--receipts "$RECEIPTS"); fi
+if [ "$MODE" = list ]; then args+=(--universe "$L/G5B_TARGET_UNIVERSE.csv"); else args+=(--receipts "$RECEIPTS" --workers "$WORKERS"); [ -n "$DEADLINE" ] && args+=(--deadline-utc "$DEADLINE"); fi
 [ -n "$CLASSES" ] && args+=(--classes "$CLASSES")
 [ -n "$CORPS" ] && args+=(--corp-codes "$CORPS")
 [ "$LIMIT" != 0 ] && args+=(--limit "$LIMIT")

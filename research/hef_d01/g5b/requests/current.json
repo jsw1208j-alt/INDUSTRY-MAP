@@ -1,13 +1,15 @@
 {
- "request_id": "G5B-XBRL-ALL-D01",
+ "request_id": "G5B-XBRL-ALL-D01B",
  "stage": "G5B-2 전체 수집: 사업·반기보고서 원본 XBRL 71,148건(정정본 포함 모든 버전) 1일차",
  "mode": "xbrl",
- "label": "xbrlall_d01",
+ "label": "xbrlall_d01b",
  "receipts": "research/hef_d01/g5b/requests/xbrl_all_receipts.csv",
  "max_calls": 10000,
  "daily_cap": 10000,
- "batch_tasks": 1000,
+ "batch_tasks": 250,
  "resume_test": false,
- "note": "원장에 끝난 접수번호는 건너뜀. 한국 시간 하루 1만 호출 상한(같은 키를 쓰는 main 수집 몫을 남김). 분기보고서 XBRL 은 보고서 코드 근거가 없어 제외. Gate 5-A 는 HOLD 유지",
- "approved_by": "CEO 장성원 지시서 HEF-D01-G5B-EXECUTION-001 v1.1 + 2026-12-13 기존 키 사용 지시 + 2026-12-14 '기존 키로 지금 시작'"
+ "note": "1차 실행(run 49248108924)은 한 건씩 받아 1시간 28분 동안 첫 묶음도 못 채워 직접 취소(저장·기록된 것 없음). 4건 동시 받기, 250건마다 저장, 290분 뒤 새 호출 중단으로 다시 시작. 원장에 끝난 접수번호는 건너뜀. 한국 시간 하루 1만 호출 상한. Gate 5-A 는 HOLD 유지",
+ "approved_by": "CEO 장성원 지시서 HEF-D01-G5B-EXECUTION-001 v1.1 + 2026-12-13 기존 키 사용 지시 + 2026-12-14 '기존 키로 지금 시작'",
+ "workers": 4,
+ "time_budget_min": 290
 }

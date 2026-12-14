@@ -259,7 +259,7 @@ def do_file(cl, led, raw, kind, rcept_no, reprt_code=""):
     return True
 
 
-def do_files_parallel(cl, led, raw, kind, todo, workers, batch_tasks, deadline):
+def do_files_parallel(cl, led, raw, kind, todo, workers, batch_tasks, deadline, progress_every=50):
     """todo 의 접수번호를 workers 개씩 동시에 받는다. 원장 기록은 이 스레드에서 순서대로 한다.
     (seen, called, stop_reason) 반환."""
     seen = called = 0
@@ -295,7 +295,7 @@ def do_files_parallel(cl, led, raw, kind, todo, workers, batch_tasks, deadline):
                 except Stop as e:
                     stop = stop or e
                 stt = led.rows[-1]["status"]; counts[stt] = counts.get(stt, 0) + 1
-            if called - last_print >= 50:  # 진행 상황(키·URL 없음)
+            if called - last_print >= progress_every:  # 진행 상황(키·URL 없음)
                 last_print = called
                 print("진행: %d건 호출 %s, %.0f초" % (called, json.dumps(counts, ensure_ascii=False), time.monotonic() - t0), flush=True)
             if stop:
@@ -314,6 +314,7 @@ def main(argv=None):
     ap.add_argument("--end-de", default=dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).strftime("%Y%m%d"))
     ap.add_argument("--run-id", default=os.environ.get("GITHUB_RUN_ID", "local"))
     ap.add_argument("--workers", type=int, default=1, help="원문·XBRL 을 동시에 받을 수(1이면 한 건씩)")
+    ap.add_argument("--progress-every", type=int, default=50)
     ap.add_argument("--deadline-utc", default="", help="이 시각(UTC, ISO)이 지나면 새 작업을 시작하지 않음")
     a = ap.parse_args(argv)
     led = Ledger(a.ledger_dir, a.run_id)
@@ -342,7 +343,7 @@ def main(argv=None):
                 rc = rc[:a.limit]
             deadline = dt.datetime.fromisoformat(a.deadline_utc.replace("Z", "+00:00")) if a.deadline_utc else None
             if a.workers > 1:
-                n_tasks, n_called, stop_reason = do_files_parallel(cl, led, a.raw, a.mode, rc, a.workers, a.batch_tasks, deadline)
+                n_tasks, n_called, stop_reason = do_files_parallel(cl, led, a.raw, a.mode, rc, a.workers, a.batch_tasks, deadline, a.progress_every)
             else:
                 for r in rc:
                     if a.batch_tasks and n_called >= a.batch_tasks:

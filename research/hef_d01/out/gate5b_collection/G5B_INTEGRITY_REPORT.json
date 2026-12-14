@@ -1,12 +1,12 @@
 {
- "ledger_rows": 11651,
+ "ledger_rows": 20603,
  "duplicate_done_keys": 0,
- "ok_raw_files": 10565,
+ "ok_raw_files": 18947,
  "ok_raw_not_persisted": 0,
  "ledger_vs_manifest_hash_mismatch": 0,
  "manifest_restore_unverified": 0,
- "release_assets": 87,
- "persisted_bytes_in_assets": 2115008922,
+ "release_assets": 132,
+ "persisted_bytes_in_assets": 4056008546,
  "list_universe_corps": 4024,
  "list_status_recorded": 4024,
  "list_status_recorded_rate": 1.0,
@@ -22,9 +22,9 @@
    "NOT_DONE": 0
   },
   "xbrl": {
-   "requested": 7464,
-   "OK": 6956,
-   "NO_DATA": 508,
+   "requested": 16416,
+   "OK": 15338,
+   "NO_DATA": 1078,
    "NOT_DONE": 0
   }
  },

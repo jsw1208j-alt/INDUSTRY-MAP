@@ -1,5 +1,7 @@
 # HEF-D01 Gate 5-B 원천 수집. research/hef-d01-g5b-collection 브랜치의 요청 파일이 바뀔 때만 돈다.
 # 키는 저장소 비밀값 DART_API_KEY 에서만 읽고 로그에 찍지 않는다. main 에는 없다(자동 병합 금지).
+# 한 번 시작하면 작업(job) 24개가 차례로 돈다(작업당 최대 330분). 각 작업은 브랜치 최신 원장에서 이어 받고,
+# 한국 시간 하루 호출 상한을 다 쓰면 자정까지 기다린 뒤 다음 작업으로 넘어간다. 남은 일이 없으면 곧바로 끝난다.
 name: G5B 원천 수집
 on:
   push:
@@ -11,7 +13,7 @@ concurrency:
 permissions:
   contents: write
 jobs:
-  collect:
+  c01:
     runs-on: ubuntu-latest
     timeout-minutes: 330
     steps:
@@ -28,4 +30,488 @@ jobs:
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
           GH_TOKEN: ${{ github.token }}
+          G5B_JOB: '1'
+        run: bash research/hef_d01/g5b/run_request.sh
+  c02:
+    needs: c01
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 오프라인 시험
+        run: pip install -q pytest && python -m pytest -q -p no:cacheprovider research/hef_d01/g5b/test_g5b_collect.py
+      - name: 수집
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          G5B_JOB: '2'
+        run: bash research/hef_d01/g5b/run_request.sh
+  c03:
+    needs: c02
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 오프라인 시험
+        run: pip install -q pytest && python -m pytest -q -p no:cacheprovider research/hef_d01/g5b/test_g5b_collect.py
+      - name: 수집
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          G5B_JOB: '3'
+        run: bash research/hef_d01/g5b/run_request.sh
+  c04:
+    needs: c03
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 오프라인 시험
+        run: pip install -q pytest && python -m pytest -q -p no:cacheprovider research/hef_d01/g5b/test_g5b_collect.py
+      - name: 수집
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          G5B_JOB: '4'
+        run: bash research/hef_d01/g5b/run_request.sh
+  c05:
+    needs: c04
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 오프라인 시험
+        run: pip install -q pytest && python -m pytest -q -p no:cacheprovider research/hef_d01/g5b/test_g5b_collect.py
+      - name: 수집
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          G5B_JOB: '5'
+        run: bash research/hef_d01/g5b/run_request.sh
+  c06:
+    needs: c05
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 오프라인 시험
+        run: pip install -q pytest && python -m pytest -q -p no:cacheprovider research/hef_d01/g5b/test_g5b_collect.py
+      - name: 수집
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          G5B_JOB: '6'
+        run: bash research/hef_d01/g5b/run_request.sh
+  c07:
+    needs: c06
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 오프라인 시험
+        run: pip install -q pytest && python -m pytest -q -p no:cacheprovider research/hef_d01/g5b/test_g5b_collect.py
+      - name: 수집
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          G5B_JOB: '7'
+        run: bash research/hef_d01/g5b/run_request.sh
+  c08:
+    needs: c07
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 오프라인 시험
+        run: pip install -q pytest && python -m pytest -q -p no:cacheprovider research/hef_d01/g5b/test_g5b_collect.py
+      - name: 수집
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          G5B_JOB: '8'
+        run: bash research/hef_d01/g5b/run_request.sh
+  c09:
+    needs: c08
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 오프라인 시험
+        run: pip install -q pytest && python -m pytest -q -p no:cacheprovider research/hef_d01/g5b/test_g5b_collect.py
+      - name: 수집
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          G5B_JOB: '9'
+        run: bash research/hef_d01/g5b/run_request.sh
+  c10:
+    needs: c09
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 오프라인 시험
+        run: pip install -q pytest && python -m pytest -q -p no:cacheprovider research/hef_d01/g5b/test_g5b_collect.py
+      - name: 수집
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          G5B_JOB: '10'
+        run: bash research/hef_d01/g5b/run_request.sh
+  c11:
+    needs: c10
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 오프라인 시험
+        run: pip install -q pytest && python -m pytest -q -p no:cacheprovider research/hef_d01/g5b/test_g5b_collect.py
+      - name: 수집
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          G5B_JOB: '11'
+        run: bash research/hef_d01/g5b/run_request.sh
+  c12:
+    needs: c11
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 오프라인 시험
+        run: pip install -q pytest && python -m pytest -q -p no:cacheprovider research/hef_d01/g5b/test_g5b_collect.py
+      - name: 수집
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          G5B_JOB: '12'
+        run: bash research/hef_d01/g5b/run_request.sh
+  c13:
+    needs: c12
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 오프라인 시험
+        run: pip install -q pytest && python -m pytest -q -p no:cacheprovider research/hef_d01/g5b/test_g5b_collect.py
+      - name: 수집
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          G5B_JOB: '13'
+        run: bash research/hef_d01/g5b/run_request.sh
+  c14:
+    needs: c13
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 오프라인 시험
+        run: pip install -q pytest && python -m pytest -q -p no:cacheprovider research/hef_d01/g5b/test_g5b_collect.py
+      - name: 수집
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          G5B_JOB: '14'
+        run: bash research/hef_d01/g5b/run_request.sh
+  c15:
+    needs: c14
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 오프라인 시험
+        run: pip install -q pytest && python -m pytest -q -p no:cacheprovider research/hef_d01/g5b/test_g5b_collect.py
+      - name: 수집
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          G5B_JOB: '15'
+        run: bash research/hef_d01/g5b/run_request.sh
+  c16:
+    needs: c15
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 오프라인 시험
+        run: pip install -q pytest && python -m pytest -q -p no:cacheprovider research/hef_d01/g5b/test_g5b_collect.py
+      - name: 수집
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          G5B_JOB: '16'
+        run: bash research/hef_d01/g5b/run_request.sh
+  c17:
+    needs: c16
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 오프라인 시험
+        run: pip install -q pytest && python -m pytest -q -p no:cacheprovider research/hef_d01/g5b/test_g5b_collect.py
+      - name: 수집
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          G5B_JOB: '17'
+        run: bash research/hef_d01/g5b/run_request.sh
+  c18:
+    needs: c17
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 오프라인 시험
+        run: pip install -q pytest && python -m pytest -q -p no:cacheprovider research/hef_d01/g5b/test_g5b_collect.py
+      - name: 수집
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          G5B_JOB: '18'
+        run: bash research/hef_d01/g5b/run_request.sh
+  c19:
+    needs: c18
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 오프라인 시험
+        run: pip install -q pytest && python -m pytest -q -p no:cacheprovider research/hef_d01/g5b/test_g5b_collect.py
+      - name: 수집
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          G5B_JOB: '19'
+        run: bash research/hef_d01/g5b/run_request.sh
+  c20:
+    needs: c19
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 오프라인 시험
+        run: pip install -q pytest && python -m pytest -q -p no:cacheprovider research/hef_d01/g5b/test_g5b_collect.py
+      - name: 수집
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          G5B_JOB: '20'
+        run: bash research/hef_d01/g5b/run_request.sh
+  c21:
+    needs: c20
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 오프라인 시험
+        run: pip install -q pytest && python -m pytest -q -p no:cacheprovider research/hef_d01/g5b/test_g5b_collect.py
+      - name: 수집
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          G5B_JOB: '21'
+        run: bash research/hef_d01/g5b/run_request.sh
+  c22:
+    needs: c21
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 오프라인 시험
+        run: pip install -q pytest && python -m pytest -q -p no:cacheprovider research/hef_d01/g5b/test_g5b_collect.py
+      - name: 수집
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          G5B_JOB: '22'
+        run: bash research/hef_d01/g5b/run_request.sh
+  c23:
+    needs: c22
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 오프라인 시험
+        run: pip install -q pytest && python -m pytest -q -p no:cacheprovider research/hef_d01/g5b/test_g5b_collect.py
+      - name: 수집
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          G5B_JOB: '23'
+        run: bash research/hef_d01/g5b/run_request.sh
+  c24:
+    needs: c23
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 오프라인 시험
+        run: pip install -q pytest && python -m pytest -q -p no:cacheprovider research/hef_d01/g5b/test_g5b_collect.py
+      - name: 수집
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          G5B_JOB: '24'
         run: bash research/hef_d01/g5b/run_request.sh

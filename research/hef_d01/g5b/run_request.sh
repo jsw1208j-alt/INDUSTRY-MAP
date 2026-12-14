@@ -10,6 +10,9 @@ j() { python3 -I -c "import json,sys;d=json.load(open('$REQ'));v=d.get('$1','$2'
 MODE=$(j mode list); CLASSES=$(j classes ""); CORPS=$(j corp_codes ""); LIMIT=$(j limit 0)
 MAXC=$(j max_calls 200); BATCH=$(j batch_tasks 100); RECEIPTS=$(j receipts ""); RESUME_TEST=$(j resume_test false)
 LABEL=$(j label "$MODE")
+# 여러 날 이어 도는 실행: 한 실행 안의 작업(job)마다 실행 번호를 따로 매겨 묶음 이름·원장이 겹치지 않게 한다
+if [ -n "${G5B_JOB:-}" ]; then export GITHUB_RUN_ID="${GITHUB_RUN_ID}-j${G5B_JOB}"; LABEL="${LABEL}_j${G5B_JOB}"; fi
+WAIT_NEXT_DAY=$(j wait_next_day false)
 WORKERS=$(j workers 1); TBUDGET=$(j time_budget_min 0); PEVERY=$(j progress_every 50)
 # 시간 한도: 작업 최대 330분 안에 마지막 묶음 저장·점검까지 끝내도록, 새 호출은 이 시각 전까지만 시작
 DEADLINE=""; [ "$TBUDGET" != 0 ] && DEADLINE=$(date -u -d "+${TBUDGET} min" +%Y-%m-%dT%H:%M:%SZ)
@@ -39,7 +42,14 @@ if [ "$DAILY" != 0 ]; then
   used_today=$(python3 -I $G/daily_usage.py "$L/G5B_RUNS.jsonl")
   room=$((DAILY-used_today)); [ "$room" -lt "$remaining" ] && remaining=$room
   echo "오늘(한국 시간) G5B 사용 ${used_today}회, 상한 ${DAILY}회, 이번 실행 최대 ${remaining}회"
-  if [ "$remaining" -le 0 ]; then echo "오늘 상한을 다 써서 수집하지 않음"; exit 0; fi
+  if [ "$remaining" -le 0 ]; then
+    echo "오늘 상한을 다 써서 수집하지 않음"
+    if [ "$WAIT_NEXT_DAY" = true ]; then  # 다음 작업이 새 날 몫으로 시작하도록 한국 시간 자정(+3분)까지 기다림(최대 300분)
+      secs=$(python3 -I -c "import datetime as d;n=d.datetime.now(d.timezone.utc);t=n.replace(hour=15,minute=3,second=0,microsecond=0);t=t if t>n else t+d.timedelta(days=1);print(min(int((t-n).total_seconds()),18000))")
+      echo "한국 시간 자정까지 ${secs}초 대기"; sleep "$secs"
+    fi
+    exit 0
+  fi
 fi
 if [ "$RESUME_TEST" = true ]; then   # 중단 후 재개 시험: 일부러 7회에서 끊고 저장한 뒤 이어서 진행
   python3 -I $G/collect.py "${args[@]}" --max-calls 7

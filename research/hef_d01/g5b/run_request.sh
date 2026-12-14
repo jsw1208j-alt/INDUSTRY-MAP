@@ -30,6 +30,14 @@ if [ "$MODE" = list ]; then args+=(--universe "$L/G5B_TARGET_UNIVERSE.csv"); els
 [ "$LIMIT" != 0 ] && args+=(--limit "$LIMIT")
 
 remaining=$MAXC; b=0
+# 한국 시간 하루 호출 상한(daily_cap). 같은 키를 쓰는 다른 수집 작업 몫을 남기려고 G5B 호출만 센다.
+DAILY=$(j daily_cap 0)
+if [ "$DAILY" != 0 ]; then
+  used_today=$(python3 -I $G/daily_usage.py "$L/G5B_RUNS.jsonl")
+  room=$((DAILY-used_today)); [ "$room" -lt "$remaining" ] && remaining=$room
+  echo "오늘(한국 시간) G5B 사용 ${used_today}회, 상한 ${DAILY}회, 이번 실행 최대 ${remaining}회"
+  if [ "$remaining" -le 0 ]; then echo "오늘 상한을 다 써서 수집하지 않음"; exit 0; fi
+fi
 if [ "$RESUME_TEST" = true ]; then   # 중단 후 재개 시험: 일부러 7회에서 끊고 저장한 뒤 이어서 진행
   python3 -I $G/collect.py "${args[@]}" --max-calls 7
   used=$(python3 -I -c "import json;print(json.load(open('$L/last_run.json'))['calls'])")

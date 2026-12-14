@@ -143,3 +143,13 @@ def test_file_missing_is_terminal_and_failures_capped(tmp_path):
     led2 = C.Ledger(str(tmp_path / "L"), "run2")  # 다음 실행에서는 다시 시도
     C.do_file(cl, led2, raw, "doc", "R999")
     assert cl.calls == 5
+
+
+def test_daily_usage_counts_kst_day(tmp_path):
+    import daily_usage as D
+    p = tmp_path / "runs.jsonl"
+    p.write_text('{"finished_at_utc":"2026-12-13T14:59:00Z","calls":5}\n'
+                 '{"finished_at_utc":"2026-12-13T15:01:00Z","calls":7}\n'
+                 '{"finished_at_utc":"2026-12-14T14:00:00Z","calls":3}\n', encoding="utf-8")
+    assert D.used_on(str(p), D.dt.date(2026, 12, 13)) == 5   # 12/13 23:59 KST
+    assert D.used_on(str(p), D.dt.date(2026, 12, 14)) == 10  # 12/14 00:01, 23:00 KST

@@ -123,6 +123,31 @@ def _sha_file(p):
     return h.hexdigest()
 
 
+def _release_asset_ids(repo, tag):
+    """REST 로 Release 묶음 이름→id (gh api, 100개씩 쪽 넘김)."""
+    rel = json.loads(subprocess.run(["gh", "api", "repos/%s/releases/tags/%s" % (repo, tag)],
+                                    check=True, capture_output=True, text=True).stdout)
+    ids, page = {}, 1
+    while True:
+        out = json.loads(subprocess.run(["gh", "api", "repos/%s/releases/%s/assets?per_page=100&page=%d" % (repo, rel["id"], page)],
+                                        check=True, capture_output=True, text=True).stdout)
+        for x in out:
+            ids[x["name"]] = x["id"]
+        if len(out) < 100:
+            return ids
+        page += 1
+
+
+def _download(repo, asset_id, path, tries=3):
+    for _ in range(tries):
+        with open(path, "wb") as f:
+            r = subprocess.run(["gh", "api", "-H", "Accept: application/octet-stream",
+                                "repos/%s/releases/assets/%d" % (repo, asset_id)], stdout=f, stderr=subprocess.PIPE)
+        if r.returncode == 0 and os.path.getsize(path) > 0:
+            return True
+    return False
+
+
 def full_restore(a, am, smap):
     """묶음마다 묶음 해시, 안의 파일 해시, 매니페스트에 있는데 묶음에 없는 파일, 매니페스트에 없는 묶음 파일을 본다."""
     sel = am[a.assets_from:(a.assets_to or len(am))]
@@ -131,15 +156,16 @@ def full_restore(a, am, smap):
         want[r["asset_name"]].add(p)
     bad, checked, done_assets = [], 0, 0
     tmp = tempfile.mkdtemp(prefix="g5b_restore_") if a.fetch_release else ""
+    ids = _release_asset_ids(a.repo, a.fetch_release) if a.fetch_release else {}
     try:
         for asset in sel:
             name = asset["asset_name"]
             if a.fetch_release:
                 p = os.path.join(tmp, name)
-                r = subprocess.run(["gh", "release", "download", a.fetch_release, "-p", name, "-D", tmp, "--clobber"]
-                                   + (["-R", a.repo] if a.repo else []), capture_output=True, text=True)
-                if r.returncode != 0 or not os.path.exists(p):
+                if name not in ids:
                     bad.append(("missing_asset", name)); continue
+                if not _download(a.repo, ids[name], p):
+                    bad.append(("download_failed", name)); continue
             else:
                 p = os.path.join(a.full_restore, name)
                 if not os.path.exists(p):

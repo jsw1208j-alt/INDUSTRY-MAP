@@ -197,29 +197,6 @@
    "dart"
   ]
  },
- "annual_margin": {
-  "rows": [
-   {
-    "y": "2022",
-    "m": -79.94
-   },
-   {
-    "y": "2023",
-    "m": -107.88
-   },
-   {
-    "y": "2024",
-    "m": -75.25
-   },
-   {
-    "y": "2025",
-    "m": -78.38
-   }
-  ],
-  "src": [
-   "dart"
-  ]
- },
  "finance": {
   "tiles": [
    {
@@ -313,6 +290,18 @@
  "filings": {
   "items": [
    {
+    "date": "2026.12.15",
+    "title": "주주명부폐쇄기간또는기준일설정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215901556",
+    "key": false
+   },
+   {
+    "date": "2026.12.15",
+    "title": "[기재정정]단일판매ㆍ공급계약체결",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215901432",
+    "key": true
+   },
+   {
     "date": "2026.12.03",
     "title": "전환사채(해외전환사채포함)발행후만기전사채취득",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203900446",
@@ -368,13 +357,13 @@
  "calendar_src": [
   "dart"
  ],
- "as_of": "2026-12-14",
+ "as_of": "2026-12-16",
  "generated": {
   "auto": true,
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-12-14T18:40:48+09:00"
+  "built_at": "2026-12-16T01:06:00+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -543,18 +532,6 @@
   ],
   "annual": [
    {
-    "y": "2022",
-    "m": -79.94
-   },
-   {
-    "y": "2023",
-    "m": -107.88
-   },
-   {
-    "y": "2024",
-    "m": -75.25
-   },
-   {
     "y": "2025",
     "m": -78.38
    }
@@ -573,6 +550,18 @@
    "label": "2026년 3분기보고서 (연초부터 누적)"
   },
   "filings": [
+   {
+    "date": "2026.12.15",
+    "title": "주주명부폐쇄기간또는기준일설정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215901556",
+    "key": false
+   },
+   {
+    "date": "2026.12.15",
+    "title": "[기재정정]단일판매ㆍ공급계약체결",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215901432",
+    "key": true
+   },
    {
     "date": "2026.12.03",
     "title": "전환사채(해외전환사채포함)발행후만기전사채취득",

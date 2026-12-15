@@ -266,6 +266,24 @@
  "filings": {
   "items": [
    {
+    "date": "2026.12.15",
+    "title": "자기주식처분결과보고서",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215000140",
+    "key": true
+   },
+   {
+    "date": "2026.12.15",
+    "title": "주주명부폐쇄기간또는기준일설정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215800621",
+    "key": false
+   },
+   {
+    "date": "2026.12.14",
+    "title": "단일판매ㆍ공급계약체결",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261214800107",
+    "key": true
+   },
+   {
     "date": "2026.12.10",
     "title": "주요사항보고서(자기주식처분결정)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000443",
@@ -306,24 +324,6 @@
     "title": "분기보고서 (2026.09)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113000446",
     "key": false
-   },
-   {
-    "date": "2026.11.12",
-    "title": "유상증자또는주식관련사채등의발행결과(자율공시)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112800996",
-    "key": true
-   },
-   {
-    "date": "2026.11.12",
-    "title": "유상증자또는주식관련사채등의발행결과(자율공시)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112800990",
-    "key": true
-   },
-   {
-    "date": "2026.11.11",
-    "title": "[기재정정]주요사항보고서(자본으로인정되는채무증권발행결정)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261111000292",
-    "key": false
    }
   ],
   "note": "최근 90일 공시(임원 지분 신고처럼 매일 반복되는 공시는 뺌). '주요'는 실적·계약·배당·자사주·증자 같은 공시. 눌러서 원문을 본다."
@@ -362,13 +362,13 @@
  "calendar_src": [
   "dart"
  ],
- "as_of": "2026-12-14",
+ "as_of": "2026-12-16",
  "generated": {
   "auto": true,
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-12-14T18:40:46+09:00"
+  "built_at": "2026-12-16T01:06:00+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -601,10 +601,6 @@
   ],
   "annual": [
    {
-    "y": "2024",
-    "m": -0.42
-   },
-   {
     "y": "2025",
     "m": -23.24
    }
@@ -623,6 +619,24 @@
    "label": "2026년 3분기보고서 (연초부터 누적)"
   },
   "filings": [
+   {
+    "date": "2026.12.15",
+    "title": "자기주식처분결과보고서",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215000140",
+    "key": true
+   },
+   {
+    "date": "2026.12.15",
+    "title": "주주명부폐쇄기간또는기준일설정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215800621",
+    "key": false
+   },
+   {
+    "date": "2026.12.14",
+    "title": "단일판매ㆍ공급계약체결",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261214800107",
+    "key": true
+   },
    {
     "date": "2026.12.10",
     "title": "주요사항보고서(자기주식처분결정)",
@@ -675,24 +689,6 @@
     "date": "2026.11.12",
     "title": "유상증자또는주식관련사채등의발행결과(자율공시)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112800990",
-    "key": true
-   },
-   {
-    "date": "2026.11.11",
-    "title": "[기재정정]주요사항보고서(자본으로인정되는채무증권발행결정)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261111000292",
-    "key": false
-   },
-   {
-    "date": "2026.11.11",
-    "title": "[기재정정]주요사항보고서(자본으로인정되는채무증권발행결정)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261111000283",
-    "key": false
-   },
-   {
-    "date": "2026.11.11",
-    "title": "[기재정정]주요사항보고서(신주인수권부사채권발행결정)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261111000278",
     "key": true
    }
   ],

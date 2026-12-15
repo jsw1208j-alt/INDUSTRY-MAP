@@ -1,0 +1,71 @@
+{
+ "ledger_rows": 20603,
+ "duplicate_done_keys": 0,
+ "ok_raw_files": 18947,
+ "ok_raw_not_persisted": 0,
+ "ledger_vs_manifest_hash_mismatch": 0,
+ "manifest_restore_unverified": 0,
+ "release_assets": 132,
+ "persisted_bytes_in_assets": 4056008546,
+ "list_universe_corps": 4024,
+ "list_status_recorded": 4024,
+ "list_status_recorded_rate": 1.0,
+ "list_complete": 3512,
+ "list_no_data": 512,
+ "list_incomplete": 0,
+ "list_success_rate_vs_universe": 0.8728,
+ "file_tasks": {
+  "doc": {
+   "requested": 98,
+   "OK": 97,
+   "NO_DATA": 1,
+   "NOT_DONE": 0
+  },
+  "xbrl": {
+   "requested": 16416,
+   "OK": 15338,
+   "NO_DATA": 1078,
+   "NOT_DONE": 0
+  }
+ },
+ "full_restore_check": {
+  "assets_in_manifest": 132,
+  "assets_selected": 132,
+  "assets_from": 0,
+  "assets_checked_ok_or_partial": 132,
+  "files_checked": 18947,
+  "manifest_files_in_selected_assets": 18947,
+  "problems": [],
+  "n_problems": 0
+ },
+ "xbrl_no_data_classification": {
+  "no_data_receipts": 1078,
+  "by_dart_status": {
+   "014": 1078
+  },
+  "by_alt_state": {
+   "ALT_ALL_NO_DATA": 351,
+   "NO_OTHER_VERSION": 538,
+   "ALT_VERSION_OK": 186,
+   "ALT_VERSION_PENDING": 3
+  },
+  "by_tag": {
+   "최초": 693,
+   "첨부정정": 179,
+   "기재정정": 203,
+   "첨부추가": 3
+  },
+  "by_recheck_state": {
+   "NOT_RECHECKED": 1078
+  },
+  "periods_touched": 868,
+  "periods_by_state": {
+   "PERIOD_NO_XBRL": 688,
+   "PERIOD_COVERED": 177,
+   "PERIOD_PENDING": 3
+  },
+  "note": "PERIOD_NO_XBRL 은 요청한 모든 판본에서 DART 가 XBRL 파일 없음으로 답한 기간. 원인은 추정하지 않음."
+ },
+ "verdict": "PASS",
+ "verdict_failures": {}
+}

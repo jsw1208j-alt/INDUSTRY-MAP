@@ -1,10 +1,10 @@
 {
  "note": "호출 수는 실행별 실제 HTTP 요청(재시도 포함). 키당 일일 한도는 OpenDART 기준 확인 필요(통상 20,000).",
- "calls_total": 26404,
+ "calls_total": 26604,
  "calls_by_utc_day": {
   "2026-12-13": 4203,
   "2026-12-14": 16401,
-  "2026-12-15": 5800
+  "2026-12-15": 6000
  },
  "runs": [
   {
@@ -1977,6 +1977,15 @@
    "tasks_called": 200,
    "stop_reason": "",
    "finished_at_utc": "2026-12-15T17:22:50Z"
+  },
+  {
+   "mode": "xbrl",
+   "run_id": "49330129374-j6",
+   "calls": 200,
+   "tasks_seen": 22408,
+   "tasks_called": 200,
+   "stop_reason": "",
+   "finished_at_utc": "2026-12-15T17:26:34Z"
   }
  ]
 }

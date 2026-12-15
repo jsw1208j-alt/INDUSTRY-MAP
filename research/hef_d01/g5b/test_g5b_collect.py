@@ -205,3 +205,182 @@ def test_parallel_batch_and_deadline(tmp_path):
     past = dt.datetime.now(dt.timezone.utc) - dt.timedelta(seconds=1)
     s, called, stop = C.do_files_parallel(cl, led, str(tmp_path / "raw"), "xbrl", todo, 4, 10, past)
     assert called == 0 and stop.startswith("DEADLINE")
+
+
+# ---- 독립감사(HND-IA-20261215-001) 지적 XBRL-IA-01~05 재현·수정 시험 ----
+import subprocess, tarfile, hashlib
+import verify as V
+import classify_nodata as N
+
+LF = C.LEDGER_FIELDS
+
+
+def _write(p, fields, rows):
+    with open(p, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=fields)
+        w.writeheader()
+        for r in rows:
+            w.writerow({k: r.get(k, "") for k in fields})
+
+
+def _persisted_set(tmp_path):
+    """OK 2건을 받아 dry-run 으로 묶어 둔 원장 디렉터리를 만든다."""
+    todo = [{"rcept_no": "R%03d" % i, "reprt_code": "11011"} for i in range(3)]
+    opener, _ = _xbrl_opener(missing={"R002"})
+    raw, L = str(tmp_path / "raw"), str(tmp_path / "L")
+    led = C.Ledger(L, "r1"); cl = C.Client(KEY, 100, sleep=0, opener=opener)
+    C.do_files_parallel(cl, led, raw, "xbrl", todo, 2, 0, None)
+    assert P.main(["--raw", raw, "--ledger-dir", L, "--label", "t", "--dry-run"]) == 0
+    return raw, L
+
+
+def test_ia01_unpersisted_ok_file_fails_verify(tmp_path):
+    raw, L = _persisted_set(tmp_path)
+    assert V.main(["--ledger-dir", L]) == 0
+    with open(os.path.join(L, "G5B_COLLECTION_LEDGER.csv"), "a", newline="", encoding="utf-8") as f:
+        csv.DictWriter(f, fieldnames=LF).writerow({"task_type": "xbrl", "task_key": "R009", "page": 1, "status": "OK",
+                                                   "raw_path": "xbrl/R009/R009.zip", "sha256": "ab", "run_id": "r2"})
+    assert V.main(["--ledger-dir", L]) == 1
+    rep = json.load(open(os.path.join(L, "G5B_INTEGRITY_REPORT.json"), encoding="utf-8"))
+    assert rep["verdict"] == "FAIL" and rep["verdict_failures"] == {"ok_raw_not_persisted": 1}
+
+
+def _asset_dir(tmp_path, L):
+    """dry-run 묶음을 Release 에서 내려받은 것처럼 같은 이름으로 다시 만든다."""
+    am = P.rd(os.path.join(L, "G5B_ASSET_MANIFEST.csv"))
+    sm = P.rd(os.path.join(L, "G5B_SOURCE_MANIFEST.csv"))
+    d = tmp_path / "assets"; d.mkdir()
+    return am, sm, d
+
+
+def _make_asset(raw, d, name, members, tamper=None):
+    p = os.path.join(str(d), name)
+    with tarfile.open(p, "w:gz") as t:
+        for m in members:
+            src = os.path.join(raw, m)
+            if tamper == m:
+                src = os.path.join(str(d), "x.bin"); open(src, "wb").write(b"tampered")
+            t.add(src, arcname=m)
+    return hashlib.sha256(open(p, "rb").read()).hexdigest()
+
+
+def test_ia02_full_restore_problems_fail_verify(tmp_path):
+    raw, L = _persisted_set(tmp_path)
+    am, sm, d = _asset_dir(tmp_path, L)
+    name = am[0]["asset_name"]; members = [r["raw_path"] for r in sm]
+    amp = os.path.join(L, "G5B_ASSET_MANIFEST.csv")
+
+    def set_asset_sha(h):
+        rows = P.rd(amp); rows[0]["asset_sha256"] = h; _write(amp, list(rows[0].keys()), rows)
+        smp = os.path.join(L, "G5B_SOURCE_MANIFEST.csv")
+        rows = P.rd(smp)
+        for r in rows:
+            r["asset_sha256"] = h
+        _write(smp, list(rows[0].keys()), rows)
+
+    # 정상
+    set_asset_sha(_make_asset(raw, d, name, members))
+    assert V.main(["--ledger-dir", L, "--full-restore", str(d)]) == 0
+    # 묶음 없음
+    assert V.main(["--ledger-dir", L, "--full-restore", str(tmp_path / "nowhere")]) == 1
+    rep = json.load(open(os.path.join(L, "G5B_INTEGRITY_REPORT.json"), encoding="utf-8"))
+    assert rep["verdict_failures"] == {"full_restore_problems": 1}
+    # 묶음 안 파일 손상(묶음 해시는 매니페스트와 맞춤)
+    set_asset_sha(_make_asset(raw, d, name, members, tamper=members[0]))
+    assert V.main(["--ledger-dir", L, "--full-restore", str(d)]) == 1
+    # 매니페스트에 있는 파일이 묶음에서 빠짐
+    set_asset_sha(_make_asset(raw, d, name, members[:1]))
+    assert V.main(["--ledger-dir", L, "--full-restore", str(d)]) == 1
+    rep = json.load(open(os.path.join(L, "G5B_INTEGRITY_REPORT.json"), encoding="utf-8"))
+    assert rep["full_restore_check"]["problems"][0][0] == "manifest_file_missing_in_asset"
+
+
+def test_ia04_recheck_only_no_data_and_classification(tmp_path):
+    raw, L = _persisted_set(tmp_path)   # R000, R001 OK / R002 NO_DATA
+    rc = tmp_path / "rc.csv"
+    _write(str(rc), ["corp_code", "rcept_no", "reprt_code"],
+           [{"corp_code": "C1", "rcept_no": "R%03d" % i, "reprt_code": "11011"} for i in range(4)])
+    seen = []
+
+    def opener(url):
+        seen.append(url.split("rcept_no=")[1].split("&")[0])
+        return b'{"status":"014","message":"file missing"}'
+    C.urllib.request.urlopen_backup = None
+    orig = C.Client.__init__
+
+    def init(self, key, max_calls, sleep=0.25, opener_=None, retries=3):
+        orig(self, KEY, max_calls, sleep=0, opener=opener, retries=1)
+    C.Client.__init__ = init
+    try:
+        for _ in range(2):   # 두 번 돌려도 한 번만 부름
+            C.main(["xbrl_recheck", "--receipts", str(rc), "--raw", raw, "--ledger-dir", L, "--run-id", "rc"])
+    finally:
+        C.Client.__init__ = orig
+    assert seen == ["R002"]   # NO_DATA 였던 것만, 요청 전(R003)·OK 는 부르지 않음
+    rows = P.rd(os.path.join(L, "G5B_COLLECTION_LEDGER.csv"))
+    assert [(r["task_type"], r["task_key"], r["status"]) for r in rows if r["task_type"] == "xbrl_recheck"] == \
+        [("xbrl_recheck", "R002", "NO_DATA")]
+    assert [r["status"] for r in rows if r["task_type"] == "xbrl" and r["task_key"] == "R002"] == ["NO_DATA"]
+    # 분류: 같은 기간 다른 판본
+    idx = tmp_path / "idx.csv"
+    _write(str(idx), ["corp_code", "rcept_no", "reprt_code", "period", "report_nm", "tags", "is_original"],
+           [{"corp_code": "C1", "rcept_no": "R000", "reprt_code": "11011", "period": "2020.12"},
+            {"corp_code": "C1", "rcept_no": "R002", "reprt_code": "11011", "period": "2020.12", "tags": "기재정정"},
+            {"corp_code": "C2", "rcept_no": "R005", "reprt_code": "11011", "period": "2021.12"}])
+    rows.append({"task_type": "xbrl", "task_key": "R005", "page": "1", "status": "NO_DATA", "dart_status": "014"})
+    s = N.classify(rows, str(idx), str(tmp_path / "out.csv"))
+    out = {r["rcept_no"]: r for r in P.rd(str(tmp_path / "out.csv"))}
+    assert out["R002"]["alt_state"] == "ALT_VERSION_OK" and out["R002"]["alt_ok_rcept_nos"] == "R000"
+    assert out["R002"]["recheck_state"] == "NO_DATA" and out["R002"]["period_state"] == "PERIOD_COVERED"
+    assert out["R005"]["alt_state"] == "NO_OTHER_VERSION" and out["R005"]["period_state"] == "PERIOD_NO_XBRL"
+    assert s["no_data_receipts"] == 2
+
+
+def _git_env(tmp_path, remote_ok=True):
+    """run_request.sh 를 가짜 저장소에서 돌릴 준비: 대상 0건 요청, 원격은 실제 bare 저장소 또는 없는 경로."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    repo = tmp_path / "repo"; (repo / "research/hef_d01").mkdir(parents=True)
+    subprocess.run(["cp", "-r", here, str(repo / "research/hef_d01/g5b")], check=True)
+    subprocess.run(["rm", "-rf", str(repo / "research/hef_d01/g5b/__pycache__")], check=True)
+    (repo / ".gitignore").write_text("__pycache__/\n", encoding="utf-8")
+    Ld = repo / "research/hef_d01/out/gate5b_collection"; Ld.mkdir(parents=True)
+    _write(str(repo / "rc.csv"), ["corp_code", "rcept_no", "reprt_code"], [])
+    req = repo / "req.json"
+    req.write_text(json.dumps({"mode": "xbrl", "receipts": "rc.csv", "max_calls": 5, "label": "t"}), encoding="utf-8")
+    g = lambda *a: subprocess.run(["git", "-C", str(repo), *a], check=True, capture_output=True)
+    g("init", "-q", "-b", "br"); g("config", "user.email", "t@t"); g("config", "user.name", "t")
+    g("add", "-A"); g("commit", "-q", "-m", "init")
+    bare = tmp_path / "bare.git"
+    subprocess.run(["git", "clone", "-q", "--bare", str(repo), str(bare)], check=True)
+    g("remote", "add", "origin", str(bare) if remote_ok else str(tmp_path / "missing.git"))
+    env = dict(os.environ, GITHUB_REF_NAME="br", GITHUB_RUN_ID="1", G5B_PUSH_SLEEP="0", RUNNER_TEMP=str(tmp_path),
+               GITHUB_STEP_SUMMARY=str(tmp_path / "summary.md"), DART_API_KEY="TESTKEY_dummy_not_real")
+    return repo, Ld, req, env
+
+
+def test_ia03_push_failure_fails_job(tmp_path):
+    repo, Ld, req, env = _git_env(tmp_path, remote_ok=False)
+    r = subprocess.run(["bash", "research/hef_d01/g5b/run_request.sh", str(req)], cwd=str(repo), env=env,
+                       capture_output=True, text=True)
+    assert r.returncode == 1 and "push 5회 실패" in r.stdout
+
+
+def test_ia05_verify_failure_fails_job_after_pushing_report(tmp_path):
+    repo, Ld, req, env = _git_env(tmp_path, remote_ok=True)
+    r = subprocess.run(["bash", "research/hef_d01/g5b/run_request.sh", str(req)], cwd=str(repo), env=env,
+                       capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
+    # 원장과 매니페스트 해시가 어긋나게 만들면 점검 실패 → 보고서는 push 되고 작업은 실패
+    with open(Ld / "G5B_COLLECTION_LEDGER.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=LF); w.writeheader()
+        w.writerow({"task_type": "xbrl", "task_key": "R9", "page": 1, "status": "OK", "raw_path": "xbrl/R9.zip", "sha256": "ab"})
+    _write(str(Ld / "G5B_SOURCE_MANIFEST.csv"), P.SM, [{"raw_path": "xbrl/R9.zip", "sha256": "cd", "asset_name": "a",
+                                                       "restore_verified": "True"}])
+    r = subprocess.run(["bash", "research/hef_d01/g5b/run_request.sh", str(req)], cwd=str(repo), env=env,
+                       capture_output=True, text=True)
+    assert r.returncode == 1 and "무결성 점검 실패" in r.stdout
+    log = subprocess.run(["git", "-C", str(tmp_path / "bare.git"), "log", "--oneline", "br"], capture_output=True, text=True).stdout
+    assert "무결성 점검 결과" in log
+    rep = subprocess.run(["git", "-C", str(tmp_path / "bare.git"), "show",
+                          "br:research/hef_d01/out/gate5b_collection/G5B_INTEGRITY_REPORT.json"], capture_output=True, text=True).stdout
+    assert json.loads(rep)["verdict"] == "FAIL"

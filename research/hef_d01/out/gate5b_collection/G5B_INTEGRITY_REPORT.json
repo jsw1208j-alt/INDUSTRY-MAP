@@ -28,5 +28,35 @@
    "NOT_DONE": 0
   }
  },
- "full_restore_check": "not run in this step (release-side check done per batch by persist.py)"
+ "full_restore_check": "not run in this step (release-side check done per batch by persist.py)",
+ "xbrl_no_data_classification": {
+  "no_data_receipts": 1078,
+  "by_dart_status": {
+   "014": 1078
+  },
+  "by_alt_state": {
+   "ALT_ALL_NO_DATA": 351,
+   "NO_OTHER_VERSION": 538,
+   "ALT_VERSION_OK": 186,
+   "ALT_VERSION_PENDING": 3
+  },
+  "by_tag": {
+   "최초": 693,
+   "첨부정정": 179,
+   "기재정정": 203,
+   "첨부추가": 3
+  },
+  "by_recheck_state": {
+   "NOT_RECHECKED": 1078
+  },
+  "periods_touched": 868,
+  "periods_by_state": {
+   "PERIOD_NO_XBRL": 688,
+   "PERIOD_COVERED": 177,
+   "PERIOD_PENDING": 3
+  },
+  "note": "PERIOD_NO_XBRL 은 요청한 모든 판본에서 DART 가 XBRL 파일 없음으로 답한 기간. 원인은 추정하지 않음."
+ },
+ "verdict": "PASS",
+ "verdict_failures": {}
 }

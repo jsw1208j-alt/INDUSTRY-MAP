@@ -2,9 +2,15 @@
 - 원장: 중복 OK 키 0, 모든 OK 원문이 매니페스트에 있고 복원 확인됐는지.
 - 모집단 대비 처리 상태 기록률(목록 작업), 실제 수집 성공률은 따로.
 - --full-restore DIR: Release 묶음을 DIR 에 내려받아 두었으면 파일별 sha256 을 전부 다시 계산.
+- --fetch-release TAG: 묶음을 하나씩 내려받아(gh) 점검하고 바로 지운다(디스크보다 큰 전체도 점검 가능).
+  --assets-from/--assets-to 로 매니페스트 순서 일부만 점검할 수 있다(나눠 돌리기).
+- 원본 XBRL NO_DATA 분류(classify_nodata.py)를 G5B_XBRL_NODATA_CLASSIFICATION.csv 로 함께 갱신.
 결과: G5B_INTEGRITY_REPORT.json, G5B_MISSING_SOURCE_LEDGER.csv. 표준출력에는 마크다운 요약.
+종료 코드: 중복 완료 키, 저장 안 된 OK 원문, 해시 불일치, 복원 미확인, 전체 복원 점검 문제 중 하나라도 있으면 1.
 """
-import argparse, csv, collections, hashlib, json, os, sys, tarfile
+import argparse, csv, collections, hashlib, json, os, shutil, subprocess, sys, tarfile, tempfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import classify_nodata
 
 
 def rd(p):
@@ -17,6 +23,10 @@ def rd(p):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--ledger-dir", required=True); ap.add_argument("--full-restore", default="")
+    ap.add_argument("--fetch-release", default="", help="Release 태그. 묶음을 하나씩 내려받아 점검 후 지움")
+    ap.add_argument("--repo", default=os.environ.get("GITHUB_REPOSITORY", ""))
+    ap.add_argument("--assets-from", type=int, default=0); ap.add_argument("--assets-to", type=int, default=0)
+    ap.add_argument("--report-name", default="G5B_INTEGRITY_REPORT.json")
     a = ap.parse_args(argv)
     L = a.ledger_dir
     led = rd(os.path.join(L, "G5B_COLLECTION_LEDGER.csv"))
@@ -53,27 +63,11 @@ def main(argv=None):
     U = len(uni)
     recorded = sum(1 for u in uni if u["corp_code"] in firm_state)
     succ = sum(1 for v in firm_state.values() if v == "COMPLETE")
-    full = {}
-    if a.full_restore:
-        bad, checked = [], 0
-        for asset in am:
-            p = os.path.join(a.full_restore, asset["asset_name"])
-            if not os.path.exists(p):
-                bad.append(("missing_asset", asset["asset_name"])); continue
-            h = hashlib.sha256(open(p, "rb").read()).hexdigest()
-            if h != asset["asset_sha256"]:
-                bad.append(("asset_hash", asset["asset_name"])); continue
-            with tarfile.open(p, "r:gz") as t:
-                for m in t.getmembers():
-                    if m.isfile():
-                        b = t.extractfile(m).read(); checked += 1
-                        if m.name in smap and hashlib.sha256(b).hexdigest() != smap[m.name]["sha256"]:
-                            bad.append(("file_hash", m.name))
-        full = {"assets": len(am), "files_checked": checked, "problems": bad[:50], "n_problems": len(bad)}
+    full = full_restore(a, am, smap) if (a.full_restore or a.fetch_release) else {}
     # 원문(doc)·원본 XBRL(xbrl) 작업: 접수번호별 마지막 상태
     last = {}
     for r in led:
-        if r["task_type"] in ("doc", "xbrl"):
+        if r["task_type"] in ("doc", "xbrl", "xbrl_recheck"):
             last[(r["task_type"], r["task_key"])] = r
     file_stats = {}
     for (t, k), r in last.items():
@@ -92,8 +86,15 @@ def main(argv=None):
         "list_success_rate_vs_universe": round(succ / U, 4) if U else 0,
         "file_tasks": file_stats,
         "full_restore_check": full or "not run in this step (release-side check done per batch by persist.py)",
+        "xbrl_no_data_classification": classify_nodata.classify(
+            led, os.path.join(L, "G5B_RECEIPT_INDEX.csv.gz"), os.path.join(L, "G5B_XBRL_NODATA_CLASSIFICATION.csv")),
     }
-    json.dump(rep, open(os.path.join(L, "G5B_INTEGRITY_REPORT.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    fails = {"duplicate_done_keys": len(dup), "ok_raw_not_persisted": len(not_persisted),
+             "ledger_vs_manifest_hash_mismatch": len(hash_mismatch), "manifest_restore_unverified": len(unverified),
+             "full_restore_problems": full.get("n_problems", 0) if full else 0}
+    rep["verdict"] = "PASS" if not any(fails.values()) else "FAIL"
+    rep["verdict_failures"] = {k: v for k, v in fails.items() if v}
+    json.dump(rep, open(os.path.join(L, a.report_name), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     with open(os.path.join(L, "G5B_MISSING_SOURCE_LEDGER.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=["corp_code", "task_type", "state", "universe_class", "rcept_no",
                                           "dart_status", "dart_message"])
@@ -111,7 +112,64 @@ def main(argv=None):
                 w.writerow({"task_type": t, "rcept_no": k, "state": r["status"], "dart_status": r["dart_status"],
                             "dart_message": r["dart_message"]})
     print("### G5B 무결성 점검\n\n```json\n" + json.dumps(rep, indent=1, ensure_ascii=False) + "\n```")
-    return 0 if not (dup or hash_mismatch or unverified) else 1
+    return 0 if rep["verdict"] == "PASS" else 1
+
+
+def _sha_file(p):
+    h = hashlib.sha256()
+    with open(p, "rb") as f:
+        for blk in iter(lambda: f.read(1 << 20), b""):
+            h.update(blk)
+    return h.hexdigest()
+
+
+def full_restore(a, am, smap):
+    """묶음마다 묶음 해시, 안의 파일 해시, 매니페스트에 있는데 묶음에 없는 파일, 매니페스트에 없는 묶음 파일을 본다."""
+    sel = am[a.assets_from:(a.assets_to or len(am))]
+    want = collections.defaultdict(set)
+    for p, r in smap.items():
+        want[r["asset_name"]].add(p)
+    bad, checked, done_assets = [], 0, 0
+    tmp = tempfile.mkdtemp(prefix="g5b_restore_") if a.fetch_release else ""
+    try:
+        for asset in sel:
+            name = asset["asset_name"]
+            if a.fetch_release:
+                p = os.path.join(tmp, name)
+                r = subprocess.run(["gh", "release", "download", a.fetch_release, "-p", name, "-D", tmp, "--clobber"]
+                                   + (["-R", a.repo] if a.repo else []), capture_output=True, text=True)
+                if r.returncode != 0 or not os.path.exists(p):
+                    bad.append(("missing_asset", name)); continue
+            else:
+                p = os.path.join(a.full_restore, name)
+                if not os.path.exists(p):
+                    bad.append(("missing_asset", name)); continue
+            try:
+                if _sha_file(p) != asset["asset_sha256"]:
+                    bad.append(("asset_hash", name)); continue
+                seen = set()
+                with tarfile.open(p, "r:gz") as t:
+                    for m in t.getmembers():
+                        if not m.isfile():
+                            continue
+                        b = t.extractfile(m).read(); checked += 1; seen.add(m.name)
+                        if m.name not in smap or smap[m.name]["asset_name"] != name:
+                            bad.append(("member_not_in_manifest", "%s:%s" % (name, m.name)))
+                        elif hashlib.sha256(b).hexdigest() != smap[m.name]["sha256"]:
+                            bad.append(("file_hash", m.name))
+                for miss in sorted(want[name] - seen):
+                    bad.append(("manifest_file_missing_in_asset", "%s:%s" % (name, miss)))
+                done_assets += 1
+            finally:
+                if a.fetch_release and os.path.exists(p):
+                    os.remove(p)
+    finally:
+        if tmp:
+            shutil.rmtree(tmp, ignore_errors=True)
+    return {"assets_in_manifest": len(am), "assets_selected": len(sel), "assets_from": a.assets_from,
+            "assets_checked_ok_or_partial": done_assets, "files_checked": checked,
+            "manifest_files_in_selected_assets": sum(len(want[x["asset_name"]]) for x in sel),
+            "problems": bad[:50], "n_problems": len(bad)}
 
 
 if __name__ == "__main__":

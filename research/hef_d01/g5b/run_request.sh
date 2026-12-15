@@ -18,12 +18,24 @@ WORKERS=$(j workers 1); TBUDGET=$(j time_budget_min 0); PEVERY=$(j progress_ever
 DEADLINE=""; [ "$TBUDGET" != 0 ] && DEADLINE=$(date -u -d "+${TBUDGET} min" +%Y-%m-%dT%H:%M:%SZ)
 git config user.name "g5b-bot"; git config user.email "g5b-bot@users.noreply.github.com"
 
+push_or_fail() {  # 원장 커밋을 원격에 올린다. 여러 번 실패하면 작업을 실패로 끝낸다(감사 XBRL-IA-03).
+  # 실패로 끝나도 다음 작업은 원격 원장에서 이어 받으므로, 올리지 못한 배치는 다시 받아 새 묶음으로 저장된다(기록 누락 없음).
+  local i
+  for i in 1 2 3 4 5; do
+    if git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin HEAD:"$GITHUB_REF_NAME"; then return 0; fi
+    git rebase --abort >/dev/null 2>&1 || true
+    sleep $((i*${G5B_PUSH_SLEEP:-10}))
+  done
+  echo "::error::원장 push 5회 실패: 원격 원장이 갱신되지 않아 이 작업을 실패로 끝냄"
+  exit 1
+}
+
 save() {  # 영구 저장 확인 후에만 원장·체크포인트를 커밋
   local tag="$1"
   if python3 -I $G/persist.py --raw "$RAW" --ledger-dir "$L" --label "$tag" --branch "$GITHUB_REF_NAME"; then
     git add "$L"
     git commit -q -m "G5B $tag: 원천 수집 배치 저장 (run $GITHUB_RUN_ID) [skip ci]" || true
-    for i in 1 2 3; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin HEAD:"$GITHUB_REF_NAME" && break; sleep 5; done
+    push_or_fail
   else
     echo "영구 저장 검증 실패: 이번 배치 원장은 커밋하지 않음"; git checkout -- "$L" || true; exit 1
   fi
@@ -65,7 +77,24 @@ while [ "$remaining" -gt 0 ]; do
   [ "$called" = 0 ] && break
   [ "$stop" != x ] && break
 done
-# 마지막 점검 결과도 커밋(실패해도 기록은 남긴다)
-python3 -I $G/verify.py --ledger-dir "$L" >> "$GITHUB_STEP_SUMMARY" || echo "무결성 점검 불일치 있음(보고서 참조)"
+# 원본 XBRL 대상이 모두 끝났고 호출 몫이 남으면, NO_DATA 였던 접수번호를 한 번만 다시 불러 확인한다(감사 XBRL-IA-04).
+# 결과는 xbrl_recheck 작업으로 따로 적고(원래 기록은 그대로), NO_DATA 분류표의 recheck_state 에 들어간다.
+RECHECK=$(j recheck_nodata false)
+if [ "$MODE" = xbrl ] && [ "$RECHECK" = true ] && [ "$remaining" -gt 0 ] && [ "${called:-1}" = 0 ]; then
+  rargs=("${args[@]}"); rargs[0]=xbrl_recheck
+  while [ "$remaining" -gt 0 ]; do
+    b=$((b+1))
+    python3 -I $G/collect.py "${rargs[@]}" --max-calls "$remaining" --batch-tasks "$BATCH"
+    read used called stop < <(python3 -I -c "import json;d=json.load(open('$L/last_run.json'));print(d['calls'],d['tasks_called'],'x'+d['stop_reason'].split(':')[0])")
+    remaining=$((remaining-used))
+    save "${LABEL}_recheck_b$(printf %04d $b)"
+    [ "$called" = 0 ] && break
+    [ "$stop" != x ] && break
+  done
+fi
+# 마지막 점검 결과를 커밋한 뒤, 점검이 실패했으면 작업도 실패로 끝낸다(감사 XBRL-IA-05). 다음 작업은 그대로 이어 돈다.
+vrc=0
+python3 -I $G/verify.py --ledger-dir "$L" >> "${GITHUB_STEP_SUMMARY:-/dev/stdout}" || vrc=$?
 git add "$L"; git commit -q -m "G5B ${LABEL}: 무결성 점검 결과 (run $GITHUB_RUN_ID) [skip ci]" || true
-for i in 1 2 3; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin HEAD:"$GITHUB_REF_NAME" && break; sleep 5; done
+push_or_fail
+if [ "$vrc" != 0 ]; then echo "::error::무결성 점검 실패(G5B_INTEGRITY_REPORT.json 의 verdict_failures 참조)"; exit "$vrc"; fi

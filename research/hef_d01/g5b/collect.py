@@ -13,6 +13,8 @@
   python -I collect.py list  --universe U.csv --raw RAW --ledger-dir LDIR [--classes A,B] [--limit N] [--max-calls N]
   python -I collect.py doc   --receipts R.csv --raw RAW --ledger-dir LDIR [--max-calls N]
   python -I collect.py xbrl  --receipts R.csv --raw RAW --ledger-dir LDIR [--max-calls N]
+  python -I collect.py xbrl_recheck --receipts R.csv ...   원본 XBRL 이 NO_DATA 였던 접수번호만 한 번 더 부른다.
+      결과는 작업 종류 xbrl_recheck 로 따로 적는다(원래 xbrl 기록은 고치지 않음).
 """
 import argparse, csv, datetime as dt, hashlib, json, os, sys, threading, time, urllib.parse, urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor
@@ -305,7 +307,7 @@ def do_files_parallel(cl, led, raw, kind, todo, workers, batch_tasks, deadline, 
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("mode", choices=["list", "doc", "xbrl"])
+    ap.add_argument("mode", choices=["list", "doc", "xbrl", "xbrl_recheck"])
     ap.add_argument("--universe"); ap.add_argument("--receipts")
     ap.add_argument("--raw", required=True); ap.add_argument("--ledger-dir", required=True)
     ap.add_argument("--classes", default=""); ap.add_argument("--corp-codes", default="")
@@ -339,6 +341,12 @@ def main(argv=None):
         else:
             with open(a.receipts, encoding="utf-8") as f:
                 rc = list(csv.DictReader(f))
+            if a.mode == "xbrl_recheck":  # 원본 XBRL 마지막 상태가 NO_DATA 인 접수번호만
+                lastx = {}
+                for r in led.rows:
+                    if r["task_type"] == "xbrl":
+                        lastx[r["task_key"]] = r["status"]
+                rc = [r for r in rc if lastx.get(r["rcept_no"]) == "NO_DATA"]
             if a.limit:
                 rc = rc[:a.limit]
             deadline = dt.datetime.fromisoformat(a.deadline_utc.replace("Z", "+00:00")) if a.deadline_utc else None

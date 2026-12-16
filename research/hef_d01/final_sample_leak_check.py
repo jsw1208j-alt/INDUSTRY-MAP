@@ -84,6 +84,15 @@ QC_ITEMS = [
 DEFINITIONS = {k: d for k, d, _ in PIT_ITEMS + QC_ITEMS}
 DEFINITIONS["leak_sample_selection_diff"] = "t 이후 공시를 뺀 저장소(격리 이력 재계산)에서 만든 t 시점 표본과 전체 저장소 표본의 다중집합 대칭차 행 수"
 DEFINITIONS["leak_e2e_prefix_diff"] = "원천을 t 로 잘라 build_store 부터 다시 만든 저장소와 전체 저장소의 t 시점 조회(value_asof·strict·strict_listed·entity_class) 행 차이"
+# 후속 스냅샷 대체로 닫힌 연결이 t 시점에 이미 닫혀 있다면, 닫은 관찰이 t 이전에 알려져 있어야 한다(관찰 당일 경계 누수 방지).
+SUPERSEDE_SQL = ("SELECT count(*) FROM security_link r WHERE r.valid_to_basis = 'SUPERSEDED_BY_LATER_SNAPSHOT' "
+                 "AND r.known_at < '{t}' AND r.valid_from <= '{t}' AND r.valid_to <= '{t}' "
+                 "AND NOT EXISTS (SELECT 1 FROM security_link o WHERE o.evidence_type = 'CURRENT_SNAPSHOT' AND o.known_at < '{t}' "
+                 "AND o.known_at > r.valid_from AND o.known_at < r.valid_to "
+                 "AND ((o.corp_code = r.corp_code AND o.security_role = r.security_role AND o.stock_code <> r.stock_code) "
+                 "OR (o.stock_code = r.stock_code AND o.corp_code <> r.corp_code)))")
+DEFINITIONS["leak_link_closed_before_superseder_known"] = ("저장소 전체에서 후속 스냅샷 대체(SUPERSEDED_BY_LATER_SNAPSHOT)로 t 이전(같은 날 포함)에 효력이 끝난 연결 중, "
+                                                         "그 연결을 닫을 수 있는 후속 관찰이 t 이전(known_at < t)에 하나도 알려지지 않은 행 수")
 DEFINITIONS["leak_currency_basis_global"] = "저장소 전체에서 pit_eligible 인데 통화 근거가 원천(fshist.cur)이 아니거나 통화가 비어 있는 값 행 수"
 COLS = ("corp_key, period_end, scope, item_std, value_kind, currency, unit, available_at, value, status, grades, rcepts, sources, latest_filed, stock_code")
 KEY_COLS = "corp_key, period_end, scope, item_std, value_kind, currency, unit, available_at, value, status"
@@ -234,6 +243,7 @@ def positive_controls(con, t):
     run("leak_not_listed_asof", sqls["leak_not_listed_asof"], {**base, "corp_key": "99999999"})
     run("leak_link_not_known_asof", sqls["leak_link_not_known_asof"], {**base, "stock_code": "999999"})
     out.update(entity_path_controls(con, base, t, sqls))
+    out.update(supersede_controls(con, t))
     for key, tb, cols in (("leak_qc_accounting", "q_accounting", "stock_code, scope, period_end, currency"), ("leak_qc_scope_mixed", "q_scope_mixed", "stock_code, period_end"),
                           ("leak_qc_unit_scan", "q_unit_scan", "stock_code, scope, currency, period_end"), ("leak_qc_magnitude_report", "q_magnitude_report", "stock_code, period_end"),
                           ("leak_qc_identity_open", "q_identity_open", "stock_code")):
@@ -242,6 +252,30 @@ def positive_controls(con, t):
             out[key] = "SKIPPED:원장 비어 있음"
             continue
         run(key, sqls[key], {**base, **dict(zip([c.strip() for c in cols.split(",")], r))})
+    return out
+
+
+def supersede_controls(con, t):
+    """후속 스냅샷 대체 경계 대조: 가상 법인의 연결 r 을 t 에 닫고, 닫은 관찰 o 를 (양성) t 당일 / (음성) t 하루 전에 둔다.
+    양성은 1건이 더 잡혀야 하고, 음성은 더 잡히면 안 된다."""
+    d = lambda k: con.execute(f"SELECT (DATE '{t}' - INTERVAL {k} DAY)::DATE::VARCHAR").fetchone()[0]
+    cols = [c[0] for c in con.execute("DESCRIBE main.security_link").fetchall()]
+    base_n = con.execute(SUPERSEDE_SQL.format(t=t)).fetchone()[0]
+    out = {}
+    for name, ok in (("same_day", d(0)), ("negative_day_before", d(1))):
+        con.execute("CREATE OR REPLACE TEMP TABLE security_link AS SELECT * FROM main.security_link")
+        rows = [dict(corp_code="99999997", stock_code="999997", security_role="PRIMARY", valid_from=d(100), valid_to=t,
+                     valid_to_basis="SUPERSEDED_BY_LATER_SNAPSHOT", known_at=d(100), evidence_type="CURRENT_SNAPSHOT", interval_conflict=False),
+                dict(corp_code="99999997", stock_code="999996", security_role="PRIMARY", valid_from=ok, valid_to=None,
+                     valid_to_basis=None, known_at=ok, evidence_type="CURRENT_SNAPSHOT", interval_conflict=False)]
+        for rw in rows:
+            con.execute(f"INSERT INTO temp.security_link VALUES ({','.join('?' * len(cols))})", [rw.get(c) for c in cols])
+        n = con.execute(SUPERSEDE_SQL.format(t=t)).fetchone()[0] - base_n
+        con.execute("DROP TABLE temp.security_link")
+        if name.startswith("negative_"):
+            out[f"supersede_{name}"] = 1 if n == 0 else 0
+        else:
+            out[f"leak_link_closed_before_superseder_known__{name}"] = n
     return out
 
 
@@ -306,6 +340,7 @@ def run_check(store, asofs, ctl_t=None, sources=None):
             r[k] = count(con, sql, "s", t)
         for k, _, sql in QC_ITEMS:
             r[k] = count(con, sql, "sq", t)
+        r["leak_link_closed_before_superseder_known"] = con.execute(SUPERSEDE_SQL.format(t=t)).fetchone()[0]
         r["leak_sample_selection_diff"] = selection_diff_vs_truncated(con, store, t)
         if e2e:
             r["leak_e2e_prefix_diff"] = e2e["asof"][t]["diff_rows"]

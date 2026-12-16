@@ -87,9 +87,10 @@ class TestSecurityLinks(unittest.TestCase):
         rows = S.resolve([snap("00000001", "000001", "2015-01-01", "s1"), snap("00000001", "000777", "2020-06-02", "s2"),
                           snap("00000009", "000002", "2015-01-01", "s3"), snap("00000010", "000002", "2021-01-02", "s4")], {})
         by = {r["evidence_ref"]: r for r in rows}
-        self.assertEqual((by["s1"]["valid_to"], by["s1"]["valid_to_basis"]), ("2020-06-02", "SUPERSEDED_BY_LATER_SNAPSHOT"))
+        # 후속 관찰은 known_at < t 일 때부터 쓰이므로, 이전 연결은 관찰 다음 날 닫힌다(관찰 당일에 닫으면 당일 경계 누수·1일 공백).
+        self.assertEqual((by["s1"]["valid_to"], by["s1"]["valid_to_basis"]), ("2020-06-03", "SUPERSEDED_BY_LATER_SNAPSHOT"))
         self.assertIsNone(by["s2"]["valid_to"])
-        self.assertEqual(by["s3"]["valid_to"], "2021-01-02")                     # 같은 코드를 다른 법인이 나중에 가져감(코드 재사용)
+        self.assertEqual(by["s3"]["valid_to"], "2021-01-03")                     # 같은 코드를 다른 법인이 나중에 가져감(코드 재사용)
         self.assertIsNone(by["s4"]["valid_to"])
 
     def test_resolve_is_order_independent_and_dedupes(self):

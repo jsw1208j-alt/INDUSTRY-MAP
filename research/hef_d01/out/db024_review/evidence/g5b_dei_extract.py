@@ -1,14 +1,29 @@
 """5-B 릴리스 자산(읽기 전용)에서 대상 법인 XBRL 의 문서 정보 태그(TAGS)만 뽑아 법인 상장 시장 원장을 만든다.
 수집기·원장에 쓰지 않는다. DART 호출 없음. 개인 연락처 태그는 읽지 않는다(entity_listing_evidence.parse_dei 참고).
-사용: python3 -I g5b_dei_extract.py SNAPSHOT_DIR HEF_D01_DIR UNIVERSE_COMPANY_INFO WORK_DIR OUT_LEDGER OUT_SUMMARY
+사용: python3 -I g5b_dei_extract.py SNAPSHOT_DIR HEF_D01_DIR UNIVERSE_COMPANY_INFO WORK_DIR OUT_LEDGER OUT_SUMMARY SNAPSHOT_SHA GIT_DIR
+  SNAPSHOT_SHA: SNAPSHOT_DIR 을 꺼낸 5-B 커밋(40자리). GIT_DIR: 그 커밋을 가진 git 저장소.
+  시작 전에 SNAPSHOT_DIR 의 5-B 색인·원장·목록 4개 파일이 그 커밋의 파일과 바이트 단위로 같은지 확인하고, 다르면 멈춘다.
+  요약 JSON 의 snapshot 에는 확인된 SHA 를 적는다(고정값을 적지 않는다). G5B_VERIFY_ONLY=1 이면 확인만 하고 끝낸다.
 """
-import csv, gzip, hashlib, io, json, os, subprocess, sys, tarfile, zipfile
+import csv, gzip, hashlib, io, json, os, re, subprocess, sys, tarfile, zipfile
 
-SNAP, HEF, CI, WORK, OUT, SUMMARY = sys.argv[1:7]
+SNAP, HEF, CI, WORK, OUT, SUMMARY, SNAP_SHA, GIT_DIR = sys.argv[1:9]
+G_REL = "research/hef_d01/out/gate5b_collection"
+SNAP_FILES = ("G5B_RECEIPT_INDEX.csv.gz", "G5B_COLLECTION_LEDGER.csv", "G5B_SOURCE_MANIFEST.csv", "G5B_ASSET_MANIFEST.csv")
+if not re.fullmatch(r"[0-9a-f]{40}", SNAP_SHA):
+    raise SystemExit("SNAPSHOT_SHA must be a full 40-hex commit id")
+for f in SNAP_FILES:
+    want = subprocess.check_output(["git", "-C", GIT_DIR, "cat-file", "blob", f"{SNAP_SHA}:{G_REL}/{f}"])
+    with open(os.path.join(SNAP, G_REL, f), "rb") as fh:
+        if fh.read() != want:
+            raise SystemExit(f"snapshot file differs from {SNAP_SHA[:8]}: {f}")
+print(json.dumps({"snapshot": SNAP_SHA, "verified_files": len(SNAP_FILES)}))
+if os.environ.get("G5B_VERIFY_ONLY") == "1":
+    raise SystemExit(0)
 sys.path.insert(0, HEF)
 import entity_listing_evidence as ele  # noqa: E402
 
-G = os.path.join(SNAP, "research/hef_d01/out/gate5b_collection")
+G = os.path.join(SNAP, G_REL)
 REPO = "jsw1208j-alt/industry-map"
 TAG = "g5b-raw-v1"
 
@@ -88,7 +103,7 @@ for k in sorted(targets - done):
                                 "", "", None, True))
 n = ele.write_ledger(rows, OUT)
 from collections import Counter  # noqa: E402
-summ = {"snapshot": "489c89710b153f5c078fd8f983dcc2deb3ebbbe4", "universe_corps": len(univ),
+summ = {"snapshot": SNAP_SHA, "snapshot_files_verified": len(SNAP_FILES), "universe_corps": len(univ),
         "target_receipts": len(targets), "rows": n, "extracted": len(done), "missing_source_manifest": len(missing_src),
         "assets": len(by_asset), "asset_status": dict(Counter(v.split(":")[0] for v in astat.values())),
         "market_class": dict(Counter(r["market_class"] for r in rows)),

@@ -209,8 +209,11 @@ def resolve(rows, episodes):
                 same_corp_other_code = (o["corp_code"] == r["corp_code"] and o["security_role"] == r["security_role"]
                                         and o["stock_code"] != r["stock_code"])
                 same_code_other_corp = o["stock_code"] == r["stock_code"] and o["corp_code"] != r["corp_code"]
-                if (same_corp_other_code or same_code_other_corp) and (vt is None or o["known_at"] < vt):
-                    vt, basis = o["known_at"], "SUPERSEDED_BY_LATER_SNAPSHOT"
+                # 관찰 o 는 known_at < t 일 때부터 쓰인다. 그래서 이전 연결은 o 를 쓸 수 있게 되는 날(o.known_at + 1일)에 닫는다.
+                # o.known_at 당일에 닫으면 t = o.known_at 에서 아직 쓸 수 없는 당일 관찰이 결과를 바꾸고(경계 누수), 1일 공백이 생긴다.
+                closes = (date.fromisoformat(o["known_at"]) + timedelta(days=1)).isoformat()
+                if (same_corp_other_code or same_code_other_corp) and (vt is None or closes < vt):
+                    vt, basis = closes, "SUPERSEDED_BY_LATER_SNAPSHOT"
         out.append({**r, "valid_to": vt, "valid_to_basis": basis, "krx_episode_start": ep[0] if ep else None,
                     "interval_conflict": conflict})
     return out

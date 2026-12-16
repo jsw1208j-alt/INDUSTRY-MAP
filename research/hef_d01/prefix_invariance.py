@@ -8,8 +8,9 @@ build_store.py 를 처음부터 다시 실행한다. 판본 판정(versioning)·
   filings_periodic.json   공시 목록: 접수일 < t
   fshist/*.json.gz        API 최신판 값: 그 값을 낸 접수번호의 접수일(공시 목록의 날짜, 없으면 접수번호 앞 8자리) < t
   xbrl_restored.json      XBRL 원본 복원값: 같은 기준
-  company_info.json       회사 기본정보(고유번호·종목코드·결산월) — 그대로 둔다. DB-024: 종목코드는 관찰 시각(seen_at)을 알려진 날로 하는
-                          연결 근거로만 쓰이고, 조회가 known_at < t 로 거른다(관찰 이전으로 소급하지 않음).
+  company_info.json       회사 기본정보(고유번호·종목코드·결산월) — 그대로 두되, 관찰 날짜(KST)가 t 이후(같은 날 포함)인 현재 스냅샷 관찰은
+                          관찰 시각(seen_at)을 지운다. 종목코드는 관찰 시각을 알려진 날로 하는 연결 근거로만 쓰이므로, t 시점에 없던 관찰이
+                          이전 연결의 효력 종료(SUPERSEDED_BY_LATER_SNAPSHOT)를 통해 결과를 바꾸지 못하게 한다.
   법인-증권 연결 원장     (--link-ledger, DB-024) 알려진 날(known_at) < t 인 행만.
   법인 상장 시장 원장     (--entity-ledger, DB-024 후속) 알려진 날(known_at = 접수일) < t 인 행만.
   KRX 상장 구간           (DB-024) 시작일 <= t 인 구간만, 종료일이 t 이후면 종료일·종료 사유를 비운다(t 시점에는 아직 모르는 폐지).
@@ -39,6 +40,7 @@ import time
 
 import duckdb
 
+import security_links
 from versioning import date_supported
 
 M1_FILES = ("company_info.json", "filings_periodic.json", "xbrl_restored.json")
@@ -76,7 +78,21 @@ def truncate_sources(m1, hold, t, out):
     om1 = os.path.join(out, "m1")
     os.makedirs(os.path.join(om1, "fshist"), exist_ok=True)
     stats = {}
-    shutil.copy2(os.path.join(m1, "company_info.json"), os.path.join(om1, "company_info.json"))
+    # 현재 스냅샷 관찰(seen_at)은 연결 근거다. 관찰 날짜(KST)가 t 이후(같은 날 포함)이면 t 시점에는 없던 근거이므로 관찰 시각을 지워
+    #  build_store 가 근거로 쓰지 않게 한다(SNAPSHOT_WITHOUT_OBSERVATION_TIME 으로 거부). 회사 기본정보의 다른 칸은 그대로 둔다.
+    with open(os.path.join(m1, "company_info.json"), encoding="utf-8") as fh:
+        ci = json.load(fh)
+    n_seen = n_cut = 0
+    for c in (ci.values() if isinstance(ci, dict) else ci):
+        if isinstance(c, dict) and c.get("seen_at"):
+            n_seen += 1
+            k = security_links.kst_date(c["seen_at"])
+            if k is None or k >= t:
+                c.pop("seen_at")
+                n_cut += 1
+    stats["snapshot_observations"] = [n_seen, n_seen - n_cut]
+    with open(os.path.join(om1, "company_info.json"), "w", encoding="utf-8") as fh:
+        json.dump(ci, fh, ensure_ascii=False)
     with open(os.path.join(m1, "filings_periodic.json"), encoding="utf-8") as fh:
         fp = json.load(fh)
     dates = {r[0]: r[1] for lst in fp.values() for r in lst}

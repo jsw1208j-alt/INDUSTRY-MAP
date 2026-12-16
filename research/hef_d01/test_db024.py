@@ -353,13 +353,51 @@ class TestDB024(unittest.TestCase):
         ns = argparse.Namespace(l2=self.l2, m1=full["m1"], g3=self.g3, g4=self.g4, fv=self.fv, hold=self.hold, guards=self.guards,
                                 krx=full["krx"], link_ledger=full["ledger"])
         # 합성 자료의 첫 공시가 2018-04-02 라 그 이전 시점은 절단 원천이 비어 build_store 가 만들어지지 않는다(ISSUES DB024-OBS-02). 실데이터 4개 시점은 별도 실행.
-        ts = ["2018-04-03", "2019-06-01", "2019-07-02", "2020-05-01", "2020-06-03", "2020-12-31", "2021-01-03", "2023-12-31", "2026-12-07"]
+        ts = ["2018-04-03", "2019-06-01", "2019-07-02", "2020-05-01", "2020-06-02", "2020-06-03", "2020-12-31", "2021-01-03", "2023-12-31", "2026-12-07"]
         r = P.run(HERE, st, os.path.join(self.d, "pfx_work"), ts, ns)
         self.assertEqual(r["total_diff_rows"], 0, json.dumps({t: {q: v.get("examples") for q, v in a["queries"].items()}
                                                               for t, a in r["asof"].items()}, ensure_ascii=False)[:3000])
         self.assertEqual(r["controls_undetected"], [])
         self.assertEqual(self.status(st, "00000001", "2020-05-01"), [("000001", "LINKED", None)])
         self.assertEqual(self.status(st, "00000001", "2020-06-03"), [("000777", "LINKED", None)])
+
+    # ---- 후속 스냅샷 대체(SUPERSEDED_BY_LATER_SNAPSHOT)의 관찰 당일 경계
+    #  KRX 상장 구간이 끝나지 않았는데 후속 스냅샷이 다른 종목코드를 D 에 관찰한 경우. 관찰은 known_at < t 일 때부터 쓰이므로
+    #  t = D 당일에는 이전 연결이 그대로 보여야 하고(절단 저장소와 같음), t = D+1 부터 새 연결로 바뀌어야 한다(공백 없음).
+    def test_supersede_same_day_boundary(self):
+        krx = [("000001", "2015-01-01", ""), ("000777", "2020-06-01", ""), ("000002", "2010-01-01", ""),
+               ("000004", "2010-01-01", ""), ("000005", "2010-01-01", "")]
+        base = self.src("sup_base", krx=krx)
+
+        def to777(ci):
+            ci["aco"].update(stock_code="000777", seen_at="2020-06-02T09:00:00+09:00")
+        full = self.src("sup_full", ci_edit=to777, krx=krx, base=base)
+        st = self.build(full)
+        ns = argparse.Namespace(l2=self.l2, m1=full["m1"], g3=self.g3, g4=self.g4, fv=self.fv, hold=self.hold, guards=self.guards,
+                                krx=full["krx"], link_ledger=full["ledger"])
+        ts = ["2020-06-01", "2020-06-02", "2020-06-03"]
+        r = P.run(HERE, st, os.path.join(self.d, "sup_work"), ts, ns)
+        self.assertEqual(r["total_diff_rows"], 0, json.dumps({t: {q: v.get("examples") for q, v in a["queries"].items()}
+                                                              for t, a in r["asof"].items()}, ensure_ascii=False)[:3000])
+        self.assertEqual(r["controls_undetected"], [])
+        self.assertEqual(self.status(st, "00000001", "2020-06-02"), [("000001", "LINKED", None)])
+        self.assertEqual(self.status(st, "00000001", "2020-06-03"), [("000777", "LINKED", None)])
+        # 누수 검사: 고친 저장소는 0, 관찰 당일에 닫던 수정 전 코드로 만든 저장소는 1 이상. 대조(당일=1, 전날=0)도 확인.
+        g = L.run_check(st, ["2020-06-02", "2020-06-03"], "2020-06-03")
+        for t in ("2020-06-02", "2020-06-03"):
+            self.assertEqual(g["asof"][t]["leak_link_closed_before_superseder_known"], 0)
+        self.assertEqual(g["positive_controls"]["leak_link_closed_before_superseder_known__same_day"], 1)
+        self.assertEqual(g["positive_controls"]["supersede_negative_day_before"], 1)
+        bad = os.path.join(self.d, "sup_bad_code")
+        shutil.copytree(HERE, bad, ignore=shutil.ignore_patterns("__pycache__", "out", "*.duckdb"))
+        bp = os.path.join(bad, "security_links.py")
+        code = open(bp, encoding="utf-8").read()
+        old = 'closes = (date.fromisoformat(o["known_at"]) + timedelta(days=1)).isoformat()'
+        self.assertIn(old, code)
+        open(bp, "w", encoding="utf-8").write(code.replace(old, 'closes = o["known_at"]'))
+        sb = self.build(full, code=bad, name="store_bad.duckdb")
+        b = L.run_check(sb, ["2020-06-02"], "2020-06-02")
+        self.assertGreater(b["asof"]["2020-06-02"]["leak_link_closed_before_superseder_known"], 0)
 
 
 if __name__ == "__main__":

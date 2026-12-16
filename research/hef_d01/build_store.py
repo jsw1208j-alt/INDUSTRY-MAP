@@ -35,6 +35,7 @@ from filing_evidence import LEGAL_OBSERVATIONS
 import identity_rules
 import pit_flags
 import security_links
+import entity_listing_evidence as elx
 from versioning import REPORT_CODE, KNOWN_TAGS, date_supported, classify_title, currency_unit, grade_version, grade_version_expost
 
 STORE_VERSION = "hfvs-proto-0.7.0-db024"
@@ -214,6 +215,8 @@ def main():
     store, L2, M1, G3, G4, FV, HOLD, GUARDS = sys.argv[1:9]
     KRX = sys.argv[9] if len(sys.argv) > 9 and sys.argv[9] not in ("", "-") else None
     LINK_LEDGER = sys.argv[10] if len(sys.argv) > 10 and sys.argv[10] not in ("", "-") else None
+    # DB-024 후속(DB024-02 선택 다): 법인 단위 상장 시장 시점 근거 원장(XBRL DEI). 없으면 기존 동작과 같다.
+    ENTITY_LEDGER = sys.argv[11] if len(sys.argv) > 11 and sys.argv[11] not in ("", "-") else None
     if os.path.exists(store):
         raise SystemExit(f"{store} exists — 시제품은 새 경로에 재생성한다 (기존 파일 덮어쓰기 금지)")
     # Old L2 is unsafe for this build: composite revenue can bypass core tables.
@@ -335,6 +338,18 @@ def main():
         con.executemany("INSERT INTO security_link_rejected VALUES (?,?,?,?)",
                         sorted((r.get("corp_code") or "", r.get("stock_code") or "", r.get("evidence_ref") or r.get("slug") or "", r["reason"])
                                for r in link_rejected))
+
+    # DB-024 후속: 법인 상장 시장 관찰(XBRL DEI). 종목코드가 없는 근거라 security_link 를 만들지 않는다(법인·증권 분리).
+    EL_COLS = elx.LEDGER_COLS
+    con.execute("CREATE TABLE entity_listing_observation(" + ", ".join(f"{c} VARCHAR" for c in EL_COLS) + ")")
+    entity_listing_mode, entity_listing_load_rejects = "NONE", 0
+    if ENTITY_LEDGER:
+        el_rows, entity_listing_load_rejects = elx.load_for_store(ENTITY_LEDGER)
+        if el_rows:
+            con.executemany(f"INSERT INTO entity_listing_observation VALUES ({','.join('?' * len(EL_COLS))})",
+                            [[r[c] or None for c in EL_COLS] for r in el_rows])
+        with open(ENTITY_LEDGER, "rb") as fh:
+            entity_listing_mode = "XBRL_DEI_LEDGER:" + hashlib.sha256(fh.read()).hexdigest()[:16]
 
     # Resolve the reporting period from the actual receipt. Current fiscal metadata
     # (including company_info.acc_mt and company_info.est_dt) can change years after the filing and must NEVER decide past PIT eligibility.
@@ -609,6 +624,23 @@ def main():
                   ELSE 'NO_LINK_EVIDENCE_AT_ASOF' END AS security_hold_reason
       FROM corps c LEFT JOIN prim p ON p.corp_code = c.corp_code LEFT JOIN held h ON h.corp_code = c.corp_code
       LEFT JOIN anylink a ON a.corp_code = c.corp_code""")
+    # DB-024 후속: 시점 t 의 법인 상장 시장. 거절 없는 관찰 중 known_at < t 인 가장 최근 접수일의 것, 나이 MAX_AGE_DAYS 이하.
+    #  그 날 관찰끼리 시장 구분이 다르면 CONFLICT(상장으로 보지 않음). 더 오래된 관찰로 되돌아가지 않는다(최근 관찰이 우선).
+    #  한계: 상장폐지 뒤 다음 공시 전까지(최대 MAX_AGE_DAYS)는 마지막 관찰의 상장 상태가 남는다.
+    con.execute(f"""CREATE MACRO entity_listing_asof(t) AS TABLE
+      WITH ok AS (
+        SELECT * FROM entity_listing_observation
+        WHERE reject_reason IS NULL AND known_at < t
+          AND date_diff('day', CAST(known_at AS DATE), CAST(t AS DATE)) <= {elx.MAX_AGE_DAYS}
+      ), last_day AS (
+        SELECT corp_code, max(known_at) AS known_at FROM ok GROUP BY corp_code
+      )
+      SELECT o.corp_code,
+             CASE WHEN count(DISTINCT o.market_class) > 1 THEN 'CONFLICT' ELSE min(o.market_class) END AS market_class,
+             o.known_at, max(o.observed_period_end) AS observed_period_end, min(o.rcept_no) AS rcept_no,
+             min(o.evidence_ref) AS evidence_ref, min(o.evidence_sha256) AS evidence_sha256, count(*) AS evidence_rows
+      FROM ok o JOIN last_day d ON d.corp_code = o.corp_code AND d.known_at = o.known_at
+      GROUP BY o.corp_code, o.known_at""")
     con.execute("""CREATE MACRO entity_class_asof(t) AS TABLE
       WITH known AS (
         SELECT o.* FROM legal_observation o
@@ -689,14 +721,27 @@ def main():
         con.execute("""CREATE MACRO listed_corps_asof(t) AS TABLE
           SELECT DISTINCT l.corp_code FROM security_link_asof(t) l
           WHERE l.hold_reason IS NULL AND l.stock_code IN (SELECT stock_code FROM listed_asof(t))""")
+        # DB-024 후속: 시점 t 의 상장 법인과 판단 근거.
+        #  SECURITY_KRX     연결 상태 LINKED 이고 연결 증권이 t 시점 KRX 상장 구간 안 (기존 경로, 우선)
+        #  ENTITY_XBRL_DEI  t 이전에 알려진 증권 연결 근거가 하나도 없는 법인만(효력 구간과 무관. 증권 근거가 있으면 그 판단만 쓴다:
+        #                   KRX 로 폐지가 확인된 증권을 법인 관찰로 되살리지 않음), 날짜 있는 상장 시장 관찰이 KOSPI·KOSDAQ.
+        #                   보류(HELD) 법인은 어느 경로로도 넣지 않는다. 종목코드는 붙이지 않는다(근거에 없음).
+        con.execute(f"""CREATE MACRO listed_entities_asof(t) AS TABLE
+          SELECT f.corp_code, 'SECURITY_KRX' AS listing_basis, NULL::VARCHAR AS market_class, NULL::VARCHAR AS listing_known_at,
+                 NULL::VARCHAR AS listing_rcept_no
+          FROM filing_entities_asof(t) f
+          WHERE f.security_link_status = 'LINKED' AND f.corp_code IN (SELECT corp_code FROM listed_corps_asof(t))
+          UNION ALL
+          SELECT f.corp_code, 'ENTITY_XBRL_DEI', e.market_class, e.known_at, e.rcept_no
+          FROM filing_entities_asof(t) f JOIN entity_listing_asof(t) e ON e.corp_code = f.corp_code
+          WHERE f.security_link_status = 'NO_LINK_EVIDENCE_AT_ASOF' AND e.market_class IN {elx.LISTED_CLASSES!r}
+            AND f.corp_code NOT IN (SELECT corp_code FROM security_link WHERE known_at < t)""")
         con.execute("""CREATE MACRO strict_listed_value_asof(t) AS TABLE
           SELECT v.* FROM strict_value_asof(t) v
-          JOIN filing_entities_asof(t) en ON en.corp_code = v.corp_key
-          WHERE en.security_link_status = 'LINKED' AND en.corp_code IN (SELECT corp_code FROM listed_corps_asof(t))""")
+          WHERE v.corp_key IN (SELECT corp_code FROM listed_entities_asof(t))""")
         con.execute("""CREATE MACRO research_eligible_listed_value_asof(t) AS TABLE
           SELECT v.* FROM research_eligible_value_asof(t) v
-          JOIN filing_entities_asof(t) en ON en.corp_code = v.corp_key
-          WHERE en.security_link_status = 'LINKED' AND en.corp_code IN (SELECT corp_code FROM listed_corps_asof(t))""")
+          WHERE v.corp_key IN (SELECT corp_code FROM listed_entities_asof(t))""")
         # 사후 QC 전용: 현재 연결(entity.stock_code)을 쓴다. 시점 t 의 정보가 아니며 PIT 표본에 쓰지 않는다.
         con.execute("""CREATE MACRO qc_strict_listed_value_asof(t) AS TABLE
           SELECT v.* FROM qc_strict_value_asof(t) v
@@ -714,8 +759,9 @@ def main():
     for f, t, m, k, why in LEDGER_WIRING:
         n = con.execute(f"SELECT count(*) FROM {t}").fetchone()[0] if t else None
         con.execute("INSERT INTO ledger_wiring VALUES (?,?,?,?,?,?)", [f, t, m, k, why, n])
-    con.execute("CREATE TABLE store_meta AS SELECT ? AS store_version, now() AS built_at, ? AS krx_included, ? AS link_evidence_mode",
-                [STORE_VERSION, bool(KRX), link_mode])
+    con.execute("CREATE TABLE store_meta AS SELECT ? AS store_version, now() AS built_at, ? AS krx_included, ? AS link_evidence_mode, "
+                "? AS entity_listing_mode, ? AS entity_listing_version, ? AS entity_listing_max_age_days, ? AS entity_listing_load_rejects",
+                [STORE_VERSION, bool(KRX), link_mode, entity_listing_mode, elx.VERSION, elx.MAX_AGE_DAYS, entity_listing_load_rejects])
     stats = {r[0]: r[1] for r in con.execute(
         "SELECT source, count(*) FROM fact_version GROUP BY 1 UNION ALL SELECT 'card_first_seen', count(*) FROM card_version "
         "UNION ALL SELECT 'entity', count(*) FROM entity UNION ALL SELECT 'filing', count(*) FROM filing").fetchall()}

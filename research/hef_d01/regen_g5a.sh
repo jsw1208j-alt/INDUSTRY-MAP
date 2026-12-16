@@ -3,6 +3,7 @@
 # 사용: bash regen_g5a.sh RUN_DIR L1_DIR M1_DIR G3_DIR G4_DIR FIN_VERSIONS_JSON [KRX_IN_DIR]
 # KRX_IN_DIR(선택): KIND 에서 받은 new_listing.xls·listed.xls·delisted.xls. 있으면 같은 실행에서 KRX 상장 구간을 만들어 저장소에 넣는다.
 # LINK_LEDGER(환경 변수, 선택, DB-024): 법인-증권 연결 근거 원장 CSV(security_links.py 형식). 있으면 동결 대상에 넣고 저장소에 넘긴다.
+# ENTITY_LEDGER(환경 변수, 선택, DB-024 후속): 법인 상장 시장 시점 근거 원장 CSV(entity_listing_evidence.py 형식). 있으면 동결 대상에 넣고 저장소에 넘긴다.
 # 재개: 입력·코드 지문(fingerprint.py)이 같을 때만. 순서: L2 두 번 생성 → 논리 해시 비교 → 지주사 목록 → 격리 원장 → 지표 → 저장소 → 실행 매니페스트
 set -euo pipefail
 RUN="$1"; L1="$2"; M1="$3"; G3="$4"; G4="$5"; FV="$6"; KRXIN="${7:-}"
@@ -17,6 +18,9 @@ FREEZE_ARGS=(l1="$L1" m1="$M1" g3="$G3" g4="$G4" fv="$FV")
 LEDGERARG=()
 if [ -n "${LINK_LEDGER:-}" ]; then
   FREEZE_ARGS+=(link_ledger="$LINK_LEDGER")
+fi
+if [ -n "${ENTITY_LEDGER:-}" ]; then
+  FREEZE_ARGS+=(entity_ledger="$ENTITY_LEDGER")
 fi
 if [ "${REQUIRE_CLEAN:-0}" = "1" ] && [ -n "$(git -C "$CODE" status --porcelain -- . 2>/dev/null)" ]; then
   echo "REQUIRE_CLEAN: 미커밋 변경이 있어 중단"; git -C "$CODE" status --short -- . | head -20; exit 4
@@ -52,7 +56,8 @@ if [ -n "$KRXIN" ]; then
   python3 -W ignore "$CODE/krx_evidence.py" "$KRXIN" "$L1" "$RUN/metrics" "$RUN/krx" > "$RUN/krx.log"
   KRXARG="$RUN/krx"
 fi
-if [ -n "${LINK_LEDGER:-}" ]; then LEDGERARG=("${KRXARG:--}" "$LINK_LEDGER"); elif [ -n "$KRXARG" ]; then LEDGERARG=("$KRXARG"); fi
+if [ -n "${ENTITY_LEDGER:-}" ]; then LEDGERARG=("${KRXARG:--}" "${LINK_LEDGER:--}" "$ENTITY_LEDGER")
+elif [ -n "${LINK_LEDGER:-}" ]; then LEDGERARG=("${KRXARG:--}" "$LINK_LEDGER"); elif [ -n "$KRXARG" ]; then LEDGERARG=("$KRXARG"); fi
 python3 -W ignore "$CODE/build_store.py" "$RUN/store.duckdb" "$RUN/l2_a" "$M1" "$G3" "$G4" "$FV" "$RUN/holding_firms.csv" "$RUN/guards" "${LEDGERARG[@]}" > "$RUN/store.log"
 t2=$(date +%s)
 # 실행 중 코드·입력이 바뀌지 않았는지 대조 (바뀌었으면 산출물을 믿을 수 없다)

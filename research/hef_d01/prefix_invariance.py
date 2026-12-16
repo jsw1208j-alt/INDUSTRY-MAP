@@ -11,6 +11,7 @@ build_store.py 를 처음부터 다시 실행한다. 판본 판정(versioning)·
   company_info.json       회사 기본정보(고유번호·종목코드·결산월) — 그대로 둔다. DB-024: 종목코드는 관찰 시각(seen_at)을 알려진 날로 하는
                           연결 근거로만 쓰이고, 조회가 known_at < t 로 거른다(관찰 이전으로 소급하지 않음).
   법인-증권 연결 원장     (--link-ledger, DB-024) 알려진 날(known_at) < t 인 행만.
+  법인 상장 시장 원장     (--entity-ledger, DB-024 후속) 알려진 날(known_at = 접수일) < t 인 행만.
   KRX 상장 구간           (DB-024) 시작일 <= t 인 구간만, 종료일이 t 이후면 종료일·종료 사유를 비운다(t 시점에는 아직 모르는 폐지).
                           식별 분류(krx_identity_*.csv)는 사후 QC 전용이라 그대로 둔다.
   지주사 근거 CSV         근거 기간(holding_from_period) < t 인 행만. 근거가 공시된 날은 build_store 가 잘린 공시 목록에서 다시 정한다.
@@ -52,6 +53,8 @@ QUERIES = {
     "entity_class_asof": "*",
     "security_link_asof": "*",
     "filing_entities_asof": "*",
+    "entity_listing_asof": "*",
+    "listed_entities_asof": "*",
 }
 
 
@@ -138,6 +141,20 @@ def truncate_link_ledger(ledger, t, out):
     return p, [len(rows), len(keep)]
 
 
+def truncate_entity_ledger(ledger, t, out):
+    """DB-024 후속: 법인 상장 시장 관찰 원장에서 알려진 날(known_at) < t 인 행만 남긴다. 열·순서는 그대로."""
+    with open(ledger, encoding="utf-8", newline="") as fh:
+        rd = csv.DictReader(fh)
+        cols, rows = rd.fieldnames, list(rd)
+    keep = [r for r in rows if (r.get("known_at") or "9999-12-31") < t]
+    p = os.path.join(out, "entity_listing_ledger.csv")
+    with open(p, "w", encoding="utf-8", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=cols, lineterminator="\n")
+        w.writeheader()
+        w.writerows(keep)
+    return p, [len(rows), len(keep)]
+
+
 def truncate_krx(krx, t, out):
     """DB-024: KRX 상장 구간을 t 시점에 알 수 있던 것으로 자른다. 시작일 <= t 만, t 이후 종료는 비운다. 다른 파일은 그대로 복사."""
     o = os.path.join(out, "krx")
@@ -172,14 +189,22 @@ def build_truncated(code, a, t, work):
         shutil.rmtree(out)
     os.makedirs(out)
     stats = truncate_sources(a.m1, a.hold, t, out)
-    krx = ledger = None
+    krx = ledger = eledger = None
     if getattr(a, "krx", None):
         krx, stats["krx_intervals"] = truncate_krx(a.krx, t, out)
     if getattr(a, "link_ledger", None):
         ledger, stats["link_ledger"] = truncate_link_ledger(a.link_ledger, t, out)
+    if getattr(a, "entity_ledger", None):
+        eledger, stats["entity_ledger"] = truncate_entity_ledger(a.entity_ledger, t, out)
     store = os.path.join(out, "store.duckdb")
     cmd = [sys.executable, "-W", "ignore", os.path.join(code, "build_store.py"), store, a.l2, os.path.join(out, "m1"), a.g3, a.g4, a.fv,
-           os.path.join(out, "holding.csv"), a.guards] + ([krx or "-", ledger] if ledger else ([krx] if krx else []))
+           os.path.join(out, "holding.csv"), a.guards]
+    if eledger:
+        cmd += [krx or "-", ledger or "-", eledger]
+    elif ledger:
+        cmd += [krx or "-", ledger]
+    elif krx:
+        cmd += [krx]
     t0 = time.time()
     r = subprocess.run(cmd, capture_output=True, text=True)
     if r.returncode:
@@ -201,7 +226,7 @@ def dump(store, t, out_dir, tag, *, require_listed=False):
     paths = {}
     for q, cols in QUERIES.items():
         if not _has(con, q):
-            if q in ("strict_listed_value_asof", "research_eligible_listed_value_asof") and not require_listed:
+            if q in ("strict_listed_value_asof", "research_eligible_listed_value_asof", "listed_entities_asof") and not require_listed:
                 continue
             con.close()
             raise ValueError(f"required PIT query missing: {q}")
@@ -283,6 +308,7 @@ def parser():
         p.add_argument("--" + k, required=True)
     p.add_argument("--krx")
     p.add_argument("--link-ledger", dest="link_ledger")
+    p.add_argument("--entity-ledger", dest="entity_ledger")
     p.add_argument("--keep", action="store_true")
     p.add_argument("asof", nargs="+")
     return p

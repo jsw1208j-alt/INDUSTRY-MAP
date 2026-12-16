@@ -1,0 +1,171 @@
+{
+ "2017-12-31": {
+  "corps_before": 435,
+  "corps_after": 435,
+  "corps_only_before": [],
+  "corps_only_after": [],
+  "status_after": {
+   "NO_LINK_EVIDENCE_AT_ASOF": 435
+  },
+  "affected_corps": 435,
+  "affected_periods_listed": 2797,
+  "fact_rows": {
+   "strict_value_asof": {
+    "before": 240061,
+    "after": 240061
+   },
+   "strict_listed_value_asof": {
+    "before": 240061,
+    "after": 0
+   },
+   "research_eligible_listed_value_asof": {
+    "before": 237369,
+    "after": 0
+   },
+   "research_eligible_value_asof": {
+    "before": 237369,
+    "after": 237369
+   }
+  }
+ },
+ "2020-12-31": {
+  "corps_before": 492,
+  "corps_after": 492,
+  "corps_only_before": [],
+  "corps_only_after": [],
+  "status_after": {
+   "NO_LINK_EVIDENCE_AT_ASOF": 492
+  },
+  "affected_corps": 492,
+  "affected_periods_listed": 7739,
+  "fact_rows": {
+   "strict_value_asof": {
+    "before": 765522,
+    "after": 765522
+   },
+   "strict_listed_value_asof": {
+    "before": 765038,
+    "after": 0
+   },
+   "research_eligible_listed_value_asof": {
+    "before": 757494,
+    "after": 0
+   },
+   "research_eligible_value_asof": {
+    "before": 757974,
+    "after": 757974
+   }
+  }
+ },
+ "2023-12-31": {
+  "corps_before": 545,
+  "corps_after": 545,
+  "corps_only_before": [],
+  "corps_only_after": [],
+  "status_after": {
+   "NO_LINK_EVIDENCE_AT_ASOF": 545
+  },
+  "affected_corps": 545,
+  "affected_periods_listed": 13488,
+  "fact_rows": {
+   "strict_value_asof": {
+    "before": 1364008,
+    "after": 1364008
+   },
+   "strict_listed_value_asof": {
+    "before": 1361978,
+    "after": 0
+   },
+   "research_eligible_listed_value_asof": {
+    "before": 1348855,
+    "after": 0
+   },
+   "research_eligible_value_asof": {
+    "before": 1350867,
+    "after": 1350867
+   }
+  }
+ },
+ "2026-12-07": {
+  "corps_before": 560,
+  "corps_after": 560,
+  "corps_only_before": [],
+  "corps_only_after": [],
+  "status_after": {
+   "LINKED": 560
+  },
+  "affected_corps": 0,
+  "affected_periods_listed": 0,
+  "fact_rows": {
+   "strict_value_asof": {
+    "before": 2127664,
+    "after": 2127664
+   },
+   "strict_listed_value_asof": {
+    "before": 2127664,
+    "after": 2127664
+   },
+   "research_eligible_listed_value_asof": {
+    "before": 2108369,
+    "after": 2108369
+   },
+   "research_eligible_value_asof": {
+    "before": 2108369,
+    "after": 2108369
+   }
+  }
+ },
+ "2026-12-16": {
+  "corps_before": 560,
+  "corps_after": 560,
+  "corps_only_before": [],
+  "corps_only_after": [],
+  "status_after": {
+   "LINKED": 560
+  },
+  "affected_corps": 0,
+  "affected_periods_listed": 0,
+  "fact_rows": {
+   "strict_value_asof": {
+    "before": 2127664,
+    "after": 2127664
+   },
+   "strict_listed_value_asof": {
+    "before": 2127664,
+    "after": 2127664
+   },
+   "research_eligible_listed_value_asof": {
+    "before": 2108369,
+    "after": 2108369
+   },
+   "research_eligible_value_asof": {
+    "before": 2108369,
+    "after": 2108369
+   }
+  }
+ },
+ "security_link_table": {
+  "rows": 561,
+  "by_type_known_at": [
+   [
+    "CURRENT_SNAPSHOT",
+    "2026-12-01",
+    561
+   ]
+  ],
+  "valid_to_basis": [
+   [
+    "OPEN",
+    561
+   ]
+  ],
+  "interval_conflict": 0,
+  "rejected": [],
+  "store_meta": [
+   [
+    "hfvs-proto-0.7.0-db024",
+    "LEDGER+SNAPSHOT"
+   ]
+  ]
+ }
+}

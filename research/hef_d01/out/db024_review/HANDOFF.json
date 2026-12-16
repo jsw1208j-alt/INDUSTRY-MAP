@@ -1,0 +1,125 @@
+{
+ "task_id": "u1215abd02b8200f5d78234935c144054",
+ "audit_kind": "자체 재감사(독립감사실 감사·PIT 승인·CEO 승인 아님)",
+ "input_versions": {
+  "base_sha": "7ea34130 (C009)",
+  "g5b_survey_sha": "489c89710b153f5c078fd8f983dcc2deb3ebbbe4",
+  "g5b_latest_checked": {
+   "sha": "489c89710b153f5c078fd8f983dcc2deb3ebbbe4",
+   "at": "2026-12-16T21:09:32+09:00"
+  },
+  "company_info_sha256": "0eef28a927b3ccb2167f94e22ef166db9f6f26ff63825af7f4282a3414941e62",
+  "krx_listing_intervals_sha256": "1abffd1eb63b185b2936439d4790c86ffa5e1e42a51d776c64d2907f958ec776",
+  "fin_versions_sha256": "c1fc0a545f41eee76ba4c8f57d3c16941966d6f5ff4942cd91c6a6403e64068e",
+  "security_link_ledger_sha256": "5648b3ca8e37335891df9ed7c97db4476e27da1fed9920126f1abd80001f2f16",
+  "l1_l2_hash_a_sha256": "6e2e28fdbc974a8d41c10a1555b16f3430bcfe9c5ecb5e44f0a44fcedf98d5b2",
+  "raw_dart_bulk_files": "178/178 source manifest 일치",
+  "store_version": "hfvs-proto-0.6.0 → hfvs-proto-0.7.0-db024"
+ },
+ "candidate_sha": "2bbedd4061080613d0b8311041c63f25cdfe9284",
+ "branch": "research/m0-db024-repair-20261216",
+ "artifacts_commit": "이 파일이 들어간 커밋(브랜치 끝). 최종 보고에 SHA 기재",
+ "produced_at": "2026-12-16T21:12:15+09:00",
+ "scope": {
+  "A": "DB-024 법인-증권 연결 시점 복원(코드·시험·실데이터 비교)",
+  "B": "5-B 관찰·검증만(수집기·원장 쓰기 0, DART 호출 0)",
+  "excluded": [
+   "DATA 3.0 G0",
+   "FIN-001",
+   "M1 예측식",
+   "제품 화면",
+   "다른 엔진",
+   "5-C",
+   "5-D"
+  ]
+ },
+ "counts": {
+  "regression": "240/240 PASS (작업 트리·깨끗한 체크아웃 2bbedd4)",
+  "new_tests": {
+   "test_db024": "10/10",
+   "test_security_links": "10/10"
+  },
+  "before_fix_repro": "7ea3413 test_C008_01 FAIL 차이 6",
+  "frozen_inputs": "931/935",
+  "affected_corps": {
+   "2017-12-31": 435,
+   "2020-12-31": 492,
+   "2023-12-31": 545,
+   "2026-12-07": 0
+  },
+  "affected_listed_periods": {
+   "2017-12-31": 2797,
+   "2020-12-31": 7739,
+   "2023-12-31": 13488,
+   "2026-12-07": 0
+  },
+  "strict_listed_rows_before_after": {
+   "2017-12-31": [
+    240061,
+    0
+   ],
+   "2020-12-31": [
+    765038,
+    0
+   ],
+   "2023-12-31": [
+    1361978,
+    0
+   ],
+   "2026-12-07": [
+    2127664,
+    2127664
+   ]
+  },
+  "fact_value_rows_changed": 0,
+  "new_quarantines": 0,
+  "m1_sample_change": "0 (추론, m1_matrix 재실행 안 함)",
+  "prefix_real": "4시점 차이 0·양성 대조 4/4·과거 3시점 상장 표본 0행(NO_SAMPLE)",
+  "leak": "0·양성 대조 18/18",
+  "g5b": {
+   "requested": 71148,
+   "processed": 26416,
+   "ok": 24689,
+   "no_data_receipts": 1727,
+   "no_data_periods": 1413,
+   "unprocessed": 44732,
+   "restore_assets": "182/182",
+   "restore_files": "28298/28298"
+  }
+ },
+ "verdict": {
+  "A_fix_itself": "자체 재감사 기준 감사 후보로 넘길 만함",
+  "A_overall": "감사 후보 아님(G1 차단 결함 남음·G2 BLOCKED·G4 부분)",
+  "B": "요청 상태·미확보 이유·복원 증거 세 가지 통과(489c897 시점·수집 37%)"
+ },
+ "blockers": [
+  "DB024-02 과거 상장 표본 0행: 날짜 있는 연결 근거 필요(CEO 결정)",
+  "A11 노출 DART 키 폐기 증명",
+  "B2 DART 원문 98건",
+  "G2 독립 검토 사례 없음",
+  "DB024-03·06 독립 검토 필요"
+ ],
+ "artifacts": [
+  "REPORT_KO.md",
+  "ACCEPTANCE.csv",
+  "ISSUES.csv",
+  "RUNS.csv",
+  "ENTITY_DIFF.csv",
+  "PREFIX_RESULTS.csv",
+  "BUILD_DIFF.csv",
+  "COLLECTION_STATUS.json",
+  "RESTORE_CHECK.csv",
+  "COUNTEREXAMPLE.md",
+  "real_counts.json",
+  "inputs/security_link_ledger.csv",
+  "evidence/",
+  "SHA256SUMS.txt"
+ ],
+ "handoffs": {
+  "독립감사실": "2bbedd4·ACCEPTANCE.csv·ISSUES.csv",
+  "ChatGPT Work": "7ea3413→2bbedd4·COUNTEREXAMPLE.md",
+  "Claude": "ENTITY_DIFF.csv·PREFIX_RESULTS.csv(읽기 전용)·격리 목록(새 보류 0, 거절 0, 근거 없음 목록은 ENTITY_DIFF.csv)"
+ },
+ "next_owner": "CEO(DB024-02 결정) → 독립감사실(후보 검토)",
+ "next_command": "git fetch origin research/m0-db024-repair-20261216 && git checkout 2bbedd4061080613d0b8311041c63f25cdfe9284 && cd research/hef_d01 && python -m unittest discover -s . -p 'test_*.py'"
+}

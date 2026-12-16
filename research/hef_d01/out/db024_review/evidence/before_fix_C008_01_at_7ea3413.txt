@@ -1,0 +1,20 @@
+F
+======================================================================
+FAIL: test_C008_01_future_stock_code_change_does_not_change_past_pit (test_closeout_008.TestCloseout008.test_C008_01_future_stock_code_change_does_not_change_past_pit)
+A firm listed as 000001 until 2020-06-01 later trades as 000777 (a future event).
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/wt_c009/research/hef_d01/test_closeout_008.py", line 80, in test_C008_01_future_stock_code_change_does_not_change_past_pit
+    self.assertEqual(P.diff_total(res), 0, json.dumps(
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        {q: {kk: v[kk] for kk in ("only_full", "only_truncated", "examples")} for q, v in res.items() if v.get("only_full") or v.get("only_truncated")},
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        ensure_ascii=False)[:3000])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 6 != 0 : {"entity_class_asof": {"only_full": 1, "only_truncated": 1, "examples": [["only_full", "000001", "00000001", "UNCONFIRMED", "None", "None", "None", "None", "UNCONFIRMED", "None", "None", "None", "None", "UNCONFIRMED"], ["only_truncated", "000777", "00000001", "UNCONFIRMED", "None", "None", "None", "None", "UNCONFIRMED", "None", "None", "None", "None", "UNCONFIRMED"]]}, "research_eligible_listed_value_asof": {"only_full": 2, "only_truncated": 0, "examples": [["only_full", "00000001", "2018-12-31", "CFS", "ifrs-full_ProfitLoss", "cur_cum", "KRW", "KRW_base_unit", "2020-04-16", "100", "OK", "['B']", "['20200416000002']", "['api_latest']", "2020-04-16", "UNCONFIRMED"], ["only_full", "00000001", "2018-12-31", "CFS", "ifrs-full_ProfitLoss", "sce_cur", "KRW", "KRW_base_unit", "2020-04-16", "70", "OK", "['B']", "['20200416000002']", "['api_latest']", "2020-04-16", "UNCONFIRMED"]]}, "strict_listed_value_asof": {"only_full": 2, "only_truncated": 0, "examples": [["only_full", "00000001", "2018-12-31", "CFS", "ifrs-full_ProfitLoss", "cur_cum", "KRW", "KRW_base_unit", "2020-04-16", "100", "OK", "['B']", "['20200416000002']", "['api_latest']", "2020-04-16"], ["only_full", "00000001", "2018-12-31", "CFS", "ifrs-full_ProfitLoss", "sce_cur", "KRW", "KRW_base_unit", "2020-04-16", "70", "OK", "['B']", "['20200416000002']", "['api_latest']", "2020-04-16"]]}}
+
+----------------------------------------------------------------------
+Ran 1 test in 6.495s
+
+FAILED (failures=1)
+EXIT=1

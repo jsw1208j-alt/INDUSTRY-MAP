@@ -1,0 +1,46 @@
+{
+ "l1": {
+  "frozen": 324,
+  "match": 322,
+  "diff": [
+   "checkpoint_ledger.jsonl"
+  ],
+  "missing": [
+   "run.log"
+  ]
+ },
+ "m1": {
+  "frozen": 585,
+  "match": 585,
+  "diff": [],
+  "missing": []
+ },
+ "fv": {
+  "frozen": 1,
+  "match": 1,
+  "diff": [],
+  "missing": []
+ },
+ "g3": {
+  "frozen": 10,
+  "match": 9,
+  "diff": [],
+  "missing": [
+   "run.out"
+  ]
+ },
+ "g4": {
+  "frozen": 15,
+  "match": 14,
+  "diff": [],
+  "missing": [
+   "metrics.out"
+  ]
+ },
+ "raw_dart_bulk_vs_source_manifest": {
+  "match": 178,
+  "diff": [],
+  "absent_in_dir": [],
+  "manifest_rows": 178
+ }
+}

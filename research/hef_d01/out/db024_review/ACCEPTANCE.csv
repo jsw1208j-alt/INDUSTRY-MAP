@@ -1,0 +1,16 @@
+condition_id,condition,source,test_name,current_result,evidence_location
+G1,기존 및 신규 반례 모두 통과·알려진 차단 결함 0,C009 PROGRESS.md 강화된 종결 게이트,python -m unittest discover -s . -p 'test_*.py' (240개),FAIL(차단 결함 남음): 회귀 240/240 PASS(이번 실행·수정 후보 2bbedd4·작업 트리와 깨끗한 체크아웃 두 번)·신규 반례 test_db024 10/10·test_security_links 10/10 PASS. 그러나 알려진 차단 결함 0 조건은 A11·B2·DB024-02 로 미충족,RUNS.csv
+G2,독립 원문 검토를 거친 실제 정상 매출 표본 통과·비적격 차단·0행 통과 금지,C009 PROGRESS.md,audit_research_readiness_009.py --cases (독립 검토 사례 CSV),BLOCKED_BY_DATA(독립 검토 사례 없음·이 작업 범위 밖),C009 PROGRESS.md
+G3,데이터 절단·미래 변형 모두 과거 조회 행 차이 0·양성 대조 탐지·모든 입력 날짜 이력 검증,C009 PROGRESS.md,prefix_invariance.py 2017-12-31/2020-12-31/2023-12-31/2026-12-07 + test_db024 A02·A05·A07·prefix,"PARTIAL: 합성 절단·미래 변형(종목코드 재사용·이전상장·분할합병·동시 복수 증권·KRX·원장 절단) 차이 0·양성 대조 탐지(PASS, test_db024). 실데이터 절단 4시점 차이 0·양성 대조 4/4 PASS. 단 2017·2020·2023 상장 표본 0행 → 그 3시점 상장 조회는 BLOCKED_BY_DATA(NO_SAMPLE). 입력 날짜 이력은 연결 원장 1종(관찰일 2026-12-01)만 있음",PREFIX_RESULTS.csv;RUNS.csv
+G4,동결 해시 938/938·L1/L2/DB·보고서 이중 생성 일치·실행 환경 고정,C009 PROGRESS.md,원천 178개 지문 대조 + build_store 이중 생성(A09·실데이터),"PARTIAL: 원천 178/178·m1 585/585·fv 1/1 일치, l1 322/324(checkpoint_ledger 차이·run.log 없음)·g3 9/10·g4 14/15(실행 로그 없음) → 이번 대조 931/935, 938 전체 일치 아님. L2 이중 생성 논리 해시 동일·과거 gate5a 해시와 동일. 저장소 이중 생성(after_a=after_b) 모든 표·매크로 동일. 실행 환경 Python 3.13.18·duckdb 2.0.1·polars 2.2.0·pyarrow 26.0.1",RUNS.csv;BUILD_DIFF.csv
+G5,M1이 실제 PIT 조회 사용·사후 QC와 구별·표본 분리·해시 고정,C009 PROGRESS.md,m1_matrix.py 경로 추적 + qc_ 매크로 표시,PASS(경로 추적·변경 없음 확인): PIT 매크로는 corp_key 로 묶고 qc_* 는 사후 QC 로 표시 유지. m1_matrix 입력(entity·pit_flag_history) 수정 전후 동일 → M1 표본 변화 0(추론·m1_matrix 재실행 NOT_RUN),REPORT_KO.md;BUILD_DIFF.csv
+G6,A11/B2 및 차단 이슈 해결·독립감사 승인 후 CEO 승인,C009 PROGRESS.md,해당 없음(권한 밖),BLOCKED_BY_DATA(A11·B2 외부 차단·독립감사와 CEO 승인은 이 작업 권한 밖),ISSUES.csv
+C008-01/IA009-03,법인-증권 연결을 유효기간·공개시점으로 관리·코드 재사용·이전상장·분할합병·동시 복수 증권 별도 검증·스냅샷 소급 금지,C009 PROGRESS.md 미해결,test_closeout_008 C008_01/01b/01c + test_db024 A01~A09 + test_security_links 10개,PASS(후보·자체 재감사): 수정 전 7ea3413 에서 같은 반례 실패(차이 6) 재현 → 수정 후 C008_01/01b/01c·A01~A09·test_security_links 10 PASS. 독립 검토 전이므로 종결 아님,RUNS.csv
+IA009-07,기업정보·KRX·원문철회·종목코드/법인코드 변경 미래 변형 시험·정상 기업 잔존과 행 다중집합 일치,C009 PROGRESS.md 미해결,test_db024 A02·A07·test_prefix_truncated_rebuild_with_future_identity_events,PARTIAL: 기업정보·KRX·종목코드/법인코드 변경 미래 변형 PASS(test_db024). 원문 철회·산업분류 변경 변형은 이번 범위 밖 NOT_RUN,ISSUES.csv
+IA009-01,GENERAL·매출 비교가능성 실제 원문 근거,C009 PROGRESS.md 미해결,해당 없음,NOT_APPLICABLE(이번 작업 범위 밖·변경 없음),C009 PROGRESS.md
+IA009-06,미검증 정정 공시 원문 확인·불확실성 정책 승인,C009 PROGRESS.md 미해결,해당 없음,NOT_APPLICABLE(범위 밖·변경 없음),C009 PROGRESS.md
+B2,DART 원문 98건,C009 PROGRESS.md 미해결,해당 없음,BLOCKED_BY_DATA(DART 호출 금지),closeout_008/OPEN_ISSUES.csv
+A11,노출 키 폐기·교체 증명,C009 PROGRESS.md 미해결,해당 없음,BLOCKED_BY_DATA(보안 담당 증명 필요),closeout_008/OPEN_ISSUES.csv
+C008-02,KRX 2015년 이전 구간 시작일 정책,C009 PROGRESS.md 미해결,해당 없음,NOT_APPLICABLE(변경 없음),closeout_008/OPEN_ISSUES.csv
+C008-04,동결 입력 7개 확인,C009 PROGRESS.md 미해결,해당 없음,NOT_RUN(Drive ZIP 필요),closeout_008/OPEN_ISSUES.csv
+C009-REG,전체 회귀·두 번 재생성·938/938 원본·신규 반례 실행,C009 PROGRESS.md 미해결,위 G1·G3·G4와 같음,PARTIAL: 전체 회귀 240/240 PASS·L2와 저장소 두 번 재생성 동일·신규 반례 PASS. 938/938 원본은 931/935 대조(G4),RUNS.csv

@@ -1,0 +1,35 @@
+data,asof,query,rows_full,rows_truncated,only_full,only_truncated,positive_control_diff,status,sample_note,evidence
+"REAL(동결 입력, 이번 실행)",2017-12-31,entity_class_asof,435,435,0,0,1,PASS,,evidence/e2e_prefix_2017-12-31.json
+"REAL(동결 입력, 이번 실행)",2017-12-31,filing_entities_asof,435,435,0,0,1,PASS,,evidence/e2e_prefix_2017-12-31.json
+"REAL(동결 입력, 이번 실행)",2017-12-31,research_eligible_listed_value_asof,0,0,0,0,1,BLOCKED_BY_DATA(NO_SAMPLE: 비교 차이 0이나 표본 0행이라 통과로 세지 않음),NO_SAMPLE_BLOCKED_BY_EVIDENCE(t 이전 알려진 연결 근거 없음),evidence/e2e_prefix_2017-12-31.json
+"REAL(동결 입력, 이번 실행)",2017-12-31,research_eligible_value_asof,237369,237369,0,0,1,PASS,,evidence/e2e_prefix_2017-12-31.json
+"REAL(동결 입력, 이번 실행)",2017-12-31,security_link_asof,0,0,0,0,1,BLOCKED_BY_DATA(NO_SAMPLE: 비교 차이 0이나 표본 0행이라 통과로 세지 않음),NO_SAMPLE_BLOCKED_BY_EVIDENCE(t 이전 알려진 연결 근거 없음),evidence/e2e_prefix_2017-12-31.json
+"REAL(동결 입력, 이번 실행)",2017-12-31,strict_listed_value_asof,0,0,0,0,1,BLOCKED_BY_DATA(NO_SAMPLE: 비교 차이 0이나 표본 0행이라 통과로 세지 않음),NO_SAMPLE_BLOCKED_BY_EVIDENCE(t 이전 알려진 연결 근거 없음),evidence/e2e_prefix_2017-12-31.json
+"REAL(동결 입력, 이번 실행)",2017-12-31,strict_value_asof,240061,240061,0,0,1,PASS,,evidence/e2e_prefix_2017-12-31.json
+"REAL(동결 입력, 이번 실행)",2017-12-31,value_asof,249125,249125,0,0,1,PASS,,evidence/e2e_prefix_2017-12-31.json
+"REAL(동결 입력, 이번 실행)",2020-12-31,entity_class_asof,492,492,0,0,1,PASS,,evidence/e2e_prefix_2020-12-31.json
+"REAL(동결 입력, 이번 실행)",2020-12-31,filing_entities_asof,492,492,0,0,1,PASS,,evidence/e2e_prefix_2020-12-31.json
+"REAL(동결 입력, 이번 실행)",2020-12-31,research_eligible_listed_value_asof,0,0,0,0,1,BLOCKED_BY_DATA(NO_SAMPLE: 비교 차이 0이나 표본 0행이라 통과로 세지 않음),NO_SAMPLE_BLOCKED_BY_EVIDENCE(t 이전 알려진 연결 근거 없음),evidence/e2e_prefix_2020-12-31.json
+"REAL(동결 입력, 이번 실행)",2020-12-31,research_eligible_value_asof,757974,757974,0,0,1,PASS,,evidence/e2e_prefix_2020-12-31.json
+"REAL(동결 입력, 이번 실행)",2020-12-31,security_link_asof,0,0,0,0,1,BLOCKED_BY_DATA(NO_SAMPLE: 비교 차이 0이나 표본 0행이라 통과로 세지 않음),NO_SAMPLE_BLOCKED_BY_EVIDENCE(t 이전 알려진 연결 근거 없음),evidence/e2e_prefix_2020-12-31.json
+"REAL(동결 입력, 이번 실행)",2020-12-31,strict_listed_value_asof,0,0,0,0,1,BLOCKED_BY_DATA(NO_SAMPLE: 비교 차이 0이나 표본 0행이라 통과로 세지 않음),NO_SAMPLE_BLOCKED_BY_EVIDENCE(t 이전 알려진 연결 근거 없음),evidence/e2e_prefix_2020-12-31.json
+"REAL(동결 입력, 이번 실행)",2020-12-31,strict_value_asof,765522,765522,0,0,1,PASS,,evidence/e2e_prefix_2020-12-31.json
+"REAL(동결 입력, 이번 실행)",2020-12-31,value_asof,786750,786750,0,0,1,PASS,,evidence/e2e_prefix_2020-12-31.json
+"REAL(동결 입력, 이번 실행)",2023-12-31,entity_class_asof,545,545,0,0,1,PASS,,evidence/e2e_prefix_2023-12-31.json
+"REAL(동결 입력, 이번 실행)",2023-12-31,filing_entities_asof,545,545,0,0,1,PASS,,evidence/e2e_prefix_2023-12-31.json
+"REAL(동결 입력, 이번 실행)",2023-12-31,research_eligible_listed_value_asof,0,0,0,0,1,BLOCKED_BY_DATA(NO_SAMPLE: 비교 차이 0이나 표본 0행이라 통과로 세지 않음),NO_SAMPLE_BLOCKED_BY_EVIDENCE(t 이전 알려진 연결 근거 없음),evidence/e2e_prefix_2023-12-31.json
+"REAL(동결 입력, 이번 실행)",2023-12-31,research_eligible_value_asof,1350867,1350867,0,0,1,PASS,,evidence/e2e_prefix_2023-12-31.json
+"REAL(동결 입력, 이번 실행)",2023-12-31,security_link_asof,0,0,0,0,1,BLOCKED_BY_DATA(NO_SAMPLE: 비교 차이 0이나 표본 0행이라 통과로 세지 않음),NO_SAMPLE_BLOCKED_BY_EVIDENCE(t 이전 알려진 연결 근거 없음),evidence/e2e_prefix_2023-12-31.json
+"REAL(동결 입력, 이번 실행)",2023-12-31,strict_listed_value_asof,0,0,0,0,1,BLOCKED_BY_DATA(NO_SAMPLE: 비교 차이 0이나 표본 0행이라 통과로 세지 않음),NO_SAMPLE_BLOCKED_BY_EVIDENCE(t 이전 알려진 연결 근거 없음),evidence/e2e_prefix_2023-12-31.json
+"REAL(동결 입력, 이번 실행)",2023-12-31,strict_value_asof,1364008,1364008,0,0,1,PASS,,evidence/e2e_prefix_2023-12-31.json
+"REAL(동결 입력, 이번 실행)",2023-12-31,value_asof,1396051,1396051,0,0,1,PASS,,evidence/e2e_prefix_2023-12-31.json
+"REAL(동결 입력, 이번 실행)",2026-12-07,entity_class_asof,560,560,0,0,1,PASS,,evidence/e2e_prefix_2026-12-07.json
+"REAL(동결 입력, 이번 실행)",2026-12-07,filing_entities_asof,560,560,0,0,1,PASS,,evidence/e2e_prefix_2026-12-07.json
+"REAL(동결 입력, 이번 실행)",2026-12-07,research_eligible_listed_value_asof,2108369,2108369,0,0,1,PASS,,evidence/e2e_prefix_2026-12-07.json
+"REAL(동결 입력, 이번 실행)",2026-12-07,research_eligible_value_asof,2108369,2108369,0,0,1,PASS,,evidence/e2e_prefix_2026-12-07.json
+"REAL(동결 입력, 이번 실행)",2026-12-07,security_link_asof,561,561,0,0,1,PASS,,evidence/e2e_prefix_2026-12-07.json
+"REAL(동결 입력, 이번 실행)",2026-12-07,strict_listed_value_asof,2127664,2127664,0,0,1,PASS,,evidence/e2e_prefix_2026-12-07.json
+"REAL(동결 입력, 이번 실행)",2026-12-07,strict_value_asof,2127664,2127664,0,0,1,PASS,,evidence/e2e_prefix_2026-12-07.json
+"REAL(동결 입력, 이번 실행)",2026-12-07,value_asof,2167420,2167420,0,0,1,PASS,,evidence/e2e_prefix_2026-12-07.json
+SYNTHETIC,2018-04-03~2026-12-07 9개 시점(미래 종목코드 변경·재사용·정정 포함),test_db024.test_prefix_truncated_rebuild_with_future_identity_events,,,0,0,,PASS,,evidence/regression_240_after.txt
+SYNTHETIC,2019-06-01·2019-07-01·2019-07-02(근거가 as-of 이후 도착),test_db024.test_A05,,,0,0,,PASS,,evidence/regression_240_after.txt

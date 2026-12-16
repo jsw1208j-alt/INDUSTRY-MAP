@@ -648,3 +648,49 @@ class QhistValueSeen(unittest.TestCase):
         r = {"p": "3Q26", "f": "2026-11-14", "ni": 800.0, "s": "2026-12-03"}
         self.assertFalse(E1.known_by(r, "2026-12-01"))     # 접수일은 지났지만 바뀐 값은 아직 못 봤다
         self.assertTrue(E1.known_by(r, "2026-12-04"))
+
+
+class CardBasisFIN001(unittest.TestCase):
+    """FIN-001 FIN-OPEN-13 (2026-12-16): 회사 하나의 실적은 한 기준(연결 또는 별도·개별)만 쓴다. 다른 기준 기간은 빈칸, 자동 대체 없음."""
+
+    @staticmethod
+    def ex(div, rev, filed="20260514000123"):
+        return bc.extract_main([{"fs_div": div, "account_nm": "매출액", "thstrm_amount": str(rev), "thstrm_add_amount": str(rev),
+                                 "rcept_no": filed}])
+
+    def test_extract_main_records_basis_and_label(self):
+        self.assertEqual(self.ex("CFS", 1)["_fsdiv"], "CFS")
+        o = self.ex("OFS", 1)
+        self.assertEqual((o["_fsdiv"], o["_fs"]), ("OFS", "별도·개별"))   # 별도·개별을 가릴 수 없으므로 둘 다 적는다
+
+    def test_unify_basis_follows_latest_and_blanks_others(self):
+        ps = {("2025", "11011"): self.ex("OFS", 9), ("2026", "11013"): self.ex("CFS", 1), ("2026", "11012"): self.ex("CFS", 2)}
+        keep, basis, dropped = bc.unify_basis(ps)
+        self.assertEqual((basis, dropped), ("CFS", 1))
+        self.assertNotIn(("2025", "11011"), keep)                                 # 연결 회사의 별도 기간은 버림(빈칸)
+        keep, basis, dropped = bc.unify_basis({("2026", "11013"): self.ex("OFS", 1), ("2025", "11011"): self.ex("CFS", 5)})
+        self.assertEqual((basis, dropped, list(keep)), ("OFS", 1, [("2026", "11013")]))   # 최근이 별도·개별이면 그 기준
+        self.assertEqual(bc.unify_basis({}), ({}, None, 0))
+
+    def test_legacy_period_without_fsdiv_uses_word(self):
+        self.assertEqual(bc.fs_div_of({"_fs": "별도"}), "OFS")
+        self.assertEqual(bc.fs_div_of({"_fs": "연결"}), "CFS")
+        self.assertIsNone(bc.fs_div_of({}))
+
+    def test_quarters_never_difference_across_bases(self):
+        ps = {("2026", "11013"): self.ex("CFS", 100), ("2026", "11012"): self.ex("OFS", 150), ("2026", "11014"): self.ex("CFS", 330)}
+        q = {r["p"]: r for r in bc.quarters_from(ps, n=10, filed=True)}
+        self.assertNotIn("2Q26", q)                                               # 기준이 다른 반기는 쓰지 않음
+        self.assertNotIn("rev", q.get("3Q26", {}))                                # 3Q = 3Q누적 − 반기누적 을 기준이 섞인 채로 만들지 않음
+        self.assertEqual(q["1Q26"]["b"], "CFS")
+
+    def test_merge_qhist_keeps_only_same_basis(self):
+        new = {"src": "dart", "basis": "CFS", "qhist": [{"p": "3Q26", "rev": 2, "b": "CFS"}]}
+        old = {"src": "dart", "qhist": [{"p": "1Q15", "rev": 0.1, "b": "CFS"}, {"p": "2Q15", "rev": 0.2, "b": "OFS"}, {"p": "3Q15", "rev": 0.3}]}
+        out = bc.merge_qhist(new, old)
+        self.assertEqual([r["p"] for r in out["qhist"]], ["1Q15", "3Q26"])       # 다른 기준·기준 모름 옛 기록은 잇지 않음
+
+    def test_normalize_dart_labels_basis(self):
+        ps = {("2026", "11013"): self.ex("OFS", 100)}
+        fin = bc.normalize_dart({"periods": ps, "latest": ("2026", "11013"), "annual": {}, "basis": "OFS", "basis_dropped": 2}, bc.date(2026, 6, 1))
+        self.assertEqual((fin["fs_word"], fin["basis"], fin["basis_dropped"]), ("별도·개별", "OFS", 2))

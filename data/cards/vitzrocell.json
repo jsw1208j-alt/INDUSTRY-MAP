@@ -296,23 +296,26 @@
    "dart"
   ]
  },
- "stock": {
-  "rows": [
-   [
-    "발행주식 수 (2026.06.30)",
-    "보통 45,339,477"
-   ],
-   [
-    "자기주식 (2026.06.30)",
-    "보통 391,318주"
-   ]
-  ],
-  "src": [
-   "dart"
-  ]
- },
  "filings": {
   "items": [
+   {
+    "date": "2026.12.11",
+    "title": "현금ㆍ현물배당을위한주주명부폐쇄(기준일)결정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211900219",
+    "key": true
+   },
+   {
+    "date": "2026.12.11",
+    "title": "주주명부폐쇄기간또는기준일설정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211900117",
+    "key": false
+   },
+   {
+    "date": "2026.12.01",
+    "title": "기업가치제고계획(자율공시) (2026년 이행현황)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261201900816",
+    "key": false
+   },
    {
     "date": "2026.12.01",
     "title": "[기재정정]수시공시의무관련사항(공정공시) (주주가치 제고를 위한 주주환원 정책 안내)",
@@ -347,13 +350,13 @@
  "calendar_src": [
   "dart"
  ],
- "as_of": "2026-12-04",
+ "as_of": "2026-12-16",
  "generated": {
   "auto": true,
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-12-04T06:09:52+09:00"
+  "built_at": "2026-12-16T00:40:50+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -399,6 +402,20 @@
    }
   ],
   "qhist": [
+   {
+    "p": "3Q16",
+    "f": "2016-05-16",
+    "rev": 71.4,
+    "op": -23.1,
+    "margin": -32.4
+   },
+   {
+    "p": "4Q16",
+    "f": "2016-09-28",
+    "rev": 267.2,
+    "op": 68.7,
+    "margin": 25.7
+   },
    {
     "p": "4Q17",
     "f": "2018-03-29",
@@ -743,6 +760,24 @@
   },
   "filings": [
    {
+    "date": "2026.12.11",
+    "title": "현금ㆍ현물배당을위한주주명부폐쇄(기준일)결정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211900219",
+    "key": true
+   },
+   {
+    "date": "2026.12.11",
+    "title": "주주명부폐쇄기간또는기준일설정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211900117",
+    "key": false
+   },
+   {
+    "date": "2026.12.01",
+    "title": "기업가치제고계획(자율공시) (2026년 이행현황)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261201900816",
+    "key": false
+   },
+   {
     "date": "2026.12.01",
     "title": "[기재정정]수시공시의무관련사항(공정공시) (주주가치 제고를 위한 주주환원 정책 안내)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261201900456",
@@ -790,12 +825,6 @@
    "tax": "id",
    "pretax": "id"
   },
-  "shares": {
-   "date": "20260630",
-   "common": 45339477,
-   "common_treasury": 391318,
-   "common_float": 44948159
-  },
   "div": {
    "years": [
     2025,
@@ -816,15 +845,11 @@
     ]
    }
   },
-  "stock_rows": [
-   [
-    "발행주식 수 (2026.06.30)",
-    "보통 45,339,477"
-   ],
-   [
-    "자기주식 (2026.06.30)",
-    "보통 391,318주"
-   ]
-  ]
+  "shares": {
+   "date": "20260630",
+   "common": 45339477,
+   "common_treasury": 391318,
+   "common_float": 44948159
+  }
  }
 }

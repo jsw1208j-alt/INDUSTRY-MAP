@@ -477,8 +477,37 @@ IS_FIELDS = ("rev", "op", "ni")
 BS_FIELDS = ("assets", "liab", "equity", "cur_assets", "cur_liab", "cash")
 
 
+# 재무제표 기준 표지 (FIN-001 FIN-OPEN-13, 2026-12-16).
+# DART 의 OFS 는 별도재무제표(종속회사가 있는 회사)와 개별재무제표(종속회사가 없는 회사)를 가리지 않으므로 둘을 함께 적는다.
+FS_WORD = {"CFS": "연결", "OFS": "별도·개별"}
+
+
+def fs_div_of(p):
+    """extract_main 결과의 기준(CFS·OFS). 예전 기록은 _fs 글자로 판단. 모르면 None."""
+    if not p:
+        return None
+    if p.get("_fsdiv") in FS_WORD:
+        return p["_fsdiv"]
+    return {"연결": "CFS", "별도": "OFS"}.get(p.get("_fs"))
+
+
+def unify_basis(periods):
+    """한 회사의 기간별 실적을 한 가지 기준으로 맞춘다 (FIN-001 FIN-OPEN-13).
+    기준은 가장 최근 기간의 기준이다. 다른 기준의 기간은 버린다(빈칸). 연결이 없는 기간을 별도로 채우지 않는다.
+    반환: (같은 기준 기간들, 기준, 버린 기간 수)"""
+    if not periods:
+        return {}, None, 0
+    latest = max(periods, key=lambda k: (int(k[0]), REPRT_Q[k[1]]))
+    basis = fs_div_of(periods[latest])
+    if basis is None:
+        return {}, None, len(periods)
+    keep = {k: v for k, v in periods.items() if fs_div_of(v) == basis}
+    return keep, basis, len(periods) - len(keep)
+
+
 def extract_main(rows):
-    """주요계정 행 → {field: {"amt", "cum"}}. 연결(CFS)이 있으면 연결, 없으면 별도."""
+    """주요계정 행 → {field: {"amt", "cum"}}. 연결(CFS)이 있으면 연결, 없으면 별도·개별.
+    이 고르기는 한 기간 안의 일이다. 회사 전체 기간의 기준은 unify_basis 가 하나로 맞춘다."""
     if not rows:
         return {}
     has_cfs = any(r.get("fs_div") == "CFS" for r in rows)
@@ -492,7 +521,8 @@ def extract_main(rows):
                 c = amt(r.get("thstrm_add_amount"))
                 out[f] = {"amt": a, "cum": c if (f in IS_FIELDS and c is not None) else a}
                 break
-    out["_fs"] = "연결" if has_cfs else "별도"
+    out["_fsdiv"] = "CFS" if has_cfs else "OFS"
+    out["_fs"] = FS_WORD[out["_fsdiv"]]
     rc = next((str(r.get("rcept_no") or "") for r in use if re.fullmatch(r"\d{14}", str(r.get("rcept_no") or ""))), "")
     if rc:                                          # 접수번호 앞 8자리 = 공시 접수일 (그날부터 시장이 안 숫자)
         out["_filed"] = "%s-%s-%s" % (rc[:4], rc[4:6], rc[6:8])
@@ -523,14 +553,22 @@ def quarters_from(periods, n=QUARTERS_SHOWN, filed=False):
     for y in years:
         prev_cum = {f: 0 for f in IS_FIELDS}
         prev_ok = {f: True for f in IS_FIELDS}
+        year_basis = None
         for r in order:
             p = periods.get((str(y), r)) or periods.get((y, r))
+            b = fs_div_of(p)
+            if p and year_basis is not None and b != year_basis:
+                # 기준이 다른 누적 값끼리 빼지 않는다 (FIN-001 FIN-OPEN-13). unify_basis 를 거쳤으면 생기지 않는다
+                p = None
             if not p:
                 prev_ok = {f: False for f in IS_FIELDS}
                 continue
+            year_basis = b
             row = {"p": plabel(y, r), "_y": y, "_q": REPRT_Q[r]}
             if filed and p.get("_filed"):
                 row["f"] = p["_filed"]
+            if filed and b:
+                row["b"] = b
             if filed:
                 # HEF-T01 F-007: 분기 단독값 = 이 보고서 누적 − 직전 보고서 누적 → 두 공시가 모두 값의 원천이다.
                 # 원천 식별자·회계 범위·보고 기간을 같이 남겨 판본 원장이 대조할 수 있게 한다.
@@ -538,6 +576,8 @@ def quarters_from(periods, n=QUARTERS_SHOWN, filed=False):
                 pp = None
                 if i > 0:
                     pp = periods.get((str(y), order[i - 1])) or periods.get((y, order[i - 1]))
+                    if pp and fs_div_of(pp) != b:
+                        pp = None                       # 기준이 다른 직전 보고서는 이 값의 원천이 아니다 (위에서 차감하지 않음)
                 srcs = [x for x in [(p.get("_rc") or ""), ((pp or {}).get("_rc") or "")] if x]
                 if srcs:
                     row["src"] = ["dart:" + x for x in dict.fromkeys(srcs)]
@@ -853,8 +893,9 @@ def normalize_dart(rec, today):
     def eok(v):
         return None if v is None else round(v / 1e8, 1)
 
+    basis = rec.get("basis") or fs_div_of(latest)
     fin = {
-        "src": "dart", "cur": "KRW", "fs_word": latest.get("_fs", "연결"),
+        "src": "dart", "cur": "KRW", "fs_word": FS_WORD.get(basis, latest.get("_fs", "연결")),
         "period_name": "%s년 %s" % (ly, REPRT_NAME[lr]),
         "quarters": quarters_from(rec["periods"]),
         "qhist": quarters_from(rec["periods"], n=QHIST, filed=True),
@@ -866,6 +907,10 @@ def normalize_dart(rec, today):
         "calendar": [x for x in [kr_deadline(rec["latest"], today)] if x],
     }
     fin["bs"]["cash"] = eok(al.get("cash"))
+    if basis:
+        fin["basis"] = basis
+    if rec.get("basis_dropped"):
+        fin["basis_dropped"] = rec["basis_dropped"]
     if latest.get("_filed"):
         fin["filed"] = latest["_filed"]
     # 재무 v2 재료 (화면에는 안 나옴): 재무상태 추가 항목, 최근 4분기 흐름 합, 계정을 찾은 방법
@@ -1010,18 +1055,20 @@ def collect_dart(d, m, ids, today, log=print, deadline=None, hist_years=None, ha
     since = (today - timedelta(days=90)).strftime("%Y%m%d")
 
     def detail(cid):
-        ps = periods[cid]
+        # 회사 하나의 모든 기간을 한 기준으로 맞춘다(가장 최근 기간 기준). 다른 기준 기간은 빈칸 (FIN-001 FIN-OPEN-13)
+        ps, fs_div, dropped = unify_basis(periods[cid])
         if not ps:
             return None
+        if dropped:
+            log("  %s 기준(%s)과 다른 기간 %d개를 비움" % (cid, fs_div, dropped))
         latest = max(ps, key=lambda k: (int(k[0]), REPRT_Q[k[1]]))
         annual = {k[0]: v for k, v in ps.items() if k[1] == "11011"}
-        rec = {"periods": ps, "latest": latest, "annual": annual}
+        rec = {"periods": ps, "latest": latest, "annual": annual, "basis": fs_div, "basis_dropped": dropped}
         try:
-            fs_div = "CFS"
-            fs = d.get("fnlttSinglAcntAll.json", corp_code=corp[cid], bsns_year=latest[0], reprt_code=latest[1], fs_div="CFS")
+            # 전체 재무제표도 같은 기준만 받는다. 연결이 비어도 별도로 바꾸지 않는다(자동 대체 금지) → 그 칸은 빈칸
+            fs = d.get("fnlttSinglAcntAll.json", corp_code=corp[cid], bsns_year=latest[0], reprt_code=latest[1], fs_div=fs_div)
             if not fs.get("list"):
-                fs_div = "OFS"
-                fs = d.get("fnlttSinglAcntAll.json", corp_code=corp[cid], bsns_year=latest[0], reprt_code=latest[1], fs_div="OFS")
+                log("  %s 전체 재무제표 %s 없음 → 재무상태·현금흐름 빈칸" % (cid, fs_div))
             rec["all"] = extract_all(fs.get("list", []))
             if latest[1] != "11011" and rec["all"]:
                 # 최근 4분기 합(TTM)용 작년 사업보고서. 작년 같은 시점 누적은 이번 보고서의 전기 칸에 이미 있다
@@ -1556,7 +1603,8 @@ def auto_card(m, cid, fin=None, today=None):
     fs_word, period_name = fin.get("fs_word", "연결"), fin.get("period_name", "")
     q = fin.get("quarters") or []
     if q:
-        card["quarters"] = {"cur": cur, "rows": q, "note": "%s 기준.%s" % (fs_word, " 분기 값은 누적 값의 차이로 계산했다." if src == "dart" else " 분기 이름은 기간이 끝난 달력 분기다."), "src": [src]}
+        gap = " %s 자료가 없는 기간은 비워 두었다." % fs_word if fin.get("basis_dropped") else ""
+        card["quarters"] = {"cur": cur, "rows": q, "note": "%s 기준.%s%s" % (fs_word, " 분기 값은 누적 값의 차이로 계산했다." if src == "dart" else " 분기 이름은 기간이 끝난 달력 분기다.", gap), "src": [src]}
         last = q[-1]
         prev = q[-2] if len(q) > 1 else None
         yago = next((x for x in q if x["p"] == last["p"][:2] + "%02d" % ((int(last["p"][2:]) - 1) % 100)), None)
@@ -1786,7 +1834,9 @@ def merge_qhist(new_fin, old_fin, n=QHIST, today=None):
     old = old_fin.get("qhist")
     if not isinstance(old, list) or not old:
         return new_fin
-    rows = {r["p"]: r for r in old if isinstance(r, dict) and _qkey(r.get("p"))}
+    basis = new_fin.get("basis") if new_fin.get("src") == "dart" else None
+    # 기준(b)이 이번 카드와 같은 옛 분기만 잇는다. 기준 표지가 없는 옛 기록은 연결·별도를 알 수 없어 잇지 않는다 (FIN-001 FIN-OPEN-13)
+    rows = {r["p"]: r for r in old if isinstance(r, dict) and _qkey(r.get("p")) and (basis is None or r.get("b") == basis)}
     for r in new_fin.get("qhist") or []:
         if _qkey(r.get("p")):
             o = rows.get(r["p"])

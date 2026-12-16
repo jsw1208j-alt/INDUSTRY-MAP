@@ -260,19 +260,26 @@
    "dart"
   ]
  },
- "stock": {
-  "rows": [
-   [
-    "발행주식 수 (2026.06.30)",
-    "보통 18,900,000"
-   ]
-  ],
-  "src": [
-   "dart"
-  ]
- },
  "filings": {
   "items": [
+   {
+    "date": "2026.12.11",
+    "title": "현금ㆍ현물배당결정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211900475",
+    "key": true
+   },
+   {
+    "date": "2026.12.11",
+    "title": "현금ㆍ현물배당을위한주주명부폐쇄(기준일)결정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211900466",
+    "key": true
+   },
+   {
+    "date": "2026.12.11",
+    "title": "주주명부폐쇄기간또는기준일설정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211900464",
+    "key": false
+   },
    {
     "date": "2026.11.16",
     "title": "분기보고서 (2026.09)",
@@ -311,13 +318,13 @@
  "calendar_src": [
   "dart"
  ],
- "as_of": "2026-12-04",
+ "as_of": "2026-12-16",
  "generated": {
   "auto": true,
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-12-04T06:09:52+09:00"
+  "built_at": "2026-12-16T00:40:51+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -363,6 +370,38 @@
    }
   ],
   "qhist": [
+   {
+    "p": "1Q16",
+    "f": "2016-05-16",
+    "rev": 595.4,
+    "op": 43.2,
+    "ni": 33.1,
+    "margin": 7.3
+   },
+   {
+    "p": "2Q16",
+    "f": "2016-08-16",
+    "rev": 542.8,
+    "op": 36.7,
+    "ni": 32.8,
+    "margin": 6.8
+   },
+   {
+    "p": "3Q16",
+    "f": "2016-11-14",
+    "rev": 642.0,
+    "op": 83.3,
+    "ni": 67.6,
+    "margin": 13.0
+   },
+   {
+    "p": "4Q16",
+    "f": "2022-09-08",
+    "rev": 590.6,
+    "op": 38.2,
+    "ni": 25.3,
+    "margin": 6.5
+   },
    {
     "p": "1Q17",
     "f": "2017-05-15",
@@ -725,6 +764,24 @@
   },
   "filings": [
    {
+    "date": "2026.12.11",
+    "title": "현금ㆍ현물배당결정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211900475",
+    "key": true
+   },
+   {
+    "date": "2026.12.11",
+    "title": "현금ㆍ현물배당을위한주주명부폐쇄(기준일)결정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211900466",
+    "key": true
+   },
+   {
+    "date": "2026.12.11",
+    "title": "주주명부폐쇄기간또는기준일설정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211900464",
+    "key": false
+   },
+   {
     "date": "2026.11.16",
     "title": "분기보고서 (2026.09)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116000901",
@@ -772,11 +829,6 @@
    "tax": "id",
    "pretax": "id"
   },
-  "shares": {
-   "date": "20260630",
-   "common": 18900000,
-   "common_float": 18900000
-  },
   "div": {
    "years": [
     2025,
@@ -792,11 +844,10 @@
     ]
    }
   },
-  "stock_rows": [
-   [
-    "발행주식 수 (2026.06.30)",
-    "보통 18,900,000"
-   ]
-  ]
+  "shares": {
+   "date": "20260630",
+   "common": 18900000,
+   "common_float": 18900000
+  }
  }
 }

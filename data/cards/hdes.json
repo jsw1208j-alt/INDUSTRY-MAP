@@ -293,19 +293,20 @@
    "dart"
   ]
  },
- "stock": {
-  "rows": [
-   [
-    "발행주식 수 (2026.06.30)",
-    "보통 11,200,000"
-   ]
-  ],
-  "src": [
-   "dart"
-  ]
- },
  "filings": {
   "items": [
+   {
+    "date": "2026.12.11",
+    "title": "기타경영사항(자율공시) (배당기준일 변경 안내)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211800381",
+    "key": true
+   },
+   {
+    "date": "2026.12.11",
+    "title": "주주명부폐쇄기간또는기준일설정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211800274",
+    "key": false
+   },
    {
     "date": "2026.11.26",
     "title": "대규모기업집단현황공시[분기별공시(개별회사용)]",
@@ -346,13 +347,13 @@
  "calendar_src": [
   "dart"
  ],
- "as_of": "2026-12-04",
+ "as_of": "2026-12-16",
  "generated": {
   "auto": true,
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-12-04T06:09:51+09:00"
+  "built_at": "2026-12-16T00:40:50+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -660,6 +661,18 @@
   },
   "filings": [
    {
+    "date": "2026.12.11",
+    "title": "기타경영사항(자율공시) (배당기준일 변경 안내)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211800381",
+    "key": true
+   },
+   {
+    "date": "2026.12.11",
+    "title": "주주명부폐쇄기간또는기준일설정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211800274",
+    "key": false
+   },
+   {
     "date": "2026.11.26",
     "title": "대규모기업집단현황공시[분기별공시(개별회사용)]",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261126000675",
@@ -717,11 +730,6 @@
    "tax": "id",
    "pretax": "id"
   },
-  "shares": {
-   "date": "20260630",
-   "common": 11200000,
-   "common_float": 11200000
-  },
   "div": {
    "years": [
     2025,
@@ -737,11 +745,10 @@
     ]
    }
   },
-  "stock_rows": [
-   [
-    "발행주식 수 (2026.06.30)",
-    "보통 11,200,000"
-   ]
-  ]
+  "shares": {
+   "date": "20260630",
+   "common": 11200000,
+   "common_float": 11200000
+  }
  }
 }

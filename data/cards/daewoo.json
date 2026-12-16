@@ -382,53 +382,6 @@
   "text": "3Q26 영업이익은 전분기보다 −21.1%, 순이익은 −50.3% 바뀌었다.",
   "note": "차이는 금융손익·지분법손익·법인세 같은 영업 밖 항목에서 생긴다. 원문 손익계산서에서 확인한다."
  },
- "annual_margin": {
-  "rows": [
-   {
-    "y": "2016",
-    "m": -4.21
-   },
-   {
-    "y": "2017",
-    "m": 3.65
-   },
-   {
-    "y": "2018",
-    "m": 5.93
-   },
-   {
-    "y": "2019",
-    "m": 4.21
-   },
-   {
-    "y": "2020",
-    "m": 6.86
-   },
-   {
-    "y": "2021",
-    "m": 8.5
-   },
-   {
-    "y": "2022",
-    "m": 7.29
-   },
-   {
-    "y": "2023",
-    "m": 5.69
-   },
-   {
-    "y": "2024",
-    "m": 3.84
-   },
-   {
-    "y": "2025",
-    "m": -10.12
-   }
-  ],
-  "src": [
-   "dart"
-  ]
- },
  "finance": {
   "tiles": [
    {
@@ -478,6 +431,36 @@
  "filings": {
   "items": [
    {
+    "date": "2026.12.14",
+    "title": "[기재정정]단일판매ㆍ공급계약체결",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261214800962",
+    "key": true
+   },
+   {
+    "date": "2026.12.14",
+    "title": "투자판단관련주요경영사항",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261214800323",
+    "key": true
+   },
+   {
+    "date": "2026.12.14",
+    "title": "투자판단관련주요경영사항",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261214800220",
+    "key": true
+   },
+   {
+    "date": "2026.12.11",
+    "title": "단일판매ㆍ공급계약체결",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211801339",
+    "key": true
+   },
+   {
+    "date": "2026.12.10",
+    "title": "주주명부폐쇄기간또는기준일설정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210800375",
+    "key": false
+   },
+   {
     "date": "2026.12.03",
     "title": "[기재정정]단일판매ㆍ공급계약체결",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800803",
@@ -506,46 +489,11 @@
     "title": "투자판단관련주요경영사항",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116800566",
     "key": true
-   },
-   {
-    "date": "2026.11.13",
-    "title": "분기보고서 (2026.09)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113001461",
-    "key": false
-   },
-   {
-    "date": "2026.11.06",
-    "title": "특수관계인에대한자금대여",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261106000029",
-    "key": false
-   },
-   {
-    "date": "2026.11.02",
-    "title": "풍문또는보도에대한해명",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261102800856",
-    "key": false
-   },
-   {
-    "date": "2026.11.02",
-    "title": "투자판단관련주요경영사항",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261102800306",
-    "key": true
-   },
-   {
-    "date": "2026.11.02",
-    "title": "투자판단관련주요경영사항",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261102800295",
-    "key": true
    }
   ],
   "note": "최근 90일 공시(임원 지분 신고처럼 매일 반복되는 공시는 뺌). '주요'는 실적·계약·배당·자사주·증자 같은 공시. 눌러서 원문을 본다."
  },
  "risks": [
-  {
-   "text": "연간 영업이익률은 2016~2025년 사이 가장 낮은 해 -10.1%(2025), 가장 높은 해 8.5%(2021)였다.",
-   "ev": "계산",
-   "src": "dart"
-  },
   {
    "text": "최근 5개 분기 중 1개 분기(4Q25)에 영업손실을 냈다.",
    "ev": "계산",
@@ -982,7 +930,7 @@
   "manual": true,
   "reviewed": false,
   "ai_assisted": true,
-  "built_at": "2026-12-04T06:12:10+09:00"
+  "built_at": "2026-12-16T19:06:30+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -1375,42 +1323,6 @@
   ],
   "annual": [
    {
-    "y": "2016",
-    "m": -4.21
-   },
-   {
-    "y": "2017",
-    "m": 3.65
-   },
-   {
-    "y": "2018",
-    "m": 5.93
-   },
-   {
-    "y": "2019",
-    "m": 4.21
-   },
-   {
-    "y": "2020",
-    "m": 6.86
-   },
-   {
-    "y": "2021",
-    "m": 8.5
-   },
-   {
-    "y": "2022",
-    "m": 7.29
-   },
-   {
-    "y": "2023",
-    "m": 5.69
-   },
-   {
-    "y": "2024",
-    "m": 3.84
-   },
-   {
     "y": "2025",
     "m": -10.12
    }
@@ -1429,6 +1341,36 @@
    "label": "2026년 3분기보고서 (연초부터 누적)"
   },
   "filings": [
+   {
+    "date": "2026.12.14",
+    "title": "[기재정정]단일판매ㆍ공급계약체결",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261214800962",
+    "key": true
+   },
+   {
+    "date": "2026.12.14",
+    "title": "투자판단관련주요경영사항",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261214800323",
+    "key": true
+   },
+   {
+    "date": "2026.12.14",
+    "title": "투자판단관련주요경영사항",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261214800220",
+    "key": true
+   },
+   {
+    "date": "2026.12.11",
+    "title": "단일판매ㆍ공급계약체결",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211801339",
+    "key": true
+   },
+   {
+    "date": "2026.12.10",
+    "title": "주주명부폐쇄기간또는기준일설정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210800375",
+    "key": false
+   },
    {
     "date": "2026.12.03",
     "title": "[기재정정]단일판매ㆍ공급계약체결",
@@ -1470,36 +1412,6 @@
     "title": "특수관계인에대한자금대여",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261106000029",
     "key": false
-   },
-   {
-    "date": "2026.11.02",
-    "title": "풍문또는보도에대한해명",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261102800856",
-    "key": false
-   },
-   {
-    "date": "2026.11.02",
-    "title": "투자판단관련주요경영사항",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261102800306",
-    "key": true
-   },
-   {
-    "date": "2026.11.02",
-    "title": "투자판단관련주요경영사항",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261102800295",
-    "key": true
-   },
-   {
-    "date": "2026.10.30",
-    "title": "단일판매ㆍ공급계약체결",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261030800384",
-    "key": true
-   },
-   {
-    "date": "2026.10.30",
-    "title": "단일판매ㆍ공급계약체결",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261030800255",
-    "key": true
    }
   ],
   "calendar": [

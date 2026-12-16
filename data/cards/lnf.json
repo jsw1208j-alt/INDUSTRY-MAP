@@ -220,29 +220,6 @@
   "text": "3Q26 영업이익은 전분기보다 −227.2%, 순이익은 −161.8% 바뀌었다.",
   "note": "차이는 금융손익·지분법손익·법인세 같은 영업 밖 항목에서 생긴다. 원문 손익계산서에서 확인한다."
  },
- "annual_margin": {
-  "rows": [
-   {
-    "y": "2015",
-    "m": -0.83
-   },
-   {
-    "y": "2016",
-    "m": 5.55
-   },
-   {
-    "y": "2017",
-    "m": 7.29
-   },
-   {
-    "y": "2025",
-    "m": -7.28
-   }
-  ],
-  "src": [
-   "dart"
-  ]
- },
  "finance": {
   "tiles": [
    {
@@ -332,6 +309,18 @@
  "filings": {
   "items": [
    {
+    "date": "2026.12.16",
+    "title": "주주명부폐쇄기간또는기준일설정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216800170",
+    "key": false
+   },
+   {
+    "date": "2026.12.16",
+    "title": "유상증자또는주식관련사채등의발행결과(자율공시)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216800161",
+    "key": true
+   },
+   {
     "date": "2026.12.14",
     "title": "유상증자또는주식관련사채등의발행결과(자율공시)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261214800436",
@@ -377,18 +366,6 @@
     "date": "2026.11.27",
     "title": "유상증자또는주식관련사채등의발행결과(자율공시)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127800945",
-    "key": true
-   },
-   {
-    "date": "2026.11.27",
-    "title": "유상증자또는주식관련사채등의발행결과(자율공시)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127800938",
-    "key": true
-   },
-   {
-    "date": "2026.11.26",
-    "title": "주요사항보고서(전환사채권발행결정)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261126000731",
     "key": true
    }
   ],
@@ -497,7 +474,7 @@
   "manual": true,
   "reviewed": false,
   "ai_assisted": true,
-  "built_at": "2026-12-16T01:06:00+09:00"
+  "built_at": "2026-12-16T19:06:30+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -890,18 +867,6 @@
   ],
   "annual": [
    {
-    "y": "2015",
-    "m": -0.83
-   },
-   {
-    "y": "2016",
-    "m": 5.55
-   },
-   {
-    "y": "2017",
-    "m": 7.29
-   },
-   {
     "y": "2025",
     "m": -7.28
    }
@@ -920,6 +885,18 @@
    "label": "2026년 3분기보고서 (연초부터 누적)"
   },
   "filings": [
+   {
+    "date": "2026.12.16",
+    "title": "주주명부폐쇄기간또는기준일설정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216800170",
+    "key": false
+   },
+   {
+    "date": "2026.12.16",
+    "title": "유상증자또는주식관련사채등의발행결과(자율공시)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216800161",
+    "key": true
+   },
    {
     "date": "2026.12.14",
     "title": "유상증자또는주식관련사채등의발행결과(자율공시)",
@@ -978,18 +955,6 @@
     "date": "2026.11.26",
     "title": "주요사항보고서(전환사채권발행결정)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261126000731",
-    "key": true
-   },
-   {
-    "date": "2026.11.26",
-    "title": "주요사항보고서(자본으로인정되는채무증권발행결정)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261126000749",
-    "key": false
-   },
-   {
-    "date": "2026.11.26",
-    "title": "주요사항보고서(전환사채권발행결정)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261126000724",
     "key": true
    }
   ],

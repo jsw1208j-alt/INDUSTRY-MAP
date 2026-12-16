@@ -203,29 +203,6 @@
   "text": "3Q26 영업이익은 전분기보다 −34.4%, 순이익은 −70.0% 바뀌었다.",
   "note": "차이는 금융손익·지분법손익·법인세 같은 영업 밖 항목에서 생긴다. 원문 손익계산서에서 확인한다."
  },
- "annual_margin": {
-  "rows": [
-   {
-    "y": "2015",
-    "m": 1.39
-   },
-   {
-    "y": "2016",
-    "m": 1.91
-   },
-   {
-    "y": "2017",
-    "m": 1.98
-   },
-   {
-    "y": "2025",
-    "m": 0.14
-   }
-  ],
-  "src": [
-   "dart"
-  ]
- },
  "finance": {
   "tiles": [
    {
@@ -319,6 +296,24 @@
  "filings": {
   "items": [
    {
+    "date": "2026.12.16",
+    "title": "[기재정정]단일판매ㆍ공급계약체결(자율공시)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216801493",
+    "key": true
+   },
+   {
+    "date": "2026.12.16",
+    "title": "의결권대리행사권유참고서류",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216000249",
+    "key": false
+   },
+   {
+    "date": "2026.12.16",
+    "title": "주주총회소집공고",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216000243",
+    "key": false
+   },
+   {
     "date": "2026.12.15",
     "title": "[기재정정]단일판매ㆍ공급계약체결",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215801752",
@@ -359,24 +354,6 @@
     "title": "기타안내사항(안내공시)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261208800495",
     "key": false
-   },
-   {
-    "date": "2026.12.07",
-    "title": "단일판매ㆍ공급계약체결",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261207800379",
-    "key": true
-   },
-   {
-    "date": "2026.12.03",
-    "title": "[기재정정]단일판매ㆍ공급계약체결",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800490",
-    "key": true
-   },
-   {
-    "date": "2026.11.30",
-    "title": "[기재정정]단일판매ㆍ공급계약체결",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130800763",
-    "key": true
    }
   ],
   "note": "최근 90일 공시(임원 지분 신고처럼 매일 반복되는 공시는 뺌). '주요'는 실적·계약·배당·자사주·증자 같은 공시. 눌러서 원문을 본다."
@@ -421,7 +398,7 @@
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-12-16T01:06:00+09:00"
+  "built_at": "2026-12-16T19:06:30+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -797,18 +774,6 @@
   ],
   "annual": [
    {
-    "y": "2015",
-    "m": 1.39
-   },
-   {
-    "y": "2016",
-    "m": 1.91
-   },
-   {
-    "y": "2017",
-    "m": 1.98
-   },
-   {
     "y": "2025",
     "m": 0.14
    }
@@ -827,6 +792,24 @@
    "label": "2026년 3분기보고서 (연초부터 누적)"
   },
   "filings": [
+   {
+    "date": "2026.12.16",
+    "title": "[기재정정]단일판매ㆍ공급계약체결(자율공시)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216801493",
+    "key": true
+   },
+   {
+    "date": "2026.12.16",
+    "title": "의결권대리행사권유참고서류",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216000249",
+    "key": false
+   },
+   {
+    "date": "2026.12.16",
+    "title": "주주총회소집공고",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216000243",
+    "key": false
+   },
    {
     "date": "2026.12.15",
     "title": "[기재정정]단일판매ㆍ공급계약체결",
@@ -880,24 +863,6 @@
     "title": "[기재정정]단일판매ㆍ공급계약체결",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800490",
     "key": true
-   },
-   {
-    "date": "2026.11.30",
-    "title": "[기재정정]단일판매ㆍ공급계약체결",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130800763",
-    "key": true
-   },
-   {
-    "date": "2026.11.30",
-    "title": "[기재정정]단일판매ㆍ공급계약체결",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130800451",
-    "key": true
-   },
-   {
-    "date": "2026.11.27",
-    "title": "대규모기업집단현황공시[분기별공시(개별회사용)]",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127001980",
-    "key": false
    }
   ],
   "calendar": [

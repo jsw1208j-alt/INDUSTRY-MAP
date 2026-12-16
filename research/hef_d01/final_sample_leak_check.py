@@ -14,7 +14,7 @@
   leak_holding_revenue_known_asof  (재정의) 근거 기간 이후 매출이면서 근거 공시가 t 이전인 행. 근거 기간 이전 매출은 일반 기업 매출이라 대상이 아니다.
   leak_qc_holding_revenue / leak_qc_version_expost  사후 QC 표본에 지주사 근거 기간 이후 매출 / 사후 판본 모호 기간이 남은 행.
 양성 대조(positive controls): 항목마다 위반을 일부러 넣은 표본에 같은 검사 SQL 을 돌려 건수가 0보다 크게 나오는지 확인한다. 못 잡는 항목이 있으면 '0 건'이 증거가 못 되므로 실패(종료 코드 3).
-사용: final_sample_leak_check.py STORE OUT_JSON [ASOF ...] [--sources CODE WORK L2 M1 G3 G4 FV HOLD GUARDS KRX]
+사용: final_sample_leak_check.py STORE OUT_JSON [ASOF ...] [--sources CODE WORK L2 M1 G3 G4 FV HOLD GUARDS KRX [LINK_LEDGER]]
 """
 import argparse
 from collections import Counter
@@ -29,7 +29,9 @@ import pit_flags
 import prefix_invariance
 
 DEFAULT_ASOF = ["2017-06-30", "2020-12-31", "2023-12-31", "2026-12-07"]
-MACROS = ("value_asof", "filing_entities_asof", "entity_class_asof", "strict_value_asof", "listed_asof", "strict_listed_value_asof")
+# 의존 순서대로 다시 만든다 (DB-024: security_link_asof → filing_entities_asof, listed_corps_asof → strict_listed_value_asof)
+MACROS = ("value_asof", "security_link_asof", "filing_entities_asof", "entity_class_asof", "strict_value_asof", "listed_asof",
+          "listed_corps_asof", "strict_listed_value_asof")
 SAME_KEY = """f.corp_key=s.corp_key AND f.period_end=s.period_end AND f.scope=s.scope AND f.item_std=s.item_std AND f.value_kind=s.value_kind
   AND f.currency IS NOT DISTINCT FROM s.currency AND f.unit IS NOT DISTINCT FROM s.unit AND f.available_at=s.available_at AND list_contains(s.rcepts, f.rcept_no)"""
 ACTIVE = "f.flagged_from < '{t}' AND (f.flagged_until IS NULL OR f.flagged_until >= '{t}')"
@@ -47,7 +49,13 @@ PIT_ITEMS = [
      "SELECT count(*) FROM {S} s JOIN pit_flag_history f ON f.corp_key=s.corp_key AND f.period_end=s.period_end AND (f.scope='*' OR f.scope=s.scope) AND (f.currency='*' OR f.currency=s.currency) AND " + ACTIVE),
     ("leak_holding_revenue_known_asof", "지주사 근거 기간 이후(period_end >= holding_from_period) 매출이면서 근거 공시가 t 이전(holding_known_from < t)인 행",
      "SELECT count(*) FROM {S} s JOIN entity e ON coalesce(e.corp_code_561, e.corp_code)=s.corp_key WHERE s.item_std='ifrs-full_Revenue' AND e.holding_known_from IS NOT NULL AND e.holding_known_from < '{t}' AND s.period_end >= e.holding_from_period"),
-    ("leak_not_listed_asof", "t 시점 KRX 상장 목록에 없는 종목의 행", "SELECT count(*) FROM {S} s WHERE s.stock_code NOT IN (SELECT stock_code FROM listed_asof('{t}'))"),
+    ("leak_not_listed_asof", "t 시점에 근거가 있는(known_at < t, 효력 구간 안) 연결 증권 중 t 시점 KRX 상장 구간 안의 것이 하나도 없는 법인의 행 (원천 표 직접 대조, 조회 매크로 미사용)",
+     "SELECT count(*) FROM {S} s WHERE NOT EXISTS (SELECT 1 FROM security_link l JOIN krx_listing k ON k.stock_code = l.stock_code "
+     "WHERE l.corp_code = s.corp_key AND l.known_at < '{t}' AND l.valid_from <= '{t}' AND (l.valid_to IS NULL OR l.valid_to > '{t}') "
+     "AND k.start_date <= '{t}' AND (k.end_date IS NULL OR k.end_date > '{t}'))"),
+    ("leak_link_not_known_asof", "DB-024: 표본 행에 붙은 종목코드가 비었거나, 그 법인-종목코드 연결의 근거가 t 이전에 알려지지 않았거나 효력 구간 밖인 행 (현재 스냅샷 소급 차단)",
+     "SELECT count(*) FROM {S} s WHERE s.stock_code IS NULL OR NOT EXISTS (SELECT 1 FROM security_link l WHERE l.corp_code = s.corp_key "
+     "AND l.stock_code = s.stock_code AND l.known_at < '{t}' AND l.valid_from <= '{t}' AND (l.valid_to IS NULL OR l.valid_to > '{t}'))"),
 ]
 QC_ITEMS = [
     ("leak_qc_accounting", "사후 회계 불일치 원장(범위·기간·통화 일치) 대상이 QC 표본에 남은 행", "SELECT count(*) FROM {S} s JOIN q_accounting a ON a.stock_code=s.stock_code AND a.scope=s.scope AND a.period_end=s.period_end AND a.currency=s.currency"),
@@ -73,7 +81,12 @@ def count(con, sql, S, t):
 
 
 def make_sample(con, name, macro, t):
-    con.execute(f"CREATE OR REPLACE TEMP TABLE {name} AS SELECT v.*, en.stock_code FROM {macro}('{t}') v JOIN entity en ON coalesce(en.corp_code_561, en.corp_code)=v.corp_key")
+    if macro.startswith("qc_"):
+        # 사후 QC 표본: 현재 연결(entity) 의 종목코드를 붙인다(사후 원장이 종목코드 키라서). 시점 정보가 아니다.
+        con.execute(f"CREATE OR REPLACE TEMP TABLE {name} AS SELECT v.*, en.stock_code FROM {macro}('{t}') v JOIN entity en ON coalesce(en.corp_code_561, en.corp_code)=v.corp_key")
+    else:
+        # DB-024: PIT 표본의 종목코드는 t 시점에 근거가 있는 연결(filing_entities_asof)에서만 가져온다. 현재 스냅샷으로 과거를 채우지 않는다.
+        con.execute(f"CREATE OR REPLACE TEMP TABLE {name} AS SELECT v.*, en.stock_code FROM {macro}('{t}') v JOIN filing_entities_asof('{t}') en ON en.corp_code=v.corp_key")
 
 
 def sample_keys(con, macro, t):
@@ -96,8 +109,10 @@ def _build_truncated_con(store, t):
     tc.execute("SET preserve_insertion_order=false")
     tc.execute("SET temp_directory='/tmp/hef_leak_trunc'")
     tc.execute(f"ATTACH '{store}' AS src_store (READ_ONLY)")
-    for tb in ("entity", "krx_listing", "krx_identity", "legal_observation"):
+    for tb in ("entity", "krx_listing", "krx_identity", "legal_observation", "holding_by_corp"):
         tc.execute(f"CREATE TABLE {tb} AS SELECT * FROM src_store.{tb}")
+    # DB-024: t 이후에 알려진 연결 근거는 절단 저장소에 없다
+    tc.execute(f"CREATE TABLE security_link AS SELECT * FROM src_store.security_link WHERE known_at < '{t}'")
     tc.execute(f"CREATE TABLE fact_version AS SELECT * FROM src_store.fact_version WHERE available_at IS NULL OR available_at < '{t}'")
     tc.execute(f"CREATE TABLE filing AS SELECT * FROM src_store.filing WHERE filed_date < '{t}'")
     tc.execute("DETACH src_store")
@@ -201,7 +216,8 @@ def positive_controls(con, t):
                     [base["corp_key"], base["period_end"]])
         run("leak_qc_version_expost", sqls["leak_qc_version_expost"], base)
         con.execute("DROP TABLE temp.q_version_expost")
-    run("leak_not_listed_asof", sqls["leak_not_listed_asof"], {**base, "stock_code": "999999"})
+    run("leak_not_listed_asof", sqls["leak_not_listed_asof"], {**base, "corp_key": "99999999"})
+    run("leak_link_not_known_asof", sqls["leak_link_not_known_asof"], {**base, "stock_code": "999999"})
     for key, tb, cols in (("leak_qc_accounting", "q_accounting", "stock_code, scope, period_end, currency"), ("leak_qc_scope_mixed", "q_scope_mixed", "stock_code, period_end"),
                           ("leak_qc_unit_scan", "q_unit_scan", "stock_code, scope, currency, period_end"), ("leak_qc_magnitude_report", "q_magnitude_report", "stock_code, period_end"),
                           ("leak_qc_identity_open", "q_identity_open", "stock_code")):
@@ -273,9 +289,9 @@ def main():
     if "--sources" in args:
         i = args.index("--sources")
         vals, args = args[i + 1:], args[:i]
-        if len(vals) != len(SOURCE_KEYS):
-            raise SystemExit("--sources " + " ".join(k.upper() for k in SOURCE_KEYS))
-        sources = dict(zip(SOURCE_KEYS, vals))
+        if len(vals) not in (len(SOURCE_KEYS), len(SOURCE_KEYS) + 1):
+            raise SystemExit("--sources " + " ".join(k.upper() for k in SOURCE_KEYS) + " [LINK_LEDGER]")
+        sources = dict(zip(SOURCE_KEYS + ("link_ledger",), vals))
     store, out = args[:2]
     res = run_check(store, args[2:] or DEFAULT_ASOF, sources=sources)
     json.dump(res, open(out, "w"), indent=1, ensure_ascii=False)

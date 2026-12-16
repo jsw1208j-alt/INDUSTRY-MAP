@@ -25,11 +25,14 @@ class TestStore(unittest.TestCase):
     def setUpClass(cls):
         d = cls.d = tempfile.mkdtemp()
         m1, g3, g4, l2 = (os.path.join(d, x) for x in ("m1", "g3", "g4", "l2"))
+        # DB-024 시험 계약: 종목코드 연결은 관찰 시각(seen_at)부터만 알려진 것으로 본다(소급 금지). 이 시험 자료의 회사 기본정보는
+        # 2015-01-01 에 관찰된 것으로 둔다 — 아래 시험들이 쓰는 모든 시점(2018~2021)보다 앞이라, 종목코드로 묻는 기존 시험의 뜻이 그대로다.
+        seen = "2015-01-01T09:00:00+09:00"
         w(os.path.join(m1, "company_info.json"), {
-            "aco": {"corp_code": "00000001", "stock_code": "000001", "acc_mt": "12"},
-            "uco": {"corp_code": "00000002", "stock_code": "000002", "acc_mt": "12"},
-            "hco": {"corp_code": "00000004", "stock_code": "000004", "acc_mt": "12"},
-            "xco": {"corp_code": "00000005", "stock_code": "000005", "acc_mt": "12"}})
+            "aco": {"corp_code": "00000001", "stock_code": "000001", "acc_mt": "12", "seen_at": seen},
+            "uco": {"corp_code": "00000002", "stock_code": "000002", "acc_mt": "12", "seen_at": seen},
+            "hco": {"corp_code": "00000004", "stock_code": "000004", "acc_mt": "12", "seen_at": seen},
+            "xco": {"corp_code": "00000005", "stock_code": "000005", "acc_mt": "12", "seen_at": seen}})
         w(os.path.join(m1, "filings_periodic.json"), {
             "aco": [["20190401000001", "20190401", "사업보고서 (2018.12)"],
                     ["20200416000002", "20200416", "[기재정정]사업보고서 (2018.12)"],

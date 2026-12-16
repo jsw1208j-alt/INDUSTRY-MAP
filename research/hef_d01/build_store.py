@@ -15,7 +15,9 @@ v0.2 변경 (감사 G4-A01~A03)
   PIT 조회는 둘 다 만족(근거 기간 이후 매출 AND 근거 공시가 t 이전)할 때만 뺀다. 사후 QC 조회는 공시 시점과 무관하게 근거 기간 이후 매출을 뺀다.
 - 조회 키: (corp_key, period_end, scope, item_std, value_kind, currency, unit).
 
-사용: python build_store.py STORE_PATH L2_DIR M1_DIR G3_DIR G4_DIR HEF_T01_FIN_VERSIONS_JSON HOLDING_FIRMS_CSV GUARDS_DIR [KRX_DIR]
+사용: python build_store.py STORE_PATH L2_DIR M1_DIR G3_DIR G4_DIR HEF_T01_FIN_VERSIONS_JSON HOLDING_FIRMS_CSV GUARDS_DIR [KRX_DIR|-] [SECURITY_LINK_LEDGER_CSV]
+SECURITY_LINK_LEDGER_CSV(선택, DB-024): security_links.py 형식의 법인-증권 연결 근거 원장(추가 전용). 없으면 company_info.json 의
+  현재 스냅샷 관찰(seen_at)만 근거로 쓴다 — 관찰 날짜 이전으로 소급하지 않는다. KRX 없이 원장만 줄 때는 KRX 자리에 '-'.
 KRX_DIR(선택): krx_evidence.py 산출물 (krx_listing_intervals.csv, krx_identity_classes.csv). 있으면 listed_asof(t)·strict_listed_value_asof(t) 를 만든다 (G5-AUDIT A08).
 """
 import csv
@@ -32,9 +34,10 @@ import polars as pl
 from filing_evidence import LEGAL_OBSERVATIONS
 import identity_rules
 import pit_flags
+import security_links
 from versioning import REPORT_CODE, KNOWN_TAGS, date_supported, classify_title, currency_unit, grade_version, grade_version_expost
 
-STORE_VERSION = "hfvs-proto-0.6.0"
+STORE_VERSION = "hfvs-proto-0.7.0-db024"
 Q = {"11013": (1, "03"), "11012": (2, "06"), "11014": (3, "09"), "11011": (4, "12")}
 LAST_DAY = {"03": "31", "06": "30", "09": "30", "12": "31"}
 KEY = "corp_key, period_end, scope, item_std, value_kind, currency, unit"
@@ -135,10 +138,11 @@ def verify_holding_primary_evidence(row, hold_dir, filing_index):
     if not rcept:
         return None, "UNVERIFIED_EVIDENCE_RECEIPT", "MISSING_RCEPT_NO"
 
-    stock = row.get("stock_code")
+    # DB-024: 근거 공시는 접수번호로만 찾는다. 현재 종목코드로 찾으면 미래의 코드 변경·재사용이 과거 근거 검증을 바꾼다.
+    # 같은 접수번호가 서로 다른 법인·기간으로 두 번 나오면 모호(None)로 보고 검증하지 않는다.
     expected_corp = (row.get("holding_evidence_corp_code") or row.get("corp_code_561") or row.get("corp_code") or "").strip()
     expected_filed = (row.get("holding_evidence_filed_date") or "").strip()
-    fmeta = filing_index.get((stock, rcept))
+    fmeta = filing_index.get(rcept)
     if not fmeta:
         return None, "UNVERIFIED_EVIDENCE_RECEIPT", "FILING_METADATA_MISMATCH"
     f_corp, f_period, f_filed, f_verified = fmeta
@@ -208,7 +212,8 @@ LEDGER_WIRING = (
 
 def main():
     store, L2, M1, G3, G4, FV, HOLD, GUARDS = sys.argv[1:9]
-    KRX = sys.argv[9] if len(sys.argv) > 9 else None
+    KRX = sys.argv[9] if len(sys.argv) > 9 and sys.argv[9] not in ("", "-") else None
+    LINK_LEDGER = sys.argv[10] if len(sys.argv) > 10 and sys.argv[10] not in ("", "-") else None
     if os.path.exists(store):
         raise SystemExit(f"{store} exists — 시제품은 새 경로에 재생성한다 (기존 파일 덮어쓰기 금지)")
     # Old L2 is unsafe for this build: composite revenue can bypass core tables.
@@ -267,7 +272,7 @@ def main():
     entity = entity.join(hold, on="stock_code", how="left")
 
     frows = []
-    filing_index = {}
+    filing_index = {}  # DB-024: rcept_no -> (corp_code, period_end, filed_date, publication_verified) | None(모호)
     for slug, lst in fp.items():
         for r in lst:
             c = classify_title(r[2])
@@ -283,8 +288,11 @@ def main():
             frows.append({"slug": slug, "corp_code": cc, "stock_code": sc,
                           "rcept_no": r[0], "filed_date": fdate, "title": r[2], "has_amend_tag": r[2].startswith("["), "publication_verified": pub_ver,
                           "period_end": pe, "value_bearing": bearing})
-            if sc:
-                filing_index[(sc, r[0])] = (cc, pe, fdate, pub_ver)
+            meta = (cc, pe, fdate, pub_ver)
+            if r[0] in filing_index and filing_index[r[0]] != meta:
+                filing_index[r[0]] = None  # 같은 접수번호가 다른 법인·기간으로 중복 → 모호, 근거로 쓰지 않음
+            elif r[0] not in filing_index:
+                filing_index[r[0]] = meta
     con.register("filing_df", pl.DataFrame(frows).to_arrow())
     con.execute("CREATE TABLE filing AS SELECT * FROM filing_df")
 
@@ -302,6 +310,31 @@ def main():
     ])
     con.register("entity_df", entity.to_arrow())
     con.execute("CREATE TABLE entity AS SELECT * FROM entity_df")
+    # DB-024: 지주사 근거는 근거 공시를 낸 법인(접수번호로 검증한 corp_code)에 붙는다. 현재 종목코드로 붙이지 않는다.
+    con.execute("""CREATE TABLE holding_by_corp AS
+      SELECT coalesce(holding_evidence_corp_code, corp_code_561, corp_code) AS corp_code, holding_from_period, holding_known_from,
+             holding_evidence_rcept_no, holding_evidence_sha256
+      FROM entity WHERE holding_known_from IS NOT NULL AND holding_verification_status = 'VERIFIED'
+      QUALIFY row_number() OVER (PARTITION BY coalesce(holding_evidence_corp_code, corp_code_561, corp_code)
+                                 ORDER BY holding_known_from, holding_evidence_rcept_no, holding_from_period) = 1""")
+    # DB-024: 법인-증권 연결 근거(효력 구간 + 알려진 날). 재무 사실(fact_version)은 법인 단위 그대로 두고 증권마다 복제하지 않는다.
+    krx_rows = []
+    if KRX:
+        with open(os.path.join(KRX, "krx_listing_intervals.csv"), encoding="utf-8-sig", newline="") as fh:
+            krx_rows = list(csv.DictReader(fh))
+    link_rows, link_rejected, link_mode = security_links.link_table(ci, LINK_LEDGER, krx_rows)
+    SL_COLS = ["corp_code", "stock_code", "security_role", "valid_from", "valid_to", "valid_to_basis", "known_at", "acquired_at",
+               "evidence_type", "evidence_ref", "evidence_sha256", "krx_episode_start", "interval_conflict"]
+    con.execute("""CREATE TABLE security_link(corp_code VARCHAR, stock_code VARCHAR, security_role VARCHAR, valid_from VARCHAR,
+                   valid_to VARCHAR, valid_to_basis VARCHAR, known_at VARCHAR, acquired_at VARCHAR, evidence_type VARCHAR,
+                   evidence_ref VARCHAR, evidence_sha256 VARCHAR, krx_episode_start VARCHAR, interval_conflict BOOLEAN)""")
+    if link_rows:
+        con.executemany(f"INSERT INTO security_link VALUES ({','.join('?' * len(SL_COLS))})", [[r[c] for c in SL_COLS] for r in link_rows])
+    con.execute("CREATE TABLE security_link_rejected(corp_code VARCHAR, stock_code VARCHAR, evidence_ref VARCHAR, reason VARCHAR)")
+    if link_rejected:
+        con.executemany("INSERT INTO security_link_rejected VALUES (?,?,?,?)",
+                        sorted((r.get("corp_code") or "", r.get("stock_code") or "", r.get("evidence_ref") or r.get("slug") or "", r["reason"])
+                               for r in link_rejected))
 
     # Resolve the reporting period from the actual receipt. Current fiscal metadata
     # (including company_info.acc_mt and company_info.est_dt) can change years after the filing and must NEVER decide past PIT eligibility.
@@ -523,17 +556,59 @@ def main():
     con.execute("""CREATE TABLE legal_observation(corp_code VARCHAR, receipt VARCHAR, public_date VARCHAR,
                    effective_date VARCHAR, legal_class VARCHAR, source_sha256 VARCHAR)""")
     con.executemany("INSERT INTO legal_observation VALUES (?, ?, ?, ?, ?, ?)", LEGAL_OBSERVATIONS)
+    # DB-024: 시점 t 의 법인-증권 연결. 효력 구간 valid_from <= t < valid_to, 알려진 날 known_at < t (공시 조회의 filed_date < t 와 같다).
+    #  valid_to·acquired_at 는 t 이후에 정해질 수 있는 값이라 출력하지 않는다. 근거가 t 이후에 생긴 연결은 아예 보이지 않는다.
+    #  보류(hold_reason): 근거가 상장 구간을 넘는 주장(INTERVAL_CONFLICT), 한 종목코드를 두 법인 이상이 주장, 한 법인의 주 증권 후보가 둘 이상.
+    #  보류된 연결로는 상장 여부를 판단하지 않는다(임의 선택 금지). 법인의 재무 사실은 보류와 무관하게 남는다.
+    con.execute("""CREATE MACRO security_link_asof(t) AS TABLE
+      WITH cand AS (
+        SELECT * FROM security_link
+        WHERE known_at < t AND valid_from <= t AND (valid_to IS NULL OR valid_to > t)
+      ), pairs AS (
+        SELECT corp_code, stock_code, security_role, bool_or(interval_conflict) AS interval_conflict,
+               min(valid_from) AS valid_from, min(known_at) AS known_at,
+               string_agg(DISTINCT evidence_type, '+' ORDER BY evidence_type) AS evidence_types,
+               min(evidence_ref) AS evidence_ref, min(evidence_sha256) AS evidence_sha256, count(*) AS evidence_rows
+        FROM cand GROUP BY corp_code, stock_code, security_role
+      ), corp_per_stock AS (
+        SELECT stock_code, count(DISTINCT corp_code) AS n FROM pairs GROUP BY stock_code
+      ), primary_per_corp AS (
+        SELECT corp_code, count(DISTINCT stock_code) AS n FROM pairs WHERE security_role = 'PRIMARY' GROUP BY corp_code
+      )
+      SELECT p.corp_code, p.stock_code, p.security_role, p.valid_from, p.known_at, p.evidence_types, p.evidence_ref,
+             p.evidence_sha256, p.evidence_rows,
+             CASE WHEN p.interval_conflict THEN 'INTERVAL_CONFLICT'
+                  WHEN s.n > 1 THEN 'SECURITY_CLAIMED_BY_MULTIPLE_CORPS'
+                  WHEN p.security_role = 'PRIMARY' AND c.n > 1 THEN 'MULTIPLE_PRIMARY_CANDIDATES' END AS hold_reason
+      FROM pairs p JOIN corp_per_stock s ON s.stock_code = p.stock_code
+      LEFT JOIN primary_per_corp c ON c.corp_code = p.corp_code""")
+    # DB-024: 시점 t 의 공시 모집단은 법인(corp_code) 단위다. 종목코드는 그 시점에 근거가 있는 연결만 붙이고(없으면 NULL),
+    #  연결 실패로 법인을 빼지 않는다. 한 법인이 둘 이상의 원천 폴더(slug)에 나오면 입력 식별이 모호하므로 뺀다(기존 규칙과 같은 취지).
     con.execute("""CREATE MACRO filing_entities_asof(t) AS TABLE
       WITH observed AS (
-        SELECT DISTINCT stock_code, corp_code FROM filing
-        WHERE stock_code IS NOT NULL AND corp_code IS NOT NULL
+        SELECT DISTINCT slug, corp_code FROM filing
+        WHERE corp_code IS NOT NULL
           AND value_bearing AND filed_date < t
           AND regexp_full_match(rcept_no, '[0-9]{14}')
           AND publication_verified AND try_cast(filed_date AS DATE) IS NOT NULL
-      )
-      SELECT * FROM observed
-      QUALIFY count(*) OVER (PARTITION BY stock_code) = 1
-          AND count(*) OVER (PARTITION BY corp_code) = 1""")
+      ), corps AS (
+        SELECT corp_code FROM observed GROUP BY corp_code HAVING count(DISTINCT slug) = 1
+      ), lk AS (SELECT * FROM security_link_asof(t)),
+      prim AS (
+        SELECT corp_code, min(stock_code) AS stock_code FROM lk
+        WHERE security_role = 'PRIMARY' AND hold_reason IS NULL GROUP BY corp_code
+      ), held AS (
+        SELECT corp_code, min(hold_reason) AS hold_reason FROM lk WHERE hold_reason IS NOT NULL GROUP BY corp_code
+      ), anylink AS (SELECT DISTINCT corp_code FROM lk)
+      SELECT p.stock_code, c.corp_code,
+             CASE WHEN p.corp_code IS NOT NULL THEN 'LINKED'
+                  WHEN a.corp_code IS NOT NULL THEN 'HELD'
+                  ELSE 'NO_LINK_EVIDENCE_AT_ASOF' END AS security_link_status,
+             CASE WHEN p.corp_code IS NOT NULL THEN NULL
+                  WHEN a.corp_code IS NOT NULL THEN coalesce(h.hold_reason, 'NO_PRIMARY_SECURITY')
+                  ELSE 'NO_LINK_EVIDENCE_AT_ASOF' END AS security_hold_reason
+      FROM corps c LEFT JOIN prim p ON p.corp_code = c.corp_code LEFT JOIN held h ON h.corp_code = c.corp_code
+      LEFT JOIN anylink a ON a.corp_code = c.corp_code""")
     con.execute("""CREATE MACRO entity_class_asof(t) AS TABLE
       WITH known AS (
         SELECT o.* FROM legal_observation o
@@ -554,9 +629,10 @@ def main():
                WHEN e.holding_known_from IS NOT NULL AND e.holding_known_from < t THEN 'HOLDING_EXCLUDED'
                WHEN coalesce(k.legal_class, 'UNCONFIRMED') = 'GENERAL' THEN 'CONFIRMED_OPERATING'
                ELSE 'UNCONFIRMED'
-             END AS revenue_comparability_status
+             END AS revenue_comparability_status,
+             f.security_link_status, f.security_hold_reason
       FROM filing_entities_asof(t) f LEFT JOIN known k ON f.corp_code=k.corp_code
-      LEFT JOIN entity e ON e.stock_code = f.stock_code AND e.corp_code_561 = f.corp_code""")
+      LEFT JOIN holding_by_corp e ON e.corp_code = f.corp_code""")
     # (가) 시점별 PIT 강제 조회 — t 이전에 알 수 있던 격리만 적용한다. 미래 공시가 더해져도 t 시점 결과는 변하지 않는다.
     #  - 정정 미복원·충돌(status != OK)
     #  - 지주사 매출: 근거 기간 이후 기간의 매출이면서 근거 공시가 t 이전(holding_known_from < t)인 것만. 근거 기간 이전 매출은 일반 기업 매출이다.
@@ -608,14 +684,20 @@ def main():
         con.execute("""CREATE MACRO listed_asof(t) AS TABLE
           SELECT DISTINCT stock_code FROM krx_listing WHERE start_date <= t AND (end_date IS NULL OR end_date > t)""")
         # 분석 유니버스: 강제 조회에서 그 시점에 KRX 상장 중이 아니던 종목(폐지 후 비상장 공시, 상장 전 공시)을 더 뺀다.
+        # DB-024: 상장 여부는 시점 t 에 근거가 있고 보류되지 않은 연결 증권(보통주·우선주 어느 것이든)으로만 판단한다.
+        #  재무 행은 법인 단위 한 번만 나온다(증권이 여럿이어도 복제하지 않음). 현재 종목코드로 과거를 채우지 않는다.
+        con.execute("""CREATE MACRO listed_corps_asof(t) AS TABLE
+          SELECT DISTINCT l.corp_code FROM security_link_asof(t) l
+          WHERE l.hold_reason IS NULL AND l.stock_code IN (SELECT stock_code FROM listed_asof(t))""")
         con.execute("""CREATE MACRO strict_listed_value_asof(t) AS TABLE
           SELECT v.* FROM strict_value_asof(t) v
           JOIN filing_entities_asof(t) en ON en.corp_code = v.corp_key
-          WHERE en.stock_code IN (SELECT stock_code FROM listed_asof(t))""")
+          WHERE en.security_link_status = 'LINKED' AND en.corp_code IN (SELECT corp_code FROM listed_corps_asof(t))""")
         con.execute("""CREATE MACRO research_eligible_listed_value_asof(t) AS TABLE
           SELECT v.* FROM research_eligible_value_asof(t) v
           JOIN filing_entities_asof(t) en ON en.corp_code = v.corp_key
-          WHERE en.stock_code IN (SELECT stock_code FROM listed_asof(t))""")
+          WHERE en.security_link_status = 'LINKED' AND en.corp_code IN (SELECT corp_code FROM listed_corps_asof(t))""")
+        # 사후 QC 전용: 현재 연결(entity.stock_code)을 쓴다. 시점 t 의 정보가 아니며 PIT 표본에 쓰지 않는다.
         con.execute("""CREATE MACRO qc_strict_listed_value_asof(t) AS TABLE
           SELECT v.* FROM qc_strict_value_asof(t) v
           JOIN entity en ON coalesce(en.corp_code_561, en.corp_code) = v.corp_key
@@ -632,7 +714,8 @@ def main():
     for f, t, m, k, why in LEDGER_WIRING:
         n = con.execute(f"SELECT count(*) FROM {t}").fetchone()[0] if t else None
         con.execute("INSERT INTO ledger_wiring VALUES (?,?,?,?,?,?)", [f, t, m, k, why, n])
-    con.execute("CREATE TABLE store_meta AS SELECT ? AS store_version, now() AS built_at, ? AS krx_included", [STORE_VERSION, bool(KRX)])
+    con.execute("CREATE TABLE store_meta AS SELECT ? AS store_version, now() AS built_at, ? AS krx_included, ? AS link_evidence_mode",
+                [STORE_VERSION, bool(KRX), link_mode])
     stats = {r[0]: r[1] for r in con.execute(
         "SELECT source, count(*) FROM fact_version GROUP BY 1 UNION ALL SELECT 'card_first_seen', count(*) FROM card_version "
         "UNION ALL SELECT 'entity', count(*) FROM entity UNION ALL SELECT 'filing', count(*) FROM filing").fetchall()}
@@ -643,6 +726,9 @@ def main():
     stats["holding_known_basis"] = dict(con.execute("SELECT coalesce(holding_known_basis,'-'), count(*) FROM entity WHERE holding_from_period IS NOT NULL GROUP BY 1").fetchall())
     stats["holding_verification_status"] = dict(con.execute("SELECT coalesce(holding_verification_status,'-'), count(*) FROM entity WHERE holding_from_period IS NOT NULL GROUP BY 1").fetchall())
     stats["grade_expost_differs"] = dict(con.execute("SELECT grade || '->' || grade_expost, count(*) FROM fact_version WHERE grade IS DISTINCT FROM grade_expost GROUP BY 1").fetchall())
+    stats["security_link"] = dict(con.execute("SELECT evidence_type, count(*) FROM security_link GROUP BY 1").fetchall())
+    stats["security_link_rejected"] = dict(con.execute("SELECT reason, count(*) FROM security_link_rejected GROUP BY 1").fetchall())
+    stats["link_evidence_mode"] = link_mode
     stats["entity_corp_code_conflicts"] = con.execute("SELECT count(*) FROM entity WHERE corp_code_conflict").fetchone()[0]
     con.close()
     print(json.dumps(stats, ensure_ascii=False, default=str))

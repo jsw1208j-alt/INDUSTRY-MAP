@@ -8,12 +8,19 @@ build_store.py 를 처음부터 다시 실행한다. 판본 판정(versioning)·
   filings_periodic.json   공시 목록: 접수일 < t
   fshist/*.json.gz        API 최신판 값: 그 값을 낸 접수번호의 접수일(공시 목록의 날짜, 없으면 접수번호 앞 8자리) < t
   xbrl_restored.json      XBRL 원본 복원값: 같은 기준
-  company_info.json       회사 기본정보(고유번호·종목코드·결산월) — 시점 정보가 아니라 그대로 둔다
+  company_info.json       회사 기본정보(고유번호·종목코드·결산월) — 그대로 둔다. DB-024: 종목코드는 관찰 시각(seen_at)을 알려진 날로 하는
+                          연결 근거로만 쓰이고, 조회가 known_at < t 로 거른다(관찰 이전으로 소급하지 않음).
+  법인-증권 연결 원장     (--link-ledger, DB-024) 알려진 날(known_at) < t 인 행만.
+  KRX 상장 구간           (DB-024) 시작일 <= t 인 구간만, 종료일이 t 이후면 종료일·종료 사유를 비운다(t 시점에는 아직 모르는 폐지).
+                          식별 분류(krx_identity_*.csv)는 사후 QC 전용이라 그대로 둔다.
   지주사 근거 CSV         근거 기간(holding_from_period) < t 인 행만. 근거가 공시된 날은 build_store 가 잘린 공시 목록에서 다시 정한다.
                           (L1 일괄 자료는 파일 생성일이 모두 2023 년 이후라 접수일 단위로 자를 수 없다 → 기간 단위로 자른다)
-  L2·G3·G4·카드·가드·KRX   그대로. 엄격 PIT 조회(value_asof·strict_value_asof·strict_listed_value_asof·entity_class_asof)가 읽지 않거나
+  L2·G3·G4·카드·가드     그대로. 엄격 PIT 조회(value_asof·strict_value_asof·strict_listed_value_asof·entity_class_asof)가 읽지 않거나
                           (L2·카드·가드는 bulk_latest 보기·사후 QC 전용) 시점 경계로 이미 걸러지는(KRX 상장 구간) 자료다.
-비교 대상 조회: value_asof, strict_value_asof, strict_listed_value_asof(KRX 있을 때), entity_class_asof(반환하는 모든 열).
+비교 대상 조회: value_asof, strict_value_asof, strict_listed_value_asof(KRX 있을 때), research_eligible_*, entity_class_asof(반환하는 모든 열),
+  security_link_asof·filing_entities_asof(DB-024, 모든 열: 법인 키·증권 키·근거·보류 사유).
+비교에서 빼는 미래 전용 운영 메타데이터(조회 결과에 나오지 않음): store_meta.built_at, security_link.valid_to·valid_to_basis·acquired_at,
+  security_link_rejected, 각 단계 로그의 실행 시각. 조회 매크로는 이 열들을 출력하지 않는다.
 목록 열(grades·rcepts·sources)은 정렬해 비교한다. 결과 = 조회별 (전체에만, 절단에만) 행 수. 모두 0 이어야 통과.
 사용: python prefix_invariance.py --code CODE_DIR --full FULL_STORE --work WORK_DIR --out OUT_JSON
           --l2 L2 --m1 M1 --g3 G3 --g4 G4 --fv FV --hold HOLD_CSV --guards GUARDS [--krx KRX] T [T ...]
@@ -43,6 +50,8 @@ QUERIES = {
     "research_eligible_value_asof": VALUE_COLS + ", revenue_comparability_status",
     "research_eligible_listed_value_asof": VALUE_COLS + ", revenue_comparability_status",
     "entity_class_asof": "*",
+    "security_link_asof": "*",
+    "filing_entities_asof": "*",
 }
 
 
@@ -100,6 +109,13 @@ def truncate_sources(m1, hold, t, out):
         rows = list(csv.DictReader(fh))
         cols = rows[0].keys() if rows else ["stock_code", "holding_from_period", "holding_known_from"]
     keep = [r for r in rows if (r.get("holding_from_period") or "9999") < t]
+    # 절단 holding.csv 는 다른 폴더에 쓰이므로, 상대 경로로 적힌 근거 원문 파일은 원래 holding.csv 기준 절대 경로로 바꾼다.
+    #  (C009 이전에는 상대 경로 근거가 절단 저장소에서 MISSING_SOURCE_FILE 로 떨어져 거짓 차이가 났다. 원문 바이트 검증은 그대로 한다.)
+    hold_dir = os.path.dirname(os.path.abspath(hold))
+    for r in keep:
+        src = (r.get("evidence_source_path") or "").strip()
+        if src and not os.path.isabs(src):
+            r["evidence_source_path"] = os.path.join(hold_dir, src)
     with open(os.path.join(out, "holding.csv"), "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=list(cols))
         w.writeheader()
@@ -108,15 +124,62 @@ def truncate_sources(m1, hold, t, out):
     return stats
 
 
+def truncate_link_ledger(ledger, t, out):
+    """DB-024: 연결 근거 원장에서 알려진 날(known_at) < t 인 행만 남긴다. 열·순서는 그대로."""
+    with open(ledger, encoding="utf-8", newline="") as fh:
+        rd = csv.DictReader(fh)
+        cols, rows = rd.fieldnames, list(rd)
+    keep = [r for r in rows if (r.get("known_at") or "9999-12-31") < t]
+    p = os.path.join(out, "security_link_ledger.csv")
+    with open(p, "w", encoding="utf-8", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=cols, lineterminator="\n")
+        w.writeheader()
+        w.writerows(keep)
+    return p, [len(rows), len(keep)]
+
+
+def truncate_krx(krx, t, out):
+    """DB-024: KRX 상장 구간을 t 시점에 알 수 있던 것으로 자른다. 시작일 <= t 만, t 이후 종료는 비운다. 다른 파일은 그대로 복사."""
+    o = os.path.join(out, "krx")
+    os.makedirs(o, exist_ok=True)
+    for f in sorted(os.listdir(krx)):
+        src = os.path.join(krx, f)
+        if os.path.isfile(src) and f != "krx_listing_intervals.csv":
+            shutil.copy2(src, os.path.join(o, f))
+    with open(os.path.join(krx, "krx_listing_intervals.csv"), encoding="utf-8-sig", newline="") as fh:
+        rd = csv.DictReader(fh)
+        cols, rows = rd.fieldnames, list(rd)
+    keep = []
+    for r in rows:
+        if not r.get("start") or r["start"] > t:
+            continue
+        if r.get("end") and r["end"] > t:
+            r = {**r, "end": ""}
+            for c in ("end_kind", "end_reason"):
+                if c in r:
+                    r[c] = ""
+        keep.append(r)
+    with open(os.path.join(o, "krx_listing_intervals.csv"), "w", encoding="utf-8", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=cols, lineterminator="\n")
+        w.writeheader()
+        w.writerows(keep)
+    return o, [len(rows), len(keep), sum(1 for r in rows if r.get("end") and r["end"] > t and r.get("start") and r["start"] <= t)]
+
+
 def build_truncated(code, a, t, work):
     out = os.path.join(work, f"cut_{t}")
     if os.path.exists(out):
         shutil.rmtree(out)
     os.makedirs(out)
     stats = truncate_sources(a.m1, a.hold, t, out)
+    krx = ledger = None
+    if getattr(a, "krx", None):
+        krx, stats["krx_intervals"] = truncate_krx(a.krx, t, out)
+    if getattr(a, "link_ledger", None):
+        ledger, stats["link_ledger"] = truncate_link_ledger(a.link_ledger, t, out)
     store = os.path.join(out, "store.duckdb")
     cmd = [sys.executable, "-W", "ignore", os.path.join(code, "build_store.py"), store, a.l2, os.path.join(out, "m1"), a.g3, a.g4, a.fv,
-           os.path.join(out, "holding.csv"), a.guards] + ([a.krx] if a.krx else [])
+           os.path.join(out, "holding.csv"), a.guards] + ([krx or "-", ledger] if ledger else ([krx] if krx else []))
     t0 = time.time()
     r = subprocess.run(cmd, capture_output=True, text=True)
     if r.returncode:
@@ -219,6 +282,7 @@ def parser():
     for k in ("code", "full", "work", "out", "l2", "m1", "g3", "g4", "fv", "hold", "guards"):
         p.add_argument("--" + k, required=True)
     p.add_argument("--krx")
+    p.add_argument("--link-ledger", dest="link_ledger")
     p.add_argument("--keep", action="store_true")
     p.add_argument("asof", nargs="+")
     return p

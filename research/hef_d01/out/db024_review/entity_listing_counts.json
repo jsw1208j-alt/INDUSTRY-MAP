@@ -1,0 +1,255 @@
+{
+ "max_age_days": 400,
+ "observations": {
+  "rows": 13263,
+  "accepted": 13194,
+  "corps": 560
+ },
+ "asof": {
+  "2017-12-31": {
+   "corps_filing_entities": 435,
+   "status": {
+    "NO_LINK_EVIDENCE_AT_ASOF": 435
+   },
+   "entity_listing_class_among_no_link": {
+    "KOSPI": 225,
+    "NO_OBSERVATION": 38,
+    "KOSDAQ": 171,
+    "STALE_ONLY": 1
+   },
+   "listed_corps": {
+    "before_backdated_current_code": 397,
+    "after_a_security_only": 0,
+    "after_c": 390
+   },
+   "listed_basis_after_c": {
+    "ENTITY_XBRL_DEI": 396
+   },
+   "fact_rows": {
+    "strict_value_asof": {
+     "after_a": 240061,
+     "after_c": 240061
+    },
+    "strict_listed_value_asof": {
+     "before_backdated_current_code": 240061,
+     "after_a": 0,
+     "after_c": 239230
+    },
+    "research_eligible_listed_value_asof": {
+     "before_backdated_current_code": 237369,
+     "after_a": 0,
+     "after_c": 236545
+    }
+   },
+   "age_days_of_used_observation": {
+    "n": 396,
+    "median": 139,
+    "max": 213,
+    "over_200": 1
+   },
+   "qc_vs_krx_current_code": {
+    "entity_path_listed|krx_current_code_listed": 396,
+    "entity_path_not_listed|krx_current_code_listed": 35,
+    "entity_path_not_listed|krx_current_code_not_listed": 4
+   },
+   "corps_vs_backdated": {
+    "both": 390,
+    "only_backdated": 7,
+    "only_after_c": 0
+   }
+  },
+  "2020-12-31": {
+   "corps_filing_entities": 492,
+   "status": {
+    "NO_LINK_EVIDENCE_AT_ASOF": 492
+   },
+   "entity_listing_class_among_no_link": {
+    "KOSPI": 251,
+    "OTHER": 6,
+    "KOSDAQ": 191,
+    "NO_OBSERVATION": 41,
+    "KONEX": 3
+   },
+   "listed_corps": {
+    "before_backdated_current_code": 454,
+    "after_a_security_only": 0,
+    "after_c": 438
+   },
+   "listed_basis_after_c": {
+    "ENTITY_XBRL_DEI": 442
+   },
+   "fact_rows": {
+    "strict_value_asof": {
+     "after_a": 765522,
+     "after_c": 765522
+    },
+    "strict_listed_value_asof": {
+     "before_backdated_current_code": 765038,
+     "after_a": 0,
+     "after_c": 749203
+    },
+    "research_eligible_listed_value_asof": {
+     "before_backdated_current_code": 757494,
+     "after_a": 0,
+     "after_c": 741819
+    }
+   },
+   "age_days_of_used_observation": {
+    "n": 442,
+    "median": 139,
+    "max": 146,
+    "over_200": 0
+   },
+   "qc_vs_krx_current_code": {
+    "entity_path_listed|krx_current_code_listed": 442,
+    "entity_path_not_listed|krx_current_code_listed": 44,
+    "entity_path_not_listed|krx_current_code_not_listed": 6
+   },
+   "corps_vs_backdated": {
+    "both": 438,
+    "only_backdated": 16,
+    "only_after_c": 0
+   }
+  },
+  "2023-12-31": {
+   "corps_filing_entities": 545,
+   "status": {
+    "NO_LINK_EVIDENCE_AT_ASOF": 545
+   },
+   "entity_listing_class_among_no_link": {
+    "KOSPI": 280,
+    "KOSDAQ": 208,
+    "NO_OBSERVATION": 33,
+    "OTHER": 19,
+    "CONFLICT": 2,
+    "KONEX": 3
+   },
+   "listed_corps": {
+    "before_backdated_current_code": 529,
+    "after_a_security_only": 0,
+    "after_c": 479
+   },
+   "listed_basis_after_c": {
+    "ENTITY_XBRL_DEI": 488
+   },
+   "fact_rows": {
+    "strict_value_asof": {
+     "after_a": 1364008,
+     "after_c": 1364008
+    },
+    "strict_listed_value_asof": {
+     "before_backdated_current_code": 1361978,
+     "after_a": 0,
+     "after_c": 1297121
+    },
+    "research_eligible_listed_value_asof": {
+     "before_backdated_current_code": 1348855,
+     "after_a": 0,
+     "after_c": 1284623
+    }
+   },
+   "age_days_of_used_observation": {
+    "n": 488,
+    "median": 139,
+    "max": 143,
+    "over_200": 0
+   },
+   "qc_vs_krx_current_code": {
+    "entity_path_listed|krx_current_code_listed": 488,
+    "entity_path_not_listed|krx_current_code_listed": 54,
+    "entity_path_not_listed|krx_current_code_not_listed": 3
+   },
+   "corps_vs_backdated": {
+    "both": 479,
+    "only_backdated": 50,
+    "only_after_c": 0
+   }
+  },
+  "2026-12-07": {
+   "corps_filing_entities": 560,
+   "status": {
+    "LINKED": 560
+   },
+   "entity_listing_class_among_no_link": {},
+   "listed_corps": {
+    "before_backdated_current_code": 551,
+    "after_a_security_only": 551,
+    "after_c": 551
+   },
+   "listed_basis_after_c": {
+    "SECURITY_KRX": 560
+   },
+   "fact_rows": {
+    "strict_value_asof": {
+     "after_a": 2127664,
+     "after_c": 2127664
+    },
+    "strict_listed_value_asof": {
+     "before_backdated_current_code": 2127664,
+     "after_a": 2127664,
+     "after_c": 2127664
+    },
+    "research_eligible_listed_value_asof": {
+     "before_backdated_current_code": 2108369,
+     "after_a": 2108369,
+     "after_c": 2108369
+    }
+   },
+   "age_days_of_used_observation": {
+    "n": 560,
+    "median": 115,
+    "max": 118,
+    "over_200": 0
+   },
+   "qc_vs_krx_current_code": {},
+   "corps_vs_backdated": {
+    "both": 551,
+    "only_backdated": 0,
+    "only_after_c": 0
+   }
+  },
+  "2026-12-16": {
+   "corps_filing_entities": 560,
+   "status": {
+    "LINKED": 560
+   },
+   "entity_listing_class_among_no_link": {},
+   "listed_corps": {
+    "before_backdated_current_code": 551,
+    "after_a_security_only": 551,
+    "after_c": 551
+   },
+   "listed_basis_after_c": {
+    "SECURITY_KRX": 560
+   },
+   "fact_rows": {
+    "strict_value_asof": {
+     "after_a": 2127664,
+     "after_c": 2127664
+    },
+    "strict_listed_value_asof": {
+     "before_backdated_current_code": 2127664,
+     "after_a": 2127664,
+     "after_c": 2127664
+    },
+    "research_eligible_listed_value_asof": {
+     "before_backdated_current_code": 2108369,
+     "after_a": 2108369,
+     "after_c": 2108369
+    }
+   },
+   "age_days_of_used_observation": {
+    "n": 560,
+    "median": 124,
+    "max": 127,
+    "over_200": 0
+   },
+   "qc_vs_krx_current_code": {},
+   "corps_vs_backdated": {
+    "both": 551,
+    "only_backdated": 0,
+    "only_after_c": 0
+   }
+  }
+ }
+}

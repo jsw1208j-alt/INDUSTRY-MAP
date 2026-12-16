@@ -1,0 +1,31 @@
+{
+ "snapshot": "489c89710b153f5c078fd8f983dcc2deb3ebbbe4",
+ "universe_corps": 561,
+ "target_receipts": 13263,
+ "rows": 13263,
+ "extracted": 13263,
+ "missing_source_manifest": 0,
+ "assets": 73,
+ "asset_status": {
+  "OK": 73
+ },
+ "market_class": {
+  "KOSPI": 7624,
+  "KOSDAQ": 5368,
+  "OTHER": 169,
+  "UNKNOWN": 69,
+  "KONEX": 33
+ },
+ "reject_reason": {
+  "RECEIPT_DATE_MISMATCH": 66,
+  "NO_CORP_CODE_IN_XBRL": 3
+ },
+ "exchange_values": {
+  "('유가증권시장상장법인', 'Listed Company on KRX Stock Market')": 7665,
+  "('코스닥시장상장법인', 'Listed Company on KOSDAQ Market')": 5393,
+  "('기타법인', 'Unlisted Company')": 169,
+  "('코넥스시장상장법인', 'Listed Company on KONEX Market')": 33,
+  "('', '')": 3
+ },
+ "corps_with_rows": 560
+}

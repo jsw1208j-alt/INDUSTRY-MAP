@@ -180,5 +180,28 @@
   ],
   "next": "5-B 수집 완료 후 evidence/g5b_dei_extract.py 로 원장 재생성·같은 비교 재실행(완료 예상 12/21 은 추정). 독립감사실이 나이 한도·폐지 지연 정책 검토"
  },
- "produced_at_followup": "2026-12-16T23:19:25+09:00"
+ "produced_at_followup": "2026-12-16T23:19:25+09:00",
+ "external_findings_followup": {
+  "received": "2026-12-16T23:57+09:00 (CEO 전달 지적 3건)",
+  "audit_kind": "자체 재감사(PIT 승인·운영 승격 아님)",
+  "code_sha": "0453ea55e6a3e8674c92816a9a16daf3f18e99ef",
+  "findings": {
+   "DB024-14": "FIXED: 후속 스냅샷 대체 당일 경계(관찰 다음 날 닫기·절단 도구·누수 항목)",
+   "DB024-15": "보고서 정정, 기재 신뢰도 위험 OPEN",
+   "DB024-16": "FIXED: 5-B 스냅샷 SHA 인자화·바이트 대조"
+  },
+  "checks": {
+   "regression": "253/253 PASS (깨끗한 체크아웃 0453ea55)",
+   "real_data_vs_store_after_c": "표·매크로 5시점 동일",
+   "prefix_4_dates": "차이 0·대조 4/4",
+   "leak_5_dates": "누수 0·대조 32/32·생략 0"
+  },
+  "g5b_tip_observed": {
+   "at": "2026-12-17T00:34:37+09:00",
+   "sha": "57b90387575156b9577cd4941f4d649d7ea15b9a",
+   "note": "관찰만. 원장·수치는 489c8971 기준"
+  },
+  "next": "5-B 완료 후 g5b_dei_extract.py SNAPSHOT_SHA GIT_DIR 로 원장 재생성·비교·절단·누수 재실행. 모집단 확장 전 제출인 기재 신뢰도(DB024-15) 재평가"
+ },
+ "produced_at_external_findings": "2026-12-17T00:40:00+09:00"
 }

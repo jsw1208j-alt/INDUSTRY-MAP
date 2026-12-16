@@ -1,0 +1,120 @@
+{
+ "code_dir": "/home/claude/industry-map/research/hef_d01",
+ "full_store": "/home/claude/work/real/store_after_e.duckdb",
+ "asof": {
+  "2023-12-31": {
+   "source_truncation": {
+    "snapshot_observations": [
+     561,
+     0
+    ],
+    "filings": [
+     26658,
+     19012
+    ],
+    "fshist_reports": [
+     20753,
+     14072
+    ],
+    "xbrl": [
+     431,
+     414
+    ],
+    "holding": [
+     102,
+     99
+    ],
+    "krx_intervals": [
+     3422,
+     3077,
+     229
+    ],
+    "link_ledger": [
+     561,
+     0
+    ],
+    "entity_ledger": [
+     13263,
+     9191
+    ],
+    "build_seconds": 43
+   },
+   "queries": {
+    "entity_class_asof": {
+     "only_full": 0,
+     "only_truncated": 0,
+     "rows_full": 545,
+     "rows_truncated": 545,
+     "examples": []
+    },
+    "entity_listing_asof": {
+     "only_full": 0,
+     "only_truncated": 0,
+     "rows_full": 512,
+     "rows_truncated": 512,
+     "examples": []
+    },
+    "filing_entities_asof": {
+     "only_full": 0,
+     "only_truncated": 0,
+     "rows_full": 545,
+     "rows_truncated": 545,
+     "examples": []
+    },
+    "listed_entities_asof": {
+     "only_full": 0,
+     "only_truncated": 0,
+     "rows_full": 488,
+     "rows_truncated": 488,
+     "examples": []
+    },
+    "research_eligible_listed_value_asof": {
+     "only_full": 0,
+     "only_truncated": 0,
+     "rows_full": 1284623,
+     "rows_truncated": 1284623,
+     "examples": []
+    },
+    "research_eligible_value_asof": {
+     "only_full": 0,
+     "only_truncated": 0,
+     "rows_full": 1350867,
+     "rows_truncated": 1350867,
+     "examples": []
+    },
+    "security_link_asof": {
+     "only_full": 0,
+     "only_truncated": 0,
+     "rows_full": 0,
+     "rows_truncated": 0,
+     "examples": []
+    },
+    "strict_listed_value_asof": {
+     "only_full": 0,
+     "only_truncated": 0,
+     "rows_full": 1297121,
+     "rows_truncated": 1297121,
+     "examples": []
+    },
+    "strict_value_asof": {
+     "only_full": 0,
+     "only_truncated": 0,
+     "rows_full": 1364008,
+     "rows_truncated": 1364008,
+     "examples": []
+    },
+    "value_asof": {
+     "only_full": 0,
+     "only_truncated": 0,
+     "rows_full": 1396051,
+     "rows_truncated": 1396051,
+     "examples": []
+    }
+   },
+   "diff_rows": 0,
+   "positive_control_diff": 1
+  }
+ },
+ "total_diff_rows": 0,
+ "controls_undetected": []
+}

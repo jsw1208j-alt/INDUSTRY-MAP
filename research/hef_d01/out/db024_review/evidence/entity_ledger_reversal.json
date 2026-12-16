@@ -1,0 +1,482 @@
+{
+ "denominator_corps": 560,
+ "accepted_rows": 13194,
+ "reversal_corps_by_day_excl_mixed_days": 69,
+ "reversal_corps_by_filing": 72,
+ "same_day_mixed_corp_days": 9,
+ "same_day_mixed_only_listed_classes": [
+  [
+   "00109693",
+   "2022-08-16"
+  ],
+  [
+   "00161125",
+   "2026-03-18"
+  ],
+  [
+   "00413046",
+   "2022-05-12"
+  ]
+ ],
+ "by_year_report_kind": {
+  "2015|반기보고서": {
+   "rows": 367,
+   "other_or_konex": 1
+  },
+  "2015|사업보고서": {
+   "rows": 479,
+   "other_or_konex": 2
+  },
+  "2016|반기보고서": {
+   "rows": 390,
+   "other_or_konex": 3
+  },
+  "2016|사업보고서": {
+   "rows": 505,
+   "other_or_konex": 3
+  },
+  "2017|반기보고서": {
+   "rows": 417,
+   "other_or_konex": 0
+  },
+  "2017|사업보고서": {
+   "rows": 452,
+   "other_or_konex": 1
+  },
+  "2018|반기보고서": {
+   "rows": 451,
+   "other_or_konex": 2
+  },
+  "2018|사업보고서": {
+   "rows": 544,
+   "other_or_konex": 3
+  },
+  "2019|반기보고서": {
+   "rows": 466,
+   "other_or_konex": 1
+  },
+  "2019|사업보고서": {
+   "rows": 525,
+   "other_or_konex": 0
+  },
+  "2020|반기보고서": {
+   "rows": 485,
+   "other_or_konex": 10
+  },
+  "2020|사업보고서": {
+   "rows": 528,
+   "other_or_konex": 12
+  },
+  "2021|반기보고서": {
+   "rows": 524,
+   "other_or_konex": 15
+  },
+  "2021|사업보고서": {
+   "rows": 610,
+   "other_or_konex": 12
+  },
+  "2022|반기보고서": {
+   "rows": 525,
+   "other_or_konex": 18
+  },
+  "2022|사업보고서": {
+   "rows": 671,
+   "other_or_konex": 17
+  },
+  "2023|반기보고서": {
+   "rows": 562,
+   "other_or_konex": 26
+  },
+  "2023|사업보고서": {
+   "rows": 630,
+   "other_or_konex": 23
+  },
+  "2024|반기보고서": {
+   "rows": 608,
+   "other_or_konex": 12
+  },
+  "2024|사업보고서": {
+   "rows": 750,
+   "other_or_konex": 18
+  },
+  "2025|반기보고서": {
+   "rows": 593,
+   "other_or_konex": 6
+  },
+  "2025|사업보고서": {
+   "rows": 762,
+   "other_or_konex": 12
+  },
+  "2026|반기보고서": {
+   "rows": 640,
+   "other_or_konex": 3
+  },
+  "2026|사업보고서": {
+   "rows": 710,
+   "other_or_konex": 2
+  }
+ },
+ "asof_2023_12_31": {
+  "non_listed_or_conflict": 24,
+  "by_class": {
+   "OTHER": 19,
+   "CONFLICT": 2,
+   "KONEX": 3
+  },
+  "by_kind": {
+   "LISTED_HISTORY_THEN_NON_LISTED_ENTRY": 22,
+   "NOT_LISTED_AT_T_PER_KRX": 1,
+   "NEW_LISTING_LAG": 1
+  },
+  "last_obs_older_period_refiling": 1,
+  "last_obs_half_year_report": 20,
+  "corps": [
+   {
+    "corp_code": "00104388",
+    "class_at_t": "OTHER",
+    "krx_listed_at_t_qc": true,
+    "krx_first_start": "1989-08-05",
+    "prior_listed_observation": true,
+    "last_day": "2023-08-14",
+    "last_report_kind": [
+     "반기보고서"
+    ],
+    "last_is_older_period_refiling": false,
+    "kind": "LISTED_HISTORY_THEN_NON_LISTED_ENTRY"
+   },
+   {
+    "corp_code": "00124540",
+    "class_at_t": "OTHER",
+    "krx_listed_at_t_qc": true,
+    "krx_first_start": "2001-03-23",
+    "prior_listed_observation": true,
+    "last_day": "2023-08-11",
+    "last_report_kind": [
+     "반기보고서"
+    ],
+    "last_is_older_period_refiling": false,
+    "kind": "LISTED_HISTORY_THEN_NON_LISTED_ENTRY"
+   },
+   {
+    "corp_code": "00129350",
+    "class_at_t": "OTHER",
+    "krx_listed_at_t_qc": true,
+    "krx_first_start": "1976-06-26",
+    "prior_listed_observation": true,
+    "last_day": "2023-08-14",
+    "last_report_kind": [
+     "반기보고서"
+    ],
+    "last_is_older_period_refiling": false,
+    "kind": "LISTED_HISTORY_THEN_NON_LISTED_ENTRY"
+   },
+   {
+    "corp_code": "00149947",
+    "class_at_t": "OTHER",
+    "krx_listed_at_t_qc": true,
+    "krx_first_start": "1976-06-14",
+    "prior_listed_observation": true,
+    "last_day": "2023-08-14",
+    "last_report_kind": [
+     "반기보고서"
+    ],
+    "last_is_older_period_refiling": false,
+    "kind": "LISTED_HISTORY_THEN_NON_LISTED_ENTRY"
+   },
+   {
+    "corp_code": "00150165",
+    "class_at_t": "OTHER",
+    "krx_listed_at_t_qc": true,
+    "krx_first_start": "1994-09-07",
+    "prior_listed_observation": true,
+    "last_day": "2023-11-24",
+    "last_report_kind": [
+     "반기보고서"
+    ],
+    "last_is_older_period_refiling": false,
+    "kind": "LISTED_HISTORY_THEN_NON_LISTED_ENTRY"
+   },
+   {
+    "corp_code": "00152880",
+    "class_at_t": "CONFLICT",
+    "krx_listed_at_t_qc": true,
+    "krx_first_start": "1978-09-15",
+    "prior_listed_observation": true,
+    "last_day": "2023-08-14",
+    "last_report_kind": [
+     "반기보고서",
+     "사업보고서"
+    ],
+    "last_is_older_period_refiling": false,
+    "kind": "LISTED_HISTORY_THEN_NON_LISTED_ENTRY"
+   },
+   {
+    "corp_code": "00154462",
+    "class_at_t": "OTHER",
+    "krx_listed_at_t_qc": true,
+    "krx_first_start": "1973-04-30",
+    "prior_listed_observation": true,
+    "last_day": "2023-08-14",
+    "last_report_kind": [
+     "반기보고서"
+    ],
+    "last_is_older_period_refiling": false,
+    "kind": "LISTED_HISTORY_THEN_NON_LISTED_ENTRY"
+   },
+   {
+    "corp_code": "00155212",
+    "class_at_t": "OTHER",
+    "krx_listed_at_t_qc": true,
+    "krx_first_start": "2015-01-01",
+    "prior_listed_observation": true,
+    "last_day": "2023-09-21",
+    "last_report_kind": [
+     "반기보고서"
+    ],
+    "last_is_older_period_refiling": false,
+    "kind": "LISTED_HISTORY_THEN_NON_LISTED_ENTRY"
+   },
+   {
+    "corp_code": "00164742",
+    "class_at_t": "OTHER",
+    "krx_listed_at_t_qc": true,
+    "krx_first_start": "1974-06-28",
+    "prior_listed_observation": true,
+    "last_day": "2023-08-14",
+    "last_report_kind": [
+     "반기보고서"
+    ],
+    "last_is_older_period_refiling": false,
+    "kind": "LISTED_HISTORY_THEN_NON_LISTED_ENTRY"
+   },
+   {
+    "corp_code": "00174208",
+    "class_at_t": "OTHER",
+    "krx_listed_at_t_qc": true,
+    "krx_first_start": "2000-07-20",
+    "prior_listed_observation": true,
+    "last_day": "2023-03-24",
+    "last_report_kind": [
+     "사업보고서"
+    ],
+    "last_is_older_period_refiling": false,
+    "kind": "LISTED_HISTORY_THEN_NON_LISTED_ENTRY"
+   },
+   {
+    "corp_code": "00318316",
+    "class_at_t": "OTHER",
+    "krx_listed_at_t_qc": true,
+    "krx_first_start": "2001-05-17",
+    "prior_listed_observation": true,
+    "last_day": "2023-08-11",
+    "last_report_kind": [
+     "반기보고서"
+    ],
+    "last_is_older_period_refiling": false,
+    "kind": "LISTED_HISTORY_THEN_NON_LISTED_ENTRY"
+   },
+   {
+    "corp_code": "00398701",
+    "class_at_t": "OTHER",
+    "krx_listed_at_t_qc": true,
+    "krx_first_start": "2015-01-01",
+    "prior_listed_observation": true,
+    "last_day": "2023-08-28",
+    "last_report_kind": [
+     "사업보고서"
+    ],
+    "last_is_older_period_refiling": true,
+    "kind": "LISTED_HISTORY_THEN_NON_LISTED_ENTRY"
+   },
+   {
+    "corp_code": "00579999",
+    "class_at_t": "OTHER",
+    "krx_listed_at_t_qc": true,
+    "krx_first_start": "2008-06-03",
+    "prior_listed_observation": true,
+    "last_day": "2023-08-14",
+    "last_report_kind": [
+     "반기보고서"
+    ],
+    "last_is_older_period_refiling": false,
+    "kind": "LISTED_HISTORY_THEN_NON_LISTED_ENTRY"
+   },
+   {
+    "corp_code": "00683469",
+    "class_at_t": "KONEX",
+    "krx_listed_at_t_qc": true,
+    "krx_first_start": "2008-08-01",
+    "prior_listed_observation": true,
+    "last_day": "2023-08-11",
+    "last_report_kind": [
+     "반기보고서"
+    ],
+    "last_is_older_period_refiling": false,
+    "kind": "LISTED_HISTORY_THEN_NON_LISTED_ENTRY"
+   },
+   {
+    "corp_code": "00763473",
+    "class_at_t": "OTHER",
+    "krx_listed_at_t_qc": true,
+    "krx_first_start": "2016-10-28",
+    "prior_listed_observation": true,
+    "last_day": "2023-08-14",
+    "last_report_kind": [
+     "반기보고서"
+    ],
+    "last_is_older_period_refiling": false,
+    "kind": "LISTED_HISTORY_THEN_NON_LISTED_ENTRY"
+   },
+   {
+    "corp_code": "00937324",
+    "class_at_t": "KONEX",
+    "krx_listed_at_t_qc": true,
+    "krx_first_start": "2012-10-04",
+    "prior_listed_observation": true,
+    "last_day": "2023-08-11",
+    "last_report_kind": [
+     "반기보고서"
+    ],
+    "last_is_older_period_refiling": false,
+    "kind": "LISTED_HISTORY_THEN_NON_LISTED_ENTRY"
+   },
+   {
+    "corp_code": "00939331",
+    "class_at_t": "OTHER",
+    "krx_listed_at_t_qc": true,
+    "krx_first_start": "2012-10-19",
+    "prior_listed_observation": true,
+    "last_day": "2023-08-14",
+    "last_report_kind": [
+     "반기보고서"
+    ],
+    "last_is_older_period_refiling": false,
+    "kind": "LISTED_HISTORY_THEN_NON_LISTED_ENTRY"
+   },
+   {
+    "corp_code": "01135941",
+    "class_at_t": "KONEX",
+    "krx_listed_at_t_qc": true,
+    "krx_first_start": "2016-05-02",
+    "prior_listed_observation": true,
+    "last_day": "2023-08-14",
+    "last_report_kind": [
+     "반기보고서"
+    ],
+    "last_is_older_period_refiling": false,
+    "kind": "LISTED_HISTORY_THEN_NON_LISTED_ENTRY"
+   },
+   {
+    "corp_code": "01190568",
+    "class_at_t": "OTHER",
+    "krx_listed_at_t_qc": false,
+    "krx_first_start": "2024-02-27",
+    "prior_listed_observation": false,
+    "last_day": "2023-08-14",
+    "last_report_kind": [
+     "반기보고서"
+    ],
+    "last_is_older_period_refiling": false,
+    "kind": "NOT_LISTED_AT_T_PER_KRX"
+   },
+   {
+    "corp_code": "01245062",
+    "class_at_t": "OTHER",
+    "krx_listed_at_t_qc": true,
+    "krx_first_start": "2017-11-06",
+    "prior_listed_observation": true,
+    "last_day": "2023-08-14",
+    "last_report_kind": [
+     "반기보고서"
+    ],
+    "last_is_older_period_refiling": false,
+    "kind": "LISTED_HISTORY_THEN_NON_LISTED_ENTRY"
+   },
+   {
+    "corp_code": "01255652",
+    "class_at_t": "OTHER",
+    "krx_listed_at_t_qc": true,
+    "krx_first_start": "2017-12-12",
+    "prior_listed_observation": true,
+    "last_day": "2023-08-14",
+    "last_report_kind": [
+     "반기보고서"
+    ],
+    "last_is_older_period_refiling": false,
+    "kind": "LISTED_HISTORY_THEN_NON_LISTED_ENTRY"
+   },
+   {
+    "corp_code": "01311408",
+    "class_at_t": "OTHER",
+    "krx_listed_at_t_qc": true,
+    "krx_first_start": "2023-11-17",
+    "prior_listed_observation": false,
+    "last_day": "2023-08-14",
+    "last_report_kind": [
+     "반기보고서"
+    ],
+    "last_is_older_period_refiling": false,
+    "kind": "NEW_LISTING_LAG"
+   },
+   {
+    "corp_code": "01407909",
+    "class_at_t": "CONFLICT",
+    "krx_listed_at_t_qc": true,
+    "krx_first_start": "2019-12-19",
+    "prior_listed_observation": true,
+    "last_day": "2023-11-13",
+    "last_report_kind": [
+     "반기보고서",
+     "사업보고서"
+    ],
+    "last_is_older_period_refiling": false,
+    "kind": "LISTED_HISTORY_THEN_NON_LISTED_ENTRY"
+   },
+   {
+    "corp_code": "01428203",
+    "class_at_t": "OTHER",
+    "krx_listed_at_t_qc": true,
+    "krx_first_start": "2020-01-21",
+    "prior_listed_observation": true,
+    "last_day": "2023-08-11",
+    "last_report_kind": [
+     "반기보고서"
+    ],
+    "last_is_older_period_refiling": false,
+    "kind": "LISTED_HISTORY_THEN_NON_LISTED_ENTRY"
+   }
+  ]
+ },
+ "alternative_rule_effect_not_adopted": {
+  "2017-12-31|latest_day": {
+   "listed": 396,
+   "listed_but_krx_not": 0,
+   "krx_listed_but_not": 35
+  },
+  "2017-12-31|latest_period": {
+   "listed": 396,
+   "listed_but_krx_not": 0,
+   "krx_listed_but_not": 35
+  },
+  "2020-12-31|latest_day": {
+   "listed": 442,
+   "listed_but_krx_not": 0,
+   "krx_listed_but_not": 44
+  },
+  "2020-12-31|latest_period": {
+   "listed": 442,
+   "listed_but_krx_not": 0,
+   "krx_listed_but_not": 44
+  },
+  "2023-12-31|latest_day": {
+   "listed": 488,
+   "listed_but_krx_not": 0,
+   "krx_listed_but_not": 54
+  },
+  "2023-12-31|latest_period": {
+   "listed": 490,
+   "listed_but_krx_not": 0,
+   "krx_listed_but_not": 52
+  }
+ }
+}

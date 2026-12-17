@@ -2,30 +2,30 @@
  "directive": "HEF-D01-G5B-EXECUTION-001 v1.1",
  "gate5a_status": "HOLD (분리 유지, 이 브랜치는 5-A 를 바꾸지 않음)",
  "branch": "research/hef-d01-g5b-collection",
- "updated_at_utc": "2026-12-16T18:41:46Z",
+ "updated_at_utc": "2026-12-17T15:07:13Z",
  "release_tag": "g5b-raw-v1",
- "ledger_rows": 40600,
+ "ledger_rows": 40800,
  "ledger_status_counts": {
-  "OK": 37732,
-  "NO_DATA": 2803,
+  "OK": 37918,
+  "NO_DATA": 2817,
   "TRANSIENT": 65
  },
  "tasks_done_by_type": {
-  "xbrl": 36413,
+  "xbrl": 36613,
   "list": 4024,
   "doc": 98
  },
- "raw_files_ok": 37732,
- "raw_files_persisted_verified": 37732,
+ "raw_files_ok": 37918,
+ "raw_files_persisted_verified": 37918,
  "raw_files_not_yet_persisted": [],
  "last_run": {
   "mode": "xbrl",
-  "run_id": "49330129374-j12",
-  "calls": 197,
-  "tasks_seen": 36412,
-  "tasks_called": 197,
-  "stop_reason": "BUDGET: 이번 실행 호출 상한 197 도달",
-  "finished_at_utc": "2026-12-16T18:41:41Z"
+  "run_id": "49330129374-j18",
+  "calls": 200,
+  "tasks_seen": 36609,
+  "tasks_called": 200,
+  "stop_reason": "",
+  "finished_at_utc": "2026-12-17T15:07:05Z"
  },
  "resume": "같은 요청 파일로 워크플로를 다시 돌리면 원장(G5B_COLLECTION_LEDGER.csv)의 OK/NO_DATA 작업을 건너뛰고 이어서 수집"
 }

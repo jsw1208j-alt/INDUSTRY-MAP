@@ -1,26 +1,13 @@
 {
- "last_run": "2026-12-17T13:10:10Z",
- "last_run_kst": "2026-12-17 22:10",
- "added": 6,
+ "last_run": "2026-12-17T19:01:58Z",
+ "last_run_kst": "2026-12-18 04:01",
+ "added": 77,
  "stats": {
-  "dart": 0,
-  "sec": 4,
+  "dart": 53,
+  "sec": 6,
   "press": 2,
   "gdelt": 0,
   "gdelt_chains": []
  },
- "errors": [
-  {
-   "source": "dart",
-   "type": "B",
-   "page": 1,
-   "error": "<urlopen error timed out>"
-  },
-  {
-   "source": "dart",
-   "type": "I",
-   "page": 1,
-   "error": "<urlopen error timed out>"
-  }
- ]
+ "errors": []
 }

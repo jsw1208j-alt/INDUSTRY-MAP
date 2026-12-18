@@ -202,6 +202,36 @@
  "filings": {
   "items": [
    {
+    "date": "2026.12.17",
+    "title": "현금ㆍ현물배당결정(자회사의 주요경영사항)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217800413",
+    "key": true
+   },
+   {
+    "date": "2026.12.17",
+    "title": "현금ㆍ현물배당을위한주주명부폐쇄(기준일)결정(자회사의 주요경영사항)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217800401",
+    "key": true
+   },
+   {
+    "date": "2026.12.17",
+    "title": "상각형조건부자본증권발행결정(자회사의 주요경영사항)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217800391",
+    "key": false
+   },
+   {
+    "date": "2026.12.15",
+    "title": "주주명부폐쇄기간또는기준일설정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215800868",
+    "key": false
+   },
+   {
+    "date": "2026.12.02",
+    "title": "기타안내사항(안내공시)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261202800661",
+    "key": false
+   },
+   {
     "date": "2026.11.25",
     "title": "현금ㆍ현물배당결정(자회사의 주요경영사항)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261125800356",
@@ -230,36 +260,6 @@
     "title": "[기재정정]현금ㆍ현물배당결정",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261110800452",
     "key": true
-   },
-   {
-    "date": "2026.10.26",
-    "title": "주요사항보고서(자기주식취득신탁계약체결결정)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261026000150",
-    "key": true
-   },
-   {
-    "date": "2026.10.26",
-    "title": "현금ㆍ현물배당결정",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261026800296",
-    "key": true
-   },
-   {
-    "date": "2026.10.26",
-    "title": "현금ㆍ현물배당을위한주주명부폐쇄(기준일)결정",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261026800290",
-    "key": true
-   },
-   {
-    "date": "2026.10.26",
-    "title": "연결재무제표기준영업(잠정)실적(공정공시)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261026800206",
-    "key": true
-   },
-   {
-    "date": "2026.10.26",
-    "title": "연결재무제표기준영업(잠정)실적(공정공시)(자회사의 주요경영사항)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261026800205",
-    "key": true
    }
   ],
   "note": "최근 90일 공시(임원 지분 신고처럼 매일 반복되는 공시는 뺌). '주요'는 실적·계약·배당·자사주·증자 같은 공시. 눌러서 원문을 본다."
@@ -283,13 +283,13 @@
  "calendar_src": [
   "dart"
  ],
- "as_of": "2026-12-17",
+ "as_of": "2026-12-18",
  "generated": {
   "auto": true,
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-12-17T10:54:21+09:00"
+  "built_at": "2026-12-18T10:23:54+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -326,74 +326,51 @@
   ],
   "qhist": [
    {
-    "p": "4Q23",
-    "f": "2024-03-14",
-    "op": -676.8,
-    "ni": -91.4
-   },
-   {
-    "p": "1Q24",
-    "f": "2024-05-16",
-    "op": 3114.8,
-    "ni": 2546.4
-   },
-   {
-    "p": "2Q24",
-    "f": "2024-08-14",
-    "op": 2943.1,
-    "ni": 2482.3
-   },
-   {
-    "p": "3Q24",
-    "f": "2024-11-14",
-    "op": 2415.3,
-    "ni": 2184.1
-   },
-   {
-    "p": "4Q24",
-    "f": "2025-03-18",
-    "op": 286.0,
-    "ni": 287.0
-   },
-   {
     "p": "1Q25",
     "f": "2025-05-15",
+    "b": "CFS",
     "op": 2058.4,
     "ni": 1718.3
    },
    {
     "p": "2Q25",
     "f": "2025-08-14",
+    "b": "CFS",
     "op": 2558.6,
     "ni": 3144.8
    },
    {
     "p": "3Q25",
     "f": "2025-11-14",
+    "b": "CFS",
     "op": 3804.0,
     "ni": 2995.4
    },
    {
     "p": "4Q25",
     "f": "2026-03-18",
+    "b": "CFS",
     "op": 605.9,
     "ni": 503.1
    },
    {
     "p": "1Q26",
     "f": "2026-05-15",
+    "b": "CFS",
     "op": 2831.2,
     "ni": 2166.9
    },
    {
     "p": "2Q26",
     "f": "2026-08-14",
+    "b": "CFS",
     "op": 2356.5,
     "ni": 2056.9
    },
    {
     "p": "3Q26",
     "f": "2026-11-16",
+    "b": "CFS",
     "op": 2394.9,
     "ni": 2171.2
    }
@@ -413,6 +390,36 @@
    "label": "2026년 3분기보고서 (연초부터 누적)"
   },
   "filings": [
+   {
+    "date": "2026.12.17",
+    "title": "현금ㆍ현물배당결정(자회사의 주요경영사항)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217800413",
+    "key": true
+   },
+   {
+    "date": "2026.12.17",
+    "title": "현금ㆍ현물배당을위한주주명부폐쇄(기준일)결정(자회사의 주요경영사항)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217800401",
+    "key": true
+   },
+   {
+    "date": "2026.12.17",
+    "title": "상각형조건부자본증권발행결정(자회사의 주요경영사항)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217800391",
+    "key": false
+   },
+   {
+    "date": "2026.12.15",
+    "title": "주주명부폐쇄기간또는기준일설정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215800868",
+    "key": false
+   },
+   {
+    "date": "2026.12.02",
+    "title": "기타안내사항(안내공시)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261202800661",
+    "key": false
+   },
    {
     "date": "2026.11.25",
     "title": "현금ㆍ현물배당결정(자회사의 주요경영사항)",
@@ -454,36 +461,6 @@
     "title": "현금ㆍ현물배당결정",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261026800296",
     "key": true
-   },
-   {
-    "date": "2026.10.26",
-    "title": "현금ㆍ현물배당을위한주주명부폐쇄(기준일)결정",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261026800290",
-    "key": true
-   },
-   {
-    "date": "2026.10.26",
-    "title": "연결재무제표기준영업(잠정)실적(공정공시)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261026800206",
-    "key": true
-   },
-   {
-    "date": "2026.10.26",
-    "title": "연결재무제표기준영업(잠정)실적(공정공시)(자회사의 주요경영사항)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261026800205",
-    "key": true
-   },
-   {
-    "date": "2026.10.26",
-    "title": "연결재무제표기준영업(잠정)실적(공정공시)(자회사의 주요경영사항)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261026800204",
-    "key": true
-   },
-   {
-    "date": "2026.10.26",
-    "title": "연결재무제표기준영업(잠정)실적(공정공시)(자회사의 주요경영사항)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261026800201",
-    "key": true
    }
   ],
   "calendar": [
@@ -493,6 +470,7 @@
     "status": "법정 기한 · 12월 결산 기준"
    }
   ],
+  "basis": "CFS",
   "filed": "2026-11-16",
   "bs_x": {
    "debt": 182880.3,

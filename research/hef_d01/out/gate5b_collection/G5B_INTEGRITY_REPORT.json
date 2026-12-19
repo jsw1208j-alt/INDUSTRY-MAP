@@ -1,12 +1,12 @@
 {
- "ledger_rows": 60594,
+ "ledger_rows": 70594,
  "duplicate_done_keys": 0,
- "ok_raw_files": 56688,
+ "ok_raw_files": 65171,
  "ok_raw_not_persisted": 0,
  "ledger_vs_manifest_hash_mismatch": 0,
  "manifest_restore_unverified": 0,
- "release_assets": 332,
- "persisted_bytes_in_assets": 10208252034,
+ "release_assets": 382,
+ "persisted_bytes_in_assets": 11334262002,
  "list_universe_corps": 4024,
  "list_status_recorded": 4024,
  "list_status_recorded_rate": 1.0,
@@ -22,36 +22,36 @@
    "NOT_DONE": 0
   },
   "xbrl": {
-   "requested": 56407,
-   "OK": 53079,
-   "NO_DATA": 3328,
+   "requested": 66407,
+   "OK": 61562,
+   "NO_DATA": 4845,
    "NOT_DONE": 0
   }
  },
  "full_restore_check": "not run in this step (release-side check done per batch by persist.py)",
  "xbrl_no_data_classification": {
-  "no_data_receipts": 3328,
+  "no_data_receipts": 4845,
   "by_dart_status": {
-   "014": 3328
+   "014": 4845
   },
   "by_alt_state": {
-   "NO_OTHER_VERSION": 1768,
-   "ALT_ALL_NO_DATA": 997,
-   "ALT_VERSION_OK": 563
+   "NO_OTHER_VERSION": 2616,
+   "ALT_ALL_NO_DATA": 1527,
+   "ALT_VERSION_OK": 702
   },
   "by_tag": {
-   "최초": 2257,
-   "첨부정정": 501,
-   "첨부추가": 17,
-   "기재정정": 553
+   "최초": 3316,
+   "첨부정정": 633,
+   "첨부추가": 49,
+   "기재정정": 847
   },
   "by_recheck_state": {
-   "NOT_RECHECKED": 3328
+   "NOT_RECHECKED": 4845
   },
-  "periods_touched": 2733,
+  "periods_touched": 3934,
   "periods_by_state": {
-   "PERIOD_NO_XBRL": 2212,
-   "PERIOD_COVERED": 521
+   "PERIOD_NO_XBRL": 3288,
+   "PERIOD_COVERED": 646
   },
   "note": "PERIOD_NO_XBRL 은 요청한 모든 판본에서 DART 가 XBRL 파일 없음으로 답한 기간. 원인은 추정하지 않음."
  },

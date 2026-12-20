@@ -1,0 +1,42 @@
+{
+  "target_receipts": 71148,
+  "target_not_derived_from_scope": 0,
+  "scope_receipts_missing_from_target": 0,
+  "target_field_disagreements": 0,
+  "unexpected_processed_receipts": 0,
+  "not_done": 4741,
+  "original_attempts": {
+    "OK": 61562,
+    "NO_DATA": 4845
+  },
+  "recheck_attempts": {},
+  "no_data_recheck_pending": 4845,
+  "unexpected_recheck_receipts": 0,
+  "no_data_alternatives": {
+    "NO_OTHER_VERSION": 2616,
+    "ALT_ALL_NO_DATA": 1527,
+    "ALT_VERSION_OK": 702
+  },
+  "unlinked_ok_source_records": 0,
+  "manifest_assets": 382,
+  "manifest_files": 65171,
+  "release_assets_unlisted": [],
+  "manifest_assets_unavailable": [],
+  "release_asset_size_disagreements": [],
+  "restored_assets": 9,
+  "restored_asset_names": [
+    "g5b_b2doc98_b0001_49106317689.tar.gz",
+    "g5b_b2doc98_b0002_49106317689.tar.gz",
+    "g5b_listall_b0002_49105791516.tar.gz",
+    "g5b_pilot20_list_b0001_49105623210.tar.gz",
+    "g5b_pilot20_list_b0002_49105623210.tar.gz",
+    "g5b_xbrlpilot16_b0001_49115359651.tar.gz",
+    "g5b_xbrlpilot16_b0002_49115359651.tar.gz",
+    "g5b_xbrlpilot16_b0003_49115359651.tar.gz",
+    "g5b_xbrlpilot16_b0004_49115359651.tar.gz"
+  ],
+  "restored_files": 221,
+  "restore_errors": {},
+  "full_restore_completed": false,
+  "approval": false
+}

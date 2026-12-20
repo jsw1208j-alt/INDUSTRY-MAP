@@ -265,6 +265,36 @@
  "filings": {
   "items": [
    {
+    "date": "2026.12.15",
+    "title": "주주명부폐쇄기간또는기준일설정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215801175",
+    "key": false
+   },
+   {
+    "date": "2026.12.14",
+    "title": "[기재정정]일괄신고서(파생결합증권-주가연계증권)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261214000473",
+    "key": false
+   },
+   {
+    "date": "2026.12.14",
+    "title": "[기재정정]일괄신고서(기타파생결합증권)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261214000469",
+    "key": false
+   },
+   {
+    "date": "2026.12.14",
+    "title": "일괄신고서(기타파생결합사채)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261214000234",
+    "key": false
+   },
+   {
+    "date": "2026.12.14",
+    "title": "일괄신고서(파생결합사채-주가연계파생결합사채)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261214000229",
+    "key": false
+   },
+   {
     "date": "2026.11.30",
     "title": "[기재정정]주요사항보고서(자본으로인정되는채무증권발행결정)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130001571",
@@ -274,42 +304,6 @@
     "date": "2026.11.30",
     "title": "대규모기업집단현황공시[분기별공시(개별회사용)]",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130001362",
-    "key": false
-   },
-   {
-    "date": "2026.11.30",
-    "title": "일괄신고서(기타파생결합증권)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130000548",
-    "key": false
-   },
-   {
-    "date": "2026.11.30",
-    "title": "일괄신고서(파생결합증권-주가연계증권)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130000474",
-    "key": false
-   },
-   {
-    "date": "2026.11.12",
-    "title": "[기재정정]일괄신고서(기타파생결합사채)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112000507",
-    "key": false
-   },
-   {
-    "date": "2026.11.12",
-    "title": "[기재정정]일괄신고서(기타파생결합증권)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112000499",
-    "key": false
-   },
-   {
-    "date": "2026.11.12",
-    "title": "[기재정정]일괄신고서(파생결합사채-주가연계파생결합사채)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112000491",
-    "key": false
-   },
-   {
-    "date": "2026.11.12",
-    "title": "[기재정정]일괄신고서(파생결합증권-주가연계증권)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112000483",
     "key": false
    }
   ],
@@ -339,13 +333,13 @@
  "calendar_src": [
   "dart"
  ],
- "as_of": "2026-12-19",
+ "as_of": "2026-12-20",
  "generated": {
   "auto": true,
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-12-19T09:52:32+09:00"
+  "built_at": "2026-12-20T09:18:02+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -394,6 +388,7 @@
    {
     "p": "4Q23",
     "f": "2024-03-12",
+    "b": "CFS",
     "rev": 4091.4,
     "op": -213.8,
     "ni": -132.6,
@@ -402,6 +397,7 @@
    {
     "p": "1Q24",
     "f": "2024-05-14",
+    "b": "CFS",
     "rev": 6662.8,
     "op": 259.6,
     "ni": 766.1,
@@ -410,6 +406,7 @@
    {
     "p": "2Q24",
     "f": "2024-08-14",
+    "b": "CFS",
     "rev": 4841.6,
     "op": -216.2,
     "ni": -193.0,
@@ -418,6 +415,7 @@
    {
     "p": "3Q24",
     "f": "2024-11-13",
+    "b": "CFS",
     "rev": 4610.1,
     "op": 55.6,
     "ni": 33.9,
@@ -426,6 +424,7 @@
    {
     "p": "4Q24",
     "f": "2025-03-11",
+    "b": "CFS",
     "rev": 8843.3,
     "op": -59.3,
     "ni": -218.2,
@@ -434,6 +433,7 @@
    {
     "p": "1Q25",
     "f": "2025-05-14",
+    "b": "CFS",
     "rev": 8369.6,
     "op": 471.5,
     "ni": 371.6,
@@ -442,6 +442,7 @@
    {
     "p": "2Q25",
     "f": "2025-08-13",
+    "b": "CFS",
     "rev": 8896.3,
     "op": 377.2,
     "ni": 293.2,
@@ -450,6 +451,7 @@
    {
     "p": "3Q25",
     "f": "2025-11-13",
+    "b": "CFS",
     "rev": 4693.9,
     "op": 376.6,
     "ni": 214.5,
@@ -458,6 +460,7 @@
    {
     "p": "4Q25",
     "f": "2026-03-10",
+    "b": "CFS",
     "rev": 8986.0,
     "op": 251.8,
     "ni": 140.8,
@@ -466,6 +469,7 @@
    {
     "p": "1Q26",
     "f": "2026-05-14",
+    "b": "CFS",
     "rev": 16593.5,
     "op": 296.5,
     "ni": 191.3,
@@ -474,6 +478,7 @@
    {
     "p": "2Q26",
     "f": "2026-08-13",
+    "b": "CFS",
     "rev": 32346.5,
     "op": 556.0,
     "ni": 270.3,
@@ -482,6 +487,7 @@
    {
     "p": "3Q26",
     "f": "2026-11-12",
+    "b": "CFS",
     "rev": 16230.2,
     "op": 209.9,
     "ni": 115.6,
@@ -517,6 +523,36 @@
   },
   "filings": [
    {
+    "date": "2026.12.15",
+    "title": "주주명부폐쇄기간또는기준일설정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215801175",
+    "key": false
+   },
+   {
+    "date": "2026.12.14",
+    "title": "[기재정정]일괄신고서(파생결합증권-주가연계증권)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261214000473",
+    "key": false
+   },
+   {
+    "date": "2026.12.14",
+    "title": "[기재정정]일괄신고서(기타파생결합증권)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261214000469",
+    "key": false
+   },
+   {
+    "date": "2026.12.14",
+    "title": "일괄신고서(기타파생결합사채)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261214000234",
+    "key": false
+   },
+   {
+    "date": "2026.12.14",
+    "title": "일괄신고서(파생결합사채-주가연계파생결합사채)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261214000229",
+    "key": false
+   },
+   {
     "date": "2026.11.30",
     "title": "[기재정정]주요사항보고서(자본으로인정되는채무증권발행결정)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130001571",
@@ -527,42 +563,6 @@
     "title": "대규모기업집단현황공시[분기별공시(개별회사용)]",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130001362",
     "key": false
-   },
-   {
-    "date": "2026.11.30",
-    "title": "일괄신고서(기타파생결합증권)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130000548",
-    "key": false
-   },
-   {
-    "date": "2026.11.30",
-    "title": "일괄신고서(파생결합증권-주가연계증권)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130000474",
-    "key": false
-   },
-   {
-    "date": "2026.11.12",
-    "title": "[기재정정]일괄신고서(기타파생결합사채)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112000507",
-    "key": false
-   },
-   {
-    "date": "2026.11.12",
-    "title": "[기재정정]일괄신고서(기타파생결합증권)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112000499",
-    "key": false
-   },
-   {
-    "date": "2026.11.12",
-    "title": "[기재정정]일괄신고서(파생결합사채-주가연계파생결합사채)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112000491",
-    "key": false
-   },
-   {
-    "date": "2026.11.12",
-    "title": "[기재정정]일괄신고서(파생결합증권-주가연계증권)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112000483",
-    "key": false
    }
   ],
   "calendar": [
@@ -572,6 +572,7 @@
     "status": "법정 기한 · 12월 결산 기준"
    }
   ],
+  "basis": "CFS",
   "filed": "2026-11-12",
   "bs_x": {
    "debt": 5331.5,

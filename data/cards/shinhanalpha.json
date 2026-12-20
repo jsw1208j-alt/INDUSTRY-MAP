@@ -182,6 +182,18 @@
  "filings": {
   "items": [
    {
+    "date": "2026.12.10",
+    "title": "기타경영사항(자율공시)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210800300",
+    "key": false
+   },
+   {
+    "date": "2026.12.08",
+    "title": "정기주주총회결과",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261208800486",
+    "key": false
+   },
+   {
     "date": "2026.11.27",
     "title": "사업보고서 (2026.09)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127001270",
@@ -228,18 +240,6 @@
     "title": "매출액또는손익구조30%(대규모법인은15%)이상변경",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261026800270",
     "key": false
-   },
-   {
-    "date": "2026.10.26",
-    "title": "부동산투자회사금전배당결정",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261026800263",
-    "key": true
-   },
-   {
-    "date": "2026.10.26",
-    "title": "현금ㆍ현물배당을위한주주명부폐쇄(기준일)결정",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261026800253",
-    "key": true
    }
   ],
   "note": "최근 90일 공시(임원 지분 신고처럼 매일 반복되는 공시는 뺌). '주요'는 실적·계약·배당·자사주·증자 같은 공시. 눌러서 원문을 본다."
@@ -268,13 +268,13 @@
  "calendar_src": [
   "dart"
  ],
- "as_of": "2026-12-19",
+ "as_of": "2026-12-20",
  "generated": {
   "auto": true,
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-12-19T09:52:32+09:00"
+  "built_at": "2026-12-20T09:18:02+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -313,6 +313,18 @@
   },
   "filings": [
    {
+    "date": "2026.12.10",
+    "title": "기타경영사항(자율공시)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210800300",
+    "key": false
+   },
+   {
+    "date": "2026.12.08",
+    "title": "정기주주총회결과",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261208800486",
+    "key": false
+   },
+   {
     "date": "2026.11.27",
     "title": "사업보고서 (2026.09)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127001270",
@@ -371,18 +383,6 @@
     "title": "현금ㆍ현물배당을위한주주명부폐쇄(기준일)결정",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261026800253",
     "key": true
-   },
-   {
-    "date": "2026.10.13",
-    "title": "기업설명회(IR)개최(안내공시)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261013800482",
-    "key": false
-   },
-   {
-    "date": "2026.10.12",
-    "title": "기타경영사항(자율공시)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261012800293",
-    "key": false
    }
   ],
   "calendar": [
@@ -392,6 +392,8 @@
     "status": "법정 기한 · 12월 결산 기준"
    }
   ],
+  "basis": "CFS",
+  "basis_dropped": 1,
   "filed": "2026-11-27",
   "bs_x": {
    "debt": 11566.5,

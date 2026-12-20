@@ -489,3 +489,4 @@
 {"mode": "xbrl_recheck", "run_id": "49330129374-j36", "calls": 200, "tasks_seen": 4800, "tasks_called": 200, "stop_reason": "", "finished_at_utc": "2026-12-20T15:23:51Z"}
 {"mode": "xbrl_recheck", "run_id": "49330129374-j36", "calls": 200, "tasks_seen": 5000, "tasks_called": 200, "stop_reason": "", "finished_at_utc": "2026-12-20T15:24:12Z"}
 {"mode": "xbrl_recheck", "run_id": "49330129374-j36", "calls": 200, "tasks_seen": 5200, "tasks_called": 200, "stop_reason": "", "finished_at_utc": "2026-12-20T15:24:33Z"}
+{"mode": "xbrl_recheck", "run_id": "49330129374-j36", "calls": 59, "tasks_seen": 5296, "tasks_called": 59, "stop_reason": "BUDGET: 이번 실행 호출 상한 59 도달", "finished_at_utc": "2026-12-20T15:24:43Z"}

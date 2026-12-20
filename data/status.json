@@ -1,7 +1,13 @@
 {
- "last_run": "2026-12-19T21:21:47Z",
- "last_run_kst": "2026-12-20 06:21",
- "added": 442,
- "errors": [],
+ "last_run": "2026-12-20T00:59:57Z",
+ "last_run_kst": "2026-12-20 09:59",
+ "added": 505,
+ "errors": [
+  {
+   "chain": "retail",
+   "query": "쿠팡 OR BGF리테일 OR 이마트 OR 롯데쇼핑 OR CJ대한통운",
+   "error": "HTTP Error 429: Too Many Requests"
+  }
+ ],
  "ok": true
 }

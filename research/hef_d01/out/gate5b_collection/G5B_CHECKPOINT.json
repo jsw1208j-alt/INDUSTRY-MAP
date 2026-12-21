@@ -2,18 +2,18 @@
  "directive": "HEF-D01-G5B-EXECUTION-001 v1.1",
  "gate5a_status": "HOLD (분리 유지, 이 브랜치는 5-A 를 바꾸지 않음)",
  "branch": "research/hef-d01-g5b-collection",
- "updated_at_utc": "2026-12-21T15:07:23Z",
+ "updated_at_utc": "2026-12-21T15:07:46Z",
  "release_tag": "g5b-raw-v1",
- "ledger_rows": 82594,
+ "ledger_rows": 82794,
  "ledger_status_counts": {
   "OK": 67025,
-  "NO_DATA": 15504,
+  "NO_DATA": 15704,
   "TRANSIENT": 65
  },
  "tasks_done_by_type": {
-  "list": 4024,
-  "xbrl_recheck": 7259,
   "xbrl": 71148,
+  "list": 4024,
+  "xbrl_recheck": 7459,
   "doc": 98
  },
  "raw_files_ok": 67025,
@@ -23,10 +23,10 @@
   "mode": "xbrl_recheck",
   "run_id": "49330129374-j42",
   "calls": 200,
-  "tasks_seen": 7259,
+  "tasks_seen": 7459,
   "tasks_called": 200,
   "stop_reason": "",
-  "finished_at_utc": "2026-12-21T15:07:22Z"
+  "finished_at_utc": "2026-12-21T15:07:45Z"
  },
  "resume": "같은 요청 파일로 워크플로를 다시 돌리면 원장(G5B_COLLECTION_LEDGER.csv)의 OK/NO_DATA 작업을 건너뛰고 이어서 수집"
 }

@@ -1,5 +1,5 @@
 {
- "ledger_rows": 80594,
+ "ledger_rows": 83067,
  "duplicate_done_keys": 0,
  "ok_raw_files": 67025,
  "ok_raw_not_persisted": 0,
@@ -28,9 +28,9 @@
    "NOT_DONE": 0
   },
   "xbrl_recheck": {
-   "requested": 5259,
+   "requested": 7732,
    "OK": 0,
-   "NO_DATA": 5259,
+   "NO_DATA": 7732,
    "NOT_DONE": 0
   }
  },
@@ -52,8 +52,7 @@
    "첨부정정": 710
   },
   "by_recheck_state": {
-   "NO_DATA": 5259,
-   "NOT_RECHECKED": 2473
+   "NO_DATA": 7732
   },
   "periods_touched": 6314,
   "periods_by_state": {

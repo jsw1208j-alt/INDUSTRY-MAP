@@ -355,6 +355,24 @@
  "filings": {
   "items": [
    {
+    "date": "2026.12.21",
+    "title": "[기재정정]중대재해발생(자회사의 주요경영사항)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221800740",
+    "key": false
+   },
+   {
+    "date": "2026.12.21",
+    "title": "최대주주등소유주식변동신고서",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221800513",
+    "key": true
+   },
+   {
+    "date": "2026.12.21",
+    "title": "중대재해발생(자회사의 주요경영사항)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221800002",
+    "key": false
+   },
+   {
     "date": "2026.12.18",
     "title": "자기주식처분결과보고서",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218000317",
@@ -395,24 +413,6 @@
     "title": "기업가치제고계획예고(안내공시)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215801677",
     "key": false
-   },
-   {
-    "date": "2026.12.15",
-    "title": "주요사항보고서(자기주식처분결정)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215000432",
-    "key": true
-   },
-   {
-    "date": "2026.12.15",
-    "title": "특수관계인과의내부거래",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215000434",
-    "key": false
-   },
-   {
-    "date": "2026.12.15",
-    "title": "특수관계인과의내부거래",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215000431",
-    "key": false
    }
   ],
   "note": "최근 90일 공시(임원 지분 신고처럼 매일 반복되는 공시는 뺌). '주요'는 실적·계약·배당·자사주·증자 같은 공시. 눌러서 원문을 본다."
@@ -441,13 +441,13 @@
  "calendar_src": [
   "dart"
  ],
- "as_of": "2026-12-21",
+ "as_of": "2026-12-22",
  "generated": {
   "auto": true,
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-12-21T09:41:51+09:00"
+  "built_at": "2026-12-22T11:58:59+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -526,6 +526,78 @@
     "rev": 217494.0,
     "op": 11827.5,
     "margin": 5.4
+   },
+   {
+    "p": "1Q21",
+    "f": "2021-05-17",
+    "b": "CFS",
+    "rev": 222498.4,
+    "op": 15446.9,
+    "ni": 5796.7,
+    "margin": 6.9
+   },
+   {
+    "p": "2Q21",
+    "f": "2021-08-17",
+    "b": "CFS",
+    "rev": 234056.8,
+    "op": 12175.4,
+    "ni": 15521.3,
+    "margin": 5.2
+   },
+   {
+    "p": "3Q21",
+    "f": "2021-11-15",
+    "b": "CFS",
+    "rev": 255631.8,
+    "op": 15571.2,
+    "ni": 9913.6,
+    "margin": 6.1
+   },
+   {
+    "p": "4Q21",
+    "f": "2022-08-16",
+    "b": "CFS",
+    "rev": 271063.2,
+    "op": 6161.9,
+    "ni": 25952.5,
+    "margin": 2.3
+   },
+   {
+    "p": "1Q22",
+    "f": "2022-05-16",
+    "b": "CFS",
+    "rev": 307640.6,
+    "op": 30529.8,
+    "ni": 30012.0,
+    "margin": 9.9
+   },
+   {
+    "p": "2Q22",
+    "f": "2022-08-16",
+    "b": "CFS",
+    "rev": 333273.3,
+    "op": 35781.4,
+    "ni": 23668.4,
+    "margin": 10.7
+   },
+   {
+    "p": "3Q22",
+    "f": "2022-11-14",
+    "b": "CFS",
+    "rev": 359263.8,
+    "op": 18649.1,
+    "ni": 7829.5,
+    "margin": 5.2
+   },
+   {
+    "p": "4Q22",
+    "f": "2023-03-21",
+    "b": "CFS",
+    "rev": 345338.7,
+    "op": -4913.2,
+    "ni": -21848.2,
+    "margin": -1.4
    },
    {
     "p": "1Q23",
@@ -720,6 +792,24 @@
   },
   "filings": [
    {
+    "date": "2026.12.21",
+    "title": "[기재정정]중대재해발생(자회사의 주요경영사항)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221800740",
+    "key": false
+   },
+   {
+    "date": "2026.12.21",
+    "title": "최대주주등소유주식변동신고서",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221800513",
+    "key": true
+   },
+   {
+    "date": "2026.12.21",
+    "title": "중대재해발생(자회사의 주요경영사항)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221800002",
+    "key": false
+   },
+   {
     "date": "2026.12.18",
     "title": "자기주식처분결과보고서",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218000317",
@@ -771,24 +861,6 @@
     "date": "2026.12.15",
     "title": "특수관계인과의내부거래",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215000434",
-    "key": false
-   },
-   {
-    "date": "2026.12.15",
-    "title": "특수관계인과의내부거래",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215000431",
-    "key": false
-   },
-   {
-    "date": "2026.12.15",
-    "title": "특수관계인과의내부거래",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215000429",
-    "key": false
-   },
-   {
-    "date": "2026.12.15",
-    "title": "특수관계인과의내부거래",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215000427",
     "key": false
    }
   ],

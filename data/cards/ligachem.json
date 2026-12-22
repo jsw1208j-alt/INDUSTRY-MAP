@@ -271,6 +271,12 @@
  "filings": {
   "items": [
    {
+    "date": "2026.12.21",
+    "title": "투자판단관련주요경영사항(임상시험계획승인신청) (BCMA 항체약물 접합체 (ADC) LCB43의 제 1a/1b상 임상시험의 미국 임상시험계획(IND) 승인 신청)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221900434",
+    "key": true
+   },
+   {
     "date": "2026.12.11",
     "title": "대표이사변경",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211900854",
@@ -349,13 +355,13 @@
  "calendar_src": [
   "dart"
  ],
- "as_of": "2026-12-21",
+ "as_of": "2026-12-22",
  "generated": {
   "auto": true,
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-12-21T09:41:51+09:00"
+  "built_at": "2026-12-22T11:58:59+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -436,6 +442,20 @@
     "op": -28.3,
     "ni": -81.8,
     "margin": -66.7
+   },
+   {
+    "p": "3Q22",
+    "f": "2022-11-14",
+    "b": "CFS",
+    "op": -97.2,
+    "ni": -32.7
+   },
+   {
+    "p": "4Q22",
+    "f": "2023-08-31",
+    "b": "CFS",
+    "op": -246.8,
+    "ni": -255.0
    },
    {
     "p": "1Q23",
@@ -598,6 +618,12 @@
   },
   "filings": [
    {
+    "date": "2026.12.21",
+    "title": "투자판단관련주요경영사항(임상시험계획승인신청) (BCMA 항체약물 접합체 (ADC) LCB43의 제 1a/1b상 임상시험의 미국 임상시험계획(IND) 승인 신청)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221900434",
+    "key": true
+   },
+   {
     "date": "2026.12.11",
     "title": "대표이사변경",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211900854",
@@ -648,7 +674,7 @@
    }
   ],
   "basis": "CFS",
-  "basis_dropped": 2,
+  "basis_dropped": 6,
   "filed": "2026-11-13",
   "bs_x": {
    "debt": 297.0,

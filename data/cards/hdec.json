@@ -614,6 +614,36 @@
  "filings": {
   "items": [
    {
+    "date": "2026.12.21",
+    "title": "중대재해발생",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221800826",
+    "key": false
+   },
+   {
+    "date": "2026.12.21",
+    "title": "특수관계인에대한부동산임대",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221000338",
+    "key": false
+   },
+   {
+    "date": "2026.12.21",
+    "title": "특수관계인으로부터부동산임차",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221000335",
+    "key": false
+   },
+   {
+    "date": "2026.12.21",
+    "title": "특수관계인에대한출자",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221000332",
+    "key": false
+   },
+   {
+    "date": "2026.12.21",
+    "title": "[기재정정]단일판매ㆍ공급계약체결",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221800428",
+    "key": true
+   },
+   {
     "date": "2026.12.18",
     "title": "단일판매ㆍ공급계약체결",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218800520",
@@ -641,36 +671,6 @@
     "date": "2026.12.14",
     "title": "기타경영사항(자율공시)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261214800624",
-    "key": false
-   },
-   {
-    "date": "2026.12.10",
-    "title": "[기재정정]영업정지(종속회사의주요경영사항)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210800479",
-    "key": true
-   },
-   {
-    "date": "2026.12.07",
-    "title": "[기재정정]단일판매ㆍ공급계약체결",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261207800852",
-    "key": true
-   },
-   {
-    "date": "2026.12.07",
-    "title": "투자판단관련주요경영사항",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261207800245",
-    "key": true
-   },
-   {
-    "date": "2026.12.04",
-    "title": "단일판매ㆍ공급계약체결",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204800252",
-    "key": true
-   },
-   {
-    "date": "2026.12.01",
-    "title": "기타경영사항(자율공시)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261201800508",
     "key": false
    }
   ],
@@ -1139,7 +1139,7 @@
   "manual": true,
   "reviewed": false,
   "ai_assisted": true,
-  "built_at": "2026-12-20T09:17:59+09:00"
+  "built_at": "2026-12-22T11:58:59+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -1220,6 +1220,78 @@
     "op": 4082.6,
     "ni": 3413.9,
     "margin": 7.6
+   },
+   {
+    "p": "1Q21",
+    "f": "2021-05-17",
+    "b": "CFS",
+    "rev": 41495.7,
+    "op": 2009.0,
+    "ni": 1944.3,
+    "margin": 4.8
+   },
+   {
+    "p": "2Q21",
+    "f": "2021-08-17",
+    "b": "CFS",
+    "rev": 43835.3,
+    "op": 1409.7,
+    "ni": 849.3,
+    "margin": 3.2
+   },
+   {
+    "p": "3Q21",
+    "f": "2021-11-15",
+    "b": "CFS",
+    "rev": 43519.5,
+    "op": 2203.6,
+    "ni": 1483.8,
+    "margin": 5.1
+   },
+   {
+    "p": "4Q21",
+    "f": "2022-03-25",
+    "b": "CFS",
+    "rev": 51804.8,
+    "op": 1912.7,
+    "ni": 1266.3,
+    "margin": 3.7
+   },
+   {
+    "p": "1Q22",
+    "f": "2022-05-16",
+    "b": "CFS",
+    "rev": 41453.0,
+    "op": 1714.8,
+    "ni": 1831.1,
+    "margin": 4.1
+   },
+   {
+    "p": "2Q22",
+    "f": "2022-08-16",
+    "b": "CFS",
+    "rev": 55794.5,
+    "op": 1754.1,
+    "ni": 2249.4,
+    "margin": 3.1
+   },
+   {
+    "p": "3Q22",
+    "f": "2022-11-14",
+    "b": "CFS",
+    "rev": 54308.4,
+    "op": 1537.1,
+    "ni": 2348.0,
+    "margin": 2.8
+   },
+   {
+    "p": "4Q22",
+    "f": "2023-03-15",
+    "b": "CFS",
+    "rev": 60834.9,
+    "op": 743.1,
+    "ni": -1719.7,
+    "margin": 1.2
    },
    {
     "p": "1Q23",
@@ -1414,6 +1486,36 @@
   },
   "filings": [
    {
+    "date": "2026.12.21",
+    "title": "중대재해발생",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221800826",
+    "key": false
+   },
+   {
+    "date": "2026.12.21",
+    "title": "특수관계인에대한부동산임대",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221000338",
+    "key": false
+   },
+   {
+    "date": "2026.12.21",
+    "title": "특수관계인으로부터부동산임차",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221000335",
+    "key": false
+   },
+   {
+    "date": "2026.12.21",
+    "title": "특수관계인에대한출자",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221000332",
+    "key": false
+   },
+   {
+    "date": "2026.12.21",
+    "title": "[기재정정]단일판매ㆍ공급계약체결",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221800428",
+    "key": true
+   },
+   {
     "date": "2026.12.18",
     "title": "단일판매ㆍ공급계약체결",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218800520",
@@ -1454,36 +1556,6 @@
     "title": "[기재정정]단일판매ㆍ공급계약체결",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261207800852",
     "key": true
-   },
-   {
-    "date": "2026.12.07",
-    "title": "투자판단관련주요경영사항",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261207800245",
-    "key": true
-   },
-   {
-    "date": "2026.12.04",
-    "title": "단일판매ㆍ공급계약체결",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204800252",
-    "key": true
-   },
-   {
-    "date": "2026.12.01",
-    "title": "기타경영사항(자율공시)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261201800508",
-    "key": false
-   },
-   {
-    "date": "2026.11.30",
-    "title": "[기재정정]단일판매ㆍ공급계약체결(자율공시)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130800330",
-    "key": true
-   },
-   {
-    "date": "2026.11.27",
-    "title": "기타경영사항(종속회사의주요경영사항)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127800797",
-    "key": false
    }
   ],
   "calendar": [

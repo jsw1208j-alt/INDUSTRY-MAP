@@ -289,6 +289,12 @@
  "filings": {
   "items": [
    {
+    "date": "2026.12.21",
+    "title": "현금ㆍ현물배당결정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221900459",
+    "key": true
+   },
+   {
     "date": "2026.12.16",
     "title": "주주명부폐쇄기간또는기준일설정",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216901124",
@@ -340,13 +346,13 @@
  "calendar_src": [
   "dart"
  ],
- "as_of": "2026-12-21",
+ "as_of": "2026-12-22",
  "generated": {
   "auto": true,
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-12-21T09:41:53+09:00"
+  "built_at": "2026-12-22T11:58:59+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -392,6 +398,60 @@
    }
   ],
   "qhist": [
+   {
+    "p": "3Q21",
+    "f": "2021-11-15",
+    "b": "OFS",
+    "rev": 909.0,
+    "op": 130.0,
+    "ni": 89.3,
+    "margin": 14.3
+   },
+   {
+    "p": "4Q21",
+    "f": "2022-08-16",
+    "b": "OFS",
+    "rev": 1235.4,
+    "op": 85.2,
+    "ni": 51.0,
+    "margin": 6.9
+   },
+   {
+    "p": "1Q22",
+    "f": "2022-05-13",
+    "b": "OFS",
+    "rev": 887.6,
+    "op": 77.6,
+    "ni": 42.7,
+    "margin": 8.7
+   },
+   {
+    "p": "2Q22",
+    "f": "2022-08-16",
+    "b": "OFS",
+    "rev": 1053.9,
+    "op": 108.6,
+    "ni": 75.4,
+    "margin": 10.3
+   },
+   {
+    "p": "3Q22",
+    "f": "2022-11-14",
+    "b": "OFS",
+    "rev": 1038.0,
+    "op": 134.6,
+    "ni": 79.5,
+    "margin": 13.0
+   },
+   {
+    "p": "4Q22",
+    "f": "2023-03-20",
+    "b": "OFS",
+    "rev": 881.0,
+    "op": 60.9,
+    "ni": 61.9,
+    "margin": 6.9
+   },
    {
     "p": "1Q23",
     "f": "2023-05-12",
@@ -565,6 +625,12 @@
   },
   "filings": [
    {
+    "date": "2026.12.21",
+    "title": "현금ㆍ현물배당결정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221900459",
+    "key": true
+   },
+   {
     "date": "2026.12.16",
     "title": "주주명부폐쇄기간또는기준일설정",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216901124",
@@ -603,7 +669,7 @@
    }
   ],
   "basis": "OFS",
-  "basis_dropped": 9,
+  "basis_dropped": 7,
   "filed": "2026-11-16",
   "bs_x": {
    "debt": 1420.0,

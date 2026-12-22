@@ -234,6 +234,12 @@
  "filings": {
   "items": [
    {
+    "date": "2026.12.21",
+    "title": "투자판단관련주요경영사항 (ABL001(Tovecimig) 관련 마일스톤 기술료 수령)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221900202",
+    "key": true
+   },
+   {
     "date": "2026.12.11",
     "title": "주주명부폐쇄기간또는기준일설정",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211901335",
@@ -283,13 +289,13 @@
  "calendar_src": [
   "dart"
  ],
- "as_of": "2026-12-21",
+ "as_of": "2026-12-22",
  "generated": {
   "auto": true,
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-12-21T09:41:51+09:00"
+  "built_at": "2026-12-22T11:58:59+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -334,6 +340,15 @@
    }
   ],
   "qhist": [
+   {
+    "p": "4Q22",
+    "f": "2023-03-15",
+    "b": "CFS",
+    "rev": 99.0,
+    "op": -112.8,
+    "ni": -178.2,
+    "margin": -113.9
+   },
    {
     "p": "1Q23",
     "f": "2023-05-15",
@@ -502,6 +517,12 @@
   },
   "filings": [
    {
+    "date": "2026.12.21",
+    "title": "투자판단관련주요경영사항 (ABL001(Tovecimig) 관련 마일스톤 기술료 수령)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221900202",
+    "key": true
+   },
+   {
     "date": "2026.12.11",
     "title": "주주명부폐쇄기간또는기준일설정",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211901335",
@@ -528,7 +549,7 @@
    }
   ],
   "basis": "CFS",
-  "basis_dropped": 4,
+  "basis_dropped": 9,
   "filed": "2026-11-16",
   "bs_x": {
    "debt": 550.0,

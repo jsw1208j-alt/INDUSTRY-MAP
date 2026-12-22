@@ -2,10 +2,26 @@
 
 - 지시서: HEF-D01-G5B-EXECUTION-001 v1.1
 - 브랜치: `research/hef-d01-g5b-collection` (main 병합 없음, Gate 5-A 결함 수정 브랜치 변경 없음)
-- 영구 저장소: GitHub Release `g5b-raw-v1` (묶음 49개, 원천 파일 3,616개, 41.4MB)
-- 작성: 2026-12-13 (UTC 13:40 기준)
-- **판정: PARTIAL_COMPLETED.** 공시 목록 단계는 전체 대상에 대해 끝났고, 전 판본 원문·원본 XBRL 전체 수집과 보조 자료(D)는 하루 호출 한도와 저장 용량 때문에 다음 단계로 남음.
+- 영구 저장소: GitHub Release `g5b-raw-v1` (묶음 403개, 원천 파일 67,025개, 11,550,168,303바이트)
+- 갱신: 2026-12-22 (원본 XBRL 전량 단계 종료 반영). 첫 작성 2026-12-13
+- **판정: PARTIAL_COMPLETED.** 공시 목록(4,024곳)과 사업·반기보고서 원본 XBRL 전 판본(71,148건)은 상태 100% 기록·무결성·전량 복원까지 끝남. 전 판본 원문, 분기보고서 XBRL, 보조 자료(D), KRX 식별 이력(C)은 아직 수집 전이라 Gate 5-B 전체는 부분 완료.
 - **Gate 5-A: HOLD 유지.** 이 작업은 5-A 판정, M1~M4 연결, 제품 적용을 바꾸지 않음.
+
+## 0. 원본 XBRL 전량 단계 (2026-12-14 ~ 12-21)
+| 항목 | 결과 |
+|---|---|
+| 대상 | 사업(11011)·반기(11012)보고서의 최초·정정·첨부 전 판본 71,148건, 법인 3,476곳 |
+| 상태 기록 | 71,148/71,148 (100%). 받음 63,416(89.1%), DART 파일 없음(014) 7,732, 미완 0 |
+| 파일 없음 재확인 | 대상 소진 뒤 7,732건을 한 번 더 호출(xbrl_recheck): 7,732건 모두 다시 014 |
+| 기간 기준 확보율 | 법인·보고서·대상 기간 59,609개 중 XBRL 1개 이상 확보 53,973개(90.5%). 사업 27,111/30,745, 반기 26,862/28,864 |
+| 파일 없음 분류 | 같은 기간 다른 판본에서 확보 735, 다른 판본도 모두 없음 2,447, 판본이 하나뿐 4,550. 판본 종류: 최초 5,527, 기재정정 1,312, 첨부정정 710, 첨부추가 183. 원인은 추정하지 않음(G5B_XBRL_NODATA_CLASSIFICATION.csv) |
+| XBRL 없는 법인 | 3,476곳 중 334곳은 어느 기간에도 XBRL 없음(연결 미확정 261, 주식코드만 71, 연결 확인 2) |
+| 호출 | G5B 전체 83,077회(재시도 포함). 한국 시간 하루 1만 회 상한을 지킴, 키 차단·인증 오류 0 |
+| 실행 | GitHub Actions 실행 49330129374(작업 72개 연쇄) 등. 자정 이후 몫을 받고 다음 자정까지 대기 |
+| 무결성 | verify.py verdict PASS: 중복 완료 0, 저장 안 된 원문 0, 원장·매니페스트 해시 불일치 0, 복원 미확인 0 |
+| 전량 복원 | 2026-12-22: Release 묶음 403개(11,550,168,303바이트)를 하나씩 내려받아 묶음 해시와 안의 원천 파일 67,025개 해시를 모두 다시 계산, 빠진 파일·매니페스트 밖 파일 포함 문제 0건, verdict PASS (G5B_FULL_RESTORE_REPORT_20261222.json) |
+| 독립감사 대응 | HND-IA-20261215-001 지적 XBRL-IA-01~05 수정(G5B_AUDIT_RESPONSE_HND-IA-20261215-001_KO.md). 수정 뒤 매일 점검 통과 |
+| 용량·속도 | 받은 XBRL 평균 약 186KB(시범 추정 120KB보다 큼). 한국 시간 낮에는 연결당 건당 약 17초로 느려 자정 이후 몰아 받음 |
 
 ## 1. 단계별 결과
 | 단계 | 결과 |
@@ -20,7 +36,7 @@
 | G5B-3 실패 복구 | 일시 오류 0건 남음. 014 를 일시 오류로 잘못 분류해 1건을 53번 다시 부른 수집기 결함을 고치고 시험 추가(7건 통과) |
 | G5B-4 무결성 | 영구 저장소 49개 묶음 전부 내려받아 3,616개 파일 해시 재검증: 문제 0, 중복 완료 0, 미보존 0 |
 
-## 2. 10절 종결 기준 대비
+## 2. 10절 종결 기준 대비 (12-13 목록 단계 기준, 원본 XBRL 단계는 0절)
 | 기준 | 상태 |
 |---|---|
 | 수집 상태 기록 100% | 공시 목록 4,024/4,024. 요청한 원문 98/98, XBRL 16/16 종결 기록. 전 판본 원문·XBRL 전체는 미요청 |
@@ -35,13 +51,13 @@
 ## 3. 다음 단계에 필요한 것 (미수집 범위)
 | 범위 | 호출 수 | 예상 용량 | 비고 |
 |---|---|---|---|
-| 원본 XBRL: 사업·반기보고서 전 판본 | 약 71,000 | 약 4GB(시범 기준 44% 존재, 건당 약 120KB) | 분기보고서는 1분기·3분기 구분(보고서코드)을 확정할 근거를 먼저 만들어야 함 |
+| ~~원본 XBRL: 사업·반기보고서 전 판본~~ | 끝남(0절) | 11.8GB | 분기보고서는 1분기·3분기 구분(보고서코드)을 확정할 근거를 먼저 만들어야 함 |
 | 전 판본 원문(document.xml) | 약 133,000 | 약 50GB(B2 표본 건당 약 400KB) | 저장 위치를 정해야 함 |
 | 보조 자료(D) | 사업보고서 기준 약 22만 | 작음 | G5B_AUX_D_SCOPE_KO.md |
 OpenDART 키 하루 한도(통상 2만 호출)를 기존 수집 작업과 함께 쓰므로, 하루 1만~1.5만 호출로 나누면 XBRL 약 5~7일, 원문 약 9~13일이 걸림.
 
 ## 4. 열린 과제
-G5B_OPEN_ISSUES.csv 의 G5B-OI-01~13. 주요 항목: 기존 키 사용(A11 열림), 철회 공시는 목록 API 에 없음, 주식코드 변경 이력은 DART API 밖(KRX 자료 필요), 연결 미확정 669곳은 연구 연결 금지 상태 유지, 효성 원문 1건 결손, 정기공시 목록이 빈 512곳.
+G5B_OPEN_ISSUES.csv 의 G5B-OI-01~16. 주요 항목: 기존 키 사용(A11 열림), 철회 공시는 목록 API 에 없음, 주식코드 변경 이력은 DART API 밖(KRX 자료 필요), 연결 미확정 669곳은 연구 연결 금지 상태 유지, 효성 원문 1건 결손, 정기공시 목록이 빈 512곳.
 
 ## 5. 산출물
-G5B_TARGET_UNIVERSE.csv, G5B_STOCK_OBSERVATION_LEDGER.csv, G5B_IDENTITY_UNRESOLVED.csv, G5B_COLLECTION_LEDGER.csv, G5B_FAILURE_LEDGER.csv, G5B_SOURCE_MANIFEST.csv, G5B_ASSET_MANIFEST.csv, G5B_MISSING_SOURCE_LEDGER.csv, G5B_RECEIPT_INDEX.csv.gz, G5B_RECEIPT_INDEX_SUMMARY.json, G5B_CHECKPOINT.json, G5B_API_USAGE_REPORT.json(총 4,203 호출), G5B_INTEGRITY_REPORT.json, G5B_RUNS.jsonl, G5B_OPEN_ISSUES.csv, SHA256SUMS.txt. 코드와 문서는 `research/hef_d01/g5b/`(collect.py, persist.py, verify.py, receipts.py, universe.py, sha256sums.py, run_request.sh, 시험, G5B_REPRODUCE.md, G5B_RESTORE_GUIDE_KO.md, G5B_AUX_D_SCOPE_KO.md).
+G5B_TARGET_UNIVERSE.csv, G5B_STOCK_OBSERVATION_LEDGER.csv, G5B_IDENTITY_UNRESOLVED.csv, G5B_COLLECTION_LEDGER.csv, G5B_FAILURE_LEDGER.csv, G5B_SOURCE_MANIFEST.csv, G5B_ASSET_MANIFEST.csv, G5B_MISSING_SOURCE_LEDGER.csv, G5B_RECEIPT_INDEX.csv.gz, G5B_RECEIPT_INDEX_SUMMARY.json, G5B_CHECKPOINT.json, G5B_API_USAGE_REPORT.json(총 83,077 호출), G5B_INTEGRITY_REPORT.json, G5B_FULL_RESTORE_REPORT_20261215.json, G5B_FULL_RESTORE_REPORT_20261222.json, G5B_XBRL_NODATA_CLASSIFICATION.csv, G5B_AUDIT_RESPONSE_HND-IA-20261215-001_KO.md, G5B_RUNS.jsonl, G5B_OPEN_ISSUES.csv, SHA256SUMS.txt. 코드와 문서는 `research/hef_d01/g5b/`(collect.py, persist.py, verify.py, classify_nodata.py, make_xbrl_targets.py, daily_usage.py, receipts.py, universe.py, sha256sums.py, run_request.sh, 시험, G5B_REPRODUCE.md, G5B_RESTORE_GUIDE_KO.md, G5B_AUX_D_SCOPE_KO.md).

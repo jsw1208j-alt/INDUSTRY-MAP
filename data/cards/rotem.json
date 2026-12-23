@@ -379,6 +379,24 @@
  "filings": {
   "items": [
    {
+    "date": "2026.12.22",
+    "title": "기타경영사항(자율공시)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222800660",
+    "key": false
+   },
+   {
+    "date": "2026.12.22",
+    "title": "단일판매ㆍ공급계약체결",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222800612",
+    "key": true
+   },
+   {
+    "date": "2026.12.21",
+    "title": "약관에의한금융거래시계열금융회사의거래상대방의공시",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221000126",
+    "key": false
+   },
+   {
     "date": "2026.12.18",
     "title": "단일판매ㆍ공급계약체결",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218800695",
@@ -419,24 +437,6 @@
     "title": "[기재정정]단일판매ㆍ공급계약체결",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261117800497",
     "key": true
-   },
-   {
-    "date": "2026.11.16",
-    "title": "분기보고서 (2026.09)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001138",
-    "key": false
-   },
-   {
-    "date": "2026.11.10",
-    "title": "의결권대리행사권유참고서류",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261110000372",
-    "key": false
-   },
-   {
-    "date": "2026.11.10",
-    "title": "주주총회소집공고",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261110000360",
-    "key": false
    }
   ],
   "note": "최근 90일 공시(임원 지분 신고처럼 매일 반복되는 공시는 뺌). '주요'는 실적·계약·배당·자사주·증자 같은 공시. 눌러서 원문을 본다."
@@ -460,13 +460,13 @@
  "calendar_src": [
   "dart"
  ],
- "as_of": "2026-12-22",
+ "as_of": "2026-12-23",
  "generated": {
   "auto": true,
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-12-22T11:51:26+09:00"
+  "built_at": "2026-12-23T10:48:23+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -547,6 +547,78 @@
     "op": 288.5,
     "ni": 154.7,
     "margin": 3.4
+   },
+   {
+    "p": "1Q19",
+    "f": "2019-05-15",
+    "b": "CFS",
+    "rev": 5902.3,
+    "op": 11.5,
+    "ni": 74.2,
+    "margin": 0.2
+   },
+   {
+    "p": "2Q19",
+    "f": "2019-08-14",
+    "b": "CFS",
+    "rev": 6318.7,
+    "op": -382.7,
+    "ni": -571.9,
+    "margin": -6.1
+   },
+   {
+    "p": "3Q19",
+    "f": "2019-11-14",
+    "b": "CFS",
+    "rev": 6372.5,
+    "op": -965.8,
+    "ni": -1175.4,
+    "margin": -15.2
+   },
+   {
+    "p": "4Q19",
+    "f": "2020-03-30",
+    "b": "CFS",
+    "rev": 5999.9,
+    "op": -1462.2,
+    "ni": -1883.8,
+    "margin": -24.4
+   },
+   {
+    "p": "1Q20",
+    "f": "2020-05-15",
+    "b": "CFS",
+    "rev": 6704.5,
+    "op": 116.7,
+    "ni": -74.1,
+    "margin": 1.7
+   },
+   {
+    "p": "2Q20",
+    "f": "2020-08-14",
+    "b": "CFS",
+    "rev": 6566.4,
+    "op": 255.9,
+    "ni": 244.7,
+    "margin": 3.9
+   },
+   {
+    "p": "3Q20",
+    "f": "2020-11-16",
+    "b": "CFS",
+    "rev": 6932.4,
+    "op": 311.4,
+    "ni": 45.7,
+    "margin": 4.5
+   },
+   {
+    "p": "4Q20",
+    "f": "2021-06-02",
+    "b": "CFS",
+    "rev": 7649.9,
+    "op": 136.6,
+    "ni": 7.8,
+    "margin": 1.8
    },
    {
     "p": "1Q23",
@@ -741,6 +813,24 @@
   },
   "filings": [
    {
+    "date": "2026.12.22",
+    "title": "기타경영사항(자율공시)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222800660",
+    "key": false
+   },
+   {
+    "date": "2026.12.22",
+    "title": "단일판매ㆍ공급계약체결",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222800612",
+    "key": true
+   },
+   {
+    "date": "2026.12.21",
+    "title": "약관에의한금융거래시계열금융회사의거래상대방의공시",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221000126",
+    "key": false
+   },
+   {
     "date": "2026.12.18",
     "title": "단일판매ㆍ공급계약체결",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218800695",
@@ -792,24 +882,6 @@
     "date": "2026.11.10",
     "title": "의결권대리행사권유참고서류",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261110000372",
-    "key": false
-   },
-   {
-    "date": "2026.11.10",
-    "title": "주주총회소집공고",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261110000360",
-    "key": false
-   },
-   {
-    "date": "2026.10.21",
-    "title": "단일판매ㆍ공급계약체결",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261021800516",
-    "key": true
-   },
-   {
-    "date": "2026.10.19",
-    "title": "주주명부폐쇄기간또는기준일설정",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261019800593",
     "key": false
    }
   ],

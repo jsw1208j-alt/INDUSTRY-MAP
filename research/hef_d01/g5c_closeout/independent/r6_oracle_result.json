@@ -1,0 +1,327 @@
+{
+  "approval": false,
+  "scope": "Independently designed two-item fixture oracle; explicit proof is synthesized only, not certified operation.",
+  "synthetic_controls_count": 45,
+  "actual_cutoffs_count": 6,
+  "permutation_controls": 24,
+  "prefix_invariance_control": true,
+  "source_case_manifest_sha256": "2e8a70849f58f3c60e70883d32d82f134d5fdc612f22c9ffa9f83dfbb402e99b",
+  "actual_controls": [
+    {
+      "name": "EnerTork date-only original & both same-day amendments invisible",
+      "cutoff": "2023-08-14T23:59:59.999999+09:00",
+      "scope": "real_pinned_archive_no_effect_admission",
+      "status": "NO_VISIBLE",
+      "head": null
+    },
+    {
+      "name": "EnerTork after midnight no admitted complete effect",
+      "cutoff": "2023-08-15T00:00:00+09:00",
+      "scope": "real_pinned_archive_no_effect_admission",
+      "status": "HOLD_ORDER_UNPROVEN",
+      "head": null
+    },
+    {
+      "name": "EnerTork pre-public minutes via UTC representation",
+      "cutoff": "2023-08-14T14:59:59.999999Z",
+      "scope": "real_pinned_archive_no_effect_admission",
+      "status": "NO_VISIBLE",
+      "head": null
+    },
+    {
+      "name": "EnerTork actual system lack historical collection truth",
+      "cutoff": "2023-08-15T00:00:00+09:00",
+      "scope": "real_pinned_archive_no_effect_admission",
+      "status": "HOLD_UNRECORDED_SYSTEM_FILINGS",
+      "head": null
+    },
+    {
+      "name": "EnerTork later archive date does not unlock lineage",
+      "cutoff": "2024-04-05T00:00:00+09:00",
+      "scope": "real_pinned_archive_no_effect_admission",
+      "status": "HOLD_ORDER_UNPROVEN",
+      "head": null
+    },
+    {
+      "name": "Hy-lok true original at midnight prior to amendment",
+      "cutoff": "2024-03-15T00:00:00+09:00",
+      "scope": "real_pinned_archive_no_effect_admission",
+      "status": "RESEARCH_SELECTED_ONLY",
+      "head": "20240314000793"
+    }
+  ],
+  "synthetic_controls": [
+    {
+      "name": "root_visible_on_next_midnight",
+      "status": "RESEARCH_SELECTED_ONLY",
+      "head": "20240330000001",
+      "scope": "synthetic"
+    },
+    {
+      "name": "root_date_only_same_day_excluded",
+      "status": "NO_VISIBLE",
+      "head": null,
+      "scope": "synthetic"
+    },
+    {
+      "name": "omit_intermediate_visible_public_row",
+      "status": "HOLD_INCOMPLETE_PREFIX",
+      "head": null,
+      "scope": "synthetic"
+    },
+    {
+      "name": "complete_partial_changes_and_attested_carry",
+      "status": "RESEARCH_SELECTED_ONLY",
+      "head": "20240331000002",
+      "scope": "synthetic"
+    },
+    {
+      "name": "assume_partial_package_without_separate_proof",
+      "status": "HOLD_EFFECT_UNPROVEN",
+      "head": null,
+      "scope": "synthetic"
+    },
+    {
+      "name": "partial_incomplete_affected_declaration",
+      "status": "HOLD_AFFECTED_SET_INCOMPLETE",
+      "head": null,
+      "scope": "synthetic"
+    },
+    {
+      "name": "partial_incomplete_carry_evidence",
+      "status": "HOLD_UNPROVED_CARRY_FORWARD",
+      "head": null,
+      "scope": "synthetic"
+    },
+    {
+      "name": "value_not_within_affected_set",
+      "status": "HOLD_UNPROVED_CARRY_FORWARD",
+      "head": null,
+      "scope": "synthetic"
+    },
+    {
+      "name": "wrong_scope_proof_no_default_cfs_to_ofs",
+      "status": "HOLD_EFFECT_UNPROVEN",
+      "head": null,
+      "scope": "synthetic"
+    },
+    {
+      "name": "adapted_filing_supplied_flag_not_registry",
+      "status": "HOLD_EFFECT_UNPROVEN",
+      "head": null,
+      "scope": "synthetic"
+    },
+    {
+      "name": "pinned_parent_hash_not_equal",
+      "status": "HOLD_DIGEST_BINDING",
+      "head": null,
+      "scope": "synthetic"
+    },
+    {
+      "name": "wrong_parent_not_visible",
+      "status": "HOLD_TARGET",
+      "head": null,
+      "scope": "synthetic"
+    },
+    {
+      "name": "later_publisher_cannot_backfill_earlier_cutoff",
+      "status": "HOLD_EFFECT_UNPROVEN",
+      "head": null,
+      "scope": "synthetic"
+    },
+    {
+      "name": "second_partial_keeps_origin_per_item",
+      "status": "RESEARCH_SELECTED_ONLY",
+      "head": "20240401000003",
+      "scope": "synthetic"
+    },
+    {
+      "name": "partial_explicit_null_not_legacy_carry",
+      "status": "RESEARCH_SELECTED_ONLY",
+      "head": "20240331000002",
+      "scope": "synthetic"
+    },
+    {
+      "name": "whole_restatement_missing_is_null_no_old_carry",
+      "status": "RESEARCH_SELECTED_ONLY",
+      "head": "20240401000006",
+      "scope": "synthetic"
+    },
+    {
+      "name": "full_declares_partial_fields",
+      "status": "HOLD_SCOPE",
+      "head": null,
+      "scope": "synthetic"
+    },
+    {
+      "name": "withdraw_amendment_without_reactivation_documents",
+      "status": "HOLD_PREDECESSOR_REACTIVATION_PROOF",
+      "head": null,
+      "scope": "synthetic"
+    },
+    {
+      "name": "withdraw_amendment_explicit_parent_restore",
+      "status": "RESEARCH_RESTORED_WITHDRAWAL",
+      "head": "20240330000001",
+      "scope": "synthetic"
+    },
+    {
+      "name": "withdraw_original_extinguishes_chain",
+      "status": "WITHDRAWN_WHOLE_CHAIN",
+      "head": null,
+      "scope": "synthetic"
+    },
+    {
+      "name": "withdraw_amendment_with_inexact_parent",
+      "status": "HOLD_PREDECESSOR_REACTIVATION_PROOF",
+      "head": null,
+      "scope": "synthetic"
+    },
+    {
+      "name": "same_exact_withdrawal_still_excluded",
+      "status": "RESEARCH_SELECTED_ONLY",
+      "head": "20240331000002",
+      "scope": "synthetic"
+    },
+    {
+      "name": "original_withdrawal_then_unproven_full_no_revive",
+      "status": "WITHDRAWN_WHOLE_CHAIN",
+      "head": null,
+      "scope": "synthetic"
+    },
+    {
+      "name": "two_originals_do_not_resolve_by_sort",
+      "status": "HOLD_ORIGINAL_NOT_UNIQUE",
+      "head": null,
+      "scope": "synthetic"
+    },
+    {
+      "name": "later_full_not_legal_identity_resolution",
+      "status": "HOLD_ORIGINAL_NOT_UNIQUE",
+      "head": null,
+      "scope": "synthetic"
+    },
+    {
+      "name": "exact_same_instant_both_excluded",
+      "status": "RESEARCH_SELECTED_ONLY",
+      "head": "20240330000001",
+      "scope": "synthetic"
+    },
+    {
+      "name": "exact_equal_without_sequence_both_eligible_but_no_order",
+      "status": "HOLD_ORDER_UNPROVEN",
+      "head": null,
+      "scope": "synthetic"
+    },
+    {
+      "name": "exact_equal_authoritative_sequence_and_effect",
+      "status": "RESEARCH_SELECTED_ONLY",
+      "head": "20240331000005",
+      "scope": "synthetic"
+    },
+    {
+      "name": "mixed_clock_same_day_research_needs_order",
+      "status": "HOLD_ORDER_UNPROVEN",
+      "head": null,
+      "scope": "synthetic"
+    },
+    {
+      "name": "two_dated_only_with_valid_separate_order",
+      "status": "RESEARCH_SELECTED_ONLY",
+      "head": "20240331000005",
+      "scope": "synthetic"
+    },
+    {
+      "name": "bad_order_digest",
+      "status": "HOLD_BAD_ORDER_PROOF",
+      "head": null,
+      "scope": "synthetic"
+    },
+    {
+      "name": "bidirectional_equal_time_edges_conflict",
+      "status": "HOLD_ORDER_CONTRADICTION",
+      "head": null,
+      "scope": "synthetic"
+    },
+    {
+      "name": "order_proof_has_to_match_exact_clock",
+      "status": "HOLD_ORDER_CONTRADICTION",
+      "head": null,
+      "scope": "synthetic"
+    },
+    {
+      "name": "effect_cannot_be_known_before_later_precise_parent_clock",
+      "status": "HOLD_EVIDENCE_CLOCK_CONTRADICTION",
+      "head": null,
+      "scope": "synthetic"
+    },
+    {
+      "name": "later_full_reset_needs_all_candidate_ids",
+      "status": "HOLD_ORDER_UNPROVEN",
+      "head": null,
+      "scope": "synthetic"
+    },
+    {
+      "name": "later_full_reset_needs_complete_scope",
+      "status": "HOLD_ORDER_UNPROVEN",
+      "head": null,
+      "scope": "synthetic"
+    },
+    {
+      "name": "later_full_reset_bound_to_all_earlier_candidates",
+      "status": "RESEARCH_FULL_RESET",
+      "head": "20240401000006",
+      "scope": "synthetic"
+    },
+    {
+      "name": "later_full_same_day_cannot_override_without_order",
+      "status": "HOLD_ORDER_UNPROVEN",
+      "head": null,
+      "scope": "synthetic"
+    },
+    {
+      "name": "later_full_not_visible_before_public_next_day",
+      "status": "HOLD_ORDER_UNPROVEN",
+      "head": null,
+      "scope": "synthetic"
+    },
+    {
+      "name": "later_full_proof_not_yet_public",
+      "status": "HOLD_ORDER_UNPROVEN",
+      "head": null,
+      "scope": "synthetic"
+    },
+    {
+      "name": "misdated_exact_public_clock_held",
+      "status": "HOLD_BAD_EXACT_CLOCK",
+      "head": null,
+      "scope": "synthetic"
+    },
+    {
+      "name": "system_historical_collection_timestamp_missing",
+      "status": "HOLD_UNRECORDED_SYSTEM_FILINGS",
+      "head": null,
+      "scope": "synthetic"
+    },
+    {
+      "name": "proof_system_collection_equality_rejected",
+      "status": "HOLD_EFFECT_UNPROVEN",
+      "head": null,
+      "scope": "synthetic"
+    },
+    {
+      "name": "adhoc_system_grade_not_substitute_for_proof",
+      "status": "HOLD_EFFECT_UNPROVEN",
+      "head": null,
+      "scope": "synthetic"
+    },
+    {
+      "name": "system_both_facts_and_proofs_known",
+      "status": "RESEARCH_SELECTED_ONLY",
+      "head": "20240331000002",
+      "scope": "synthetic"
+    }
+  ],
+  "actual_new_partial_withdrawal_or_full_promotions": 0,
+  "release_admission": false
+}

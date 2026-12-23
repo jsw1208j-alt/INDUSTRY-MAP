@@ -1,0 +1,155 @@
+{
+ "registry": "HANDARI-M0-G5C-EFFECT-REGISTRY-1",
+ "approval": false,
+ "rule_version": "HANDARI-M0-PIT-5C-R6-1.0.0",
+ "policy": [
+  "변경 항목과 금액은 공시문 근거로만 적는다. XBRL 값 차이에서 만들지 않는다.",
+  "XBRL은 대조에만 쓴다. 등록부에 없는 차이나 금액 불일치가 있으면 규칙을 만들지 않고 보류한다.",
+  "근거가 부족한 정정은 effects에 넣지 않고 not_registered에 이유를 적는다."
+ ],
+ "effects": [
+  {
+   "family": [
+    "00413046",
+    "11011",
+    "2019.12"
+   ],
+   "child": {
+    "receipt": "20200410002837",
+    "xbrl_zip_sha256": "167d6174b7ae4899bdfcf1d4272bb08f6b66314ba1a93bf6d559a644bdd7049d"
+   },
+   "parent": {
+    "receipt": "20200330003829",
+    "xbrl_zip_sha256": "97bd49eeff221509f4cd594ca60a961cb5e35f3ea6a1ceb3aa37eb63e3783877"
+   },
+   "action": "UNAFFECTED",
+   "effective_public_day": "2020-04-10",
+   "changed": [],
+   "carried": [
+    [
+     "CFS",
+     "dart_OperatingIncomeLoss"
+    ],
+    [
+     "CFS",
+     "ifrs-full_Revenue"
+    ],
+    [
+     "OFS",
+     "dart_OperatingIncomeLoss"
+    ],
+    [
+     "OFS",
+     "ifrs-full_Revenue"
+    ]
+   ],
+   "carry_basis": "공시문이 타법인출자 현황 표만 정정했다고 적음. 네 항목의 XBRL 값도 직전 판과 같음.",
+   "evidence": {
+    "kind": "DART_CORRECTION_NOTICE",
+    "receipt": "20200410002837",
+    "url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20200410002837&dcmNo=7285056&eleId=1&offset=837&length=29494&dtd=dart3.xsd",
+    "sha256": "8c80fadad1dff411463056cb0becb47388b90bbd4896d8c5b22a24941204bd6d",
+    "statement": "정정 대상은 '타법인출자 현황' 표. 정정 사유는 '표 일부 기재 오류에 따른 부분 수정'.",
+    "recheck": "2026-12-23 재확인 못 함(실행 환경이 dart.fss.or.kr 접속을 막음). 해시와 문구는 2026-12-21 ChatGPT R6 묶음의 official_evidence.py·primary_evidence.json 기록이다."
+   }
+  },
+  {
+   "family": [
+    "00413046",
+    "11011",
+    "2019.12"
+   ],
+   "child": {
+    "receipt": "20220512000850",
+    "xbrl_zip_sha256": "93df04fbe12e2809bf16b24b2dab4809d8568f9950b8e0b0183c09da45bef435"
+   },
+   "parent": {
+    "receipt": "20200410002837",
+    "xbrl_zip_sha256": "167d6174b7ae4899bdfcf1d4272bb08f6b66314ba1a93bf6d559a644bdd7049d"
+   },
+   "action": "PARTIAL",
+   "effective_public_day": "2022-05-12",
+   "changed": [
+    {
+     "scope": "CFS",
+     "item": "dart_OperatingIncomeLoss",
+     "before_won": 378058980939,
+     "after_won": 381532472575
+    },
+    {
+     "scope": "OFS",
+     "item": "dart_OperatingIncomeLoss",
+     "before_won": 359917605596,
+     "after_won": 363391097232
+    }
+   ],
+   "carried": [
+    [
+     "CFS",
+     "ifrs-full_Revenue"
+    ],
+    [
+     "OFS",
+     "ifrs-full_Revenue"
+    ]
+   ],
+   "carry_basis": "공시문의 고정 문구 검사는 영업이익 네 금액만 확인한다. 매출이 그대로라는 것은 정정판 XBRL이 직전 판과 같은 매출을 보고한 데서 온 것이며, 공시문에서 매출 무변경 문구를 따로 확인한 것은 아니다.",
+   "evidence": {
+    "kind": "DART_CORRECTION_NOTICE",
+    "receipt": "20220512000850",
+    "url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20220512000850&dcmNo=8656792&eleId=1&offset=837&length=132874&dtd=dart3.xsd",
+    "sha256": "a7f15447a189863545ca6387c11ce7d275351f3329c1a87d95e1f66c0247690f",
+    "statement": "'재무제표 재작성'. 영업이익 연결 378,058,980,939 → 381,532,472,575원, 별도 359,917,605,596 → 363,391,097,232원.",
+    "recheck": "2026-12-23 재확인 못 함(실행 환경이 dart.fss.or.kr 접속을 막음). 해시와 문구는 2026-12-21 ChatGPT R6 묶음의 official_evidence.py·primary_evidence.json 기록이다."
+   }
+  }
+ ],
+ "not_registered": [
+  {
+   "family": [
+    "00169215",
+    "11012",
+    "2023.06"
+   ],
+   "receipts": [
+    "20230814002191",
+    "20230814002449",
+    "20240404003200"
+   ],
+   "reason": "같은 날 정정 두 건의 문서 순서는 R5에서 확인됐지만 적용 범위와 직전 판 접수번호가 공시문에 없다. 2024-04-04 판이 앞선 판들을 전부 대체한다는 근거도 없다."
+  },
+  {
+   "family": [
+    "00165060",
+    "11011",
+    "2023.12"
+   ],
+   "receipts": [
+    "20240325000794"
+   ],
+   "reason": "첨부정정의 원본 XBRL이 없다(DART 014, 재조회 포함). 재무 영향이 없다고 추정하지 않는다."
+  },
+  {
+   "family": [
+    "00299002",
+    "11011",
+    "2014.12"
+   ],
+   "receipts": [
+    "20150515002299"
+   ],
+   "reason": "네 항목 값은 최초본과 같지만 정정 범위를 적은 공시문 근거가 없다. 값이 같다는 것만으로 영향 없음을 등록하지 않는다."
+  },
+  {
+   "family": [
+    "01183407",
+    "11011",
+    "2019.12"
+   ],
+   "receipts": [
+    "20200814002636"
+   ],
+   "reason": "정정판 원본 XBRL이 없다(DART 014)."
+  }
+ ]
+}

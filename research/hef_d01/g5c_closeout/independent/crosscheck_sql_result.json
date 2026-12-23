@@ -1,0 +1,26 @@
+{
+  "approval": false,
+  "duckdb": "1.4.4",
+  "source_sha256": "5a8ad8779d3d777360f27ccd6d55813af5c54ed560404a78c10014d2bc299470",
+  "results": {
+    "clean_legacy_before_staging": [
+      [
+        77
+      ]
+    ],
+    "no_enrollment": [],
+    "past_legacy_when_only_future_orphan": [
+      [
+        77
+      ]
+    ],
+    "explicit_enrollment_with_valid_source": [
+      [
+        91
+      ]
+    ],
+    "malformed_caller_with_orphan_seed": [],
+    "non_date_cutoff_same_publication_day": [],
+    "wrong_pinned_head": []
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "version":"HANDARI-M0-PIT-5C-R6-1.0.0",
+  "status":"FROZEN_RESEARCH_SPEC",
+  "approval":false,
+  "strict_time":"Authoritative exact public timestamp < query; otherwise original source KST date becomes visible at next midnight inclusive; no ID or vendor sorting. Two authoritative exact equal timestamps remain unresolved without a separate sequence policy; this version fails closed. Precise date-only combining uses no fabricated clocks. For SYSTEM add strict pre-cutoff evidence collection/history.",
+  "scope":"Exact legal issuer, report type, period, fixed controlled fact-key set; exact source receipt and digest; no across-scope copying. Explicit verified edges alone order same-day siblings.",
+  "FULL":"Full replacement for controlled fact scope only, exactly all keys; terminal rescue of older ambiguity only with independently attested coverage of every visible other member and no withdrawal.",
+  "UNAFFECTED":"Documented out-of-scope change, full pinned equality for the controlled key set, complete explicit carry. Two identical payloads without scope/lineage evidence do not suffice.",
+  "PARTIAL":"Attested exact parent, changes and carry-forward enumerate the entire scope and are disjoint. Any gap or conflicting branch means HOLD. Current effective event and each amount source receipt are separate.",
+  "WITHDRAWAL":"Do not fall back automatically. Verified withdrawal of original closes this family, no values. Withdrawal of amendment produces no value until separately verified target and explicit complete restoration of an the immediately previous linked snapshot (source digest bound); no restoration across a prior withdrawal.",
+  "blocked":"Unknown effect, missing source, duplicate/competing original, conflict, proof clock disagreement, unmatched branch, incomplete scope, or uncertified identity/rights/quality for official use.",
+  "migration":"Research implementation in isolated DuckDB with native M0 consumers. No production or contractual publication. Legacy behavior unchanged outside enrolled universe; official FIN/F02/HIVE status separate."
+}

@@ -1,0 +1,54 @@
+{
+  "source_sha256": "180207ad36bc111af98ea5054ed980d3ee9a9bd0a217c91489ccd8e008ff86df",
+  "expected_rule": "General RESTORE previous effective not any earlier; verified original withdrawal closes whole family. A HOLD yields no values but may not implement closed lineage effect.",
+  "results": {
+    "valid_before_withdrawal": {
+      "status": "RESEARCH_VALUE",
+      "head": "20240331000003",
+      "cells": {
+        "ebit": [
+          3,
+          "20240330000002"
+        ],
+        "revenue": [
+          20,
+          "20240331000003"
+        ]
+      },
+      "approval": false
+    },
+    "explicit_immediate_predecessor": {
+      "status": "RESEARCH_VALUE",
+      "head": "20240401000004",
+      "cells": {
+        "revenue": [
+          10,
+          "20240329000001"
+        ],
+        "ebit": [
+          3,
+          "20240330000002"
+        ]
+      },
+      "approval": false
+    },
+    "non_immediate_grandparent_restore": {
+      "status": "WITHDRAWAL_EFFECT_UNVERIFIED",
+      "head": null,
+      "cells": {},
+      "approval": false
+    },
+    "original_withdrawal_after_one_amendment": {
+      "status": "ORIGINAL_WITHDRAWN",
+      "head": "20240401000004",
+      "cells": {},
+      "approval": false
+    },
+    "explicit_immediate_predecessor_wrong_hash": {
+      "status": "WITHDRAWAL_EFFECT_UNVERIFIED",
+      "head": null,
+      "cells": {},
+      "approval": false
+    }
+  }
+}

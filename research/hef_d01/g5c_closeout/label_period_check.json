@@ -1,0 +1,125 @@
+{
+ "approval": false,
+ "reading": "제목 연도는 모두 XBRL 기간과 맞다. 정정이 전년도 보고서에 잘못 연결돼 비고 표시가 어긋났을 가능성이 있으나 DART 원문으로 확인하지 못했다.",
+ "pairs": [
+  {
+   "corp_code": "00111218",
+   "marked_without_successor": {
+    "receipt": "20150331002479",
+    "title": "사업보고서 (2014.12)",
+    "rm": "정연",
+    "xbrl_period_end": "2014-12-31",
+    "title_matches_xbrl": true
+   },
+   "correction_whose_parent_is_unmarked": {
+    "receipt": "20181109000291",
+    "title": "[기재정정]사업보고서 (2015.12)",
+    "rm": "연",
+    "xbrl_period_end": "2015-12-31",
+    "title_matches_xbrl": true
+   }
+  },
+  {
+   "corp_code": "00145686",
+   "marked_without_successor": {
+    "receipt": "20190401001617",
+    "title": "사업보고서 (2018.12)",
+    "rm": "정연",
+    "xbrl_period_end": "2018-12-31",
+    "title_matches_xbrl": true
+   },
+   "correction_whose_parent_is_unmarked": {
+    "receipt": "20240314000617",
+    "title": "[기재정정]사업보고서 (2019.12)",
+    "rm": "연",
+    "xbrl_period_end": "2019-12-31",
+    "title_matches_xbrl": true
+   }
+  },
+  {
+   "corp_code": "00308559",
+   "marked_without_successor": {
+    "receipt": "20150515000808",
+    "title": "[기재정정]사업보고서 (2014.12)",
+    "rm": "정연",
+    "xbrl_period_end": "2014-12-31",
+    "title_matches_xbrl": true
+   },
+   "correction_whose_parent_is_unmarked": {
+    "receipt": "20171201000317",
+    "title": "[기재정정]사업보고서 (2016.12)",
+    "rm": "연",
+    "xbrl_period_end": "2016-12-31",
+    "title_matches_xbrl": true
+   }
+  },
+  {
+   "corp_code": "01011526",
+   "marked_without_successor": {
+    "receipt": "20220323001139",
+    "title": "사업보고서 (2021.12)",
+    "rm": "정연",
+    "xbrl_period_end": "2021-12-31",
+    "title_matches_xbrl": true
+   },
+   "correction_whose_parent_is_unmarked": {
+    "receipt": "20230825000636",
+    "title": "[기재정정]사업보고서 (2022.12)",
+    "rm": "연",
+    "xbrl_period_end": "2022-12-31",
+    "title_matches_xbrl": true
+   }
+  },
+  {
+   "corp_code": "01098792",
+   "marked_without_successor": {
+    "receipt": "20220322000967",
+    "title": "사업보고서 (2021.12)",
+    "rm": "정연",
+    "xbrl_period_end": "2021-12-31",
+    "title_matches_xbrl": true
+   },
+   "correction_whose_parent_is_unmarked": {
+    "receipt": "20250305000334",
+    "title": "[기재정정]사업보고서 (2022.12)",
+    "rm": "연",
+    "xbrl_period_end": "2022-12-31",
+    "title_matches_xbrl": true
+   }
+  },
+  {
+   "corp_code": "01370863",
+   "marked_without_successor": {
+    "receipt": "20240326000719",
+    "title": "[기재정정]사업보고서 (2023.12)",
+    "rm": "정연",
+    "xbrl_period_end": "2023-12-31",
+    "title_matches_xbrl": true
+   },
+   "correction_whose_parent_is_unmarked": {
+    "receipt": "20250814001330",
+    "title": "[기재정정]사업보고서 (2024.12)",
+    "rm": "연",
+    "xbrl_period_end": "2024-12-31",
+    "title_matches_xbrl": true
+   }
+  },
+  {
+   "corp_code": "01494118",
+   "marked_without_successor": {
+    "receipt": "20220809000215",
+    "title": "[기재정정]사업보고서 (2021.12)",
+    "rm": "정연",
+    "xbrl_period_end": "2021-12-31",
+    "title_matches_xbrl": true
+   },
+   "correction_whose_parent_is_unmarked": {
+    "receipt": "20231215000374",
+    "title": "[기재정정]사업보고서 (2022.12)",
+    "rm": "연",
+    "xbrl_period_end": "2022-12-31",
+    "title_matches_xbrl": true
+   }
+  }
+ ]
+}

@@ -1,0 +1,244 @@
+{
+  "approval": false,
+  "enertork_adjacent_top_level_xbrl_fact_key_differences": [
+    17,
+    1,
+    83
+  ],
+  "same_day_02191_vs_02449_only_diff": {
+    "key": [
+      "{http://dart.fss.or.kr/taxonomy/2019-10-01/ifrs/dart}OtherComprehensiveIncomeForStatementOfChangesInEquity",
+      "CFY2023dHYA_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_ConsolidatedMember_ifrs-full_ComponentsOfEquityAxis_ifrs-full_EquityAttributableToOwnersOfParentMember",
+      "KRW",
+      null
+    ],
+    "left": [
+      "0",
+      "0"
+    ],
+    "right": [
+      "241813901",
+      "0"
+    ]
+  },
+  "frozen_5B_commit": "70a5a31f121b3966c601db8334b0c79db0a25156",
+  "pinned_assets": {
+    "g5b_xbrlall_d01c_b0026_49267210058.tar.gz": "e8871e22808838926f4891db115b8e993f747ec9d5d6555fd2c5b521bcc8513f",
+    "g5b_listall_b0008_49105791516.tar.gz": "af4f3983f9e6f5cbbaabba031435e8ac0d6cc2be1627bd7e9b488eca3d3afec6"
+  },
+  "counts": {
+    "annual_half_year_targets": 71148,
+    "annual_half_year_groups": 59609,
+    "same_day_two_or_more_description_amendment_groups": 199,
+    "attachment_revisions": 710,
+    "attachment_additions": 902,
+    "withdrawal_titles_or_rm_flags_in_entire_index": 0
+  },
+  "by_issuer": {
+    "00169215": {
+      "issuer_as_in_frozen_list": "에너토크",
+      "report_code": "11012",
+      "period": "2023.06",
+      "list_path": "list/00169215/p001.json",
+      "list_sha256": "bcdd024c5e498b715968aa7711a0be7f882cec6bf91b5a6405fb5e2e94d7b9f2",
+      "list_row_count": 57,
+      "versions": {
+        "20230814000620": {
+          "date_KST": "20230814",
+          "title": "반기보고서 (2023.06)",
+          "rm_snapshot_annotation": "정",
+          "source_document": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230814000620",
+          "attempts": [
+            {
+              "task_type": "xbrl",
+              "status": "OK",
+              "dart_status": "000",
+              "fetched_at_utc": "2026-12-14T14:14:07Z"
+            }
+          ],
+          "zip_sha256": "feea2462e195558e56cdccbbef7826c2ee1aae2957fb2ff8828b2b6565d693b7",
+          "xbrl_instance": "00169215_2011-05-11.xbrl",
+          "xbrl_sha256": "31f62e7883360a521ca90deaddafb36d8c4ef034191646df9cf9c843c4804d7a",
+          "all_context_count": 69,
+          "sample_integer_KRW": {
+            "ifrs-full:ConsolidatedMember:OperatingIncomeLoss": 10097852,
+            "ifrs-full:SeparateMember:OperatingIncomeLoss": 122228280,
+            "ifrs-full:ConsolidatedMember:ComprehensiveIncome": 528478076,
+            "ifrs-full:SeparateMember:ComprehensiveIncome": 608415449,
+            "ifrs-full:ConsolidatedMember:OtherComprehensiveIncome": 273503555,
+            "ifrs-full:SeparateMember:OtherComprehensiveIncome": 241813901,
+            "ifrs-full:ConsolidatedMember:ProfitLoss": 254974521,
+            "ifrs-full:SeparateMember:ProfitLoss": 366601548,
+            "ifrs-full:ConsolidatedMember:Revenue": 15227398995,
+            "ifrs-full:SeparateMember:Revenue": 15227398995
+          }
+        },
+        "20230814002191": {
+          "date_KST": "20230814",
+          "title": "[기재정정]반기보고서 (2023.06)",
+          "rm_snapshot_annotation": "정",
+          "source_document": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230814002191",
+          "attempts": [
+            {
+              "task_type": "xbrl",
+              "status": "OK",
+              "dart_status": "000",
+              "fetched_at_utc": "2026-12-14T14:14:18Z"
+            }
+          ],
+          "zip_sha256": "f62e07905020679f463a73196505c60ba08015ff183943e5cc2075c38836a6ba",
+          "xbrl_instance": "00169215_2011-05-11.xbrl",
+          "xbrl_sha256": "9a8ec9d87b1b4fe4c035ed53b6e1b84655d6ef3c05479b1944a1f966a0941ae4",
+          "all_context_count": 69,
+          "sample_integer_KRW": {
+            "ifrs-full:ConsolidatedMember:OperatingIncomeLoss": 10097852,
+            "ifrs-full:SeparateMember:OperatingIncomeLoss": 122228280,
+            "ifrs-full:ConsolidatedMember:ComprehensiveIncome": 528478076,
+            "ifrs-full:SeparateMember:ComprehensiveIncome": 608415449,
+            "ifrs-full:ConsolidatedMember:OtherComprehensiveIncome": 273503555,
+            "ifrs-full:SeparateMember:OtherComprehensiveIncome": 241813901,
+            "ifrs-full:ConsolidatedMember:ProfitLoss": 254974521,
+            "ifrs-full:SeparateMember:ProfitLoss": 366601548,
+            "ifrs-full:ConsolidatedMember:Revenue": 15227398995,
+            "ifrs-full:SeparateMember:Revenue": 15227398995
+          }
+        },
+        "20230814002449": {
+          "date_KST": "20230814",
+          "title": "[기재정정]반기보고서 (2023.06)",
+          "rm_snapshot_annotation": "정",
+          "source_document": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230814002449",
+          "attempts": [
+            {
+              "task_type": "xbrl",
+              "status": "OK",
+              "dart_status": "000",
+              "fetched_at_utc": "2026-12-14T14:14:18Z"
+            }
+          ],
+          "zip_sha256": "c610182aed42214d0417958c7687974f9d4e4a2fec46cfa5355fafe116c104ac",
+          "xbrl_instance": "00169215_2011-05-11.xbrl",
+          "xbrl_sha256": "d7a30e61f16b7db5c2091ff1dbe1b51841720c2b1b029ed2a7ba44779e5b6e32",
+          "all_context_count": 69,
+          "sample_integer_KRW": {
+            "ifrs-full:ConsolidatedMember:OperatingIncomeLoss": 10097852,
+            "ifrs-full:SeparateMember:OperatingIncomeLoss": 122228280,
+            "ifrs-full:ConsolidatedMember:ComprehensiveIncome": 528478076,
+            "ifrs-full:SeparateMember:ComprehensiveIncome": 608415449,
+            "ifrs-full:ConsolidatedMember:OtherComprehensiveIncome": 273503555,
+            "ifrs-full:SeparateMember:OtherComprehensiveIncome": 241813901,
+            "ifrs-full:ConsolidatedMember:ProfitLoss": 254974521,
+            "ifrs-full:SeparateMember:ProfitLoss": 366601548,
+            "ifrs-full:ConsolidatedMember:Revenue": 15227398995,
+            "ifrs-full:SeparateMember:Revenue": 15227398995
+          }
+        },
+        "20240404003200": {
+          "date_KST": "20240404",
+          "title": "[기재정정]반기보고서 (2023.06)",
+          "rm_snapshot_annotation": "",
+          "source_document": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240404003200",
+          "attempts": [
+            {
+              "task_type": "xbrl",
+              "status": "OK",
+              "dart_status": "000",
+              "fetched_at_utc": "2026-12-14T14:14:18Z"
+            }
+          ],
+          "zip_sha256": "9a8856eae95dd787affad34645f4c56f11c90fa83139cc7cbb6b2ac7e4cfacf8",
+          "xbrl_instance": "00169215_2011-05-11.xbrl",
+          "xbrl_sha256": "ad3a37c69d15358b2f7ecf11f680dc863d217f4aa516b898d5c1a5b354275e94",
+          "all_context_count": 69,
+          "sample_integer_KRW": {
+            "ifrs-full:ConsolidatedMember:OperatingIncomeLoss": 10097852,
+            "ifrs-full:SeparateMember:OperatingIncomeLoss": 122228280,
+            "ifrs-full:ConsolidatedMember:ComprehensiveIncome": 528478076,
+            "ifrs-full:SeparateMember:ComprehensiveIncome": 608415449,
+            "ifrs-full:ConsolidatedMember:OtherComprehensiveIncome": 273503555,
+            "ifrs-full:SeparateMember:OtherComprehensiveIncome": 241813901,
+            "ifrs-full:ConsolidatedMember:ProfitLoss": 254974521,
+            "ifrs-full:SeparateMember:ProfitLoss": 366601548,
+            "ifrs-full:ConsolidatedMember:Revenue": 15227398995,
+            "ifrs-full:SeparateMember:Revenue": 15227398995
+          }
+        }
+      }
+    },
+    "00165060": {
+      "issuer_as_in_frozen_list": "하이록코리아",
+      "report_code": "11011",
+      "period": "2023.12",
+      "list_path": "list/00165060/p001.json",
+      "list_sha256": "4cbe607a55f5f35d4f0ab380acb34553418a6c5f7fdc6a6592e6ac4d68ec4c55",
+      "list_row_count": 50,
+      "versions": {
+        "20240314000793": {
+          "date_KST": "20240314",
+          "title": "사업보고서 (2023.12)",
+          "rm_snapshot_annotation": "정연",
+          "source_document": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240314000793",
+          "attempts": [
+            {
+              "task_type": "xbrl",
+              "status": "OK",
+              "dart_status": "000",
+              "fetched_at_utc": "2026-12-14T14:06:55Z"
+            }
+          ],
+          "zip_sha256": "3adac1a17f72826066fcfa856e253c4cd2ad7ef35cd3d2d1f67846855dffdf16",
+          "xbrl_instance": "entity00165060_2023-12-31.xbrl",
+          "xbrl_sha256": "e06cd1bdf73147930edbf2c29a484e2b0b13bb09b1e0ba0ed9d7ec1ae88d5eb2",
+          "all_context_count": 86,
+          "sample_integer_KRW": {
+            "ifrs-full:SeparateMember:ProfitLoss": 43675117537,
+            "ifrs-full:ConsolidatedMember:Revenue": 188839137919,
+            "ifrs-full:ConsolidatedMember:OperatingIncomeLoss": 51891524969,
+            "ifrs-full:ConsolidatedMember:OtherComprehensiveIncome": -5355203740,
+            "ifrs-full:ConsolidatedMember:ComprehensiveIncome": 42375051125,
+            "ifrs-full:ConsolidatedMember:ProfitLoss": 47730254865,
+            "ifrs-full:SeparateMember:Revenue": 170748475443,
+            "ifrs-full:SeparateMember:OperatingIncomeLoss": 46974836377,
+            "ifrs-full:SeparateMember:ComprehensiveIncome": 38068653559,
+            "ifrs-full:SeparateMember:OtherComprehensiveIncome": -5606463978
+          }
+        },
+        "20240325000794": {
+          "date_KST": "20240325",
+          "title": "[첨부정정]사업보고서 (2023.12)",
+          "rm_snapshot_annotation": "연",
+          "source_document": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240325000794",
+          "attempts": [
+            {
+              "task_type": "xbrl",
+              "status": "NO_DATA",
+              "dart_status": "014",
+              "fetched_at_utc": "2026-12-14T14:06:55Z"
+            },
+            {
+              "task_type": "xbrl_recheck",
+              "status": "NO_DATA",
+              "dart_status": "014",
+              "fetched_at_utc": "2026-12-20T15:16:16Z"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "dated_decision_oracle": {
+    "00169215": {
+      "2023-08-14": "NO_VISIBLE_FILING",
+      "2023-08-15": "VERSION_ORDER_UNPROVEN",
+      "2024-04-04": "VERSION_ORDER_UNPROVEN",
+      "2024-04-05": "20240404003200_CANDIDATE_ONLY_VERIFY_FAMILY_AND_FULL_DOCUMENT_EFFECT"
+    },
+    "00165060": {
+      "2024-03-14": "NO_VISIBLE_FILING",
+      "2024-03-15": "20240314000793",
+      "2024-03-25": "20240314000793",
+      "2024-03-26": "VERSION_EFFECT_UNPROVEN_EXACT_XBRL_NO_DATA_014"
+    }
+  },
+  "scope_limits": "Audits derived metadata at the specified pinned 5-B snapshots. Same-day official intra-day order and direct predecessor/withdrawal effectiveness not proven. KRX 2023H1 supporting document 20230814005481 specifies corrections to consolidated/separate equity-change tables, but does not map exact DART receipt. Later current-snapshot rm is not historical event evidence. No originals distributed."
+}

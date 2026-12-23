@@ -1,0 +1,2244 @@
+{
+  "approval": false,
+  "official_M0_consumption_authorized": false,
+  "M1_fin_contract_admission": false,
+  "source_sha256": {
+    "build_store.py": "f45123318f139d07e647c513bbdd5609d9212c56daf37025072869bb749ecae5",
+    "filing_evidence.py": "97dcd9a362b7ab82abfc0be12bd366fb9df6ea2f30220b02a2b79df29ed03a8c",
+    "pit_flags.py": "ed82a23613dce34865611349ad664106b2130672b00622499f08b00905b5b065",
+    "quarantine_guards.py": "20291845c81f9c9636fab49879555cc695b825341745d8266bf57a5583303966",
+    "unit_scan.py": "ae1e43e236debd07277d7c3b82c9c648a78aaf42c7ba4c77e433f2846093b078"
+  },
+  "identity_evidence": {
+    "00413046": {
+      "ticker": "068270",
+      "historical_cross_reference_is_only_for_tested_cases": true,
+      "public_date": "2018-03-12",
+      "ticker_source": "https://kind.krx.co.kr/external/2018/03/12/000072/20180312000191/00636.htm",
+      "ticker_sha256": "efc492e336e3bbdd287a84ba4c09f53affd0d74ae077e1f9160f20772b384bb1",
+      "reconfirmation_date": "2022-01-13",
+      "reconfirmation_source": "https://kind.krx.co.kr/external/2022/01/13/000306/20220113000975/00636.htm",
+      "reconfirmation_sha256": "64d161d825beb097a13fd596818c1646fd8ee15062bf63274c4ddc07d47ecd64",
+      "listing_history_source": "https://kind.krx.co.kr/external/2019/03/12/000725/20190312001852/00591.htm",
+      "listing_history_as_of": "2019-03-12",
+      "listing_history_sha256": "6716db889e4178a976a65fb0517f94fd10d22bbfcb1ee4b5fed4f352f2b71fa4",
+      "proof_scope": "BOUNDED_CORROBORATION_NOT_FULL_DB024",
+      "krx_pages": "NOT_RECHECKED_THIS_RUN"
+    },
+    "00299002": {
+      "ticker": null,
+      "hold": "NO_VERIFIED_HISTORICAL_SECURITY_EDGE_USED",
+      "holding_event_as_source": "2014-09-01",
+      "public_date": "2014-11-07",
+      "holding_source": "https://kind.krx.co.kr/external/2014/11/07/000606/20141107001337/10001.htm",
+      "holding_sha256": "18d47559352c86d52795632c8be4240e4a6d6083018be953f1cf3737217e4f89",
+      "proof_scope": "COMPANY_CLASS_CONTEXT_NOT_A_DART_RECEIPT_JOIN"
+    },
+    "01183407": {
+      "ticker": null,
+      "hold": "NO_VERIFIED_HISTORICAL_SECURITY_EDGE_USED"
+    },
+    "00169215": {
+      "ticker": null,
+      "hold": "NO_VERIFIED_HISTORICAL_SECURITY_EDGE_USED"
+    },
+    "00165060": {
+      "ticker": null,
+      "hold": "NO_VERIFIED_HISTORICAL_SECURITY_EDGE_USED"
+    }
+  },
+  "balance_fact_count": 66,
+  "balance_checks": 22,
+  "real_timed_cases": 21,
+  "native_outputs": {
+    "00413046|2020-03-30": {
+      "fact_version_replay_status": "NO_VISIBLE_FILING",
+      "native_views": {
+        "value_asof": [],
+        "strict_value_asof": [],
+        "research_eligible_value_asof": [],
+        "entity": []
+      },
+      "qc_flags": [],
+      "qc_coverage": "BALANCE_AND_MAGNITUDE_ON_SELECTED_RECEIPTS; ADJACENT_PERIOD_UNIT_SCOPE_INSUFFICIENT",
+      "identity_method": "HISTORICAL_KRX_CORROBORATION"
+    },
+    "00413046|2020-03-31": {
+      "fact_version_replay_status": "VERIFIED_XBRL_FACTS",
+      "native_views": {
+        "value_asof": [
+          [
+            "CFS",
+            "dart_OperatingIncomeLoss",
+            378058980939,
+            [
+              "20200330003829"
+            ]
+          ],
+          [
+            "CFS",
+            "ifrs-full_Revenue",
+            1128459877886,
+            [
+              "20200330003829"
+            ]
+          ],
+          [
+            "OFS",
+            "dart_OperatingIncomeLoss",
+            359917605596,
+            [
+              "20200330003829"
+            ]
+          ],
+          [
+            "OFS",
+            "ifrs-full_Revenue",
+            981870268852,
+            [
+              "20200330003829"
+            ]
+          ]
+        ],
+        "strict_value_asof": [
+          [
+            "CFS",
+            "dart_OperatingIncomeLoss",
+            378058980939,
+            [
+              "20200330003829"
+            ]
+          ],
+          [
+            "CFS",
+            "ifrs-full_Revenue",
+            1128459877886,
+            [
+              "20200330003829"
+            ]
+          ],
+          [
+            "OFS",
+            "dart_OperatingIncomeLoss",
+            359917605596,
+            [
+              "20200330003829"
+            ]
+          ],
+          [
+            "OFS",
+            "ifrs-full_Revenue",
+            981870268852,
+            [
+              "20200330003829"
+            ]
+          ]
+        ],
+        "research_eligible_value_asof": [
+          [
+            "CFS",
+            "dart_OperatingIncomeLoss",
+            378058980939,
+            [
+              "20200330003829"
+            ]
+          ],
+          [
+            "OFS",
+            "dart_OperatingIncomeLoss",
+            359917605596,
+            [
+              "20200330003829"
+            ]
+          ]
+        ],
+        "entity": [
+          [
+            "068270",
+            "UNCONFIRMED",
+            "UNCONFIRMED"
+          ]
+        ]
+      },
+      "qc_flags": [],
+      "qc_coverage": "BALANCE_AND_MAGNITUDE_ON_SELECTED_RECEIPTS; ADJACENT_PERIOD_UNIT_SCOPE_INSUFFICIENT",
+      "identity_method": "HISTORICAL_KRX_CORROBORATION"
+    },
+    "00413046|2020-04-10": {
+      "fact_version_replay_status": "VERIFIED_XBRL_FACTS",
+      "native_views": {
+        "value_asof": [
+          [
+            "CFS",
+            "dart_OperatingIncomeLoss",
+            378058980939,
+            [
+              "20200330003829"
+            ]
+          ],
+          [
+            "CFS",
+            "ifrs-full_Revenue",
+            1128459877886,
+            [
+              "20200330003829"
+            ]
+          ],
+          [
+            "OFS",
+            "dart_OperatingIncomeLoss",
+            359917605596,
+            [
+              "20200330003829"
+            ]
+          ],
+          [
+            "OFS",
+            "ifrs-full_Revenue",
+            981870268852,
+            [
+              "20200330003829"
+            ]
+          ]
+        ],
+        "strict_value_asof": [
+          [
+            "CFS",
+            "dart_OperatingIncomeLoss",
+            378058980939,
+            [
+              "20200330003829"
+            ]
+          ],
+          [
+            "CFS",
+            "ifrs-full_Revenue",
+            1128459877886,
+            [
+              "20200330003829"
+            ]
+          ],
+          [
+            "OFS",
+            "dart_OperatingIncomeLoss",
+            359917605596,
+            [
+              "20200330003829"
+            ]
+          ],
+          [
+            "OFS",
+            "ifrs-full_Revenue",
+            981870268852,
+            [
+              "20200330003829"
+            ]
+          ]
+        ],
+        "research_eligible_value_asof": [
+          [
+            "CFS",
+            "dart_OperatingIncomeLoss",
+            378058980939,
+            [
+              "20200330003829"
+            ]
+          ],
+          [
+            "OFS",
+            "dart_OperatingIncomeLoss",
+            359917605596,
+            [
+              "20200330003829"
+            ]
+          ]
+        ],
+        "entity": [
+          [
+            "068270",
+            "UNCONFIRMED",
+            "UNCONFIRMED"
+          ]
+        ]
+      },
+      "qc_flags": [],
+      "qc_coverage": "BALANCE_AND_MAGNITUDE_ON_SELECTED_RECEIPTS; ADJACENT_PERIOD_UNIT_SCOPE_INSUFFICIENT",
+      "identity_method": "HISTORICAL_KRX_CORROBORATION"
+    },
+    "00413046|2020-04-11": {
+      "fact_version_replay_status": "VERIFIED_XBRL_FACTS",
+      "native_views": {
+        "value_asof": [
+          [
+            "CFS",
+            "dart_OperatingIncomeLoss",
+            378058980939,
+            [
+              "20200410002837"
+            ]
+          ],
+          [
+            "CFS",
+            "ifrs-full_Revenue",
+            1128459877886,
+            [
+              "20200410002837"
+            ]
+          ],
+          [
+            "OFS",
+            "dart_OperatingIncomeLoss",
+            359917605596,
+            [
+              "20200410002837"
+            ]
+          ],
+          [
+            "OFS",
+            "ifrs-full_Revenue",
+            981870268852,
+            [
+              "20200410002837"
+            ]
+          ]
+        ],
+        "strict_value_asof": [
+          [
+            "CFS",
+            "dart_OperatingIncomeLoss",
+            378058980939,
+            [
+              "20200410002837"
+            ]
+          ],
+          [
+            "CFS",
+            "ifrs-full_Revenue",
+            1128459877886,
+            [
+              "20200410002837"
+            ]
+          ],
+          [
+            "OFS",
+            "dart_OperatingIncomeLoss",
+            359917605596,
+            [
+              "20200410002837"
+            ]
+          ],
+          [
+            "OFS",
+            "ifrs-full_Revenue",
+            981870268852,
+            [
+              "20200410002837"
+            ]
+          ]
+        ],
+        "research_eligible_value_asof": [
+          [
+            "CFS",
+            "dart_OperatingIncomeLoss",
+            378058980939,
+            [
+              "20200410002837"
+            ]
+          ],
+          [
+            "OFS",
+            "dart_OperatingIncomeLoss",
+            359917605596,
+            [
+              "20200410002837"
+            ]
+          ]
+        ],
+        "entity": [
+          [
+            "068270",
+            "UNCONFIRMED",
+            "UNCONFIRMED"
+          ]
+        ]
+      },
+      "qc_flags": [],
+      "qc_coverage": "BALANCE_AND_MAGNITUDE_ON_SELECTED_RECEIPTS; ADJACENT_PERIOD_UNIT_SCOPE_INSUFFICIENT",
+      "identity_method": "HISTORICAL_KRX_CORROBORATION"
+    },
+    "00413046|2020-06-30": {
+      "fact_version_replay_status": "VERIFIED_XBRL_FACTS",
+      "native_views": {
+        "value_asof": [
+          [
+            "CFS",
+            "dart_OperatingIncomeLoss",
+            378058980939,
+            [
+              "20200410002837"
+            ]
+          ],
+          [
+            "CFS",
+            "ifrs-full_Revenue",
+            1128459877886,
+            [
+              "20200410002837"
+            ]
+          ],
+          [
+            "OFS",
+            "dart_OperatingIncomeLoss",
+            359917605596,
+            [
+              "20200410002837"
+            ]
+          ],
+          [
+            "OFS",
+            "ifrs-full_Revenue",
+            981870268852,
+            [
+              "20200410002837"
+            ]
+          ]
+        ],
+        "strict_value_asof": [
+          [
+            "CFS",
+            "dart_OperatingIncomeLoss",
+            378058980939,
+            [
+              "20200410002837"
+            ]
+          ],
+          [
+            "CFS",
+            "ifrs-full_Revenue",
+            1128459877886,
+            [
+              "20200410002837"
+            ]
+          ],
+          [
+            "OFS",
+            "dart_OperatingIncomeLoss",
+            359917605596,
+            [
+              "20200410002837"
+            ]
+          ],
+          [
+            "OFS",
+            "ifrs-full_Revenue",
+            981870268852,
+            [
+              "20200410002837"
+            ]
+          ]
+        ],
+        "research_eligible_value_asof": [
+          [
+            "CFS",
+            "dart_OperatingIncomeLoss",
+            378058980939,
+            [
+              "20200410002837"
+            ]
+          ],
+          [
+            "OFS",
+            "dart_OperatingIncomeLoss",
+            359917605596,
+            [
+              "20200410002837"
+            ]
+          ]
+        ],
+        "entity": [
+          [
+            "068270",
+            "UNCONFIRMED",
+            "UNCONFIRMED"
+          ]
+        ]
+      },
+      "qc_flags": [],
+      "qc_coverage": "BALANCE_AND_MAGNITUDE_ON_SELECTED_RECEIPTS; ADJACENT_PERIOD_UNIT_SCOPE_INSUFFICIENT",
+      "identity_method": "HISTORICAL_KRX_CORROBORATION"
+    },
+    "00413046|2022-05-12": {
+      "fact_version_replay_status": "VERIFIED_XBRL_FACTS",
+      "native_views": {
+        "value_asof": [
+          [
+            "CFS",
+            "dart_OperatingIncomeLoss",
+            378058980939,
+            [
+              "20200410002837"
+            ]
+          ],
+          [
+            "CFS",
+            "ifrs-full_Revenue",
+            1128459877886,
+            [
+              "20200410002837"
+            ]
+          ],
+          [
+            "OFS",
+            "dart_OperatingIncomeLoss",
+            359917605596,
+            [
+              "20200410002837"
+            ]
+          ],
+          [
+            "OFS",
+            "ifrs-full_Revenue",
+            981870268852,
+            [
+              "20200410002837"
+            ]
+          ]
+        ],
+        "strict_value_asof": [
+          [
+            "CFS",
+            "dart_OperatingIncomeLoss",
+            378058980939,
+            [
+              "20200410002837"
+            ]
+          ],
+          [
+            "CFS",
+            "ifrs-full_Revenue",
+            1128459877886,
+            [
+              "20200410002837"
+            ]
+          ],
+          [
+            "OFS",
+            "dart_OperatingIncomeLoss",
+            359917605596,
+            [
+              "20200410002837"
+            ]
+          ],
+          [
+            "OFS",
+            "ifrs-full_Revenue",
+            981870268852,
+            [
+              "20200410002837"
+            ]
+          ]
+        ],
+        "research_eligible_value_asof": [
+          [
+            "CFS",
+            "dart_OperatingIncomeLoss",
+            378058980939,
+            [
+              "20200410002837"
+            ]
+          ],
+          [
+            "OFS",
+            "dart_OperatingIncomeLoss",
+            359917605596,
+            [
+              "20200410002837"
+            ]
+          ]
+        ],
+        "entity": [
+          [
+            "068270",
+            "UNCONFIRMED",
+            "UNCONFIRMED"
+          ]
+        ]
+      },
+      "qc_flags": [],
+      "qc_coverage": "BALANCE_AND_MAGNITUDE_ON_SELECTED_RECEIPTS; ADJACENT_PERIOD_UNIT_SCOPE_INSUFFICIENT",
+      "identity_method": "HISTORICAL_KRX_CORROBORATION"
+    },
+    "00413046|2022-05-13": {
+      "fact_version_replay_status": "VERIFIED_XBRL_FACTS",
+      "native_views": {
+        "value_asof": [
+          [
+            "CFS",
+            "dart_OperatingIncomeLoss",
+            381532472575,
+            [
+              "20220512000850"
+            ]
+          ],
+          [
+            "CFS",
+            "ifrs-full_Revenue",
+            1128459877886,
+            [
+              "20220512000850"
+            ]
+          ],
+          [
+            "OFS",
+            "dart_OperatingIncomeLoss",
+            363391097232,
+            [
+              "20220512000850"
+            ]
+          ],
+          [
+            "OFS",
+            "ifrs-full_Revenue",
+            981870268852,
+            [
+              "20220512000850"
+            ]
+          ]
+        ],
+        "strict_value_asof": [
+          [
+            "CFS",
+            "dart_OperatingIncomeLoss",
+            381532472575,
+            [
+              "20220512000850"
+            ]
+          ],
+          [
+            "CFS",
+            "ifrs-full_Revenue",
+            1128459877886,
+            [
+              "20220512000850"
+            ]
+          ],
+          [
+            "OFS",
+            "dart_OperatingIncomeLoss",
+            363391097232,
+            [
+              "20220512000850"
+            ]
+          ],
+          [
+            "OFS",
+            "ifrs-full_Revenue",
+            981870268852,
+            [
+              "20220512000850"
+            ]
+          ]
+        ],
+        "research_eligible_value_asof": [
+          [
+            "CFS",
+            "dart_OperatingIncomeLoss",
+            381532472575,
+            [
+              "20220512000850"
+            ]
+          ],
+          [
+            "OFS",
+            "dart_OperatingIncomeLoss",
+            363391097232,
+            [
+              "20220512000850"
+            ]
+          ]
+        ],
+        "entity": [
+          [
+            "068270",
+            "UNCONFIRMED",
+            "UNCONFIRMED"
+          ]
+        ]
+      },
+      "qc_flags": [],
+      "qc_coverage": "BALANCE_AND_MAGNITUDE_ON_SELECTED_RECEIPTS; ADJACENT_PERIOD_UNIT_SCOPE_INSUFFICIENT",
+      "identity_method": "HISTORICAL_KRX_CORROBORATION"
+    },
+    "00299002|2015-03-31": {
+      "fact_version_replay_status": "NO_VISIBLE_FILING",
+      "native_views": {
+        "value_asof": [],
+        "strict_value_asof": [],
+        "research_eligible_value_asof": [],
+        "entity": []
+      },
+      "qc_flags": [],
+      "qc_coverage": "BALANCE_AND_MAGNITUDE_ON_SELECTED_RECEIPTS; ADJACENT_PERIOD_UNIT_SCOPE_INSUFFICIENT",
+      "identity_method": "NO_ADMITTED_SECURITY_LINK"
+    },
+    "00299002|2015-04-01": {
+      "fact_version_replay_status": "VERIFIED_XBRL_FACTS",
+      "native_views": {
+        "value_asof": [
+          [
+            "CFS",
+            "dart_OperatingIncomeLoss",
+            49713232679,
+            [
+              "20150331000065"
+            ]
+          ],
+          [
+            "CFS",
+            "ifrs-full_Revenue",
+            918655689762,
+            [
+              "20150331000065"
+            ]
+          ],
+          [
+            "OFS",
+            "dart_OperatingIncomeLoss",
+            1861124730,
+            [
+              "20150331000065"
+            ]
+          ],
+          [
+            "OFS",
+            "ifrs-full_Revenue",
+            9653629566,
+            [
+              "20150331000065"
+            ]
+          ]
+        ],
+        "strict_value_asof": [],
+        "research_eligible_value_asof": [],
+        "entity": []
+      },
+      "qc_flags": [],
+      "qc_coverage": "BALANCE_AND_MAGNITUDE_ON_SELECTED_RECEIPTS; ADJACENT_PERIOD_UNIT_SCOPE_INSUFFICIENT",
+      "identity_method": "NO_ADMITTED_SECURITY_LINK"
+    },
+    "00299002|2015-05-15": {
+      "fact_version_replay_status": "VERIFIED_XBRL_FACTS",
+      "native_views": {
+        "value_asof": [
+          [
+            "CFS",
+            "dart_OperatingIncomeLoss",
+            49713232679,
+            [
+              "20150331000065"
+            ]
+          ],
+          [
+            "CFS",
+            "ifrs-full_Revenue",
+            918655689762,
+            [
+              "20150331000065"
+            ]
+          ],
+          [
+            "OFS",
+            "dart_OperatingIncomeLoss",
+            1861124730,
+            [
+              "20150331000065"
+            ]
+          ],
+          [
+            "OFS",
+            "ifrs-full_Revenue",
+            9653629566,
+            [
+              "20150331000065"
+            ]
+          ]
+        ],
+        "strict_value_asof": [],
+        "research_eligible_value_asof": [],
+        "entity": []
+      },
+      "qc_flags": [],
+      "qc_coverage": "BALANCE_AND_MAGNITUDE_ON_SELECTED_RECEIPTS; ADJACENT_PERIOD_UNIT_SCOPE_INSUFFICIENT",
+      "identity_method": "NO_ADMITTED_SECURITY_LINK"
+    },
+    "00299002|2015-05-16": {
+      "fact_version_replay_status": "ORDER_EFFECT_OR_SOURCE_UNVERIFIED",
+      "native_views": {
+        "value_asof": [],
+        "strict_value_asof": [],
+        "research_eligible_value_asof": [],
+        "entity": []
+      },
+      "qc_flags": [],
+      "qc_coverage": "BALANCE_AND_MAGNITUDE_ON_SELECTED_RECEIPTS; ADJACENT_PERIOD_UNIT_SCOPE_INSUFFICIENT",
+      "identity_method": "NO_ADMITTED_SECURITY_LINK"
+    },
+    "01183407|2020-08-14": {
+      "fact_version_replay_status": "VERIFIED_XBRL_FACTS",
+      "native_views": {
+        "value_asof": [
+          [
+            "CFS",
+            "dart_OperatingIncomeLoss",
+            805143128,
+            [
+              "20200330004649"
+            ]
+          ],
+          [
+            "CFS",
+            "ifrs-full_Revenue",
+            19546407769,
+            [
+              "20200330004649"
+            ]
+          ],
+          [
+            "OFS",
+            "dart_OperatingIncomeLoss",
+            1482026859,
+            [
+              "20200330004649"
+            ]
+          ],
+          [
+            "OFS",
+            "ifrs-full_Revenue",
+            19445455721,
+            [
+              "20200330004649"
+            ]
+          ]
+        ],
+        "strict_value_asof": [],
+        "research_eligible_value_asof": [],
+        "entity": []
+      },
+      "qc_flags": [],
+      "qc_coverage": "BALANCE_AND_MAGNITUDE_ON_SELECTED_RECEIPTS; ADJACENT_PERIOD_UNIT_SCOPE_INSUFFICIENT",
+      "identity_method": "NO_ADMITTED_SECURITY_LINK"
+    },
+    "01183407|2020-08-15": {
+      "fact_version_replay_status": "ORDER_EFFECT_OR_SOURCE_UNVERIFIED",
+      "native_views": {
+        "value_asof": [],
+        "strict_value_asof": [],
+        "research_eligible_value_asof": [],
+        "entity": []
+      },
+      "qc_flags": [],
+      "qc_coverage": "BALANCE_AND_MAGNITUDE_ON_SELECTED_RECEIPTS; ADJACENT_PERIOD_UNIT_SCOPE_INSUFFICIENT",
+      "identity_method": "NO_ADMITTED_SECURITY_LINK"
+    },
+    "00169215|2023-08-14": {
+      "fact_version_replay_status": "NO_VISIBLE_FILING",
+      "native_views": {
+        "value_asof": [],
+        "strict_value_asof": [],
+        "research_eligible_value_asof": [],
+        "entity": []
+      },
+      "qc_flags": [],
+      "qc_coverage": "BALANCE_AND_MAGNITUDE_ON_SELECTED_RECEIPTS; ADJACENT_PERIOD_UNIT_SCOPE_INSUFFICIENT",
+      "identity_method": "NO_ADMITTED_SECURITY_LINK"
+    },
+    "00169215|2023-08-15": {
+      "fact_version_replay_status": "ORDER_EFFECT_OR_SOURCE_UNVERIFIED",
+      "native_views": {
+        "value_asof": [],
+        "strict_value_asof": [],
+        "research_eligible_value_asof": [],
+        "entity": []
+      },
+      "qc_flags": [],
+      "qc_coverage": "BALANCE_AND_MAGNITUDE_ON_SELECTED_RECEIPTS; ADJACENT_PERIOD_UNIT_SCOPE_INSUFFICIENT",
+      "identity_method": "NO_ADMITTED_SECURITY_LINK"
+    },
+    "00169215|2023-09-30": {
+      "fact_version_replay_status": "ORDER_EFFECT_OR_SOURCE_UNVERIFIED",
+      "native_views": {
+        "value_asof": [],
+        "strict_value_asof": [],
+        "research_eligible_value_asof": [],
+        "entity": []
+      },
+      "qc_flags": [],
+      "qc_coverage": "BALANCE_AND_MAGNITUDE_ON_SELECTED_RECEIPTS; ADJACENT_PERIOD_UNIT_SCOPE_INSUFFICIENT",
+      "identity_method": "NO_ADMITTED_SECURITY_LINK"
+    },
+    "00169215|2024-04-05": {
+      "fact_version_replay_status": "ORDER_EFFECT_OR_SOURCE_UNVERIFIED",
+      "native_views": {
+        "value_asof": [],
+        "strict_value_asof": [],
+        "research_eligible_value_asof": [],
+        "entity": []
+      },
+      "qc_flags": [],
+      "qc_coverage": "BALANCE_AND_MAGNITUDE_ON_SELECTED_RECEIPTS; ADJACENT_PERIOD_UNIT_SCOPE_INSUFFICIENT",
+      "identity_method": "NO_ADMITTED_SECURITY_LINK"
+    },
+    "00165060|2024-03-14": {
+      "fact_version_replay_status": "NO_VISIBLE_FILING",
+      "native_views": {
+        "value_asof": [],
+        "strict_value_asof": [],
+        "research_eligible_value_asof": [],
+        "entity": []
+      },
+      "qc_flags": [],
+      "qc_coverage": "BALANCE_AND_MAGNITUDE_ON_SELECTED_RECEIPTS; ADJACENT_PERIOD_UNIT_SCOPE_INSUFFICIENT",
+      "identity_method": "NO_ADMITTED_SECURITY_LINK"
+    },
+    "00165060|2024-03-15": {
+      "fact_version_replay_status": "VERIFIED_XBRL_FACTS",
+      "native_views": {
+        "value_asof": [
+          [
+            "CFS",
+            "dart_OperatingIncomeLoss",
+            51891524969,
+            [
+              "20240314000793"
+            ]
+          ],
+          [
+            "CFS",
+            "ifrs-full_Revenue",
+            188839137919,
+            [
+              "20240314000793"
+            ]
+          ],
+          [
+            "OFS",
+            "dart_OperatingIncomeLoss",
+            46974836377,
+            [
+              "20240314000793"
+            ]
+          ],
+          [
+            "OFS",
+            "ifrs-full_Revenue",
+            170748475443,
+            [
+              "20240314000793"
+            ]
+          ]
+        ],
+        "strict_value_asof": [],
+        "research_eligible_value_asof": [],
+        "entity": []
+      },
+      "qc_flags": [],
+      "qc_coverage": "BALANCE_AND_MAGNITUDE_ON_SELECTED_RECEIPTS; ADJACENT_PERIOD_UNIT_SCOPE_INSUFFICIENT",
+      "identity_method": "NO_ADMITTED_SECURITY_LINK"
+    },
+    "00165060|2024-03-25": {
+      "fact_version_replay_status": "VERIFIED_XBRL_FACTS",
+      "native_views": {
+        "value_asof": [
+          [
+            "CFS",
+            "dart_OperatingIncomeLoss",
+            51891524969,
+            [
+              "20240314000793"
+            ]
+          ],
+          [
+            "CFS",
+            "ifrs-full_Revenue",
+            188839137919,
+            [
+              "20240314000793"
+            ]
+          ],
+          [
+            "OFS",
+            "dart_OperatingIncomeLoss",
+            46974836377,
+            [
+              "20240314000793"
+            ]
+          ],
+          [
+            "OFS",
+            "ifrs-full_Revenue",
+            170748475443,
+            [
+              "20240314000793"
+            ]
+          ]
+        ],
+        "strict_value_asof": [],
+        "research_eligible_value_asof": [],
+        "entity": []
+      },
+      "qc_flags": [],
+      "qc_coverage": "BALANCE_AND_MAGNITUDE_ON_SELECTED_RECEIPTS; ADJACENT_PERIOD_UNIT_SCOPE_INSUFFICIENT",
+      "identity_method": "NO_ADMITTED_SECURITY_LINK"
+    },
+    "00165060|2024-03-26": {
+      "fact_version_replay_status": "ORDER_EFFECT_OR_SOURCE_UNVERIFIED",
+      "native_views": {
+        "value_asof": [],
+        "strict_value_asof": [],
+        "research_eligible_value_asof": [],
+        "entity": []
+      },
+      "qc_flags": [],
+      "qc_coverage": "BALANCE_AND_MAGNITUDE_ON_SELECTED_RECEIPTS; ADJACENT_PERIOD_UNIT_SCOPE_INSUFFICIENT",
+      "identity_method": "NO_ADMITTED_SECURITY_LINK"
+    }
+  },
+  "qc_balances": {
+    "20200330003829": [
+      {
+        "corp_key": "00413046",
+        "period_end": "2019-12-31",
+        "scope": "CFS",
+        "item_std": "ifrs-full_Assets",
+        "value_kind": "cur_balance",
+        "currency": "KRW",
+        "unit": "KRW_base_unit",
+        "pit_eligible": true,
+        "rcept_no": "20200330003829",
+        "available_at": "2020-03-30",
+        "value": 3893691606446,
+        "context_id": "CFY2019eFY_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_ConsolidatedMember",
+        "unit_id": "KRW",
+        "decimals": "0",
+        "qname": "{http://xbrl.ifrs.org/taxonomy/2019-03-27/ifrs-full}Assets",
+        "instance_sha256": "e2f94995751e2eef7c031237454467c4c45857b709f32ab6150fab007a89ab63"
+      },
+      {
+        "corp_key": "00413046",
+        "period_end": "2019-12-31",
+        "scope": "CFS",
+        "item_std": "ifrs-full_Liabilities",
+        "value_kind": "cur_balance",
+        "currency": "KRW",
+        "unit": "KRW_base_unit",
+        "pit_eligible": true,
+        "rcept_no": "20200330003829",
+        "available_at": "2020-03-30",
+        "value": 986733418125,
+        "context_id": "CFY2019eFY_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_ConsolidatedMember",
+        "unit_id": "KRW",
+        "decimals": "0",
+        "qname": "{http://xbrl.ifrs.org/taxonomy/2019-03-27/ifrs-full}Liabilities",
+        "instance_sha256": "e2f94995751e2eef7c031237454467c4c45857b709f32ab6150fab007a89ab63"
+      },
+      {
+        "corp_key": "00413046",
+        "period_end": "2019-12-31",
+        "scope": "CFS",
+        "item_std": "ifrs-full_Equity",
+        "value_kind": "cur_balance",
+        "currency": "KRW",
+        "unit": "KRW_base_unit",
+        "pit_eligible": true,
+        "rcept_no": "20200330003829",
+        "available_at": "2020-03-30",
+        "value": 2906958188321,
+        "context_id": "CFY2019eFY_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_ConsolidatedMember",
+        "unit_id": "KRW",
+        "decimals": "0",
+        "qname": "{http://xbrl.ifrs.org/taxonomy/2019-03-27/ifrs-full}Equity",
+        "instance_sha256": "e2f94995751e2eef7c031237454467c4c45857b709f32ab6150fab007a89ab63"
+      },
+      {
+        "corp_key": "00413046",
+        "period_end": "2019-12-31",
+        "scope": "OFS",
+        "item_std": "ifrs-full_Assets",
+        "value_kind": "cur_balance",
+        "currency": "KRW",
+        "unit": "KRW_base_unit",
+        "pit_eligible": true,
+        "rcept_no": "20200330003829",
+        "available_at": "2020-03-30",
+        "value": 3708567679656,
+        "context_id": "CFY2019eFY_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_SeparateMember",
+        "unit_id": "KRW",
+        "decimals": "0",
+        "qname": "{http://xbrl.ifrs.org/taxonomy/2019-03-27/ifrs-full}Assets",
+        "instance_sha256": "e2f94995751e2eef7c031237454467c4c45857b709f32ab6150fab007a89ab63"
+      },
+      {
+        "corp_key": "00413046",
+        "period_end": "2019-12-31",
+        "scope": "OFS",
+        "item_std": "ifrs-full_Liabilities",
+        "value_kind": "cur_balance",
+        "currency": "KRW",
+        "unit": "KRW_base_unit",
+        "pit_eligible": true,
+        "rcept_no": "20200330003829",
+        "available_at": "2020-03-30",
+        "value": 803855701471,
+        "context_id": "CFY2019eFY_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_SeparateMember",
+        "unit_id": "KRW",
+        "decimals": "0",
+        "qname": "{http://xbrl.ifrs.org/taxonomy/2019-03-27/ifrs-full}Liabilities",
+        "instance_sha256": "e2f94995751e2eef7c031237454467c4c45857b709f32ab6150fab007a89ab63"
+      },
+      {
+        "corp_key": "00413046",
+        "period_end": "2019-12-31",
+        "scope": "OFS",
+        "item_std": "ifrs-full_Equity",
+        "value_kind": "cur_balance",
+        "currency": "KRW",
+        "unit": "KRW_base_unit",
+        "pit_eligible": true,
+        "rcept_no": "20200330003829",
+        "available_at": "2020-03-30",
+        "value": 2904711978185,
+        "context_id": "CFY2019eFY_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_SeparateMember",
+        "unit_id": "KRW",
+        "decimals": "0",
+        "qname": "{http://xbrl.ifrs.org/taxonomy/2019-03-27/ifrs-full}Equity",
+        "instance_sha256": "e2f94995751e2eef7c031237454467c4c45857b709f32ab6150fab007a89ab63"
+      }
+    ],
+    "20200410002837": [
+      {
+        "corp_key": "00413046",
+        "period_end": "2019-12-31",
+        "scope": "CFS",
+        "item_std": "ifrs-full_Assets",
+        "value_kind": "cur_balance",
+        "currency": "KRW",
+        "unit": "KRW_base_unit",
+        "pit_eligible": true,
+        "rcept_no": "20200410002837",
+        "available_at": "2020-04-10",
+        "value": 3893691606446,
+        "context_id": "CFY2019eFY_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_ConsolidatedMember",
+        "unit_id": "KRW",
+        "decimals": "0",
+        "qname": "{http://xbrl.ifrs.org/taxonomy/2019-03-27/ifrs-full}Assets",
+        "instance_sha256": "e2f94995751e2eef7c031237454467c4c45857b709f32ab6150fab007a89ab63"
+      },
+      {
+        "corp_key": "00413046",
+        "period_end": "2019-12-31",
+        "scope": "CFS",
+        "item_std": "ifrs-full_Liabilities",
+        "value_kind": "cur_balance",
+        "currency": "KRW",
+        "unit": "KRW_base_unit",
+        "pit_eligible": true,
+        "rcept_no": "20200410002837",
+        "available_at": "2020-04-10",
+        "value": 986733418125,
+        "context_id": "CFY2019eFY_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_ConsolidatedMember",
+        "unit_id": "KRW",
+        "decimals": "0",
+        "qname": "{http://xbrl.ifrs.org/taxonomy/2019-03-27/ifrs-full}Liabilities",
+        "instance_sha256": "e2f94995751e2eef7c031237454467c4c45857b709f32ab6150fab007a89ab63"
+      },
+      {
+        "corp_key": "00413046",
+        "period_end": "2019-12-31",
+        "scope": "CFS",
+        "item_std": "ifrs-full_Equity",
+        "value_kind": "cur_balance",
+        "currency": "KRW",
+        "unit": "KRW_base_unit",
+        "pit_eligible": true,
+        "rcept_no": "20200410002837",
+        "available_at": "2020-04-10",
+        "value": 2906958188321,
+        "context_id": "CFY2019eFY_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_ConsolidatedMember",
+        "unit_id": "KRW",
+        "decimals": "0",
+        "qname": "{http://xbrl.ifrs.org/taxonomy/2019-03-27/ifrs-full}Equity",
+        "instance_sha256": "e2f94995751e2eef7c031237454467c4c45857b709f32ab6150fab007a89ab63"
+      },
+      {
+        "corp_key": "00413046",
+        "period_end": "2019-12-31",
+        "scope": "OFS",
+        "item_std": "ifrs-full_Assets",
+        "value_kind": "cur_balance",
+        "currency": "KRW",
+        "unit": "KRW_base_unit",
+        "pit_eligible": true,
+        "rcept_no": "20200410002837",
+        "available_at": "2020-04-10",
+        "value": 3708567679656,
+        "context_id": "CFY2019eFY_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_SeparateMember",
+        "unit_id": "KRW",
+        "decimals": "0",
+        "qname": "{http://xbrl.ifrs.org/taxonomy/2019-03-27/ifrs-full}Assets",
+        "instance_sha256": "e2f94995751e2eef7c031237454467c4c45857b709f32ab6150fab007a89ab63"
+      },
+      {
+        "corp_key": "00413046",
+        "period_end": "2019-12-31",
+        "scope": "OFS",
+        "item_std": "ifrs-full_Liabilities",
+        "value_kind": "cur_balance",
+        "currency": "KRW",
+        "unit": "KRW_base_unit",
+        "pit_eligible": true,
+        "rcept_no": "20200410002837",
+        "available_at": "2020-04-10",
+        "value": 803855701471,
+        "context_id": "CFY2019eFY_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_SeparateMember",
+        "unit_id": "KRW",
+        "decimals": "0",
+        "qname": "{http://xbrl.ifrs.org/taxonomy/2019-03-27/ifrs-full}Liabilities",
+        "instance_sha256": "e2f94995751e2eef7c031237454467c4c45857b709f32ab6150fab007a89ab63"
+      },
+      {
+        "corp_key": "00413046",
+        "period_end": "2019-12-31",
+        "scope": "OFS",
+        "item_std": "ifrs-full_Equity",
+        "value_kind": "cur_balance",
+        "currency": "KRW",
+        "unit": "KRW_base_unit",
+        "pit_eligible": true,
+        "rcept_no": "20200410002837",
+        "available_at": "2020-04-10",
+        "value": 2904711978185,
+        "context_id": "CFY2019eFY_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_SeparateMember",
+        "unit_id": "KRW",
+        "decimals": "0",
+        "qname": "{http://xbrl.ifrs.org/taxonomy/2019-03-27/ifrs-full}Equity",
+        "instance_sha256": "e2f94995751e2eef7c031237454467c4c45857b709f32ab6150fab007a89ab63"
+      }
+    ],
+    "20220512000850": [
+      {
+        "corp_key": "00413046",
+        "period_end": "2019-12-31",
+        "scope": "CFS",
+        "item_std": "ifrs-full_Equity",
+        "value_kind": "cur_balance",
+        "currency": "KRW",
+        "unit": "KRW_base_unit",
+        "pit_eligible": true,
+        "rcept_no": "20220512000850",
+        "available_at": "2022-05-12",
+        "value": 2872913210933,
+        "context_id": "CFY2019eFY_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_ConsolidatedMember",
+        "unit_id": "KRW",
+        "decimals": "0",
+        "qname": "{http://xbrl.ifrs.org/taxonomy/2019-03-27/ifrs-full}Equity",
+        "instance_sha256": "49056b8eb2b9ef1bef2cc30a8398c3dde0e7797d10e6e4444b3b61d233f46a89"
+      },
+      {
+        "corp_key": "00413046",
+        "period_end": "2019-12-31",
+        "scope": "CFS",
+        "item_std": "ifrs-full_Assets",
+        "value_kind": "cur_balance",
+        "currency": "KRW",
+        "unit": "KRW_base_unit",
+        "pit_eligible": true,
+        "rcept_no": "20220512000850",
+        "available_at": "2022-05-12",
+        "value": 3859646629058,
+        "context_id": "CFY2019eFY_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_ConsolidatedMember",
+        "unit_id": "KRW",
+        "decimals": "0",
+        "qname": "{http://xbrl.ifrs.org/taxonomy/2019-03-27/ifrs-full}Assets",
+        "instance_sha256": "49056b8eb2b9ef1bef2cc30a8398c3dde0e7797d10e6e4444b3b61d233f46a89"
+      },
+      {
+        "corp_key": "00413046",
+        "period_end": "2019-12-31",
+        "scope": "CFS",
+        "item_std": "ifrs-full_Liabilities",
+        "value_kind": "cur_balance",
+        "currency": "KRW",
+        "unit": "KRW_base_unit",
+        "pit_eligible": true,
+        "rcept_no": "20220512000850",
+        "available_at": "2022-05-12",
+        "value": 986733418125,
+        "context_id": "CFY2019eFY_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_ConsolidatedMember",
+        "unit_id": "KRW",
+        "decimals": "0",
+        "qname": "{http://xbrl.ifrs.org/taxonomy/2019-03-27/ifrs-full}Liabilities",
+        "instance_sha256": "49056b8eb2b9ef1bef2cc30a8398c3dde0e7797d10e6e4444b3b61d233f46a89"
+      },
+      {
+        "corp_key": "00413046",
+        "period_end": "2019-12-31",
+        "scope": "OFS",
+        "item_std": "ifrs-full_Liabilities",
+        "value_kind": "cur_balance",
+        "currency": "KRW",
+        "unit": "KRW_base_unit",
+        "pit_eligible": true,
+        "rcept_no": "20220512000850",
+        "available_at": "2022-05-12",
+        "value": 803855701471,
+        "context_id": "CFY2019eFY_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_SeparateMember",
+        "unit_id": "KRW",
+        "decimals": "0",
+        "qname": "{http://xbrl.ifrs.org/taxonomy/2019-03-27/ifrs-full}Liabilities",
+        "instance_sha256": "49056b8eb2b9ef1bef2cc30a8398c3dde0e7797d10e6e4444b3b61d233f46a89"
+      },
+      {
+        "corp_key": "00413046",
+        "period_end": "2019-12-31",
+        "scope": "OFS",
+        "item_std": "ifrs-full_Assets",
+        "value_kind": "cur_balance",
+        "currency": "KRW",
+        "unit": "KRW_base_unit",
+        "pit_eligible": true,
+        "rcept_no": "20220512000850",
+        "available_at": "2022-05-12",
+        "value": 3674522702268,
+        "context_id": "CFY2019eFY_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_SeparateMember",
+        "unit_id": "KRW",
+        "decimals": "0",
+        "qname": "{http://xbrl.ifrs.org/taxonomy/2019-03-27/ifrs-full}Assets",
+        "instance_sha256": "49056b8eb2b9ef1bef2cc30a8398c3dde0e7797d10e6e4444b3b61d233f46a89"
+      },
+      {
+        "corp_key": "00413046",
+        "period_end": "2019-12-31",
+        "scope": "OFS",
+        "item_std": "ifrs-full_Equity",
+        "value_kind": "cur_balance",
+        "currency": "KRW",
+        "unit": "KRW_base_unit",
+        "pit_eligible": true,
+        "rcept_no": "20220512000850",
+        "available_at": "2022-05-12",
+        "value": 2870667000797,
+        "context_id": "CFY2019eFY_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_SeparateMember",
+        "unit_id": "KRW",
+        "decimals": "0",
+        "qname": "{http://xbrl.ifrs.org/taxonomy/2019-03-27/ifrs-full}Equity",
+        "instance_sha256": "49056b8eb2b9ef1bef2cc30a8398c3dde0e7797d10e6e4444b3b61d233f46a89"
+      }
+    ],
+    "20150331000065": [
+      {
+        "corp_key": "00299002",
+        "period_end": "2014-12-31",
+        "scope": "CFS",
+        "item_std": "ifrs-full_Assets",
+        "value_kind": "cur_balance",
+        "currency": "KRW",
+        "unit": "KRW_base_unit",
+        "pit_eligible": true,
+        "rcept_no": "20150331000065",
+        "available_at": "2015-03-31",
+        "value": 1679435648759,
+        "context_id": "CFY2014eFY_ifrs_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs_ConsolidatedMember",
+        "unit_id": "KRW",
+        "decimals": "0",
+        "qname": "{http://xbrl.iasb.org/taxonomy/2010-04-30/ifrs}Assets",
+        "instance_sha256": "ce1e3da18ece4abbb350006c69c0351cccd5d8a7f971dc0bafbb1ec3badf0931"
+      },
+      {
+        "corp_key": "00299002",
+        "period_end": "2014-12-31",
+        "scope": "CFS",
+        "item_std": "ifrs-full_Liabilities",
+        "value_kind": "cur_balance",
+        "currency": "KRW",
+        "unit": "KRW_base_unit",
+        "pit_eligible": true,
+        "rcept_no": "20150331000065",
+        "available_at": "2015-03-31",
+        "value": 734254424464,
+        "context_id": "CFY2014eFY_ifrs_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs_ConsolidatedMember",
+        "unit_id": "KRW",
+        "decimals": "0",
+        "qname": "{http://xbrl.iasb.org/taxonomy/2010-04-30/ifrs}Liabilities",
+        "instance_sha256": "ce1e3da18ece4abbb350006c69c0351cccd5d8a7f971dc0bafbb1ec3badf0931"
+      },
+      {
+        "corp_key": "00299002",
+        "period_end": "2014-12-31",
+        "scope": "CFS",
+        "item_std": "ifrs-full_Equity",
+        "value_kind": "cur_balance",
+        "currency": "KRW",
+        "unit": "KRW_base_unit",
+        "pit_eligible": true,
+        "rcept_no": "20150331000065",
+        "available_at": "2015-03-31",
+        "value": 945181224295,
+        "context_id": "CFY2014eFY_ifrs_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs_ConsolidatedMember",
+        "unit_id": "KRW",
+        "decimals": "0",
+        "qname": "{http://xbrl.iasb.org/taxonomy/2010-04-30/ifrs}Equity",
+        "instance_sha256": "ce1e3da18ece4abbb350006c69c0351cccd5d8a7f971dc0bafbb1ec3badf0931"
+      },
+      {
+        "corp_key": "00299002",
+        "period_end": "2014-12-31",
+        "scope": "OFS",
+        "item_std": "ifrs-full_Assets",
+        "value_kind": "cur_balance",
+        "currency": "KRW",
+        "unit": "KRW_base_unit",
+        "pit_eligible": true,
+        "rcept_no": "20150331000065",
+        "available_at": "2015-03-31",
+        "value": 1247554064211,
+        "context_id": "CFY2014eFY_ifrs_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs_SeparateMember",
+        "unit_id": "KRW",
+        "decimals": "0",
+        "qname": "{http://xbrl.iasb.org/taxonomy/2010-04-30/ifrs}Assets",
+        "instance_sha256": "ce1e3da18ece4abbb350006c69c0351cccd5d8a7f971dc0bafbb1ec3badf0931"
+      },
+      {
+        "corp_key": "00299002",
+        "period_end": "2014-12-31",
+        "scope": "OFS",
+        "item_std": "ifrs-full_Liabilities",
+        "value_kind": "cur_balance",
+        "currency": "KRW",
+        "unit": "KRW_base_unit",
+        "pit_eligible": true,
+        "rcept_no": "20150331000065",
+        "available_at": "2015-03-31",
+        "value": 408622271533,
+        "context_id": "CFY2014eFY_ifrs_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs_SeparateMember",
+        "unit_id": "KRW",
+        "decimals": "0",
+        "qname": "{http://xbrl.iasb.org/taxonomy/2010-04-30/ifrs}Liabilities",
+        "instance_sha256": "ce1e3da18ece4abbb350006c69c0351cccd5d8a7f971dc0bafbb1ec3badf0931"
+      },
+      {
+        "corp_key": "00299002",
+        "period_end": "2014-12-31",
+        "scope": "OFS",
+        "item_std": "ifrs-full_Equity",
+        "value_kind": "cur_balance",
+        "currency": "KRW",
+        "unit": "KRW_base_unit",
+        "pit_eligible": true,
+        "rcept_no": "20150331000065",
+        "available_at": "2015-03-31",
+        "value": 838931792678,
+        "context_id": "CFY2014eFY_ifrs_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs_SeparateMember",
+        "unit_id": "KRW",
+        "decimals": "0",
+        "qname": "{http://xbrl.iasb.org/taxonomy/2010-04-30/ifrs}Equity",
+        "instance_sha256": "ce1e3da18ece4abbb350006c69c0351cccd5d8a7f971dc0bafbb1ec3badf0931"
+      }
+    ],
+    "20150515002299": [
+      {
+        "corp_key": "00299002",
+        "period_end": "2014-12-31",
+        "scope": "CFS",
+        "item_std": "ifrs-full_Assets",
+        "value_kind": "cur_balance",
+        "currency": "KRW",
+        "unit": "KRW_base_unit",
+        "pit_eligible": true,
+        "rcept_no": "20150515002299",
+        "available_at": "2015-05-15",
+        "value": 1679435648759,
+        "context_id": "CFY2014eFY_ifrs_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs_ConsolidatedMember",
+        "unit_id": "KRW",
+        "decimals": "0",
+        "qname": "{http://xbrl.iasb.org/taxonomy/2010-04-30/ifrs}Assets",
+        "instance_sha256": "ce1e3da18ece4abbb350006c69c0351cccd5d8a7f971dc0bafbb1ec3badf0931"
+      },
+      {
+        "corp_key": "00299002",
+        "period_end": "2014-12-31",
+        "scope": "CFS",
+        "item_std": "ifrs-full_Liabilities",
+        "value_kind": "cur_balance",
+        "currency": "KRW",
+        "unit": "KRW_base_unit",
+        "pit_eligible": true,
+        "rcept_no": "20150515002299",
+        "available_at": "2015-05-15",
+        "value": 734254424464,
+        "context_id": "CFY2014eFY_ifrs_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs_ConsolidatedMember",
+        "unit_id": "KRW",
+        "decimals": "0",
+        "qname": "{http://xbrl.iasb.org/taxonomy/2010-04-30/ifrs}Liabilities",
+        "instance_sha256": "ce1e3da18ece4abbb350006c69c0351cccd5d8a7f971dc0bafbb1ec3badf0931"
+      },
+      {
+        "corp_key": "00299002",
+        "period_end": "2014-12-31",
+        "scope": "CFS",
+        "item_std": "ifrs-full_Equity",
+        "value_kind": "cur_balance",
+        "currency": "KRW",
+        "unit": "KRW_base_unit",
+        "pit_eligible": true,
+        "rcept_no": "20150515002299",
+        "available_at": "2015-05-15",
+        "value": 945181224295,
+        "context_id": "CFY2014eFY_ifrs_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs_ConsolidatedMember",
+        "unit_id": "KRW",
+        "decimals": "0",
+        "qname": "{http://xbrl.iasb.org/taxonomy/2010-04-30/ifrs}Equity",
+        "instance_sha256": "ce1e3da18ece4abbb350006c69c0351cccd5d8a7f971dc0bafbb1ec3badf0931"
+      },
+      {
+        "corp_key": "00299002",
+        "period_end": "2014-12-31",
+        "scope": "OFS",
+        "item_std": "ifrs-full_Assets",
+        "value_kind": "cur_balance",
+        "currency": "KRW",
+        "unit": "KRW_base_unit",
+        "pit_eligible": true,
+        "rcept_no": "20150515002299",
+        "available_at": "2015-05-15",
+        "value": 1247554064211,
+        "context_id": "CFY2014eFY_ifrs_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs_SeparateMember",
+        "unit_id": "KRW",
+        "decimals": "0",
+        "qname": "{http://xbrl.iasb.org/taxonomy/2010-04-30/ifrs}Assets",
+        "instance_sha256": "ce1e3da18ece4abbb350006c69c0351cccd5d8a7f971dc0bafbb1ec3badf0931"
+      },
+      {
+        "corp_key": "00299002",
+        "period_end": "2014-12-31",
+        "scope": "OFS",
+        "item_std": "ifrs-full_Liabilities",
+        "value_kind": "cur_balance",
+        "currency": "KRW",
+        "unit": "KRW_base_unit",
+        "pit_eligible": true,
+        "rcept_no": "20150515002299",
+        "available_at": "2015-05-15",
+        "value": 408622271533,
+        "context_id": "CFY2014eFY_ifrs_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs_SeparateMember",
+        "unit_id": "KRW",
+        "decimals": "0",
+        "qname": "{http://xbrl.iasb.org/taxonomy/2010-04-30/ifrs}Liabilities",
+        "instance_sha256": "ce1e3da18ece4abbb350006c69c0351cccd5d8a7f971dc0bafbb1ec3badf0931"
+      },
+      {
+        "corp_key": "00299002",
+        "period_end": "2014-12-31",
+        "scope": "OFS",
+        "item_std": "ifrs-full_Equity",
+        "value_kind": "cur_balance",
+        "currency": "KRW",
+        "unit": "KRW_base_unit",
+        "pit_eligible": true,
+        "rcept_no": "20150515002299",
+        "available_at": "2015-05-15",
+        "value": 838931792678,
+        "context_id": "CFY2014eFY_ifrs_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs_SeparateMember",
+        "unit_id": "KRW",
+        "decimals": "0",
+        "qname": "{http://xbrl.iasb.org/taxonomy/2010-04-30/ifrs}Equity",
+        "instance_sha256": "ce1e3da18ece4abbb350006c69c0351cccd5d8a7f971dc0bafbb1ec3badf0931"
+      }
+    ],
+    "20200330004649": [
+      {
+        "corp_key": "01183407",
+        "period_end": "2019-12-31",
+        "scope": "CFS",
+        "item_std": "ifrs-full_Assets",
+        "value_kind": "cur_balance",
+        "currency": "KRW",
+        "unit": "KRW_base_unit",
+        "pit_eligible": true,
+        "rcept_no": "20200330004649",
+        "available_at": "2020-03-30",
+        "value": 22079590518,
+        "context_id": "CFY2019eFY_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_ConsolidatedMember",
+        "unit_id": "KRW",
+        "decimals": "0",
+        "qname": "{http://xbrl.ifrs.org/taxonomy/2019-03-27/ifrs-full}Assets",
+        "instance_sha256": "5516d82be9f4529eb21059fa9e6d5f03f147c666064936d406e3c6adee2f8a2c"
+      },
+      {
+        "corp_key": "01183407",
+        "period_end": "2019-12-31",
+        "scope": "OFS",
+        "item_std": "ifrs-full_Assets",
+        "value_kind": "cur_balance",
+        "currency": "KRW",
+        "unit": "KRW_base_unit",
+        "pit_eligible": true,
+        "rcept_no": "20200330004649",
+        "available_at": "2020-03-30",
+        "value": 16840984099,
+        "context_id": "CFY2019eFY_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_SeparateMember",
+        "unit_id": "KRW",
+        "decimals": "0",
+        "qname": "{http://xbrl.ifrs.org/taxonomy/2019-03-27/ifrs-full}Assets",
+        "instance_sha256": "5516d82be9f4529eb21059fa9e6d5f03f147c666064936d406e3c6adee2f8a2c"
+      },
+      {
+        "corp_key": "01183407",
+        "period_end": "2019-12-31",
+        "scope": "CFS",
+        "item_std": "ifrs-full_Equity",
+        "value_kind": "cur_balance",
+        "currency": "KRW",
+        "unit": "KRW_base_unit",
+        "pit_eligible": true,
+        "rcept_no": "20200330004649",
+        "available_at": "2020-03-30",
+        "value": 6792271859,
+        "context_id": "CFY2019eFY_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_ConsolidatedMember",
+        "unit_id": "KRW",
+        "decimals": "0",
+        "qname": "{http://xbrl.ifrs.org/taxonomy/2019-03-27/ifrs-full}Equity",
+        "instance_sha256": "5516d82be9f4529eb21059fa9e6d5f03f147c666064936d406e3c6adee2f8a2c"
+      },
+      {
+        "corp_key": "01183407",
+        "period_end": "2019-12-31",
+        "scope": "OFS",
+        "item_std": "ifrs-full_Equity",
+        "value_kind": "cur_balance",
+        "currency": "KRW",
+        "unit": "KRW_base_unit",
+        "pit_eligible": true,
+        "rcept_no": "20200330004649",
+        "available_at": "2020-03-30",
+        "value": 5928141675,
+        "context_id": "CFY2019eFY_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_SeparateMember",
+        "unit_id": "KRW",
+        "decimals": "0",
+        "qname": "{http://xbrl.ifrs.org/taxonomy/2019-03-27/ifrs-full}Equity",
+        "instance_sha256": "5516d82be9f4529eb21059fa9e6d5f03f147c666064936d406e3c6adee2f8a2c"
+      },
+      {
+        "corp_key": "01183407",
+        "period_end": "2019-12-31",
+        "scope": "CFS",
+        "item_std": "ifrs-full_Liabilities",
+        "value_kind": "cur_balance",
+        "currency": "KRW",
+        "unit": "KRW_base_unit",
+        "pit_eligible": true,
+        "rcept_no": "20200330004649",
+        "available_at": "2020-03-30",
+        "value": 15287318659,
+        "context_id": "CFY2019eFY_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_ConsolidatedMember",
+        "unit_id": "KRW",
+        "decimals": "0",
+        "qname": "{http://xbrl.ifrs.org/taxonomy/2019-03-27/ifrs-full}Liabilities",
+        "instance_sha256": "5516d82be9f4529eb21059fa9e6d5f03f147c666064936d406e3c6adee2f8a2c"
+      },
+      {
+        "corp_key": "01183407",
+        "period_end": "2019-12-31",
+        "scope": "OFS",
+        "item_std": "ifrs-full_Liabilities",
+        "value_kind": "cur_balance",
+        "currency": "KRW",
+        "unit": "KRW_base_unit",
+        "pit_eligible": true,
+        "rcept_no": "20200330004649",
+        "available_at": "2020-03-30",
+        "value": 10912842424,
+        "context_id": "CFY2019eFY_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_SeparateMember",
+        "unit_id": "KRW",
+        "decimals": "0",
+        "qname": "{http://xbrl.ifrs.org/taxonomy/2019-03-27/ifrs-full}Liabilities",
+        "instance_sha256": "5516d82be9f4529eb21059fa9e6d5f03f147c666064936d406e3c6adee2f8a2c"
+      }
+    ],
+    "20230814000620": [
+      {
+        "corp_key": "00169215",
+        "period_end": "2023-06-30",
+        "scope": "CFS",
+        "item_std": "ifrs-full_Assets",
+        "value_kind": "cur_balance",
+        "currency": "KRW",
+        "unit": "KRW_base_unit",
+        "pit_eligible": true,
+        "rcept_no": "20230814000620",
+        "available_at": "2023-08-14",
+        "value": 50328324974,
+        "context_id": "CFY2023eHYA_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_ConsolidatedMember",
+        "unit_id": "KRW",
+        "decimals": "0",
+        "qname": "{http://xbrl.ifrs.org/taxonomy/2019-03-27/ifrs-full}Assets",
+        "instance_sha256": "31f62e7883360a521ca90deaddafb36d8c4ef034191646df9cf9c843c4804d7a"
+      },
+      {
+        "corp_key": "00169215",
+        "period_end": "2023-06-30",
+        "scope": "OFS",
+        "item_std": "ifrs-full_Assets",
+        "value_kind": "cur_balance",
+        "currency": "KRW",
+        "unit": "KRW_base_unit",
+        "pit_eligible": true,
+        "rcept_no": "20230814000620",
+        "available_at": "2023-08-14",
+        "value": 50132245402,
+        "context_id": "CFY2023eHYA_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_SeparateMember",
+        "unit_id": "KRW",
+        "decimals": "0",
+        "qname": "{http://xbrl.ifrs.org/taxonomy/2019-03-27/ifrs-full}Assets",
+        "instance_sha256": "31f62e7883360a521ca90deaddafb36d8c4ef034191646df9cf9c843c4804d7a"
+      },
+      {
+        "corp_key": "00169215",
+        "period_end": "2023-06-30",
+        "scope": "CFS",
+        "item_std": "ifrs-full_Equity",
+        "value_kind": "cur_balance",
+        "currency": "KRW",
+        "unit": "KRW_base_unit",
+        "pit_eligible": true,
+        "rcept_no": "20230814000620",
+        "available_at": "2023-08-14",
+        "value": 42719873454,
+        "context_id": "CFY2023eHYA_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_ConsolidatedMember",
+        "unit_id": "KRW",
+        "decimals": "0",
+        "qname": "{http://xbrl.ifrs.org/taxonomy/2019-03-27/ifrs-full}Equity",
+        "instance_sha256": "31f62e7883360a521ca90deaddafb36d8c4ef034191646df9cf9c843c4804d7a"
+      },
+      {
+        "corp_key": "00169215",
+        "period_end": "2023-06-30",
+        "scope": "OFS",
+        "item_std": "ifrs-full_Equity",
+        "value_kind": "cur_balance",
+        "currency": "KRW",
+        "unit": "KRW_base_unit",
+        "pit_eligible": true,
+        "rcept_no": "20230814000620",
+        "available_at": "2023-08-14",
+        "value": 42543156763,
+        "context_id": "CFY2023eHYA_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_SeparateMember",
+        "unit_id": "KRW",
+        "decimals": "0",
+        "qname": "{http://xbrl.ifrs.org/taxonomy/2019-03-27/ifrs-full}Equity",
+        "instance_sha256": "31f62e7883360a521ca90deaddafb36d8c4ef034191646df9cf9c843c4804d7a"
+      },
+      {
+        "corp_key": "00169215",
+        "period_end": "2023-06-30",
+        "scope": "CFS",
+        "item_std": "ifrs-full_Liabilities",
+        "value_kind": "cur_balance",
+        "currency": "KRW",
+        "unit": "KRW_base_unit",
+        "pit_eligible": true,
+        "rcept_no": "20230814000620",
+        "available_at": "2023-08-14",
+        "value": 7608451520,
+        "context_id": "CFY2023eHYA_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_ConsolidatedMember",
+        "unit_id": "KRW",
+        "decimals": "0",
+        "qname": "{http://xbrl.ifrs.org/taxonomy/2019-03-27/ifrs-full}Liabilities",
+        "instance_sha256": "31f62e7883360a521ca90deaddafb36d8c4ef034191646df9cf9c843c4804d7a"
+      },
+      {
+        "corp_key": "00169215",
+        "period_end": "2023-06-30",
+        "scope": "OFS",
+        "item_std": "ifrs-full_Liabilities",
+        "value_kind": "cur_balance",
+        "currency": "KRW",
+        "unit": "KRW_base_unit",
+        "pit_eligible": true,
+        "rcept_no": "20230814000620",
+        "available_at": "2023-08-14",
+        "value": 7589088639,
+        "context_id": "CFY2023eHYA_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_SeparateMember",
+        "unit_id": "KRW",
+        "decimals": "0",
+        "qname": "{http://xbrl.ifrs.org/taxonomy/2019-03-27/ifrs-full}Liabilities",
+        "instance_sha256": "31f62e7883360a521ca90deaddafb36d8c4ef034191646df9cf9c843c4804d7a"
+      }
+    ],
+    "20230814002191": [
+      {
+        "corp_key": "00169215",
+        "period_end": "2023-06-30",
+        "scope": "CFS",
+        "item_std": "ifrs-full_Assets",
+        "value_kind": "cur_balance",
+        "currency": "KRW",
+        "unit": "KRW_base_unit",
+        "pit_eligible": true,
+        "rcept_no": "20230814002191",
+        "available_at": "2023-08-14",
+        "value": 50328324974,
+        "context_id": "CFY2023eHYA_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_ConsolidatedMember",
+        "unit_id": "KRW",
+        "decimals": "0",
+        "qname": "{http://xbrl.ifrs.org/taxonomy/2019-03-27/ifrs-full}Assets",
+        "instance_sha256": "9a8ec9d87b1b4fe4c035ed53b6e1b84655d6ef3c05479b1944a1f966a0941ae4"
+      },
+      {
+        "corp_key": "00169215",
+        "period_end": "2023-06-30",
+        "scope": "OFS",
+        "item_std": "ifrs-full_Assets",
+        "value_kind": "cur_balance",
+        "currency": "KRW",
+        "unit": "KRW_base_unit",
+        "pit_eligible": true,
+        "rcept_no": "20230814002191",
+        "available_at": "2023-08-14",
+        "value": 50132245402,
+        "context_id": "CFY2023eHYA_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_SeparateMember",
+        "unit_id": "KRW",
+        "decimals": "0",
+        "qname": "{http://xbrl.ifrs.org/taxonomy/2019-03-27/ifrs-full}Assets",
+        "instance_sha256": "9a8ec9d87b1b4fe4c035ed53b6e1b84655d6ef3c05479b1944a1f966a0941ae4"
+      },
+      {
+        "corp_key": "00169215",
+        "period_end": "2023-06-30",
+        "scope": "CFS",
+        "item_std": "ifrs-full_Equity",
+        "value_kind": "cur_balance",
+        "currency": "KRW",
+        "unit": "KRW_base_unit",
+        "pit_eligible": true,
+        "rcept_no": "20230814002191",
+        "available_at": "2023-08-14",
+        "value": 42719873454,
+        "context_id": "CFY2023eHYA_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_ConsolidatedMember",
+        "unit_id": "KRW",
+        "decimals": "0",
+        "qname": "{http://xbrl.ifrs.org/taxonomy/2019-03-27/ifrs-full}Equity",
+        "instance_sha256": "9a8ec9d87b1b4fe4c035ed53b6e1b84655d6ef3c05479b1944a1f966a0941ae4"
+      },
+      {
+        "corp_key": "00169215",
+        "period_end": "2023-06-30",
+        "scope": "OFS",
+        "item_std": "ifrs-full_Equity",
+        "value_kind": "cur_balance",
+        "currency": "KRW",
+        "unit": "KRW_base_unit",
+        "pit_eligible": true,
+        "rcept_no": "20230814002191",
+        "available_at": "2023-08-14",
+        "value": 42543156763,
+        "context_id": "CFY2023eHYA_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_SeparateMember",
+        "unit_id": "KRW",
+        "decimals": "0",
+        "qname": "{http://xbrl.ifrs.org/taxonomy/2019-03-27/ifrs-full}Equity",
+        "instance_sha256": "9a8ec9d87b1b4fe4c035ed53b6e1b84655d6ef3c05479b1944a1f966a0941ae4"
+      },
+      {
+        "corp_key": "00169215",
+        "period_end": "2023-06-30",
+        "scope": "CFS",
+        "item_std": "ifrs-full_Liabilities",
+        "value_kind": "cur_balance",
+        "currency": "KRW",
+        "unit": "KRW_base_unit",
+        "pit_eligible": true,
+        "rcept_no": "20230814002191",
+        "available_at": "2023-08-14",
+        "value": 7608451520,
+        "context_id": "CFY2023eHYA_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_ConsolidatedMember",
+        "unit_id": "KRW",
+        "decimals": "0",
+        "qname": "{http://xbrl.ifrs.org/taxonomy/2019-03-27/ifrs-full}Liabilities",
+        "instance_sha256": "9a8ec9d87b1b4fe4c035ed53b6e1b84655d6ef3c05479b1944a1f966a0941ae4"
+      },
+      {
+        "corp_key": "00169215",
+        "period_end": "2023-06-30",
+        "scope": "OFS",
+        "item_std": "ifrs-full_Liabilities",
+        "value_kind": "cur_balance",
+        "currency": "KRW",
+        "unit": "KRW_base_unit",
+        "pit_eligible": true,
+        "rcept_no": "20230814002191",
+        "available_at": "2023-08-14",
+        "value": 7589088639,
+        "context_id": "CFY2023eHYA_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_SeparateMember",
+        "unit_id": "KRW",
+        "decimals": "0",
+        "qname": "{http://xbrl.ifrs.org/taxonomy/2019-03-27/ifrs-full}Liabilities",
+        "instance_sha256": "9a8ec9d87b1b4fe4c035ed53b6e1b84655d6ef3c05479b1944a1f966a0941ae4"
+      }
+    ],
+    "20230814002449": [
+      {
+        "corp_key": "00169215",
+        "period_end": "2023-06-30",
+        "scope": "CFS",
+        "item_std": "ifrs-full_Assets",
+        "value_kind": "cur_balance",
+        "currency": "KRW",
+        "unit": "KRW_base_unit",
+        "pit_eligible": true,
+        "rcept_no": "20230814002449",
+        "available_at": "2023-08-14",
+        "value": 50328324974,
+        "context_id": "CFY2023eHYA_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_ConsolidatedMember",
+        "unit_id": "KRW",
+        "decimals": "0",
+        "qname": "{http://xbrl.ifrs.org/taxonomy/2019-03-27/ifrs-full}Assets",
+        "instance_sha256": "d7a30e61f16b7db5c2091ff1dbe1b51841720c2b1b029ed2a7ba44779e5b6e32"
+      },
+      {
+        "corp_key": "00169215",
+        "period_end": "2023-06-30",
+        "scope": "OFS",
+        "item_std": "ifrs-full_Assets",
+        "value_kind": "cur_balance",
+        "currency": "KRW",
+        "unit": "KRW_base_unit",
+        "pit_eligible": true,
+        "rcept_no": "20230814002449",
+        "available_at": "2023-08-14",
+        "value": 50132245402,
+        "context_id": "CFY2023eHYA_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_SeparateMember",
+        "unit_id": "KRW",
+        "decimals": "0",
+        "qname": "{http://xbrl.ifrs.org/taxonomy/2019-03-27/ifrs-full}Assets",
+        "instance_sha256": "d7a30e61f16b7db5c2091ff1dbe1b51841720c2b1b029ed2a7ba44779e5b6e32"
+      },
+      {
+        "corp_key": "00169215",
+        "period_end": "2023-06-30",
+        "scope": "CFS",
+        "item_std": "ifrs-full_Equity",
+        "value_kind": "cur_balance",
+        "currency": "KRW",
+        "unit": "KRW_base_unit",
+        "pit_eligible": true,
+        "rcept_no": "20230814002449",
+        "available_at": "2023-08-14",
+        "value": 42719873454,
+        "context_id": "CFY2023eHYA_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_ConsolidatedMember",
+        "unit_id": "KRW",
+        "decimals": "0",
+        "qname": "{http://xbrl.ifrs.org/taxonomy/2019-03-27/ifrs-full}Equity",
+        "instance_sha256": "d7a30e61f16b7db5c2091ff1dbe1b51841720c2b1b029ed2a7ba44779e5b6e32"
+      },
+      {
+        "corp_key": "00169215",
+        "period_end": "2023-06-30",
+        "scope": "OFS",
+        "item_std": "ifrs-full_Equity",
+        "value_kind": "cur_balance",
+        "currency": "KRW",
+        "unit": "KRW_base_unit",
+        "pit_eligible": true,
+        "rcept_no": "20230814002449",
+        "available_at": "2023-08-14",
+        "value": 42543156763,
+        "context_id": "CFY2023eHYA_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_SeparateMember",
+        "unit_id": "KRW",
+        "decimals": "0",
+        "qname": "{http://xbrl.ifrs.org/taxonomy/2019-03-27/ifrs-full}Equity",
+        "instance_sha256": "d7a30e61f16b7db5c2091ff1dbe1b51841720c2b1b029ed2a7ba44779e5b6e32"
+      },
+      {
+        "corp_key": "00169215",
+        "period_end": "2023-06-30",
+        "scope": "CFS",
+        "item_std": "ifrs-full_Liabilities",
+        "value_kind": "cur_balance",
+        "currency": "KRW",
+        "unit": "KRW_base_unit",
+        "pit_eligible": true,
+        "rcept_no": "20230814002449",
+        "available_at": "2023-08-14",
+        "value": 7608451520,
+        "context_id": "CFY2023eHYA_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_ConsolidatedMember",
+        "unit_id": "KRW",
+        "decimals": "0",
+        "qname": "{http://xbrl.ifrs.org/taxonomy/2019-03-27/ifrs-full}Liabilities",
+        "instance_sha256": "d7a30e61f16b7db5c2091ff1dbe1b51841720c2b1b029ed2a7ba44779e5b6e32"
+      },
+      {
+        "corp_key": "00169215",
+        "period_end": "2023-06-30",
+        "scope": "OFS",
+        "item_std": "ifrs-full_Liabilities",
+        "value_kind": "cur_balance",
+        "currency": "KRW",
+        "unit": "KRW_base_unit",
+        "pit_eligible": true,
+        "rcept_no": "20230814002449",
+        "available_at": "2023-08-14",
+        "value": 7589088639,
+        "context_id": "CFY2023eHYA_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_SeparateMember",
+        "unit_id": "KRW",
+        "decimals": "0",
+        "qname": "{http://xbrl.ifrs.org/taxonomy/2019-03-27/ifrs-full}Liabilities",
+        "instance_sha256": "d7a30e61f16b7db5c2091ff1dbe1b51841720c2b1b029ed2a7ba44779e5b6e32"
+      }
+    ],
+    "20240404003200": [
+      {
+        "corp_key": "00169215",
+        "period_end": "2023-06-30",
+        "scope": "CFS",
+        "item_std": "ifrs-full_Assets",
+        "value_kind": "cur_balance",
+        "currency": "KRW",
+        "unit": "KRW_base_unit",
+        "pit_eligible": true,
+        "rcept_no": "20240404003200",
+        "available_at": "2024-04-04",
+        "value": 50328324974,
+        "context_id": "CFY2023eHYA_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_ConsolidatedMember",
+        "unit_id": "KRW",
+        "decimals": "0",
+        "qname": "{http://xbrl.ifrs.org/taxonomy/2019-03-27/ifrs-full}Assets",
+        "instance_sha256": "ad3a37c69d15358b2f7ecf11f680dc863d217f4aa516b898d5c1a5b354275e94"
+      },
+      {
+        "corp_key": "00169215",
+        "period_end": "2023-06-30",
+        "scope": "OFS",
+        "item_std": "ifrs-full_Assets",
+        "value_kind": "cur_balance",
+        "currency": "KRW",
+        "unit": "KRW_base_unit",
+        "pit_eligible": true,
+        "rcept_no": "20240404003200",
+        "available_at": "2024-04-04",
+        "value": 50132245402,
+        "context_id": "CFY2023eHYA_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_SeparateMember",
+        "unit_id": "KRW",
+        "decimals": "0",
+        "qname": "{http://xbrl.ifrs.org/taxonomy/2019-03-27/ifrs-full}Assets",
+        "instance_sha256": "ad3a37c69d15358b2f7ecf11f680dc863d217f4aa516b898d5c1a5b354275e94"
+      },
+      {
+        "corp_key": "00169215",
+        "period_end": "2023-06-30",
+        "scope": "CFS",
+        "item_std": "ifrs-full_Equity",
+        "value_kind": "cur_balance",
+        "currency": "KRW",
+        "unit": "KRW_base_unit",
+        "pit_eligible": true,
+        "rcept_no": "20240404003200",
+        "available_at": "2024-04-04",
+        "value": 42719873454,
+        "context_id": "CFY2023eHYA_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_ConsolidatedMember",
+        "unit_id": "KRW",
+        "decimals": "0",
+        "qname": "{http://xbrl.ifrs.org/taxonomy/2019-03-27/ifrs-full}Equity",
+        "instance_sha256": "ad3a37c69d15358b2f7ecf11f680dc863d217f4aa516b898d5c1a5b354275e94"
+      },
+      {
+        "corp_key": "00169215",
+        "period_end": "2023-06-30",
+        "scope": "OFS",
+        "item_std": "ifrs-full_Equity",
+        "value_kind": "cur_balance",
+        "currency": "KRW",
+        "unit": "KRW_base_unit",
+        "pit_eligible": true,
+        "rcept_no": "20240404003200",
+        "available_at": "2024-04-04",
+        "value": 42543156763,
+        "context_id": "CFY2023eHYA_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_SeparateMember",
+        "unit_id": "KRW",
+        "decimals": "0",
+        "qname": "{http://xbrl.ifrs.org/taxonomy/2019-03-27/ifrs-full}Equity",
+        "instance_sha256": "ad3a37c69d15358b2f7ecf11f680dc863d217f4aa516b898d5c1a5b354275e94"
+      },
+      {
+        "corp_key": "00169215",
+        "period_end": "2023-06-30",
+        "scope": "CFS",
+        "item_std": "ifrs-full_Liabilities",
+        "value_kind": "cur_balance",
+        "currency": "KRW",
+        "unit": "KRW_base_unit",
+        "pit_eligible": true,
+        "rcept_no": "20240404003200",
+        "available_at": "2024-04-04",
+        "value": 7608451520,
+        "context_id": "CFY2023eHYA_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_ConsolidatedMember",
+        "unit_id": "KRW",
+        "decimals": "0",
+        "qname": "{http://xbrl.ifrs.org/taxonomy/2019-03-27/ifrs-full}Liabilities",
+        "instance_sha256": "ad3a37c69d15358b2f7ecf11f680dc863d217f4aa516b898d5c1a5b354275e94"
+      },
+      {
+        "corp_key": "00169215",
+        "period_end": "2023-06-30",
+        "scope": "OFS",
+        "item_std": "ifrs-full_Liabilities",
+        "value_kind": "cur_balance",
+        "currency": "KRW",
+        "unit": "KRW_base_unit",
+        "pit_eligible": true,
+        "rcept_no": "20240404003200",
+        "available_at": "2024-04-04",
+        "value": 7589088639,
+        "context_id": "CFY2023eHYA_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_SeparateMember",
+        "unit_id": "KRW",
+        "decimals": "0",
+        "qname": "{http://xbrl.ifrs.org/taxonomy/2019-03-27/ifrs-full}Liabilities",
+        "instance_sha256": "ad3a37c69d15358b2f7ecf11f680dc863d217f4aa516b898d5c1a5b354275e94"
+      }
+    ],
+    "20240314000793": [
+      {
+        "corp_key": "00165060",
+        "period_end": "2023-12-31",
+        "scope": "OFS",
+        "item_std": "ifrs-full_Equity",
+        "value_kind": "cur_balance",
+        "currency": "KRW",
+        "unit": "KRW_base_unit",
+        "pit_eligible": true,
+        "rcept_no": "20240314000793",
+        "available_at": "2024-03-14",
+        "value": 392855973676,
+        "context_id": "CFY2023eFY_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_SeparateMember",
+        "unit_id": "KRW",
+        "decimals": "0",
+        "qname": "{http://xbrl.ifrs.org/taxonomy/2021-03-24/ifrs-full}Equity",
+        "instance_sha256": "e06cd1bdf73147930edbf2c29a484e2b0b13bb09b1e0ba0ed9d7ec1ae88d5eb2"
+      },
+      {
+        "corp_key": "00165060",
+        "period_end": "2023-12-31",
+        "scope": "CFS",
+        "item_std": "ifrs-full_Assets",
+        "value_kind": "cur_balance",
+        "currency": "KRW",
+        "unit": "KRW_base_unit",
+        "pit_eligible": true,
+        "rcept_no": "20240314000793",
+        "available_at": "2024-03-14",
+        "value": 443155316260,
+        "context_id": "CFY2023eFY_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_ConsolidatedMember",
+        "unit_id": "KRW",
+        "decimals": "0",
+        "qname": "{http://xbrl.ifrs.org/taxonomy/2021-03-24/ifrs-full}Assets",
+        "instance_sha256": "e06cd1bdf73147930edbf2c29a484e2b0b13bb09b1e0ba0ed9d7ec1ae88d5eb2"
+      },
+      {
+        "corp_key": "00165060",
+        "period_end": "2023-12-31",
+        "scope": "CFS",
+        "item_std": "ifrs-full_Liabilities",
+        "value_kind": "cur_balance",
+        "currency": "KRW",
+        "unit": "KRW_base_unit",
+        "pit_eligible": true,
+        "rcept_no": "20240314000793",
+        "available_at": "2024-03-14",
+        "value": 36295857497,
+        "context_id": "CFY2023eFY_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_ConsolidatedMember",
+        "unit_id": "KRW",
+        "decimals": "0",
+        "qname": "{http://xbrl.ifrs.org/taxonomy/2021-03-24/ifrs-full}Liabilities",
+        "instance_sha256": "e06cd1bdf73147930edbf2c29a484e2b0b13bb09b1e0ba0ed9d7ec1ae88d5eb2"
+      },
+      {
+        "corp_key": "00165060",
+        "period_end": "2023-12-31",
+        "scope": "CFS",
+        "item_std": "ifrs-full_Equity",
+        "value_kind": "cur_balance",
+        "currency": "KRW",
+        "unit": "KRW_base_unit",
+        "pit_eligible": true,
+        "rcept_no": "20240314000793",
+        "available_at": "2024-03-14",
+        "value": 406859458763,
+        "context_id": "CFY2023eFY_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_ConsolidatedMember",
+        "unit_id": "KRW",
+        "decimals": "0",
+        "qname": "{http://xbrl.ifrs.org/taxonomy/2021-03-24/ifrs-full}Equity",
+        "instance_sha256": "e06cd1bdf73147930edbf2c29a484e2b0b13bb09b1e0ba0ed9d7ec1ae88d5eb2"
+      },
+      {
+        "corp_key": "00165060",
+        "period_end": "2023-12-31",
+        "scope": "OFS",
+        "item_std": "ifrs-full_Assets",
+        "value_kind": "cur_balance",
+        "currency": "KRW",
+        "unit": "KRW_base_unit",
+        "pit_eligible": true,
+        "rcept_no": "20240314000793",
+        "available_at": "2024-03-14",
+        "value": 426785553829,
+        "context_id": "CFY2023eFY_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_SeparateMember",
+        "unit_id": "KRW",
+        "decimals": "0",
+        "qname": "{http://xbrl.ifrs.org/taxonomy/2021-03-24/ifrs-full}Assets",
+        "instance_sha256": "e06cd1bdf73147930edbf2c29a484e2b0b13bb09b1e0ba0ed9d7ec1ae88d5eb2"
+      },
+      {
+        "corp_key": "00165060",
+        "period_end": "2023-12-31",
+        "scope": "OFS",
+        "item_std": "ifrs-full_Liabilities",
+        "value_kind": "cur_balance",
+        "currency": "KRW",
+        "unit": "KRW_base_unit",
+        "pit_eligible": true,
+        "rcept_no": "20240314000793",
+        "available_at": "2024-03-14",
+        "value": 33929580153,
+        "context_id": "CFY2023eFY_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_SeparateMember",
+        "unit_id": "KRW",
+        "decimals": "0",
+        "qname": "{http://xbrl.ifrs.org/taxonomy/2021-03-24/ifrs-full}Liabilities",
+        "instance_sha256": "e06cd1bdf73147930edbf2c29a484e2b0b13bb09b1e0ba0ed9d7ec1ae88d5eb2"
+      }
+    ]
+  },
+  "control": [
+    {
+      "label": "forced_balance_delta_100B",
+      "status": "CFS_ONLY_BLOCKED_BY_NATIVE_QC",
+      "native_flag": {
+        "corp_key": "00413046",
+        "period_end": "2019-12-31",
+        "scope": "CFS",
+        "currency": "KRW",
+        "rule": "ACCOUNTING_MISMATCH",
+        "flagged_from": "2022-05-12",
+        "flagged_until": null,
+        "detail": ""
+      }
+    },
+    {
+      "label": "ticker_reuse_future_and_later_collision",
+      "status": "PAST_UNCHANGED_LATER_BOTH_BLOCKED"
+    }
+  ],
+  "remaining": [
+    "DB024 universe-wide identity/reuse coverage",
+    "legal/general class and historical holding evidence on production path",
+    "adjacent periods/full scope for native unit/scope flags",
+    "FIN-001/F02 and operation approval"
+  ]
+}

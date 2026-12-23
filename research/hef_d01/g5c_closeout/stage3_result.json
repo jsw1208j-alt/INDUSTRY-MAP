@@ -1,0 +1,1846 @@
+{
+  "frozen_downstream_sql_controls": {
+    "no_entity_evidence_no_strict_output": 0,
+    "known_entity_strict": 4,
+    "unconfirmed_revenue_withheld_from_m1": 2,
+    "confirmed_operating_control_m1": 4,
+    "future_or_same_day_flag_does_not_block": 4,
+    "active_flag_blocks_all": 0,
+    "holding_rule_removes_revenue": 2,
+    "control_state_rolled_back": 0
+  },
+  "approval": false,
+  "production_activated": false,
+  "evidence_class": "BOUNDED_ARCHIVED_RESEARCH",
+  "version_rule": "replay_versions.replay@180207ad36bc111af98ea5054ed980d3ee9a9bd0a217c91489ccd8e008ff86df",
+  "archived_facts_attested": 44,
+  "native_sql_boundary_checks": 21,
+  "legacy_row_compatibility_checks": 21,
+  "negative_controls": [
+    [
+      "currency_USD",
+      "FACT_EVIDENCE_MISMATCH",
+      0
+    ],
+    [
+      "basis_spoof",
+      "FACT_EVIDENCE_MISMATCH",
+      0
+    ],
+    [
+      "unit_scale",
+      "FACT_EVIDENCE_MISMATCH",
+      0
+    ],
+    [
+      "value_substitution",
+      "FACT_EVIDENCE_MISMATCH",
+      0
+    ],
+    [
+      "receipt_change",
+      "FACT_EVIDENCE_MISMATCH",
+      0
+    ],
+    [
+      "publication_backdated",
+      "FACT_EVIDENCE_MISMATCH",
+      0
+    ],
+    [
+      "original_receipt_change",
+      "FACT_EVIDENCE_MISMATCH",
+      0
+    ],
+    [
+      "stock_code_injection",
+      "FACT_EVIDENCE_MISMATCH",
+      0
+    ],
+    [
+      "source_ref_replaced",
+      "FACT_EVIDENCE_MISMATCH",
+      0
+    ],
+    [
+      "scope_swap",
+      "FACT_EVIDENCE_MISMATCH",
+      0
+    ],
+    [
+      "basis_null",
+      "FACT_EVIDENCE_MISMATCH",
+      0
+    ],
+    [
+      "missing_receipt_fact",
+      "FACT_EVIDENCE_MISMATCH",
+      0
+    ],
+    [
+      "missing_sql_attestation",
+      "FACT_EVIDENCE_MISMATCH",
+      0
+    ],
+    [
+      "duplicate_financial_row",
+      "FACT_EVIDENCE_MISMATCH",
+      0
+    ],
+    [
+      "mixed_publication_with_matching_attestation",
+      "FACT_EVIDENCE_MISMATCH",
+      0
+    ],
+    [
+      "approval_TRUE",
+      "SQL_REJECTED",
+      0
+    ],
+    [
+      "approval_NULL",
+      "SQL_REJECTED",
+      0
+    ],
+    [
+      "future_receipt_override",
+      "NOT_PUBLIC_AT_CUTOFF",
+      0
+    ],
+    [
+      "garbage",
+      "INVALID_KST_DATE_CUTOFF",
+      0
+    ],
+    [
+      "2022-05-12T23:59:59",
+      "INVALID_KST_DATE_CUTOFF",
+      0
+    ],
+    [
+      "2022-02-30",
+      "INVALID_KST_DATE_CUTOFF",
+      0
+    ]
+  ],
+  "unknown_cutoff": "PIT_GATE_UNVERIFIED",
+  "result": {
+    "00413046|2020-03-30": {
+      "status": "NO_VISIBLE_FILING",
+      "receipt": null,
+      "rows": [],
+      "engine_status": "NO_VISIBLE_FILING",
+      "blocking": [],
+      "added_in_this_run": false
+    },
+    "00413046|2020-03-31": {
+      "status": "VERIFIED_XBRL_FACTS",
+      "receipt": "20200330003829",
+      "rows": [
+        [
+          "CFS",
+          "dart_OperatingIncomeLoss",
+          378058980939,
+          [
+            "20200330003829"
+          ],
+          "2020-03-30"
+        ],
+        [
+          "CFS",
+          "ifrs-full_Revenue",
+          1128459877886,
+          [
+            "20200330003829"
+          ],
+          "2020-03-30"
+        ],
+        [
+          "OFS",
+          "dart_OperatingIncomeLoss",
+          359917605596,
+          [
+            "20200330003829"
+          ],
+          "2020-03-30"
+        ],
+        [
+          "OFS",
+          "ifrs-full_Revenue",
+          981870268852,
+          [
+            "20200330003829"
+          ],
+          "2020-03-30"
+        ]
+      ],
+      "engine_status": "RESEARCH_VALUE",
+      "blocking": [],
+      "added_in_this_run": false
+    },
+    "00413046|2020-04-10": {
+      "status": "VERIFIED_XBRL_FACTS",
+      "receipt": "20200330003829",
+      "rows": [
+        [
+          "CFS",
+          "dart_OperatingIncomeLoss",
+          378058980939,
+          [
+            "20200330003829"
+          ],
+          "2020-03-30"
+        ],
+        [
+          "CFS",
+          "ifrs-full_Revenue",
+          1128459877886,
+          [
+            "20200330003829"
+          ],
+          "2020-03-30"
+        ],
+        [
+          "OFS",
+          "dart_OperatingIncomeLoss",
+          359917605596,
+          [
+            "20200330003829"
+          ],
+          "2020-03-30"
+        ],
+        [
+          "OFS",
+          "ifrs-full_Revenue",
+          981870268852,
+          [
+            "20200330003829"
+          ],
+          "2020-03-30"
+        ]
+      ],
+      "engine_status": "RESEARCH_VALUE",
+      "blocking": [],
+      "added_in_this_run": false
+    },
+    "00413046|2020-04-11": {
+      "status": "VERIFIED_XBRL_FACTS",
+      "receipt": "20200410002837",
+      "rows": [
+        [
+          "CFS",
+          "dart_OperatingIncomeLoss",
+          378058980939,
+          [
+            "20200410002837"
+          ],
+          "2020-04-10"
+        ],
+        [
+          "CFS",
+          "ifrs-full_Revenue",
+          1128459877886,
+          [
+            "20200410002837"
+          ],
+          "2020-04-10"
+        ],
+        [
+          "OFS",
+          "dart_OperatingIncomeLoss",
+          359917605596,
+          [
+            "20200410002837"
+          ],
+          "2020-04-10"
+        ],
+        [
+          "OFS",
+          "ifrs-full_Revenue",
+          981870268852,
+          [
+            "20200410002837"
+          ],
+          "2020-04-10"
+        ]
+      ],
+      "engine_status": "RESEARCH_VALUE",
+      "blocking": [],
+      "added_in_this_run": false
+    },
+    "00413046|2020-06-30": {
+      "status": "VERIFIED_XBRL_FACTS",
+      "receipt": "20200410002837",
+      "rows": [
+        [
+          "CFS",
+          "dart_OperatingIncomeLoss",
+          378058980939,
+          [
+            "20200410002837"
+          ],
+          "2020-04-10"
+        ],
+        [
+          "CFS",
+          "ifrs-full_Revenue",
+          1128459877886,
+          [
+            "20200410002837"
+          ],
+          "2020-04-10"
+        ],
+        [
+          "OFS",
+          "dart_OperatingIncomeLoss",
+          359917605596,
+          [
+            "20200410002837"
+          ],
+          "2020-04-10"
+        ],
+        [
+          "OFS",
+          "ifrs-full_Revenue",
+          981870268852,
+          [
+            "20200410002837"
+          ],
+          "2020-04-10"
+        ]
+      ],
+      "engine_status": "RESEARCH_VALUE",
+      "blocking": [],
+      "added_in_this_run": false
+    },
+    "00413046|2022-05-12": {
+      "status": "VERIFIED_XBRL_FACTS",
+      "receipt": "20200410002837",
+      "rows": [
+        [
+          "CFS",
+          "dart_OperatingIncomeLoss",
+          378058980939,
+          [
+            "20200410002837"
+          ],
+          "2020-04-10"
+        ],
+        [
+          "CFS",
+          "ifrs-full_Revenue",
+          1128459877886,
+          [
+            "20200410002837"
+          ],
+          "2020-04-10"
+        ],
+        [
+          "OFS",
+          "dart_OperatingIncomeLoss",
+          359917605596,
+          [
+            "20200410002837"
+          ],
+          "2020-04-10"
+        ],
+        [
+          "OFS",
+          "ifrs-full_Revenue",
+          981870268852,
+          [
+            "20200410002837"
+          ],
+          "2020-04-10"
+        ]
+      ],
+      "engine_status": "RESEARCH_VALUE",
+      "blocking": [],
+      "added_in_this_run": false
+    },
+    "00413046|2022-05-13": {
+      "status": "VERIFIED_XBRL_FACTS",
+      "receipt": "20220512000850",
+      "rows": [
+        [
+          "CFS",
+          "dart_OperatingIncomeLoss",
+          381532472575,
+          [
+            "20220512000850"
+          ],
+          "2022-05-12"
+        ],
+        [
+          "CFS",
+          "ifrs-full_Revenue",
+          1128459877886,
+          [
+            "20220512000850"
+          ],
+          "2022-05-12"
+        ],
+        [
+          "OFS",
+          "dart_OperatingIncomeLoss",
+          363391097232,
+          [
+            "20220512000850"
+          ],
+          "2022-05-12"
+        ],
+        [
+          "OFS",
+          "ifrs-full_Revenue",
+          981870268852,
+          [
+            "20220512000850"
+          ],
+          "2022-05-12"
+        ]
+      ],
+      "engine_status": "RESEARCH_VALUE",
+      "blocking": [],
+      "added_in_this_run": false
+    },
+    "00299002|2015-03-31": {
+      "status": "NO_VISIBLE_FILING",
+      "receipt": null,
+      "rows": [],
+      "engine_status": "NO_VISIBLE_FILING",
+      "blocking": [],
+      "added_in_this_run": false
+    },
+    "00299002|2015-04-01": {
+      "status": "VERIFIED_XBRL_FACTS",
+      "receipt": "20150331000065",
+      "rows": [
+        [
+          "CFS",
+          "dart_OperatingIncomeLoss",
+          49713232679,
+          [
+            "20150331000065"
+          ],
+          "2015-03-31"
+        ],
+        [
+          "CFS",
+          "ifrs-full_Revenue",
+          918655689762,
+          [
+            "20150331000065"
+          ],
+          "2015-03-31"
+        ],
+        [
+          "OFS",
+          "dart_OperatingIncomeLoss",
+          1861124730,
+          [
+            "20150331000065"
+          ],
+          "2015-03-31"
+        ],
+        [
+          "OFS",
+          "ifrs-full_Revenue",
+          9653629566,
+          [
+            "20150331000065"
+          ],
+          "2015-03-31"
+        ]
+      ],
+      "engine_status": "RESEARCH_VALUE",
+      "blocking": [],
+      "added_in_this_run": false
+    },
+    "00299002|2015-05-15": {
+      "status": "VERIFIED_XBRL_FACTS",
+      "receipt": "20150331000065",
+      "rows": [
+        [
+          "CFS",
+          "dart_OperatingIncomeLoss",
+          49713232679,
+          [
+            "20150331000065"
+          ],
+          "2015-03-31"
+        ],
+        [
+          "CFS",
+          "ifrs-full_Revenue",
+          918655689762,
+          [
+            "20150331000065"
+          ],
+          "2015-03-31"
+        ],
+        [
+          "OFS",
+          "dart_OperatingIncomeLoss",
+          1861124730,
+          [
+            "20150331000065"
+          ],
+          "2015-03-31"
+        ],
+        [
+          "OFS",
+          "ifrs-full_Revenue",
+          9653629566,
+          [
+            "20150331000065"
+          ],
+          "2015-03-31"
+        ]
+      ],
+      "engine_status": "RESEARCH_VALUE",
+      "blocking": [],
+      "added_in_this_run": false
+    },
+    "00299002|2015-05-16": {
+      "status": "ORDER_EFFECT_OR_SOURCE_UNVERIFIED",
+      "receipt": null,
+      "rows": [],
+      "engine_status": "ORDER_EFFECT_OR_SOURCE_UNVERIFIED",
+      "blocking": [
+        {
+          "receipt": "20150515002299",
+          "role": "AMENDMENT",
+          "reasons": [
+            "AMENDMENT_EFFECT_UNREGISTERED"
+          ]
+        }
+      ],
+      "added_in_this_run": false
+    },
+    "01183407|2020-08-14": {
+      "status": "VERIFIED_XBRL_FACTS",
+      "receipt": "20200330004649",
+      "rows": [
+        [
+          "CFS",
+          "dart_OperatingIncomeLoss",
+          805143128,
+          [
+            "20200330004649"
+          ],
+          "2020-03-30"
+        ],
+        [
+          "CFS",
+          "ifrs-full_Revenue",
+          19546407769,
+          [
+            "20200330004649"
+          ],
+          "2020-03-30"
+        ],
+        [
+          "OFS",
+          "dart_OperatingIncomeLoss",
+          1482026859,
+          [
+            "20200330004649"
+          ],
+          "2020-03-30"
+        ],
+        [
+          "OFS",
+          "ifrs-full_Revenue",
+          19445455721,
+          [
+            "20200330004649"
+          ],
+          "2020-03-30"
+        ]
+      ],
+      "engine_status": "RESEARCH_VALUE",
+      "blocking": [],
+      "added_in_this_run": false
+    },
+    "01183407|2020-08-15": {
+      "status": "ORDER_EFFECT_OR_SOURCE_UNVERIFIED",
+      "receipt": null,
+      "rows": [],
+      "engine_status": "ORDER_EFFECT_OR_SOURCE_UNVERIFIED",
+      "blocking": [
+        {
+          "receipt": "20200814002636",
+          "role": "AMENDMENT",
+          "reasons": [
+            "SOURCE_UNAVAILABLE",
+            "AMENDMENT_EFFECT_UNREGISTERED"
+          ]
+        }
+      ],
+      "added_in_this_run": false
+    },
+    "00169215|2023-08-14": {
+      "status": "NO_VISIBLE_FILING",
+      "receipt": null,
+      "rows": [],
+      "engine_status": "NO_VISIBLE_FILING",
+      "blocking": [],
+      "added_in_this_run": false
+    },
+    "00169215|2023-08-15": {
+      "status": "ORDER_EFFECT_OR_SOURCE_UNVERIFIED",
+      "receipt": null,
+      "rows": [],
+      "engine_status": "ORDER_EFFECT_OR_SOURCE_UNVERIFIED",
+      "blocking": [
+        {
+          "receipt": "20230814002191",
+          "role": "AMENDMENT",
+          "reasons": [
+            "SAME_DAY_ORDER_UNPROVEN",
+            "AMENDMENT_EFFECT_UNREGISTERED"
+          ]
+        },
+        {
+          "receipt": "20230814002449",
+          "role": "AMENDMENT",
+          "reasons": [
+            "SAME_DAY_ORDER_UNPROVEN",
+            "AMENDMENT_EFFECT_UNREGISTERED"
+          ]
+        }
+      ],
+      "added_in_this_run": false
+    },
+    "00169215|2023-09-30": {
+      "status": "ORDER_EFFECT_OR_SOURCE_UNVERIFIED",
+      "receipt": null,
+      "rows": [],
+      "engine_status": "ORDER_EFFECT_OR_SOURCE_UNVERIFIED",
+      "blocking": [
+        {
+          "receipt": "20230814002191",
+          "role": "AMENDMENT",
+          "reasons": [
+            "SAME_DAY_ORDER_UNPROVEN",
+            "AMENDMENT_EFFECT_UNREGISTERED"
+          ]
+        },
+        {
+          "receipt": "20230814002449",
+          "role": "AMENDMENT",
+          "reasons": [
+            "SAME_DAY_ORDER_UNPROVEN",
+            "AMENDMENT_EFFECT_UNREGISTERED"
+          ]
+        }
+      ],
+      "added_in_this_run": false
+    },
+    "00169215|2024-04-05": {
+      "status": "ORDER_EFFECT_OR_SOURCE_UNVERIFIED",
+      "receipt": null,
+      "rows": [],
+      "engine_status": "ORDER_EFFECT_OR_SOURCE_UNVERIFIED",
+      "blocking": [
+        {
+          "receipt": "20230814002191",
+          "role": "AMENDMENT",
+          "reasons": [
+            "SAME_DAY_ORDER_UNPROVEN",
+            "AMENDMENT_EFFECT_UNREGISTERED"
+          ]
+        },
+        {
+          "receipt": "20230814002449",
+          "role": "AMENDMENT",
+          "reasons": [
+            "SAME_DAY_ORDER_UNPROVEN",
+            "AMENDMENT_EFFECT_UNREGISTERED"
+          ]
+        },
+        {
+          "receipt": "20240404003200",
+          "role": "AMENDMENT",
+          "reasons": [
+            "AMENDMENT_EFFECT_UNREGISTERED"
+          ]
+        }
+      ],
+      "added_in_this_run": false
+    },
+    "00165060|2024-03-14": {
+      "status": "NO_VISIBLE_FILING",
+      "receipt": null,
+      "rows": [],
+      "engine_status": "NO_VISIBLE_FILING",
+      "blocking": [],
+      "added_in_this_run": true
+    },
+    "00165060|2024-03-15": {
+      "status": "VERIFIED_XBRL_FACTS",
+      "receipt": "20240314000793",
+      "rows": [
+        [
+          "CFS",
+          "dart_OperatingIncomeLoss",
+          51891524969,
+          [
+            "20240314000793"
+          ],
+          "2024-03-14"
+        ],
+        [
+          "CFS",
+          "ifrs-full_Revenue",
+          188839137919,
+          [
+            "20240314000793"
+          ],
+          "2024-03-14"
+        ],
+        [
+          "OFS",
+          "dart_OperatingIncomeLoss",
+          46974836377,
+          [
+            "20240314000793"
+          ],
+          "2024-03-14"
+        ],
+        [
+          "OFS",
+          "ifrs-full_Revenue",
+          170748475443,
+          [
+            "20240314000793"
+          ],
+          "2024-03-14"
+        ]
+      ],
+      "engine_status": "RESEARCH_VALUE",
+      "blocking": [],
+      "added_in_this_run": true
+    },
+    "00165060|2024-03-25": {
+      "status": "VERIFIED_XBRL_FACTS",
+      "receipt": "20240314000793",
+      "rows": [
+        [
+          "CFS",
+          "dart_OperatingIncomeLoss",
+          51891524969,
+          [
+            "20240314000793"
+          ],
+          "2024-03-14"
+        ],
+        [
+          "CFS",
+          "ifrs-full_Revenue",
+          188839137919,
+          [
+            "20240314000793"
+          ],
+          "2024-03-14"
+        ],
+        [
+          "OFS",
+          "dart_OperatingIncomeLoss",
+          46974836377,
+          [
+            "20240314000793"
+          ],
+          "2024-03-14"
+        ],
+        [
+          "OFS",
+          "ifrs-full_Revenue",
+          170748475443,
+          [
+            "20240314000793"
+          ],
+          "2024-03-14"
+        ]
+      ],
+      "engine_status": "RESEARCH_VALUE",
+      "blocking": [],
+      "added_in_this_run": true
+    },
+    "00165060|2024-03-26": {
+      "status": "ORDER_EFFECT_OR_SOURCE_UNVERIFIED",
+      "receipt": null,
+      "rows": [],
+      "engine_status": "ORDER_EFFECT_OR_SOURCE_UNVERIFIED",
+      "blocking": [
+        {
+          "receipt": "20240325000794",
+          "role": "ATTACHMENT",
+          "reasons": [
+            "SOURCE_UNAVAILABLE",
+            "ATTACHMENT_EFFECT_UNPROVEN"
+          ]
+        }
+      ],
+      "added_in_this_run": false
+    }
+  },
+  "facts": [
+    {
+      "amount_lexical": "378058980939",
+      "available_from_kst": "2020-03-31T00:00:00+09:00",
+      "concept_qname": "{http://dart.fss.or.kr/taxonomy/2019-10-01/ifrs/dart}OperatingIncomeLoss",
+      "context_id": "CFY2019dFY_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_ConsolidatedMember",
+      "decimals": "0",
+      "instance_name": "00413046_2012-07-26.xbrl",
+      "instance_sha256": "e2f94995751e2eef7c031237454467c4c45857b709f32ab6150fab007a89ab63",
+      "sha256": "97bd49eeff221509f4cd594ca60a961cb5e35f3ea6a1ceb3aa37eb63e3783877",
+      "source_asset": "g5b_xbrlall_j1_b0004_49322783356-j1.tar.gz",
+      "source_asset_sha256": "88a57f30bde62c315cd1b2cc485c5b8af4b207ba23e9a32633e4f8f878c341b9",
+      "source_document": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20200330003829",
+      "source_list_path": "list/00413046/p001.json",
+      "source_list_sha256": "a0ac0d7075b6cd8eebf955701140c7cc144df80e8c0a4738959fef2ae0648cc5",
+      "source_zip_path": "xbrl/202003/20200330003829.zip",
+      "unit_id": "KRW",
+      "unit_policy": "G5C_R3_EXACT_KRW_DURATION_V1",
+      "verified_unit": "{http://www.xbrl.org/2003/iso4217}KRW",
+      "period_end": "2019-12-31",
+      "value_won": 378058980939,
+      "scope": "CFS",
+      "receipt": "20200330003829",
+      "original_receipt": "20200330003829"
+    },
+    {
+      "amount_lexical": "1128459877886",
+      "available_from_kst": "2020-03-31T00:00:00+09:00",
+      "concept_qname": "{http://xbrl.ifrs.org/taxonomy/2019-03-27/ifrs-full}Revenue",
+      "context_id": "CFY2019dFY_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_ConsolidatedMember",
+      "decimals": "0",
+      "instance_name": "00413046_2012-07-26.xbrl",
+      "instance_sha256": "e2f94995751e2eef7c031237454467c4c45857b709f32ab6150fab007a89ab63",
+      "sha256": "97bd49eeff221509f4cd594ca60a961cb5e35f3ea6a1ceb3aa37eb63e3783877",
+      "source_asset": "g5b_xbrlall_j1_b0004_49322783356-j1.tar.gz",
+      "source_asset_sha256": "88a57f30bde62c315cd1b2cc485c5b8af4b207ba23e9a32633e4f8f878c341b9",
+      "source_document": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20200330003829",
+      "source_list_path": "list/00413046/p001.json",
+      "source_list_sha256": "a0ac0d7075b6cd8eebf955701140c7cc144df80e8c0a4738959fef2ae0648cc5",
+      "source_zip_path": "xbrl/202003/20200330003829.zip",
+      "unit_id": "KRW",
+      "unit_policy": "G5C_R3_EXACT_KRW_DURATION_V1",
+      "verified_unit": "{http://www.xbrl.org/2003/iso4217}KRW",
+      "period_end": "2019-12-31",
+      "value_won": 1128459877886,
+      "scope": "CFS",
+      "receipt": "20200330003829",
+      "original_receipt": "20200330003829"
+    },
+    {
+      "amount_lexical": "359917605596",
+      "available_from_kst": "2020-03-31T00:00:00+09:00",
+      "concept_qname": "{http://dart.fss.or.kr/taxonomy/2019-10-01/ifrs/dart}OperatingIncomeLoss",
+      "context_id": "CFY2019dFY_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_SeparateMember",
+      "decimals": "0",
+      "instance_name": "00413046_2012-07-26.xbrl",
+      "instance_sha256": "e2f94995751e2eef7c031237454467c4c45857b709f32ab6150fab007a89ab63",
+      "sha256": "97bd49eeff221509f4cd594ca60a961cb5e35f3ea6a1ceb3aa37eb63e3783877",
+      "source_asset": "g5b_xbrlall_j1_b0004_49322783356-j1.tar.gz",
+      "source_asset_sha256": "88a57f30bde62c315cd1b2cc485c5b8af4b207ba23e9a32633e4f8f878c341b9",
+      "source_document": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20200330003829",
+      "source_list_path": "list/00413046/p001.json",
+      "source_list_sha256": "a0ac0d7075b6cd8eebf955701140c7cc144df80e8c0a4738959fef2ae0648cc5",
+      "source_zip_path": "xbrl/202003/20200330003829.zip",
+      "unit_id": "KRW",
+      "unit_policy": "G5C_R3_EXACT_KRW_DURATION_V1",
+      "verified_unit": "{http://www.xbrl.org/2003/iso4217}KRW",
+      "period_end": "2019-12-31",
+      "value_won": 359917605596,
+      "scope": "OFS",
+      "receipt": "20200330003829",
+      "original_receipt": "20200330003829"
+    },
+    {
+      "amount_lexical": "981870268852",
+      "available_from_kst": "2020-03-31T00:00:00+09:00",
+      "concept_qname": "{http://xbrl.ifrs.org/taxonomy/2019-03-27/ifrs-full}Revenue",
+      "context_id": "CFY2019dFY_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_SeparateMember",
+      "decimals": "0",
+      "instance_name": "00413046_2012-07-26.xbrl",
+      "instance_sha256": "e2f94995751e2eef7c031237454467c4c45857b709f32ab6150fab007a89ab63",
+      "sha256": "97bd49eeff221509f4cd594ca60a961cb5e35f3ea6a1ceb3aa37eb63e3783877",
+      "source_asset": "g5b_xbrlall_j1_b0004_49322783356-j1.tar.gz",
+      "source_asset_sha256": "88a57f30bde62c315cd1b2cc485c5b8af4b207ba23e9a32633e4f8f878c341b9",
+      "source_document": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20200330003829",
+      "source_list_path": "list/00413046/p001.json",
+      "source_list_sha256": "a0ac0d7075b6cd8eebf955701140c7cc144df80e8c0a4738959fef2ae0648cc5",
+      "source_zip_path": "xbrl/202003/20200330003829.zip",
+      "unit_id": "KRW",
+      "unit_policy": "G5C_R3_EXACT_KRW_DURATION_V1",
+      "verified_unit": "{http://www.xbrl.org/2003/iso4217}KRW",
+      "period_end": "2019-12-31",
+      "value_won": 981870268852,
+      "scope": "OFS",
+      "receipt": "20200330003829",
+      "original_receipt": "20200330003829"
+    },
+    {
+      "amount_lexical": "378058980939",
+      "available_from_kst": "2020-04-11T00:00:00+09:00",
+      "concept_qname": "{http://dart.fss.or.kr/taxonomy/2019-10-01/ifrs/dart}OperatingIncomeLoss",
+      "context_id": "CFY2019dFY_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_ConsolidatedMember",
+      "decimals": "0",
+      "instance_name": "00413046_2012-07-26.xbrl",
+      "instance_sha256": "e2f94995751e2eef7c031237454467c4c45857b709f32ab6150fab007a89ab63",
+      "sha256": "167d6174b7ae4899bdfcf1d4272bb08f6b66314ba1a93bf6d559a644bdd7049d",
+      "source_asset": "g5b_xbrlall_j1_b0004_49322783356-j1.tar.gz",
+      "source_asset_sha256": "88a57f30bde62c315cd1b2cc485c5b8af4b207ba23e9a32633e4f8f878c341b9",
+      "source_document": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20200410002837",
+      "source_list_path": "list/00413046/p001.json",
+      "source_list_sha256": "a0ac0d7075b6cd8eebf955701140c7cc144df80e8c0a4738959fef2ae0648cc5",
+      "source_zip_path": "xbrl/202004/20200410002837.zip",
+      "unit_id": "KRW",
+      "unit_policy": "G5C_R3_EXACT_KRW_DURATION_V1",
+      "verified_unit": "{http://www.xbrl.org/2003/iso4217}KRW",
+      "period_end": "2019-12-31",
+      "value_won": 378058980939,
+      "scope": "CFS",
+      "receipt": "20200410002837",
+      "original_receipt": "20200330003829"
+    },
+    {
+      "amount_lexical": "1128459877886",
+      "available_from_kst": "2020-04-11T00:00:00+09:00",
+      "concept_qname": "{http://xbrl.ifrs.org/taxonomy/2019-03-27/ifrs-full}Revenue",
+      "context_id": "CFY2019dFY_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_ConsolidatedMember",
+      "decimals": "0",
+      "instance_name": "00413046_2012-07-26.xbrl",
+      "instance_sha256": "e2f94995751e2eef7c031237454467c4c45857b709f32ab6150fab007a89ab63",
+      "sha256": "167d6174b7ae4899bdfcf1d4272bb08f6b66314ba1a93bf6d559a644bdd7049d",
+      "source_asset": "g5b_xbrlall_j1_b0004_49322783356-j1.tar.gz",
+      "source_asset_sha256": "88a57f30bde62c315cd1b2cc485c5b8af4b207ba23e9a32633e4f8f878c341b9",
+      "source_document": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20200410002837",
+      "source_list_path": "list/00413046/p001.json",
+      "source_list_sha256": "a0ac0d7075b6cd8eebf955701140c7cc144df80e8c0a4738959fef2ae0648cc5",
+      "source_zip_path": "xbrl/202004/20200410002837.zip",
+      "unit_id": "KRW",
+      "unit_policy": "G5C_R3_EXACT_KRW_DURATION_V1",
+      "verified_unit": "{http://www.xbrl.org/2003/iso4217}KRW",
+      "period_end": "2019-12-31",
+      "value_won": 1128459877886,
+      "scope": "CFS",
+      "receipt": "20200410002837",
+      "original_receipt": "20200330003829"
+    },
+    {
+      "amount_lexical": "359917605596",
+      "available_from_kst": "2020-04-11T00:00:00+09:00",
+      "concept_qname": "{http://dart.fss.or.kr/taxonomy/2019-10-01/ifrs/dart}OperatingIncomeLoss",
+      "context_id": "CFY2019dFY_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_SeparateMember",
+      "decimals": "0",
+      "instance_name": "00413046_2012-07-26.xbrl",
+      "instance_sha256": "e2f94995751e2eef7c031237454467c4c45857b709f32ab6150fab007a89ab63",
+      "sha256": "167d6174b7ae4899bdfcf1d4272bb08f6b66314ba1a93bf6d559a644bdd7049d",
+      "source_asset": "g5b_xbrlall_j1_b0004_49322783356-j1.tar.gz",
+      "source_asset_sha256": "88a57f30bde62c315cd1b2cc485c5b8af4b207ba23e9a32633e4f8f878c341b9",
+      "source_document": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20200410002837",
+      "source_list_path": "list/00413046/p001.json",
+      "source_list_sha256": "a0ac0d7075b6cd8eebf955701140c7cc144df80e8c0a4738959fef2ae0648cc5",
+      "source_zip_path": "xbrl/202004/20200410002837.zip",
+      "unit_id": "KRW",
+      "unit_policy": "G5C_R3_EXACT_KRW_DURATION_V1",
+      "verified_unit": "{http://www.xbrl.org/2003/iso4217}KRW",
+      "period_end": "2019-12-31",
+      "value_won": 359917605596,
+      "scope": "OFS",
+      "receipt": "20200410002837",
+      "original_receipt": "20200330003829"
+    },
+    {
+      "amount_lexical": "981870268852",
+      "available_from_kst": "2020-04-11T00:00:00+09:00",
+      "concept_qname": "{http://xbrl.ifrs.org/taxonomy/2019-03-27/ifrs-full}Revenue",
+      "context_id": "CFY2019dFY_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_SeparateMember",
+      "decimals": "0",
+      "instance_name": "00413046_2012-07-26.xbrl",
+      "instance_sha256": "e2f94995751e2eef7c031237454467c4c45857b709f32ab6150fab007a89ab63",
+      "sha256": "167d6174b7ae4899bdfcf1d4272bb08f6b66314ba1a93bf6d559a644bdd7049d",
+      "source_asset": "g5b_xbrlall_j1_b0004_49322783356-j1.tar.gz",
+      "source_asset_sha256": "88a57f30bde62c315cd1b2cc485c5b8af4b207ba23e9a32633e4f8f878c341b9",
+      "source_document": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20200410002837",
+      "source_list_path": "list/00413046/p001.json",
+      "source_list_sha256": "a0ac0d7075b6cd8eebf955701140c7cc144df80e8c0a4738959fef2ae0648cc5",
+      "source_zip_path": "xbrl/202004/20200410002837.zip",
+      "unit_id": "KRW",
+      "unit_policy": "G5C_R3_EXACT_KRW_DURATION_V1",
+      "verified_unit": "{http://www.xbrl.org/2003/iso4217}KRW",
+      "period_end": "2019-12-31",
+      "value_won": 981870268852,
+      "scope": "OFS",
+      "receipt": "20200410002837",
+      "original_receipt": "20200330003829"
+    },
+    {
+      "amount_lexical": "381532472575",
+      "available_from_kst": "2022-05-13T00:00:00+09:00",
+      "concept_qname": "{http://dart.fss.or.kr/taxonomy/2019-10-01/ifrs/dart}OperatingIncomeLoss",
+      "context_id": "CFY2019dFY_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_ConsolidatedMember",
+      "decimals": "0",
+      "instance_name": "00413046_2012-07-26.xbrl",
+      "instance_sha256": "49056b8eb2b9ef1bef2cc30a8398c3dde0e7797d10e6e4444b3b61d233f46a89",
+      "sha256": "93df04fbe12e2809bf16b24b2dab4809d8568f9950b8e0b0183c09da45bef435",
+      "source_asset": "g5b_xbrlall_j1_b0004_49322783356-j1.tar.gz",
+      "source_asset_sha256": "88a57f30bde62c315cd1b2cc485c5b8af4b207ba23e9a32633e4f8f878c341b9",
+      "source_document": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220512000850",
+      "source_list_path": "list/00413046/p001.json",
+      "source_list_sha256": "a0ac0d7075b6cd8eebf955701140c7cc144df80e8c0a4738959fef2ae0648cc5",
+      "source_zip_path": "xbrl/202205/20220512000850.zip",
+      "unit_id": "KRW",
+      "unit_policy": "G5C_R3_EXACT_KRW_DURATION_V1",
+      "verified_unit": "{http://www.xbrl.org/2003/iso4217}KRW",
+      "period_end": "2019-12-31",
+      "value_won": 381532472575,
+      "scope": "CFS",
+      "receipt": "20220512000850",
+      "original_receipt": "20200330003829"
+    },
+    {
+      "amount_lexical": "1128459877886",
+      "available_from_kst": "2022-05-13T00:00:00+09:00",
+      "concept_qname": "{http://xbrl.ifrs.org/taxonomy/2019-03-27/ifrs-full}Revenue",
+      "context_id": "CFY2019dFY_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_ConsolidatedMember",
+      "decimals": "0",
+      "instance_name": "00413046_2012-07-26.xbrl",
+      "instance_sha256": "49056b8eb2b9ef1bef2cc30a8398c3dde0e7797d10e6e4444b3b61d233f46a89",
+      "sha256": "93df04fbe12e2809bf16b24b2dab4809d8568f9950b8e0b0183c09da45bef435",
+      "source_asset": "g5b_xbrlall_j1_b0004_49322783356-j1.tar.gz",
+      "source_asset_sha256": "88a57f30bde62c315cd1b2cc485c5b8af4b207ba23e9a32633e4f8f878c341b9",
+      "source_document": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220512000850",
+      "source_list_path": "list/00413046/p001.json",
+      "source_list_sha256": "a0ac0d7075b6cd8eebf955701140c7cc144df80e8c0a4738959fef2ae0648cc5",
+      "source_zip_path": "xbrl/202205/20220512000850.zip",
+      "unit_id": "KRW",
+      "unit_policy": "G5C_R3_EXACT_KRW_DURATION_V1",
+      "verified_unit": "{http://www.xbrl.org/2003/iso4217}KRW",
+      "period_end": "2019-12-31",
+      "value_won": 1128459877886,
+      "scope": "CFS",
+      "receipt": "20220512000850",
+      "original_receipt": "20200330003829"
+    },
+    {
+      "amount_lexical": "363391097232",
+      "available_from_kst": "2022-05-13T00:00:00+09:00",
+      "concept_qname": "{http://dart.fss.or.kr/taxonomy/2019-10-01/ifrs/dart}OperatingIncomeLoss",
+      "context_id": "CFY2019dFY_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_SeparateMember",
+      "decimals": "0",
+      "instance_name": "00413046_2012-07-26.xbrl",
+      "instance_sha256": "49056b8eb2b9ef1bef2cc30a8398c3dde0e7797d10e6e4444b3b61d233f46a89",
+      "sha256": "93df04fbe12e2809bf16b24b2dab4809d8568f9950b8e0b0183c09da45bef435",
+      "source_asset": "g5b_xbrlall_j1_b0004_49322783356-j1.tar.gz",
+      "source_asset_sha256": "88a57f30bde62c315cd1b2cc485c5b8af4b207ba23e9a32633e4f8f878c341b9",
+      "source_document": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220512000850",
+      "source_list_path": "list/00413046/p001.json",
+      "source_list_sha256": "a0ac0d7075b6cd8eebf955701140c7cc144df80e8c0a4738959fef2ae0648cc5",
+      "source_zip_path": "xbrl/202205/20220512000850.zip",
+      "unit_id": "KRW",
+      "unit_policy": "G5C_R3_EXACT_KRW_DURATION_V1",
+      "verified_unit": "{http://www.xbrl.org/2003/iso4217}KRW",
+      "period_end": "2019-12-31",
+      "value_won": 363391097232,
+      "scope": "OFS",
+      "receipt": "20220512000850",
+      "original_receipt": "20200330003829"
+    },
+    {
+      "amount_lexical": "981870268852",
+      "available_from_kst": "2022-05-13T00:00:00+09:00",
+      "concept_qname": "{http://xbrl.ifrs.org/taxonomy/2019-03-27/ifrs-full}Revenue",
+      "context_id": "CFY2019dFY_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_SeparateMember",
+      "decimals": "0",
+      "instance_name": "00413046_2012-07-26.xbrl",
+      "instance_sha256": "49056b8eb2b9ef1bef2cc30a8398c3dde0e7797d10e6e4444b3b61d233f46a89",
+      "sha256": "93df04fbe12e2809bf16b24b2dab4809d8568f9950b8e0b0183c09da45bef435",
+      "source_asset": "g5b_xbrlall_j1_b0004_49322783356-j1.tar.gz",
+      "source_asset_sha256": "88a57f30bde62c315cd1b2cc485c5b8af4b207ba23e9a32633e4f8f878c341b9",
+      "source_document": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220512000850",
+      "source_list_path": "list/00413046/p001.json",
+      "source_list_sha256": "a0ac0d7075b6cd8eebf955701140c7cc144df80e8c0a4738959fef2ae0648cc5",
+      "source_zip_path": "xbrl/202205/20220512000850.zip",
+      "unit_id": "KRW",
+      "unit_policy": "G5C_R3_EXACT_KRW_DURATION_V1",
+      "verified_unit": "{http://www.xbrl.org/2003/iso4217}KRW",
+      "period_end": "2019-12-31",
+      "value_won": 981870268852,
+      "scope": "OFS",
+      "receipt": "20220512000850",
+      "original_receipt": "20200330003829"
+    },
+    {
+      "amount_lexical": "49713232679",
+      "available_from_kst": "2015-04-01T00:00:00+09:00",
+      "concept_qname": "{http://dart.fss.or.kr/taxonomy/2013-03-31/ifrs/dart}OperatingIncomeLoss",
+      "context_id": "CFY2014dFY_ifrs_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs_ConsolidatedMember",
+      "decimals": "0",
+      "instance_name": "00299002_2014-03-19.xbrl",
+      "instance_sha256": "ce1e3da18ece4abbb350006c69c0351cccd5d8a7f971dc0bafbb1ec3badf0931",
+      "sha256": "34cf4da60226d16551810209a215cc7dfba924d619c77a96803b3fad9eeb01da",
+      "source_asset": "g5b_xbrlpilot16_b0002_49115359651.tar.gz",
+      "source_asset_sha256": "6d37e9d6600343223b0e066e58ecf77791566dce4ae2a072d090c709f7a23171",
+      "source_document": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20150331000065",
+      "source_list_path": "list/00299002/p001.json",
+      "source_list_sha256": "c42fd361cb517bfdedf4d123fc57c83a903be4c8417f57f5d162491b1e3e9710",
+      "source_zip_path": "xbrl/201503/20150331000065.zip",
+      "unit_id": "KRW",
+      "unit_policy": "G5C_R3_EXACT_KRW_DURATION_V1",
+      "verified_unit": "{http://www.xbrl.org/2003/iso4217}KRW",
+      "period_end": "2014-12-31",
+      "value_won": 49713232679,
+      "scope": "CFS",
+      "receipt": "20150331000065",
+      "original_receipt": "20150331000065"
+    },
+    {
+      "amount_lexical": "918655689762",
+      "available_from_kst": "2015-04-01T00:00:00+09:00",
+      "concept_qname": "{http://xbrl.iasb.org/taxonomy/2010-04-30/ifrs}Revenue",
+      "context_id": "CFY2014dFY_ifrs_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs_ConsolidatedMember",
+      "decimals": "0",
+      "instance_name": "00299002_2014-03-19.xbrl",
+      "instance_sha256": "ce1e3da18ece4abbb350006c69c0351cccd5d8a7f971dc0bafbb1ec3badf0931",
+      "sha256": "34cf4da60226d16551810209a215cc7dfba924d619c77a96803b3fad9eeb01da",
+      "source_asset": "g5b_xbrlpilot16_b0002_49115359651.tar.gz",
+      "source_asset_sha256": "6d37e9d6600343223b0e066e58ecf77791566dce4ae2a072d090c709f7a23171",
+      "source_document": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20150331000065",
+      "source_list_path": "list/00299002/p001.json",
+      "source_list_sha256": "c42fd361cb517bfdedf4d123fc57c83a903be4c8417f57f5d162491b1e3e9710",
+      "source_zip_path": "xbrl/201503/20150331000065.zip",
+      "unit_id": "KRW",
+      "unit_policy": "G5C_R3_EXACT_KRW_DURATION_V1",
+      "verified_unit": "{http://www.xbrl.org/2003/iso4217}KRW",
+      "period_end": "2014-12-31",
+      "value_won": 918655689762,
+      "scope": "CFS",
+      "receipt": "20150331000065",
+      "original_receipt": "20150331000065"
+    },
+    {
+      "amount_lexical": "1861124730",
+      "available_from_kst": "2015-04-01T00:00:00+09:00",
+      "concept_qname": "{http://dart.fss.or.kr/taxonomy/2013-03-31/ifrs/dart}OperatingIncomeLoss",
+      "context_id": "CFY2014dFY_ifrs_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs_SeparateMember",
+      "decimals": "0",
+      "instance_name": "00299002_2014-03-19.xbrl",
+      "instance_sha256": "ce1e3da18ece4abbb350006c69c0351cccd5d8a7f971dc0bafbb1ec3badf0931",
+      "sha256": "34cf4da60226d16551810209a215cc7dfba924d619c77a96803b3fad9eeb01da",
+      "source_asset": "g5b_xbrlpilot16_b0002_49115359651.tar.gz",
+      "source_asset_sha256": "6d37e9d6600343223b0e066e58ecf77791566dce4ae2a072d090c709f7a23171",
+      "source_document": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20150331000065",
+      "source_list_path": "list/00299002/p001.json",
+      "source_list_sha256": "c42fd361cb517bfdedf4d123fc57c83a903be4c8417f57f5d162491b1e3e9710",
+      "source_zip_path": "xbrl/201503/20150331000065.zip",
+      "unit_id": "KRW",
+      "unit_policy": "G5C_R3_EXACT_KRW_DURATION_V1",
+      "verified_unit": "{http://www.xbrl.org/2003/iso4217}KRW",
+      "period_end": "2014-12-31",
+      "value_won": 1861124730,
+      "scope": "OFS",
+      "receipt": "20150331000065",
+      "original_receipt": "20150331000065"
+    },
+    {
+      "amount_lexical": "9653629566",
+      "available_from_kst": "2015-04-01T00:00:00+09:00",
+      "concept_qname": "{http://xbrl.iasb.org/taxonomy/2010-04-30/ifrs}Revenue",
+      "context_id": "CFY2014dFY_ifrs_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs_SeparateMember",
+      "decimals": "0",
+      "instance_name": "00299002_2014-03-19.xbrl",
+      "instance_sha256": "ce1e3da18ece4abbb350006c69c0351cccd5d8a7f971dc0bafbb1ec3badf0931",
+      "sha256": "34cf4da60226d16551810209a215cc7dfba924d619c77a96803b3fad9eeb01da",
+      "source_asset": "g5b_xbrlpilot16_b0002_49115359651.tar.gz",
+      "source_asset_sha256": "6d37e9d6600343223b0e066e58ecf77791566dce4ae2a072d090c709f7a23171",
+      "source_document": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20150331000065",
+      "source_list_path": "list/00299002/p001.json",
+      "source_list_sha256": "c42fd361cb517bfdedf4d123fc57c83a903be4c8417f57f5d162491b1e3e9710",
+      "source_zip_path": "xbrl/201503/20150331000065.zip",
+      "unit_id": "KRW",
+      "unit_policy": "G5C_R3_EXACT_KRW_DURATION_V1",
+      "verified_unit": "{http://www.xbrl.org/2003/iso4217}KRW",
+      "period_end": "2014-12-31",
+      "value_won": 9653629566,
+      "scope": "OFS",
+      "receipt": "20150331000065",
+      "original_receipt": "20150331000065"
+    },
+    {
+      "amount_lexical": "49713232679",
+      "available_from_kst": "2015-05-16T00:00:00+09:00",
+      "concept_qname": "{http://dart.fss.or.kr/taxonomy/2013-03-31/ifrs/dart}OperatingIncomeLoss",
+      "context_id": "CFY2014dFY_ifrs_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs_ConsolidatedMember",
+      "decimals": "0",
+      "instance_name": "00299002_2014-03-19.xbrl",
+      "instance_sha256": "ce1e3da18ece4abbb350006c69c0351cccd5d8a7f971dc0bafbb1ec3badf0931",
+      "sha256": "8c508fd2622e4d54297536d9af604b98df0e74995c40df21d20483d2ac247d02",
+      "source_asset": "g5b_xbrlpilot16_b0002_49115359651.tar.gz",
+      "source_asset_sha256": "6d37e9d6600343223b0e066e58ecf77791566dce4ae2a072d090c709f7a23171",
+      "source_document": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20150515002299",
+      "source_list_path": "list/00299002/p001.json",
+      "source_list_sha256": "c42fd361cb517bfdedf4d123fc57c83a903be4c8417f57f5d162491b1e3e9710",
+      "source_zip_path": "xbrl/201505/20150515002299.zip",
+      "unit_id": "KRW",
+      "unit_policy": "G5C_R3_EXACT_KRW_DURATION_V1",
+      "verified_unit": "{http://www.xbrl.org/2003/iso4217}KRW",
+      "period_end": "2014-12-31",
+      "value_won": 49713232679,
+      "scope": "CFS",
+      "receipt": "20150515002299",
+      "original_receipt": "20150331000065"
+    },
+    {
+      "amount_lexical": "918655689762",
+      "available_from_kst": "2015-05-16T00:00:00+09:00",
+      "concept_qname": "{http://xbrl.iasb.org/taxonomy/2010-04-30/ifrs}Revenue",
+      "context_id": "CFY2014dFY_ifrs_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs_ConsolidatedMember",
+      "decimals": "0",
+      "instance_name": "00299002_2014-03-19.xbrl",
+      "instance_sha256": "ce1e3da18ece4abbb350006c69c0351cccd5d8a7f971dc0bafbb1ec3badf0931",
+      "sha256": "8c508fd2622e4d54297536d9af604b98df0e74995c40df21d20483d2ac247d02",
+      "source_asset": "g5b_xbrlpilot16_b0002_49115359651.tar.gz",
+      "source_asset_sha256": "6d37e9d6600343223b0e066e58ecf77791566dce4ae2a072d090c709f7a23171",
+      "source_document": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20150515002299",
+      "source_list_path": "list/00299002/p001.json",
+      "source_list_sha256": "c42fd361cb517bfdedf4d123fc57c83a903be4c8417f57f5d162491b1e3e9710",
+      "source_zip_path": "xbrl/201505/20150515002299.zip",
+      "unit_id": "KRW",
+      "unit_policy": "G5C_R3_EXACT_KRW_DURATION_V1",
+      "verified_unit": "{http://www.xbrl.org/2003/iso4217}KRW",
+      "period_end": "2014-12-31",
+      "value_won": 918655689762,
+      "scope": "CFS",
+      "receipt": "20150515002299",
+      "original_receipt": "20150331000065"
+    },
+    {
+      "amount_lexical": "1861124730",
+      "available_from_kst": "2015-05-16T00:00:00+09:00",
+      "concept_qname": "{http://dart.fss.or.kr/taxonomy/2013-03-31/ifrs/dart}OperatingIncomeLoss",
+      "context_id": "CFY2014dFY_ifrs_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs_SeparateMember",
+      "decimals": "0",
+      "instance_name": "00299002_2014-03-19.xbrl",
+      "instance_sha256": "ce1e3da18ece4abbb350006c69c0351cccd5d8a7f971dc0bafbb1ec3badf0931",
+      "sha256": "8c508fd2622e4d54297536d9af604b98df0e74995c40df21d20483d2ac247d02",
+      "source_asset": "g5b_xbrlpilot16_b0002_49115359651.tar.gz",
+      "source_asset_sha256": "6d37e9d6600343223b0e066e58ecf77791566dce4ae2a072d090c709f7a23171",
+      "source_document": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20150515002299",
+      "source_list_path": "list/00299002/p001.json",
+      "source_list_sha256": "c42fd361cb517bfdedf4d123fc57c83a903be4c8417f57f5d162491b1e3e9710",
+      "source_zip_path": "xbrl/201505/20150515002299.zip",
+      "unit_id": "KRW",
+      "unit_policy": "G5C_R3_EXACT_KRW_DURATION_V1",
+      "verified_unit": "{http://www.xbrl.org/2003/iso4217}KRW",
+      "period_end": "2014-12-31",
+      "value_won": 1861124730,
+      "scope": "OFS",
+      "receipt": "20150515002299",
+      "original_receipt": "20150331000065"
+    },
+    {
+      "amount_lexical": "9653629566",
+      "available_from_kst": "2015-05-16T00:00:00+09:00",
+      "concept_qname": "{http://xbrl.iasb.org/taxonomy/2010-04-30/ifrs}Revenue",
+      "context_id": "CFY2014dFY_ifrs_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs_SeparateMember",
+      "decimals": "0",
+      "instance_name": "00299002_2014-03-19.xbrl",
+      "instance_sha256": "ce1e3da18ece4abbb350006c69c0351cccd5d8a7f971dc0bafbb1ec3badf0931",
+      "sha256": "8c508fd2622e4d54297536d9af604b98df0e74995c40df21d20483d2ac247d02",
+      "source_asset": "g5b_xbrlpilot16_b0002_49115359651.tar.gz",
+      "source_asset_sha256": "6d37e9d6600343223b0e066e58ecf77791566dce4ae2a072d090c709f7a23171",
+      "source_document": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20150515002299",
+      "source_list_path": "list/00299002/p001.json",
+      "source_list_sha256": "c42fd361cb517bfdedf4d123fc57c83a903be4c8417f57f5d162491b1e3e9710",
+      "source_zip_path": "xbrl/201505/20150515002299.zip",
+      "unit_id": "KRW",
+      "unit_policy": "G5C_R3_EXACT_KRW_DURATION_V1",
+      "verified_unit": "{http://www.xbrl.org/2003/iso4217}KRW",
+      "period_end": "2014-12-31",
+      "value_won": 9653629566,
+      "scope": "OFS",
+      "receipt": "20150515002299",
+      "original_receipt": "20150331000065"
+    },
+    {
+      "amount_lexical": "805143128",
+      "available_from_kst": "2020-03-31T00:00:00+09:00",
+      "concept_qname": "{http://dart.fss.or.kr/taxonomy/2019-10-01/ifrs/dart}OperatingIncomeLoss",
+      "context_id": "CFY2019dFY_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_ConsolidatedMember",
+      "decimals": "0",
+      "instance_name": "01183407_2020-03-29.xbrl",
+      "instance_sha256": "5516d82be9f4529eb21059fa9e6d5f03f147c666064936d406e3c6adee2f8a2c",
+      "sha256": "3e199ee8ae8d08caa0056259ee84599a59fda2462112208276caa71ecac55d77",
+      "source_asset": "g5b_xbrlall_j36_b0012_49330129374-j36.tar.gz",
+      "source_asset_sha256": "8f6e6a1486bca913f4a037e220eb890ee9a98e8c541d42b9ec2d9bc16ae9de62",
+      "source_document": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20200330004649",
+      "source_list_path": "list/01183407/p001.json",
+      "source_list_sha256": "cac20e8b5129981cc414517956b06f1055fe6cbc75c5f0dd7b4139b77960138c",
+      "source_zip_path": "xbrl/202003/20200330004649.zip",
+      "unit_id": "KRW",
+      "unit_policy": "G5C_R3_EXACT_KRW_DURATION_V1",
+      "verified_unit": "{http://www.xbrl.org/2003/iso4217}KRW",
+      "period_end": "2019-12-31",
+      "value_won": 805143128,
+      "scope": "CFS",
+      "receipt": "20200330004649",
+      "original_receipt": "20200330004649"
+    },
+    {
+      "amount_lexical": "19546407769",
+      "available_from_kst": "2020-03-31T00:00:00+09:00",
+      "concept_qname": "{http://xbrl.ifrs.org/taxonomy/2019-03-27/ifrs-full}Revenue",
+      "context_id": "CFY2019dFY_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_ConsolidatedMember",
+      "decimals": "0",
+      "instance_name": "01183407_2020-03-29.xbrl",
+      "instance_sha256": "5516d82be9f4529eb21059fa9e6d5f03f147c666064936d406e3c6adee2f8a2c",
+      "sha256": "3e199ee8ae8d08caa0056259ee84599a59fda2462112208276caa71ecac55d77",
+      "source_asset": "g5b_xbrlall_j36_b0012_49330129374-j36.tar.gz",
+      "source_asset_sha256": "8f6e6a1486bca913f4a037e220eb890ee9a98e8c541d42b9ec2d9bc16ae9de62",
+      "source_document": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20200330004649",
+      "source_list_path": "list/01183407/p001.json",
+      "source_list_sha256": "cac20e8b5129981cc414517956b06f1055fe6cbc75c5f0dd7b4139b77960138c",
+      "source_zip_path": "xbrl/202003/20200330004649.zip",
+      "unit_id": "KRW",
+      "unit_policy": "G5C_R3_EXACT_KRW_DURATION_V1",
+      "verified_unit": "{http://www.xbrl.org/2003/iso4217}KRW",
+      "period_end": "2019-12-31",
+      "value_won": 19546407769,
+      "scope": "CFS",
+      "receipt": "20200330004649",
+      "original_receipt": "20200330004649"
+    },
+    {
+      "amount_lexical": "1482026859",
+      "available_from_kst": "2020-03-31T00:00:00+09:00",
+      "concept_qname": "{http://dart.fss.or.kr/taxonomy/2019-10-01/ifrs/dart}OperatingIncomeLoss",
+      "context_id": "CFY2019dFY_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_SeparateMember",
+      "decimals": "0",
+      "instance_name": "01183407_2020-03-29.xbrl",
+      "instance_sha256": "5516d82be9f4529eb21059fa9e6d5f03f147c666064936d406e3c6adee2f8a2c",
+      "sha256": "3e199ee8ae8d08caa0056259ee84599a59fda2462112208276caa71ecac55d77",
+      "source_asset": "g5b_xbrlall_j36_b0012_49330129374-j36.tar.gz",
+      "source_asset_sha256": "8f6e6a1486bca913f4a037e220eb890ee9a98e8c541d42b9ec2d9bc16ae9de62",
+      "source_document": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20200330004649",
+      "source_list_path": "list/01183407/p001.json",
+      "source_list_sha256": "cac20e8b5129981cc414517956b06f1055fe6cbc75c5f0dd7b4139b77960138c",
+      "source_zip_path": "xbrl/202003/20200330004649.zip",
+      "unit_id": "KRW",
+      "unit_policy": "G5C_R3_EXACT_KRW_DURATION_V1",
+      "verified_unit": "{http://www.xbrl.org/2003/iso4217}KRW",
+      "period_end": "2019-12-31",
+      "value_won": 1482026859,
+      "scope": "OFS",
+      "receipt": "20200330004649",
+      "original_receipt": "20200330004649"
+    },
+    {
+      "amount_lexical": "19445455721",
+      "available_from_kst": "2020-03-31T00:00:00+09:00",
+      "concept_qname": "{http://xbrl.ifrs.org/taxonomy/2019-03-27/ifrs-full}Revenue",
+      "context_id": "CFY2019dFY_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_SeparateMember",
+      "decimals": "0",
+      "instance_name": "01183407_2020-03-29.xbrl",
+      "instance_sha256": "5516d82be9f4529eb21059fa9e6d5f03f147c666064936d406e3c6adee2f8a2c",
+      "sha256": "3e199ee8ae8d08caa0056259ee84599a59fda2462112208276caa71ecac55d77",
+      "source_asset": "g5b_xbrlall_j36_b0012_49330129374-j36.tar.gz",
+      "source_asset_sha256": "8f6e6a1486bca913f4a037e220eb890ee9a98e8c541d42b9ec2d9bc16ae9de62",
+      "source_document": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20200330004649",
+      "source_list_path": "list/01183407/p001.json",
+      "source_list_sha256": "cac20e8b5129981cc414517956b06f1055fe6cbc75c5f0dd7b4139b77960138c",
+      "source_zip_path": "xbrl/202003/20200330004649.zip",
+      "unit_id": "KRW",
+      "unit_policy": "G5C_R3_EXACT_KRW_DURATION_V1",
+      "verified_unit": "{http://www.xbrl.org/2003/iso4217}KRW",
+      "period_end": "2019-12-31",
+      "value_won": 19445455721,
+      "scope": "OFS",
+      "receipt": "20200330004649",
+      "original_receipt": "20200330004649"
+    },
+    {
+      "amount_lexical": "10097852",
+      "available_from_kst": "2023-08-15T00:00:00+09:00",
+      "concept_qname": "{http://dart.fss.or.kr/taxonomy/2019-10-01/ifrs/dart}OperatingIncomeLoss",
+      "context_id": "CFY2023dHYA_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_ConsolidatedMember",
+      "decimals": "0",
+      "instance_name": "00169215_2011-05-11.xbrl",
+      "instance_sha256": "31f62e7883360a521ca90deaddafb36d8c4ef034191646df9cf9c843c4804d7a",
+      "sha256": "feea2462e195558e56cdccbbef7826c2ee1aae2957fb2ff8828b2b6565d693b7",
+      "source_asset": "g5b_xbrlall_d01c_b0026_49267210058.tar.gz",
+      "source_asset_sha256": "e8871e22808838926f4891db115b8e993f747ec9d5d6555fd2c5b521bcc8513f",
+      "source_document": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230814000620",
+      "source_list_path": "list/00169215/p001.json",
+      "source_list_sha256": "bcdd024c5e498b715968aa7711a0be7f882cec6bf91b5a6405fb5e2e94d7b9f2",
+      "source_zip_path": "xbrl/202308/20230814000620.zip",
+      "unit_id": "KRW",
+      "unit_policy": "G5C_R3_EXACT_KRW_DURATION_V1",
+      "verified_unit": "{http://www.xbrl.org/2003/iso4217}KRW",
+      "period_end": "2023-06-30",
+      "value_won": 10097852,
+      "scope": "CFS",
+      "receipt": "20230814000620",
+      "original_receipt": "20230814000620"
+    },
+    {
+      "amount_lexical": "15227398995",
+      "available_from_kst": "2023-08-15T00:00:00+09:00",
+      "concept_qname": "{http://xbrl.ifrs.org/taxonomy/2019-03-27/ifrs-full}Revenue",
+      "context_id": "CFY2023dHYA_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_ConsolidatedMember",
+      "decimals": "0",
+      "instance_name": "00169215_2011-05-11.xbrl",
+      "instance_sha256": "31f62e7883360a521ca90deaddafb36d8c4ef034191646df9cf9c843c4804d7a",
+      "sha256": "feea2462e195558e56cdccbbef7826c2ee1aae2957fb2ff8828b2b6565d693b7",
+      "source_asset": "g5b_xbrlall_d01c_b0026_49267210058.tar.gz",
+      "source_asset_sha256": "e8871e22808838926f4891db115b8e993f747ec9d5d6555fd2c5b521bcc8513f",
+      "source_document": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230814000620",
+      "source_list_path": "list/00169215/p001.json",
+      "source_list_sha256": "bcdd024c5e498b715968aa7711a0be7f882cec6bf91b5a6405fb5e2e94d7b9f2",
+      "source_zip_path": "xbrl/202308/20230814000620.zip",
+      "unit_id": "KRW",
+      "unit_policy": "G5C_R3_EXACT_KRW_DURATION_V1",
+      "verified_unit": "{http://www.xbrl.org/2003/iso4217}KRW",
+      "period_end": "2023-06-30",
+      "value_won": 15227398995,
+      "scope": "CFS",
+      "receipt": "20230814000620",
+      "original_receipt": "20230814000620"
+    },
+    {
+      "amount_lexical": "122228280",
+      "available_from_kst": "2023-08-15T00:00:00+09:00",
+      "concept_qname": "{http://dart.fss.or.kr/taxonomy/2019-10-01/ifrs/dart}OperatingIncomeLoss",
+      "context_id": "CFY2023dHYA_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_SeparateMember",
+      "decimals": "0",
+      "instance_name": "00169215_2011-05-11.xbrl",
+      "instance_sha256": "31f62e7883360a521ca90deaddafb36d8c4ef034191646df9cf9c843c4804d7a",
+      "sha256": "feea2462e195558e56cdccbbef7826c2ee1aae2957fb2ff8828b2b6565d693b7",
+      "source_asset": "g5b_xbrlall_d01c_b0026_49267210058.tar.gz",
+      "source_asset_sha256": "e8871e22808838926f4891db115b8e993f747ec9d5d6555fd2c5b521bcc8513f",
+      "source_document": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230814000620",
+      "source_list_path": "list/00169215/p001.json",
+      "source_list_sha256": "bcdd024c5e498b715968aa7711a0be7f882cec6bf91b5a6405fb5e2e94d7b9f2",
+      "source_zip_path": "xbrl/202308/20230814000620.zip",
+      "unit_id": "KRW",
+      "unit_policy": "G5C_R3_EXACT_KRW_DURATION_V1",
+      "verified_unit": "{http://www.xbrl.org/2003/iso4217}KRW",
+      "period_end": "2023-06-30",
+      "value_won": 122228280,
+      "scope": "OFS",
+      "receipt": "20230814000620",
+      "original_receipt": "20230814000620"
+    },
+    {
+      "amount_lexical": "15227398995",
+      "available_from_kst": "2023-08-15T00:00:00+09:00",
+      "concept_qname": "{http://xbrl.ifrs.org/taxonomy/2019-03-27/ifrs-full}Revenue",
+      "context_id": "CFY2023dHYA_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_SeparateMember",
+      "decimals": "0",
+      "instance_name": "00169215_2011-05-11.xbrl",
+      "instance_sha256": "31f62e7883360a521ca90deaddafb36d8c4ef034191646df9cf9c843c4804d7a",
+      "sha256": "feea2462e195558e56cdccbbef7826c2ee1aae2957fb2ff8828b2b6565d693b7",
+      "source_asset": "g5b_xbrlall_d01c_b0026_49267210058.tar.gz",
+      "source_asset_sha256": "e8871e22808838926f4891db115b8e993f747ec9d5d6555fd2c5b521bcc8513f",
+      "source_document": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230814000620",
+      "source_list_path": "list/00169215/p001.json",
+      "source_list_sha256": "bcdd024c5e498b715968aa7711a0be7f882cec6bf91b5a6405fb5e2e94d7b9f2",
+      "source_zip_path": "xbrl/202308/20230814000620.zip",
+      "unit_id": "KRW",
+      "unit_policy": "G5C_R3_EXACT_KRW_DURATION_V1",
+      "verified_unit": "{http://www.xbrl.org/2003/iso4217}KRW",
+      "period_end": "2023-06-30",
+      "value_won": 15227398995,
+      "scope": "OFS",
+      "receipt": "20230814000620",
+      "original_receipt": "20230814000620"
+    },
+    {
+      "amount_lexical": "10097852",
+      "available_from_kst": "2023-08-15T00:00:00+09:00",
+      "concept_qname": "{http://dart.fss.or.kr/taxonomy/2019-10-01/ifrs/dart}OperatingIncomeLoss",
+      "context_id": "CFY2023dHYA_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_ConsolidatedMember",
+      "decimals": "0",
+      "instance_name": "00169215_2011-05-11.xbrl",
+      "instance_sha256": "9a8ec9d87b1b4fe4c035ed53b6e1b84655d6ef3c05479b1944a1f966a0941ae4",
+      "sha256": "f62e07905020679f463a73196505c60ba08015ff183943e5cc2075c38836a6ba",
+      "source_asset": "g5b_xbrlall_d01c_b0026_49267210058.tar.gz",
+      "source_asset_sha256": "e8871e22808838926f4891db115b8e993f747ec9d5d6555fd2c5b521bcc8513f",
+      "source_document": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230814002191",
+      "source_list_path": "list/00169215/p001.json",
+      "source_list_sha256": "bcdd024c5e498b715968aa7711a0be7f882cec6bf91b5a6405fb5e2e94d7b9f2",
+      "source_zip_path": "xbrl/202308/20230814002191.zip",
+      "unit_id": "KRW",
+      "unit_policy": "G5C_R3_EXACT_KRW_DURATION_V1",
+      "verified_unit": "{http://www.xbrl.org/2003/iso4217}KRW",
+      "period_end": "2023-06-30",
+      "value_won": 10097852,
+      "scope": "CFS",
+      "receipt": "20230814002191",
+      "original_receipt": "20230814000620"
+    },
+    {
+      "amount_lexical": "15227398995",
+      "available_from_kst": "2023-08-15T00:00:00+09:00",
+      "concept_qname": "{http://xbrl.ifrs.org/taxonomy/2019-03-27/ifrs-full}Revenue",
+      "context_id": "CFY2023dHYA_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_ConsolidatedMember",
+      "decimals": "0",
+      "instance_name": "00169215_2011-05-11.xbrl",
+      "instance_sha256": "9a8ec9d87b1b4fe4c035ed53b6e1b84655d6ef3c05479b1944a1f966a0941ae4",
+      "sha256": "f62e07905020679f463a73196505c60ba08015ff183943e5cc2075c38836a6ba",
+      "source_asset": "g5b_xbrlall_d01c_b0026_49267210058.tar.gz",
+      "source_asset_sha256": "e8871e22808838926f4891db115b8e993f747ec9d5d6555fd2c5b521bcc8513f",
+      "source_document": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230814002191",
+      "source_list_path": "list/00169215/p001.json",
+      "source_list_sha256": "bcdd024c5e498b715968aa7711a0be7f882cec6bf91b5a6405fb5e2e94d7b9f2",
+      "source_zip_path": "xbrl/202308/20230814002191.zip",
+      "unit_id": "KRW",
+      "unit_policy": "G5C_R3_EXACT_KRW_DURATION_V1",
+      "verified_unit": "{http://www.xbrl.org/2003/iso4217}KRW",
+      "period_end": "2023-06-30",
+      "value_won": 15227398995,
+      "scope": "CFS",
+      "receipt": "20230814002191",
+      "original_receipt": "20230814000620"
+    },
+    {
+      "amount_lexical": "122228280",
+      "available_from_kst": "2023-08-15T00:00:00+09:00",
+      "concept_qname": "{http://dart.fss.or.kr/taxonomy/2019-10-01/ifrs/dart}OperatingIncomeLoss",
+      "context_id": "CFY2023dHYA_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_SeparateMember",
+      "decimals": "0",
+      "instance_name": "00169215_2011-05-11.xbrl",
+      "instance_sha256": "9a8ec9d87b1b4fe4c035ed53b6e1b84655d6ef3c05479b1944a1f966a0941ae4",
+      "sha256": "f62e07905020679f463a73196505c60ba08015ff183943e5cc2075c38836a6ba",
+      "source_asset": "g5b_xbrlall_d01c_b0026_49267210058.tar.gz",
+      "source_asset_sha256": "e8871e22808838926f4891db115b8e993f747ec9d5d6555fd2c5b521bcc8513f",
+      "source_document": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230814002191",
+      "source_list_path": "list/00169215/p001.json",
+      "source_list_sha256": "bcdd024c5e498b715968aa7711a0be7f882cec6bf91b5a6405fb5e2e94d7b9f2",
+      "source_zip_path": "xbrl/202308/20230814002191.zip",
+      "unit_id": "KRW",
+      "unit_policy": "G5C_R3_EXACT_KRW_DURATION_V1",
+      "verified_unit": "{http://www.xbrl.org/2003/iso4217}KRW",
+      "period_end": "2023-06-30",
+      "value_won": 122228280,
+      "scope": "OFS",
+      "receipt": "20230814002191",
+      "original_receipt": "20230814000620"
+    },
+    {
+      "amount_lexical": "15227398995",
+      "available_from_kst": "2023-08-15T00:00:00+09:00",
+      "concept_qname": "{http://xbrl.ifrs.org/taxonomy/2019-03-27/ifrs-full}Revenue",
+      "context_id": "CFY2023dHYA_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_SeparateMember",
+      "decimals": "0",
+      "instance_name": "00169215_2011-05-11.xbrl",
+      "instance_sha256": "9a8ec9d87b1b4fe4c035ed53b6e1b84655d6ef3c05479b1944a1f966a0941ae4",
+      "sha256": "f62e07905020679f463a73196505c60ba08015ff183943e5cc2075c38836a6ba",
+      "source_asset": "g5b_xbrlall_d01c_b0026_49267210058.tar.gz",
+      "source_asset_sha256": "e8871e22808838926f4891db115b8e993f747ec9d5d6555fd2c5b521bcc8513f",
+      "source_document": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230814002191",
+      "source_list_path": "list/00169215/p001.json",
+      "source_list_sha256": "bcdd024c5e498b715968aa7711a0be7f882cec6bf91b5a6405fb5e2e94d7b9f2",
+      "source_zip_path": "xbrl/202308/20230814002191.zip",
+      "unit_id": "KRW",
+      "unit_policy": "G5C_R3_EXACT_KRW_DURATION_V1",
+      "verified_unit": "{http://www.xbrl.org/2003/iso4217}KRW",
+      "period_end": "2023-06-30",
+      "value_won": 15227398995,
+      "scope": "OFS",
+      "receipt": "20230814002191",
+      "original_receipt": "20230814000620"
+    },
+    {
+      "amount_lexical": "10097852",
+      "available_from_kst": "2023-08-15T00:00:00+09:00",
+      "concept_qname": "{http://dart.fss.or.kr/taxonomy/2019-10-01/ifrs/dart}OperatingIncomeLoss",
+      "context_id": "CFY2023dHYA_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_ConsolidatedMember",
+      "decimals": "0",
+      "instance_name": "00169215_2011-05-11.xbrl",
+      "instance_sha256": "d7a30e61f16b7db5c2091ff1dbe1b51841720c2b1b029ed2a7ba44779e5b6e32",
+      "sha256": "c610182aed42214d0417958c7687974f9d4e4a2fec46cfa5355fafe116c104ac",
+      "source_asset": "g5b_xbrlall_d01c_b0026_49267210058.tar.gz",
+      "source_asset_sha256": "e8871e22808838926f4891db115b8e993f747ec9d5d6555fd2c5b521bcc8513f",
+      "source_document": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230814002449",
+      "source_list_path": "list/00169215/p001.json",
+      "source_list_sha256": "bcdd024c5e498b715968aa7711a0be7f882cec6bf91b5a6405fb5e2e94d7b9f2",
+      "source_zip_path": "xbrl/202308/20230814002449.zip",
+      "unit_id": "KRW",
+      "unit_policy": "G5C_R3_EXACT_KRW_DURATION_V1",
+      "verified_unit": "{http://www.xbrl.org/2003/iso4217}KRW",
+      "period_end": "2023-06-30",
+      "value_won": 10097852,
+      "scope": "CFS",
+      "receipt": "20230814002449",
+      "original_receipt": "20230814000620"
+    },
+    {
+      "amount_lexical": "15227398995",
+      "available_from_kst": "2023-08-15T00:00:00+09:00",
+      "concept_qname": "{http://xbrl.ifrs.org/taxonomy/2019-03-27/ifrs-full}Revenue",
+      "context_id": "CFY2023dHYA_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_ConsolidatedMember",
+      "decimals": "0",
+      "instance_name": "00169215_2011-05-11.xbrl",
+      "instance_sha256": "d7a30e61f16b7db5c2091ff1dbe1b51841720c2b1b029ed2a7ba44779e5b6e32",
+      "sha256": "c610182aed42214d0417958c7687974f9d4e4a2fec46cfa5355fafe116c104ac",
+      "source_asset": "g5b_xbrlall_d01c_b0026_49267210058.tar.gz",
+      "source_asset_sha256": "e8871e22808838926f4891db115b8e993f747ec9d5d6555fd2c5b521bcc8513f",
+      "source_document": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230814002449",
+      "source_list_path": "list/00169215/p001.json",
+      "source_list_sha256": "bcdd024c5e498b715968aa7711a0be7f882cec6bf91b5a6405fb5e2e94d7b9f2",
+      "source_zip_path": "xbrl/202308/20230814002449.zip",
+      "unit_id": "KRW",
+      "unit_policy": "G5C_R3_EXACT_KRW_DURATION_V1",
+      "verified_unit": "{http://www.xbrl.org/2003/iso4217}KRW",
+      "period_end": "2023-06-30",
+      "value_won": 15227398995,
+      "scope": "CFS",
+      "receipt": "20230814002449",
+      "original_receipt": "20230814000620"
+    },
+    {
+      "amount_lexical": "122228280",
+      "available_from_kst": "2023-08-15T00:00:00+09:00",
+      "concept_qname": "{http://dart.fss.or.kr/taxonomy/2019-10-01/ifrs/dart}OperatingIncomeLoss",
+      "context_id": "CFY2023dHYA_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_SeparateMember",
+      "decimals": "0",
+      "instance_name": "00169215_2011-05-11.xbrl",
+      "instance_sha256": "d7a30e61f16b7db5c2091ff1dbe1b51841720c2b1b029ed2a7ba44779e5b6e32",
+      "sha256": "c610182aed42214d0417958c7687974f9d4e4a2fec46cfa5355fafe116c104ac",
+      "source_asset": "g5b_xbrlall_d01c_b0026_49267210058.tar.gz",
+      "source_asset_sha256": "e8871e22808838926f4891db115b8e993f747ec9d5d6555fd2c5b521bcc8513f",
+      "source_document": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230814002449",
+      "source_list_path": "list/00169215/p001.json",
+      "source_list_sha256": "bcdd024c5e498b715968aa7711a0be7f882cec6bf91b5a6405fb5e2e94d7b9f2",
+      "source_zip_path": "xbrl/202308/20230814002449.zip",
+      "unit_id": "KRW",
+      "unit_policy": "G5C_R3_EXACT_KRW_DURATION_V1",
+      "verified_unit": "{http://www.xbrl.org/2003/iso4217}KRW",
+      "period_end": "2023-06-30",
+      "value_won": 122228280,
+      "scope": "OFS",
+      "receipt": "20230814002449",
+      "original_receipt": "20230814000620"
+    },
+    {
+      "amount_lexical": "15227398995",
+      "available_from_kst": "2023-08-15T00:00:00+09:00",
+      "concept_qname": "{http://xbrl.ifrs.org/taxonomy/2019-03-27/ifrs-full}Revenue",
+      "context_id": "CFY2023dHYA_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_SeparateMember",
+      "decimals": "0",
+      "instance_name": "00169215_2011-05-11.xbrl",
+      "instance_sha256": "d7a30e61f16b7db5c2091ff1dbe1b51841720c2b1b029ed2a7ba44779e5b6e32",
+      "sha256": "c610182aed42214d0417958c7687974f9d4e4a2fec46cfa5355fafe116c104ac",
+      "source_asset": "g5b_xbrlall_d01c_b0026_49267210058.tar.gz",
+      "source_asset_sha256": "e8871e22808838926f4891db115b8e993f747ec9d5d6555fd2c5b521bcc8513f",
+      "source_document": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230814002449",
+      "source_list_path": "list/00169215/p001.json",
+      "source_list_sha256": "bcdd024c5e498b715968aa7711a0be7f882cec6bf91b5a6405fb5e2e94d7b9f2",
+      "source_zip_path": "xbrl/202308/20230814002449.zip",
+      "unit_id": "KRW",
+      "unit_policy": "G5C_R3_EXACT_KRW_DURATION_V1",
+      "verified_unit": "{http://www.xbrl.org/2003/iso4217}KRW",
+      "period_end": "2023-06-30",
+      "value_won": 15227398995,
+      "scope": "OFS",
+      "receipt": "20230814002449",
+      "original_receipt": "20230814000620"
+    },
+    {
+      "amount_lexical": "10097852",
+      "available_from_kst": "2024-04-05T00:00:00+09:00",
+      "concept_qname": "{http://dart.fss.or.kr/taxonomy/2019-10-01/ifrs/dart}OperatingIncomeLoss",
+      "context_id": "CFY2023dHYA_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_ConsolidatedMember",
+      "decimals": "0",
+      "instance_name": "00169215_2011-05-11.xbrl",
+      "instance_sha256": "ad3a37c69d15358b2f7ecf11f680dc863d217f4aa516b898d5c1a5b354275e94",
+      "sha256": "9a8856eae95dd787affad34645f4c56f11c90fa83139cc7cbb6b2ac7e4cfacf8",
+      "source_asset": "g5b_xbrlall_d01c_b0026_49267210058.tar.gz",
+      "source_asset_sha256": "e8871e22808838926f4891db115b8e993f747ec9d5d6555fd2c5b521bcc8513f",
+      "source_document": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240404003200",
+      "source_list_path": "list/00169215/p001.json",
+      "source_list_sha256": "bcdd024c5e498b715968aa7711a0be7f882cec6bf91b5a6405fb5e2e94d7b9f2",
+      "source_zip_path": "xbrl/202404/20240404003200.zip",
+      "unit_id": "KRW",
+      "unit_policy": "G5C_R3_EXACT_KRW_DURATION_V1",
+      "verified_unit": "{http://www.xbrl.org/2003/iso4217}KRW",
+      "period_end": "2023-06-30",
+      "value_won": 10097852,
+      "scope": "CFS",
+      "receipt": "20240404003200",
+      "original_receipt": "20230814000620"
+    },
+    {
+      "amount_lexical": "15227398995",
+      "available_from_kst": "2024-04-05T00:00:00+09:00",
+      "concept_qname": "{http://xbrl.ifrs.org/taxonomy/2019-03-27/ifrs-full}Revenue",
+      "context_id": "CFY2023dHYA_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_ConsolidatedMember",
+      "decimals": "0",
+      "instance_name": "00169215_2011-05-11.xbrl",
+      "instance_sha256": "ad3a37c69d15358b2f7ecf11f680dc863d217f4aa516b898d5c1a5b354275e94",
+      "sha256": "9a8856eae95dd787affad34645f4c56f11c90fa83139cc7cbb6b2ac7e4cfacf8",
+      "source_asset": "g5b_xbrlall_d01c_b0026_49267210058.tar.gz",
+      "source_asset_sha256": "e8871e22808838926f4891db115b8e993f747ec9d5d6555fd2c5b521bcc8513f",
+      "source_document": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240404003200",
+      "source_list_path": "list/00169215/p001.json",
+      "source_list_sha256": "bcdd024c5e498b715968aa7711a0be7f882cec6bf91b5a6405fb5e2e94d7b9f2",
+      "source_zip_path": "xbrl/202404/20240404003200.zip",
+      "unit_id": "KRW",
+      "unit_policy": "G5C_R3_EXACT_KRW_DURATION_V1",
+      "verified_unit": "{http://www.xbrl.org/2003/iso4217}KRW",
+      "period_end": "2023-06-30",
+      "value_won": 15227398995,
+      "scope": "CFS",
+      "receipt": "20240404003200",
+      "original_receipt": "20230814000620"
+    },
+    {
+      "amount_lexical": "122228280",
+      "available_from_kst": "2024-04-05T00:00:00+09:00",
+      "concept_qname": "{http://dart.fss.or.kr/taxonomy/2019-10-01/ifrs/dart}OperatingIncomeLoss",
+      "context_id": "CFY2023dHYA_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_SeparateMember",
+      "decimals": "0",
+      "instance_name": "00169215_2011-05-11.xbrl",
+      "instance_sha256": "ad3a37c69d15358b2f7ecf11f680dc863d217f4aa516b898d5c1a5b354275e94",
+      "sha256": "9a8856eae95dd787affad34645f4c56f11c90fa83139cc7cbb6b2ac7e4cfacf8",
+      "source_asset": "g5b_xbrlall_d01c_b0026_49267210058.tar.gz",
+      "source_asset_sha256": "e8871e22808838926f4891db115b8e993f747ec9d5d6555fd2c5b521bcc8513f",
+      "source_document": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240404003200",
+      "source_list_path": "list/00169215/p001.json",
+      "source_list_sha256": "bcdd024c5e498b715968aa7711a0be7f882cec6bf91b5a6405fb5e2e94d7b9f2",
+      "source_zip_path": "xbrl/202404/20240404003200.zip",
+      "unit_id": "KRW",
+      "unit_policy": "G5C_R3_EXACT_KRW_DURATION_V1",
+      "verified_unit": "{http://www.xbrl.org/2003/iso4217}KRW",
+      "period_end": "2023-06-30",
+      "value_won": 122228280,
+      "scope": "OFS",
+      "receipt": "20240404003200",
+      "original_receipt": "20230814000620"
+    },
+    {
+      "amount_lexical": "15227398995",
+      "available_from_kst": "2024-04-05T00:00:00+09:00",
+      "concept_qname": "{http://xbrl.ifrs.org/taxonomy/2019-03-27/ifrs-full}Revenue",
+      "context_id": "CFY2023dHYA_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_SeparateMember",
+      "decimals": "0",
+      "instance_name": "00169215_2011-05-11.xbrl",
+      "instance_sha256": "ad3a37c69d15358b2f7ecf11f680dc863d217f4aa516b898d5c1a5b354275e94",
+      "sha256": "9a8856eae95dd787affad34645f4c56f11c90fa83139cc7cbb6b2ac7e4cfacf8",
+      "source_asset": "g5b_xbrlall_d01c_b0026_49267210058.tar.gz",
+      "source_asset_sha256": "e8871e22808838926f4891db115b8e993f747ec9d5d6555fd2c5b521bcc8513f",
+      "source_document": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240404003200",
+      "source_list_path": "list/00169215/p001.json",
+      "source_list_sha256": "bcdd024c5e498b715968aa7711a0be7f882cec6bf91b5a6405fb5e2e94d7b9f2",
+      "source_zip_path": "xbrl/202404/20240404003200.zip",
+      "unit_id": "KRW",
+      "unit_policy": "G5C_R3_EXACT_KRW_DURATION_V1",
+      "verified_unit": "{http://www.xbrl.org/2003/iso4217}KRW",
+      "period_end": "2023-06-30",
+      "value_won": 15227398995,
+      "scope": "OFS",
+      "receipt": "20240404003200",
+      "original_receipt": "20230814000620"
+    },
+    {
+      "amount_lexical": "51891524969",
+      "available_from_kst": "2024-03-15T00:00:00+09:00",
+      "concept_qname": "{http://dart.fss.or.kr/taxonomy/2022-12-01/ifrs/dart}OperatingIncomeLoss",
+      "context_id": "CFY2023dFY_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_ConsolidatedMember",
+      "decimals": "0",
+      "instance_name": "entity00165060_2023-12-31.xbrl",
+      "instance_sha256": "e06cd1bdf73147930edbf2c29a484e2b0b13bb09b1e0ba0ed9d7ec1ae88d5eb2",
+      "sha256": "3adac1a17f72826066fcfa856e253c4cd2ad7ef35cd3d2d1f67846855dffdf16",
+      "source_asset": "g5b_xbrlall_d01c_b0026_49267210058.tar.gz",
+      "source_asset_sha256": "e8871e22808838926f4891db115b8e993f747ec9d5d6555fd2c5b521bcc8513f",
+      "source_document": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240314000793",
+      "source_list_path": "list/00165060/p001.json",
+      "source_list_sha256": "4cbe607a55f5f35d4f0ab380acb34553418a6c5f7fdc6a6592e6ac4d68ec4c55",
+      "source_zip_path": "xbrl/202403/20240314000793.zip",
+      "unit_id": "KRW",
+      "unit_policy": "G5C_R3_EXACT_KRW_DURATION_SEGMENT_V1",
+      "verified_unit": "{http://www.xbrl.org/2003/iso4217}KRW",
+      "period_end": "2023-12-31",
+      "value_won": 51891524969,
+      "scope": "CFS",
+      "receipt": "20240314000793",
+      "original_receipt": "20240314000793"
+    },
+    {
+      "amount_lexical": "188839137919",
+      "available_from_kst": "2024-03-15T00:00:00+09:00",
+      "concept_qname": "{http://xbrl.ifrs.org/taxonomy/2021-03-24/ifrs-full}Revenue",
+      "context_id": "CFY2023dFY_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_ConsolidatedMember",
+      "decimals": "0",
+      "instance_name": "entity00165060_2023-12-31.xbrl",
+      "instance_sha256": "e06cd1bdf73147930edbf2c29a484e2b0b13bb09b1e0ba0ed9d7ec1ae88d5eb2",
+      "sha256": "3adac1a17f72826066fcfa856e253c4cd2ad7ef35cd3d2d1f67846855dffdf16",
+      "source_asset": "g5b_xbrlall_d01c_b0026_49267210058.tar.gz",
+      "source_asset_sha256": "e8871e22808838926f4891db115b8e993f747ec9d5d6555fd2c5b521bcc8513f",
+      "source_document": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240314000793",
+      "source_list_path": "list/00165060/p001.json",
+      "source_list_sha256": "4cbe607a55f5f35d4f0ab380acb34553418a6c5f7fdc6a6592e6ac4d68ec4c55",
+      "source_zip_path": "xbrl/202403/20240314000793.zip",
+      "unit_id": "KRW",
+      "unit_policy": "G5C_R3_EXACT_KRW_DURATION_SEGMENT_V1",
+      "verified_unit": "{http://www.xbrl.org/2003/iso4217}KRW",
+      "period_end": "2023-12-31",
+      "value_won": 188839137919,
+      "scope": "CFS",
+      "receipt": "20240314000793",
+      "original_receipt": "20240314000793"
+    },
+    {
+      "amount_lexical": "46974836377",
+      "available_from_kst": "2024-03-15T00:00:00+09:00",
+      "concept_qname": "{http://dart.fss.or.kr/taxonomy/2022-12-01/ifrs/dart}OperatingIncomeLoss",
+      "context_id": "CFY2023dFY_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_SeparateMember",
+      "decimals": "0",
+      "instance_name": "entity00165060_2023-12-31.xbrl",
+      "instance_sha256": "e06cd1bdf73147930edbf2c29a484e2b0b13bb09b1e0ba0ed9d7ec1ae88d5eb2",
+      "sha256": "3adac1a17f72826066fcfa856e253c4cd2ad7ef35cd3d2d1f67846855dffdf16",
+      "source_asset": "g5b_xbrlall_d01c_b0026_49267210058.tar.gz",
+      "source_asset_sha256": "e8871e22808838926f4891db115b8e993f747ec9d5d6555fd2c5b521bcc8513f",
+      "source_document": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240314000793",
+      "source_list_path": "list/00165060/p001.json",
+      "source_list_sha256": "4cbe607a55f5f35d4f0ab380acb34553418a6c5f7fdc6a6592e6ac4d68ec4c55",
+      "source_zip_path": "xbrl/202403/20240314000793.zip",
+      "unit_id": "KRW",
+      "unit_policy": "G5C_R3_EXACT_KRW_DURATION_SEGMENT_V1",
+      "verified_unit": "{http://www.xbrl.org/2003/iso4217}KRW",
+      "period_end": "2023-12-31",
+      "value_won": 46974836377,
+      "scope": "OFS",
+      "receipt": "20240314000793",
+      "original_receipt": "20240314000793"
+    },
+    {
+      "amount_lexical": "170748475443",
+      "available_from_kst": "2024-03-15T00:00:00+09:00",
+      "concept_qname": "{http://xbrl.ifrs.org/taxonomy/2021-03-24/ifrs-full}Revenue",
+      "context_id": "CFY2023dFY_ifrs-full_ConsolidatedAndSeparateFinancialStatementsAxis_ifrs-full_SeparateMember",
+      "decimals": "0",
+      "instance_name": "entity00165060_2023-12-31.xbrl",
+      "instance_sha256": "e06cd1bdf73147930edbf2c29a484e2b0b13bb09b1e0ba0ed9d7ec1ae88d5eb2",
+      "sha256": "3adac1a17f72826066fcfa856e253c4cd2ad7ef35cd3d2d1f67846855dffdf16",
+      "source_asset": "g5b_xbrlall_d01c_b0026_49267210058.tar.gz",
+      "source_asset_sha256": "e8871e22808838926f4891db115b8e993f747ec9d5d6555fd2c5b521bcc8513f",
+      "source_document": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240314000793",
+      "source_list_path": "list/00165060/p001.json",
+      "source_list_sha256": "4cbe607a55f5f35d4f0ab380acb34553418a6c5f7fdc6a6592e6ac4d68ec4c55",
+      "source_zip_path": "xbrl/202403/20240314000793.zip",
+      "unit_id": "KRW",
+      "unit_policy": "G5C_R3_EXACT_KRW_DURATION_SEGMENT_V1",
+      "verified_unit": "{http://www.xbrl.org/2003/iso4217}KRW",
+      "period_end": "2023-12-31",
+      "value_won": 170748475443,
+      "scope": "OFS",
+      "receipt": "20240314000793",
+      "original_receipt": "20240314000793"
+    }
+  ]
+}

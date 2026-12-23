@@ -1,0 +1,58 @@
+{
+ "approval": false,
+ "note": "동결 색인 전체(사업·반기 59,609 가족)에서 세 규칙의 답을 다시 센다.\n\n금액은 읽지 않는다. 최초본은 '원본 XBRL이 있으면 통제 항목이 모두 읽힌다'고 가정하므로\n정본 규칙의 '값 있음'은 상한이다. 정정은 등록부에 있는 것만 인정한다.",
+ "counts": {
+  "family_dates": 69842,
+  "select_version_selects": 65820,
+  "gate_selects": 65703,
+  "canonical_selects_upper_bound": 51852,
+  "receipt_date_mismatch_family_dates": 828,
+  "canonical_selects_but_select_version_holds": 143,
+  "select_version_selects_but_gate_holds": 325,
+  "of_those_canonical_selects": 0,
+  "families_select_version_selects_but_gate_holds": 272,
+  "annual_families_same": 239
+ },
+ "as_of_last_filing": {
+  "select_version_with_xbrl_now_held": 6762,
+  "select_version_with_xbrl": 51571,
+  "families": 59609,
+  "select_version": 56821,
+  "gate": 56552,
+  "canonical_upper_bound": 44809,
+  "with_correction_or_attachment": 10172
+ },
+ "old_selected_now_held_by_reason": {
+  "AMENDMENT_EFFECT_UNREGISTERED": 7722,
+  "SOURCE_UNAVAILABLE": 6373,
+  "REMARK_CORRECTION_NOT_IN_LIST": 8,
+  "AMENDMENT_PARENT_REMARK_MISSING": 7,
+  "PERIOD_LABEL_INCONSISTENT": 1
+ },
+ "completeness_hold_family_dates": {
+  "REMARK_CORRECTION_NOT_IN_LIST": 8,
+  "AMENDMENT_PARENT_REMARK_MISSING": 7,
+  "PERIOD_LABEL_INCONSISTENT": 6,
+  "PERIOD_LABEL_SPLIT_COUNTERPART": 3
+ },
+ "roles": {
+  "ORIGINAL": 58480,
+  "AMENDMENT": 11056,
+  "ATTACHMENT_ADDITION": 902,
+  "ATTACHMENT": 710
+ },
+ "receipts_followed_by_correction": {
+  "marked": 10522,
+  "unmarked": 7
+ },
+ "examples": {
+  "canonical_only": [
+   [
+    "00100717",
+    "11011",
+    "2016.12"
+   ],
+   "2017-04-01"
+  ]
+ }
+}

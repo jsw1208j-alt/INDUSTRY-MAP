@@ -1,0 +1,1583 @@
+{
+  "approval": false,
+  "qualified_gate_5c_close": false,
+  "production_changes": false,
+  "ruleset_sha256": "38fa73913253e43e7ff0c7dc1c5c7ea4c8f0a5f298ae3738bcd3187fc683f8d3",
+  "version_rule_code_sha256": "180207ad36bc111af98ea5054ed980d3ee9a9bd0a217c91489ccd8e008ff86df",
+  "primary": {
+    "20200410002837": {
+      "url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20200410002837&dcmNo=7285056&eleId=1&offset=837&length=29494&dtd=dart3.xsd",
+      "sha256": "8c80fadad1dff411463056cb0becb47388b90bbd4896d8c5b22a24941204bd6d",
+      "content_status": "NOT_RECHECKED_THIS_RUN"
+    },
+    "20220512000850": {
+      "url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20220512000850&dcmNo=8656792&eleId=1&offset=837&length=132874&dtd=dart3.xsd",
+      "sha256": "a7f15447a189863545ca6387c11ce7d275351f3329c1a87d95e1f66c0247690f",
+      "content_status": "NOT_RECHECKED_THIS_RUN"
+    }
+  },
+  "registry_sha256": "637f583d2e3c71eb429955471963f92579531861d25fa00f25eebafe61756da4",
+  "decision_tables_agree": 21,
+  "real": {
+    "00413046": {
+      "2020-03-30": {
+        "public": {
+          "status": "NO_VISIBLE_FILING",
+          "head": null,
+          "cells": [],
+          "approval": false,
+          "blocking": [],
+          "engine_status": "NO_VISIBLE_FILING",
+          "completeness": null,
+          "registry_rejected": []
+        },
+        "system_status": "NO_VISIBLE_FILING",
+        "native_m0": {
+          "value_asof": [],
+          "strict_value_asof": [],
+          "research_eligible_value_asof": [],
+          "entity": []
+        },
+        "added_in_this_run": false,
+        "class": "REAL"
+      },
+      "2020-03-31": {
+        "public": {
+          "status": "RESEARCH_VALUE",
+          "head": "20200330003829",
+          "cells": [
+            {
+              "scope": "CFS",
+              "item": "dart_OperatingIncomeLoss",
+              "won": 378058980939,
+              "source_receipt": "20200330003829"
+            },
+            {
+              "scope": "CFS",
+              "item": "ifrs-full_Revenue",
+              "won": 1128459877886,
+              "source_receipt": "20200330003829"
+            },
+            {
+              "scope": "OFS",
+              "item": "dart_OperatingIncomeLoss",
+              "won": 359917605596,
+              "source_receipt": "20200330003829"
+            },
+            {
+              "scope": "OFS",
+              "item": "ifrs-full_Revenue",
+              "won": 981870268852,
+              "source_receipt": "20200330003829"
+            }
+          ],
+          "approval": false,
+          "blocking": [],
+          "engine_status": "RESEARCH_VALUE",
+          "completeness": null,
+          "registry_rejected": []
+        },
+        "system_status": "SYSTEM_PREFIX_UNVERIFIED",
+        "native_m0": {
+          "value_asof": [
+            [
+              "CFS",
+              "dart_OperatingIncomeLoss",
+              378058980939,
+              [
+                "20200330003829"
+              ]
+            ],
+            [
+              "CFS",
+              "ifrs-full_Revenue",
+              1128459877886,
+              [
+                "20200330003829"
+              ]
+            ],
+            [
+              "OFS",
+              "dart_OperatingIncomeLoss",
+              359917605596,
+              [
+                "20200330003829"
+              ]
+            ],
+            [
+              "OFS",
+              "ifrs-full_Revenue",
+              981870268852,
+              [
+                "20200330003829"
+              ]
+            ]
+          ],
+          "strict_value_asof": [
+            [
+              "CFS",
+              "dart_OperatingIncomeLoss",
+              378058980939,
+              [
+                "20200330003829"
+              ]
+            ],
+            [
+              "CFS",
+              "ifrs-full_Revenue",
+              1128459877886,
+              [
+                "20200330003829"
+              ]
+            ],
+            [
+              "OFS",
+              "dart_OperatingIncomeLoss",
+              359917605596,
+              [
+                "20200330003829"
+              ]
+            ],
+            [
+              "OFS",
+              "ifrs-full_Revenue",
+              981870268852,
+              [
+                "20200330003829"
+              ]
+            ]
+          ],
+          "research_eligible_value_asof": [
+            [
+              "CFS",
+              "dart_OperatingIncomeLoss",
+              378058980939,
+              [
+                "20200330003829"
+              ]
+            ],
+            [
+              "OFS",
+              "dart_OperatingIncomeLoss",
+              359917605596,
+              [
+                "20200330003829"
+              ]
+            ]
+          ],
+          "entity": [
+            [
+              "068270",
+              "UNCONFIRMED",
+              "UNCONFIRMED"
+            ]
+          ]
+        },
+        "added_in_this_run": false,
+        "class": "REAL"
+      },
+      "2020-04-10": {
+        "public": {
+          "status": "RESEARCH_VALUE",
+          "head": "20200330003829",
+          "cells": [
+            {
+              "scope": "CFS",
+              "item": "dart_OperatingIncomeLoss",
+              "won": 378058980939,
+              "source_receipt": "20200330003829"
+            },
+            {
+              "scope": "CFS",
+              "item": "ifrs-full_Revenue",
+              "won": 1128459877886,
+              "source_receipt": "20200330003829"
+            },
+            {
+              "scope": "OFS",
+              "item": "dart_OperatingIncomeLoss",
+              "won": 359917605596,
+              "source_receipt": "20200330003829"
+            },
+            {
+              "scope": "OFS",
+              "item": "ifrs-full_Revenue",
+              "won": 981870268852,
+              "source_receipt": "20200330003829"
+            }
+          ],
+          "approval": false,
+          "blocking": [],
+          "engine_status": "RESEARCH_VALUE",
+          "completeness": null,
+          "registry_rejected": []
+        },
+        "system_status": "SYSTEM_PREFIX_UNVERIFIED",
+        "native_m0": {
+          "value_asof": [
+            [
+              "CFS",
+              "dart_OperatingIncomeLoss",
+              378058980939,
+              [
+                "20200330003829"
+              ]
+            ],
+            [
+              "CFS",
+              "ifrs-full_Revenue",
+              1128459877886,
+              [
+                "20200330003829"
+              ]
+            ],
+            [
+              "OFS",
+              "dart_OperatingIncomeLoss",
+              359917605596,
+              [
+                "20200330003829"
+              ]
+            ],
+            [
+              "OFS",
+              "ifrs-full_Revenue",
+              981870268852,
+              [
+                "20200330003829"
+              ]
+            ]
+          ],
+          "strict_value_asof": [
+            [
+              "CFS",
+              "dart_OperatingIncomeLoss",
+              378058980939,
+              [
+                "20200330003829"
+              ]
+            ],
+            [
+              "CFS",
+              "ifrs-full_Revenue",
+              1128459877886,
+              [
+                "20200330003829"
+              ]
+            ],
+            [
+              "OFS",
+              "dart_OperatingIncomeLoss",
+              359917605596,
+              [
+                "20200330003829"
+              ]
+            ],
+            [
+              "OFS",
+              "ifrs-full_Revenue",
+              981870268852,
+              [
+                "20200330003829"
+              ]
+            ]
+          ],
+          "research_eligible_value_asof": [
+            [
+              "CFS",
+              "dart_OperatingIncomeLoss",
+              378058980939,
+              [
+                "20200330003829"
+              ]
+            ],
+            [
+              "OFS",
+              "dart_OperatingIncomeLoss",
+              359917605596,
+              [
+                "20200330003829"
+              ]
+            ]
+          ],
+          "entity": [
+            [
+              "068270",
+              "UNCONFIRMED",
+              "UNCONFIRMED"
+            ]
+          ]
+        },
+        "added_in_this_run": false,
+        "class": "REAL"
+      },
+      "2020-04-11": {
+        "public": {
+          "status": "RESEARCH_VALUE",
+          "head": "20200410002837",
+          "cells": [
+            {
+              "scope": "CFS",
+              "item": "dart_OperatingIncomeLoss",
+              "won": 378058980939,
+              "source_receipt": "20200330003829"
+            },
+            {
+              "scope": "CFS",
+              "item": "ifrs-full_Revenue",
+              "won": 1128459877886,
+              "source_receipt": "20200330003829"
+            },
+            {
+              "scope": "OFS",
+              "item": "dart_OperatingIncomeLoss",
+              "won": 359917605596,
+              "source_receipt": "20200330003829"
+            },
+            {
+              "scope": "OFS",
+              "item": "ifrs-full_Revenue",
+              "won": 981870268852,
+              "source_receipt": "20200330003829"
+            }
+          ],
+          "approval": false,
+          "blocking": [],
+          "engine_status": "RESEARCH_VALUE",
+          "completeness": null,
+          "registry_rejected": []
+        },
+        "system_status": "SYSTEM_PREFIX_UNVERIFIED",
+        "native_m0": {
+          "value_asof": [
+            [
+              "CFS",
+              "dart_OperatingIncomeLoss",
+              378058980939,
+              [
+                "20200330003829"
+              ]
+            ],
+            [
+              "CFS",
+              "ifrs-full_Revenue",
+              1128459877886,
+              [
+                "20200330003829"
+              ]
+            ],
+            [
+              "OFS",
+              "dart_OperatingIncomeLoss",
+              359917605596,
+              [
+                "20200330003829"
+              ]
+            ],
+            [
+              "OFS",
+              "ifrs-full_Revenue",
+              981870268852,
+              [
+                "20200330003829"
+              ]
+            ]
+          ],
+          "strict_value_asof": [
+            [
+              "CFS",
+              "dart_OperatingIncomeLoss",
+              378058980939,
+              [
+                "20200330003829"
+              ]
+            ],
+            [
+              "CFS",
+              "ifrs-full_Revenue",
+              1128459877886,
+              [
+                "20200330003829"
+              ]
+            ],
+            [
+              "OFS",
+              "dart_OperatingIncomeLoss",
+              359917605596,
+              [
+                "20200330003829"
+              ]
+            ],
+            [
+              "OFS",
+              "ifrs-full_Revenue",
+              981870268852,
+              [
+                "20200330003829"
+              ]
+            ]
+          ],
+          "research_eligible_value_asof": [
+            [
+              "CFS",
+              "dart_OperatingIncomeLoss",
+              378058980939,
+              [
+                "20200330003829"
+              ]
+            ],
+            [
+              "OFS",
+              "dart_OperatingIncomeLoss",
+              359917605596,
+              [
+                "20200330003829"
+              ]
+            ]
+          ],
+          "entity": [
+            [
+              "068270",
+              "UNCONFIRMED",
+              "UNCONFIRMED"
+            ]
+          ]
+        },
+        "added_in_this_run": false,
+        "class": "REAL"
+      },
+      "2020-06-30": {
+        "public": {
+          "status": "RESEARCH_VALUE",
+          "head": "20200410002837",
+          "cells": [
+            {
+              "scope": "CFS",
+              "item": "dart_OperatingIncomeLoss",
+              "won": 378058980939,
+              "source_receipt": "20200330003829"
+            },
+            {
+              "scope": "CFS",
+              "item": "ifrs-full_Revenue",
+              "won": 1128459877886,
+              "source_receipt": "20200330003829"
+            },
+            {
+              "scope": "OFS",
+              "item": "dart_OperatingIncomeLoss",
+              "won": 359917605596,
+              "source_receipt": "20200330003829"
+            },
+            {
+              "scope": "OFS",
+              "item": "ifrs-full_Revenue",
+              "won": 981870268852,
+              "source_receipt": "20200330003829"
+            }
+          ],
+          "approval": false,
+          "blocking": [],
+          "engine_status": "RESEARCH_VALUE",
+          "completeness": null,
+          "registry_rejected": []
+        },
+        "system_status": "SYSTEM_PREFIX_UNVERIFIED",
+        "native_m0": {
+          "value_asof": [
+            [
+              "CFS",
+              "dart_OperatingIncomeLoss",
+              378058980939,
+              [
+                "20200330003829"
+              ]
+            ],
+            [
+              "CFS",
+              "ifrs-full_Revenue",
+              1128459877886,
+              [
+                "20200330003829"
+              ]
+            ],
+            [
+              "OFS",
+              "dart_OperatingIncomeLoss",
+              359917605596,
+              [
+                "20200330003829"
+              ]
+            ],
+            [
+              "OFS",
+              "ifrs-full_Revenue",
+              981870268852,
+              [
+                "20200330003829"
+              ]
+            ]
+          ],
+          "strict_value_asof": [
+            [
+              "CFS",
+              "dart_OperatingIncomeLoss",
+              378058980939,
+              [
+                "20200330003829"
+              ]
+            ],
+            [
+              "CFS",
+              "ifrs-full_Revenue",
+              1128459877886,
+              [
+                "20200330003829"
+              ]
+            ],
+            [
+              "OFS",
+              "dart_OperatingIncomeLoss",
+              359917605596,
+              [
+                "20200330003829"
+              ]
+            ],
+            [
+              "OFS",
+              "ifrs-full_Revenue",
+              981870268852,
+              [
+                "20200330003829"
+              ]
+            ]
+          ],
+          "research_eligible_value_asof": [
+            [
+              "CFS",
+              "dart_OperatingIncomeLoss",
+              378058980939,
+              [
+                "20200330003829"
+              ]
+            ],
+            [
+              "OFS",
+              "dart_OperatingIncomeLoss",
+              359917605596,
+              [
+                "20200330003829"
+              ]
+            ]
+          ],
+          "entity": [
+            [
+              "068270",
+              "UNCONFIRMED",
+              "UNCONFIRMED"
+            ]
+          ]
+        },
+        "added_in_this_run": false,
+        "class": "REAL"
+      },
+      "2022-05-12": {
+        "public": {
+          "status": "RESEARCH_VALUE",
+          "head": "20200410002837",
+          "cells": [
+            {
+              "scope": "CFS",
+              "item": "dart_OperatingIncomeLoss",
+              "won": 378058980939,
+              "source_receipt": "20200330003829"
+            },
+            {
+              "scope": "CFS",
+              "item": "ifrs-full_Revenue",
+              "won": 1128459877886,
+              "source_receipt": "20200330003829"
+            },
+            {
+              "scope": "OFS",
+              "item": "dart_OperatingIncomeLoss",
+              "won": 359917605596,
+              "source_receipt": "20200330003829"
+            },
+            {
+              "scope": "OFS",
+              "item": "ifrs-full_Revenue",
+              "won": 981870268852,
+              "source_receipt": "20200330003829"
+            }
+          ],
+          "approval": false,
+          "blocking": [],
+          "engine_status": "RESEARCH_VALUE",
+          "completeness": null,
+          "registry_rejected": []
+        },
+        "system_status": "SYSTEM_PREFIX_UNVERIFIED",
+        "native_m0": {
+          "value_asof": [
+            [
+              "CFS",
+              "dart_OperatingIncomeLoss",
+              378058980939,
+              [
+                "20200330003829"
+              ]
+            ],
+            [
+              "CFS",
+              "ifrs-full_Revenue",
+              1128459877886,
+              [
+                "20200330003829"
+              ]
+            ],
+            [
+              "OFS",
+              "dart_OperatingIncomeLoss",
+              359917605596,
+              [
+                "20200330003829"
+              ]
+            ],
+            [
+              "OFS",
+              "ifrs-full_Revenue",
+              981870268852,
+              [
+                "20200330003829"
+              ]
+            ]
+          ],
+          "strict_value_asof": [
+            [
+              "CFS",
+              "dart_OperatingIncomeLoss",
+              378058980939,
+              [
+                "20200330003829"
+              ]
+            ],
+            [
+              "CFS",
+              "ifrs-full_Revenue",
+              1128459877886,
+              [
+                "20200330003829"
+              ]
+            ],
+            [
+              "OFS",
+              "dart_OperatingIncomeLoss",
+              359917605596,
+              [
+                "20200330003829"
+              ]
+            ],
+            [
+              "OFS",
+              "ifrs-full_Revenue",
+              981870268852,
+              [
+                "20200330003829"
+              ]
+            ]
+          ],
+          "research_eligible_value_asof": [
+            [
+              "CFS",
+              "dart_OperatingIncomeLoss",
+              378058980939,
+              [
+                "20200330003829"
+              ]
+            ],
+            [
+              "OFS",
+              "dart_OperatingIncomeLoss",
+              359917605596,
+              [
+                "20200330003829"
+              ]
+            ]
+          ],
+          "entity": [
+            [
+              "068270",
+              "UNCONFIRMED",
+              "UNCONFIRMED"
+            ]
+          ]
+        },
+        "added_in_this_run": false,
+        "class": "REAL"
+      },
+      "2022-05-13": {
+        "public": {
+          "status": "RESEARCH_VALUE",
+          "head": "20220512000850",
+          "cells": [
+            {
+              "scope": "CFS",
+              "item": "dart_OperatingIncomeLoss",
+              "won": 381532472575,
+              "source_receipt": "20220512000850"
+            },
+            {
+              "scope": "CFS",
+              "item": "ifrs-full_Revenue",
+              "won": 1128459877886,
+              "source_receipt": "20200330003829"
+            },
+            {
+              "scope": "OFS",
+              "item": "dart_OperatingIncomeLoss",
+              "won": 363391097232,
+              "source_receipt": "20220512000850"
+            },
+            {
+              "scope": "OFS",
+              "item": "ifrs-full_Revenue",
+              "won": 981870268852,
+              "source_receipt": "20200330003829"
+            }
+          ],
+          "approval": false,
+          "blocking": [],
+          "engine_status": "RESEARCH_VALUE",
+          "completeness": null,
+          "registry_rejected": []
+        },
+        "system_status": "SYSTEM_PREFIX_UNVERIFIED",
+        "native_m0": {
+          "value_asof": [
+            [
+              "CFS",
+              "dart_OperatingIncomeLoss",
+              381532472575,
+              [
+                "20220512000850"
+              ]
+            ],
+            [
+              "CFS",
+              "ifrs-full_Revenue",
+              1128459877886,
+              [
+                "20200330003829"
+              ]
+            ],
+            [
+              "OFS",
+              "dart_OperatingIncomeLoss",
+              363391097232,
+              [
+                "20220512000850"
+              ]
+            ],
+            [
+              "OFS",
+              "ifrs-full_Revenue",
+              981870268852,
+              [
+                "20200330003829"
+              ]
+            ]
+          ],
+          "strict_value_asof": [
+            [
+              "CFS",
+              "dart_OperatingIncomeLoss",
+              381532472575,
+              [
+                "20220512000850"
+              ]
+            ],
+            [
+              "CFS",
+              "ifrs-full_Revenue",
+              1128459877886,
+              [
+                "20200330003829"
+              ]
+            ],
+            [
+              "OFS",
+              "dart_OperatingIncomeLoss",
+              363391097232,
+              [
+                "20220512000850"
+              ]
+            ],
+            [
+              "OFS",
+              "ifrs-full_Revenue",
+              981870268852,
+              [
+                "20200330003829"
+              ]
+            ]
+          ],
+          "research_eligible_value_asof": [
+            [
+              "CFS",
+              "dart_OperatingIncomeLoss",
+              381532472575,
+              [
+                "20220512000850"
+              ]
+            ],
+            [
+              "OFS",
+              "dart_OperatingIncomeLoss",
+              363391097232,
+              [
+                "20220512000850"
+              ]
+            ]
+          ],
+          "entity": [
+            [
+              "068270",
+              "UNCONFIRMED",
+              "UNCONFIRMED"
+            ]
+          ]
+        },
+        "added_in_this_run": false,
+        "class": "REAL"
+      }
+    },
+    "00299002": {
+      "2015-03-31": {
+        "public": {
+          "status": "NO_VISIBLE_FILING",
+          "head": null,
+          "cells": [],
+          "approval": false,
+          "blocking": [],
+          "engine_status": "NO_VISIBLE_FILING",
+          "completeness": null,
+          "registry_rejected": []
+        },
+        "system_status": "NO_VISIBLE_FILING",
+        "native_m0": {
+          "value_asof": [],
+          "strict_value_asof": [],
+          "research_eligible_value_asof": [],
+          "entity": []
+        },
+        "added_in_this_run": false,
+        "class": "REAL"
+      },
+      "2015-04-01": {
+        "public": {
+          "status": "RESEARCH_VALUE",
+          "head": "20150331000065",
+          "cells": [
+            {
+              "scope": "CFS",
+              "item": "dart_OperatingIncomeLoss",
+              "won": 49713232679,
+              "source_receipt": "20150331000065"
+            },
+            {
+              "scope": "CFS",
+              "item": "ifrs-full_Revenue",
+              "won": 918655689762,
+              "source_receipt": "20150331000065"
+            },
+            {
+              "scope": "OFS",
+              "item": "dart_OperatingIncomeLoss",
+              "won": 1861124730,
+              "source_receipt": "20150331000065"
+            },
+            {
+              "scope": "OFS",
+              "item": "ifrs-full_Revenue",
+              "won": 9653629566,
+              "source_receipt": "20150331000065"
+            }
+          ],
+          "approval": false,
+          "blocking": [],
+          "engine_status": "RESEARCH_VALUE",
+          "completeness": null,
+          "registry_rejected": []
+        },
+        "system_status": "SYSTEM_PREFIX_UNVERIFIED",
+        "native_m0": {
+          "value_asof": [
+            [
+              "CFS",
+              "dart_OperatingIncomeLoss",
+              49713232679,
+              [
+                "20150331000065"
+              ]
+            ],
+            [
+              "CFS",
+              "ifrs-full_Revenue",
+              918655689762,
+              [
+                "20150331000065"
+              ]
+            ],
+            [
+              "OFS",
+              "dart_OperatingIncomeLoss",
+              1861124730,
+              [
+                "20150331000065"
+              ]
+            ],
+            [
+              "OFS",
+              "ifrs-full_Revenue",
+              9653629566,
+              [
+                "20150331000065"
+              ]
+            ]
+          ],
+          "strict_value_asof": [],
+          "research_eligible_value_asof": [],
+          "entity": []
+        },
+        "added_in_this_run": false,
+        "class": "REAL"
+      },
+      "2015-05-15": {
+        "public": {
+          "status": "RESEARCH_VALUE",
+          "head": "20150331000065",
+          "cells": [
+            {
+              "scope": "CFS",
+              "item": "dart_OperatingIncomeLoss",
+              "won": 49713232679,
+              "source_receipt": "20150331000065"
+            },
+            {
+              "scope": "CFS",
+              "item": "ifrs-full_Revenue",
+              "won": 918655689762,
+              "source_receipt": "20150331000065"
+            },
+            {
+              "scope": "OFS",
+              "item": "dart_OperatingIncomeLoss",
+              "won": 1861124730,
+              "source_receipt": "20150331000065"
+            },
+            {
+              "scope": "OFS",
+              "item": "ifrs-full_Revenue",
+              "won": 9653629566,
+              "source_receipt": "20150331000065"
+            }
+          ],
+          "approval": false,
+          "blocking": [],
+          "engine_status": "RESEARCH_VALUE",
+          "completeness": null,
+          "registry_rejected": []
+        },
+        "system_status": "SYSTEM_PREFIX_UNVERIFIED",
+        "native_m0": {
+          "value_asof": [
+            [
+              "CFS",
+              "dart_OperatingIncomeLoss",
+              49713232679,
+              [
+                "20150331000065"
+              ]
+            ],
+            [
+              "CFS",
+              "ifrs-full_Revenue",
+              918655689762,
+              [
+                "20150331000065"
+              ]
+            ],
+            [
+              "OFS",
+              "dart_OperatingIncomeLoss",
+              1861124730,
+              [
+                "20150331000065"
+              ]
+            ],
+            [
+              "OFS",
+              "ifrs-full_Revenue",
+              9653629566,
+              [
+                "20150331000065"
+              ]
+            ]
+          ],
+          "strict_value_asof": [],
+          "research_eligible_value_asof": [],
+          "entity": []
+        },
+        "added_in_this_run": false,
+        "class": "REAL"
+      },
+      "2015-05-16": {
+        "public": {
+          "status": "ORDER_EFFECT_OR_SOURCE_UNVERIFIED",
+          "head": null,
+          "cells": [],
+          "approval": false,
+          "blocking": [
+            {
+              "receipt": "20150515002299",
+              "role": "AMENDMENT",
+              "reasons": [
+                "AMENDMENT_EFFECT_UNREGISTERED"
+              ]
+            }
+          ],
+          "engine_status": "ORDER_EFFECT_OR_SOURCE_UNVERIFIED",
+          "completeness": null,
+          "registry_rejected": []
+        },
+        "system_status": "SYSTEM_PREFIX_UNVERIFIED",
+        "native_m0": {
+          "value_asof": [],
+          "strict_value_asof": [],
+          "research_eligible_value_asof": [],
+          "entity": []
+        },
+        "added_in_this_run": false,
+        "class": "REAL"
+      }
+    },
+    "01183407": {
+      "2020-08-14": {
+        "public": {
+          "status": "RESEARCH_VALUE",
+          "head": "20200330004649",
+          "cells": [
+            {
+              "scope": "CFS",
+              "item": "dart_OperatingIncomeLoss",
+              "won": 805143128,
+              "source_receipt": "20200330004649"
+            },
+            {
+              "scope": "CFS",
+              "item": "ifrs-full_Revenue",
+              "won": 19546407769,
+              "source_receipt": "20200330004649"
+            },
+            {
+              "scope": "OFS",
+              "item": "dart_OperatingIncomeLoss",
+              "won": 1482026859,
+              "source_receipt": "20200330004649"
+            },
+            {
+              "scope": "OFS",
+              "item": "ifrs-full_Revenue",
+              "won": 19445455721,
+              "source_receipt": "20200330004649"
+            }
+          ],
+          "approval": false,
+          "blocking": [],
+          "engine_status": "RESEARCH_VALUE",
+          "completeness": null,
+          "registry_rejected": []
+        },
+        "system_status": "SYSTEM_PREFIX_UNVERIFIED",
+        "native_m0": {
+          "value_asof": [
+            [
+              "CFS",
+              "dart_OperatingIncomeLoss",
+              805143128,
+              [
+                "20200330004649"
+              ]
+            ],
+            [
+              "CFS",
+              "ifrs-full_Revenue",
+              19546407769,
+              [
+                "20200330004649"
+              ]
+            ],
+            [
+              "OFS",
+              "dart_OperatingIncomeLoss",
+              1482026859,
+              [
+                "20200330004649"
+              ]
+            ],
+            [
+              "OFS",
+              "ifrs-full_Revenue",
+              19445455721,
+              [
+                "20200330004649"
+              ]
+            ]
+          ],
+          "strict_value_asof": [],
+          "research_eligible_value_asof": [],
+          "entity": []
+        },
+        "added_in_this_run": false,
+        "class": "REAL"
+      },
+      "2020-08-15": {
+        "public": {
+          "status": "ORDER_EFFECT_OR_SOURCE_UNVERIFIED",
+          "head": null,
+          "cells": [],
+          "approval": false,
+          "blocking": [
+            {
+              "receipt": "20200814002636",
+              "role": "AMENDMENT",
+              "reasons": [
+                "SOURCE_UNAVAILABLE",
+                "AMENDMENT_EFFECT_UNREGISTERED"
+              ]
+            }
+          ],
+          "engine_status": "ORDER_EFFECT_OR_SOURCE_UNVERIFIED",
+          "completeness": null,
+          "registry_rejected": []
+        },
+        "system_status": "SYSTEM_PREFIX_UNVERIFIED",
+        "native_m0": {
+          "value_asof": [],
+          "strict_value_asof": [],
+          "research_eligible_value_asof": [],
+          "entity": []
+        },
+        "added_in_this_run": false,
+        "class": "REAL"
+      }
+    },
+    "00169215": {
+      "2023-08-14": {
+        "public": {
+          "status": "NO_VISIBLE_FILING",
+          "head": null,
+          "cells": [],
+          "approval": false,
+          "blocking": [],
+          "engine_status": "NO_VISIBLE_FILING",
+          "completeness": null,
+          "registry_rejected": []
+        },
+        "system_status": "NO_VISIBLE_FILING",
+        "native_m0": {
+          "value_asof": [],
+          "strict_value_asof": [],
+          "research_eligible_value_asof": [],
+          "entity": []
+        },
+        "added_in_this_run": false,
+        "class": "REAL"
+      },
+      "2023-08-15": {
+        "public": {
+          "status": "ORDER_EFFECT_OR_SOURCE_UNVERIFIED",
+          "head": null,
+          "cells": [],
+          "approval": false,
+          "blocking": [
+            {
+              "receipt": "20230814002191",
+              "role": "AMENDMENT",
+              "reasons": [
+                "SAME_DAY_ORDER_UNPROVEN",
+                "AMENDMENT_EFFECT_UNREGISTERED"
+              ]
+            },
+            {
+              "receipt": "20230814002449",
+              "role": "AMENDMENT",
+              "reasons": [
+                "SAME_DAY_ORDER_UNPROVEN",
+                "AMENDMENT_EFFECT_UNREGISTERED"
+              ]
+            }
+          ],
+          "engine_status": "ORDER_EFFECT_OR_SOURCE_UNVERIFIED",
+          "completeness": null,
+          "registry_rejected": []
+        },
+        "system_status": "SYSTEM_PREFIX_UNVERIFIED",
+        "native_m0": {
+          "value_asof": [],
+          "strict_value_asof": [],
+          "research_eligible_value_asof": [],
+          "entity": []
+        },
+        "added_in_this_run": false,
+        "class": "REAL"
+      },
+      "2023-09-30": {
+        "public": {
+          "status": "ORDER_EFFECT_OR_SOURCE_UNVERIFIED",
+          "head": null,
+          "cells": [],
+          "approval": false,
+          "blocking": [
+            {
+              "receipt": "20230814002191",
+              "role": "AMENDMENT",
+              "reasons": [
+                "SAME_DAY_ORDER_UNPROVEN",
+                "AMENDMENT_EFFECT_UNREGISTERED"
+              ]
+            },
+            {
+              "receipt": "20230814002449",
+              "role": "AMENDMENT",
+              "reasons": [
+                "SAME_DAY_ORDER_UNPROVEN",
+                "AMENDMENT_EFFECT_UNREGISTERED"
+              ]
+            }
+          ],
+          "engine_status": "ORDER_EFFECT_OR_SOURCE_UNVERIFIED",
+          "completeness": null,
+          "registry_rejected": []
+        },
+        "system_status": "SYSTEM_PREFIX_UNVERIFIED",
+        "native_m0": {
+          "value_asof": [],
+          "strict_value_asof": [],
+          "research_eligible_value_asof": [],
+          "entity": []
+        },
+        "added_in_this_run": false,
+        "class": "REAL"
+      },
+      "2024-04-05": {
+        "public": {
+          "status": "ORDER_EFFECT_OR_SOURCE_UNVERIFIED",
+          "head": null,
+          "cells": [],
+          "approval": false,
+          "blocking": [
+            {
+              "receipt": "20230814002191",
+              "role": "AMENDMENT",
+              "reasons": [
+                "SAME_DAY_ORDER_UNPROVEN",
+                "AMENDMENT_EFFECT_UNREGISTERED"
+              ]
+            },
+            {
+              "receipt": "20230814002449",
+              "role": "AMENDMENT",
+              "reasons": [
+                "SAME_DAY_ORDER_UNPROVEN",
+                "AMENDMENT_EFFECT_UNREGISTERED"
+              ]
+            },
+            {
+              "receipt": "20240404003200",
+              "role": "AMENDMENT",
+              "reasons": [
+                "AMENDMENT_EFFECT_UNREGISTERED"
+              ]
+            }
+          ],
+          "engine_status": "ORDER_EFFECT_OR_SOURCE_UNVERIFIED",
+          "completeness": null,
+          "registry_rejected": []
+        },
+        "system_status": "SYSTEM_PREFIX_UNVERIFIED",
+        "native_m0": {
+          "value_asof": [],
+          "strict_value_asof": [],
+          "research_eligible_value_asof": [],
+          "entity": []
+        },
+        "added_in_this_run": false,
+        "class": "REAL"
+      }
+    },
+    "00165060": {
+      "2024-03-14": {
+        "public": {
+          "status": "NO_VISIBLE_FILING",
+          "head": null,
+          "cells": [],
+          "approval": false,
+          "blocking": [],
+          "engine_status": "NO_VISIBLE_FILING",
+          "completeness": null,
+          "registry_rejected": []
+        },
+        "system_status": "NO_VISIBLE_FILING",
+        "native_m0": {
+          "value_asof": [],
+          "strict_value_asof": [],
+          "research_eligible_value_asof": [],
+          "entity": []
+        },
+        "added_in_this_run": true,
+        "class": "REAL"
+      },
+      "2024-03-15": {
+        "public": {
+          "status": "RESEARCH_VALUE",
+          "head": "20240314000793",
+          "cells": [
+            {
+              "scope": "CFS",
+              "item": "dart_OperatingIncomeLoss",
+              "won": 51891524969,
+              "source_receipt": "20240314000793"
+            },
+            {
+              "scope": "CFS",
+              "item": "ifrs-full_Revenue",
+              "won": 188839137919,
+              "source_receipt": "20240314000793"
+            },
+            {
+              "scope": "OFS",
+              "item": "dart_OperatingIncomeLoss",
+              "won": 46974836377,
+              "source_receipt": "20240314000793"
+            },
+            {
+              "scope": "OFS",
+              "item": "ifrs-full_Revenue",
+              "won": 170748475443,
+              "source_receipt": "20240314000793"
+            }
+          ],
+          "approval": false,
+          "blocking": [],
+          "engine_status": "RESEARCH_VALUE",
+          "completeness": null,
+          "registry_rejected": []
+        },
+        "system_status": "SYSTEM_PREFIX_UNVERIFIED",
+        "native_m0": {
+          "value_asof": [
+            [
+              "CFS",
+              "dart_OperatingIncomeLoss",
+              51891524969,
+              [
+                "20240314000793"
+              ]
+            ],
+            [
+              "CFS",
+              "ifrs-full_Revenue",
+              188839137919,
+              [
+                "20240314000793"
+              ]
+            ],
+            [
+              "OFS",
+              "dart_OperatingIncomeLoss",
+              46974836377,
+              [
+                "20240314000793"
+              ]
+            ],
+            [
+              "OFS",
+              "ifrs-full_Revenue",
+              170748475443,
+              [
+                "20240314000793"
+              ]
+            ]
+          ],
+          "strict_value_asof": [],
+          "research_eligible_value_asof": [],
+          "entity": []
+        },
+        "added_in_this_run": true,
+        "class": "REAL"
+      },
+      "2024-03-25": {
+        "public": {
+          "status": "RESEARCH_VALUE",
+          "head": "20240314000793",
+          "cells": [
+            {
+              "scope": "CFS",
+              "item": "dart_OperatingIncomeLoss",
+              "won": 51891524969,
+              "source_receipt": "20240314000793"
+            },
+            {
+              "scope": "CFS",
+              "item": "ifrs-full_Revenue",
+              "won": 188839137919,
+              "source_receipt": "20240314000793"
+            },
+            {
+              "scope": "OFS",
+              "item": "dart_OperatingIncomeLoss",
+              "won": 46974836377,
+              "source_receipt": "20240314000793"
+            },
+            {
+              "scope": "OFS",
+              "item": "ifrs-full_Revenue",
+              "won": 170748475443,
+              "source_receipt": "20240314000793"
+            }
+          ],
+          "approval": false,
+          "blocking": [],
+          "engine_status": "RESEARCH_VALUE",
+          "completeness": null,
+          "registry_rejected": []
+        },
+        "system_status": "SYSTEM_PREFIX_UNVERIFIED",
+        "native_m0": {
+          "value_asof": [
+            [
+              "CFS",
+              "dart_OperatingIncomeLoss",
+              51891524969,
+              [
+                "20240314000793"
+              ]
+            ],
+            [
+              "CFS",
+              "ifrs-full_Revenue",
+              188839137919,
+              [
+                "20240314000793"
+              ]
+            ],
+            [
+              "OFS",
+              "dart_OperatingIncomeLoss",
+              46974836377,
+              [
+                "20240314000793"
+              ]
+            ],
+            [
+              "OFS",
+              "ifrs-full_Revenue",
+              170748475443,
+              [
+                "20240314000793"
+              ]
+            ]
+          ],
+          "strict_value_asof": [],
+          "research_eligible_value_asof": [],
+          "entity": []
+        },
+        "added_in_this_run": true,
+        "class": "REAL"
+      },
+      "2024-03-26": {
+        "public": {
+          "status": "ORDER_EFFECT_OR_SOURCE_UNVERIFIED",
+          "head": null,
+          "cells": [],
+          "approval": false,
+          "blocking": [
+            {
+              "receipt": "20240325000794",
+              "role": "ATTACHMENT",
+              "reasons": [
+                "SOURCE_UNAVAILABLE",
+                "ATTACHMENT_EFFECT_UNPROVEN"
+              ]
+            }
+          ],
+          "engine_status": "ORDER_EFFECT_OR_SOURCE_UNVERIFIED",
+          "completeness": null,
+          "registry_rejected": []
+        },
+        "system_status": "SYSTEM_PREFIX_UNVERIFIED",
+        "native_m0": {
+          "value_asof": [],
+          "strict_value_asof": [],
+          "research_eligible_value_asof": [],
+          "entity": []
+        },
+        "added_in_this_run": false,
+        "class": "REAL"
+      }
+    }
+  },
+  "mutations": [
+    "wrong_amt",
+    "no_proof",
+    "duplicate_match",
+    "wrong_ancestor",
+    "unqualified_effect",
+    "unbound_effective_receipt",
+    "missing_enrollment",
+    "missing_resolver",
+    "malformed_materialized_cutoff"
+  ],
+  "legacy_fallback_controls": [
+    {
+      "corp": "00165060",
+      "period_end": "2023-12-31",
+      "cutoff": "2024-03-26",
+      "legacy_with_recorded_filing_metadata": [
+        [
+          123,
+          "OK"
+        ]
+      ],
+      "legacy_if_only_test_snapshot_is_filed": [
+        [
+          123,
+          "OK"
+        ]
+      ],
+      "r6_rows": 0
+    },
+    {
+      "corp": "00169215",
+      "period_end": "2023-06-30",
+      "cutoff": "2023-08-15",
+      "legacy_with_recorded_filing_metadata": [
+        [
+          123,
+          "OK"
+        ]
+      ],
+      "legacy_if_only_test_snapshot_is_filed": [
+        [
+          123,
+          "OK"
+        ]
+      ],
+      "r6_rows": 0
+    }
+  ],
+  "real_native_query_boundaries": 21,
+  "real_formal_fin_rows": 0
+}

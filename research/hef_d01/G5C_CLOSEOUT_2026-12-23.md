@@ -1,8 +1,8 @@
-# HANDARI · HEF-D01 Gate 5-C 연구 범위 종결 기록 (초안)
+# HANDARI · HEF-D01 Gate 5-C 연구 범위 종결 기록
 
 - 작성일: 2026-12-23 KST
-- 상태: `DRAFT_PENDING_CONFIRMATION`. 확정하면 `CLOSED_WITH_DOCUMENTED_EXCEPTIONS (연구 범위)`로 바꾼다.
-- 근거 결정: 2026-12-23 사용자가 아래 예외 두 가지를 두고 연구 범위로 종결 준비를 시작하도록 지시했다.
+- 상태: `CLOSED_WITH_DOCUMENTED_EXCEPTIONS` (연구 범위). 2026-12-23 KST 사용자가 확정했다.
+- 근거 결정: 2026-12-23 사용자가 아래 예외 두 가지를 두고 연구 범위로 종결하기로 했다. 초안은 커밋 `14c010d2`에 있다.
 - `approval: false` 유지. 운영 정본, Gate 6, M1 연구 표본, 제품 승인은 아니다.
 - 입력: 5-B 동결판 `70a5a31f121b3966c601db8334b0c79db0a25156`, Release `g5b-raw-v1`. 둘 다 바꾸지 않았다.
 

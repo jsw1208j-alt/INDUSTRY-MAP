@@ -280,6 +280,18 @@
  "filings": {
   "items": [
    {
+    "date": "2026.12.23",
+    "title": "[기재정정]신규시설투자등",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223800536",
+    "key": false
+   },
+   {
+    "date": "2026.12.23",
+    "title": "[기재정정]투자판단관련주요경영사항",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223800298",
+    "key": true
+   },
+   {
     "date": "2026.12.22",
     "title": "[기재정정]단일판매ㆍ공급계약체결",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222800233",
@@ -347,13 +359,13 @@
  "calendar_src": [
   "dart"
  ],
- "as_of": "2026-12-23",
+ "as_of": "2026-12-24",
  "generated": {
   "auto": true,
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-12-23T10:48:23+09:00"
+  "built_at": "2026-12-24T10:57:26+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -399,6 +411,51 @@
    }
   ],
   "qhist": [
+   {
+    "p": "4Q17",
+    "f": "2018-03-30",
+    "b": "CFS",
+    "rev": 363.9,
+    "op": -94.5,
+    "ni": 97.3,
+    "margin": -26.0
+   },
+   {
+    "p": "1Q18",
+    "f": "2018-05-25",
+    "b": "CFS",
+    "rev": 348.9,
+    "op": -88.4,
+    "ni": -114.8,
+    "margin": -25.3
+   },
+   {
+    "p": "2Q18",
+    "f": "2018-08-24",
+    "b": "CFS",
+    "rev": 292.0,
+    "op": -90.3,
+    "ni": -108.4,
+    "margin": -30.9
+   },
+   {
+    "p": "3Q18",
+    "f": "2018-11-28",
+    "b": "CFS",
+    "rev": 305.9,
+    "op": -106.6,
+    "ni": -133.4,
+    "margin": -34.8
+   },
+   {
+    "p": "4Q18",
+    "f": "2019-03-29",
+    "b": "CFS",
+    "rev": 492.8,
+    "op": -68.0,
+    "ni": -245.2,
+    "margin": -13.8
+   },
    {
     "p": "1Q19",
     "f": "2019-05-15",
@@ -660,6 +717,18 @@
   },
   "filings": [
    {
+    "date": "2026.12.23",
+    "title": "[기재정정]신규시설투자등",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223800536",
+    "key": false
+   },
+   {
+    "date": "2026.12.23",
+    "title": "[기재정정]투자판단관련주요경영사항",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223800298",
+    "key": true
+   },
+   {
     "date": "2026.12.22",
     "title": "[기재정정]단일판매ㆍ공급계약체결",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222800233",
@@ -704,7 +773,7 @@
    }
   ],
   "basis": "CFS",
-  "basis_dropped": 2,
+  "basis_dropped": 4,
   "filed": "2026-11-16",
   "bs_x": {
    "debt": 2037.7,

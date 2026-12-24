@@ -330,6 +330,24 @@
  "filings": {
   "items": [
    {
+    "date": "2026.12.23",
+    "title": "주요사항보고서(자기주식처분결정)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000695",
+    "key": true
+   },
+   {
+    "date": "2026.12.23",
+    "title": "특수관계인과의내부거래",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000481",
+    "key": false
+   },
+   {
+    "date": "2026.12.23",
+    "title": "동일인등출자계열회사와의상품ㆍ용역거래",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000476",
+    "key": false
+   },
+   {
     "date": "2026.12.16",
     "title": "주주명부폐쇄기간또는기준일설정",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216800990",
@@ -370,24 +388,6 @@
     "title": "영업양수결정(종속회사의주요경영사항)",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211800701",
     "key": false
-   },
-   {
-    "date": "2026.12.11",
-    "title": "영업양도결정(종속회사의주요경영사항)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211800698",
-    "key": false
-   },
-   {
-    "date": "2026.12.10",
-    "title": "타법인주식및출자증권취득결정",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210800980",
-    "key": true
-   },
-   {
-    "date": "2026.12.10",
-    "title": "투자판단관련주요경영사항",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210800950",
-    "key": true
    }
   ],
   "note": "최근 90일 공시(임원 지분 신고처럼 매일 반복되는 공시는 뺌). '주요'는 실적·계약·배당·자사주·증자 같은 공시. 눌러서 원문을 본다."
@@ -421,13 +421,13 @@
  "calendar_src": [
   "dart"
  ],
- "as_of": "2026-12-23",
+ "as_of": "2026-12-24",
  "generated": {
   "auto": true,
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-12-23T10:43:02+09:00"
+  "built_at": "2026-12-24T10:57:25+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -508,6 +508,78 @@
     "op": 1381.2,
     "ni": 1451.2,
     "margin": 6.0
+   },
+   {
+    "p": "1Q17",
+    "f": "2017-05-15",
+    "b": "CFS",
+    "rev": 21913.5,
+    "op": 1965.6,
+    "ni": 3242.0,
+    "margin": 9.0
+   },
+   {
+    "p": "2Q17",
+    "f": "2017-08-11",
+    "b": "CFS",
+    "rev": 24855.5,
+    "op": 2187.8,
+    "ni": 2494.0,
+    "margin": 8.8
+   },
+   {
+    "p": "3Q17",
+    "f": "2017-11-14",
+    "b": "CFS",
+    "rev": 23130.4,
+    "op": 2152.4,
+    "ni": 2520.8,
+    "margin": 9.3
+   },
+   {
+    "p": "4Q17",
+    "f": "2018-08-14",
+    "b": "CFS",
+    "rev": 23518.8,
+    "op": 1258.4,
+    "ni": 88.6,
+    "margin": 5.4
+   },
+   {
+    "p": "1Q18",
+    "f": "2018-05-15",
+    "b": "CFS",
+    "rev": 20760.6,
+    "op": 1720.6,
+    "ni": 2924.9,
+    "margin": 8.3
+   },
+   {
+    "p": "2Q18",
+    "f": "2018-08-14",
+    "b": "CFS",
+    "rev": 22505.4,
+    "op": 1843.6,
+    "ni": 1850.6,
+    "margin": 8.2
+   },
+   {
+    "p": "3Q18",
+    "f": "2018-11-14",
+    "b": "CFS",
+    "rev": 23118.5,
+    "op": 937.9,
+    "ni": -347.3,
+    "margin": 4.1
+   },
+   {
+    "p": "4Q18",
+    "f": "2019-03-29",
+    "b": "CFS",
+    "rev": 24075.9,
+    "op": -958.6,
+    "ni": -2823.8,
+    "margin": -4.0
    },
    {
     "p": "1Q23",
@@ -702,6 +774,24 @@
   },
   "filings": [
    {
+    "date": "2026.12.23",
+    "title": "주요사항보고서(자기주식처분결정)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000695",
+    "key": true
+   },
+   {
+    "date": "2026.12.23",
+    "title": "특수관계인과의내부거래",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000481",
+    "key": false
+   },
+   {
+    "date": "2026.12.23",
+    "title": "동일인등출자계열회사와의상품ㆍ용역거래",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000476",
+    "key": false
+   },
+   {
     "date": "2026.12.16",
     "title": "주주명부폐쇄기간또는기준일설정",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216800990",
@@ -754,24 +844,6 @@
     "title": "타법인주식및출자증권취득결정",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210800980",
     "key": true
-   },
-   {
-    "date": "2026.12.10",
-    "title": "투자판단관련주요경영사항",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210800950",
-    "key": true
-   },
-   {
-    "date": "2026.11.30",
-    "title": "대규모기업집단현황공시[분기별공시(개별회사용)]",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130000868",
-    "key": false
-   },
-   {
-    "date": "2026.11.30",
-    "title": "풍문또는보도에대한해명(미확정)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130800336",
-    "key": false
    }
   ],
   "calendar": [

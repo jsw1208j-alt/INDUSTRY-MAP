@@ -2,6 +2,32 @@
  "chains": {
   "money": [
    {
+    "id": "e77490d7d278",
+    "first_seen": "2026-12-30T23:00:37Z",
+    "companies": [
+     "apo"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 미국 SEC EDGAR",
+    "articles": [
+     {
+      "title": "아폴로 · 8-K 중요 계약 체결",
+      "link": "https://www.sec.gov/Archives/edgar/data/1858681/000095014226003393/0000950142-26-003393-index.htm",
+      "source": "SEC EDGAR",
+      "site": "https://www.sec.gov",
+      "tier": 5,
+      "published": "2026-12-30T21:39:10Z"
+     }
+    ],
+    "title": "아폴로 · 8-K 중요 계약 체결",
+    "link": "https://www.sec.gov/Archives/edgar/data/1858681/000095014226003393/0000950142-26-003393-index.htm",
+    "source": "SEC EDGAR",
+    "tier": 5,
+    "published": "2026-12-30T21:39:10Z",
+    "also": []
+   },
+   {
     "id": "78d19e540b73",
     "first_seen": "2026-12-30T11:55:10Z",
     "companies": [
@@ -209,32 +235,6 @@
     "source": "DART 전자공시",
     "tier": 5,
     "published": "2026-12-24T00:24:28Z",
-    "also": []
-   },
-   {
-    "id": "6601d57a9834",
-    "first_seen": "2026-12-24T00:24:28Z",
-    "companies": [
-     "arm"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 미국 SEC EDGAR",
-    "articles": [
-     {
-      "title": "ARM · 6-K 해외 발행사 보고",
-      "link": "https://www.sec.gov/Archives/edgar/data/1973239/000197323926000161/0001973239-26-000161-index.htm",
-      "source": "SEC EDGAR",
-      "site": "https://www.sec.gov",
-      "tier": 5,
-      "published": "2026-12-23T21:06:25Z"
-     }
-    ],
-    "title": "ARM · 6-K 해외 발행사 보고",
-    "link": "https://www.sec.gov/Archives/edgar/data/1973239/000197323926000161/0001973239-26-000161-index.htm",
-    "source": "SEC EDGAR",
-    "tier": 5,
-    "published": "2026-12-23T21:06:25Z",
     "also": []
    }
   ],
@@ -1046,32 +1046,6 @@
     "tier": 5,
     "published": "2026-12-24T08:53:52Z",
     "also": []
-   },
-   {
-    "id": "23bf05d0ad70",
-    "first_seen": "2026-12-24T00:24:28Z",
-    "companies": [
-     "credo"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 미국 SEC EDGAR",
-    "articles": [
-     {
-      "title": "크레도 · 8-K 경영진·이사 변경",
-      "link": "https://www.sec.gov/Archives/edgar/data/1807794/000162828026081123/0001628280-26-081123-index.htm",
-      "source": "SEC EDGAR",
-      "site": "https://www.sec.gov",
-      "tier": 5,
-      "published": "2026-12-23T21:06:31Z"
-     }
-    ],
-    "title": "크레도 · 8-K 경영진·이사 변경",
-    "link": "https://www.sec.gov/Archives/edgar/data/1807794/000162828026081123/0001628280-26-081123-index.htm",
-    "source": "SEC EDGAR",
-    "tier": 5,
-    "published": "2026-12-23T21:06:31Z",
-    "also": []
    }
   ],
   "power": [
@@ -1363,6 +1337,32 @@
    }
   ],
   "nuclear": [
+   {
+    "id": "f61d7aae74c2",
+    "first_seen": "2026-12-30T23:00:37Z",
+    "companies": [
+     "fermi"
+    ],
+    "count": 1,
+    "kind": "공시",
+    "license": "공시 · 미국 SEC EDGAR",
+    "articles": [
+     {
+      "title": "페르미 아메리카 · 8-K 중요 계약 체결 · 채무 발생",
+      "link": "https://www.sec.gov/Archives/edgar/data/2071778/000121390026134036/0001213900-26-134036-index.htm",
+      "source": "SEC EDGAR",
+      "site": "https://www.sec.gov",
+      "tier": 5,
+      "published": "2026-12-30T21:01:32Z"
+     }
+    ],
+    "title": "페르미 아메리카 · 8-K 중요 계약 체결 · 채무 발생",
+    "link": "https://www.sec.gov/Archives/edgar/data/2071778/000121390026134036/0001213900-26-134036-index.htm",
+    "source": "SEC EDGAR",
+    "tier": 5,
+    "published": "2026-12-30T21:01:32Z",
+    "also": []
+   },
    {
     "id": "573481fe34d0",
     "first_seen": "2026-12-30T11:55:10Z",
@@ -1987,32 +1987,6 @@
     "source": "DART 전자공시",
     "tier": 5,
     "published": "2026-12-28T09:00:00Z",
-    "also": []
-   },
-   {
-    "id": "6f18ce9d4d6d",
-    "first_seen": "2026-12-24T00:24:28Z",
-    "companies": [
-     "crwd"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 미국 SEC EDGAR",
-    "articles": [
-     {
-      "title": "크라우드스트라이크 · 8-K 경영진·이사 변경",
-      "link": "https://www.sec.gov/Archives/edgar/data/1535527/000110465926140602/0001104659-26-140602-index.htm",
-      "source": "SEC EDGAR",
-      "site": "https://www.sec.gov",
-      "tier": 5,
-      "published": "2026-12-23T21:08:07Z"
-     }
-    ],
-    "title": "크라우드스트라이크 · 8-K 경영진·이사 변경",
-    "link": "https://www.sec.gov/Archives/edgar/data/1535527/000110465926140602/0001104659-26-140602-index.htm",
-    "source": "SEC EDGAR",
-    "tier": 5,
-    "published": "2026-12-23T21:08:07Z",
     "also": []
    }
   ],
@@ -3212,32 +3186,6 @@
     "tier": 5,
     "published": "2026-12-24T09:00:00Z",
     "also": []
-   },
-   {
-    "id": "78c855b64070",
-    "first_seen": "2026-12-23T19:01:19Z",
-    "companies": [
-     "mt"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 미국 SEC EDGAR",
-    "articles": [
-     {
-      "title": "아르셀로미탈 · 6-K 해외 발행사 보고",
-      "link": "https://www.sec.gov/Archives/edgar/data/1243429/000124342926000134/0001243429-26-000134-index.htm",
-      "source": "SEC EDGAR",
-      "site": "https://www.sec.gov",
-      "tier": 5,
-      "published": "2026-12-23T18:33:31Z"
-     }
-    ],
-    "title": "아르셀로미탈 · 6-K 해외 발행사 보고",
-    "link": "https://www.sec.gov/Archives/edgar/data/1243429/000124342926000134/0001243429-26-000134-index.htm",
-    "source": "SEC EDGAR",
-    "tier": 5,
-    "published": "2026-12-23T18:33:31Z",
-    "also": []
    }
   ],
   "defense": [
@@ -3939,32 +3887,6 @@
     "source": "산업통상부",
     "tier": 5,
     "published": "2026-12-28T06:41:32Z",
-    "also": []
-   },
-   {
-    "id": "7174b052e4fd",
-    "first_seen": "2026-12-23T19:01:19Z",
-    "companies": [
-     "tdg"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 미국 SEC EDGAR",
-    "articles": [
-     {
-      "title": "트랜스다임 · 8-K 기타 주요 사항",
-      "link": "https://www.sec.gov/Archives/edgar/data/1260221/000126022126000083/0001260221-26-000083-index.htm",
-      "source": "SEC EDGAR",
-      "site": "https://www.sec.gov",
-      "tier": 5,
-      "published": "2026-12-23T14:07:38Z"
-     }
-    ],
-    "title": "트랜스다임 · 8-K 기타 주요 사항",
-    "link": "https://www.sec.gov/Archives/edgar/data/1260221/000126022126000083/0001260221-26-000083-index.htm",
-    "source": "SEC EDGAR",
-    "tier": 5,
-    "published": "2026-12-23T14:07:38Z",
     "also": []
    }
   ],
@@ -6658,32 +6580,6 @@
     "tier": 5,
     "published": "2026-12-24T00:24:28Z",
     "also": []
-   },
-   {
-    "id": "6601d57a9834",
-    "first_seen": "2026-12-24T00:24:28Z",
-    "companies": [
-     "arm"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 미국 SEC EDGAR",
-    "articles": [
-     {
-      "title": "ARM · 6-K 해외 발행사 보고",
-      "link": "https://www.sec.gov/Archives/edgar/data/1973239/000197323926000161/0001973239-26-000161-index.htm",
-      "source": "SEC EDGAR",
-      "site": "https://www.sec.gov",
-      "tier": 5,
-      "published": "2026-12-23T21:06:25Z"
-     }
-    ],
-    "title": "ARM · 6-K 해외 발행사 보고",
-    "link": "https://www.sec.gov/Archives/edgar/data/1973239/000197323926000161/0001973239-26-000161-index.htm",
-    "source": "SEC EDGAR",
-    "tier": 5,
-    "published": "2026-12-23T21:06:25Z",
-    "also": []
    }
   ],
   "internet": [
@@ -7945,32 +7841,6 @@
     "tier": 5,
     "published": "2026-12-24T00:24:28Z",
     "also": []
-   },
-   {
-    "id": "82e4b9d449bb",
-    "first_seen": "2026-12-24T00:24:28Z",
-    "companies": [
-     "hood"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 미국 SEC EDGAR",
-    "articles": [
-     {
-      "title": "로빈후드 · 8-K 경영진·이사 변경",
-      "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387926000181/0001783879-26-000181-index.htm",
-      "source": "SEC EDGAR",
-      "site": "https://www.sec.gov",
-      "tier": 5,
-      "published": "2026-12-23T21:05:58Z"
-     }
-    ],
-    "title": "로빈후드 · 8-K 경영진·이사 변경",
-    "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387926000181/0001783879-26-000181-index.htm",
-    "source": "SEC EDGAR",
-    "tier": 5,
-    "published": "2026-12-23T21:05:58Z",
-    "also": []
    }
   ],
   "reit": [
@@ -8599,32 +8469,6 @@
     "tier": 5,
     "published": "2026-12-24T08:53:52Z",
     "also": []
-   },
-   {
-    "id": "93b6adc71569",
-    "first_seen": "2026-12-23T19:01:19Z",
-    "companies": [
-     "gsk"
-    ],
-    "count": 1,
-    "kind": "공시",
-    "license": "공시 · 미국 SEC EDGAR",
-    "articles": [
-     {
-      "title": "GSK · 6-K 해외 발행사 보고",
-      "link": "https://www.sec.gov/Archives/edgar/data/1131399/000165495426010802/0001654954-26-010802-index.htm",
-      "source": "SEC EDGAR",
-      "site": "https://www.sec.gov",
-      "tier": 5,
-      "published": "2026-12-23T16:19:08Z"
-     }
-    ],
-    "title": "GSK · 6-K 해외 발행사 보고",
-    "link": "https://www.sec.gov/Archives/edgar/data/1131399/000165495426010802/0001654954-26-010802-index.htm",
-    "source": "SEC EDGAR",
-    "tier": 5,
-    "published": "2026-12-23T16:19:08Z",
-    "also": []
    }
   ],
   "medtech": [
@@ -8734,7 +8578,7 @@
    }
   ]
  },
- "updated": "2026-12-30T11:55:10Z",
+ "updated": "2026-12-30T23:00:37Z",
  "chain_titles": {
   "money": "AI 돈의 순환",
   "ai-chip": "AI 가속기·서버",
@@ -8780,10 +8624,6 @@
   {
    "name": "미국 SEC EDGAR",
    "url": "https://www.sec.gov/edgar/search/"
-  },
-  {
-   "name": "산업통상부 보도자료 (공공누리 제1유형)",
-   "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c"
   }
  ]
 }

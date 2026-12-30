@@ -398,6 +398,12 @@
  "filings": {
   "items": [
    {
+    "date": "2026.12.30",
+    "title": "투자판단관련주요경영사항",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261230800003",
+    "key": true
+   },
+   {
     "date": "2026.12.28",
     "title": "최대주주등소유주식변동신고서",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228800685",
@@ -450,12 +456,6 @@
     "title": "주주명부폐쇄기간또는기준일설정",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216801863",
     "key": false
-   },
-   {
-    "date": "2026.11.30",
-    "title": "대규모기업집단현황공시[분기별공시(개별회사용)]",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130001117",
-    "key": false
    }
   ],
   "note": "최근 90일 공시(임원 지분 신고처럼 매일 반복되는 공시는 뺌). '주요'는 실적·계약·배당·자사주·증자 같은 공시. 눌러서 원문을 본다."
@@ -479,13 +479,13 @@
  "calendar_src": [
   "dart"
  ],
- "as_of": "2026-12-29",
+ "as_of": "2026-12-30",
  "generated": {
   "auto": true,
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-12-29T13:18:30+09:00"
+  "built_at": "2026-12-30T11:14:11+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -566,6 +566,42 @@
     "op": 2107.8,
     "ni": 2583.2,
     "margin": 2.7
+   },
+   {
+    "p": "1Q21",
+    "f": "2021-05-17",
+    "b": "CFS",
+    "rev": 78395.9,
+    "op": 3025.8,
+    "ni": 8867.1,
+    "margin": 3.9
+   },
+   {
+    "p": "2Q21",
+    "f": "2021-08-17",
+    "b": "CFS",
+    "rev": 85476.2,
+    "op": 4251.9,
+    "ni": 3338.5,
+    "margin": 5.0
+   },
+   {
+    "p": "3Q21",
+    "f": "2021-11-15",
+    "b": "CFS",
+    "rev": 83030.4,
+    "op": 1410.1,
+    "ni": 3751.1,
+    "margin": 1.7
+   },
+   {
+    "p": "4Q21",
+    "f": "2024-12-20",
+    "b": "CFS",
+    "rev": 97649.3,
+    "op": 3272.0,
+    "ni": 2334.2,
+    "margin": 3.4
    },
    {
     "p": "1Q22",
@@ -796,6 +832,12 @@
   },
   "filings": [
    {
+    "date": "2026.12.30",
+    "title": "투자판단관련주요경영사항",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261230800003",
+    "key": true
+   },
+   {
     "date": "2026.12.28",
     "title": "최대주주등소유주식변동신고서",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228800685",
@@ -859,12 +901,6 @@
     "date": "2026.11.27",
     "title": "[기재정정]단일판매ㆍ공급계약체결",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127801001",
-    "key": true
-   },
-   {
-    "date": "2026.11.23",
-    "title": "최대주주등소유주식변동신고서",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261123800686",
     "key": true
    }
   ],

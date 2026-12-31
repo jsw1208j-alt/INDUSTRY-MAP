@@ -1,19 +1,13 @@
 {
- "last_run": "2026-12-30T23:00:37Z",
- "last_run_kst": "2026-12-31 08:00",
- "added": 2,
+ "last_run": "2026-12-31T01:04:37Z",
+ "last_run_kst": "2026-12-31 10:04",
+ "added": 7,
  "stats": {
-  "dart": 0,
+  "dart": 4,
   "sec": 2,
-  "press": 0,
+  "press": 3,
   "gdelt": 0,
   "gdelt_chains": []
  },
- "errors": [
-  {
-   "source": "press",
-   "name": "산업통상부",
-   "error": "<urlopen error timed out>"
-  }
- ]
+ "errors": []
 }

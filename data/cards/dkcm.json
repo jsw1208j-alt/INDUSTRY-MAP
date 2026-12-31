@@ -108,7 +108,7 @@
     "margin": -0.5
    }
   ],
-  "note": "연결 기준. 분기 값은 누적 값의 차이로 계산했다. 연결 자료가 없는 기간은 비워 두었다.",
+  "note": "연결 기준. 분기 값은 누적 값의 차이로 계산했다.",
   "src": [
    "dart"
   ]
@@ -224,6 +224,24 @@
  "filings": {
   "items": [
    {
+    "date": "2026.12.30",
+    "title": "최대주주등소유주식변동신고서",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261230800367",
+    "key": true
+   },
+   {
+    "date": "2026.12.29",
+    "title": "대표이사(대표집행임원)변경(안내공시)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261229801071",
+    "key": false
+   },
+   {
+    "date": "2026.12.29",
+    "title": "임시주주총회결과",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261229801103",
+    "key": false
+   },
+   {
     "date": "2026.12.16",
     "title": "주주명부폐쇄기간또는기준일설정",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216800087",
@@ -264,24 +282,6 @@
     "title": "주주명부폐쇄기간또는기준일설정",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127800509",
     "key": false
-   },
-   {
-    "date": "2026.11.26",
-    "title": "대규모기업집단현황공시[분기별공시(개별회사용)]",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261126000320",
-    "key": false
-   },
-   {
-    "date": "2026.11.17",
-    "title": "특수관계인으로부터주식의취득",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261117000186",
-    "key": false
-   },
-   {
-    "date": "2026.11.13",
-    "title": "분기보고서 (2026.09)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113000906",
-    "key": false
    }
   ],
   "note": "최근 90일 공시(임원 지분 신고처럼 매일 반복되는 공시는 뺌). '주요'는 실적·계약·배당·자사주·증자 같은 공시. 눌러서 원문을 본다."
@@ -315,13 +315,13 @@
  "calendar_src": [
   "dart"
  ],
- "as_of": "2026-12-30",
+ "as_of": "2026-12-31",
  "generated": {
   "auto": true,
   "manual": false,
   "reviewed": false,
   "ai_assisted": false,
-  "built_at": "2026-12-30T11:11:15+09:00"
+  "built_at": "2026-12-31T11:18:30+09:00"
  },
  "disclaimer": "이 카드는 공시와 공개 자료를 정리한 것이며 투자 권유가 아닙니다. 가치평가·목표가·매수·매도 의견을 담지 않습니다.",
  "_fin": {
@@ -452,6 +452,24 @@
   },
   "filings": [
    {
+    "date": "2026.12.30",
+    "title": "최대주주등소유주식변동신고서",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261230800367",
+    "key": true
+   },
+   {
+    "date": "2026.12.29",
+    "title": "대표이사(대표집행임원)변경(안내공시)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261229801071",
+    "key": false
+   },
+   {
+    "date": "2026.12.29",
+    "title": "임시주주총회결과",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261229801103",
+    "key": false
+   },
+   {
     "date": "2026.12.16",
     "title": "주주명부폐쇄기간또는기준일설정",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216800087",
@@ -504,24 +522,6 @@
     "title": "특수관계인으로부터주식의취득",
     "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261117000186",
     "key": false
-   },
-   {
-    "date": "2026.11.13",
-    "title": "분기보고서 (2026.09)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113000906",
-    "key": false
-   },
-   {
-    "date": "2026.10.30",
-    "title": "영업(잠정)실적(공정공시)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261030800469",
-    "key": true
-   },
-   {
-    "date": "2026.10.21",
-    "title": "기업가치제고계획(자율공시) (PBR 개선 계획 제출 기업)",
-    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261021800308",
-    "key": false
    }
   ],
   "calendar": [
@@ -532,7 +532,6 @@
    }
   ],
   "basis": "CFS",
-  "basis_dropped": 7,
   "filed": "2026-11-13",
   "bs_x": {
    "debt": 11246.7,
